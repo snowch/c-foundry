@@ -2198,6 +2198,63 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await editor.inputValue(), legacy);
       assert.equal(await page.locator('#source-files').isVisible(), false);
       await run('my existing single-file draft');
+
+      // Repeat with the full original lexer (not a trivial standalone test).
+      const fullLegacy = fs.readFileSync('tests/fixtures/parsing-1-legacy.c','utf8');
+      const unrelated = '/* unrelated saved source */';
+      await page.evaluate(({ fullLegacy, unrelated }) => {
+        const key='c-foundry-v1', state=JSON.parse(localStorage.getItem(key));
+        const id='example-parsing-1';
+        state.drafts[id]=fullLegacy;
+        state.drafts['example-functions-1']=unrelated;
+        delete state.fileDrafts[id]; delete state.multiFileDrafts[id];
+        localStorage.setItem(key,JSON.stringify(state));
+      }, { fullLegacy, unrelated });
+      await page.reload();
+      assert.equal(await editor.inputValue(), fullLegacy);
+      const second = await context.newPage();
+      second.on('pageerror', error => errors.push(error.message));
+      await second.goto(url+'#/chapter/parsing/1');
+      const secondEditor=second.locator('#editor'), secondTools=second.locator('#editor-tools');
+      await secondEditor.waitFor();
+      assert.equal(await secondEditor.inputValue(),fullLegacy);
+      if (!await secondTools.evaluate(element=>element.open)) await secondTools.locator('summary').click();
+      await second.locator('#reset-button').click();
+      await second.getByRole('button',{name:'lexer.c',exact:true}).waitFor();
+      const newMain=await secondEditor.inputValue();
+      await secondEditor.fill(newMain+'\n/* new layout B */\n');
+      const editedLegacy=fullLegacy+'\n/* legacy A remains standalone */\n';
+      await editor.fill(editedLegacy);
+      await page.reload();
+      assert.equal(await editor.inputValue(),editedLegacy);
+      assert.equal(await page.locator('#source-files').isVisible(),false);
+      await run('words=3 numbers=0 punctuation=2');
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('c-foundry-v1')).drafts['example-functions-1']),unrelated);
+      // A stale new-layout edit must not inherit the newer legacy main either.
+      await secondEditor.fill(newMain+'\n/* new layout B wins coherent bundle */\n');
+      await page.reload();
+      await page.getByRole('button',{name:'lexer.c',exact:true}).waitFor();
+      assert.equal(await editor.inputValue(),newMain+'\n/* new layout B wins coherent bundle */\n');
+      await run(cases.starters[0]);
+      // Concurrent edits within the same layout preserve different source files.
+      await second.reload();
+      await secondEditor.waitFor();
+      const latestMain=newMain+'\n/* main B same layout */\n';
+      await secondEditor.fill(latestMain);
+      await page.getByRole('button',{name:'lexer.h',exact:true}).click();
+      const editedHeader=(await editor.inputValue())+'\n/* header A */\n';
+      await editor.fill(editedHeader);
+      await second.getByRole('button',{name:'lexer.c',exact:true}).click();
+      const editedLexer=(await secondEditor.inputValue())+'\n/* lexer B */\n';
+      await secondEditor.fill(editedLexer);
+      await page.reload();
+      assert.equal(await editor.inputValue(),latestMain);
+      await page.getByRole('button',{name:'lexer.h',exact:true}).click();
+      assert.equal(await editor.inputValue(),editedHeader);
+      await page.getByRole('button',{name:'lexer.c',exact:true}).click();
+      assert.equal(await editor.inputValue(),editedLexer);
+      await run(cases.starters[0]);
+      await second.close();
     }
     assert.deepEqual(errors, []);
     console.log('PASS ' + chapter + ' browser starters, edits, restored examples, models and graded practices');
