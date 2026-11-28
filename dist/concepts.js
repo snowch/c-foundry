@@ -481,14 +481,14 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": "Spare capacity is not permission to read uninitialized values."
   },
   "padding": {
-    "title": "Object layout is not a portable file format",
+    "title": "Padding in one layout of Row",
     "caption": "Padding can separate members even when the source lists them together.",
-    "description": "One possible layout for a struct containing char tag followed by int value has tag at byte offset 0, padding at offsets 1 through 3, and value at offsets 4 through 7. Its size is eight bytes on this illustrative target. Other implementations can use different int sizes, alignment, and padding.",
+    "description": "One possible layout gives flag byte offset 0, padding offsets 1 through 3, and count offsets 4 through 7. An entire Row uses eight bytes in this layout. Two consecutive Row elements in an array begin eight bytes apart. Inspect sizeof and offsetof to check the active target.",
     "kind": "segments",
     "data": [
       {
         "label": "Byte 0",
-        "value": "tag",
+        "value": "flag",
         "detail": "1 byte",
         "state": "normal"
       },
@@ -500,7 +500,7 @@ function learningFigure(model, id, cls='concept-diagram') {
       },
       {
         "label": "Bytes 4–7",
-        "value": "value",
+        "value": "count",
         "detail": "4 bytes",
         "state": "normal"
       }
@@ -508,7 +508,8 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "structured-data/3"
     ],
-    "note": "Illustrative target: 8-bit bytes, a 4-byte int, and 4-byte int alignment. Inspect sizeof and offsetof on the actual target. Boxes are not to scale."
+    "note": "This illustration uses 8-bit bytes and a 4-byte int with 4-byte alignment.",
+    "placement": "after-example"
   },
   "unsigned": {
     "title": "Unsigned wrap and signed overflow are different",
@@ -3767,38 +3768,6 @@ function learningFigure(model, id, cls='concept-diagram') {
     },
     "routes": [
       "arrays-strings/4"
-    ],
-    "placement": "after-example",
-    "focus": true
-  },
-  "model-structured-data-2": {
-    "title": "The tag selects one union interpretation",
-    "caption": "Which member is valid for each established tag?",
-    "description": "Which member is valid for each established tag? Value.kind. NUMBER. data.number = 7. show reads the integer member.; TEXT. data.text points to Ada. show reads the pointer member.. The starter establishes NUMBER/7, prints it, then establishes TEXT/Ada and prints that. These are alternative active interpretations over time, not two simultaneously active union payloads.",
-    "note": "The starter establishes NUMBER/7, prints it, then establishes TEXT/Ada and prints that. These are alternative active interpretations over time, not two simultaneously active union payloads. Illustration of the supplied example; edits do not update this picture.",
-    "kind": "learning-model",
-    "data": {
-      "title": "The tag selects one union interpretation",
-      "question": "Which member is valid for each established tag?",
-      "kind": "branch",
-      "root": "Value.kind",
-      "paths": [
-        {
-          "when": "NUMBER",
-          "result": "data.number = 7",
-          "detail": "show reads the integer member."
-        },
-        {
-          "when": "TEXT",
-          "result": "data.text points to Ada",
-          "detail": "show reads the pointer member."
-        }
-      ],
-      "note": "The starter establishes NUMBER/7, prints it, then establishes TEXT/Ada and prints that. These are alternative active interpretations over time, not two simultaneously active union payloads.",
-      "description": "Which member is valid for each established tag? Value.kind. NUMBER. data.number = 7. show reads the integer member.; TEXT. data.text points to Ada. show reads the pointer member.. The starter establishes NUMBER/7, prints it, then establishes TEXT/Ada and prints that. These are alternative active interpretations over time, not two simultaneously active union payloads."
-    },
-    "routes": [
-      "structured-data/2"
     ],
     "placement": "after-example",
     "focus": true

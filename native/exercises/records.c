@@ -25,11 +25,30 @@ int main(void) {
     }
     if (!fgets(name, sizeof name, stdin)) { puts("invalid name"); return 0; }
     name[strcspn(name, "\r\n")] = '\0';
-    Result result = update_name(rows, 3, (int)id, name);
+    const size_t count = sizeof rows / sizeof rows[0];
+    Row before[sizeof rows / sizeof rows[0]];
+    memcpy(before, rows, sizeof rows);
+    Result result = update_name(rows, count, (int)id, name);
+    if (result != BAD_NAME && result != NOT_FOUND && result != UPDATED) {
+        puts("invalid update status");
+        return 0;
+    }
+    for (size_t i = 0; i < count; i++) {
+        const int target = result == UPDATED && before[i].id == id;
+        if (rows[i].id != before[i].id ||
+            (!target && memcmp(rows[i].name, before[i].name, sizeof rows[i].name) != 0)) {
+            puts("unexpected row change");
+            return 0;
+        }
+        if (target && !memchr(rows[i].name, '\0', sizeof rows[i].name)) {
+            puts("name is missing its terminator");
+            return 0;
+        }
+    }
     if (result == BAD_NAME) puts("invalid name");
     else if (result == NOT_FOUND) puts("not found");
     else {
-        for (size_t i = 0; i < 3; i++) {
+        for (size_t i = 0; i < count; i++) {
             if (rows[i].id == id) printf("%d | %s\n", rows[i].id, rows[i].name);
         }
     }

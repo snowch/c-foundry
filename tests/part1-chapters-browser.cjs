@@ -3,6 +3,9 @@ const fs = require('node:fs');
 const { chromium } = require('playwright');
 const { start } = require('./server.cjs');
 
+const reportRowLayout = ['    return 0;', '    printf("size=%zu offset=%zu alignment=%zu\\n", sizeof(Row), offsetof(Row, count), _Alignof(int));\n    return 0;'];
+const originalRow = 'typedef struct { char flag; int count; } Row;';
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -304,6 +307,68 @@ const chapters = {
     },
     tables: { 3: ['63', '64'] },
     afterPredictionFigures: { 2: 'realloc', 4: 'model-allocation-4', 5: 'builder' }
+  },
+  'structured-data': {
+    practices: ['rows', 'records'],
+    starters: ['1 | Ada\n2 | Ada', 'number=7\ntext=Ada', 'fields fit=1\ncount aligned=1', 'sum=3', 'Grace 99'],
+    variants: {
+      1: [
+        { edits: [['copy.id = 2;', "copy.id = 2;\n    copy.name[0] = 'E';"]], output: '1 | Ada\n2 | Eda' },
+        { edits: [['copy.id = 2;', "copy.id = 2;\n    copy.name[0] = 'E';\n    row.name[1] = 'l';"]],
+          output: '1 | Ala\n2 | Eda' }
+      ],
+      2: [
+        { edits: [['value.data.text = "Ada";', 'value.data.text = "Grace";']], output: 'number=7\ntext=Grace' },
+        { edits: [['value.data.text = "Ada";', 'value.data.text = "Grace";'],
+          ['show(value);\n    return 0;', 'show(value);\n    value.kind = NUMBER;\n    value.data.number = 9;\n    show(value);\n    return 0;']],
+          output: 'number=7\ntext=Grace\nnumber=9' }
+      ],
+      3: [
+        { edits: [reportRowLayout], output: 'fields fit=1\ncount aligned=1\nsize=8 offset=4 alignment=4' },
+        { edits: [reportRowLayout, [originalRow, 'typedef struct { int count; char flag; } Row;']],
+          output: 'fields fit=1\ncount aligned=1\nsize=8 offset=0 alignment=4' },
+        { edits: [reportRowLayout, [originalRow, 'typedef struct { char flag; int count; char state; } Row;']],
+          output: 'fields fit=1\ncount aligned=1\nsize=12 offset=4 alignment=4' },
+        { edits: [reportRowLayout, [originalRow, 'typedef struct { int count; char flag; char state; } Row;']],
+          output: 'fields fit=1\ncount aligned=1\nsize=8 offset=0 alignment=4' }
+      ],
+      4: [
+        { edits: [['.value = 2,', '.value = 20,']], output: 'sum=21' },
+        { edits: [['Node *second = malloc(sizeof *second);', 'Node *second = NULL;'],
+          ['{ free(first); free(second); return 1; }', '{ puts("allocation failed"); free(first); free(second); return 0; }']],
+          output: 'allocation failed' }
+      ],
+      5: [
+        { edits: [['find(rows, 2, 2)', 'find(rows, 2, 3)']], output: 'Grace 90' },
+        ...[[2, 2, 'found=1\nGrace 99'], [2, 1, 'found=1\nGrace 90'], [0, 2, 'found=0\nGrace 90']]
+          .map(([count, id, output]) => ({
+            edits: [['find(rows, 2, 2)', 'find(rows, ' + count + ', ' + id + ')'],
+              ['    printf', '    printf("found=%d\\n", found != NULL);\n    printf']],
+            output
+          }))
+      ]
+    },
+    models: {
+      2: [
+        [17, ['NUMBER', 'number = 7'], ''],
+        [18, ['NUMBER', 'number = 7'], 'number=7'],
+        [19, ['TEXT', 'Text pointer pending'], 'number=7'],
+        [20, ['TEXT', 'text points to Ada'], 'number=7'],
+        [21, ['TEXT', 'text points to Ada'], 'number=7\ntext=Ada']
+      ],
+      4: [
+        [11, ['Node 1', '', '1 and 2'], ''],
+        [12, ['Node 1', '', '1 and 2'], 'sum=3'],
+        [14, ['Node 1', 'Node 2', '1 and 2'], 'sum=3'],
+        [15, ['', 'Node 2', '2'], 'sum=3'],
+        [16, ['Node 2', 'Node 2', '2'], 'sum=3'],
+        [14, ['Node 2', 'NULL', '2'], 'sum=3'],
+        [15, ['', 'NULL', ''], 'sum=3'],
+        [16, ['NULL', 'NULL', ''], 'sum=3']
+      ]
+    },
+    tables: { 1: ['row', 'copy'] },
+    afterPredictionFigures: { 3: 'padding', 5: 'model-structured-data-5' }
   }
 };
 
@@ -503,6 +568,14 @@ async function verifyChapter(browser, url, chapter, cases) {
         const lesson = LESSONS.find(item => item.id === key);
         return { code: lesson.solution, cases: lesson.tests.length };
       }, id);
+      if (id === 'records') {
+        await editor.fill(edited(reference.code, [['return UPDATED;', "rows[(i + 1) % count].name[0] = '?';\n            return UPDATED;"]]));
+        await run('unexpected row change');
+        await editor.fill(edited(reference.code, [['    if (!name', "    rows[0].name[0] = '?';\n    if (!name"]]));
+        await page.locator('[data-console="input"]').click();
+        await page.locator('#stdin').fill('2\n\n');
+        await run('unexpected row change');
+      }
       await editor.fill(reference.code);
       await page.locator('#check-button').click();
       await page.waitForFunction(() => document.querySelector('#engine-status').textContent === 'Practice checks finished');

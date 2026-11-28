@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1045130,
-  "sha256": "57577e0527f54d76c9c807963905b7e90e559c83c7287ed900087e9619b0d700",
+  "bytes": 1046713,
+  "sha256": "cb297bdef43d0903457c901f619237f3be806e5c12dc994803374400fbe92ccd",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 51335,
-      "sha256": "c57eae2eb2247fb24a560914f51b23e802213f83d22b1013a9574516e7e7620e"
+      "bytes": 52997,
+      "sha256": "4eacfae721e05c771b53e9076bda1e5b10856cea61c6e31e439c6f1dc935e4c7"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -901,8 +901,8 @@
     },
     {
       "path": "native/chapters/structured-data/README.md",
-      "bytes": 18869,
-      "sha256": "c53ca60833c2a322ad4a382538d3ff3ffd0f57cacb3d25f84dc5b3f74a39855e"
+      "bytes": 22563,
+      "sha256": "4a6f6419e5ee56933631542175cd66c93e8c054b1e191ea41057c1fc1e2be7de"
     },
     {
       "path": "native/chapters/tables/README.md",
@@ -2681,8 +2681,8 @@
     },
     {
       "path": "native/exercises/records.c",
-      "bytes": 1296,
-      "sha256": "dca44b0a7f2ea13a4aac6a9b0c78d879aee17be2fa5038a64328e5f2661ef96d"
+      "bytes": 2062,
+      "sha256": "66513de4e41ffbd2045b6e70c57f9c4725cce5fbb46a2eb8127401d945c7fd07"
     },
     {
       "path": "native/exercises/rows.c",

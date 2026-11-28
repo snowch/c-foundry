@@ -541,7 +541,7 @@ window.PART_TWO = {
     "practiceIntro": "Allocate and release an array in the square-number exercise. Then practise growing an integer buffer while keeping length and capacity separate."
   },
   "structured-data": {
-    "intro": "Represent related values and relationships with structs, enums, and tagged unions. Separate logical records from their layout, and document borrowed pointers into collections.",
+    "intro": "Group related values into records and connect records with pointers. Inspect a struct’s layout, then find and update records in a collection. This chapter builds on arrays, pointers and ownership.",
     "outcomes": [
       "Choose fields, tags, and ownership rules for records.",
       "Inspect padding without treating memory layout as a file format.",
@@ -551,11 +551,11 @@ window.PART_TWO = {
     "topics": {
       "1": {
         "intro": "A struct groups fields into one object with a defined type. Each field has a name and type, so a record can express more meaning than parallel arrays with matching indexes.",
-        "explanation": "Use the dot operator on a struct object and the arrow operator on a pointer to one. A designated initializer names the fields being initialized; omitted fields receive zero initialization in this aggregate initializer. Assignment between compatible structs copies their members, including embedded arrays. That copy is not a deep copy of separately allocated objects reached through pointer members.",
+        "explanation": "<code>struct Row</code> defines the integer id and the character array name. These named parts are members. Use a dot to access row.id or row.name. A designated initializer selects a member by name, as in <code>.id = 1</code>. Unspecified members receive the initialization used for static storage, such as zero for an omitted int. Assigning one Row to another copies its member values, including the elements of its embedded array.",
         "code": "#include <stdio.h>\n\nstruct Row { int id; char name[32]; };\n\nint main(void) {\n    struct Row row = {.id = 1, .name = \"Ada\"};\n    struct Row copy = row;\n    copy.id = 2;\n    printf(\"%d | %s\\n%d | %s\\n\", row.id, row.name, copy.id, copy.name);\n    return 0;\n}\n",
         "expected": "1 | Ada\n2 | Ada",
-        "walkthrough": "row and copy have distinct embedded name arrays. Updating copy.id leaves row.id unchanged. No heap storage is involved, so neither object needs free. If name were a char * instead, struct assignment would copy that pointer value rather than allocate another string.",
-        "pitfall": "Do not assume that copying a struct containing owning pointers creates independent ownership. You need an explicit clone or transfer policy for those members.",
+        "walkthrough": "row starts with id 1 and the string Ada. The initialization of copy makes another row object with its own name array. Assigning 2 to copy.id leaves row.id at 1. The two local objects remain alive through the printf.",
+        "pitfall": "An embedded array is part of the struct. If a struct has a pointer member, a struct assignment copies the address and both pointers can reach the same object. To make an independent copy of dynamically allocated data, copy the bytes into a separate allocation and document who frees it.",
         "question": "Does struct assignment automatically duplicate a heap string reached by a pointer member?",
         "choices": [
           "Yes",
@@ -563,17 +563,39 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "Pointer members are copied as values; the pointed-to allocation is not duplicated.",
-        "tryit": "In main.c, insert copy.name[0] = 'E'; after copy.id = 2;. Choose Run code and compare the two rows. Did editing the copied array also edit row.name?",
+        "tryit": "In main.c, add copy.name[0] = 'E'; after copy.id = 2;. Predict both lines, then choose Run code. Compare the IDs and names in Console and explain which object each assignment changes.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "After the edit to copy.name, what ID and name will each row print?",
+        "exampleTable": {
+          "caption": "The two row objects after changing copy.id",
+          "headings": [
+            "Object",
+            "id",
+            "Beginning of its name array"
+          ],
+          "rows": [
+            [
+              "row",
+              "1",
+              "A, d, a, \\0"
+            ],
+            [
+              "copy",
+              "2",
+              "A, d, a, \\0"
+            ]
+          ]
+        },
+        "extension": "Keep the first edit and add row.name[1] = 'l'; after it. Predict both lines and run. Identify which array each assignment reaches."
       },
       "2": {
-        "intro": "An enum gives meaningful names to integer choices. A union stores alternatives in overlapping storage. A tagged union combines them so the program knows which alternative it may interpret.",
-        "explanation": "Maintain a rule, called an invariant, connecting the tag to the union member you most recently established. A switch on the tag selects the appropriate interpretation. typedef can give the whole record a concise type name, but it does not create lifetime management. In this example, the text member borrows a string literal whose lifetime covers the program; an owned heap string would need a different cleanup rule.",
+        "intro": "An enum names a set of integer choices. A union lets several member types use overlapping storage. A tagged union pairs that storage with a tag field that tells the program which member holds the intended value.",
+        "explanation": "Kind names NUMBER and TEXT. <code>typedef</code> gives the struct the name Value. It holds a Kind tag and a union named data. NUMBER goes with data.number. TEXT goes with data.text pointing to a valid string. This rule is an invariant because it must hold whenever show reads the two fields. The text literal lives for the whole program.",
         "code": "#include <stdio.h>\n\ntypedef enum { NUMBER, TEXT } Kind;\ntypedef struct {\n    Kind kind;\n    union { int number; const char *text; } data;\n} Value;\n\nvoid show(Value value) {\n    switch (value.kind) {\n        case NUMBER: printf(\"number=%d\\n\", value.data.number); break;\n        case TEXT: printf(\"text=%s\\n\", value.data.text); break;\n    }\n}\n\nint main(void) {\n    Value value = {.kind = NUMBER, .data.number = 7};\n    show(value);\n    value.kind = TEXT;\n    value.data.text = \"Ada\";\n    show(value);\n    return 0;\n}\n",
         "expected": "number=7\ntext=Ada",
-        "walkthrough": "The first value establishes the number alternative. Before the second call, both tag and text member are updated. show therefore follows the matching branch each time. The union reuses storage; it is not a record holding both independent payloads simultaneously.",
-        "pitfall": "Reading another union member to guess a different representation is not a portable serialization strategy. Keep the tag and payload consistent instead.",
+        "walkthrough": "The first initializer sets the tag to NUMBER and stores 7. show gets a copy of the Value and selects the NUMBER case. The next two assignments prepare a matching TEXT tag and text pointer before the second call. show copies the pointer value when copying the struct. The string literal itself stays in its original storage.",
+        "pitfall": "Assigning kind changes just the tag. Prepare the matching payload before passing the Value to show. The example’s contract admits the two named kinds. A parser accepting other values needs to reject them before treating data as a payload.",
         "question": "Which field tells show whether to read value.data.number or value.data.text?",
         "choices": [
           "The tag",
@@ -581,17 +603,79 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "The program’s invariant associates each Kind value with an established payload member.",
-        "tryit": "In main.c, change value.data.text = \"Ada\"; to value.data.text = \"Grace\"; after assigning the TEXT tag. Choose Run code. Which of number= and text= changes, and which tag tells show how to read each value?",
+        "tryit": "In main.c, change value.data.text = \"Ada\"; to value.data.text = \"Grace\";. Predict the two Console lines and run. Match each line with its tag.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which case of show handles each call after changing the text literal?",
+        "extension": "After the second show(value);, add value.kind = NUMBER; value.data.number = 9; show(value);. Predict all three lines and run. Explain why changing both fields matters.",
+        "sourceTrace": {
+          "title": "Follow the tag and overlapping payload",
+          "scope": "These steps show the original calls. Choose Run code to test an edited program.",
+          "stateLabels": [
+            "kind",
+            "Payload for this tag"
+          ],
+          "steps": [
+            {
+              "line": 17,
+              "what": "Initialize the NUMBER alternative.",
+              "why": "The tag and stored integer agree.",
+              "output": "",
+              "values": [
+                "NUMBER",
+                "number = 7"
+              ]
+            },
+            {
+              "line": 18,
+              "what": "Call show with a copy.",
+              "why": "The switch selects the NUMBER case and prints the int.",
+              "output": "number=7",
+              "values": [
+                "NUMBER",
+                "number = 7"
+              ]
+            },
+            {
+              "line": 19,
+              "what": "Change kind to TEXT.",
+              "why": "The tag now expects a text pointer. The corresponding payload is still being prepared.",
+              "output": "number=7",
+              "values": [
+                "TEXT",
+                "Text pointer pending"
+              ]
+            },
+            {
+              "line": 20,
+              "what": "Store the address of Ada in data.text.",
+              "why": "The payload now agrees with the TEXT tag.",
+              "output": "number=7",
+              "values": [
+                "TEXT",
+                "text points to Ada"
+              ]
+            },
+            {
+              "line": 21,
+              "what": "Call show again.",
+              "why": "The TEXT case uses the stored pointer to print the string.",
+              "output": "number=7\ntext=Ada",
+              "values": [
+                "TEXT",
+                "text points to Ada"
+              ]
+            }
+          ]
+        }
       },
       "3": {
-        "intro": "A struct’s size may include padding between members and at its end. Its layout meets alignment requirements, but a particular arrangement is not a portable file format.",
-        "explanation": "sizeof reports the storage required for an object of that type, including padding. offsetof from stddef.h reports a member’s byte offset, and _Alignof reports a type’s alignment requirement in C11 and later. Use these for inspection or deliberate low-level interfaces, not to hardcode one machine’s layout into a persistent format. A file format should specify byte order and field widths independently.",
+        "intro": "A struct can contain unused bytes between members or after the last member. These bytes are padding. Alignment constrains where an object may start. The compiler chooses a valid layout for its target.",
+        "explanation": "<code>sizeof(Row)</code> counts every byte of the struct, including padding. <code>offsetof(Row, count)</code> from stddef.h gives the count member’s byte offset from the start. <code>_Alignof(int)</code> gives the alignment requirement of int. Inspect these quantities on the active target before drawing a byte layout. A file format specifies its field widths and byte order separately.",
         "code": "#include <stdio.h>\n#include <stddef.h>\n\ntypedef struct { char flag; int count; } Row;\n\nint main(void) {\n    printf(\"fields fit=%d\\n\", sizeof(Row) >= sizeof(char) + sizeof(int));\n    printf(\"count aligned=%d\\n\", offsetof(Row, count) % _Alignof(int) == 0);\n    return 0;\n}\n",
         "expected": "fields fit=1\ncount aligned=1",
-        "walkthrough": "The checks describe properties instead of assuming a particular number of padding bytes. On the course toolchains, the int member is placed at a suitably aligned offset. You can additionally print sizeof(Row) and offsetof(Row, count) to inspect a concrete platform, while remembering those numeric results are not universal C guarantees.",
-        "pitfall": "memcmp over an entire struct can compare padding rather than just logical field values. Likewise, fwrite(&row, sizeof row, 1, file) exposes layout and representation assumptions.",
+        "walkthrough": "The first output field checks that the complete struct has storage for both member sizes. The second checks one alignment property: whether the count offset is a multiple of int alignment. Both print 1. Add a printf to see the measured byte sizes and offsets.",
+        "pitfall": "Compare member values explicitly for equality. memcmp compares whole bytes, including padding that may differ. Writing a raw struct with fwrite also writes its target-specific representation. The files chapter shows how to encode chosen bytes.",
         "question": "Does sizeof(Row) necessarily equal the sum of its field sizes?",
         "choices": [
           "Yes",
@@ -599,17 +683,19 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "Padding can make the complete object larger.",
-        "tryit": "In main.c, add printf(\"size=%zu offset=%zu alignment=%zu\\n\", sizeof(Row), offsetof(Row, count), _Alignof(int)); before return. Run code, then swap the two field declarations in Row and run again. Which size and position values change on this browser target?",
+        "tryit": "Before return 0; add printf(\"size=%zu offset=%zu alignment=%zu\\n\", sizeof(Row), offsetof(Row, count), _Alignof(int));. Run and record all three quantities. Then change the declaration to typedef struct { int count; char flag; } Row; and run again. Compare size and offset. If size stays the same, locate the padding in each layout.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "If count moves to the front, must sizeof(Row) also change?",
+        "extension": "Keep the added printf. Compare typedef struct { char flag; int count; char state; } Row; with typedef struct { int count; char flag; char state; } Row;. Predict where each layout can place padding. Run both declarations and check the two measured sizes."
       },
       "4": {
         "intro": "A struct can contain a pointer to another object of the same type. This lets objects represent relationships, but each relationship needs a clear ownership and lifetime policy.",
-        "explanation": "A self-referential type uses a pointer because an object cannot contain an infinitely nested instance of itself by value. Here, a two-node chain owns both allocations. During cleanup, save the next pointer before freeing the current node. A pointer borrowed from a node is not usable after that node is released. Later data-structure chapters develop insertion and deletion algorithms on this foundation.",
+        "explanation": "A Node contains a value and a pointer named next. A pointer fits even while the Node type is being defined. The arrow operator reads or writes a member through a pointer: first->value means (*first).value. The expression <code>(Node){.value = 1, .next = second}</code> builds a struct value to assign to the allocated object. A NULL next marks the end of the chain.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node { int value; struct Node *next; } Node;\n\nint main(void) {\n    Node *first = malloc(sizeof *first);\n    Node *second = malloc(sizeof *second);\n    if (!first || !second) { free(first); free(second); return 1; }\n    *first = (Node){.value = 1, .next = second};\n    *second = (Node){.value = 2, .next = NULL};\n    printf(\"sum=%d\\n\", first->value + first->next->value);\n    while (first) {\n        Node *next = first->next;\n        free(first);\n        first = next;\n    }\n    return 0;\n}\n",
         "expected": "sum=3",
-        "walkthrough": "The arrows follow pointers to live Node objects. The cleanup loop remembers the successor while the current node is still alive, frees the current allocation, then advances using the saved pointer. The failure path also releases whichever allocation succeeded, since free(NULL) is permitted.",
-        "pitfall": "Reading first->next after free(first) is a use-after-free, even if the old bytes seem unchanged. Save what cleanup needs before ending the object’s lifetime.",
+        "walkthrough": "first points to the node storing 1. Its next leads to the node storing 2. first->next->value follows that reference and reads 2. To release the nodes, the loop saves the current next pointer while the node is alive, frees the node, then continues at the saved next. If either allocation fails, the early branch calls free for each result. free(NULL) has no effect.",
+        "pitfall": "Reads from a node after free have undefined behavior. Save the successor while the node is live. Copying a Node by value copies the next pointer and gives another way to reach the same successor.",
         "question": "When must the loop read the next pointer?",
         "choices": [
           "Before freeing the current node",
@@ -617,17 +703,118 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "Accessing a member requires the current node to still be alive.",
-        "tryit": "In main.c, change the second node’s .value from 2 to 20. Choose Run code and read sum=. Which dereference follows first->next, and where does the cleanup loop free that allocation?",
+        "tryit": "In main.c, set .value = 20 in the second node initializer. Predict sum=, then run and check Console. Follow first->next->value to the changed field, then trace the two cleanup iterations.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What sum will the starter print, and which node will each cleanup iteration release?",
+        "extension": "Restore the starter. Set the second allocation’s initializer to NULL. Inside the early failure branch, add puts(\"allocation failed\"); before the calls to free. Change that branch to return 0 after cleanup so you can inspect the message. Run and identify which pointer still needs to be released.",
+        "sourceTrace": {
+          "title": "Follow the two cleanup iterations",
+          "scope": "The model follows the original successful run. The names node 1 and node 2 stand for allocations.",
+          "stateLabels": [
+            "Node reached by first",
+            "Saved successor",
+            "Live nodes"
+          ],
+          "steps": [
+            {
+              "line": 11,
+              "what": "Finish the two-node chain.",
+              "why": "first reaches node 1. Its next reaches node 2, whose next is NULL.",
+              "output": "",
+              "values": [
+                "Node 1",
+                "",
+                "1 and 2"
+              ]
+            },
+            {
+              "line": 12,
+              "what": "Read and print the sum.",
+              "why": "The two nodes are still live when main reads their values.",
+              "output": "sum=3",
+              "values": [
+                "Node 1",
+                "",
+                "1 and 2"
+              ]
+            },
+            {
+              "line": 14,
+              "what": "Save the address of node 2.",
+              "why": "Read the next member while node 1 exists.",
+              "output": "sum=3",
+              "values": [
+                "Node 1",
+                "Node 2",
+                "1 and 2"
+              ]
+            },
+            {
+              "line": 15,
+              "what": "Release node 1.",
+              "why": "The saved pointer still reaches the separate live node 2.",
+              "output": "sum=3",
+              "values": [
+                "",
+                "Node 2",
+                "2"
+              ]
+            },
+            {
+              "line": 16,
+              "what": "Advance to node 2.",
+              "why": "Assign the saved pointer to first for the next iteration.",
+              "output": "sum=3",
+              "values": [
+                "Node 2",
+                "Node 2",
+                "2"
+              ]
+            },
+            {
+              "line": 14,
+              "what": "Save node 2’s next value.",
+              "why": "NULL marks the end of the chain.",
+              "output": "sum=3",
+              "values": [
+                "Node 2",
+                "NULL",
+                "2"
+              ]
+            },
+            {
+              "line": 15,
+              "what": "Release node 2.",
+              "why": "Both allocations have been released.",
+              "output": "sum=3",
+              "values": [
+                "",
+                "NULL",
+                ""
+              ]
+            },
+            {
+              "line": 16,
+              "what": "Assign NULL to first.",
+              "why": "The loop test will stop before another member access.",
+              "output": "sum=3",
+              "values": [
+                "NULL",
+                "NULL",
+                ""
+              ]
+            }
+          ]
+        }
       },
       "5": {
-        "intro": "A collection interface should make lookup success, failure, and mutation explicit. Returning a borrowed pointer can be convenient while the collection remains in place and alive.",
-        "explanation": "The helper searches only the supplied count of initialized rows and returns either a row address or NULL. Its caller checks the result before modifying a field. The embedded name storage remains owned by each row. If the table were dynamically resized, a previously returned row pointer could become invalid; a larger interface must document that invalidation rule.",
+        "intro": "Find a row by ID and update its score when the row exists. The helper returns a borrowed pointer into the existing collection.",
+        "explanation": "<code>find</code> checks count initialized rows in order. It returns the address of the first match, or NULL if every ID differs. The caller checks the result before assigning through it. The returned pointer is valid while that row remains alive at that location. Resizing the underlying array can end the old storage’s lifetime. Moving rows within it can change which logical row occupies a location.",
         "code": "#include <stdio.h>\n\ntypedef struct { int id; char name[32]; int score; } Row;\n\nRow *find(Row *rows, size_t count, int id) {\n    for (size_t i = 0; i < count; i++) {\n        if (rows[i].id == id) return &rows[i];\n    }\n    return NULL;\n}\n\nint main(void) {\n    Row rows[] = {{1, \"Ada\", 80}, {2, \"Grace\", 90}};\n    Row *found = find(rows, 2, 2);\n    if (found) found->score = 99;\n    printf(\"%s %d\\n\", rows[1].name, rows[1].score);\n    return 0;\n}\n",
         "expected": "Grace 99",
-        "walkthrough": "The returned address reaches the second element. Updating found->score therefore updates rows[1]. The pointer is borrowed, so the caller does not free it. With an unknown ID, find returns NULL and the conditional prevents a dereference.",
-        "pitfall": "Passing capacity instead of initialized count could expose uninitialized rows. Also, a successful lookup does not justify keeping its pointer past the collection’s lifetime or a relocation.",
+        "walkthrough": "ID 2 belongs to Grace at index 1. find returns that row’s address. The assignment through found changes the score at rows[1] to 99. The returned pointer borrows the existing array member, so responsibility for storage stays with the caller. With a missing ID, the conditional skips the write.",
+        "pitfall": "Give the helper a count within the number of initialized rows in the array. Keep its borrowed result only while the row locations are stable. State which operations can move or release rows.",
         "question": "When find returns a pointer into the caller’s automatic rows array, should the caller free that pointer?",
         "choices": [
           "Yes",
@@ -635,11 +822,14 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "It designates an element inside an existing array, not an independently owned allocation.",
-        "tryit": "In main.c, change find(rows, 2, 2) to find(rows, 2, 3). Choose Run code and read Grace’s score. Why is the original score still present when find returns NULL?",
+        "tryit": "In main.c, change find(rows, 2, 2) to find(rows, 2, 3). Predict the name and score that Console will show. Run and use the return value of find to explain whether the write runs.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What score will Grace keep if the lookup requests an absent ID?",
+        "extension": "Add printf(\"found=%d\\n\", found != NULL); before the final printf. Compare find(rows, 2, 2), find(rows, 2, 1), and find(rows, 0, 2). Predict both fields and explain why the zero-count call checks no row."
       }
-    }
+    },
+    "practiceIntro": "Use the readings to update a bounded name in a record. Check that an absent ID or invalid name leaves the collection intact."
   },
   "larger-programs": {
     "intro": "Build real module boundaries. Compile source files separately, control linkage, and define callback, ownership, and failure contracts that callers can use correctly.",
