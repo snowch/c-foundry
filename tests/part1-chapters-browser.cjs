@@ -319,9 +319,26 @@ async function verifyModel(page, chapter, topic, expected, starter) {
   const trace = page.locator('.source-trace');
   const next = trace.getByRole('button', { name: 'Next step' });
   const previous = trace.getByRole('button', { name: 'Previous step' });
+  const source = trace.getByRole('list', { name: 'Original main.c' });
   const lines = starter.trimEnd().split('\n');
-  assert.deepEqual(await trace.locator('.source-trace-code code').allTextContents(), lines.map(line => line || ' '));
+  assert.deepEqual(await source.locator('code').allTextContents(), lines.map(line => line || ' '));
+  assert.equal(await source.getAttribute('tabindex'), '0');
   assert.equal(await previous.getAttribute('aria-disabled'), 'true');
+  async function checkVisibility(withControls = false) {
+    const { lineInsideSource, lineAndControlsVisible } = await trace.evaluate(host => {
+      const panel = host.querySelector('.source-trace-code');
+      const top = panel.getBoundingClientRect().top + panel.clientTop;
+      const line = panel.querySelector('[aria-current="step"]').getBoundingClientRect();
+      const controls = host.querySelector('.source-trace-controls').getBoundingClientRect();
+      return {
+        lineInsideSource: line.top >= top - 1 && line.bottom <= top + panel.clientHeight + 1,
+        lineAndControlsVisible: line.top >= 0 && line.bottom <= innerHeight &&
+          controls.top >= 0 && controls.bottom <= innerHeight
+      };
+    });
+    assert.ok(lineInsideSource, 'The selected line should be visible inside the source scroll panel');
+    if (withControls) assert.ok(lineAndControlsVisible, 'The selected line and step controls should share the viewport');
+  }
   let pointerBoxes;
   async function checkStep([line, values, output, linked]) {
     assert.match(await trace.locator('.source-step-position').textContent(), new RegExp('line ' + line + '$'));
@@ -337,18 +354,31 @@ async function verifyModel(page, chapter, topic, expected, starter) {
     }
   }
   await checkStep(expected[0]);
+  await checkVisibility();
+  await next.evaluate(button => button.scrollIntoView({ block: 'center' }));
+  const pagePosition = await page.evaluate(() => scrollY);
   for (let i = 1; i < expected.length; i++) {
     await next.focus();
     await page.keyboard.press('Enter');
     await checkStep(expected[i]);
+    await checkVisibility(true);
+    assert.equal(await page.evaluate(() => scrollY), pagePosition);
+    assert.ok(await next.evaluate(button => button === document.activeElement));
   }
   assert.equal(await next.getAttribute('aria-disabled'), 'true');
   await previous.tap();
   await checkStep(expected.at(-2));
-  for (const width of [320, 768]) {
+  for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
+      await next.evaluate(button => button.scrollIntoView({ block: 'center' }));
+      const before = await page.evaluate(() => scrollY);
+      await next.tap();
+      await checkVisibility(true);
+      await previous.tap();
+      await checkVisibility(true);
+      assert.equal(await page.evaluate(() => scrollY), before);
       assert.ok(await trace.evaluate(element => element.clientWidth >= element.scrollWidth));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.ok(await trace.locator('.source-trace-code').evaluate(list => {

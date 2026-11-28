@@ -103,6 +103,7 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .source-trace{min-inline-size:0}
 #preview-content .source-trace-code{
   margin-block:12px;padding:8px;padding-inline-start:max(3.4rem,6ch);border:1px solid var(--line);
+  max-block-size:min(38vh,17rem);overflow:auto;overscroll-behavior-block:contain;
   border-radius:6px;background:var(--panel);font:16px/1.6 var(--mono)
 }
 .source-trace-code li{min-block-size:1.6em;padding-inline:6px}

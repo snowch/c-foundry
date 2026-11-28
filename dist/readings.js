@@ -83,7 +83,7 @@
     return `<section class="source-trace" aria-labelledby="source-trace-title" data-trace-step="0">
       <h3 id="source-trace-title">${escape(trace.title)}</h3>
       <p>${escape(trace.scope)}</p>
-      <ol class="source-trace-code" role="list" aria-label="Original main.c">${lines}</ol>
+      <ol class="source-trace-code" role="list" aria-label="Original main.c" tabindex="0">${lines}</ol>
       <div class="source-trace-controls" role="group" aria-label="Source steps">
         <button type="button" data-trace-move="-1" aria-disabled="true">Previous step</button>
         <button type="button" data-trace-move="1" aria-disabled="false">Next step</button>
@@ -91,6 +91,18 @@
       <div class="source-trace-state" aria-live="polite" aria-atomic="true">${traceState(trace, 0)}</div>
     </section>`;
   }
+  function revealTraceLine(source) {
+    const line = source.querySelector('[aria-current="step"]').getBoundingClientRect();
+    const top = source.getBoundingClientRect().top + source.clientTop;
+    const height = source.clientHeight;
+    if (line.top < top || line.bottom > top + height) {
+      source.scrollTop += line.top - top - Math.max(0, (height - line.height) / 2);
+    }
+  }
+  window.addEventListener?.('c-foundry:route', () => {
+    const source = document.querySelector('.source-trace-code');
+    if (source) revealTraceLine(source);
+  });
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-trace-move]');
     if (!button || button.getAttribute('aria-disabled') === 'true') return;
@@ -99,8 +111,10 @@
     const trace = content[editor.dataset.chapter].topics[editor.dataset.topic].sourceTrace;
     const index = Number(host.dataset.traceStep) + Number(button.dataset.traceMove);
     host.dataset.traceStep = index;
-    host.querySelector('[aria-current="step"]').removeAttribute('aria-current');
-    host.querySelectorAll('.source-trace-code li')[trace.steps[index].line - 1].setAttribute('aria-current', 'step');
+    const source = host.querySelector('.source-trace-code');
+    source.querySelector('[aria-current="step"]').removeAttribute('aria-current');
+    source.children[trace.steps[index].line - 1].setAttribute('aria-current', 'step');
+    revealTraceLine(source);
     host.querySelector('[data-trace-move="-1"]').setAttribute('aria-disabled', String(index === 0));
     host.querySelector('[data-trace-move="1"]').setAttribute('aria-disabled', String(index === trace.steps.length - 1));
     host.querySelector('.source-trace-state').innerHTML = traceState(trace, index);
