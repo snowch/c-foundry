@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/* The caller supplies a live array and values whose sum fits in int. */
+/* The caller supplies a live array and values whose running totals fit in int. */
 int sum_values(const int *values, size_t count) {
     int total = 0;
     for (size_t i = 1; i < count; ++i) {

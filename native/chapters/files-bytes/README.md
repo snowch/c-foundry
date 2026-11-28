@@ -2,7 +2,7 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Move from in-memory objects to explicitly encoded bytes. Check stream operations, investigate invariants with native tools, and finish with a documented record format.
+Read and write C streams, work with bits, and encode records as specified bytes. Build on arrays, unsigned values, ownership, structs and multiple source files. Browser Linux runs the file project and the optional GDB investigation. Export a work archive to keep files from the guest.
 
 ## Outcomes
 
@@ -12,9 +12,9 @@ Move from in-memory objects to explicitly encoded bytes. Check stream operations
 
 ## 10.1 Text and binary file I/O
 
-A FILE stream combines an underlying resource with buffering and state. Opening a stream creates a cleanup obligation even when a later operation fails.
+A C stream is an interface for reading or writing a sequence of data. A buffer holds bytes temporarily. A FILE * identifies an open stream and lets the program use its buffer and position.
 
-Check open, read, write, positioning, and close results according to their contracts. Text and binary modes can differ across platforms; use rb and wb for a binary format. This temporary update stream demonstrates writing and then repositioning before reading. Reaching EOF and encountering an I/O error are different conditions; use feof and ferror to distinguish them when a read stops.
+`tmpfile` opens a temporary binary stream for writing and reading. Check the returned pointer before using it. fputs writes a string. fflush sends buffered output to the host environment. fseek moves the position to the start and fgets reads the line. After a read stops, feof and ferror tell you whether the end-of-file or error indicator is set.
 
 ### main.c
 
@@ -40,7 +40,7 @@ Output:
 Ada
 ```
 
-tmpfile creates a temporary binary update stream. The program checks the write, flushes buffered data, seeks back to the start, and reads the line. fclose releases the stream and removes its temporary file. Every path after a successful open attempts to close it.
+If tmpfile fails, main returns 1. After a successful open, the checks stop at the first failed write, flush or seek and try to close the stream before returning failure. On success, fgets reads Ada and the newline. printf displays the line. The final fclose releases the stream, and the program checks the close result.
 
 ### The stream position moves before the read
 
@@ -50,7 +50,7 @@ Why does fseek(file,0,SEEK_SET) come before fgets? Write Ada\n. The update strea
 
 This is the supplied temporary update stream. It does not assert that text-stream positions are portable byte counts or that every platform stores a newline as one byte. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** Successful fprintf or fwrite can mean bytes reached a library buffer, not that they are durable on storage. Durability needs platform-specific guarantees discussed with the database log.
+**Watch for:** Arrange a close on every path after a successful open. Output can reach the host without being durable after a crash. For a specified byte format, open named files in binary mode using rb or wb.
 
 **Check:** Does a buffered successful write alone prove crash durability?
 
@@ -63,7 +63,9 @@ No. Buffering and persistence are different stages; even flush is not a universa
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/files-bytes-1/main.c, add another fgets after printf and print whether it returned NULL alongside feof(file) and ferror(file). Repeat the terminal run. What separates an exhausted file from a read error?
+**Try:** Edit the example in Browser Linux.  In the Browser Linux source editor, select native/examples/files-bytes-1/main.c. After printf("%s", line); insert int no_more = fgets(line, sizeof line, file) == NULL; and printf("no_more=%d eof=%d error=%d\n", no_more, feof(file) != 0, ferror(file) != 0);. Predict the three fields, then choose Run edited source in Linux. Identify the clean end-of-file indicator in the terminal.
+
+**Extend the example:** Restore the original. Change FILE *file = tmpfile(); to FILE *file = NULL; and replace if (!file) return 1; with if (!file) { puts("open failed"); return 0; }. Run the edited program. The assigned NULL is a controlled test of the open-failure branch.
 
 ### References and help
 
@@ -71,7 +73,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 
 - [Read fread(3)](../../manuals/fread.3.txt) (included) — Check the difference between bytes and complete elements, and detect short reads.
 - [Read stdio(3)](../../manuals/stdio.3.txt) (included) — stdio - standard input/output library functions
-- [Read ferror(3)](../../manuals/ferror.3.txt) (included) — Distinguish a stream error from ordinary end-of-file.
+- [Read fgets(3)](../../manuals/fgets.3.txt) (included) — Check the buffer-size argument, newline retention, terminator, and failure result.
 
 **Optional further reading (internet required):**
 
@@ -95,11 +97,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 10.2 Fixed-width integers, bitwise operations, and masks
 
-Bitwise operators manipulate the representation of unsigned values. Use them to define flags and packed fields deliberately, with shifts constrained to the type’s width.
+Use an unsigned integer to store several on/off flags. A mask selects the bits to change or test. Bit zero is the least significant bit.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-OR sets mask bits, AND selects them, XOR toggles them, and complement inverts them. Fixed-width uint32_t is available on our target platforms; its existence is a format requirement, not a promise for every imaginable C implementation. Use a suitably typed unsigned left operand for shifts and keep the shift count below the width. inttypes.h supplies portable printf format macros for fixed-width types.
+`UINT32_C(1) << 2` forms a mask with bit 2 set. flags |= mask sets that bit and flags & mask tests it. flags &= ~mask clears selected bits because ~ inverts the mask. flags ^= mask toggles selected bits. These edits use a 32-bit mask on the course targets. A shift count must be within the width of the promoted left operand. PRIx32 supplies the format for printing a uint32_t in hexadecimal.
 
 ### main.c
 
@@ -120,13 +122,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What happens to each output field if you remove the clear operation?
+
 Output:
 
 ```text
 hex=20 bit2=0 bit5=1
 ```
 
-The program first sets bits 2 and 5, then clears only bit 2 with an inverted mask. The remaining value is hexadecimal 20, meaning bit 5 is set. The two comparisons turn selected bit fields into ordinary truth values for printing.
+flags begins at zero. Setting bits 2 and 5 gives 0x24, or decimal 36. Clearing bit 2 leaves 0x20, or decimal 32. The final comparisons print bit2=0 and bit5=1.
 
 ### Clearing one flag preserves the other
 
@@ -145,18 +149,19 @@ Bit 5 stays set; only bit 2 is cleared. The upper 24 bits stay zero. These are b
 
 <details><summary>Answer</summary>
 
-flags &= ~mask. The AND limits the change to bits selected by the inverted mask.
+flags &= ~mask. The inverted mask puts a zero at each selected bit. AND clears those bits and preserves each bit where the inverted mask has a one.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/2). In main.c, remove the line that clears bit 2 and choose Run code. Compare hex=, bit2=, and bit5=. Which field confirms that clearing one bit in the starter preserves the other?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/2). Remove only flags &= ~(UINT32_C(1) << 2);. Predict hex=, bit2= and bit5=, then choose Run code. Explain which mask operation would change the differing bit.
+
+**Extend the example:** Restore the starter. Immediately before printf, add flags ^= UINT32_C(1) << 5;. Predict the three fields, run, and explain what toggling does to a flag that is already set.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - [Read stdio(3)](../../manuals/stdio.3.txt) (included) — stdio - standard input/output library functions
-- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: fixed-width integers (included in the explanation above) — Check when exact-width types exist and which format macros match them.
 
 **Optional further reading (internet required):**
@@ -174,19 +179,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 10.3 Endianness and explicit serialization
 
-Serialization defines a byte representation independently of an object’s in-memory layout. Pick a byte order and widths explicitly, and make the decoder validate the format before constructing values.
+Serialization converts values into a specified sequence of bytes. Define each field’s width and byte order so another program can reconstruct the values.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-This format requires eight-bit bytes and a uint32_t. Encoding extracts the low-order byte first, defining little-endian order regardless of the host’s native order. Decoding casts each byte to uint32_t before shifting so the shift is performed in an appropriate unsigned type. A production decoder must also verify the available length before indexing its input.
-
-### A file format chooses its byte order
-
-The same unsigned value can be encoded independently of host layout.
-
-Encoding the value 513 as an unsigned four-byte little-endian field produces bytes 01, 02, 00, 00 in hexadecimal at offsets 0, 1, 2, and 3. The least significant byte is first. A decoder reconstructs 1 plus 2 times 256, giving 513; it does not copy a raw host struct.
-
-Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the complete row or file header.
+This program requires eight-bit bytes and uint32_t. Shifting by 0, 8, 16 and 24 bits brings each group of eight into the low positions. Converting to unsigned char keeps those low eight bits. The encoder stores the least significant byte first, giving little-endian order. The decoder shifts each byte back into place as uint32_t and combines the pieces with OR. With data from outside the program, first check that four input bytes are available.
 
 ### main.c
 
@@ -209,6 +206,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which byte will be stored at index 0 after changing the number to 0x00000102?
+
 Output:
 
 ```text
@@ -216,11 +215,19 @@ Output:
 round trip=1
 ```
 
-The hexadecimal value becomes four specified bytes, then the decoder reconstructs the original value from them. A machine with another host byte order would use the same extraction rules. There is no unaligned cast from a byte buffer to a uint32_t pointer.
+The number 0x12345678 has byte groups 12, 34, 56 and 78 from highest to lowest significance. The array stores 78, 56, 34 and 12 at offsets 0 through 3. These byte positions follow the encoding on any supported host byte order. The decoder reconstructs the original value.
+
+### Four ordered bytes encode one number
+
+Array indexes increase as the significance of these bytes decreases.
+
+The starter stores 0x12345678 in little-endian order. Index 0 contains 78 in hexadecimal. Index 1 contains 56, index 2 contains 34 and index 3 contains 12. The encoder selects those bytes by shifting right by 0, 8, 16 and 24 bits in turn.
+
+Each cell shows one hexadecimal byte of the starter’s encoded array.
 
 **Watch for:** Writing a raw struct bakes in padding and representation assumptions. Casting the input buffer to an integer pointer can also violate alignment or aliasing rules.
 
-**Check:** What establishes the file’s byte order here?
+**Check:** What determines the byte order in this encoded array?
 
 1. The explicit extraction and reconstruction rules
 2. The host’s native layout
@@ -231,7 +238,9 @@ The explicit extraction and reconstruction rules. The representation is specifie
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/3). In main.c, replace 0x12345678 with 0x00000102. Choose Run code and compare the four printed bytes and round trip=. Which byte appears first, and what does the check say about decoding?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/3). Change 0x12345678 to 0x00000102. Predict the four hexadecimal bytes and round trip=. Choose Run code and explain how the shift and conversion determine the first byte.
+
+**Extend the example:** Set value to UINT32_C(0x00001234). Initialize the array as unsigned char bytes[4] = {0x34, 0x12, 0, 0}; and remove the encoding loop. Change the output label round trip to fixture. Run the decoder on these known bytes and check fixture=1.
 
 ### References and help
 
@@ -255,11 +264,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 10.4 Undefined behavior, assertions, and debugging
 
-Undefined behavior is a broken language contract, not a particular error message. A program can appear to work while reading a dead object or crossing an array boundary.
+Undefined behavior means the C standard places no requirements on what happens for an invalid operation. Validate an index before an array access.
 
-Also editable and runnable inline in the browser course. This program runs with the browser’s fixed C17 toolchain. Use Browser Linux for compiler warnings and GCC/Clang comparisons; optional sanitizer tooling is described separately.
+Also editable and runnable inline in the browser course. This program runs in the inline C17 toolchain. Use the optional GDB lesson for step-by-step inspection in Browser Linux.
 
-Validate external inputs before use, and use assertions to document internal invariants while developing. A debugger can show values, call stacks, and control flow, but an observed run cannot turn an invalid operation into a guarantee. Build with debug information and warnings. Keep required behavior outside assert, because NDEBUG can remove assertions. The example’s caller explicitly validates the index before calling the helper.
+The helper at assumes values points to a live array of at least count elements and index is below count. The assertions document part of that contract. Defining NDEBUG can disable assertions, so main also checks index before calling at. That check represents the boundary where a program rejects an invalid input.
 
 ### main.c
 
@@ -282,13 +291,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which part of the program decides whether index 3 reaches the helper?
+
 Output:
 
 ```text
 12
 ```
 
-The runtime guard protects the external boundary, while the assertions express assumptions inside at. The program accesses a live array element. To investigate in Browser Linux, build with -g, set a breakpoint in at using GDB, and inspect values, count, and index before continuing.
+The starter sets index to 2. The guard accepts it, so the program reads values[2] and prints 12. With index 3, main returns 1 before at receives the call.
 
 **Watch for:** A dangling pointer is not safe because its address is non-null. Likewise, changing optimization settings may expose a bug, but does not make undefined behavior valid at another setting.
 
@@ -303,7 +314,9 @@ No. Assertions can disappear; external input still needs a runtime error-handlin
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/4). In main.c, change index from 2 to 1 and choose Run code. Compare Console with 12. Both indices are valid; which element does each access?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/4). Change size_t index = 2; to size_t index = 1;. Predict the value and choose Run code. Next set index to 3 and predict which guard runs. Inspect the run status and diagnostics, then restore index 2. Explain why the invalid index never reaches the array access.
+
+**Extend the example:** With index set to 3, replace the guard with if (index >= 3) { puts("index rejected"); return 0; }. Run again. The explicit message shows the branch taken, while the successful exit lets Console display it.
 
 ### References and help
 
@@ -328,9 +341,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Combine tests with compiler diagnostics, sanitizers, and portability checks. Each tool detects a different set of mistakes; none is a proof that a program is correct.
 
-Also editable and runnable inline in the browser course. This program runs with the browser’s fixed C17 toolchain. Use Browser Linux for compiler warnings and GCC/Clang comparisons; optional sanitizer tooling is described separately.
+Also editable and runnable inline in the browser course. The inline runner uses C17. Sanitizers are optional native tools with their own setup. The source also runs with GCC in Browser Linux.
 
-The copy helper requires valid nonoverlapping source and destination objects and a terminated source. It rejects text that cannot fit including the terminator. Test both the boundary that fits and the first value that does not. AddressSanitizer helps detect many invalid memory accesses, and UndefinedBehaviorSanitizer detects selected invalid operations. These are optional tools on separately configured builds. Neither is required to complete this browser lab.
+copy_checked receives valid separate source and destination storage. The source must be terminated, and the destination must have the stated capacity. The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator. Compiler diagnostics report selected issues when building. AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs.
 
 ### main.c
 
@@ -354,6 +367,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What is the smallest capacity that lets both calls succeed?
+
 Output:
 
 ```text
@@ -361,7 +376,7 @@ short=ok
 too-long=rejected
 ```
 
-Ada needs four characters including its terminator and fits; Grace does not, so the helper returns without copying it. Add independent capacity-boundary checks and compare GCC and Clang in Browser Linux. Sanitizer scope is covered in the optional tooling reading.
+Ada needs four bytes including the terminator and fits in small[4]. Grace needs six bytes. The second call returns false before it copies. The printed fields show return values. Test the stored string after rejection to check that it still contains the earlier value.
 
 **Watch for:** Sanitizers have coverage and platform limits. They do not generally prove ownership, absence of logical errors, or race freedom; concurrency needs additional tools and reasoning.
 
@@ -372,11 +387,13 @@ Ada needs four characters including its terminator and fits; Grace does not, so 
 
 <details><summary>Answer</summary>
 
-No. It checks the executed behavior for the classes of problems that sanitizer can detect.
+No. A clean run reports the absence of a detected problem on the executed paths. Test additional paths and compare their results with the contract.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/5). In main.c, change small[4] to small[6]. Choose Run code and compare short= and too-long=. How many bytes does Grace need including its terminator? Use Browser Linux to repeat the same boundary check with GCC; sanitizer tooling is optional further reading.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/5). Change small[4] to small[6]. Predict both status fields and choose Run code. Repeat with small[5]. Explain how the terminator determines which capacity is sufficient, then restore small[4].
+
+**Extend the example:** With small[4], change the first printf to bool short_ok = copy_checked(small, sizeof small, "Ada"); followed by printf("short=%s\n", short_ok ? "ok" : "rejected");. Add if (short_ok) printf("stored=%s\n", small); after the second printf. Predict whether the rejected copy changed the destination and check Console.
 
 ### References and help
 
@@ -404,9 +421,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A portable record format starts with a written specification and a decoder that rejects malformed input. An exact-size record is a useful first step before the database introduces pages and variable-length values.
 
-Also editable and runnable inline in the browser course. Files created by this example last for this run only. Use the command workspace or a native build to keep program files.
+Also editable and runnable inline in the browser course. This example uses an array of ten bytes. The native project also checks a temporary file. Use a work archive to preserve files you create in Browser Linux.
 
-Our ten-byte format is: bytes 0–1 ASCII C and F, byte 2 version 1, byte 3 reserved zero, bytes 4–7 a little-endian uint32_t ID, and bytes 8–9 a little-endian uint16_t score. The API requires non-null pointers to valid objects, and eight-bit bytes. The decoder checks the length before inspecting fields and commits its output only after validation. IDs and scores may span their entire unsigned type ranges.
+The record has ten bytes. Offsets 0 and 1 store ASCII C and F. Offset 2 stores version 1. Offset 3 is reserved and must be zero. Offsets 4 through 7 store a little-endian uint32_t ID. Offsets 8 and 9 store a little-endian uint16_t score. Use eight-bit bytes and live input and output objects. encode requires ten writable bytes. decode checks the length and header before reading the payload and assigns the output record only after those checks.
 
 ### main.c
 
@@ -449,6 +466,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What ten bytes would store ID 514 and score 95, and which byte controls version rejection?
+
 Output:
 
 ```text
@@ -456,7 +475,7 @@ id=513 score=90
 bad version=1
 ```
 
-The first round trip restores the two fields without copying struct padding. Changing the version byte makes decoding fail. The chapter project moves the encoder and decoder behind a header and tests exact bytes, truncation, unknown versions, and an actual temporary-file round trip.
+For ID 513 and score 90, the specified bytes are 43 46 01 00 01 02 00 00 5a 00. encode fills the array and decode reconstructs both fields. Changing byte 2 to 2 makes the version check reject the next decode. The second output line reports rejection. The binary-record project verifies independent byte fixtures and a temporary-file round trip.
 
 ### Each field has an explicit byte range
 
@@ -479,9 +498,9 @@ Encoder and decoder could share the same mistake. A fixed independently defined 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/6). In main.c, change Record original from {513, 90} to {514, 95}. Choose Run code and compare id=, score=, and bad version=. Which results depend on payload bytes and which depend on byte 2?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/6). Change Record original = {513, 90} to {514, 95}. Write down the ten expected hexadecimal bytes, then choose Run code. Compare the decoded id= and score= fields and the bad version= result.
 
-**Extend the example:** Use the native binary-record project linked from the chapter overview to implement the format and verify its test fixture byte by byte.
+**Extend the example:** After the bad version printf, repeat the id and score printf with the same restored record. Predict those two fields after rejection. Use the binary-record project to test the byte fixture independently of an encode-then-decode check.
 
 ### References and help
 
@@ -505,9 +524,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 10.7 Optional lab: Debugging C with GDB
 
-Investigate a reproducible logical bug using breakpoints, stepping, variables, call stacks, and a watchpoint. Read here; run the optional lab in Browser Linux.
+Investigate a program that runs but calculates a wrong total. GDB can stop the program and show the values that lead to the result. This investigation is optional and runs in Browser Linux.
 
-A useful debugging loop is: reproduce a failure, state the expected behavior, form one hypothesis, observe the running program, make a source fix, and add a regression test. GDB supplies observations; it does not decide whether the behavior meets your contract. This starter should sum 4, 8, and 12 to 24, but prints 20 without any deliberate invalid memory access. The lab builds with `-g -O0` so source locations and variables are easier to follow. This investigation is optional. Use the Continue to Part 3 link to proceed without running GDB.
+The program should sum 4, 8 and 12 to 24. The original prints 20. Its array accesses stay within bounds. Form a hypothesis about the missing contribution, then inspect the inputs and first loop iteration before changing the source. The lab builds with debug information so GDB can show the C variables and locations.
 
 ## Optional GDB lab: investigate, repair, verify (optional)
 
@@ -519,7 +538,7 @@ make debug-lab LAB=basics
 
 ### Reproduce and state a hypothesis
 
-The editable copy is native/debugging/basics/main.c. The check command initially fails; expected totals are 24, 7, 0, and -2. Write down which input you suspect is skipped.
+The editable copy is native/debugging/basics/main.c. The repair check initially fails three cases and passes the empty case. Calculate the ordinary total and form a hypothesis about the missing contribution.
 
 ```text
 make debug-lab LAB=basics
@@ -528,48 +547,46 @@ make debug-check LAB=basics
 
 ### Open real GDB
 
-Run this in the full Browser Linux terminal. GDB stops inside sum_values before the total initializer.
+Run this in the full Browser Linux terminal and wait for the (gdb) prompt. A breakpoint pauses at a chosen location. This command links the debug program for the guest and stops in sum_values before its total initializer.
 
 ```text
-make debug-gdb LAB=basics
+make debug-gdb LAB=basics GDB_STATIC=1
 ```
 
-### Observe the call and the first write
+### Inspect the inputs and call stack
 
-At the (gdb) prompt, run these one at a time. count is 3, the array is {4, 8, 12}, and the first change to total is 0 → 8 with i = 1. The software watchpoint works without hardware watchpoint slots.
+Enter one command at a time. list shows nearby source, info args shows the inputs, and backtrace shows the call chain. The @ in print *values@count is GDB syntax for viewing several elements. frame 1 selects the caller and frame 0 returns to the current function.
 
 ```text
 list
 info args
-print count
 print *values@count
 backtrace
-next
-print total
-set can-use-hw-watchpoints 0
-watch total
-step
-continue
-print i
+frame 1
+frame 0
 ```
 
-### Practice stepping and call frames
+### Pause at the first addition
 
-next steps over calls; step can enter them; Disable this session’s watchpoint 2 before using finish to run until the selected function returns. backtrace shows the call chain, and frame 1 selects the caller. Observe variables only while their scope exists. Quit GDB before rebuilding.
+Delete the first breakpoint. Set a temporary breakpoint at the addition and run the program again. GDB pauses before the first addition and removes the temporary breakpoint. Record the index, the current total and the value about to be added. Quit before rebuilding. The native guide includes single-step and watchpoint commands for local Linux or WSL.
 
 ```text
-disable 2
-finish
-backtrace
+delete breakpoints
+tbreak native/debugging/basics/main.c:10
+run
+print i
+print total
+print values[i]
 quit
 ```
 
 ### Repair the source and keep the regression
 
-Edit the starter and rebuild. All four cases must pass. Add another bounded case and record the symptom, hypothesis, observation, source fix, and test.
+After leaving GDB, edit the source and use the repair check. Then add const int extra[] = {-4, 4, 0}; alongside the other arrays. Add an else if branch matching argv[1] to "extra", and select extra and its element count as the negative case does. Rebuild with the same check command and run the executable with extra. Compare its total with your independent calculation.
 
 ```text
 make debug-check LAB=basics
+.build/debugging/basics/program extra
 ```
 
 <details><summary>Hint and separate reference</summary>
@@ -586,7 +603,7 @@ Compare the first visited index with the array’s first element. After trying, 
 #include <stdio.h>
 #include <string.h>
 
-/* The caller supplies a live array and values whose sum fits in int. */
+/* The caller supplies a live array and values whose running totals fit in int. */
 int sum_values(const int *values, size_t count) {
     int total = 0;
     for (size_t i = 1; i < count; ++i) {
@@ -622,9 +639,9 @@ Output:
 total=20
 ```
 
-The faulty starter begins at element 1 and produces 20. The original-output check confirms that reproduction. Use debug-check on the repaired student file to require 24 and exercise single, empty, and negative inputs.
+The original-output check reproduces total=20. The repair check expects total=24 and also tests a single value, an empty input and mixed signs. Compare your explanation with the separate reference after the investigation.
 
-**Watch for:** A watchpoint reports a value change; it does not prove that the right value was written. Changing a variable inside GDB repairs only the current execution. Save a source fix, rebuild, and rerun the independent checks. Run GDB in Browser Linux; the small C command workspace does not provide it.
+**Watch for:** A watchpoint pauses when its watched value changes. Use the program’s contract to decide whether that change was correct. A debugger edit applies to the running process. An enduring repair requires a source edit and rebuild.
 
 **Check:** You use GDB to set total to 24 and the output becomes correct. What still needs doing?
 
@@ -637,7 +654,7 @@ Fix the source, rebuild, and add a regression test. The debugger changed one liv
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  For the optional repair, edit native/debugging/basics/main.c as described in the GDB instructions. Run its four regression cases after the repair. The separate terminal command below reproduces the faulty starter output total=20.
+**Try:** Edit the example in Browser Linux.  For the optional repair, edit native/debugging/basics/main.c after the GDB investigation. Use the repair command to check all four cases. The original command runs the separate starter that reproduces total=20.
 
 ### References and help
 

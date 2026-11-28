@@ -13,6 +13,7 @@ parser.add_argument('action', choices=['build', 'gdb', 'check'])
 parser.add_argument('--lab', choices=['basics', 'tinydb'], required=True)
 parser.add_argument('--compiler', default='gcc')
 parser.add_argument('--reference', action='store_true')
+parser.add_argument('--static', action='store_true', help='statically link the GDB inferior in Browser Linux')
 parser.add_argument('--case', choices=['update', 'delete'], default='update')
 args = parser.parse_args()
 folder = ROOT / 'native/debugging' / args.lab
@@ -20,7 +21,10 @@ source = folder / ('.reference/main.c' if args.reference else 'main.c')
 build = ROOT / '.build/debugging' / args.lab
 build.mkdir(parents=True, exist_ok=True)
 binary = build / ('reference' if args.reference else 'program')
-subprocess.run(shlex.split(args.compiler) + ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O0', str(source), '-o', str(binary)], check=True)
+flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O0']
+if args.static:
+    flags.append('-static')
+subprocess.run(shlex.split(args.compiler) + flags + [str(source), '-o', str(binary)], check=True)
 
 def execute(*arguments):
     return subprocess.run([str(binary), *arguments], capture_output=True, text=True, timeout=10, check=False)
@@ -48,6 +52,7 @@ if args.action in ['build', 'gdb']:
         print('Isolated session:', work.relative_to(ROOT))
         print('Reproduce:', shlex.join([str(binary.relative_to(ROOT)), *arguments]))
         print('Guided GDB: make debug-gdb LAB=' + args.lab)
+        print('Browser Linux GDB: make debug-gdb LAB=' + args.lab + ' GDB_STATIC=1')
     else:
         if not shutil.which('gdb'):
             parser.exit(2, 'GDB is not installed. Open this lab in Browser Linux or install GDB on local Linux/WSL.\n')

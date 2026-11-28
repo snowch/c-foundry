@@ -12,7 +12,8 @@ const ledgers = [
   ['pointers', '06'],
   ['allocation', '07'],
   ['structured-data', '08'],
-  ['larger-programs', '09']
+  ['larger-programs', '09'],
+  ['files-bytes', '10']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -31,7 +32,7 @@ function scanC(source) {
     if (source[i] === '\n') line++;
   }
   const comments = [], output = [];
-  const printCall = /^(?:(?:puts|printf)\s*\(\s*|fprintf\s*\(\s*(?:stdout|stderr)\s*,\s*)"((?:[^"\\]|\\.)*)"/;
+  const printCall = /^(?:(?:puts|printf)\s*\(\s*|fprintf\s*\(\s*(?:stdout|stderr)\s*,\s*)("(?:[^"\\]|\\.)*"(?:\s*(?:PRI\w+\s*)?"(?:[^"\\]|\\.)*")*)/;
   for (let i = 0; i < text.length;) {
     const start = i;
     if (text[i] === '"' || text[i] === "'") {
@@ -52,7 +53,7 @@ function scanC(source) {
       const call = (text[i] === 'p' || text[i] === 'f') && !/[A-Za-z0-9_]/.test(text[i - 1] || '') &&
         printCall.exec(text.slice(i));
       if (call) {
-        output.push({ line: locations[start], text: call[1] });
+        output.push({ line: locations[start], text: call[1].slice(1, -1) });
         i += call[0].length;
       } else i++;
     }
@@ -135,6 +136,26 @@ function collect(chapterId, revision, overrides = {}) {
         .map(([key, value]) => [key, diagramText(value)]));
     }
 
+    function collectNativeWorkspace(route, directory) {
+      const readme = directory + '/README.md';
+      let literal = false;
+      for (const [index, line] of sourceText(readme).split('\n').entries()) {
+        if (line.startsWith('```')) literal = !literal;
+        else add(route, readme, 'line' + (index + 1), line, literal ? 'literal' : 'prose');
+      }
+      const paths = revision
+        ? execFileSync('git', ['ls-tree', '-r', '--name-only', revision, '--', directory], { encoding: 'utf8' }).split('\n')
+        : fs.readdirSync(directory, { recursive: true }).map(name => directory + '/' + name.replaceAll('\\', '/'));
+      for (const path of paths.sort()) {
+        if (/\.(?:c|h)$/.test(path)) collectFields(route, path, { code: sourceText(path) }, 'project.');
+        if (path.endsWith('.gdb')) {
+          for (const [index, command] of sourceText(path).split('\n').entries()) {
+            add(route, path, 'line' + (index + 1), command.trim(), 'literal');
+          }
+        }
+      }
+    }
+
     collectFields(chapterRoute, authoredSource, {
       intro: authored.intro, outcomes: authored.outcomes, practiceIntro: authored.practiceIntro
     });
@@ -146,6 +167,19 @@ function collect(chapterId, revision, overrides = {}) {
       const lesson = authored.topics[topic.id];
       add(route, 'dist/course.js', 'topics.' + topic.id + '.title', topic.title);
       collectFields(route, authoredSource, lesson, 'topics.' + topic.id + '.');
+      if (lesson.lab) {
+        collectNativeWorkspace(route, lesson.lab.workspace);
+        const runner = 'tools/debug_lab.py';
+        for (const [index, line] of sourceText(runner).split('\n').entries()) {
+          if (!/^\s*(?:print|parser\.exit)\(/.test(line)) continue;
+          const messages = line.matchAll(/(['"])((?:\\.|(?!\1).)*?)\1/g);
+          for (const [number, message] of [...messages].entries()) {
+            if (message[2].replaceAll('\\n', '').trim()) {
+              add(route, runner, 'message.line' + (index + 1) + '.' + number, message[2], 'literal');
+            }
+          }
+        }
+      }
 
       const diagram = window.conceptDiagrams.get(chapterId, topic.id);
       if (diagram) {
@@ -289,19 +323,7 @@ function collect(chapterId, revision, overrides = {}) {
             const message = /^\s*raise SystemExit\((['"])(.*?)\1\)\s*$/.exec(line);
             if (message) add(route, runner, 'exit.line' + (index + 1), message[2]);
           }
-          const directory = 'native/projects/' + authored.nativePractice.id;
-          const readme = directory + '/README.md';
-          let literal = false;
-          for (const [index, line] of sourceText(readme).split('\n').entries()) {
-            if (line.startsWith('```')) literal = !literal;
-            else add(route, readme, 'line' + (index + 1), line, literal ? 'literal' : 'prose');
-          }
-          const paths = revision
-            ? execFileSync('git', ['ls-tree', '-r', '--name-only', revision, '--', directory], { encoding: 'utf8' }).split('\n')
-            : fs.readdirSync(directory, { recursive: true }).map(name => directory + '/' + name.replaceAll('\\', '/'));
-          for (const path of paths.filter(name => /\.(?:c|h)$/.test(name)).sort()) {
-            collectFields(route, path, { code: sourceText(path) }, 'project.');
-          }
+          collectNativeWorkspace(route, 'native/projects/' + authored.nativePractice.id);
         }
         continue;
       }
@@ -474,6 +496,8 @@ if (mode === '--diff') {
     .comments.map(item => item.text), ['actual', 'block\ncomment']);
   assert.deepEqual(scanC('/* puts("not printed"); */\nprintf("prefix %d", value); fprintf(stderr, "failure");')
     .output.map(item => item.text), ['prefix %d', 'failure']);
+  assert.deepEqual(scanC('printf("id=%" PRIu32 " score=%" PRIu16 "\\n", id, score);')
+    .output.map(item => item.text), ['id=%" PRIu32 " score=%" PRIu16 "\\n']);
   const values = 'values';
   for (const [part, from, to] of [
     ['caption', '<caption>', '<caption>Unreviewed caption. '],

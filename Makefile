@@ -94,7 +94,7 @@ debug-lab:
 	python3 tools/debug_lab.py build --lab '$(LAB)' --compiler '$(CC)' $(if $(filter 1,$(REFERENCE)),--reference,)
 
 debug-gdb:
-	python3 tools/debug_lab.py gdb --case '$(if $(CASE),$(CASE),update)' --lab '$(LAB)' --compiler '$(CC)' $(if $(filter 1,$(REFERENCE)),--reference,)
+	python3 tools/debug_lab.py gdb --case '$(if $(CASE),$(CASE),update)' --lab '$(LAB)' --compiler '$(CC)' $(if $(filter 1,$(REFERENCE)),--reference,) $(if $(filter 1,$(GDB_STATIC)),--static,)
 
 debug-check:
 	python3 tools/debug_lab.py check --lab '$(LAB)' --compiler '$(CC)' $(if $(filter 1,$(REFERENCE)),--reference,)

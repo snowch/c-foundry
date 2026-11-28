@@ -6,9 +6,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A portable record format starts with a written specification and a decoder that rejects malformed input. An exact-size record is a useful first step before the database introduces pages and variable-length values.
 
-Also editable and runnable inline in the browser course. Files created by this example last for this run only. Use the command workspace or a native build to keep program files.
+Also editable and runnable inline in the browser course. This example uses an array of ten bytes. The native project also checks a temporary file. Use a work archive to preserve files you create in Browser Linux.
 
-Our ten-byte format is: bytes 0–1 ASCII C and F, byte 2 version 1, byte 3 reserved zero, bytes 4–7 a little-endian uint32_t ID, and bytes 8–9 a little-endian uint16_t score. The API requires non-null pointers to valid objects, and eight-bit bytes. The decoder checks the length before inspecting fields and commits its output only after validation. IDs and scores may span their entire unsigned type ranges.
+The record has ten bytes. Offsets 0 and 1 store ASCII C and F. Offset 2 stores version 1. Offset 3 is reserved and must be zero. Offsets 4 through 7 store a little-endian uint32_t ID. Offsets 8 and 9 store a little-endian uint16_t score. Use eight-bit bytes and live input and output objects. encode requires ten writable bytes. decode checks the length and header before reading the payload and assigns the output record only after those checks.
 
 ### main.c
 
@@ -51,6 +51,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What ten bytes would store ID 514 and score 95, and which byte controls version rejection?
+
 Output:
 
 ```text
@@ -58,7 +60,7 @@ id=513 score=90
 bad version=1
 ```
 
-The first round trip restores the two fields without copying struct padding. Changing the version byte makes decoding fail. The chapter project moves the encoder and decoder behind a header and tests exact bytes, truncation, unknown versions, and an actual temporary-file round trip.
+For ID 513 and score 90, the specified bytes are 43 46 01 00 01 02 00 00 5a 00. encode fills the array and decode reconstructs both fields. Changing byte 2 to 2 makes the version check reject the next decode. The second output line reports rejection. The binary-record project verifies independent byte fixtures and a temporary-file round trip.
 
 ### Each field has an explicit byte range
 
@@ -81,9 +83,9 @@ Encoder and decoder could share the same mistake. A fixed independently defined 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/6). In main.c, change Record original from {513, 90} to {514, 95}. Choose Run code and compare id=, score=, and bad version=. Which results depend on payload bytes and which depend on byte 2?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/6). Change Record original = {513, 90} to {514, 95}. Write down the ten expected hexadecimal bytes, then choose Run code. Compare the decoded id= and score= fields and the bad version= result.
 
-**Extend the example:** Use the native binary-record project linked from the chapter overview to implement the format and verify its test fixture byte by byte.
+**Extend the example:** After the bad version printf, repeat the id and score printf with the same restored record. Predict those two fields after rejection. Use the binary-record project to test the byte fixture independently of an encode-then-decode check.
 
 ### References and help
 

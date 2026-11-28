@@ -4,9 +4,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 10.7 Optional lab: Debugging C with GDB
 
-Investigate a reproducible logical bug using breakpoints, stepping, variables, call stacks, and a watchpoint. Read here; run the optional lab in Browser Linux.
+Investigate a program that runs but calculates a wrong total. GDB can stop the program and show the values that lead to the result. This investigation is optional and runs in Browser Linux.
 
-A useful debugging loop is: reproduce a failure, state the expected behavior, form one hypothesis, observe the running program, make a source fix, and add a regression test. GDB supplies observations; it does not decide whether the behavior meets your contract. This starter should sum 4, 8, and 12 to 24, but prints 20 without any deliberate invalid memory access. The lab builds with `-g -O0` so source locations and variables are easier to follow. This investigation is optional. Use the Continue to Part 3 link to proceed without running GDB.
+The program should sum 4, 8 and 12 to 24. The original prints 20. Its array accesses stay within bounds. Form a hypothesis about the missing contribution, then inspect the inputs and first loop iteration before changing the source. The lab builds with debug information so GDB can show the C variables and locations.
 
 ## Optional GDB lab: investigate, repair, verify (optional)
 
@@ -18,7 +18,7 @@ make debug-lab LAB=basics
 
 ### Reproduce and state a hypothesis
 
-The editable copy is native/debugging/basics/main.c. The check command initially fails; expected totals are 24, 7, 0, and -2. Write down which input you suspect is skipped.
+The editable copy is native/debugging/basics/main.c. The repair check initially fails three cases and passes the empty case. Calculate the ordinary total and form a hypothesis about the missing contribution.
 
 ```text
 make debug-lab LAB=basics
@@ -27,48 +27,46 @@ make debug-check LAB=basics
 
 ### Open real GDB
 
-Run this in the full Browser Linux terminal. GDB stops inside sum_values before the total initializer.
+Run this in the full Browser Linux terminal and wait for the (gdb) prompt. A breakpoint pauses at a chosen location. This command links the debug program for the guest and stops in sum_values before its total initializer.
 
 ```text
-make debug-gdb LAB=basics
+make debug-gdb LAB=basics GDB_STATIC=1
 ```
 
-### Observe the call and the first write
+### Inspect the inputs and call stack
 
-At the (gdb) prompt, run these one at a time. count is 3, the array is {4, 8, 12}, and the first change to total is 0 → 8 with i = 1. The software watchpoint works without hardware watchpoint slots.
+Enter one command at a time. list shows nearby source, info args shows the inputs, and backtrace shows the call chain. The @ in print *values@count is GDB syntax for viewing several elements. frame 1 selects the caller and frame 0 returns to the current function.
 
 ```text
 list
 info args
-print count
 print *values@count
 backtrace
-next
-print total
-set can-use-hw-watchpoints 0
-watch total
-step
-continue
-print i
+frame 1
+frame 0
 ```
 
-### Practice stepping and call frames
+### Pause at the first addition
 
-next steps over calls; step can enter them; Disable this session’s watchpoint 2 before using finish to run until the selected function returns. backtrace shows the call chain, and frame 1 selects the caller. Observe variables only while their scope exists. Quit GDB before rebuilding.
+Delete the first breakpoint. Set a temporary breakpoint at the addition and run the program again. GDB pauses before the first addition and removes the temporary breakpoint. Record the index, the current total and the value about to be added. Quit before rebuilding. The native guide includes single-step and watchpoint commands for local Linux or WSL.
 
 ```text
-disable 2
-finish
-backtrace
+delete breakpoints
+tbreak native/debugging/basics/main.c:10
+run
+print i
+print total
+print values[i]
 quit
 ```
 
 ### Repair the source and keep the regression
 
-Edit the starter and rebuild. All four cases must pass. Add another bounded case and record the symptom, hypothesis, observation, source fix, and test.
+After leaving GDB, edit the source and use the repair check. Then add const int extra[] = {-4, 4, 0}; alongside the other arrays. Add an else if branch matching argv[1] to "extra", and select extra and its element count as the negative case does. Rebuild with the same check command and run the executable with extra. Compare its total with your independent calculation.
 
 ```text
 make debug-check LAB=basics
+.build/debugging/basics/program extra
 ```
 
 <details><summary>Hint and separate reference</summary>
@@ -85,7 +83,7 @@ Compare the first visited index with the array’s first element. After trying, 
 #include <stdio.h>
 #include <string.h>
 
-/* The caller supplies a live array and values whose sum fits in int. */
+/* The caller supplies a live array and values whose running totals fit in int. */
 int sum_values(const int *values, size_t count) {
     int total = 0;
     for (size_t i = 1; i < count; ++i) {
@@ -121,9 +119,9 @@ Output:
 total=20
 ```
 
-The faulty starter begins at element 1 and produces 20. The original-output check confirms that reproduction. Use debug-check on the repaired student file to require 24 and exercise single, empty, and negative inputs.
+The original-output check reproduces total=20. The repair check expects total=24 and also tests a single value, an empty input and mixed signs. Compare your explanation with the separate reference after the investigation.
 
-**Watch for:** A watchpoint reports a value change; it does not prove that the right value was written. Changing a variable inside GDB repairs only the current execution. Save a source fix, rebuild, and rerun the independent checks. Run GDB in Browser Linux; the small C command workspace does not provide it.
+**Watch for:** A watchpoint pauses when its watched value changes. Use the program’s contract to decide whether that change was correct. A debugger edit applies to the running process. An enduring repair requires a source edit and rebuild.
 
 **Check:** You use GDB to set total to 24 and the output becomes correct. What still needs doing?
 
@@ -136,7 +134,7 @@ Fix the source, rebuild, and add a regression test. The debugger changed one liv
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  For the optional repair, edit native/debugging/basics/main.c as described in the GDB instructions. Run its four regression cases after the repair. The separate terminal command below reproduces the faulty starter output total=20.
+**Try:** Edit the example in Browser Linux.  For the optional repair, edit native/debugging/basics/main.c after the GDB investigation. Use the repair command to check all four cases. The original command runs the separate starter that reproduces total=20.
 
 ### References and help
 
