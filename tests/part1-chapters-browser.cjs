@@ -147,6 +147,8 @@ const chapters = {
         { edits: [['    printf', "    word[0] = '\\0';\n    printf"]], output: 'length=0 capacity=4' }
       ],
       3: [
+        { edits: [['line[32]', 'line[8]']], output: 'Read: Ada Lov',
+          buffer: { length: 14, terminator: 13, newline: 12, unread: '', edited: true } },
         { input: '', output: 'no line', buffer: { length: 0, terminator: null, unread: '' } },
         { input: '012345678901234567890123456789012345', output: 'Read: 0123456789012345678901234567890', buffer: { length: 32, terminator: 31, unread: '12345' } },
         { input: '012345678901234567890123456789\n', output: 'Read: 012345678901234567890123456789', buffer: { length: 32, terminator: 31, newline: 30, unread: '' } },
@@ -444,6 +446,16 @@ async function verifyChapter(browser, url, chapter, cases) {
           const unread = buffer.locator('.memory-unread');
           assert.equal(await unread.isVisible(), !!variant.buffer.unread);
           if (variant.buffer.unread) assert.ok((await unread.textContent()).startsWith('Unread by this call: ' + variant.buffer.unread));
+          if (variant.buffer.edited) {
+            const art = buffer.getByRole('img');
+            const alternative = '#' + await art.getAttribute('aria-describedby');
+            const source = await buffer.locator('.memory-source').textContent();
+            assert.match(source, /does not inspect your edited C program/);
+            await buffer.locator('.concept-text > summary').click();
+            const description = await buffer.locator(alternative).textContent();
+            assert.ok(description.includes(source));
+            assert.doesNotMatch(description, /last completed run/);
+          }
         }
       }
       if (cases.variants[topic].length) {

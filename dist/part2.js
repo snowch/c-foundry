@@ -13,7 +13,7 @@ window.PART_TWO = {
         "explanation": "The expression <code>&amp;value</code> obtains the address of value. <code>int *p = &amp;value;</code> initializes a pointer to int with that address. In an expression, <code>*p</code> accesses the object at the stored address. This is called dereferencing. A null pointer designates no object. Before accessing an object through a pointer, make sure the object is still alive and the access is within bounds.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 10;\n    int *p = &value;\n    *p = 42;\n    printf(\"value=%d\\n\", value);\n    p = NULL;\n    printf(\"null=%d\\n\", p == NULL);\n    return 0;\n}\n",
         "expected": "value=42\nnull=1",
-        "walkthrough": "p first holds the address of value. The statement *p = 42; changes value through that address. The first printf reads value directly. Assigning NULL changes the address held in p. value is still alive and contains 42. The second printf reports 1 because p == NULL.",
+        "walkthrough": "p first holds the address of value. The statement *p = 42; changes value through that address. The first printf reads value directly. Assigning NULL changes the value held in p. The integer is still alive and contains 42. The second printf reports 1 because p == NULL.",
         "pitfall": "Initialize an automatic pointer before reading its value. A usable pointer must designate a live object that the access is allowed to reach. NULL fails that condition, and other pointer values can fail it too.",
         "question": "When p points to a live, modifiable int, which statement writes a new value into that int?",
         "choices": [

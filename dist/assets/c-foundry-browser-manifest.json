@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1045161,
-  "sha256": "930fb4117e7cfa16629f21efa6449c6dc4828640dd728c1ef4244aef46d43347",
+  "bytes": 1045130,
+  "sha256": "57577e0527f54d76c9c807963905b7e90e559c83c7287ed900087e9619b0d700",
   "files": [
     {
       "path": "LICENSE",
@@ -836,8 +836,8 @@
     },
     {
       "path": "native/chapters/pointers/README.md",
-      "bytes": 21136,
-      "sha256": "ed6783f8bfc1772a1298b54d502f5eb0f29c8e23fc615d30894fe5833e872121"
+      "bytes": 21130,
+      "sha256": "968db06e04c22024dc08af7f6230a9d2cf5b4c8192e4fb2aaec5e0ff4dee0603"
     },
     {
       "path": "native/chapters/portable-c/README.md",

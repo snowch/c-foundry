@@ -2386,7 +2386,7 @@ function learningFigure(model, id, cls='concept-diagram') {
   "pointer-const": {
     "title": "Const can restrict two different objects",
     "caption": "May the pointer move, and may it change its target?",
-    "description": "For const int *read, read may be assigned another valid address, but the integer cannot be changed through read. For int *const fixed, fixed cannot be redirected after initialization, but it may change the modifiable integer it points to. These are restrictions on operations through each declared pointer, not ownership or synchronization guarantees.",
+    "description": "For const int *read, read may be assigned another valid address while writes through read are restricted. For int *const fixed, fixed keeps its initial address and can write to a modifiable integer. const int *const restricts both redirection and writes through the pointer. Ownership and synchronization require separate rules.",
     "kind": "comparison",
     "data": {
       "headings": [
@@ -2415,7 +2415,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "pointers/4"
     ],
-    "note": "Dereferencing either pointer requires a live int object at that address. A read-only pointer to a modifiable int does not prevent changes through another writable pointer.",
+    "note": "Dereference these pointers only when they designate a live int. A pointer to const int can still point to a modifiable int. Another pointer can update that int when it permits writing.",
     "placement": "after-example",
     "focus": true
   },
@@ -4151,7 +4151,11 @@ function learningFigure(model, id, cls='concept-diagram') {
   window.addEventListener?.('c-foundry:program-run',event=>{
     const host=memoryHost(),run=event.detail;if(!host||run.lessonId!=='example-arrays-strings-3')return;
     const starter=window.authoredLessons.content['arrays-strings'].topics['3'].code;
-    if(run.code!==starter){const source='This fixed 32-byte model does not inspect your edited C program. Its reads may differ.';host._memory??={input:diagrams['fgets-buffer'].data.input,step:14};host._memory.source=source;host.querySelector('.memory-source').textContent=source;return;}
+    if(run.code!==starter){
+      const state=host._memory||{input:diagrams['fgets-buffer'].data.input,step:14};
+      updateMemory(host,state.input,state.step,'This fixed 32-byte model does not inspect your edited C program. Its reads may differ.');
+      return;
+    }
     host._customInput=run.input;updateMemory(host,run.input,fgetsModel(run.input).total,'Input from the last completed run. Memory is illustrated, not inspected.');const select=host.querySelector('#memory-example');select.querySelector('[value="custom"]').hidden=false;select.value='custom';select.dataset.current='custom';
   });
   function render(chapter,topic,placement){

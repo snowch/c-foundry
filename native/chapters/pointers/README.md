@@ -41,7 +41,7 @@ value=42
 null=1
 ```
 
-p first holds the address of value. The statement *p = 42; changes value through that address. The first printf reads value directly. Assigning NULL changes the address held in p. value is still alive and contains 42. The second printf reports 1 because p == NULL.
+p first holds the address of value. The statement *p = 42; changes value through that address. The first printf reads value directly. Assigning NULL changes the value held in p. The integer is still alive and contains 42. The second printf reports 1 because p == NULL.
 
 ### Follow the pointer and its target
 
@@ -292,9 +292,9 @@ fixed points to a and cannot be reassigned. *fixed = 11; changes a. read is redi
 
 May the pointer move, and may it change its target?
 
-For const int *read, read may be assigned another valid address, but the integer cannot be changed through read. For int *const fixed, fixed cannot be redirected after initialization, but it may change the modifiable integer it points to. These are restrictions on operations through each declared pointer, not ownership or synchronization guarantees.
+For const int *read, read may be assigned another valid address while writes through read are restricted. For int *const fixed, fixed keeps its initial address and can write to a modifiable integer. const int *const restricts both redirection and writes through the pointer. Ownership and synchronization require separate rules.
 
-Dereferencing either pointer requires a live int object at that address. A read-only pointer to a modifiable int does not prevent changes through another writable pointer.
+Dereference these pointers only when they designate a live int. A pointer to const int can still point to a modifiable int. Another pointer can update that int when it permits writing.
 
 **Watch for:** const leaves lifetime and synchronization unchanged. A target can cease to exist, and shared access from multiple threads needs its own rules.
 
