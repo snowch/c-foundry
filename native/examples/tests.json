@@ -685,35 +685,35 @@
     {
       "name": "Separate chaining and open addressing",
       "input": "",
-      "expected": "one=1 nine=2 missing=-1"
+      "expected": "one=1 nine=2 missing=-1\nchained values=10,90"
     }
   ],
   "hash-tables-3": [
     {
       "name": "Collisions, load factor, and resizing",
       "input": "",
-      "expected": "key=1 old=1 new=1\nkey=9 old=1 new=9\nkey=17 old=1 new=1"
+      "expected": "key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=17 old=3 new=2 value=30\nlive=3 capacity=16"
     }
   ],
   "hash-tables-4": [
     {
       "name": "Deletion and tombstones",
       "input": "",
-      "expected": "removed=-1 survivor=2 tombstone=2"
+      "expected": "removed=-1 survivor=2 slot1=DEAD"
     }
   ],
   "hash-tables-5": [
     {
       "name": "Average versus worst-case complexity",
       "input": "",
-      "expected": "absent_probes=4"
+      "expected": "slot=-1 absent_probes=4"
     }
   ],
   "hash-tables-6": [
     {
       "name": "A word-frequency index",
       "input": "",
-      "expected": "red=3 blue=1 absent=0"
+      "expected": "red=3 blue=1 green=1 absent=0 distinct=3"
     }
   ],
   "trees-heaps-1": [

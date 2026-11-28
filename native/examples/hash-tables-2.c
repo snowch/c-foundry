@@ -1,10 +1,5 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 enum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };
 typedef struct {
@@ -37,27 +32,27 @@ bool put(Slot *table, int key, int value) {
   }
   return false;
 }
-bool erase(Slot *table, int key) {
-  int i = lookup(table, key);
-  if (i < 0)
-    return false;
-  table[i].state = DEAD;
-  return true;
-}
-uint32_t hash_text(const char *s) {
-  uint32_t h = UINT32_C(2166136261);
-  for (; *s; ++s) {
-    h ^= (unsigned char)*s;
-    h *= UINT32_C(16777619);
-  }
-  return h;
+typedef struct Node {
+  int key, value;
+  const struct Node *next;
+} Node;
+
+const Node *chain_lookup(const Node *node, int key) {
+  while (node && node->key != key) node = node->next;
+  return node;
 }
 
 int main(void) {
   Slot table[HCAP] = {0};
-  put(table, 1, 10);
-  put(table, 9, 90);
+  if (!put(table, 1, 10) || !put(table, 9, 90)) return 1;
   printf("one=%d nine=%d missing=%d\n", lookup(table, 1), lookup(table, 9),
          lookup(table, 17));
+  Node first = {1, 10, NULL}, second = {9, 90, &first};
+  const Node *buckets[HCAP] = {0};
+  buckets[bucket(9)] = &second;
+  const Node *a = chain_lookup(buckets[bucket(1)], 1);
+  const Node *b = chain_lookup(buckets[bucket(9)], 9);
+  if (!a || !b) return 1;
+  printf("chained values=%d,%d\n", a->value, b->value);
   return 0;
 }
