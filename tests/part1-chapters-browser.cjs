@@ -1469,7 +1469,7 @@ const chapters = {
     variants: {
       1: [
         { edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0,1,1,1},{1,0,0,0},{1,0,0,1},{1,0,1,0}}']], output:'vertices=4 undirected_edges=4 matrix_cells=16 list_entries=8\n0: 1 2 3\n1: 0\n2: 0 3\n3: 0 2' },
-        { edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0,1,1,0},{1,0,0,0},{1,0,0,0},{0,0,0,0}}']], output:'vertices=4 undirected_edges=2 matrix_cells=16 list_entries=4\n0: 1 2\n1: 0\n2: 0\n3:' },
+        { restoreBefore: true, edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0,1,1,0},{1,0,0,0},{1,0,0,0},{0,0,0,0}}']], output:'vertices=4 undirected_edges=2 matrix_cells=16 list_entries=4\n0: 1 2\n1: 0\n2: 0\n3:' },
         { edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0}}']], output:'vertices=4 undirected_edges=0 matrix_cells=16 list_entries=0\n0:\n1:\n2:\n3:' }
       ],
       2: [
@@ -1492,20 +1492,20 @@ const chapters = {
       ],
       5: [
         { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,6},{true,5},{0}}']], output:'distances=0,6,5,6' },
-        { edits: [['{true,7}', '{0}'], ['{{0},{0},{0},{true,1}}','{{0},{0},{0},{0}}']], output:'distances=0,1,3,unreachable' },
-        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,0},{true,5},{0}}']], output:'distances=0,0,2,3' },
-        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,-1},{true,5},{0}}']], output:'rejected' },
-        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,1001},{true,5},{0}}']], output:'rejected' },
-        { edits: [['distances(edges, 0, dist)','distances(edges, -1, dist)']], output:'rejected' }
+        { restoreBefore: true, edits: [['{true,7}', '{0}'], ['{{0},{0},{0},{true,1}}','{{0},{0},{0},{0}}']], output:'distances=0,1,3,unreachable' },
+        { restoreBefore: true, edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,0},{true,5},{0}}']], output:'distances=0,0,2,3' },
+        { restoreBefore: true, edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,-1},{true,5},{0}}']], output:'rejected' },
+        { restoreBefore: true, edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,1001},{true,5},{0}}']], output:'rejected' },
+        { restoreBefore: true, edits: [['distances(edges, 0, dist)','distances(edges, -1, dist)']], output:'rejected' }
       ],
       6: [
         { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,6},{true,5},{0}}']], output:'distances=0,6,5,6\ncost=6 reverse_path=3,2,0\nprocessed=4 stale=0 inspections=5' },
-        { edits: [['{true,7}', '{0}'], ['{{0},{0},{0},{true,1}}','{{0},{0},{0},{0}}']], output:'distances=0,1,3,unreachable\nunreachable\nprocessed=3 stale=1 inspections=3' },
-        { edits: [['target = 3','target = 0']], output:'distances=0,1,3,4\ncost=0 reverse_path=0\nprocessed=4 stale=2 inspections=5' },
-        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,0},{true,5},{0}}']], output:'distances=0,0,2,3\ncost=3 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5' },
-        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,-1},{true,5},{0}}']], output:'rejected' },
-        { edits: [['target = 3','target = 4']], output:'rejected' },
-        { edits: [['Pending a[32]','Pending a[1]'],['q->n == 32','q->n == 1']], output:'rejected' }
+        { restoreBefore: true, edits: [['{true,7}', '{0}'], ['{{0},{0},{0},{true,1}}','{{0},{0},{0},{0}}']], output:'distances=0,1,3,unreachable\nunreachable\nprocessed=3 stale=1 inspections=3' },
+        { restoreBefore: true, edits: [['target = 3','target = 0']], output:'distances=0,1,3,4\ncost=0 reverse_path=0\nprocessed=4 stale=2 inspections=5' },
+        { restoreBefore: true, edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,0},{true,5},{0}}']], output:'distances=0,0,2,3\ncost=3 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5' },
+        { restoreBefore: true, edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,-1},{true,5},{0}}']], output:'rejected' },
+        { restoreBefore: true, edits: [['target = 3','target = 4']], output:'rejected' },
+        { restoreBefore: true, edits: [['Pending a[32]','Pending a[1]'],['q->n == 32','q->n == 1']], output:'rejected' }
       ]
     },
     models: {
@@ -1522,9 +1522,9 @@ const chapters = {
         [15,['','0,0,0,0','0,1,2,3'],''],[24,['','0,0,0,0','0,1,2,3'],'order: 0 1 2 3\nacyclic=1 emitted=4']
       ],
       5: [
-        [30,['','0,∞,∞,∞','0'],''],[36,['0','0,∞,∞,∞','0'],''],[42,['0','0,1,5,∞','1'],''],
-        [42,['0,1','0,1,3,8','2'],''],[42,['0,1,2','0,1,3,4','3'],''],
-        [36,['0,1,2,3','0,1,3,4',''],''],[58,['0,1,2,3','0,1,3,4',''],'distances=0,1,3,4']
+        [30,['','0,∞,∞,∞',''],''],[36,['0','0,∞,∞,∞','0'],''],[42,['0','0,1,5,∞','0'],''],
+        [42,['0,1','0,1,3,8','1'],''],[42,['0,1,2','0,1,3,4','2'],''],
+        [36,['0,1,2,3','0,1,3,4','3'],''],[58,['0,1,2,3','0,1,3,4',''],'distances=0,1,3,4']
       ],
       6: [
         [86,['0:0','0,∞,∞,∞','−,−,−,−'],''],[100,['1:1, 2:5','0,1,5,∞','−,0,0,−'],''],
@@ -1791,6 +1791,12 @@ async function verifyChapter(browser, url, chapter, cases) {
       await run(expected);
       assert.equal(await page.locator('[data-lesson-complete]').isChecked(), false);
       for (const variant of cases.variants[topic]) {
+        if (variant.restoreBefore) {
+          const tools = page.locator('#editor-tools');
+          if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+          await page.locator('#reset-button').click();
+          assert.equal(await editor.inputValue(), starter);
+        }
         let originalFile = starter;
         if (variant.file) {
           await page.getByRole('button', { name: variant.file, exact: true }).click();
