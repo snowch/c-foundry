@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 9.2 Declarations, definitions, linkage, and static
 
-Linkage determines whether declarations in different scopes or translation units can refer to the same entity. It is distinct from the lifetime of an object.
+Linkage determines whether declarations refer to the same object or function. Scope controls where a name is visible. Storage duration controls how long an object exists.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-This header declares operations with extern. One source file provides its initialized definition. The file-scope static private_count has internal linkage, so other translation units cannot access it by that name; they use the exported functions. A static local also has persistent storage duration, but its name remains block-scoped. The same keyword participates in different declaration contexts, so describe the effect rather than memorizing one slogan.
+`extern int operations;` in counter.h lets other translation units name operations. counter.c defines that object once with `int operations = 0;`. At file scope, `static int private_count;` gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program.
 
 ### counter.h
 
@@ -47,13 +47,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What values reach Console after a third tick, and how does main read each one?
+
 Output:
 
 ```text
 calls=2 private=2
 ```
 
-Both objects persist across calls. tick updates the exported counter and the private counter, while main reads the latter through a function. The header contains no ordinary global object definition that would be repeated in each including file.
+Both counters start at zero. Each tick increments both. main reads operations through the declaration in counter.h and obtains private_count by calling read_private. The header supplies a declaration of operations. Its one definition is in counter.c.
 
 ### A shared declaration refers to one definition
 
@@ -72,11 +74,13 @@ Both source files include counter.h. operations has one definition in counter.c;
 
 <details><summary>Answer</summary>
 
-Exactly one. The extern declaration can be repeated; the object needs one program definition.
+Exactly one. The extern declaration may appear in several translation units. The used external object has one definition in the program.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2). Choose main.c above the editor. Add a third tick() before printf. Choose Run code and compare calls= with private=. Which state is read through read_private?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2). Choose main.c above the editor. Insert tick(); immediately before printf. Predict calls= and private=, then choose Run code. Which counter does main name directly, and which does it read through a function?
+
+**Extend the example:** Restore the starter. In main.c, add extern int private_count; before main. Replace read_private() in the printf call with private_count. Choose Run code and read the diagnostic. Restore the starter and run again. Explain why this declaration in main.c has no matching external definition.
 
 ### References and help
 

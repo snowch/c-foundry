@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 9.3 Include guards and the preprocessor
 
-The preprocessor transforms source before ordinary C compilation. Keep its role small and visible: header guards and explicit configuration are common uses.
+The preprocessor handles directives before ordinary C compilation. This example uses a guard to process the contents of a header once per translation unit.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-An include guard wraps a header in a conditional so repeated inclusion in one translation unit does not repeat its contents. The separate FACTOR conditional supplies a default only when configuration has not already defined it. A static inline function keeps ordinary parameter evaluation rules, unlike an expression macro that may evaluate an argument more than once. Header guards do not prevent multiple external definitions across different translation units.
+`#ifndef SCALE_H` checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. `static` gives the function scale internal linkage.
 
 ### scale.h
 
@@ -35,15 +35,17 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will Console show after you change the default factor?
+
 Output:
 
 ```text
 21
 ```
 
-Although scale.h is included twice, its guard admits the body once in main’s translation unit. FACTOR defaults to 3, so scale(7) returns 21. The helper has internal linkage and can appear in another translation unit without creating one conflicting external function definition.
+main.c includes scale.h twice. Preprocessing leaves one function definition. With FACTOR set to 3, scale(7) returns 21. Another source file including scale.h would get its own internal definition of scale. The compiler can choose whether a call turns into inline machine instructions.
 
-**Watch for:** A macro such as SQUARE(x) expanding to (x)*(x) is unsafe for an argument with side effects. Also parenthesize expression macros carefully when they are genuinely needed.
+**Watch for:** A guard applies within one translation unit. Put the declaration of an ordinary external function in the shared header and put its one definition in a source file.
 
 **Check:** Does an include guard protect against every linker multiple-definition problem?
 
@@ -56,7 +58,9 @@ No. It prevents repetition within one translation unit; separate translation uni
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/3). Choose scale.h above the editor. Change the default FACTOR from 3 to 4 and choose Run code. Compare Console with the original 21. For a separate preprocessing experiment, open Browser Linux from the footer, choose Start Linux, and wait for Linux is ready. At the shell, run cd ~/work/c-foundry/native/examples/larger-programs-3 && gcc -E main.c. Find scale.h’s single function definition despite its two includes. The inline edit does not change the separate Linux copy; that copy still uses its original FACTOR unless you edit it there.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/3). Choose scale.h above the editor. Replace #define FACTOR 3 with #define FACTOR 4. Predict the output and choose Run code. Explain how the two includes use the changed header.
+
+**Extend the example:** In Browser Linux, run cd ~/work/c-foundry/native/examples/larger-programs-3. Enter gcc -E -P main.c | grep "static inline int scale" to find the single definition. Then enter gcc -std=c17 -DFACTOR=5 main.c -o /tmp/c-foundry-scale and /tmp/c-foundry-scale. The guest files begin with the original header. Explain why the command-line macro takes precedence over its default.
 
 ### References and help
 

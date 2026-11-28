@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1046713,
-  "sha256": "cb297bdef43d0903457c901f619237f3be806e5c12dc994803374400fbe92ccd",
+  "bytes": 1047610,
+  "sha256": "3a78257becdcea65058b2e981bd2464a30cb52bcfcdaf49d13bc01ea2aaf2ebe",
   "files": [
     {
       "path": "LICENSE",
@@ -796,8 +796,8 @@
     },
     {
       "path": "native/chapters/larger-programs/README.md",
-      "bytes": 19465,
-      "sha256": "81d8907154a688bd553b2e05939254e35dc839bc1557d556a3ad6ef4f166770c"
+      "bytes": 21562,
+      "sha256": "30cf6baa909ce5ae0e97effc49bb591fb6cfaa12a91e1c5d453311be46bec4bb"
     },
     {
       "path": "native/chapters/lists/README.md",
@@ -1666,8 +1666,8 @@
     },
     {
       "path": "native/examples/larger-programs-1/README.md",
-      "bytes": 3807,
-      "sha256": "db09af84c496ba4c31acef91eaf04a0b88cd0ac80949589bb3698e0b5313ca44"
+      "bytes": 4150,
+      "sha256": "72881feacf3ca4d1ad794b4bc4d82ce1a93f2d8b58873d3f042aa8ce7985267a"
     },
     {
       "path": "native/examples/larger-programs-1/main.c",
@@ -1686,8 +1686,8 @@
     },
     {
       "path": "native/examples/larger-programs-2/README.md",
-      "bytes": 4095,
-      "sha256": "3176c5b32c2b97a255139afffe9253bea1b0bf0526c2dbc68405a3691c428097"
+      "bytes": 4538,
+      "sha256": "3a7894004e502b561eac0cd4d122d7e8aebbd085beb3e526c93e2291bfaaba33"
     },
     {
       "path": "native/examples/larger-programs-2/counter.c",
@@ -1706,8 +1706,8 @@
     },
     {
       "path": "native/examples/larger-programs-3/README.md",
-      "bytes": 4069,
-      "sha256": "09503dc0c55dc6d5cc13e0558c0864d4b2e1a7ee376934496baa1a9be38a2841"
+      "bytes": 4106,
+      "sha256": "d23e9d4ace8a30facda3a587543ce258050bd73077a03a3943006a924dc14585"
     },
     {
       "path": "native/examples/larger-programs-3/main.c",
@@ -1721,8 +1721,8 @@
     },
     {
       "path": "native/examples/larger-programs-4/README.md",
-      "bytes": 3363,
-      "sha256": "f1600979d397e1e2be56993e3a1bdd4238b67c768df9c66be242a96f8c372304"
+      "bytes": 3894,
+      "sha256": "842f2b97686aba06a0d44ef17dd6dca83b6eb64feb07928f3e8af261f09fab2c"
     },
     {
       "path": "native/examples/larger-programs-4/main.c",
@@ -1731,8 +1731,8 @@
     },
     {
       "path": "native/examples/larger-programs-5/README.md",
-      "bytes": 3850,
-      "sha256": "f3263568967c7d469765f69805926344fba8b2111103db6211774623bb7a00e5"
+      "bytes": 4535,
+      "sha256": "5b9f1da4c4f473b2c05c7ac4cffd593f485e7b1871240ee4e169d41a642ded61"
     },
     {
       "path": "native/examples/larger-programs-5/main.c",

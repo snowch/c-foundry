@@ -832,7 +832,7 @@ window.PART_TWO = {
     "practiceIntro": "Use the readings to update a bounded name in a record. Check that an absent ID or invalid name leaves the collection intact."
   },
   "larger-programs": {
-    "intro": "Build real module boundaries. Compile source files separately, control linkage, and define callback, ownership, and failure contracts that callers can use correctly.",
+    "intro": "Split a program into source files and headers. Build them together, control which names the files share, and state what functions own or return on failure. This chapter builds on prototypes, structs, pointers and ownership.",
     "outcomes": [
       "Separate header declarations from source definitions.",
       "Explain internal/external linkage, include guards, and configuration.",
@@ -844,11 +844,11 @@ window.PART_TWO = {
     },
     "topics": {
       "1": {
-        "intro": "Separate compilation lets an implementation change without placing every definition in the caller’s source file. The header states an interface; the source file provides its implementation.",
-        "explanation": "Each .c file is preprocessed and compiled as its own translation unit. Include the module’s own header in its implementation as well as in callers, so incompatible declarations can be diagnosed. The linker then combines the object files. A declaration makes a name and type known; it does not by itself supply the function’s executable definition.",
+        "intro": "A header describes an interface that several source files can use. Compile the implementation and caller separately, then combine their compiled code.",
+        "explanation": "Preprocessing a source file and its included headers produces a translation unit. Compile each unit and link the results. Both main.c and operations.c include operations.h so the compiler can check the function declaration and definition against the same header. The declaration gives the name, parameter type and return type. The definition provides the function body.",
         "code": "#include <stdio.h>\n#include \"operations.h\"\n\nint main(void) {\n    printf(\"%d\\n\", twice(21));\n    return 0;\n}\n",
         "expected": "42",
-        "walkthrough": "main.c sees the declaration of twice through operations.h. operations.c supplies the matching definition. Compile both .c files and link them together; compiling only main.c cannot provide the missing definition. The example command compiles the complete file set in the repository workspace.",
+        "walkthrough": "main.c calls twice(21). operations.h declares twice, and operations.c defines it. Run code builds both source files in the inline runner. In the usual native build, compiling main.c to an object file succeeds, then linking needs the compiled definition of twice.",
         "pitfall": "Do not include operations.c into main.c to simulate a module boundary. Include the header and compile the implementation separately.",
         "question": "Which file belongs in an #include in the caller?",
         "choices": [
@@ -857,7 +857,7 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "The public header describes the interface; the implementation is a separately compiled translation unit.",
-        "tryit": "Choose operations.c above the editor. In twice, change the multiplication by 2 to multiplication by 3. Choose Run code and compare Console with 42. Which file supplies the changed definition?",
+        "tryit": "Choose operations.c above the editor. In twice, change return value * 2; to return value * 3;. Predict Console, then choose Run code. Identify which file supplies the changed behavior.",
         "input": "",
         "runtime": "native",
         "files": {
@@ -867,14 +867,16 @@ window.PART_TWO = {
         },
         "browser": {
           "note": "Run here, or use Browser Linux for a full GCC build."
-        }
+        },
+        "prediction": "What will change in Console when the definition changes and main.c stays the same?",
+        "extension": "In the Browser Linux terminal, run cd ~/work/c-foundry/native/examples/larger-programs-1. Run gcc -std=c17 -c main.c -o /tmp/c-foundry-main.o to compile just the caller. Try gcc /tmp/c-foundry-main.o -o /tmp/c-foundry-twice and read the linker diagnostic. Run gcc -std=c17 /tmp/c-foundry-main.o operations.c -o /tmp/c-foundry-twice and then /tmp/c-foundry-twice. Explain what the second source file supplies."
       },
       "2": {
-        "intro": "Linkage determines whether declarations in different scopes or translation units can refer to the same entity. It is distinct from the lifetime of an object.",
-        "explanation": "This header declares operations with extern. One source file provides its initialized definition. The file-scope static private_count has internal linkage, so other translation units cannot access it by that name; they use the exported functions. A static local also has persistent storage duration, but its name remains block-scoped. The same keyword participates in different declaration contexts, so describe the effect rather than memorizing one slogan.",
+        "intro": "Linkage determines whether declarations refer to the same object or function. Scope controls where a name is visible. Storage duration controls how long an object exists.",
+        "explanation": "<code>extern int operations;</code> in counter.h lets other translation units name operations. counter.c defines that object once with <code>int operations = 0;</code>. At file scope, <code>static int private_count;</code> gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program.",
         "code": "#include <stdio.h>\n#include \"counter.h\"\n\nint main(void) {\n    tick();\n    tick();\n    printf(\"calls=%d private=%d\\n\", operations, read_private());\n    return 0;\n}\n",
         "expected": "calls=2 private=2",
-        "walkthrough": "Both objects persist across calls. tick updates the exported counter and the private counter, while main reads the latter through a function. The header contains no ordinary global object definition that would be repeated in each including file.",
+        "walkthrough": "Both counters start at zero. Each tick increments both. main reads operations through the declaration in counter.h and obtains private_count by calling read_private. The header supplies a declaration of operations. Its one definition is in counter.c.",
         "pitfall": "Defining a shared mutable global in a header can produce multiple definitions at link time. Prefer module functions when they make state ownership clearer.",
         "question": "How many source files should define the exported operations object?",
         "choices": [
@@ -882,8 +884,8 @@ window.PART_TWO = {
           "Every file that includes the header"
         ],
         "answer": 0,
-        "why": "The extern declaration can be repeated; the object needs one program definition.",
-        "tryit": "Choose main.c above the editor. Add a third tick() before printf. Choose Run code and compare calls= with private=. Which state is read through read_private?",
+        "why": "The extern declaration may appear in several translation units. The used external object has one definition in the program.",
+        "tryit": "Choose main.c above the editor. Insert tick(); immediately before printf. Predict calls= and private=, then choose Run code. Which counter does main name directly, and which does it read through a function?",
         "input": "",
         "runtime": "native",
         "files": {
@@ -893,15 +895,17 @@ window.PART_TWO = {
         },
         "browser": {
           "note": "Run here, or use Browser Linux for a full GCC build."
-        }
+        },
+        "prediction": "What values reach Console after a third tick, and how does main read each one?",
+        "extension": "Restore the starter. In main.c, add extern int private_count; before main. Replace read_private() in the printf call with private_count. Choose Run code and read the diagnostic. Restore the starter and run again. Explain why this declaration in main.c has no matching external definition."
       },
       "3": {
-        "intro": "The preprocessor transforms source before ordinary C compilation. Keep its role small and visible: header guards and explicit configuration are common uses.",
-        "explanation": "An include guard wraps a header in a conditional so repeated inclusion in one translation unit does not repeat its contents. The separate FACTOR conditional supplies a default only when configuration has not already defined it. A static inline function keeps ordinary parameter evaluation rules, unlike an expression macro that may evaluate an argument more than once. Header guards do not prevent multiple external definitions across different translation units.",
+        "intro": "The preprocessor handles directives before ordinary C compilation. This example uses a guard to process the contents of a header once per translation unit.",
+        "explanation": "<code>#ifndef SCALE_H</code> checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. <code>static</code> gives the function scale internal linkage.",
         "code": "#include <stdio.h>\n#include \"scale.h\"\n#include \"scale.h\"\n\nint main(void) {\n    printf(\"%d\\n\", scale(7));\n    return 0;\n}\n",
         "expected": "21",
-        "walkthrough": "Although scale.h is included twice, its guard admits the body once in main’s translation unit. FACTOR defaults to 3, so scale(7) returns 21. The helper has internal linkage and can appear in another translation unit without creating one conflicting external function definition.",
-        "pitfall": "A macro such as SQUARE(x) expanding to (x)*(x) is unsafe for an argument with side effects. Also parenthesize expression macros carefully when they are genuinely needed.",
+        "walkthrough": "main.c includes scale.h twice. Preprocessing leaves one function definition. With FACTOR set to 3, scale(7) returns 21. Another source file including scale.h would get its own internal definition of scale. The compiler can choose whether a call turns into inline machine instructions.",
+        "pitfall": "A guard applies within one translation unit. Put the declaration of an ordinary external function in the shared header and put its one definition in a source file.",
         "question": "Does an include guard protect against every linker multiple-definition problem?",
         "choices": [
           "Yes",
@@ -909,7 +913,7 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "It prevents repetition within one translation unit; separate translation units still need a correct linkage design.",
-        "tryit": "Choose scale.h above the editor. Change the default FACTOR from 3 to 4 and choose Run code. Compare Console with the original 21. For a separate preprocessing experiment, open Browser Linux from the footer, choose Start Linux, and wait for Linux is ready. At the shell, run cd ~/work/c-foundry/native/examples/larger-programs-3 && gcc -E main.c. Find scale.h’s single function definition despite its two includes. The inline edit does not change the separate Linux copy; that copy still uses its original FACTOR unless you edit it there.",
+        "tryit": "Choose scale.h above the editor. Replace #define FACTOR 3 with #define FACTOR 4. Predict the output and choose Run code. Explain how the two includes use the changed header.",
         "input": "",
         "runtime": "native",
         "files": {
@@ -918,15 +922,17 @@ window.PART_TWO = {
         },
         "browser": {
           "note": "Run here, or use Browser Linux for a full GCC build."
-        }
+        },
+        "prediction": "What will Console show after you change the default factor?",
+        "extension": "In Browser Linux, run cd ~/work/c-foundry/native/examples/larger-programs-3. Enter gcc -E -P main.c | grep \"static inline int scale\" to find the single definition. Then enter gcc -std=c17 -DFACTOR=5 main.c -o /tmp/c-foundry-scale and /tmp/c-foundry-scale. The guest files begin with the original header. Explain why the command-line macro takes precedence over its default."
       },
       "4": {
-        "intro": "A function pointer lets a caller supply behavior through a typed interface. A callback is a function passed for another component to call according to a documented contract.",
-        "explanation": "qsort receives a comparison callback. Its two arguments designate elements, and its result must be negative, zero, or positive according to their ordering. The callback converts each void pointer back to the correct element type before reading it. The function signature and element-size argument must match the actual array. The standard does not promise a particular sorting algorithm or stability.",
+        "intro": "A function pointer identifies a function of a compatible type. A callback is a function you supply for another component to call through that pointer.",
+        "explanation": "<code>qsort</code> calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint compare_ints(const void *left, const void *right) {\n    int a = *(const int *)left;\n    int b = *(const int *)right;\n    return (a > b) - (a < b);\n}\n\nint main(void) {\n    int values[] = {7, -3, 0, 7};\n    qsort(values, 4, sizeof values[0], compare_ints);\n    for (size_t i = 0; i < 4; i++) printf(\"%s%d\", i ? \" \" : \"\", values[i]);\n    puts(\"\");\n    return 0;\n}\n",
         "expected": "-3 0 7 7",
-        "walkthrough": "The relational expressions each yield 0 or 1, so their difference produces a valid sign without subtracting the potentially extreme element values themselves. Equal values compare as zero. The callback must describe a consistent ordering throughout the call.",
-        "pitfall": "return a - b can overflow for valid int values, and casting an incompatible function pointer does not repair a mismatched callback signature.",
+        "walkthrough": "The expressions a > b and a < b each yield 0 or 1. Their difference gives the comparison sign using only those small values. qsort uses a consistent order to place the integers. The C interface leaves the sorting algorithm and the relative order of equal elements to the implementation.",
+        "pitfall": "Subtracting a and b can overflow for extreme ints. Subtract their comparison results instead. Supply a compatible callback type so the library calls it with the correct arguments.",
         "question": "Why would return a - b be unsafe for a comparator that must support every int pair?",
         "choices": [
           "It can overflow",
@@ -934,36 +940,95 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "A comparator should handle every supported int pair without undefined signed overflow.",
-        "tryit": "In main.c, swap the two comparison expressions in compare_ints so positive becomes negative and negative becomes positive. Choose Run code. Which output end now contains -3, and do both 7 values remain?",
+        "tryit": "In compare_ints, replace return (a > b) - (a < b); with return (a < b) - (a > b);. Predict the four values and choose Run code. Check where both copies of 7 appear.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "Run here, or use Browser Linux for a full GCC build."
-        }
+        },
+        "prediction": "How will reversing the comparison order move the four values, including both copies of 7?",
+        "exampleTable": {
+          "caption": "Comparison signs in the original comparator",
+          "headings": [
+            "Relationship",
+            "a > b",
+            "a < b",
+            "Result"
+          ],
+          "rows": [
+            [
+              "a < b",
+              "0",
+              "1",
+              "-1"
+            ],
+            [
+              "a == b",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "a > b",
+              "1",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "extension": "Restore the starter. Add #include <limits.h> and use {INT_MAX, INT_MIN, 0, INT_MAX} for values. Predict the order and run. Reverse the comparator again and run. The printed integer bounds depend on the target."
       },
       "5": {
         "intro": "A usable interface explains more than parameter types. State what it borrows, what it owns, how it reports failure, and what its outputs mean after failure.",
-        "explanation": "copy_name borrows a valid source string and returns a separately allocated owner through out on success. It sets a supplied output slot to NULL before a failure is possible, making the cleanup policy predictable. Distinct status values distinguish invalid arguments from allocation failure. The output slot must not already be the caller’s only owner of another allocation: overwriting that owner would leak it.",
+        "explanation": "A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef enum { OK, BAD_INPUT, NO_MEMORY } Status;\n\nStatus copy_name(const char *source, char **out) {\n    if (!out) return BAD_INPUT;\n    *out = NULL;\n    if (!source) return BAD_INPUT;\n    size_t bytes = strlen(source) + 1;\n    char *copy = malloc(bytes);\n    if (!copy) return NO_MEMORY;\n    memcpy(copy, source, bytes);\n    *out = copy;\n    return OK;\n}\n\nint main(void) {\n    char *name = NULL;\n    Status result = copy_name(\"Ada\", &name);\n    if (result != OK) return 1;\n    printf(\"%s\\n\", name);\n    free(name);\n    name = NULL;\n    printf(\"bad input=%d\\n\", copy_name(NULL, &name) == BAD_INPUT);\n    return 0;\n}\n",
         "expected": "Ada\nbad input=1",
-        "walkthrough": "The caller checks the status before reading the returned string and frees it exactly once. The second call supplies an invalid source and observes BAD_INPUT with a null output. The chapter project extends this ownership contract into a multi-file record-store module.",
-        "pitfall": "Error handling is part of the API, not an afterthought. Document output state on failure and ensure the implementation matches that promise.",
-        "question": "After copy_name returns, which status permits the caller to use the output string name?",
+        "walkthrough": "name begins as NULL. The first call returns OK and writes the address of its own copy of Ada into name. main prints that string and releases it, then resets name to NULL. The next call uses a null source and returns BAD_INPUT. The status line reports that result. An additional check can confirm that the output slot holds NULL.",
+        "pitfall": "Use an output slot that can safely be overwritten. Release any allocation it already owns first, or use a separate slot. A present source must point to a valid terminated string.",
+        "question": "Which returned status transfers ownership of a newly allocated string through the output slot?",
         "choices": [
-          "Yes",
-          "Only after OK"
+          "OK",
+          "BAD_INPUT",
+          "NO_MEMORY"
         ],
-        "answer": 1,
-        "why": "The status determines whether the returned owner was established.",
-        "tryit": "In main.c, change the first argument of copy_name from \"Ada\" to \"Grace\". Choose Run code and compare the first line with bad input=. Which call uses the success path that must free name?",
+        "answer": 0,
+        "why": "OK means the output slot points to the allocated copy. The caller takes responsibility for freeing it.",
+        "tryit": "Change copy_name(\"Ada\", &name) to copy_name(\"Grace\", &name). Predict and run. After the bad input printf, add printf(\"output_null=%d\\n\", name == NULL);. Run again and identify which result transferred a copy that needed free.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "Run here, or use the native command below with your own C toolchain."
         },
-        "extension": "The chapter overview links the record-store project in Browser Linux. Its editable implementation and independent checks extend this example into a multi-file contract."
+        "extension": "After the output_null check, add printf(\"slot_missing=%d\\n\", copy_name(\"Ada\", NULL) == BAD_INPUT);. Run and identify which argument prevents this call from writing an output. The chapter’s Browser Linux project uses a separately compiled caller to check its record-store contract.",
+        "prediction": "What will the two calls report after changing the first source to Grace?",
+        "exampleTable": {
+          "caption": "Results when the caller provides an output slot",
+          "headings": [
+            "Result",
+            "Value stored through out",
+            "Release responsibility"
+          ],
+          "rows": [
+            [
+              "OK",
+              "Pointer to the new copy",
+              "Caller releases the new copy"
+            ],
+            [
+              "BAD_INPUT",
+              "NULL for a null source",
+              "No new allocation"
+            ],
+            [
+              "NO_MEMORY",
+              "NULL",
+              "No new allocation"
+            ]
+          ]
+        }
       }
-    }
+    },
+    "practiceIntro": "After practising the interface, open the owned record-store project in Browser Linux. Its separate test program checks the module through its header."
   },
   "files-bytes": {
     "intro": "Move from in-memory objects to explicitly encoded bytes. Check stream operations, investigate invariants with native tools, and finish with a documented record format.",

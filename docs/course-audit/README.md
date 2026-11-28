@@ -51,3 +51,7 @@ The [Chapter 7 ledger](chapter-07.json) covers 433 items across the overview, fi
 ## Chapter 8 · Structured data
 
 The [Chapter 8 ledger](chapter-08.json) covers 456 items across the overview, five readings and two practices. It records the embedded-array copy, multi-step tagged union, measured struct layout and linked-node cleanup. The inventory includes direct Console strings from C source and both copies of the graded scaffold. The browser walkthrough checks a pending union tag, both cleanup paths, the borrowed lookup and all three record-update diagnostics. [Chapter 8 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243029664)
+
+## Chapter 9 · Larger programs
+
+The [Chapter 9 ledger](chapter-09.json) covers 343 items across the overview, five readings and the record-store project. It adds the rendered project instructions, the native guide, source comments, Console strings and the runner’s failure feedback. Chromium checks the file selector, restoration, a link diagnostic, comparator boundaries, and the output-slot contract. GCC checks the native examples and preprocessing commands and verifies the expected starter failure and reference success. [Chapter 9 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243029664)
