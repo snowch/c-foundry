@@ -1,16 +1,12 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
   int a[] = {8, 3, 8};
-  size_t found = 3;
-  for (size_t i = 0; i < 3; ++i)
-    if (a[i] == 8) {
+  const size_t n = sizeof a / sizeof a[0];
+  const int key = 8;
+  size_t found = n;
+  for (size_t i = 0; i < n; ++i)
+    if (a[i] == key) {
       found = i;
       break;
     }
