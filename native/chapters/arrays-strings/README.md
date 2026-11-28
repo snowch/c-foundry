@@ -105,15 +105,6 @@ A C string is a sequence of bytes ending with a zero byte called the null termin
 
 `char word[] = "cat";` creates four char elements. The first three store c, a and t. The fourth stores zero. `strlen(word)` counts bytes before the first zero. `sizeof word` gives the size of the declared array in C bytes. Calling strlen requires a terminated string within valid storage.
 
-**Four bytes before and after word[1] becomes NUL**
-
-| Index | Original byte | After the write |
-| --- | --- | --- |
-| 0 | c | c |
-| 1 | a | NUL |
-| 2 | t | t |
-| 3 | NUL | NUL |
-
 ### Length is different from storage size
 
 "cat" uses three character positions and one terminating zero.
@@ -144,6 +135,15 @@ length=3 capacity=4
 ```
 
 strlen returns 3 because its count ends before the terminator. sizeof returns 4 because it measures the entire array. %zu prints a size_t result. Replacing one of the existing letters with a zero can shorten the string while the array still has the same capacity.
+
+**Four bytes before and after word[1] becomes NUL**
+
+| Index | Original byte | After the write |
+| --- | --- | --- |
+| 0 | c | c |
+| 1 | a | NUL |
+| 2 | t | t |
+| 3 | NUL | NUL |
 
 **Watch for:** The literal '\0' is the zero character used as a terminator; '0' is the printable digit character. Confusing them changes the contents and can leave a buffer unterminated.
 
@@ -276,14 +276,6 @@ String functions have different contracts. Compare two terminated strings, write
 
 `strcmp` compares terminated strings by their unsigned byte values. It returns zero for equal contents, a negative value if the first differs with a smaller byte, and a positive value if it differs with a larger byte. The example uses `snprintf` to write into copy and checks its result before reading the buffer. The numeric half is an advanced library example. Follow its checks now, then revisit the pointer notation in Part 2.
 
-**Read the result before using the output**
-
-| Call | Result to check |
-| --- | --- |
-| strcmp | Zero means equal contents. |
-| snprintf | A negative result reports a failure. Otherwise the result counts bytes the call would write, excluding NUL. A count at least as large as capacity signals truncation. |
-| strtol | The long result comes with an end position. Check conversion, range and trailing text before casting. |
-
 ### main.c
 
 ```c
@@ -326,6 +318,14 @@ number=42
 ```
 
 Ada uses four bytes including its terminator and fits in copy[8]. The first line reports same=1 and copy=Ada. The numeric conversion resets errno and calls strtol with base 10. ERANGE signals a long-range error. If end equals text, no conversion occurred. If the byte at end is nonzero, text remains. The last comparisons reject a value outside int’s range. This policy accepts leading whitespace and a sign, and rejects trailing text.
+
+**Read the result before using the output**
+
+| Call | Result to check |
+| --- | --- |
+| strcmp | Zero means equal contents. |
+| snprintf | A negative result reports a failure. Otherwise the result counts bytes the call would write, excluding NUL. A count at least as large as capacity signals truncation. |
+| strtol | The long result comes with an end position. Check conversion, range and trailing text before casting. |
 
 ### A parsed number can stop before the field ends
 

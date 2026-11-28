@@ -204,6 +204,17 @@ function collect(chapterId, revision, overrides = {}) {
         dispatchRun(lesson.code + '\\n');
         read('editedRun.source', model.querySelector('.memory-source'));
       }
+      const tables = rendered.querySelectorAll('.lesson-table');
+      const expectedTable = lesson.exampleTable;
+      assert.equal(tables.length, expectedTable ? 1 : 0, route + ' authored example table count');
+      if (expectedTable) {
+        const [table] = tables;
+        assert.equal(table.caption?.textContent, expectedTable.caption, route + ' exampleTable caption');
+        const headings = [...table.querySelectorAll('thead th')].map(cell => cell.textContent);
+        assert.deepEqual(headings, [...expectedTable.headings], route + ' exampleTable headings');
+        const rows = [...table.querySelectorAll('tbody tr')].map(row => [...row.cells].map(cell => cell.textContent));
+        assert.deepEqual(rows, Array.from(expectedTable.rows, row => [...row]), route + ' exampleTable rows');
+      }
       // Exercise the real Next handler so labels in every dynamic state are collected.
       if (lesson.sourceTrace) {
         for (let index = 0; index < lesson.sourceTrace.steps.length; index++) {
@@ -404,5 +415,14 @@ if (mode === '--diff') {
   }
   assert.deepEqual(cComments('printf("/* not a comment */ // literal"); char q = \'\\\'\'; // actual\n/* block\ncomment */')
     .map(item => item.text), ['actual', 'block\ncomment']);
+  const values = 'values';
+  for (const [part, from, to] of [
+    ['caption', '<caption>', '<caption>Unreviewed caption. '],
+    ['headings', '<th scope="col">', '<th scope="col">Unreviewed heading. '],
+    ['rows', "'<td>' + escape(value)", "'<td>Unreviewed cell. ' + escape(value)"]
+  ]) {
+    const override = { 'dist/readings.js': mutate(readings, from, to) };
+    assert.throws(() => collect(values, undefined, override), new RegExp('exampleTable ' + part));
+  }
   console.log('PASS chapter audit mutation checks');
 }
