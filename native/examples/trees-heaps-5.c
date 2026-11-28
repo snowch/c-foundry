@@ -1,10 +1,5 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
   int data[16];
@@ -48,7 +43,7 @@ int main(void) {
     return 1;
   int x;
   while (heap_pop(&h, &x))
-    printf("%d ", x);
+    printf("%d%s", x, h.n ? " " : "");
   puts("");
   return 0;
 }

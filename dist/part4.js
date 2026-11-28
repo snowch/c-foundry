@@ -1211,7 +1211,7 @@ window.PART_FOUR = {
     }
   },
   "trees-heaps": {
-    "intro": "Separate search-order invariants from shape and priority invariants. Keep both data and height metadata consistent.",
+    "intro": "Follow binary-tree traversals and the ordering rule of binary search trees. Compare search paths, repair AVL balance with rotations, then use a separate min-heap invariant to choose the next pending task.",
     "outcomes": [
       "Traverse a tree and preserve BST ordering.",
       "Restore balance with rotations.",
@@ -1219,11 +1219,11 @@ window.PART_FOUR = {
     ],
     "topics": {
       "1": {
-        "intro": "Traversal order describes when a parent is visited relative to its children. It does not require a particular memory layout.",
-        "explanation": "Inorder visits left subtree, node, and right subtree. For a binary search tree (BST) with distinct keys, this produces ascending order. A plain binary tree without the ordering invariant does not promise sorted output. Traversal visits each node once and uses stack depth proportional to tree height.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n  int height;\n} Node;\nvoid inorder(const Node *n) {\n  if (!n)\n    return;\n  inorder(n->left);\n  printf(\"%d \", n->key);\n  inorder(n->right);\n}\nconst Node *find(const Node *n, int key) {\n  while (n && n->key != key)\n    n = key < n->key ? n->left : n->right;\n  return n;\n}\nint height(const Node *n) { return n ? n->height : 0; }\nint maximum(int a, int b) { return a > b ? a : b; }\nvoid refresh(Node *n) {\n  n->height = 1 + maximum(height(n->left), height(n->right));\n}\nNode *rotate_right(Node *root) {\n  Node *next = root->left;\n  root->left = next->right;\n  next->right = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *rotate_left(Node *root) {\n  Node *next = root->right;\n  root->right = next->left;\n  next->left = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *avl_insert(Node *root, Node *item) {\n  if (!root)\n    return item;\n  if (item->key < root->key)\n    root->left = avl_insert(root->left, item);\n  else if (item->key > root->key)\n    root->right = avl_insert(root->right, item);\n  else\n    return root;\n  refresh(root);\n  int balance = height(root->left) - height(root->right);\n  if (balance > 1) {\n    if (item->key > root->left->key)\n      root->left = rotate_left(root->left);\n    return rotate_right(root);\n  }\n  if (balance < -1) {\n    if (item->key < root->right->key)\n      root->right = rotate_right(root->right);\n    return rotate_left(root);\n  }\n  return root;\n}\n\nint main(void) {\n  Node a = {1, NULL, NULL, 1}, b = {3, NULL, NULL, 1}, root = {2, &a, &b, 2};\n  inorder(&root);\n  puts(\"\");\n  return 0;\n}\n",
-        "expected": "1 2 3",
-        "walkthrough": "The recursive calls print the left leaf, root, and right leaf. Child pointers borrow stack nodes that remain alive until traversal ends.",
+        "intro": "A binary tree gives a node at most two children, left and right. Traversal defines the visit order independently of physical addresses.",
+        "explanation": "Inorder visits the left subtree, current node and right subtree. Preorder visits the current node before both children; postorder visits it after both. A null child returns immediately without a visit. A binary search tree with distinct keys has all left-subtree keys smaller than its root and all right-subtree keys larger. Inorder prints an increasing sequence under that invariant. In a valid acyclic tree of distinct nodes each traversal visits each node once. If height counts node levels along the longest path, the logical active depth is at most height plus one for a null invocation.",
+        "code": "#include <stdio.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n} Node;\n\nvoid inorder(const Node *node) {\n  if (!node) return;\n  inorder(node->left);\n  printf(\" %d\", node->key);\n  inorder(node->right);\n}\n\nvoid preorder(const Node *node) {\n  if (!node) return;\n  printf(\" %d\", node->key);\n  preorder(node->left);\n  preorder(node->right);\n}\n\nvoid postorder(const Node *node) {\n  if (!node) return;\n  postorder(node->left);\n  postorder(node->right);\n  printf(\" %d\", node->key);\n}\n\nint main(void) {\n  Node a = {1, NULL, NULL}, b = {3, NULL, NULL}, root = {2, &a, &b};\n  printf(\"inorder:\"); inorder(&root); puts(\"\");\n  printf(\"preorder:\"); preorder(&root); puts(\"\");\n  printf(\"postorder:\"); postorder(&root); puts(\"\");\n  return 0;\n}\n",
+        "expected": "inorder: 1 2 3\npreorder: 2 1 3\npostorder: 1 3 2",
+        "walkthrough": "Root 2 has left leaf 1 and right leaf 3. Inorder visits 1, 2, 3; preorder visits 2, 1, 3; postorder visits 1, 3, 2. The local nodes remain alive during each traversal and no allocation is needed.",
         "pitfall": "Tree traversal must not assume that every non-null pointer belongs to a validated acyclic tree.",
         "question": "When is inorder output sorted?",
         "choices": [
@@ -1232,16 +1232,88 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "The left and right subtree key constraints establish the sorted concatenation.",
-        "tryit": "In main.c, change the root key from 2 to 7 while leaving both children fixed. Run code. Where does 7 appear in the inorder sequence, and why does traversal alone leave an arbitrary tree’s keys unsorted?",
+        "tryit": "Change the root key from 2 to 7. Predict all three traversal rows and run. Identify the violated ordering rule and explain why traversal still visits every node.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which key will preorder visit first?",
+        "extension": "In main, add printf(\"empty:\"); inorder(NULL); puts(\"\");. Confirm that an empty tree generates no key output.",
+        "sourceTrace": {
+          "title": "Follow inorder visits",
+          "scope": "The first original traversal is shown. The active node list runs from the outermost invocation to the current node; calls with null children return immediately.",
+          "stateLabels": [
+            "Active nodes",
+            "Printed keys"
+          ],
+          "steps": [
+            {
+              "line": 10,
+              "what": "Start at root 2.",
+              "why": "Inorder visits its left child first.",
+              "values": [
+                "2",
+                ""
+              ],
+              "output": "inorder:"
+            },
+            {
+              "line": 10,
+              "what": "Visit the left subtree root 1.",
+              "why": "Its left child is null.",
+              "values": [
+                "2 → 1",
+                ""
+              ],
+              "output": "inorder:"
+            },
+            {
+              "line": 11,
+              "what": "Print the left leaf.",
+              "why": "There is no smaller live child.",
+              "values": [
+                "2 → 1",
+                "1"
+              ],
+              "output": "inorder: 1"
+            },
+            {
+              "line": 11,
+              "what": "Return to the root, then print 2.",
+              "why": "All nodes in its left subtree have been visited.",
+              "values": [
+                "2",
+                "1, 2"
+              ],
+              "output": "inorder: 1 2"
+            },
+            {
+              "line": 12,
+              "what": "Visit the right subtree root 3.",
+              "why": "Its left child is null.",
+              "values": [
+                "2 → 3",
+                "1, 2"
+              ],
+              "output": "inorder: 1 2"
+            },
+            {
+              "line": 11,
+              "what": "Print the right leaf.",
+              "why": "The final traversal sequence is complete.",
+              "values": [
+                "2 → 3",
+                "1, 2, 3"
+              ],
+              "output": "inorder: 1 2 3"
+            }
+          ]
+        }
       },
       "2": {
-        "intro": "A binary search tree routes comparisons through its shape. Every left-subtree key is smaller and every right-subtree key is larger under this unique-key policy.",
-        "explanation": "Search moves to one child after each comparison, using O(h) time for height h. The missing result is NULL and must be checked before dereferencing. Deleting a two-child node typically replaces its key with a successor or predecessor and then removes that replacement node while preserving ordering and ownership.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n  int height;\n} Node;\nvoid inorder(const Node *n) {\n  if (!n)\n    return;\n  inorder(n->left);\n  printf(\"%d \", n->key);\n  inorder(n->right);\n}\nconst Node *find(const Node *n, int key) {\n  while (n && n->key != key)\n    n = key < n->key ? n->left : n->right;\n  return n;\n}\nint height(const Node *n) { return n ? n->height : 0; }\nint maximum(int a, int b) { return a > b ? a : b; }\nvoid refresh(Node *n) {\n  n->height = 1 + maximum(height(n->left), height(n->right));\n}\nNode *rotate_right(Node *root) {\n  Node *next = root->left;\n  root->left = next->right;\n  next->right = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *rotate_left(Node *root) {\n  Node *next = root->right;\n  root->right = next->left;\n  next->left = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *avl_insert(Node *root, Node *item) {\n  if (!root)\n    return item;\n  if (item->key < root->key)\n    root->left = avl_insert(root->left, item);\n  else if (item->key > root->key)\n    root->right = avl_insert(root->right, item);\n  else\n    return root;\n  refresh(root);\n  int balance = height(root->left) - height(root->right);\n  if (balance > 1) {\n    if (item->key > root->left->key)\n      root->left = rotate_left(root->left);\n    return rotate_right(root);\n  }\n  if (balance < -1) {\n    if (item->key < root->right->key)\n      root->right = rotate_right(root->right);\n    return rotate_left(root);\n  }\n  return root;\n}\n\nint main(void) {\n  Node a = {1, NULL, NULL, 1}, b = {3, NULL, NULL, 1}, root = {2, &a, &b, 2};\n  printf(\"three=%d missing=%d\\n\", find(&root, 3) != NULL,\n         find(&root, 7) == NULL);\n  return 0;\n}\n",
-        "expected": "three=1 missing=1",
-        "walkthrough": "The lookup follows one right edge for three. Seven follows the right child and then reaches NULL.",
+        "intro": "A binary search tree stores distinct keys under an all-descendants ordering rule. A search can follow a single child at each node.",
+        "explanation": "A left subtree contains keys smaller than its root, and a right subtree contains larger keys. insert follows this rule for a distinct detached node with null children; equal keys leave the existing node. find begins at the root and returns the current node on equality. Otherwise choose left for a smaller target and right for a larger one. A null child means absence. With height h measured in node levels, search inspects at most h non-null nodes. The returned pointer is borrowed and needs a live tree.",
+        "code": "#include <stdio.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n} Node;\n\nNode *insert(Node *root, Node *item) {\n  if (!root) return item;\n  if (item->key < root->key) root->left = insert(root->left, item);\n  else if (item->key > root->key) root->right = insert(root->right, item);\n  return root;\n}\n\nconst Node *find(const Node *node, int key) {\n  while (node && node->key != key)\n    node = key < node->key ? node->left : node->right;\n  return node;\n}\n\nint main(void) {\n  Node nodes[] = {{2, NULL, NULL}, {1, NULL, NULL}, {3, NULL, NULL}};\n  Node *root = NULL;\n  for (size_t i = 0; i < 3; ++i) root = insert(root, &nodes[i]);\n  printf(\"three=%d second_missing=%d\\n\", find(root, 3) != NULL,\n         find(root, 7) == NULL);\n  return 0;\n}\n",
+        "expected": "three=1 second_missing=1",
+        "walkthrough": "The starter inserts 2, then 1 and 3. To find 3, compare with 2 and take the right child. To find 7, take the right child of 2 and the missing right child of 3. The three field reports success; second_missing reports absence of 7.",
         "pitfall": "A BST is not automatically balanced, so its height need not be logarithmic.",
         "question": "What determines the maximum number of levels visited by a binary-search-tree lookup?",
         "choices": [
@@ -1250,16 +1322,18 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "Each step follows one level of the tree.",
-        "tryit": "In main.c, change find(&root, 7) to find(&root, 2) in the missing= expression. Run code. How does the boolean change when the root itself matches?",
+        "tryit": "Change find(root, 7) to find(root, 2). Predict both Boolean fields and run. The second search succeeds, so second_missing is false.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which branch is followed when searching for 1?",
+        "extension": "Before return 0;, test find(root,1) == &nodes[1], find(root,3) == &nodes[2], and find(NULL,2) == NULL. Compare those Boolean results with the expected borrowed identities."
       },
       "3": {
-        "intro": "Insertion order can turn an ordinary BST into a chain. Balancing prevents the search path from growing linearly with the number of keys.",
-        "explanation": "The fixture compares a three-node right chain with a balanced three-node tree. Both satisfy BST ordering and have the same inorder sequence, but maximum path lengths differ. For n sorted insertions into a naive BST, the final height is n; an AVL tree keeps each node’s child heights within one level of each other, giving O(log n) height.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n  int height;\n} Node;\nvoid inorder(const Node *n) {\n  if (!n)\n    return;\n  inorder(n->left);\n  printf(\"%d \", n->key);\n  inorder(n->right);\n}\nconst Node *find(const Node *n, int key) {\n  while (n && n->key != key)\n    n = key < n->key ? n->left : n->right;\n  return n;\n}\nint height(const Node *n) { return n ? n->height : 0; }\nint maximum(int a, int b) { return a > b ? a : b; }\nvoid refresh(Node *n) {\n  n->height = 1 + maximum(height(n->left), height(n->right));\n}\nNode *rotate_right(Node *root) {\n  Node *next = root->left;\n  root->left = next->right;\n  next->right = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *rotate_left(Node *root) {\n  Node *next = root->right;\n  root->right = next->left;\n  next->left = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *avl_insert(Node *root, Node *item) {\n  if (!root)\n    return item;\n  if (item->key < root->key)\n    root->left = avl_insert(root->left, item);\n  else if (item->key > root->key)\n    root->right = avl_insert(root->right, item);\n  else\n    return root;\n  refresh(root);\n  int balance = height(root->left) - height(root->right);\n  if (balance > 1) {\n    if (item->key > root->left->key)\n      root->left = rotate_left(root->left);\n    return rotate_right(root);\n  }\n  if (balance < -1) {\n    if (item->key < root->right->key)\n      root->right = rotate_right(root->right);\n    return rotate_left(root);\n  }\n  return root;\n}\n\nint main(void) {\n  Node last = {3, NULL, NULL, 1}, middle = {2, NULL, &last, 2},\n       chain = {1, NULL, &middle, 3};\n  Node left = {1, NULL, NULL, 1}, right = {3, NULL, NULL, 1},\n       balanced = {2, &left, &right, 2};\n  printf(\"chain_height=%d balanced_height=%d\\n\", height(&chain),\n         height(&balanced));\n  return 0;\n}\n",
-        "expected": "chain_height=3 balanced_height=2",
-        "walkthrough": "The stored heights include the root level. Balanced shape reduces the longest route without changing key order.",
+        "intro": "A binary search tree can become tall and narrow even with correct ordering. Sorted insertions into an unbalanced tree can produce a chain.",
+        "explanation": "Both example trees contain the same three keys. The first receives increasing keys and forms a right chain. The second receives 2 first and has two leaves. height computes node levels along the longest path from actual child links, with empty height zero and leaf height one. A plain BST receiving n increasing distinct keys reaches height n. An AVL tree keeps the child heights at every node within one level, giving logarithmic height. Cached heights may accelerate balancing but need separate consistency checks.",
+        "code": "#include <stdio.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n} Node;\n\nNode *insert(Node *root, Node *item) {\n  if (!root) return item;\n  if (item->key < root->key) root->left = insert(root->left, item);\n  else if (item->key > root->key) root->right = insert(root->right, item);\n  return root;\n}\n\nint height(const Node *node) {\n  if (!node) return 0;\n  int left = height(node->left), right = height(node->right);\n  return 1 + (left > right ? left : right);\n}\n\nsize_t visits(const Node *node, int target) {\n  size_t steps = 0;\n  while (node) {\n    ++steps;\n    if (node->key == target) break;\n    node = target < node->key ? node->left : node->right;\n  }\n  return steps;\n}\n\nint main(void) {\n  Node chain_nodes[] = {{1, NULL, NULL}, {2, NULL, NULL}, {3, NULL, NULL}};\n  Node balanced_nodes[] = {{2, NULL, NULL}, {1, NULL, NULL}, {3, NULL, NULL}};\n  Node *chain = NULL, *balanced = NULL;\n  for (size_t i = 0; i < 3; ++i) {\n    chain = insert(chain, &chain_nodes[i]);\n    balanced = insert(balanced, &balanced_nodes[i]);\n  }\n  printf(\"chain_height=%d balanced_height=%d\\n\", height(chain), height(balanced));\n  printf(\"visits=%zu,%zu\\n\", visits(chain, 3), visits(balanced, 3));\n  return 0;\n}\n",
+        "expected": "chain_height=3 balanced_height=2\nvisits=3,2",
+        "walkthrough": "The program builds both trees and computes heights 3 and 2. It counts non-null nodes visited while searching for key 3: three in the chain, two in the balanced tree. Each count uses the same key, and neither measures elapsed time.",
         "pitfall": "Testing only inorder output verifies order but does not verify balance or correct height metadata.",
         "question": "Can two correct BSTs have different lookup costs?",
         "choices": [
@@ -1268,16 +1342,18 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "Ordering constrains key placement relative to ancestors, not one unique structure.",
-        "tryit": "In main.c, add printf(\"subchain_height=%d\\n\", height(&middle)); before return. Run code and compare subchain_height= with chain_height= and balanced_height=. What does height count, and can the same height describe different shapes?",
+        "tryit": "Change both visits calls from target 3 to target 1. Predict the new counts and run. Compare the shape-dependent path lengths.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "How many nodes will each search inspect for key 1?",
+        "extension": "Change the insertion order in balanced_nodes to 3, 2, 1. Predict its independently computed height and the search count for key 3."
       },
       "4": {
-        "intro": "A rotation changes local shape while preserving the inorder sequence. An AVL insertion chooses rotations from height differences.",
-        "explanation": "The implementation recursively inserts a borrowed fresh node, refreshes heights on the return path, and handles single or double rotations when the child-height difference exceeds one. Duplicate keys retain the existing node; ownership of a rejected node remains with the caller. This fixture uses an array of nodes rather than allocating them.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n  int height;\n} Node;\nvoid inorder(const Node *n) {\n  if (!n)\n    return;\n  inorder(n->left);\n  printf(\"%d \", n->key);\n  inorder(n->right);\n}\nconst Node *find(const Node *n, int key) {\n  while (n && n->key != key)\n    n = key < n->key ? n->left : n->right;\n  return n;\n}\nint height(const Node *n) { return n ? n->height : 0; }\nint maximum(int a, int b) { return a > b ? a : b; }\nvoid refresh(Node *n) {\n  n->height = 1 + maximum(height(n->left), height(n->right));\n}\nNode *rotate_right(Node *root) {\n  Node *next = root->left;\n  root->left = next->right;\n  next->right = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *rotate_left(Node *root) {\n  Node *next = root->right;\n  root->right = next->left;\n  next->left = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *avl_insert(Node *root, Node *item) {\n  if (!root)\n    return item;\n  if (item->key < root->key)\n    root->left = avl_insert(root->left, item);\n  else if (item->key > root->key)\n    root->right = avl_insert(root->right, item);\n  else\n    return root;\n  refresh(root);\n  int balance = height(root->left) - height(root->right);\n  if (balance > 1) {\n    if (item->key > root->left->key)\n      root->left = rotate_left(root->left);\n    return rotate_right(root);\n  }\n  if (balance < -1) {\n    if (item->key < root->right->key)\n      root->right = rotate_right(root->right);\n    return rotate_left(root);\n  }\n  return root;\n}\n\nint main(void) {\n  Node nodes[] = {{3, NULL, NULL, 1}, {1, NULL, NULL, 1}, {2, NULL, NULL, 1}};\n  Node *root = NULL;\n  for (size_t i = 0; i < 3; ++i)\n    root = avl_insert(root, &nodes[i]);\n  printf(\"root=%d height=%d order=\", root->key, root->height);\n  inorder(root);\n  puts(\"\");\n  return 0;\n}\n",
-        "expected": "root=2 height=2 order=1 2 3",
-        "walkthrough": "Inserting two creates a left-right imbalance at three. The two rotations promote two while preserving the inorder sequence.",
+        "intro": "A rotation reconnects neighboring nodes while preserving the inorder key sequence. AVL insertion follows BST ordering and repairs balance on the return path.",
+        "explanation": "Each fresh caller-owned Node is detached, with null children and height one. Equal keys leave the existing node in place. After inserting recursively, refresh the current node’s cached height, then calculate left height minus right height. When the difference exceeds one in magnitude, rotate toward the shorter side, first rotating the taller child in a double-rotation case. A right rotation promotes the original left child, transfers that child’s former right subtree to the original root’s left link, and makes the original root its new right child. Refresh the demoted node before the promoted node. A left rotation mirrors these operations. The precondition is a valid AVL subtree with consistent cached heights; rotation requires its promoted child to exist. Always assign the returned subtree root.",
+        "code": "#include <stdio.h>\n\ntypedef struct Node {\n  int key;\n  struct Node *left, *right;\n  int height;\n} Node;\nvoid inorder(const Node *n) {\n  if (!n)\n    return;\n  inorder(n->left);\n  printf(\" %d\", n->key);\n  inorder(n->right);\n}\nint height(const Node *n) { return n ? n->height : 0; }\nint maximum(int a, int b) { return a > b ? a : b; }\nvoid refresh(Node *n) {\n  n->height = 1 + maximum(height(n->left), height(n->right));\n}\nstatic size_t left_rotations, right_rotations;\n\nNode *rotate_right(Node *root) {\n  ++right_rotations;\n  Node *next = root->left;\n  root->left = next->right;\n  next->right = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *rotate_left(Node *root) {\n  ++left_rotations;\n  Node *next = root->right;\n  root->right = next->left;\n  next->left = root;\n  refresh(root);\n  refresh(next);\n  return next;\n}\nNode *avl_insert(Node *root, Node *item) {\n  if (!root)\n    return item;\n  if (item->key < root->key)\n    root->left = avl_insert(root->left, item);\n  else if (item->key > root->key)\n    root->right = avl_insert(root->right, item);\n  else\n    return root;\n  refresh(root);\n  int balance = height(root->left) - height(root->right);\n  if (balance > 1) {\n    if (item->key > root->left->key)\n      root->left = rotate_left(root->left);\n    return rotate_right(root);\n  }\n  if (balance < -1) {\n    if (item->key < root->right->key)\n      root->right = rotate_right(root->right);\n    return rotate_left(root);\n  }\n  return root;\n}\n\nint main(void) {\n  Node nodes[] = {{3, NULL, NULL, 1}, {1, NULL, NULL, 1}, {2, NULL, NULL, 1}};\n  Node *root = NULL;\n  for (size_t i = 0; i < 3; ++i)\n    root = avl_insert(root, &nodes[i]);\n  printf(\"root=%d height=%d order:\", root->key, root->height);\n  inorder(root);\n  puts(\"\");\n  printf(\"left_rotations=%zu right_rotations=%zu\\n\", left_rotations, right_rotations);\n  return 0;\n}\n",
+        "expected": "root=2 height=2 order: 1 2 3\nleft_rotations=1 right_rotations=1",
+        "walkthrough": "Insert 3, then 1 to its left, then 2 to the right of 1. Root 3 has balance +2. Rotate left at 1, promoting 2, then right at 3. The result has root 2 with children 1 and 3 and height 2. The two counters distinguish the two rotations even when another insertion order produces the same final tree.",
         "pitfall": "Fixing pointers but leaving stale heights can cause later insertions to choose incorrect rotations.",
         "question": "What must a rotation preserve?",
         "choices": [
@@ -1286,16 +1362,106 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "Reparenting is the mechanism; ordering is the preserved invariant.",
-        "tryit": "In main.c, change nodes’ key order from 3, 1, 2 to 1, 2, 3, retaining the other fields. Run code. Compare root=, height=, and order=. Can different insertion orders produce the same final tree?",
+        "tryit": "Change the initializer order to 1, 2, 3, keeping each fresh node detached with height 1. Predict the final output and rotation counts, then run.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which single rotation fixes the insertion order 1, 2, 3?",
+        "extension": "Compare all four three-key insertion orders requiring repair: 3, 2, 1; 1, 2, 3; 3, 1, 2; 1, 3, 2. Check the counts and final inorder sequence.",
+        "sourceTrace": {
+          "title": "Repair the left-right imbalance",
+          "scope": "This follows the original insertion order 3, 1, 2. The arrows name child links; the model includes the transfer slots even when the transferred subtree is empty.",
+          "stateLabels": [
+            "Local tree links",
+            "Cached heights",
+            "Rotations (L,R)"
+          ],
+          "steps": [
+            {
+              "line": 50,
+              "what": "Detect balance +2 at root 3.",
+              "why": "Its left subtree rooted at 1 has height 2.",
+              "values": [
+                "3.left=1; 1.right=2",
+                "3:3; 1:2; 2:1",
+                "0,0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 34,
+              "what": "Begin left rotation of subtree 1.",
+              "why": "The promoted node 2 has an empty former left subtree.",
+              "values": [
+                "1.right=NULL; 2.left=NULL",
+                "3:3; 1:2; 2:1",
+                "1,0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 35,
+              "what": "Attach 1 as left child of 2.",
+              "why": "Refresh the demoted node and then 2.",
+              "values": [
+                "2.left=1; 1.right=NULL",
+                "3:3; 1:2; 2:1",
+                "1,0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 53,
+              "what": "Return the new subtree root to node 3.",
+              "why": "The cached heights are now 1 for node 1 and 2 for node 2.",
+              "values": [
+                "3.left=2; 2.left=1",
+                "3:3; 1:1; 2:2",
+                "1,0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 25,
+              "what": "Begin right rotation of root 3.",
+              "why": "The former right subtree of node 2 is empty.",
+              "values": [
+                "3.left=NULL; 2.left=1",
+                "3:3; 1:1; 2:2",
+                "1,1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 26,
+              "what": "Attach node 3 as right child of 2.",
+              "why": "Both children are now leaves.",
+              "values": [
+                "2.left=1; 2.right=3",
+                "3:3; 1:1; 2:2",
+                "1,1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 72,
+              "what": "After both refreshes, print the final structure.",
+              "why": "The new root is 2 and the inorder ordering is preserved.",
+              "values": [
+                "2.left=1; 2.right=3",
+                "3:1; 1:1; 2:2",
+                "1,1"
+              ],
+              "output": "root=2 height=2 order: 1 2 3\nleft_rotations=1 right_rotations=1"
+            }
+          ]
+        }
       },
       "5": {
-        "intro": "A min-heap promises that each parent is no greater than its children. It does not keep the entire array sorted.",
-        "explanation": "Store a complete binary tree in an array. Parent and child indices follow from the shape, while push sifts upward and pop repairs downward after replacing the root. Both cost O(log n); reading the minimum is O(1). The bounded implementation rejects overflow and underflow, and callers check those results.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  int data[16];\n  size_t n;\n} Heap;\nbool heap_push(Heap *h, int x) {\n  if (h->n == 16)\n    return false;\n  size_t i = h->n++;\n  while (i && h->data[(i - 1) / 2] > x) {\n    h->data[i] = h->data[(i - 1) / 2];\n    i = (i - 1) / 2;\n  }\n  h->data[i] = x;\n  return true;\n}\nbool heap_pop(Heap *h, int *out) {\n  if (!h->n)\n    return false;\n  *out = h->data[0];\n  int x = h->data[--h->n];\n  if (!h->n)\n    return true;\n  size_t i = 0;\n  while (i * 2 + 1 < h->n) {\n    size_t child = i * 2 + 1;\n    if (child + 1 < h->n && h->data[child + 1] < h->data[child])\n      ++child;\n    if (h->data[child] >= x)\n      break;\n    h->data[i] = h->data[child];\n    i = child;\n  }\n  h->data[i] = x;\n  return true;\n}\n\nint main(void) {\n  Heap h = {0};\n  if (!heap_push(&h, 7) || !heap_push(&h, 2) || !heap_push(&h, 5))\n    return 1;\n  int x;\n  while (heap_pop(&h, &x))\n    printf(\"%d \", x);\n  puts(\"\");\n  return 0;\n}\n",
+        "intro": "A min-heap is a complete binary tree where each parent is no greater than either child. The root holds a minimum while sibling values can be in any order.",
+        "explanation": "The live array length is n. For index i, children are 2i+1 and 2i+2 when below n, and for i>0 the parent is (i−1)/2. Push inserts at the last logical slot and moves larger parents down until the new key fits. Pop saves the root, decreases the live length and moves the smaller child upward until the saved last key fits. Each path uses logarithmic levels. The fixed capacity of sixteen keeps index arithmetic bounded. Push rejects full storage, and pop rejects empty storage without modifying the caller’s output.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\ntypedef struct {\n  int data[16];\n  size_t n;\n} Heap;\nbool heap_push(Heap *h, int x) {\n  if (h->n == 16)\n    return false;\n  size_t i = h->n++;\n  while (i && h->data[(i - 1) / 2] > x) {\n    h->data[i] = h->data[(i - 1) / 2];\n    i = (i - 1) / 2;\n  }\n  h->data[i] = x;\n  return true;\n}\nbool heap_pop(Heap *h, int *out) {\n  if (!h->n)\n    return false;\n  *out = h->data[0];\n  int x = h->data[--h->n];\n  if (!h->n)\n    return true;\n  size_t i = 0;\n  while (i * 2 + 1 < h->n) {\n    size_t child = i * 2 + 1;\n    if (child + 1 < h->n && h->data[child + 1] < h->data[child])\n      ++child;\n    if (h->data[child] >= x)\n      break;\n    h->data[i] = h->data[child];\n    i = child;\n  }\n  h->data[i] = x;\n  return true;\n}\n\nint main(void) {\n  Heap h = {0};\n  if (!heap_push(&h, 7) || !heap_push(&h, 2) || !heap_push(&h, 5))\n    return 1;\n  int x;\n  while (heap_pop(&h, &x))\n    printf(\"%d%s\", x, h.n ? \" \" : \"\");\n  puts(\"\");\n  return 0;\n}\n",
         "expected": "2 5 7",
-        "walkthrough": "Repeated removal yields sorted priorities even though an arbitrary heap array position need not be globally ordered.",
+        "walkthrough": "Insert 7 to obtain [7]. Insert 2 and move 7 down to obtain [2, 7]. Insert 5 to obtain [2, 7, 5]. Pop returns 2, saves the last key 5, and places 5 above 7. Repeated removal prints 2, 5, 7.",
         "pitfall": "Binary-searching a heap array assumes an ordering it does not provide.",
         "question": "In a min-heap, which element is guaranteed to be minimal?",
         "choices": [
@@ -1304,17 +1470,129 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "Only the ancestor-to-descendant ordering invariant is required.",
-        "tryit": "In main.c, replace heap_push(&h, 5) with heap_push(&h, 2). Run code. Does each of the two equal priorities appear in the removal sequence?",
+        "tryit": "Change heap_push(&h, 5) to heap_push(&h, 2). Predict and run the complete removal order.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What sequence will two equal minimum keys produce?",
+        "extension": "Test full and empty operations using the returned Boolean. After each successful operation check every child against its parent. Drain the heap and compare with a separately sorted copy of the original values.",
+        "sourceTrace": {
+          "title": "Follow the min-heap array",
+          "scope": "The model follows the original operations, including temporary gaps while a saved key is held separately.",
+          "stateLabels": [
+            "Live array",
+            "Count",
+            "Returned keys"
+          ],
+          "steps": [
+            {
+              "line": 41,
+              "what": "Begin empty.",
+              "why": "There are no live keys.",
+              "values": [
+                "",
+                "0",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 16,
+              "what": "Insert 7 into index 0.",
+              "why": "It is the root.",
+              "values": [
+                "7",
+                "1",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Move 7 down for the incoming key 2.",
+              "why": "The saved key 2 is separate until the gap is filled.",
+              "values": [
+                "7, 7 (temporary gap at 0)",
+                "2",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 16,
+              "what": "Fill the root gap with 2.",
+              "why": "The parent is no larger than its child.",
+              "values": [
+                "2, 7",
+                "2",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 16,
+              "what": "Insert 5 into index 2.",
+              "why": "It is already at least the root key.",
+              "values": [
+                "2, 7, 5",
+                "3",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 23,
+              "what": "Remove minimum 2 and save the last key 5.",
+              "why": "The logical length decreases.",
+              "values": [
+                "2, 7 (temporary gap at 0)",
+                "2",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 36,
+              "what": "Place 5 in the root gap.",
+              "why": "Child 7 is no smaller than 5.",
+              "values": [
+                "5, 7",
+                "2",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 46,
+              "what": "Print the returned minimum.",
+              "why": "The pop has completed and the remaining heap is valid.",
+              "values": [
+                "5, 7",
+                "2",
+                "2"
+              ],
+              "output": "2"
+            },
+            {
+              "line": 47,
+              "what": "Finish the removal sequence.",
+              "why": "The remaining pops return 5 and 7.",
+              "values": [
+                "",
+                "0",
+                "2, 5, 7"
+              ],
+              "output": "2 5 7"
+            }
+          ]
+        }
       },
       "6": {
-        "intro": "A priority scheduler orders pending work by a documented priority key. To run equal-priority tasks in arrival order, include their insertion sequence as a tie-break.",
-        "explanation": "This small scheduler encodes priority and insertion sequence into one bounded integer key, allowing the existing min-heap to break ties FIFO. The encoding is valid only for the stated fixture’s small values; a general scheduler should compare a struct with checked sequence handling. Scheduling priority does not imply that a task is safe to interrupt or run concurrently.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  int data[16];\n  size_t n;\n} Heap;\nbool heap_push(Heap *h, int x) {\n  if (h->n == 16)\n    return false;\n  size_t i = h->n++;\n  while (i && h->data[(i - 1) / 2] > x) {\n    h->data[i] = h->data[(i - 1) / 2];\n    i = (i - 1) / 2;\n  }\n  h->data[i] = x;\n  return true;\n}\nbool heap_pop(Heap *h, int *out) {\n  if (!h->n)\n    return false;\n  *out = h->data[0];\n  int x = h->data[--h->n];\n  if (!h->n)\n    return true;\n  size_t i = 0;\n  while (i * 2 + 1 < h->n) {\n    size_t child = i * 2 + 1;\n    if (child + 1 < h->n && h->data[child + 1] < h->data[child])\n      ++child;\n    if (h->data[child] >= x)\n      break;\n    h->data[i] = h->data[child];\n    i = child;\n  }\n  h->data[i] = x;\n  return true;\n}\n\nint main(void) {\n  Heap h = {0};\n  heap_push(&h, 20);\n  heap_push(&h, 11);\n  heap_push(&h, 12);\n  int x;\n  while (heap_pop(&h, &x))\n    printf(\"priority=%d sequence=%d\\n\", x / 10, x % 10);\n  return 0;\n}\n",
-        "expected": "priority=1 sequence=1\npriority=1 sequence=2\npriority=2 sequence=0",
-        "walkthrough": "The two priority-one tasks leave in sequence order, then priority two. The numeric encoding is a teaching shortcut, not an unbounded identifier format.",
-        "pitfall": "Without aging or another fairness policy, continually arriving high-priority tasks can starve low-priority work.",
+        "intro": "A priority queue selects the next pending task using a stated ordering. Here smaller numeric priority comes first; equal priorities use admission order.",
+        "explanation": "Each Task stores priority, identity and an admission sequence. submit assigns the next sequence only when capacity and sequence bounds allow admission. earlier compares priority first, then the unique increasing sequence. The min-heap uses that comparison for both insertion and removal. A rejected submission leaves the pending set and sequence counter unchanged. This fixture models selection order among pending tasks; actual execution, interruption, concurrency and fairness need additional policies.",
+        "code": "#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n\ntypedef struct { int priority, id; size_t sequence; } Task;\ntypedef struct { Task data[16]; size_t n, next_sequence; } Scheduler;\n\nbool earlier(Task a, Task b) {\n  if (a.priority != b.priority) return a.priority < b.priority;\n  return a.sequence < b.sequence;\n}\n\nbool submit(Scheduler *h, int priority, int id) {\n  if (h->n == 16 || h->next_sequence == SIZE_MAX) return false;\n  Task value = {priority, id, h->next_sequence++};\n  size_t i = h->n++;\n  while (i && earlier(value, h->data[(i - 1) / 2])) {\n    h->data[i] = h->data[(i - 1) / 2];\n    i = (i - 1) / 2;\n  }\n  h->data[i] = value;\n  return true;\n}\n\nbool take(Scheduler *h, Task *out) {\n  if (!h->n) return false;\n  *out = h->data[0];\n  Task value = h->data[--h->n];\n  if (!h->n) return true;\n  size_t i = 0;\n  while (i * 2 + 1 < h->n) {\n    size_t child = i * 2 + 1;\n    if (child + 1 < h->n && earlier(h->data[child + 1], h->data[child])) ++child;\n    if (!earlier(h->data[child], value)) break;\n    h->data[i] = h->data[child];\n    i = child;\n  }\n  h->data[i] = value;\n  return true;\n}\n\nint main(void) {\n  Scheduler h = {0};\n  if (!submit(&h, 2, 101) || !submit(&h, 1, 102) || !submit(&h, 1, 103)) return 1;\n  Task task;\n  while (take(&h, &task))\n    printf(\"priority=%d sequence=%zu id=%d\\n\", task.priority, task.sequence, task.id);\n  return 0;\n}\n",
+        "expected": "priority=1 sequence=1 id=102\npriority=1 sequence=2 id=103\npriority=2 sequence=0 id=101",
+        "walkthrough": "Task 101 receives priority 2 and sequence 0. Tasks 102 and 103 receive priority 1 and sequences 1 and 2. The heap selects 102 then 103, then 101. The equal-priority tasks retain admission order.",
+        "pitfall": "A strict priority policy may delay low-priority work indefinitely if higher-priority work keeps arriving. The heap alone specifies no fairness guarantee.",
         "question": "Does a heap alone guarantee scheduler fairness?",
         "choices": [
           "Yes",
@@ -1322,19 +1600,52 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "It implements the ordering rule, which may permit starvation.",
-        "tryit": "In main.c, insert heap_push(&h, 10); before the removal loop. Run code. Compare priority= and sequence= for tasks with priority 1. How does the encoded sequence break the tie?",
+        "tryit": "Add if (!submit(&h, 1, 104)) return 1; before the take loop. Predict and run the resulting priority, sequence and identity rows.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Where will a fourth priority-1 task be selected?",
+        "extension": "Test admission when full and when next_sequence reaches SIZE_MAX, and verify rejection preserves the next sequence and pending tasks. Check an empty take leaves an initialized Task output unchanged.",
+        "exampleTable": {
+          "caption": "Original tasks and their selection order",
+          "headings": [
+            "Task ID",
+            "Priority",
+            "Admission sequence",
+            "Selection position"
+          ],
+          "rows": [
+            [
+              "101",
+              "2",
+              "0",
+              "3"
+            ],
+            [
+              "102",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "103",
+              "1",
+              "2",
+              "2"
+            ]
+          ]
+        }
       }
     },
     "practicePlan": {
-      "goal": "Schedule tasks with a priority queue and investigate tree balance.",
+      "goal": "Verify AVL invariants and priority selection with a stable tie-break.",
       "tasks": [
-        "Replace encoded integers with a Task struct and comparator, then add an explicit fairness policy.",
-        "Give two tasks equal priority, insert them in a known order, then add higher-priority tasks before each removal."
+        "In the rotations and balanced-tree lesson, test all four insertion directions. Add a recursive checker that independently computes child heights, checks each key against ancestor bounds, verifies cached height and balance, and counts each reachable node. Repeat after each insertion.",
+        "Use this supplied scheduler editor for admission and selection. Admit a fourth equal-priority task, then compare the complete identity sequence. Fill the capacity and check rejected admission leaves n and next_sequence unchanged.",
+        "Check sequence saturation and empty take without overflowing a counter or reading an uninitialized output. Compare popped tasks with an independent ordered sequence, including multiple equal priorities."
       ],
       "checks": [
-        "Check your documented tie-break and fairness policy; verify heap order after every push and pop."
+        "Every inserted distinct AVL node is reachable, strictly ordered and balanced, and its cached height equals the computed height. Equal rejected keys leave the original tree unchanged.",
+        "Priority selection is ascending numeric priority, then ascending admission sequence. A full or saturated scheduler preserves pending tasks and the next sequence."
       ],
       "example": "trees-heaps-6"
     }

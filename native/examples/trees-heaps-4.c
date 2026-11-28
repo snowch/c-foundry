@@ -1,10 +1,4 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct Node {
   int key;
@@ -15,20 +9,18 @@ void inorder(const Node *n) {
   if (!n)
     return;
   inorder(n->left);
-  printf("%d ", n->key);
+  printf(" %d", n->key);
   inorder(n->right);
-}
-const Node *find(const Node *n, int key) {
-  while (n && n->key != key)
-    n = key < n->key ? n->left : n->right;
-  return n;
 }
 int height(const Node *n) { return n ? n->height : 0; }
 int maximum(int a, int b) { return a > b ? a : b; }
 void refresh(Node *n) {
   n->height = 1 + maximum(height(n->left), height(n->right));
 }
+static size_t left_rotations, right_rotations;
+
 Node *rotate_right(Node *root) {
+  ++right_rotations;
   Node *next = root->left;
   root->left = next->right;
   next->right = root;
@@ -37,6 +29,7 @@ Node *rotate_right(Node *root) {
   return next;
 }
 Node *rotate_left(Node *root) {
+  ++left_rotations;
   Node *next = root->right;
   root->right = next->left;
   next->left = root;
@@ -73,8 +66,9 @@ int main(void) {
   Node *root = NULL;
   for (size_t i = 0; i < 3; ++i)
     root = avl_insert(root, &nodes[i]);
-  printf("root=%d height=%d order=", root->key, root->height);
+  printf("root=%d height=%d order:", root->key, root->height);
   inorder(root);
   puts("");
+  printf("left_rotations=%zu right_rotations=%zu\n", left_rotations, right_rotations);
   return 0;
 }

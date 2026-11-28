@@ -1,76 +1,28 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct Node {
   int key;
   struct Node *left, *right;
-  int height;
 } Node;
-void inorder(const Node *n) {
-  if (!n)
-    return;
-  inorder(n->left);
-  printf("%d ", n->key);
-  inorder(n->right);
-}
-const Node *find(const Node *n, int key) {
-  while (n && n->key != key)
-    n = key < n->key ? n->left : n->right;
-  return n;
-}
-int height(const Node *n) { return n ? n->height : 0; }
-int maximum(int a, int b) { return a > b ? a : b; }
-void refresh(Node *n) {
-  n->height = 1 + maximum(height(n->left), height(n->right));
-}
-Node *rotate_right(Node *root) {
-  Node *next = root->left;
-  root->left = next->right;
-  next->right = root;
-  refresh(root);
-  refresh(next);
-  return next;
-}
-Node *rotate_left(Node *root) {
-  Node *next = root->right;
-  root->right = next->left;
-  next->left = root;
-  refresh(root);
-  refresh(next);
-  return next;
-}
-Node *avl_insert(Node *root, Node *item) {
-  if (!root)
-    return item;
-  if (item->key < root->key)
-    root->left = avl_insert(root->left, item);
-  else if (item->key > root->key)
-    root->right = avl_insert(root->right, item);
-  else
-    return root;
-  refresh(root);
-  int balance = height(root->left) - height(root->right);
-  if (balance > 1) {
-    if (item->key > root->left->key)
-      root->left = rotate_left(root->left);
-    return rotate_right(root);
-  }
-  if (balance < -1) {
-    if (item->key < root->right->key)
-      root->right = rotate_right(root->right);
-    return rotate_left(root);
-  }
+
+Node *insert(Node *root, Node *item) {
+  if (!root) return item;
+  if (item->key < root->key) root->left = insert(root->left, item);
+  else if (item->key > root->key) root->right = insert(root->right, item);
   return root;
 }
 
+const Node *find(const Node *node, int key) {
+  while (node && node->key != key)
+    node = key < node->key ? node->left : node->right;
+  return node;
+}
+
 int main(void) {
-  Node a = {1, NULL, NULL, 1}, b = {3, NULL, NULL, 1}, root = {2, &a, &b, 2};
-  printf("three=%d missing=%d\n", find(&root, 3) != NULL,
-         find(&root, 7) == NULL);
+  Node nodes[] = {{2, NULL, NULL}, {1, NULL, NULL}, {3, NULL, NULL}};
+  Node *root = NULL;
+  for (size_t i = 0; i < 3; ++i) root = insert(root, &nodes[i]);
+  printf("three=%d second_missing=%d\n", find(root, 3) != NULL,
+         find(root, 7) == NULL);
   return 0;
 }

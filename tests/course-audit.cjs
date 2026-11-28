@@ -21,7 +21,8 @@ const ledgers = [
   ['strategies', '15'],
   ['lists', '16'],
   ['queues', '17'],
-  ['hash-tables', '18']
+  ['hash-tables', '18'],
+  ['trees-heaps', '19']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
