@@ -310,9 +310,9 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [3.3 for and while loops](https://snowch.github.io/c-foundry/#/chapter/control-flow/3) | Add a source model | Follow each loop’s updates and stopping condition before comparing a bounded do–while edit. |
 | [3.4 break and continue](https://snowch.github.io/c-foundry/#/chapter/control-flow/4) | Add | Which values reach printf in the supplied for loop? |
 | [3.5 Number guessing and input validation](https://snowch.github.io/c-foundry/#/chapter/control-flow/5) | Keep text/output | The starter classifies a single guess. The separate practice adds repetition and higher/lower feedback. |
-| [4.1 Parameters, return values, and prototypes](https://snowch.github.io/c-foundry/#/chapter/functions/1) | Keep text/output | The prototype, call and return value are adjacent in the short program; retain their concrete syntax. |
-| [4.2 Passing arguments by value](https://snowch.github.io/c-foundry/#/chapter/functions/2) | Retain | Changing a copied integer does not change the caller’s integer. |
-| [4.3 Scope, lifetime, and storage duration](https://snowch.github.io/c-foundry/#/chapter/functions/3) | Retain | An ordinary automatic local object cannot be used after its lifetime ends. |
+| [4.1 Parameters, return values, and prototypes](https://snowch.github.io/c-foundry/#/chapter/functions/1) | Add a source model | Follow entry, the returned value and the caller’s output using the original file. |
+| [4.2 Passing arguments by value](https://snowch.github.io/c-foundry/#/chapter/functions/2) | Retain | Follow original, the copied parameter value, and the result in the supplied add_one example. |
+| [4.3 Scope, lifetime, and storage duration](https://snowch.github.io/c-foundry/#/chapter/functions/3) | Add a source model and retain the lifetime diagram | Follow one static object across calls and compare with an automatic local recreated on each call. |
 | [4.4 Decomposing a problem into functions](https://snowch.github.io/c-foundry/#/chapter/functions/4) | Keep text/output | Named helper functions already show the decomposition; an architecture chart would add navigation without explaining a hidden state. |
 | [4.5 Testing functions independently](https://snowch.github.io/c-foundry/#/chapter/functions/5) | Keep text/output | The individual expected/actual checks are the evidence; a figure would repeat their pass/fail output. |
 | [5.1 Array indexing and bounds](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/1) | Retain | Index 4 is the boundary, not another element. |
@@ -330,7 +330,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [6.3 Arrays, pointers, and pointer arithmetic](https://snowch.github.io/c-foundry/#/chapter/pointers/3) | Retain | For [2, 5), the candidate indices are 2, 3, and 4. |
 | [6.4 const and pointer declarations](https://snowch.github.io/c-foundry/#/chapter/pointers/4) | Add | May the pointer move, and may it change its target? |
 | [6.5 Swapping values through pointers](https://snowch.github.io/c-foundry/#/chapter/pointers/5) | Retain | The parameter has its own pointer value and still points to the caller’s object. |
-| [7.1 Stack storage and heap allocation](https://snowch.github.io/c-foundry/#/chapter/allocation/1) | Retain | An ordinary automatic local object cannot be used after its lifetime ends. |
+| [7.1 Stack storage and heap allocation](https://snowch.github.io/c-foundry/#/chapter/allocation/1) | Add a source model and retain the lifetime diagram | Follow one static object across calls and compare with an automatic local recreated on each call. |
 | [7.2 malloc, calloc, realloc, and free](https://snowch.github.io/c-foundry/#/chapter/allocation/2) | Retain | For a nonzero size, failure preserves the original allocation. |
 | [7.3 Allocation failure and size calculations](https://snowch.github.io/c-foundry/#/chapter/allocation/3) | Retain | For a nonzero size, failure preserves the original allocation. |
 | [7.4 Leaks, dangling pointers, and double frees](https://snowch.github.io/c-foundry/#/chapter/allocation/4) | Retain | Once the allocation is released, both pointers lose their valid target. |

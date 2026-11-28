@@ -31,3 +31,7 @@ The [Chapter 2 ledger](chapter-02.json) covers 326 items across the overview, fi
 ## Chapter 3 · Decisions and repetition
 
 The [Chapter 3 ledger](chapter-03.json) covers 368 items across the overview, five readings and repeated-guess practice. It records the branch and loop models, the short-circuit path table, and the single-guess input contract. The Chromium walkthrough checks each model state and runs boundary scores, both short-circuit paths, a bounded do–while variant, and empty, invalid and out-of-range input. [Chapter 3 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242749790)
+
+## Chapter 4 · Functions and program structure
+
+The [Chapter 4 ledger](chapter-04.json) covers 407 items across the overview, five readings, rectangle practice and running-sum practice. It records the call/return model, caller and parameter values, static and automatic storage, and the distinction between source assertions and Console output. The browser walkthrough runs a prototype edit, checks both storage durations, verifies assertion failure and repair, and runs both graded practices. [Chapter 4 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242763139)

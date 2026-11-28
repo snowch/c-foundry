@@ -2,7 +2,7 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Give computations names and interfaces. Learn how calls pass values, how local state behaves, and how to test a function separately from input and output.
+Give computations names so you can call them from other parts of a program. Follow arguments and return values, compare how long local objects exist, and test results independently of input and output.
 
 ## Outcomes
 
@@ -12,9 +12,9 @@ Give computations names and interfaces. Learn how calls pass values, how local s
 
 ## 4.1 Parameters, return values, and prototypes
 
-A function packages a computation behind a name, parameter list, and return type. Calling it supplies argument values; execution enters its body and later returns to the caller.
+A function is a named piece of code that can receive values and return a result. A call supplies arguments, runs the function body and returns control to the caller.
 
-A definition includes the body. A declaration or prototype describes the interface so a caller can be checked before the definition is encountered. In `int twice(int value)`, value is a parameter local to the function and the result type is int. The call `twice(21)` supplies 21 as an argument. A return expression computes the value delivered to the caller. Write void in the parameter list of a C17 function that accepts no arguments.
+A function definition includes its body. A declaration tells the compiler the function’s name and type. A prototype is a declaration that specifies parameter types. In `int twice(int value)`, value is the parameter, and int is both its type and the return type. The call `twice(21)` supplies the argument 21. In C17, use `void` in the parameter list to declare a function that takes no arguments.
 
 ### main.c
 
@@ -31,6 +31,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which function computes 42 and which function prints it?
+
 Output:
 
 ```text
@@ -39,7 +41,23 @@ Output:
 
 The argument 21 initializes the parameter value. The body computes 42 and returns it. That return value becomes the argument passed to printf. Defining twice above main also declares it before the call; in a larger file, a prototype can appear first and the definition later.
 
-**Watch for:** A return type is a contract. A function that promises an int must provide an appropriate result on every normal path where its caller uses that result. Compiler warnings help detect missing returns.
+**Read the interface of twice**
+
+| Role | Example |
+| --- | --- |
+| Return type | int |
+| Function name | twice |
+| Parameter | int value |
+| Argument at the call | 21 |
+
+### Follow the call and the return
+
+- Line 8. Evaluate twice(21) before printf can start. printf needs the value returned from twice. (Argument at the call = 21, Returned value = —)
+- Line 3. The call initializes the parameter value to 21. A parameter is a local object the function body can use. (Argument at the call = 21, Returned value = —)
+- Line 4. Evaluate value * 2 and return 42 to main. The return statement supplies the result of the call expression. (Argument at the call = 21, Returned value = 42)
+- Line 8. printf receives 42 and writes it to Console. twice returns a value. The caller decides what to do with it. (Argument at the call = 21, Returned value = 42)
+
+**Watch for:** A function returning int needs a result on paths where the caller uses it. If twice reaches its closing brace without returning, using that result has undefined behavior. Read warnings about missing returns. The doubling examples use small arguments whose products fit in int.
 
 **Check:** What is the value of twice(4)?
 
@@ -53,7 +71,9 @@ The argument 21 initializes the parameter value. The body computes 42 and return
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/1). In main.c, replace the definition of twice above main with int twice(int value); and place the original definition below main. Choose Run code. Does Console still print 42? What information does main get from the prototype?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/1). In main.c, cut the whole twice definition, including both braces. Put int twice(int value); in the old location above main. Paste the definition after main’s closing brace. Predict the result and choose Run code. Explain what the declaration tells the compiler before the call.
+
+**Extend the example:** Define int triple(int value) above main using twice as a pattern. Change the call inside printf to triple(21). Predict the output and run. Keep the argument small enough that multiplying by three fits in int.
 
 ### References and help
 
@@ -87,15 +107,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 C passes arguments by value: a parameter receives a value of its own. Assigning to that parameter does not replace the caller’s variable.
 
-Think of the call as initializing a new local parameter from the argument. The parameter and the caller’s object then have separate identities. If a caller needs a computed result, return it and assign it explicitly. Later, pointers let functions access objects through addresses, but those pointer arguments are also passed by value. That is an extension of this rule, not an exception to it.
-
-### A parameter is a separate object
-
-Separate illustration: assigning 42 to parameter n leaves caller variable x at 10.
-
-Before the call, caller variable x contains 10. The function receives a copy, parameter n, also containing 10. Assigning 42 to n changes n alone; x remains 10.
-
-The arrow represents copying a value, not shared storage.
+A function parameter is a separate object initialized from the argument value. Changing the parameter leaves the caller’s object unchanged. Return a result and assign it in the caller when the caller needs an update. Part 2 passes addresses so a function can access existing objects. Those addresses are also passed by value.
 
 ### main.c
 
@@ -115,6 +127,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will original and result hold after add_one returns?
+
 Output:
 
 ```text
@@ -122,6 +136,14 @@ Output:
 ```
 
 value begins at 10 inside add_one, then becomes 11. original in main remains 10. result receives the returned 11. If you instead want original to hold 11, write original = add_one(original). This makes the data flow visible at the call site.
+
+### Changing the parameter leaves original at 10
+
+Follow the value copied to add_one and the result returned to main.
+
+main stores 10 in original. The call copies 10 into the parameter value. add_one increments only that parameter, returns 11, and leaves main’s original at 10. main stores the returned 11 in result, then prints original and result as 10 11.
+
+The arrow represents copying the argument. This diagram illustrates C objects and leaves registers and physical storage unspecified.
 
 **Watch for:** Matching variable names do not create shared storage. A local variable or parameter named original in another function would still be a separate object.
 
@@ -136,7 +158,9 @@ No. The increment changes the parameter copy. Only the returned result is given 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/2). In main.c, insert original = result; above printf. Choose Run code. Compare both Console numbers with 10 11. Which assignment changes the caller’s variable?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/2). Run the unchanged main.c. Insert original = result; immediately before printf. Predict and run, then name the statement that changed original. Open Editor tools and choose Restore starter. Replace the result initializer with add_one(20). Predict both numbers and check Console again.
+
+**Extend the example:** Restore the starter. Define add_two above main by adapting add_one. Change the call to add_two(original), predict both numbers, then run. Explain how main could store the returned result back into original.
 
 ### References and help
 
@@ -160,9 +184,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 4.3 Scope, lifetime, and storage duration
 
-Scope determines where a name can be used. Lifetime determines when its object exists. These ideas are related, but they answer different questions.
+Where can you use the name count? When does its object exist? Scope answers the first question. Lifetime answers the second.
 
-An automatic local object normally exists for the execution of its block. A static local object keeps its stored value for the entire program while its name remains local to that scope. A name declared in an inner block can hide a name from an outer block, which is called shadowing. Use distinct names when hiding would confuse a reader. File-scope objects and linkage receive a fuller treatment in the multi-file chapter.
+Scope is the region of source where a name is visible. Storage duration describes how long an object has storage. An ordinary local int has automatic storage duration. Each call creates a new instance for its block. A local static int has static storage duration and exists for the whole program run. Its name is still visible only within its scope. [Chapter 9 covers names and linkage across files](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2).
 
 ### Scope entry and object lifetime
 
@@ -190,6 +214,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What does each call to next_count return, and what happens when you run the whole program again?
+
 Output:
 
 ```text
@@ -197,9 +223,24 @@ Output:
 2
 ```
 
-The static object count is initialized once and survives the first return. The second call therefore increments 1 to 2. If count were an ordinary local initialized to zero on each call, both calls would return 1. Persistent state can be useful, but it makes calls depend on history and can later require synchronization.
+The static count is initialized to zero before program startup. The first call increments it and returns 1. The second call uses that same object and returns 2. An ordinary local initialized to zero on each call would return 1 both times. A fresh run starts with a fresh static count.
 
-**Watch for:** Do not return the address of an ordinary local variable for later use: its lifetime ends when the relevant block exits. Part 2 makes that memory rule concrete with pointer examples.
+**Compare count in one program run**
+
+| Declaration | When initialized | Call 1 | Call 2 |
+| --- | --- | --- | --- |
+| static int count = 0 | Before program startup | 1 | 2 |
+| int count = 0 | Each call | 1 | 1 |
+
+### Follow the shared count across calls
+
+- Line 4. Before startup, initialize the static count to zero. Static storage lasts throughout the program run. (Call = Before main, Stored count = 0)
+- Line 5. The first call increments count to 1. The object exists before the call and will still exist after it returns. (Call = First, Stored count = 1)
+- Line 10. The first printf writes the returned 1. The caller receives the integer result. count stays in the function’s scope. (Call = First, Stored count = 1)
+- Line 5. The second call increments the same count to 2. It starts from the value left by the first call. (Call = Second, Stored count = 2)
+- Line 11. The second printf writes the returned 2. The two calls shared one static count for this run. (Call = Second, Stored count = 2)
+
+**Watch for:** An ordinary local object’s lifetime ends when its block exits. [Part 2 explains why saving its address does not keep it alive](https://snowch.github.io/c-foundry/#/chapter/allocation/1).
 
 **Check:** If next_count declares int count = 0 instead of static int count = 0, what does its second call return?
 
@@ -213,7 +254,9 @@ The static object count is initialized once and survives the first return. The s
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/3). In next_count in main.c, replace static int count = 0; with int count = 0;. Choose Run code again without editing the two calls. Why does Console print 1 twice instead of 1 then 2?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/3). In next_count in main.c, change static int count = 0; to int count = 0;. Keep both calls in main. Predict the two Console lines and choose Run code. Explain when a new count object is initialized. Choose Restore starter from Editor tools and run again.
+
+**Extend the example:** With the static declaration restored, add a third identical printf call in main. Predict all three lines and run. Run the same version again to check when the sequence resets.
 
 ### References and help
 
@@ -237,9 +280,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 4.4 Decomposing a problem into functions
 
-Decomposition separates a program into pieces with clear responsibilities. Begin with a computation that accepts values and returns a result, keeping input and printing outside it.
+Split a program into functions when each can do a clear job. Start with a calculation that accepts values and returns a result. Let the caller handle reading and printing.
 
-A rectangle calculator can separate area from perimeter. Each function then has a small contract: nonnegative, suitably bounded dimensions enter, and a numeric result comes back. main can validate input, call the functions, and format the result. This is easier to reason about than a helper that reads input, changes unrelated state, calculates, and prints all at once. Splitting into functions is useful when it clarifies an interface, not merely to make every function tiny.
+A rectangle calculator needs two results. Give area and perimeter separate functions that receive width and height. The example supplies fixed dimensions. In the practice, main reads and validates dimensions between 1 and 100, then calls both helpers and formats their results.
 
 ### main.c
 
@@ -262,28 +305,31 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will each helper return for a 3 by 4 rectangle?
+
 Output:
 
 ```text
 area=12 perimeter=14
 ```
 
-The two helper calls depend only on their parameters and do not change shared state, so their unspecified argument evaluation order is harmless here. Both results are ready when printf formats them. In the chapter exercise, dimensions are restricted to 1 through 100 so the integer operations stay comfortably within the required range.
+With width 3 and height 4, area returns 12 and perimeter returns 14. Neither helper reads input or prints. Their results are ready before printf displays them. The C language leaves the order of the two argument evaluations unspecified. These helpers do not depend on each other, so either order gives the same result.
 
-**Watch for:** A function name should reveal its result or effect. Also document input constraints: moving a multiplication into a helper does not remove its overflow risks.
+**Watch for:** A function name should reveal its result or effect. Document the valid input range too. Arithmetic inside a helper can still overflow when its inputs fall outside that range.
 
-**Check:** In the rectangle calculator, which responsibility belongs in main rather than the area helper?
+**Check:** Which job belongs in main in this design?
 
-1. Formatting the final output
-2. Making area read from stdin
+1. Formatting the returned area and perimeter
+2. Calculating width * height
+3. Calculating 2 * (width + height)
 
 <details><summary>Answer</summary>
 
-Formatting the final output. Keeping I/O at the boundary leaves the computation easy to call and test independently.
+Formatting the returned area and perimeter. Keeping I/O at the boundary leaves the computation easy to call and test independently.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/4). In main.c, change width from 3 to 5, leaving height at 4. Choose Run code. Compare area= and perimeter= in Console. Which function multiplies the dimensions and which adds them?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/4). In main.c, change width from 3 to 5 and keep height at 4. Predict area= and perimeter= before choosing Run code. In Console, identify which result came from each helper. Implement both helpers in the chapter’s rectangle practice to test them at the supported bounds.
 
 ### References and help
 
@@ -307,9 +353,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 4.5 Testing functions independently
 
-Testing a function means checking its result against its contract for representative inputs. Include ordinary cases and the boundaries where a condition changes behavior.
+A function’s contract describes the result it should return for valid inputs. Test ordinary inputs and values near boundaries where its behavior changes.
 
-For a maximum-of-two function, try a first argument that is larger, a second argument that is larger, and equal arguments. Negative values and zero exercise cases that positive-only checks miss. `assert` from `<assert.h>` checks a programmer expectation while assertions are enabled. It is not a replacement for validating external input, and compiling with NDEBUG removes assertions. Never put required side effects into an assertion.
+For maximum(a, b), test a larger first argument, a larger second argument and equal arguments. Include negative values and zero. The `assert` macro from `<assert.h>` checks a condition when assertions are enabled. When the condition is false, the program reports a failure and terminates. Defining `NDEBUG` before including the header disables the checks. Keep input validation and required operations outside assertions.
 
 ### main.c
 
@@ -331,28 +377,33 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which of the original assertions exercises each return path?
+
 Output:
 
 ```text
 checks passed
 ```
 
-All calls are pure computations. An incorrect result would stop the assertion-enabled program at the failed expectation. The final line is reached only after the checks pass. These three tests are useful evidence, not a proof for every possible pair of ints. The function’s two return paths also need to be understood.
+The assertions check (5, 2), (-3, 0) and (4, 4). With assertions enabled, the final puts runs only after all three pass. These cases give evidence for specific inputs. Inspect both return paths to explain why they work.
 
-**Watch for:** An output check can pass even when the intended technique was not used. Combine tests with an explanation of the control flow and constraints, rather than treating a green result as the whole learning goal.
+**Watch for:** An output check can pass even if a program uses the wrong method. Explain the control flow and input constraints along with the tests you run.
 
 **Check:** Why should a required increment not be written inside assert?
 
-1. Assertions can be removed by NDEBUG
-2. assert always runs twice
+1. An assertion can be disabled, so the required increment would be skipped
+2. assert evaluates the increment and then checks the result even when assertions are disabled
+3. assert guarantees that the increment cannot overflow
 
 <details><summary>Answer</summary>
 
-Assertions can be removed by NDEBUG. Removing assertions must not remove behavior the program needs.
+An assertion can be disabled, so the required increment would be skipped. Removing assertions must not remove behavior the program needs.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/5). In main.c, add assert(maximum(-5, -2) == -2); before puts. Choose Run code and check for checks passed. Then use -5 as the expected value and run again. What evidence tells you the compiler succeeded but an assertion stopped the program?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/5). In main.c, add assert(maximum(-5, -2) == -2); immediately before puts. Predict whether the check passes, then choose Run code. Confirm checks passed in Console. Change the expected result to -5 and run again. Find the failed assertion in Compiler and execution messages. Console may keep the earlier successful output and label it as previous. Restore the expected result to -2 and run again.
+
+**Extend the example:** Restore the starter. Reverse a > b in maximum to a < b, run, and identify the first failed assertion. Repair the comparison. Include limits.h and add assert(maximum(INT_MIN, INT_MAX) == INT_MAX); before puts. Run it. Then add a test with the arguments reversed. For each test, name the return path it covers.
 
 ### References and help
 
@@ -376,10 +427,22 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
+The rectangle practice separates calculation from input and output. The loops practice applies the same idea to a running sum.
+
+### Build a rectangle calculator
+
 Edit `native/exercises/functions.c`, then run:
 
 ```sh
 make exercise EXERCISE=functions
+```
+
+### Variables & loops
+
+Edit `native/exercises/loops.c`, then run:
+
+```sh
+make exercise EXERCISE=loops
 ```
 
 Chapter workspace command: `make chapter CHAPTER=functions`.
