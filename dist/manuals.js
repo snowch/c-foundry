@@ -45,6 +45,14 @@
   document.addEventListener('change',event=>{if(event.target.id==='help-manual-section')showSection();if(['help-prediction','help-failure','help-transfer'].includes(event.target.id))saveHelp();});
   document.addEventListener('input',event=>{if(['help-prediction','help-transfer'].includes(event.target.id))saveHelp();});
   window.addEventListener('c-foundry:route',()=>{const state=savedHelp();for(const id of ['help-prediction','help-failure','help-transfer']){const el=document.getElementById(id);if(el&&state[id]!==undefined)el.value=state[id];}});
+  function resetRunEvidence(lessonId) {
+    if (lessonId !== 'example-first-program-6') return;
+    const starterEvidence = document.getElementById('help-run-evidence');
+    const transferEvidence = document.getElementById('help-transfer-feedback');
+    if (starterEvidence) starterEvidence.textContent = starterPrompt;
+    if (transferEvidence) transferEvidence.textContent = transferPrompt;
+  }
+  window.addEventListener('c-foundry:program-start', ({detail: run}) => resetRunEvidence(run?.lessonId));
   window.addEventListener('c-foundry:program-run', ({detail: run}) => {
     if (run?.lessonId !== 'example-first-program-6') return;
     const starterEvidence = document.getElementById('help-run-evidence');
@@ -59,7 +67,19 @@
     starterEvidence.textContent = starterPrompt;
     transferEvidence.textContent = transferPrompt;
     if (!(original || changed)) {
-      transferEvidence.textContent = 'Read Console for this run. Restore the starter or make the specified edit to compare with the saved predictions.';
+      const lines = String(run.output ?? '').split(/\r?\n/).filter(line => /^count\s*=/.test(line.trim()));
+      const match = lines.length === 1 && lines[0].trim().match(/^count\s*=\s*([+-]?\d+)$/);
+      if (!match) {
+        transferEvidence.textContent = 'Console does not show one unambiguous count= integer for this run.';
+        return;
+      }
+      const observed = match[1];
+      const prediction = document.getElementById('help-transfer').value;
+      const comparison = prediction === '' ? '' : Number(prediction) === Number(observed)
+        ? ' Your prediction matches this displayed number.'
+        : ' You predicted ' + prediction + '.';
+      transferEvidence.textContent = 'Console shows count=' + observed + '.' + comparison +
+        ' This edited program was not verified against the documented example; check what its count= line represents.';
       return;
     }
 
