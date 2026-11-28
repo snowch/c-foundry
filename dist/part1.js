@@ -377,7 +377,7 @@ window.PART_ONE = {
     "practiceIntro": "Calculate an integer total and a fractional share from the same amount."
   },
   "control-flow": {
-    "intro": "Turn a sequence of statements into decisions and repetitions. Finish with a bounded-input guessing game that can reject a bad guess and terminate deliberately.",
+    "intro": "Choose which statements run and repeat work with loops. Combine decisions and repetition in the practice by writing a guessing game with a bounded input contract.",
     "outcomes": [
       "Trace branch conditions and short-circuit guards.",
       "Explain loop initialization, condition, update, break, and continue.",
@@ -386,12 +386,12 @@ window.PART_ONE = {
     "practice": "guess",
     "topics": {
       "1": {
-        "intro": "A decision chooses which statements run. For numeric conditions, zero is false and every nonzero value is true. A comparison usually expresses that decision more clearly than relying on an unexplained number.",
-        "explanation": "<code>if</code> executes a statement or block when its condition is true. An else branch handles the alternative. Use braces even for short branches while learning: they keep later edits unambiguous. <code>switch</code> selects among integer-valued cases. A break exits the switch; without it, execution may continue into the following case. Use default for the unmatched case when that is meaningful.",
+        "intro": "A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit.",
+        "explanation": "<code>if</code> runs its body when the condition is true. <code>else</code> runs the alternative when it is false. Put braces around both bodies. <code>switch</code> chooses a starting case by matching an integer value. <code>break</code> exits the switch. <code>default</code> handles values that match no case.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 72;\n    if (score >= 50) {\n        puts(\"pass\");\n    } else {\n        puts(\"retry\");\n    }\n    int command = 2;\n    switch (command) {\n        case 1: puts(\"start\"); break;\n        case 2: puts(\"stop\"); break;\n        default: puts(\"unknown\"); break;\n    }\n    return 0;\n}\n",
         "expected": "pass\nstop",
-        "walkthrough": "The comparison 72 >= 50 is true, so only the pass branch runs. The switch then selects case 2 and prints stop. Its break leaves the switch. A switch is not a loop: the cases describe alternatives within that one selection, not repeated iterations.",
-        "pitfall": "A single = assigns rather than compares. In addition, forgetting break can create unintended fallthrough. Both mistakes may compile; understanding the control flow is still necessary.",
+        "walkthrough": "72 >= 50 is true, so the first branch calls puts, which writes pass followed by a newline. The switch selects case 2 and prints stop. Its break leaves the switch. A single switch can enter one case and continue to the next when execution reaches its label without a break.",
+        "pitfall": "A single = assigns. Use == to compare for equality. Without break, execution can continue into the next switch case even when that label does not match. That is called fallthrough.",
         "question": "For if (score >= 50), which branch runs when score is exactly 50?",
         "choices": [
           "pass",
@@ -399,15 +399,52 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "The >= comparison includes equality. Boundary values belong in your tests.",
-        "tryit": "In main.c, change score from 72 to 49 and command from 2 to 9. Predict the first and second lines before you choose Run code. Which branch and switch case produced the new lines?",
-        "input": ""
+        "tryit": "In main.c, change score from 72 to 49. Predict the first line, then choose Run code. Leave score at 49 and change command from 2 to 9. Predict the second line and run again. Name the branch and case label that produced each line.",
+        "input": "",
+        "prediction": "Which branch prints the first line, and which case prints the second?",
+        "extension": "Keep command at 2 and run the example with score set to 49, then 50, then 51. Predict the first line for each score before running. Identify the boundary where the result changes.",
+        "sourceTrace": {
+          "title": "Follow the if and the switch",
+          "scope": "These steps follow the original score and command in main.c. Run code to see the result of different values.",
+          "stateLabels": [],
+          "steps": [
+            {
+              "line": 5,
+              "what": "The test 72 >= 50 is true.",
+              "why": "The condition selects the if body.",
+              "output": "",
+              "values": []
+            },
+            {
+              "line": 6,
+              "what": "puts writes pass and a newline.",
+              "why": "Only the selected if body runs.",
+              "output": "pass",
+              "values": []
+            },
+            {
+              "line": 11,
+              "what": "Read command, which holds 2.",
+              "why": "The switch matches that value to case 2.",
+              "output": "pass",
+              "values": []
+            },
+            {
+              "line": 13,
+              "what": "Case 2 prints stop and reaches break.",
+              "why": "break leaves this switch before default.",
+              "output": "pass\nstop",
+              "values": []
+            }
+          ]
+        }
       },
       "2": {
-        "intro": "Logical operators combine conditions. Use && for both conditions, || for either condition, and ! to invert a truth value. Write the comparisons explicitly so the code reads like the rule.",
-        "explanation": "C evaluates the left operand of && first and evaluates the right operand only if the left is true. For ||, the right operand is evaluated only if the left is false. This short-circuit behavior can protect a later operation: check that a divisor is nonzero before dividing. To test whether x is between two limits, write <code>x > 0 && x < 10</code>; the mathematical-looking <code>0 < x < 10</code> does not mean the same thing in C.",
+        "intro": "Combine two conditions with && when both must be true, or || when either can be true. Use ! to reverse a truth value. These operators can skip a later expression when the first result is enough.",
+        "explanation": "C evaluates the left operand of && first. Only a true left operand leads to the right operand. For ||, only a false left operand leads to the right operand. Write <code>x > 0 && x < 10</code> for an open range. C groups <code>0 &lt; x &lt; 10</code> as <code>(0 &lt; x) &lt; 10</code>, comparing the first comparison’s result, 0 or 1, with 10.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int divisor = 0;\n    int numerator = 10;\n    if (divisor != 0 && numerator / divisor > 2) {\n        puts(\"large quotient\");\n    } else {\n        puts(\"not evaluated or too small\");\n    }\n    return 0;\n}\n",
         "expected": "not evaluated or too small",
-        "walkthrough": "The first comparison is false, so the division is not evaluated. The program therefore avoids dividing by zero. Reversing the operands would remove that protection. The order here is a language guarantee of &&, unlike the general evaluation-order questions raised by ordinary arithmetic expressions.",
+        "walkthrough": "In the starter, the left comparison is false and && skips the division. With divisor 5, the left comparison is true and the quotient is 2, so the else body still runs. The same Console message can come from different evaluation paths. Keep the nonzero check on the left. Reversing these operands would let division by zero happen.",
         "pitfall": "The bitwise operators & and | do not provide the same short-circuit rule. They have useful roles in bit manipulation, but should not replace && and || in these guards.",
         "question": "In divisor != 0 && numerator / divisor > 2, is the division evaluated when divisor is zero?",
         "choices": [
@@ -416,12 +453,39 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "The false left operand of && skips its right operand.",
-        "tryit": "In main.c, change divisor from 0 to 2, then to 5. Choose Run code after each change. Which Console message shows the right-hand comparison succeeded, and which runs actually evaluated the division?",
-        "input": ""
+        "tryit": "Run the unchanged main.c with divisor = 0. Change divisor to 2, predict whether division runs and whether its result exceeds 2, then run. Repeat with divisor 5. For each attempt record the left comparison, whether division ran, any quotient, and the Console line.",
+        "input": "",
+        "exampleTable": {
+          "caption": "Modeled paths for numerator = 10",
+          "headings": [
+            "divisor",
+            "Division",
+            "Console"
+          ],
+          "rows": [
+            [
+              "0",
+              "Skipped",
+              "not evaluated or too small"
+            ],
+            [
+              "2",
+              "Evaluated, quotient 5",
+              "large quotient"
+            ],
+            [
+              "5",
+              "Evaluated, quotient 2",
+              "not evaluated or too small"
+            ]
+          ]
+        },
+        "prediction": "Does division run when divisor is zero? Which message will Console show?",
+        "extension": "Restore the starter. Replace the condition with divisor == 0 || numerator / divisor > 2. Predict whether division runs with divisor 0, then choose Run code. Explain why the branch now prints large quotient even though the division was skipped."
       },
       "3": {
         "intro": "A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output.",
-        "explanation": "A for loop gathers initialization, condition, and update in one place. Its condition is tested before each iteration. A while loop also tests before its body, while do–while tests afterward and therefore runs the body at least once. Track a small example by hand: record the loop variable before the body, the output, and its next value. Make sure the loop can progress toward termination.",
+        "explanation": "A <code>for</code> loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A <code>while</code> loop also tests before its body. Its update is usually in the body. A <code>do</code>–<code>while</code> loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    int remaining = 2;\n    while (remaining > 0) {\n        remaining--;\n    }\n    printf(\"remaining=%d\\n\", remaining);\n    return 0;\n}\n",
         "expected": "0\n1\n2\nremaining=0",
         "walkthrough": "The for body sees i equal to 0, 1, and 2. After the update makes it 3, the condition is false. The while loop subtracts one twice and stops at zero. Neither loop executes its body after its condition has become false. This is why < n and <= n often differ by one iteration.",
@@ -433,16 +497,98 @@ window.PART_ONE = {
           "4"
         ],
         "answer": 1,
-        "why": "The printing loop runs for i = 0, 1, and 2, then stops when i < 3 becomes false. The loop you write for remaining is a different loop.",
-        "tryit": "In main.c, replace the while loop with for (; remaining > 0; remaining--) { }. Choose Run code. Compare the numbers and remaining= line with the original and explain why the final value is the same.",
-        "input": ""
+        "why": "The printing loop runs for i = 0, 1 and 2. It stops when i becomes 3 and i < 3 is false.",
+        "tryit": "In main.c, replace the entire while (remaining > 0) block with for (; remaining > 0; remaining--) { }. The first clause is empty because remaining already holds 2. The last clause subtracts one after each empty body. Predict the final remaining= line, then choose Run code and compare with the starter.",
+        "input": "",
+        "prediction": "Which values reach printf, and what is remaining at the end?",
+        "extension": "Restore the starter. Set remaining to 0 and replace its while block with do { remaining--; } while (remaining > 0);. Predict remaining= and run. Explain why the body can run with an initially false condition.",
+        "sourceTrace": {
+          "title": "Follow each loop to its stopping test",
+          "scope": "This model follows the starter. Run code to compare your own loop or stopping condition.",
+          "stateLabels": [
+            "i in the for loop",
+            "remaining"
+          ],
+          "steps": [
+            {
+              "line": 5,
+              "what": "Print 0 on the first iteration.",
+              "why": "The test i < 3 is true with i equal to 0.",
+              "output": "0",
+              "values": [
+                "0",
+                ""
+              ]
+            },
+            {
+              "line": 5,
+              "what": "Print 1 on the second iteration.",
+              "why": "The update increased i by one and the test is still true.",
+              "output": "0\n1",
+              "values": [
+                "1",
+                ""
+              ]
+            },
+            {
+              "line": 5,
+              "what": "Print 2 on the third iteration.",
+              "why": "The update and test allow one more trip through the body.",
+              "output": "0\n1\n2",
+              "values": [
+                "2",
+                ""
+              ]
+            },
+            {
+              "line": 4,
+              "what": "The test fails with i equal to 3.",
+              "why": "A false condition ends the for loop before its body runs again.",
+              "output": "0\n1\n2",
+              "values": [
+                "3",
+                ""
+              ]
+            },
+            {
+              "line": 9,
+              "what": "Subtract one from remaining, leaving 1.",
+              "why": "The while test accepted its initial value of 2.",
+              "output": "0\n1\n2",
+              "values": [
+                "",
+                "1"
+              ]
+            },
+            {
+              "line": 9,
+              "what": "Subtract one again, leaving 0.",
+              "why": "remaining was still positive at the second test.",
+              "output": "0\n1\n2",
+              "values": [
+                "",
+                "0"
+              ]
+            },
+            {
+              "line": 11,
+              "what": "Print remaining=0 after the while loop.",
+              "why": "The next while test fails when remaining holds 0.",
+              "output": "0\n1\n2\nremaining=0",
+              "values": [
+                "",
+                "0"
+              ]
+            }
+          ]
+        }
       },
       "4": {
-        "intro": "break and continue change the ordinary path through a loop. Use them when they make a termination or skip rule clearer; avoid using them to hide a complicated set of conditions.",
+        "intro": "break ends a loop early. continue skips the rest of the current iteration. Follow the loop to see which numbers print and where it stops.",
         "explanation": "break leaves the nearest enclosing loop or switch. continue skips the rest of the current loop iteration. In a for loop, continue proceeds to the update expression and then tests the condition again. In a while loop, it returns directly to the condition, so a necessary update below continue would be skipped. Trace these paths separately when debugging.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 7; i++) {\n        if (i == 2) continue;\n        if (i == 5) break;\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}\n",
         "expected": "0\n1\n3\n4",
-        "walkthrough": "At i = 2, continue skips printf but the for update still increments i. At i = 5, break exits before printing and before another iteration. The values 5 and 6 are never printed. A break inside a switch nested in a loop would leave that switch rather than automatically leaving the loop.",
+        "walkthrough": "The loop prints 0 and 1. When i is 2, continue skips printf and goes to the for update. The loop prints 3 and 4. With i equal to 5, break leaves the loop before printing or updating. The loop never reaches 6. If a switch is nested in a loop, a break in that switch leaves the switch.",
         "pitfall": "Always ask which construct is nearest. Also, a continue can bypass cleanup or other work later in a loop body; resource handling becomes important when allocations and files are introduced.",
         "question": "In the original loop, which i value triggers break and ends the loop early?",
         "choices": [
@@ -452,16 +598,17 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "2 skips one iteration; 5 triggers break and ends the loop.",
-        "tryit": "In main.c, change if (i == 5) break; to if (i == 4) break;. Choose Run code. Which final number disappears, and why is number 2 absent from both runs?",
-        "input": ""
+        "tryit": "In main.c, change if (i == 5) break; to if (i == 4) break;. Predict every output line before choosing Run code. Compare the new Console lines with the starter. Why do both versions skip 2, and why does the changed version also leave out 4?",
+        "input": "",
+        "prediction": "Which visited i values print? Which value skips a print, and which stops the loop?"
       },
       "5": {
-        "intro": "A useful small project combines decisions, repetition, and a clear input contract. Our number-guessing game keeps a fixed target and tells the player whether a valid guess is too low, too high, or correct.",
-        "explanation": "The Input panel supplies a sequence before execution. In this scaffold, <code>scanf(\"%d\", &guess)</code> returns 1 when it stores one integer, 0 for a nonmatching token, and EOF when input ends before a conversion. The ampersand supplies the destination address; pointers are explained in Part 2. For this exercise, integer tokens are between −1000 and 1000. This bound matters: %d is not a safe parser for arbitrarily large numbers. Later text-input lessons explain how to handle buffers and prepare for checked parsing.",
+        "intro": "This starter classifies one guess. It checks that the input is an integer from 1 through 10, then reports success or asks for another try. In the practice, a loop reads more guesses and tells the player to guess higher or lower.",
+        "explanation": "The Input panel supplies text before Run code starts. <code>scanf(\"%d\", &amp;guess)</code> returns 1 when it stores an integer, 0 for a nonmatching token, or EOF if reading fails before the first conversion. The ampersand gives scanf the address where it should write. Part 2 explains addresses. Supply numeric tokens between −1000 and 1000. The game accepts guesses between 1 and 10. Later lessons show how to parse numbers of unknown size safely.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int guess;\n    int result = scanf(\"%d\", &guess);\n    if (result != 1) {\n        puts(\"invalid input\");\n    } else if (guess < 1 || guess > 10) {\n        puts(\"out of range\");\n    } else if (guess == 7) {\n        puts(\"correct\");\n    } else {\n        puts(\"try again\");\n    }\n    return 0;\n}\n",
         "expected": "correct",
-        "walkthrough": "With the sample input 7, conversion succeeds, the range check permits the guess, and equality selects correct. This example handles one guess. The chapter exercise extends it to repeated guesses and handles end-of-input separately. Validate a converted value before using it in a calculation or array access.",
-        "pitfall": "Do not assume reading input always succeeds. Inspect the conversion result before reading guess; otherwise you could read an uninitialized value. Real untrusted numeric input requires range-checked text parsing beyond this bounded exercise.",
+        "walkthrough": "With the sample input 7, scanf returns 1, the range check passes, and the equality branch prints correct. This starter prints invalid input for both a nonmatching token and empty Input. The chapter practice handles EOF separately. Check the conversion result before reading guess.",
+        "pitfall": "A successful scanf conversion can leave trailing characters unread. For example, it can read 7 from 7x and leave the x. Use only the stated input bounds here. <a href=\"#/chapter/portable-c/8\">Part 7 shows checked text parsing</a>.",
         "question": "If scanf returns 0, is it valid to use guess as though a number was read?",
         "choices": [
           "Yes",
@@ -469,10 +616,12 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "No assignment was made by that failed conversion. Handle the failure before using the destination.",
-        "tryit": "Open Input, replace its supplied 7 with 11, and choose Run code. Find out of range in Console. Replace 11 with abc and run again. Does scanf complete an integer conversion in both runs?",
-        "input": "7"
+        "tryit": "Open Input. Replace 7 with 11 and predict the result before choosing Run code. Repeat with abc, empty Input and 5. For each attempt record whether scanf assigned guess, whether the range check was reached and passed, and the Console message. Then open the chapter practice to add repetition and higher or lower feedback.",
+        "input": "7",
+        "prediction": "What will happen with 7 in Input? What if the Input box is empty?"
       }
-    }
+    },
+    "practiceIntro": "The final example classifies one guess. The graded practice reads more guesses and handles EOF separately from an invalid token."
   },
   "functions": {
     "intro": "Give computations names and interfaces. Learn how calls pass values, how local state behaves, and how to test a function separately from input and output.",

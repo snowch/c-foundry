@@ -2,7 +2,7 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Turn a sequence of statements into decisions and repetitions. Finish with a bounded-input guessing game that can reject a bad guess and terminate deliberately.
+Choose which statements run and repeat work with loops. Combine decisions and repetition in the practice by writing a guessing game with a bounded input contract.
 
 ## Outcomes
 
@@ -12,9 +12,9 @@ Turn a sequence of statements into decisions and repetitions. Finish with a boun
 
 ## 3.1 if, else, and switch
 
-A decision chooses which statements run. For numeric conditions, zero is false and every nonzero value is true. A comparison usually expresses that decision more clearly than relying on an unexplained number.
+A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit.
 
-`if` executes a statement or block when its condition is true. An else branch handles the alternative. Use braces even for short branches while learning: they keep later edits unambiguous. `switch` selects among integer-valued cases. A break exits the switch; without it, execution may continue into the following case. Use default for the unmatched case when that is meaningful.
+`if` runs its body when the condition is true. `else` runs the alternative when it is false. Put braces around both bodies. `switch` chooses a starting case by matching an integer value. `break` exits the switch. `default` handles values that match no case.
 
 ### main.c
 
@@ -38,6 +38,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which branch prints the first line, and which case prints the second?
+
 Output:
 
 ```text
@@ -45,9 +47,16 @@ pass
 stop
 ```
 
-The comparison 72 >= 50 is true, so only the pass branch runs. The switch then selects case 2 and prints stop. Its break leaves the switch. A switch is not a loop: the cases describe alternatives within that one selection, not repeated iterations.
+72 >= 50 is true, so the first branch calls puts, which writes pass followed by a newline. The switch selects case 2 and prints stop. Its break leaves the switch. A single switch can enter one case and continue to the next when execution reaches its label without a break.
 
-**Watch for:** A single = assigns rather than compares. In addition, forgetting break can create unintended fallthrough. Both mistakes may compile; understanding the control flow is still necessary.
+### Follow the if and the switch
+
+- Line 5. The test 72 >= 50 is true. The condition selects the if body.
+- Line 6. puts writes pass and a newline. Only the selected if body runs.
+- Line 11. Read command, which holds 2. The switch matches that value to case 2.
+- Line 13. Case 2 prints stop and reaches break. break leaves this switch before default.
+
+**Watch for:** A single = assigns. Use == to compare for equality. Without break, execution can continue into the next switch case even when that label does not match. That is called fallthrough.
 
 **Check:** For if (score >= 50), which branch runs when score is exactly 50?
 
@@ -60,7 +69,9 @@ pass. The >= comparison includes equality. Boundary values belong in your tests.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/1). In main.c, change score from 72 to 49 and command from 2 to 9. Predict the first and second lines before you choose Run code. Which branch and switch case produced the new lines?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/1). In main.c, change score from 72 to 49. Predict the first line, then choose Run code. Leave score at 49 and change command from 2 to 9. Predict the second line and run again. Name the branch and case label that produced each line.
+
+**Extend the example:** Keep command at 2 and run the example with score set to 49, then 50, then 51. Predict the first line for each score before running. Identify the boundary where the result changes.
 
 ### References and help
 
@@ -84,9 +95,17 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.2 Logical expressions and short-circuit evaluation
 
-Logical operators combine conditions. Use && for both conditions, || for either condition, and ! to invert a truth value. Write the comparisons explicitly so the code reads like the rule.
+Combine two conditions with && when both must be true, or || when either can be true. Use ! to reverse a truth value. These operators can skip a later expression when the first result is enough.
 
-C evaluates the left operand of && first and evaluates the right operand only if the left is true. For ||, the right operand is evaluated only if the left is false. This short-circuit behavior can protect a later operation: check that a divisor is nonzero before dividing. To test whether x is between two limits, write `x > 0 && x < 10`; the mathematical-looking `0 < x < 10` does not mean the same thing in C.
+C evaluates the left operand of && first. Only a true left operand leads to the right operand. For ||, only a false left operand leads to the right operand. Write `x > 0 && x < 10` for an open range. C groups `0 < x < 10` as `(0 < x) < 10`, comparing the first comparison’s result, 0 or 1, with 10.
+
+**Modeled paths for numerator = 10**
+
+| divisor | Division | Console |
+| --- | --- | --- |
+| 0 | Skipped | not evaluated or too small |
+| 2 | Evaluated, quotient 5 | large quotient |
+| 5 | Evaluated, quotient 2 | not evaluated or too small |
 
 ### A guard can prevent an invalid operation
 
@@ -113,13 +132,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Does division run when divisor is zero? Which message will Console show?
+
 Output:
 
 ```text
 not evaluated or too small
 ```
 
-The first comparison is false, so the division is not evaluated. The program therefore avoids dividing by zero. Reversing the operands would remove that protection. The order here is a language guarantee of &&, unlike the general evaluation-order questions raised by ordinary arithmetic expressions.
+In the starter, the left comparison is false and && skips the division. With divisor 5, the left comparison is true and the quotient is 2, so the else body still runs. The same Console message can come from different evaluation paths. Keep the nonzero check on the left. Reversing these operands would let division by zero happen.
 
 **Watch for:** The bitwise operators & and | do not provide the same short-circuit rule. They have useful roles in bit manipulation, but should not replace && and || in these guards.
 
@@ -134,7 +155,9 @@ No. The false left operand of && skips its right operand.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/2). In main.c, change divisor from 0 to 2, then to 5. Choose Run code after each change. Which Console message shows the right-hand comparison succeeded, and which runs actually evaluated the division?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/2). Run the unchanged main.c with divisor = 0. Change divisor to 2, predict whether division runs and whether its result exceeds 2, then run. Repeat with divisor 5. For each attempt record the left comparison, whether division ran, any quotient, and the Console line.
+
+**Extend the example:** Restore the starter. Replace the condition with divisor == 0 || numerator / divisor > 2. Predict whether division runs with divisor 0, then choose Run code. Explain why the branch now prints large quotient even though the division was skipped.
 
 ### References and help
 
@@ -164,11 +187,11 @@ make example EXAMPLE=control-flow-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 3.3 while, do, and for
+## 3.3 for and while loops
 
 A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output.
 
-A for loop gathers initialization, condition, and update in one place. Its condition is tested before each iteration. A while loop also tests before its body, while do–while tests afterward and therefore runs the body at least once. Track a small example by hand: record the loop variable before the body, the output, and its next value. Make sure the loop can progress toward termination.
+A `for` loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A `while` loop also tests before its body. Its update is usually in the body. A `do`–`while` loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops.
 
 ### main.c
 
@@ -188,6 +211,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which values reach printf, and what is remaining at the end?
+
 Output:
 
 ```text
@@ -199,6 +224,16 @@ remaining=0
 
 The for body sees i equal to 0, 1, and 2. After the update makes it 3, the condition is false. The while loop subtracts one twice and stops at zero. Neither loop executes its body after its condition has become false. This is why < n and <= n often differ by one iteration.
 
+### Follow each loop to its stopping test
+
+- Line 5. Print 0 on the first iteration. The test i < 3 is true with i equal to 0. (i in the for loop = 0, remaining = —)
+- Line 5. Print 1 on the second iteration. The update increased i by one and the test is still true. (i in the for loop = 1, remaining = —)
+- Line 5. Print 2 on the third iteration. The update and test allow one more trip through the body. (i in the for loop = 2, remaining = —)
+- Line 4. The test fails with i equal to 3. A false condition ends the for loop before its body runs again. (i in the for loop = 3, remaining = —)
+- Line 9. Subtract one from remaining, leaving 1. The while test accepted its initial value of 2. (i in the for loop = —, remaining = 1)
+- Line 9. Subtract one again, leaving 0. remaining was still positive at the second test. (i in the for loop = —, remaining = 0)
+- Line 11. Print remaining=0 after the while loop. The next while test fails when remaining holds 0. (i in the for loop = —, remaining = 0)
+
 **Watch for:** An empty body caused by a stray semicolon, or an update that never approaches the stopping condition, can create an unintended loop. The Stop button is available if an experiment fails to terminate.
 
 **Check:** In the original printing loop, for (int i = 0; i < 3; i++), how many times does the body run?
@@ -209,11 +244,13 @@ The for body sees i equal to 0, 1, and 2. After the update makes it 3, the condi
 
 <details><summary>Answer</summary>
 
-3. The printing loop runs for i = 0, 1, and 2, then stops when i < 3 becomes false. The loop you write for remaining is a different loop.
+3. The printing loop runs for i = 0, 1 and 2. It stops when i becomes 3 and i < 3 is false.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/3). In main.c, replace the while loop with for (; remaining > 0; remaining--) { }. Choose Run code. Compare the numbers and remaining= line with the original and explain why the final value is the same.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/3). In main.c, replace the entire while (remaining > 0) block with for (; remaining > 0; remaining--) { }. The first clause is empty because remaining already holds 2. The last clause subtracts one after each empty body. Predict the final remaining= line, then choose Run code and compare with the starter.
+
+**Extend the example:** Restore the starter. Set remaining to 0 and replace its while block with do { remaining--; } while (remaining > 0);. Predict remaining= and run. Explain why the body can run with an initially false condition.
 
 ### References and help
 
@@ -235,7 +272,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.4 break and continue
 
-break and continue change the ordinary path through a loop. Use them when they make a termination or skip rule clearer; avoid using them to hide a complicated set of conditions.
+break ends a loop early. continue skips the rest of the current iteration. Follow the loop to see which numbers print and where it stops.
 
 break leaves the nearest enclosing loop or switch. continue skips the rest of the current loop iteration. In a for loop, continue proceeds to the update expression and then tests the condition again. In a while loop, it returns directly to the condition, so a necessary update below continue would be skipped. Trace these paths separately when debugging.
 
@@ -254,6 +291,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which visited i values print? Which value skips a print, and which stops the loop?
+
 Output:
 
 ```text
@@ -263,7 +302,7 @@ Output:
 4
 ```
 
-At i = 2, continue skips printf but the for update still increments i. At i = 5, break exits before printing and before another iteration. The values 5 and 6 are never printed. A break inside a switch nested in a loop would leave that switch rather than automatically leaving the loop.
+The loop prints 0 and 1. When i is 2, continue skips printf and goes to the for update. The loop prints 3 and 4. With i equal to 5, break leaves the loop before printing or updating. The loop never reaches 6. If a switch is nested in a loop, a break in that switch leaves the switch.
 
 ### Continue and break take different paths
 
@@ -287,7 +326,7 @@ Printed output: 0, 1, 3, 4. continue proceeds to the for-loop update and conditi
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/4). In main.c, change if (i == 5) break; to if (i == 4) break;. Choose Run code. Which final number disappears, and why is number 2 absent from both runs?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/4). In main.c, change if (i == 5) break; to if (i == 4) break;. Predict every output line before choosing Run code. Compare the new Console lines with the starter. Why do both versions skip 2, and why does the changed version also leave out 4?
 
 ### References and help
 
@@ -309,9 +348,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.5 Number guessing and input validation
 
-A useful small project combines decisions, repetition, and a clear input contract. Our number-guessing game keeps a fixed target and tells the player whether a valid guess is too low, too high, or correct.
+This starter classifies one guess. It checks that the input is an integer from 1 through 10, then reports success or asks for another try. In the practice, a loop reads more guesses and tells the player to guess higher or lower.
 
-The Input panel supplies a sequence before execution. In this scaffold, `scanf("%d", &guess)` returns 1 when it stores one integer, 0 for a nonmatching token, and EOF when input ends before a conversion. The ampersand supplies the destination address; pointers are explained in Part 2. For this exercise, integer tokens are between −1000 and 1000. This bound matters: %d is not a safe parser for arbitrarily large numbers. Later text-input lessons explain how to handle buffers and prepare for checked parsing.
+The Input panel supplies text before Run code starts. `scanf("%d", &guess)` returns 1 when it stores an integer, 0 for a nonmatching token, or EOF if reading fails before the first conversion. The ampersand gives scanf the address where it should write. Part 2 explains addresses. Supply numeric tokens between −1000 and 1000. The game accepts guesses between 1 and 10. Later lessons show how to parse numbers of unknown size safely.
 
 ### main.c
 
@@ -334,6 +373,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will happen with 7 in Input? What if the Input box is empty?
+
 Input: `7`
 
 Output:
@@ -342,9 +383,9 @@ Output:
 correct
 ```
 
-With the sample input 7, conversion succeeds, the range check permits the guess, and equality selects correct. This example handles one guess. The chapter exercise extends it to repeated guesses and handles end-of-input separately. Validate a converted value before using it in a calculation or array access.
+With the sample input 7, scanf returns 1, the range check passes, and the equality branch prints correct. This starter prints invalid input for both a nonmatching token and empty Input. The chapter practice handles EOF separately. Check the conversion result before reading guess.
 
-**Watch for:** Do not assume reading input always succeeds. Inspect the conversion result before reading guess; otherwise you could read an uninitialized value. Real untrusted numeric input requires range-checked text parsing beyond this bounded exercise.
+**Watch for:** A successful scanf conversion can leave trailing characters unread. For example, it can read 7 from 7x and leave the x. Use only the stated input bounds here. [Part 7 shows checked text parsing](https://snowch.github.io/c-foundry/#/chapter/portable-c/8).
 
 **Check:** If scanf returns 0, is it valid to use guess as though a number was read?
 
@@ -357,7 +398,7 @@ No. No assignment was made by that failed conversion. Handle the failure before 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/5). Open Input, replace its supplied 7 with 11, and choose Run code. Find out of range in Console. Replace 11 with abc and run again. Does scanf complete an integer conversion in both runs?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/control-flow/5). Open Input. Replace 7 with 11 and predict the result before choosing Run code. Repeat with abc, empty Input and 5. For each attempt record whether scanf assigned guess, whether the range check was reached and passed, and the Console message. Then open the chapter practice to add repetition and higher or lower feedback.
 
 ### References and help
 
@@ -380,6 +421,10 @@ make example EXAMPLE=control-flow-5 RUN_ONLY=1
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
+
+The final example classifies one guess. The graded practice reads more guesses and handles EOF separately from an invalid token.
+
+### Build a guessing game
 
 Edit `native/exercises/guess.c`, then run:
 

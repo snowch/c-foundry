@@ -295,7 +295,7 @@ window.LESSONS = [
     "concept": "Use a loop to test guesses until the player matches the target.",
     "body": "Combine branches and a loop. The target is 7; guesses from 1 through 10 are valid. The input scaffold handles conversion, range rejection, and end-of-input.",
     "detail": "For this exercise integer tokens are restricted to −1000 through 1000. The numeric scanf scaffold is not a parser for arbitrary-size untrusted numbers. Input is supplied before running, not typed interactively.",
-    "task": "For a valid guess below 7, print higher; above 7, print lower. For 7, print correct and stop. Keep the supplied out-of-range, invalid-input, and EOF handling.",
+    "task": "In main.c, replace the TODO, puts(\"not implemented\"); and the following break. For a valid guess below 7 print higher, for one above 7 print lower, and for 7 print correct and leave the loop. Keep the supplied range, invalid-input and EOF handling. Run with 2 9 7 in Input and then choose Check output.",
     "hint": "Use if / else if / else. Only the correct branch should break out of the loop.",
     "code": "#include <stdio.h>\n\nint main(void) {\n    int guess;\n    for (;;) {\n        int result = scanf(\"%d\", &guess);\n        if (result == EOF) { puts(\"no more guesses\"); break; }\n        if (result != 1) { puts(\"invalid input\"); break; }\n        if (guess < 1 || guess > 10) { puts(\"out of range\"); continue; }\n        // TODO: compare guess with 7 and keep reading until correct.\n        puts(\"not implemented\");\n        break;\n    }\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nint main(void) {\n    int guess;\n    for (;;) {\n        int result = scanf(\"%d\", &guess);\n        if (result == EOF) { puts(\"no more guesses\"); break; }\n        if (result != 1) { puts(\"invalid input\"); break; }\n        if (guess < 1 || guess > 10) { puts(\"out of range\"); continue; }\n        if (guess < 7) {\n            puts(\"higher\");\n        } else if (guess > 7) {\n            puts(\"lower\");\n        } else {\n            puts(\"correct\");\n            break;\n        }\n    }\n    return 0;\n}\n",
@@ -337,7 +337,7 @@ window.LESSONS = [
         "expected": "higher\nlower\ncorrect"
       }
     ],
-    "assessment": "Explain why an out-of-range guess uses continue while a correct guess uses break. Trace where the next input read occurs.",
+    "assessment": "After passing Check output, try 2 11 with no more tokens. Predict how the range rejection changes the next action and how the loop ends when Input is exhausted.",
     "example": {
       "code": "int guess = 9;\nif (guess > 7) puts(\"lower\");",
       "html": "<p>For guess 9, the target is lower:</p><pre>lower</pre>",

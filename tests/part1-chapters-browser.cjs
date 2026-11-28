@@ -45,7 +45,49 @@ const chapters = {
       4: ['(double)7 / 2', '(double)(7 / 2)', '7 / 2'],
       5: ['0', '0']
     }
-  }
+  },
+  'control-flow': {
+    practices: ['guess'],
+    starters: ['pass\nstop', 'not evaluated or too small', '0\n1\n2\nremaining=0', '0\n1\n3\n4', 'correct'],
+    variants: {
+      1: [
+        { edits: [['score = 72', 'score = 49']], output: 'retry\nstop' },
+        { edits: [['score = 72', 'score = 49'], ['command = 2', 'command = 9']], output: 'retry\nunknown' },
+        { edits: [['score = 72', 'score = 50']], output: 'pass\nstop' },
+        { edits: [['score = 72', 'score = 51']], output: 'pass\nstop' }
+      ],
+      2: [
+        { edits: [['divisor = 0', 'divisor = 2']], output: 'large quotient' },
+        { edits: [['divisor = 0', 'divisor = 5']], output: 'not evaluated or too small' },
+        { edits: [['divisor != 0 &&', 'divisor == 0 ||']], output: 'large quotient' }
+      ],
+      3: [
+        { edits: [['while (remaining > 0) {\n        remaining--;\n    }', 'for (; remaining > 0; remaining--) { }']], output: '0\n1\n2\nremaining=0' },
+        { edits: [['remaining = 2', 'remaining = 0'],
+          ['while (remaining > 0) {\n        remaining--;\n    }', 'do { remaining--; } while (remaining > 0);']], output: '0\n1\n2\nremaining=-1' }
+      ],
+      4: [{ edits: [['i == 5', 'i == 4']], output: '0\n1\n3' }],
+      5: [
+        { input: '11', output: 'out of range' },
+        { input: 'abc', output: 'invalid input' },
+        { input: '', output: 'invalid input' },
+        { input: '5', output: 'try again' }
+      ]
+    },
+    models: {
+      1: [[5, [], ''], [6, [], 'pass'], [11, [], 'pass'], [13, [], 'pass\nstop']],
+      3: [
+        [5, ['0', ''], '0'],
+        [5, ['1', ''], '0\n1'],
+        [5, ['2', ''], '0\n1\n2'],
+        [4, ['3', ''], '0\n1\n2'],
+        [9, ['', '1'], '0\n1\n2'],
+        [9, ['', '0'], '0\n1\n2'],
+        [11, ['', '0'], '0\n1\n2\nremaining=0']
+      ]
+    },
+    tables: { 2: ['0', '2', '5'] }
+  },
 };
 
 function edited(source, edits = []) {

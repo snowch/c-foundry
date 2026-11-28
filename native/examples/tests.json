@@ -92,7 +92,7 @@
   ],
   "control-flow-3": [
     {
-      "name": "while, do, and for",
+      "name": "for and while loops",
       "input": "",
       "expected": "0\n1\n2\nremaining=0"
     }
