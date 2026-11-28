@@ -43,3 +43,7 @@ The [Chapter 5 ledger](chapter-05.json) covers 621 items across the overview, fi
 ## Chapter 6 · Pointers and memory
 
 The [Chapter 6 ledger](chapter-06.json) covers 393 items across the overview, five readings and swap practice. It records the pointer and target states, the one-past endpoint, and write-through and redirection restrictions. The browser walkthrough checks both const diagnostics, the target arrow’s removal on NULL, and the same-object grading case. [Chapter 6 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243015184)
+
+## Chapter 7 · Dynamic memory and ownership
+
+The [Chapter 7 ledger](chapter-07.json) covers 433 items across the overview, five readings and two allocation practices. It records allocation ownership, checked byte counts, separate string copies and a source model of builder capacity. The browser walkthrough tests the allocation-size boundary, simulated growth failure and the empty, exact-fit and growing suffix cases. [Chapter 7 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243015184)

@@ -350,79 +350,89 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": ""
   },
   "realloc": {
-    "title": "Reallocation has two different outcomes",
-    "caption": "For a nonzero size, failure preserves the original allocation.",
-    "description": "Call realloc with an existing valid allocation p and a checked nonzero new size, storing the result in tmp. On success, tmp identifies the resized allocation, which may have moved; assign p = tmp and stop using old aliases. On failure, tmp is null and the original allocation is still owned through p.",
+    "title": "Save the result before replacing values",
+    "caption": "For a nonzero size, the result decides which allocation the caller releases.",
+    "description": "The starter grows the array from three ints to six and saves the result in grown. On success, values takes the returned pointer and the existing three values are preserved. On failure, grown is NULL. The old allocation remains live through values, so the failure path frees values.",
     "kind": "branch",
     "data": {
       "root": {
-        "label": "Checked nonzero size",
-        "value": "tmp = realloc(p, bytes)",
+        "label": "Request space for six ints",
+        "value": "grown = realloc(values, 6 * sizeof *values)",
         "detail": "",
         "state": "normal"
       },
       "children": [
         {
           "label": "Success",
-          "value": "p = tmp",
-          "detail": "old aliases are invalid",
+          "value": "values = grown",
+          "detail": "initialize indexes 3, 4 and 5",
           "state": "active"
         },
         {
           "label": "Failure",
-          "value": "tmp == NULL",
-          "detail": "original p remains valid",
+          "value": "grown == NULL",
+          "detail": "free(values) releases the original",
           "state": "boundary"
         }
       ]
     },
-    "routes": [
-      "allocation/2",
-      "allocation/3"
-    ],
-    "note": "Check size arithmetic before the call. Zero-size requests have different rules and are excluded from this model."
+    "routes": ["allocation/2"],
+    "note": "This model assumes a nonzero request. Check its byte count before calling realloc.",
+    "placement": "after-example"
   },
   "builder": {
     "title": "A string builder reserves space for its terminator",
-    "caption": "Length counts content; capacity includes every allocated character position.",
-    "description": "A six-character allocation stores c, a, t, a zero terminator, and two spare positions. The string length is three and the capacity is six. Appending content must leave a position for the terminator, and uninitialized spare positions must not be read.",
+    "caption": "After the first append, hello uses six of the eight reserved bytes.",
+    "description": "Indexes 0 through 4 hold h, e, l, l and o. Index 5 holds the terminator. Indexes 6 and 7 are spare. Length is 5 and capacity is 8. The second append starts at index 5 and places its terminator at index 7, so the original allocation is large enough.",
     "kind": "cells",
     "data": {
       "cells": [
         {
           "label": "[0]",
-          "value": "c",
+          "value": "h",
           "detail": "",
           "state": "normal"
         },
         {
           "label": "[1]",
-          "value": "a",
+          "value": "e",
           "detail": "",
           "state": "normal"
         },
         {
           "label": "[2]",
-          "value": "t",
+          "value": "l",
           "detail": "",
           "state": "normal"
         },
         {
           "label": "[3]",
+          "value": "l",
+          "detail": "",
+          "state": "normal"
+        },
+        {
+          "label": "[4]",
+          "value": "o",
+          "detail": "",
+          "state": "normal"
+        },
+        {
+          "label": "[5]",
           "value": "\\0",
           "detail": "end",
           "state": "boundary"
         },
         {
-          "label": "[4]",
+          "label": "[6]",
           "value": "spare",
-          "detail": "not content",
+          "detail": "",
           "state": "muted"
         },
         {
-          "label": "[5]",
+          "label": "[7]",
           "value": "spare",
-          "detail": "not content",
+          "detail": "",
           "state": "muted"
         }
       ]
@@ -430,7 +440,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "allocation/5"
     ],
-    "note": "Illustrative state: length = 3 and capacity = 6."
+    "placement": "after-example"
   },
   "vector": {
     "title": "Length and capacity answer different questions",

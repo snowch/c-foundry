@@ -239,6 +239,69 @@ const chapters = {
       ]
     },
     afterPredictionFigures: { 2: 'pointer-arguments', 3: 'pointer-endpoint', 4: 'pointer-const' }
+  },
+  allocation: {
+    practices: ['heap', 'grow'],
+    starters: ['15', 'first=0\nlast=6', 'overflow rejected\nsimulated failure handled', 'Hi Bi', 'hello C\nlength=7 fits=1'],
+    variants: {
+      1: [
+        { edits: [['printf("%d\\n", total);\n    free(values);', 'free(values);\n    printf("%d\\n", total);']],
+          output: '15' },
+        { edits: [['printf("%d\\n", total);\n    free(values);', 'free(values);\n    printf("%d\\n", total);'],
+          ['count = 5', 'count = 3']], output: '6' }
+      ],
+      2: [
+        { edits: [['    int *grown', '    values[0] = 12;\n    int *grown'],
+          ['values = grown;', 'values = grown;\n    printf("preserved_first=%d\\n", values[0]);']],
+          output: 'first=0\npreserved_first=12\nlast=6' },
+        { edits: [['int *grown = realloc(values, 6 * sizeof *values);', 'values[0] = 12;\n    int *grown = NULL;'],
+          ['if (!grown) { free(values); return 1; }',
+            'if (!grown) { printf("still_owned=%d\\n", values[0]); free(values); return 0; }']],
+          output: 'first=0\nstill_owned=12' }
+      ],
+      3: [
+        { edits: [['sizeof *values, true', 'sizeof *values, false'],
+          ['if (!values) puts("simulated failure handled");',
+            'if (!values) puts("allocation failed"); else { values[0] = 5; printf("allocated=%d\\n", values[0]); }']],
+          output: 'overflow rejected\nallocated=5' },
+        { edits: [['count = SIZE_MAX;', 'count = SIZE_MAX / sizeof(int);']],
+          output: 'simulated failure handled' },
+        { edits: [['count = SIZE_MAX;', 'count = SIZE_MAX / sizeof(int) + 1;']],
+          output: 'overflow rejected\nsimulated failure handled' }
+      ],
+      4: [
+        { edits: [["copy[0] = 'B';", "copy[0] = 'P';"]], output: 'Hi Pi' },
+        { edits: [["copy[0] = 'B';", "char *alias = copy;\n    alias[0] = 'P';"]], output: 'Hi Pi' }
+      ],
+      5: [
+        ...[['', 'hello', 5, 8], [' C', 'hello C', 7, 8], [' C!', 'hello C!', 8, 16], [' C17', 'hello C17', 9, 16]]
+          .map(([suffix, text, length, capacity]) => ({
+            edits: [['&capacity, " C"', '&capacity, "' + suffix + '"'],
+              ['printf("%s\\nlength=%zu fits=%d\\n", text, length, capacity >= length + 1);',
+                'printf("%s\\nlength=%zu capacity=%zu\\n", text, length, capacity);']],
+            output: text + '\nlength=' + length + ' capacity=' + capacity
+          })),
+        { edits: [['&capacity, " C"', '&capacity, " C17"'],
+          ['        char *grown = realloc', '        if (*capacity) return false;\n        char *grown = realloc'],
+          ['        free(text);\n        return 1;',
+            '        if (text) printf("preserved=%s length=%zu capacity=%zu\\n", text, length, capacity);\n        free(text);\n        return 0;']],
+          output: 'preserved=hello length=5 capacity=8' }
+      ]
+    },
+    models: {
+      5: [
+        [29, ['', '0', '0'], ''],
+        [17, ['', '0', '0'], ''],
+        [20, ['', '0', '8'], ''],
+        [23, ['hello\\0', '5', '8'], ''],
+        [10, ['hello\\0', '5', '8'], ''],
+        [23, ['hello C\\0', '7', '8'], ''],
+        [35, ['hello C\\0', '7', '8'], 'hello C\nlength=7 fits=1'],
+        [36, ['', '7', '8'], 'hello C\nlength=7 fits=1']
+      ]
+    },
+    tables: { 3: ['63', '64'] },
+    afterPredictionFigures: { 2: 'realloc', 4: 'model-allocation-4', 5: 'builder' }
   }
 };
 

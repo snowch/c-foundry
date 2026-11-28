@@ -9,7 +9,8 @@ const ledgers = [
   ['control-flow', '03'],
   ['functions', '04'],
   ['arrays-strings', '05'],
-  ['pointers', '06']
+  ['pointers', '06'],
+  ['allocation', '07']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'readings'];
