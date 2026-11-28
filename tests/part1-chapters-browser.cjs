@@ -369,6 +369,42 @@ const chapters = {
     },
     tables: { 1: ['row', 'copy'] },
     afterPredictionFigures: { 3: 'padding', 5: 'model-structured-data-5' }
+  },
+  'larger-programs': {
+    practices: [],
+    nativeProject: 'record-store',
+    starters: ['42', 'calls=2 private=2', '21', '-3 0 7 7', 'Ada\nbad input=1'],
+    variants: {
+      1: [{ file: 'operations.c', edits: [['value * 2', 'value * 3']], output: '63' }],
+      2: [
+        { edits: [['    printf', '    tick();\n    printf']], output: 'calls=3 private=3' },
+        { edits: [['int main', 'extern int private_count;\n\nint main'],
+          ['operations, read_private()', 'operations, private_count']],
+          error: /undefined.*private_count/i }
+      ],
+      3: [{ file: 'scale.h', edits: [['#define FACTOR 3', '#define FACTOR 4']], output: '28' }],
+      4: [
+        { edits: [['(a > b) - (a < b)', '(a < b) - (a > b)']], output: '7 7 0 -3' },
+        { edits: [['#include <stdlib.h>', '#include <stdlib.h>\n#include <limits.h>'],
+          ['{7, -3, 0, 7}', '{INT_MAX, INT_MIN, 0, INT_MAX}']],
+          output: '-2147483648 0 2147483647 2147483647' },
+        { edits: [['#include <stdlib.h>', '#include <stdlib.h>\n#include <limits.h>'],
+          ['{7, -3, 0, 7}', '{INT_MAX, INT_MIN, 0, INT_MAX}'],
+          ['(a > b) - (a < b)', '(a < b) - (a > b)']],
+          output: '2147483647 2147483647 0 -2147483648' }
+      ],
+      5: [
+        { edits: [['copy_name("Ada", &name)', 'copy_name("Grace", &name)']], output: 'Grace\nbad input=1' },
+        { edits: [['copy_name("Ada", &name)', 'copy_name("Grace", &name)'],
+          ['    return 0;', '    printf("output_null=%d\\n", name == NULL);\n    printf("slot_missing=%d\\n", copy_name("Ada", NULL) == BAD_INPUT);\n    return 0;']],
+          output: 'Grace\nbad input=1\noutput_null=1\nslot_missing=1' },
+        { edits: [['char *copy = malloc(bytes);', 'char *copy = NULL;'],
+          ['    if (result != OK)', '    if (result == NO_MEMORY) { printf("no_memory=1 output_null=%d\\n", name == NULL); return 0; }\n    if (result != OK)']],
+          output: 'no_memory=1 output_null=1' }
+      ]
+    },
+    tables: { 4: ['a < b', 'a == b', 'a > b'], 5: ['OK', 'BAD_INPUT', 'NO_MEMORY'] },
+    afterPredictionFigures: { 1: 'module-build', 2: 'module-state' }
   }
 };
 
@@ -493,8 +529,9 @@ async function verifyChapter(browser, url, chapter, cases) {
     };
 
     await page.goto(url + '#/chapter/' + chapter);
-    assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)),
-      cases.practices.map(id => '#/lesson/' + id));
+    const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
+    if (cases.nativeProject) practiceRoutes.push('#/chapter/' + chapter + '/practice');
+    assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
     for (const [index, expected] of cases.starters.entries()) {
       const topic = index + 1;
       await page.goto(url + '#/chapter/' + chapter + '/' + topic);
@@ -518,7 +555,13 @@ async function verifyChapter(browser, url, chapter, cases) {
       await run(expected);
       assert.equal(await page.locator('[data-lesson-complete]').isChecked(), false);
       for (const variant of cases.variants[topic]) {
-        await editor.fill(edited(starter, variant.edits));
+        let originalFile = starter;
+        if (variant.file) {
+          await page.getByRole('button', { name: variant.file, exact: true }).click();
+          originalFile = await page.evaluate(({ chapter, topic, file }) =>
+            authoredLessons.content[chapter].topics[topic].files[file], { chapter, topic, file: variant.file });
+        }
+        await editor.fill(edited(originalFile, variant.edits));
         if (variant.input !== undefined) {
           await page.locator('[data-console="input"]').click();
           await page.locator('#stdin').fill(variant.input);
@@ -557,9 +600,22 @@ async function verifyChapter(browser, url, chapter, cases) {
         const tools = page.locator('#editor-tools');
         if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
         await page.locator('#reset-button').click();
+        if (cases.variants[topic].some(variant => variant.file)) {
+          await page.getByRole('button', { name: 'main.c', exact: true }).click();
+        }
         assert.equal(await editor.inputValue(), starter);
         await run(expected);
       }
+    }
+    if (cases.nativeProject) {
+      const command = 'make project PROJECT=' + cases.nativeProject;
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      const project = page.locator('.practice-content');
+      assert.match(await project.textContent(), /starter tests fail/);
+      assert.equal(await project.locator('.launch-command').textContent(), command);
+      await project.getByRole('link', { name: 'Open Browser Linux' }).click();
+      assert.equal(await page.locator('#linux-command').textContent(), command);
+      assert.equal(await page.locator('#linux-return').getAttribute('href'), '#/chapter/' + chapter + '/practice');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

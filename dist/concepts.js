@@ -95,10 +95,25 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "first-program/5",
-      "larger-programs/1"
+      "first-program/5"
     ],
     "note": "The target determines whether the final program is native code or a WebAssembly module."
+  },
+  "module-build": {
+    "title": "Two source files build one program",
+    "caption": "Compile the caller and implementation, then link both objects.",
+    "description": "operations.h declares int twice(int value). main.c includes it and calls twice(21). operations.c includes it and defines twice. Compile main.c to main.o and operations.c to operations.o. Linking these object files supplies the definition to the caller. Running the result prints 42.",
+    "kind": "fork-join",
+    "data": {
+      "start": {"label": "Shared header", "value": "operations.h", "detail": "int twice(int value)", "state": "normal"},
+      "middle": [
+        {"label": "Compile main.c", "value": "main.o", "detail": "Calls twice(21)", "state": "normal"},
+        {"label": "Compile operations.c", "value": "operations.o", "detail": "Defines twice", "state": "normal"}
+      ],
+      "end": {"label": "Link both objects", "value": "Executable program", "detail": "Run it to print 42", "state": "active"}
+    },
+    "routes": ["larger-programs/1"],
+    "placement": "after-example"
   },
   "first-build": {
     "title": "From main.c to Console",

@@ -11,10 +11,11 @@ const ledgers = [
   ['arrays-strings', '05'],
   ['pointers', '06'],
   ['allocation', '07'],
-  ['structured-data', '08']
+  ['structured-data', '08'],
+  ['larger-programs', '09']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
-const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'readings'];
+const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
 const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
 
 // Scan C comments outside quoted strings and character literals. Translation-phase
@@ -58,12 +59,12 @@ function collect(chapterId, revision, overrides = {}) {
   const dom = new JSDOM('', { url: 'https://example.test/' + modelRoute, runScripts: 'outside-only' });
   const { window } = dom;
   try {
-    for (const file of files) {
-      const path = 'dist/' + file + '.js';
-      window.eval(revision
+    function sourceText(path) {
+      return revision
         ? execFileSync('git', ['show', revision + ':' + path], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })
-        : overrides[path] ?? fs.readFileSync(path, 'utf8'));
+        : overrides[path] ?? fs.readFileSync(path, 'utf8');
     }
+    for (const file of files) window.eval(sourceText('dist/' + file + '.js'));
     const chapter = window.COURSE.chapters.find(chapter => chapter.id === chapterId);
     const authored = window.authoredLessons.content[chapterId];
     const authoredSource = 'dist/part' + (chapter.part + 1) + '.js';
@@ -253,6 +254,39 @@ function collect(chapterId, revision, overrides = {}) {
       }
     }
     for (const practice of window.authoredLessons.practices(chapter)) {
+      if (practice.project) {
+        const route = practice.href;
+        collectFields(route, authoredSource, authored.nativePractice || authored.practicePlan, 'project.');
+        window.document.body.innerHTML = window.authoredLessons.renderPractice(chapter);
+        const rendered = window.document.body;
+        for (const [index, element] of [...rendered.querySelectorAll(
+          'h1,h2,h3,p,li,label,button,summary,a,pre,[aria-label]'
+        )].entries()) {
+          const source = element.closest('.execution-panel') ? 'dist/execution.js' : 'dist/readings.js';
+          const field = 'project.' + element.localName + '.' + index;
+          const label = element.getAttribute('aria-label');
+          if (label) add(route, source, field + '.aria-label', label, 'literal');
+          if (element.matches('h1,h2,h3,p,li,label,button,summary,a,pre')) {
+            add(route, source, field, element.textContent.trim(), element.matches('pre,a,button') ? 'literal' : 'prose');
+          }
+        }
+        if (authored.nativePractice) {
+          const directory = 'native/projects/' + authored.nativePractice.id;
+          const readme = directory + '/README.md';
+          let literal = false;
+          for (const [index, line] of sourceText(readme).split('\n').entries()) {
+            if (line.startsWith('```')) literal = !literal;
+            else add(route, readme, 'line' + (index + 1), line, literal ? 'literal' : 'prose');
+          }
+          const paths = revision
+            ? execFileSync('git', ['ls-tree', '-r', '--name-only', revision, '--', directory], { encoding: 'utf8' }).split('\n')
+            : fs.readdirSync(directory, { recursive: true }).map(name => directory + '/' + name.replaceAll('\\', '/'));
+          for (const path of paths.filter(name => /\.(?:c|h)$/.test(name)).sort()) {
+            collectFields(route, path, { code: sourceText(path) }, 'project.');
+          }
+        }
+        continue;
+      }
       const lesson = window.LESSONS.find(lesson => lesson.id === practice.id);
       const { title, time, tag, concept, body, detail, task, hint, code, solution, input, tests } = lesson;
       collectFields(practice.href, 'dist/lessons.js',

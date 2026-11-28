@@ -2,7 +2,7 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Build real module boundaries. Compile source files separately, control linkage, and define callback, ownership, and failure contracts that callers can use correctly.
+Split a program into source files and headers. Build them together, control which names the files share, and state what functions own or return on failure. This chapter builds on prototypes, structs, pointers and ownership.
 
 ## Outcomes
 
@@ -12,19 +12,11 @@ Build real module boundaries. Compile source files separately, control linkage, 
 
 ## 9.1 Header files and separate compilation
 
-Separate compilation lets an implementation change without placing every definition in the caller’s source file. The header states an interface; the source file provides its implementation.
+A header describes an interface that several source files can use. Compile the implementation and caller separately, then combine their compiled code.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-Each .c file is preprocessed and compiled as its own translation unit. Include the module’s own header in its implementation as well as in callers, so incompatible declarations can be diagnosed. The linker then combines the object files. A declaration makes a name and type known; it does not by itself supply the function’s executable definition.
-
-### Source becomes a runnable program
-
-Preprocessing, compilation, linking, and execution have different jobs.
-
-Start with main.c. Preprocessing expands includes and macros. Compilation translates the resulting C into object code. The linker resolves references between objects and libraries and produces a program. A native operating system or a Wasm runtime executes the result. A successful translation is separate from a successful run.
-
-The target determines whether the final program is native code or a WebAssembly module.
+Preprocessing a source file and its included headers produces a translation unit. Compile each unit and link the results. Both main.c and operations.c include operations.h so the compiler can check the function declaration and definition against the same header. The declaration gives the name, parameter type and return type. The definition provides the function body.
 
 ### operations.h
 
@@ -57,13 +49,21 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will change in Console when the definition changes and main.c stays the same?
+
 Output:
 
 ```text
 42
 ```
 
-main.c sees the declaration of twice through operations.h. operations.c supplies the matching definition. Compile both .c files and link them together; compiling only main.c cannot provide the missing definition. The example command compiles the complete file set in the repository workspace.
+main.c calls twice(21). operations.h declares twice, and operations.c defines it. Run code builds both source files in the inline runner. In the usual native build, compiling main.c to an object file succeeds, then linking needs the compiled definition of twice.
+
+### Two source files build one program
+
+Compile the caller and implementation, then link both objects.
+
+operations.h declares int twice(int value). main.c includes it and calls twice(21). operations.c includes it and defines twice. Compile main.c to main.o and operations.c to operations.o. Linking these object files supplies the definition to the caller. Running the result prints 42.
 
 **Watch for:** Do not include operations.c into main.c to simulate a module boundary. Include the header and compile the implementation separately.
 
@@ -78,7 +78,9 @@ operations.h. The public header describes the interface; the implementation is a
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/1). Choose operations.c above the editor. In twice, change the multiplication by 2 to multiplication by 3. Choose Run code and compare Console with 42. Which file supplies the changed definition?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/1). Choose operations.c above the editor. In twice, change return value * 2; to return value * 3;. Predict Console, then choose Run code. Identify which file supplies the changed behavior.
+
+**Extend the example:** In the Browser Linux terminal, run cd ~/work/c-foundry/native/examples/larger-programs-1. Run gcc -std=c17 -c main.c -o /tmp/c-foundry-main.o to compile just the caller. Try gcc /tmp/c-foundry-main.o -o /tmp/c-foundry-twice and read the linker diagnostic. Run gcc -std=c17 /tmp/c-foundry-main.o operations.c -o /tmp/c-foundry-twice and then /tmp/c-foundry-twice. Explain what the second source file supplies.
 
 ### References and help
 
@@ -102,11 +104,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 9.2 Declarations, definitions, linkage, and static
 
-Linkage determines whether declarations in different scopes or translation units can refer to the same entity. It is distinct from the lifetime of an object.
+Linkage determines whether declarations refer to the same object or function. Scope controls where a name is visible. Storage duration controls how long an object exists.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-This header declares operations with extern. One source file provides its initialized definition. The file-scope static private_count has internal linkage, so other translation units cannot access it by that name; they use the exported functions. A static local also has persistent storage duration, but its name remains block-scoped. The same keyword participates in different declaration contexts, so describe the effect rather than memorizing one slogan.
+`extern int operations;` in counter.h lets other translation units name operations. counter.c defines that object once with `int operations = 0;`. At file scope, `static int private_count;` gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program.
 
 ### counter.h
 
@@ -145,13 +147,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What values reach Console after a third tick, and how does main read each one?
+
 Output:
 
 ```text
 calls=2 private=2
 ```
 
-Both objects persist across calls. tick updates the exported counter and the private counter, while main reads the latter through a function. The header contains no ordinary global object definition that would be repeated in each including file.
+Both counters start at zero. Each tick increments both. main reads operations through the declaration in counter.h and obtains private_count by calling read_private. The header supplies a declaration of operations. Its one definition is in counter.c.
 
 ### A shared declaration refers to one definition
 
@@ -170,11 +174,13 @@ Both source files include counter.h. operations has one definition in counter.c;
 
 <details><summary>Answer</summary>
 
-Exactly one. The extern declaration can be repeated; the object needs one program definition.
+Exactly one. The extern declaration may appear in several translation units. The used external object has one definition in the program.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2). Choose main.c above the editor. Add a third tick() before printf. Choose Run code and compare calls= with private=. Which state is read through read_private?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2). Choose main.c above the editor. Insert tick(); immediately before printf. Predict calls= and private=, then choose Run code. Which counter does main name directly, and which does it read through a function?
+
+**Extend the example:** Restore the starter. In main.c, add extern int private_count; before main. Replace read_private() in the printf call with private_count. Choose Run code and read the diagnostic. Restore the starter and run again. Explain why this declaration in main.c has no matching external definition.
 
 ### References and help
 
@@ -198,11 +204,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 9.3 Include guards and the preprocessor
 
-The preprocessor transforms source before ordinary C compilation. Keep its role small and visible: header guards and explicit configuration are common uses.
+The preprocessor handles directives before ordinary C compilation. This example uses a guard to process the contents of a header once per translation unit.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-An include guard wraps a header in a conditional so repeated inclusion in one translation unit does not repeat its contents. The separate FACTOR conditional supplies a default only when configuration has not already defined it. A static inline function keeps ordinary parameter evaluation rules, unlike an expression macro that may evaluate an argument more than once. Header guards do not prevent multiple external definitions across different translation units.
+`#ifndef SCALE_H` checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. `static` gives the function scale internal linkage.
 
 ### scale.h
 
@@ -229,15 +235,17 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will Console show after you change the default factor?
+
 Output:
 
 ```text
 21
 ```
 
-Although scale.h is included twice, its guard admits the body once in main’s translation unit. FACTOR defaults to 3, so scale(7) returns 21. The helper has internal linkage and can appear in another translation unit without creating one conflicting external function definition.
+main.c includes scale.h twice. Preprocessing leaves one function definition. With FACTOR set to 3, scale(7) returns 21. Another source file including scale.h would get its own internal definition of scale. The compiler can choose whether a call turns into inline machine instructions.
 
-**Watch for:** A macro such as SQUARE(x) expanding to (x)*(x) is unsafe for an argument with side effects. Also parenthesize expression macros carefully when they are genuinely needed.
+**Watch for:** A guard applies within one translation unit. Put the declaration of an ordinary external function in the shared header and put its one definition in a source file.
 
 **Check:** Does an include guard protect against every linker multiple-definition problem?
 
@@ -250,7 +258,9 @@ No. It prevents repetition within one translation unit; separate translation uni
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/3). Choose scale.h above the editor. Change the default FACTOR from 3 to 4 and choose Run code. Compare Console with the original 21. For a separate preprocessing experiment, open Browser Linux from the footer, choose Start Linux, and wait for Linux is ready. At the shell, run cd ~/work/c-foundry/native/examples/larger-programs-3 && gcc -E main.c. Find scale.h’s single function definition despite its two includes. The inline edit does not change the separate Linux copy; that copy still uses its original FACTOR unless you edit it there.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/3). Choose scale.h above the editor. Replace #define FACTOR 3 with #define FACTOR 4. Predict the output and choose Run code. Explain how the two includes use the changed header.
+
+**Extend the example:** In Browser Linux, run cd ~/work/c-foundry/native/examples/larger-programs-3. Enter gcc -E -P main.c | grep "static inline int scale" to find the single definition. Then enter gcc -std=c17 -DFACTOR=5 main.c -o /tmp/c-foundry-scale and /tmp/c-foundry-scale. The guest files begin with the original header. Explain why the command-line macro takes precedence over its default.
 
 ### References and help
 
@@ -282,11 +292,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 9.4 Function pointers and callbacks
 
-A function pointer lets a caller supply behavior through a typed interface. A callback is a function passed for another component to call according to a documented contract.
+A function pointer identifies a function of a compatible type. A callback is a function you supply for another component to call through that pointer.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-qsort receives a comparison callback. Its two arguments designate elements, and its result must be negative, zero, or positive according to their ordering. The callback converts each void pointer back to the correct element type before reading it. The function signature and element-size argument must match the actual array. The standard does not promise a particular sorting algorithm or stability.
+`qsort` calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type.
 
 ### main.c
 
@@ -309,15 +319,25 @@ int main(void) {
 }
 ```
 
+**Predict before running:** How will reversing the comparison order move the four values, including both copies of 7?
+
 Output:
 
 ```text
 -3 0 7 7
 ```
 
-The relational expressions each yield 0 or 1, so their difference produces a valid sign without subtracting the potentially extreme element values themselves. Equal values compare as zero. The callback must describe a consistent ordering throughout the call.
+The expressions a > b and a < b each yield 0 or 1. Their difference gives the comparison sign using only those small values. qsort uses a consistent order to place the integers. The C interface leaves the sorting algorithm and the relative order of equal elements to the implementation.
 
-**Watch for:** return a - b can overflow for valid int values, and casting an incompatible function pointer does not repair a mismatched callback signature.
+**Comparison signs in the original comparator**
+
+| Relationship | a > b | a < b | Result |
+| --- | --- | --- | --- |
+| a < b | 0 | 1 | -1 |
+| a == b | 0 | 0 | 0 |
+| a > b | 1 | 0 | 1 |
+
+**Watch for:** Subtracting a and b can overflow for extreme ints. Subtract their comparison results instead. Supply a compatible callback type so the library calls it with the correct arguments.
 
 **Check:** Why would return a - b be unsafe for a comparator that must support every int pair?
 
@@ -330,7 +350,9 @@ It can overflow. A comparator should handle every supported int pair without und
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/4). In main.c, swap the two comparison expressions in compare_ints so positive becomes negative and negative becomes positive. Choose Run code. Which output end now contains -3, and do both 7 values remain?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/4). In compare_ints, replace return (a > b) - (a < b); with return (a < b) - (a > b);. Predict the four values and choose Run code. Check where both copies of 7 appear.
+
+**Extend the example:** Restore the starter. Add #include <limits.h> and use {INT_MAX, INT_MIN, 0, INT_MAX} for values. Predict the order and run. Reverse the comparator again and run. The printed integer bounds depend on the target.
 
 ### References and help
 
@@ -358,7 +380,7 @@ A usable interface explains more than parameter types. State what it borrows, wh
 
 Also editable and runnable inline in the browser course. Run here, or use the native command below with your own C toolchain.
 
-copy_name borrows a valid source string and returns a separately allocated owner through out on success. It sets a supplied output slot to NULL before a failure is possible, making the cleanup policy predictable. Distinct status values distinguish invalid arguments from allocation failure. The output slot must not already be the caller’s only owner of another allocation: overwriting that owner would leak it.
+A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it.
 
 ### main.c
 
@@ -393,6 +415,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will the two calls report after changing the first source to Grace?
+
 Output:
 
 ```text
@@ -400,24 +424,33 @@ Ada
 bad input=1
 ```
 
-The caller checks the status before reading the returned string and frees it exactly once. The second call supplies an invalid source and observes BAD_INPUT with a null output. The chapter project extends this ownership contract into a multi-file record-store module.
+name begins as NULL. The first call returns OK and writes the address of its own copy of Ada into name. main prints that string and releases it, then resets name to NULL. The next call uses a null source and returns BAD_INPUT. The status line reports that result. An additional check can confirm that the output slot holds NULL.
 
-**Watch for:** Error handling is part of the API, not an afterthought. Document output state on failure and ensure the implementation matches that promise.
+**Results when the caller provides an output slot**
 
-**Check:** After copy_name returns, which status permits the caller to use the output string name?
+| Result | Value stored through out | Release responsibility |
+| --- | --- | --- |
+| OK | Pointer to the new copy | Caller releases the new copy |
+| BAD_INPUT | NULL for a null source | No new allocation |
+| NO_MEMORY | NULL | No new allocation |
 
-1. Yes
-2. Only after OK
+**Watch for:** Use an output slot that can safely be overwritten. Release any allocation it already owns first, or use a separate slot. A present source must point to a valid terminated string.
+
+**Check:** Which returned status transfers ownership of a newly allocated string through the output slot?
+
+1. OK
+2. BAD_INPUT
+3. NO_MEMORY
 
 <details><summary>Answer</summary>
 
-Only after OK. The status determines whether the returned owner was established.
+OK. OK means the output slot points to the allocated copy. The caller takes responsibility for freeing it.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/5). In main.c, change the first argument of copy_name from "Ada" to "Grace". Choose Run code and compare the first line with bad input=. Which call uses the success path that must free name?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/5). Change copy_name("Ada", &name) to copy_name("Grace", &name). Predict and run. After the bad input printf, add printf("output_null=%d\n", name == NULL);. Run again and identify which result transferred a copy that needed free.
 
-**Extend the example:** The chapter overview links the record-store project in Browser Linux. Its editable implementation and independent checks extend this example into a multi-file contract.
+**Extend the example:** After the output_null check, add printf("slot_missing=%d\n", copy_name("Ada", NULL) == BAD_INPUT);. Run and identify which argument prevents this call from writing an output. The chapter’s Browser Linux project uses a separately compiled caller to check its record-store contract.
 
 ### References and help
 

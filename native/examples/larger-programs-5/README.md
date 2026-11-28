@@ -8,7 +8,7 @@ A usable interface explains more than parameter types. State what it borrows, wh
 
 Also editable and runnable inline in the browser course. Run here, or use the native command below with your own C toolchain.
 
-copy_name borrows a valid source string and returns a separately allocated owner through out on success. It sets a supplied output slot to NULL before a failure is possible, making the cleanup policy predictable. Distinct status values distinguish invalid arguments from allocation failure. The output slot must not already be the caller’s only owner of another allocation: overwriting that owner would leak it.
+A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it.
 
 ### main.c
 
@@ -43,6 +43,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What will the two calls report after changing the first source to Grace?
+
 Output:
 
 ```text
@@ -50,24 +52,33 @@ Ada
 bad input=1
 ```
 
-The caller checks the status before reading the returned string and frees it exactly once. The second call supplies an invalid source and observes BAD_INPUT with a null output. The chapter project extends this ownership contract into a multi-file record-store module.
+name begins as NULL. The first call returns OK and writes the address of its own copy of Ada into name. main prints that string and releases it, then resets name to NULL. The next call uses a null source and returns BAD_INPUT. The status line reports that result. An additional check can confirm that the output slot holds NULL.
 
-**Watch for:** Error handling is part of the API, not an afterthought. Document output state on failure and ensure the implementation matches that promise.
+**Results when the caller provides an output slot**
 
-**Check:** After copy_name returns, which status permits the caller to use the output string name?
+| Result | Value stored through out | Release responsibility |
+| --- | --- | --- |
+| OK | Pointer to the new copy | Caller releases the new copy |
+| BAD_INPUT | NULL for a null source | No new allocation |
+| NO_MEMORY | NULL | No new allocation |
 
-1. Yes
-2. Only after OK
+**Watch for:** Use an output slot that can safely be overwritten. Release any allocation it already owns first, or use a separate slot. A present source must point to a valid terminated string.
+
+**Check:** Which returned status transfers ownership of a newly allocated string through the output slot?
+
+1. OK
+2. BAD_INPUT
+3. NO_MEMORY
 
 <details><summary>Answer</summary>
 
-Only after OK. The status determines whether the returned owner was established.
+OK. OK means the output slot points to the allocated copy. The caller takes responsibility for freeing it.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/5). In main.c, change the first argument of copy_name from "Ada" to "Grace". Choose Run code and compare the first line with bad input=. Which call uses the success path that must free name?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/5). Change copy_name("Ada", &name) to copy_name("Grace", &name). Predict and run. After the bad input printf, add printf("output_null=%d\n", name == NULL);. Run again and identify which result transferred a copy that needed free.
 
-**Extend the example:** The chapter overview links the record-store project in Browser Linux. Its editable implementation and independent checks extend this example into a multi-file contract.
+**Extend the example:** After the output_null check, add printf("slot_missing=%d\n", copy_name("Ada", NULL) == BAD_INPUT);. Run and identify which argument prevents this call from writing an output. The chapter’s Browser Linux project uses a separately compiled caller to check its record-store contract.
 
 ### References and help
 

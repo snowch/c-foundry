@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 9.4 Function pointers and callbacks
 
-A function pointer lets a caller supply behavior through a typed interface. A callback is a function passed for another component to call according to a documented contract.
+A function pointer identifies a function of a compatible type. A callback is a function you supply for another component to call through that pointer.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-qsort receives a comparison callback. Its two arguments designate elements, and its result must be negative, zero, or positive according to their ordering. The callback converts each void pointer back to the correct element type before reading it. The function signature and element-size argument must match the actual array. The standard does not promise a particular sorting algorithm or stability.
+`qsort` calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type.
 
 ### main.c
 
@@ -31,15 +31,25 @@ int main(void) {
 }
 ```
 
+**Predict before running:** How will reversing the comparison order move the four values, including both copies of 7?
+
 Output:
 
 ```text
 -3 0 7 7
 ```
 
-The relational expressions each yield 0 or 1, so their difference produces a valid sign without subtracting the potentially extreme element values themselves. Equal values compare as zero. The callback must describe a consistent ordering throughout the call.
+The expressions a > b and a < b each yield 0 or 1. Their difference gives the comparison sign using only those small values. qsort uses a consistent order to place the integers. The C interface leaves the sorting algorithm and the relative order of equal elements to the implementation.
 
-**Watch for:** return a - b can overflow for valid int values, and casting an incompatible function pointer does not repair a mismatched callback signature.
+**Comparison signs in the original comparator**
+
+| Relationship | a > b | a < b | Result |
+| --- | --- | --- | --- |
+| a < b | 0 | 1 | -1 |
+| a == b | 0 | 0 | 0 |
+| a > b | 1 | 0 | 1 |
+
+**Watch for:** Subtracting a and b can overflow for extreme ints. Subtract their comparison results instead. Supply a compatible callback type so the library calls it with the correct arguments.
 
 **Check:** Why would return a - b be unsafe for a comparator that must support every int pair?
 
@@ -52,7 +62,9 @@ It can overflow. A comparator should handle every supported int pair without und
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/4). In main.c, swap the two comparison expressions in compare_ints so positive becomes negative and negative becomes positive. Choose Run code. Which output end now contains -3, and do both 7 values remain?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/4). In compare_ints, replace return (a > b) - (a < b); with return (a < b) - (a > b);. Predict the four values and choose Run code. Check where both copies of 7 appear.
+
+**Extend the example:** Restore the starter. Add #include <limits.h> and use {INT_MAX, INT_MIN, 0, INT_MAX} for values. Predict the order and run. Reverse the comparator again and run. The printed integer bounds depend on the target.
 
 ### References and help
 
