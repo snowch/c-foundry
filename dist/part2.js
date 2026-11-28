@@ -310,7 +310,7 @@ window.PART_TWO = {
     "practiceIntro": "Practise reading and changing caller-owned integers by implementing swap. Compare a call with two integers to a call that passes the same object twice."
   },
   "allocation": {
-    "intro": "Make memory lifetimes explicit. Allocate and initialize safely, preserve ownership across failures, and build buffers whose length and capacity have separate meanings.",
+    "intro": "Allocate storage, keep track of who releases it and handle failed requests. Use array bounds, pointer arguments and string terminators from the previous chapters to build growable buffers.",
     "outcomes": [
       "Use malloc, calloc, realloc, and free with a clear owner.",
       "Reject overflowing sizes and handle deterministic failure paths.",
@@ -319,12 +319,12 @@ window.PART_TWO = {
     "practice": "grow",
     "topics": {
       "1": {
-        "intro": "Automatic storage is tied to a block’s execution. Dynamically allocated storage remains available until it is released, so its lifetime must be managed explicitly.",
-        "explanation": "malloc requests a byte count and returns either a suitably aligned allocation or NULL. The allocation is not initialized. Use sizeof on the pointed-to type when calculating space, check the result, and initialize each element before reading it. In C, the void * result converts to an object pointer without an explicit cast. The owner is the code responsible for eventually calling free.",
+        "intro": "An ordinary local array has automatic storage, so its lifetime ends when execution leaves its block. Use dynamic allocation when the lifetime needs to continue until an explicit release.",
+        "explanation": "<code>malloc</code> requests a number of bytes. It returns NULL on failure. Here <code>count * sizeof *values</code> computes space for count ints. The storage starts with indeterminate contents. The program checks for failure, writes each element before reading it and calls free after the final access. The owner is the code responsible for that release.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    size_t count = 5;\n    int *values = malloc(count * sizeof *values);\n    if (values == NULL) return 1;\n    int total = 0;\n    for (size_t i = 0; i < count; i++) {\n        values[i] = (int)i + 1;\n        total += values[i];\n    }\n    printf(\"%d\\n\", total);\n    free(values);\n    return 0;\n}\n",
         "expected": "15",
-        "walkthrough": "The constant count is small enough for this size calculation. Each value is written before it contributes to the sum. free ends the allocation’s lifetime after its final use. The local pointer variable itself remains in scope, but its old value must not be used to access the released object.",
-        "pitfall": "Returning a pointer to an ordinary local array does not create a heap allocation. Its block lifetime ends even though the address can be copied elsewhere.",
+        "walkthrough": "The program asks for space for five ints, then fills them with 1 through 5 and adds them to total. printf reads total. free ends the allocation’s lifetime after the loop is done with it. The local pointer variable has its own lifetime.",
+        "pitfall": "A pointer to an ordinary local array loses its valid target when execution leaves the array’s block. An allocated object has a separate lifetime, so its owner must release it.",
         "question": "Does malloc initialize every int to zero?",
         "choices": [
           "Yes",
@@ -332,16 +332,18 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "The bytes have indeterminate contents until you establish values in them.",
-        "tryit": "In main.c, move free(values); above printf, after the loop has saved the sum in total. Choose Run code. Does Console still print 15? Which object does printf read after the allocation has been released?",
+        "tryit": "In main.c, move free(values); to immediately before printf, after the loop. Predict the result. Choose Run code and check Console. Explain which object printf reads after the allocation is released.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What can the program still print if it releases the allocation after summing the elements?",
+        "extension": "With free above printf, change count from 5 to 3. Predict the new total, run and explain why no array access happens after free."
       },
       "2": {
-        "intro": "calloc initializes its allocated bytes to zero. realloc changes an allocation’s size and may move it. Treat that possible move as an ownership transition rather than assuming the address stays fixed.",
-        "explanation": "For a nonzero requested size, a failed realloc leaves the original allocation valid. Store the result in a temporary pointer and replace the owner only after success. On success, old aliases must no longer be used, even if the numerical address appears unchanged. Newly added bytes are not initialized by realloc; establish values before reading them. Avoid zero-size allocation edge cases in this interface.",
+        "intro": "Use calloc to allocate and zero the bytes of an array. Use realloc to request a new size and keep a live pointer until you know whether the request succeeded.",
+        "explanation": "For a nonzero size, <code>realloc</code> preserves the earlier contents up to the smaller of the old and new sizes on success. The returned pointer identifies the replacement allocation. Use that pointer for future access, even if the allocation stayed at the same address. On failure the original allocation stays live. Save the result in a temporary pointer to keep both outcomes usable.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *values = calloc(3, sizeof *values);\n    if (!values) return 1;\n    printf(\"first=%d\\n\", values[0]);\n    int *grown = realloc(values, 6 * sizeof *values);\n    if (!grown) { free(values); return 1; }\n    values = grown;\n    for (int i = 3; i < 6; i++) values[i] = i + 1;\n    printf(\"last=%d\\n\", values[5]);\n    free(values);\n    return 0;\n}\n",
         "expected": "first=0\nlast=6",
-        "walkthrough": "The first three int objects have zero values after calloc on these C integer types. The expanded region is filled explicitly, so the last value is 6. If growth fails, the code frees the still-owned original allocation. If it succeeds, values becomes the sole owner of the resized allocation.",
+        "walkthrough": "calloc gives the three ints an initial value of zero. When growth succeeds, values is updated to the replacement allocation, and the loop initializes the newly added indexes 3, 4 and 5. Console prints first=0 and last=6. If realloc fails, the original storage remains live. The failure branch releases it and returns 1.",
         "pitfall": "Writing values = realloc(values, bytes) directly can lose the only pointer to the old allocation when realloc returns NULL.",
         "question": "When a nonzero realloc request fails, who still owns the original allocation?",
         "choices": [
@@ -350,16 +352,18 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "Failure preserves the original allocation and its contents.",
-        "tryit": "In main.c, add values[0] = 12; after the first printf and add printf(\"old first=%d\\n\", values[0]); after values = grown;. Choose Run code. Compare first=, old first=, and last=. Which value did realloc preserve when it grew the array?",
+        "tryit": "In main.c, add values[0] = 12; after the first printf. After values = grown;, add printf(\"preserved_first=%d\\n\", values[0]);. Predict the three Console lines for successful growth. Run and identify the preserved value and the newly initialized value.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What are the first value before growth and the last value after the loop on a successful run?",
+        "extension": "Keep values[0] = 12;. Replace the grown initializer with NULL to simulate failure without calling realloc. Replace the failure block with if (!grown) { printf(\"still_owned=%d\\n\", values[0]); free(values); return 0; }. Predict the output and run. The printed value shows why this branch still needs to release values."
       },
       "3": {
-        "intro": "Allocation sizes need arithmetic checks before the allocator is called. Otherwise a multiplication can wrap to a small size while later code assumes a much larger array.",
-        "explanation": "For count elements of type int, reject a count larger than SIZE_MAX / sizeof(int) before multiplying. Define your policy for zero elements explicitly. To study a failure path without depending on the operating system’s memory state, inject a deterministic allocator that can deliberately return NULL. Such a test is a model of failure, not evidence that a particular large allocation will fail on every machine.",
+        "intro": "Check that an array’s byte count fits in size_t before calling the allocator. A wrapped byte count can make the requested allocation smaller than the array.",
+        "explanation": "<code>SIZE_MAX</code> is the largest value of size_t. Divide it by <code>sizeof(int)</code> to get the largest int count that fits the byte calculation. Reject larger counts before multiplying. Handle a zero count according to the function’s contract. The helper returns NULL immediately when fail is true, giving a repeatable failure path without exhausting memory.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <stdbool.h>\n\nvoid *allocate_for_demo(size_t bytes, bool fail) {\n    if (fail) return NULL;\n    return malloc(bytes);\n}\n\nint main(void) {\n    size_t count = SIZE_MAX;\n    if (count > SIZE_MAX / sizeof(int)) puts(\"overflow rejected\");\n    int *values = allocate_for_demo(4 * sizeof *values, true);\n    if (!values) puts(\"simulated failure handled\");\n    free(values);\n    return 0;\n}\n",
         "expected": "overflow rejected\nsimulated failure handled",
-        "walkthrough": "The count check rejects the impossible int-array size before multiplication. The second request deliberately fails, allowing the error branch to be observed repeatably. free(NULL) is defined to do nothing. A successful request would instead need initialization, use, and eventual release.",
+        "walkthrough": "On the course targets, sizeof(int) exceeds one, so the check rejects count = SIZE_MAX before a multiplication. The separate request for four ints passes true to the helper and gets NULL. free(NULL) is allowed and has no effect.",
         "pitfall": "Do not deliberately consume the machine’s memory to test failure handling. It is unreliable and can disrupt other work. Also distinguish arithmetic validation from the allocator’s own ability to satisfy a valid request.",
         "question": "Should count * sizeof(int) be evaluated before checking for size overflow?",
         "choices": [
@@ -367,18 +371,40 @@ window.PART_TWO = {
           "No"
         ],
         "answer": 1,
-        "why": "A wrapped multiplication has already lost the size you intended to request.",
-        "tryit": "In main.c, change true to false in allocate_for_demo(4 * sizeof *values, true). After the null check, add else { values[0] = 5; printf(\"allocated=%d\\n\", values[0]); }. Choose Run code. Which message changes, and which checked size rejection remains?",
+        "why": "For this course target, an oversized size_t product can wrap. Comparing against the quotient before multiplying prevents an incorrect byte count.",
+        "tryit": "In main.c, change the last argument of allocate_for_demo to false. Replace the if line with if (!values) puts(\"allocation failed\"); else { values[0] = 5; printf(\"allocated=%d\\n\", values[0]); }. Keep free(values); after both branches. Predict the output if the small request succeeds. Run and identify the bound check that still rejects SIZE_MAX.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What two messages will the starter print, and which one comes from deliberately bypassing malloc?",
+        "extension": "Restore the starter. Change count to SIZE_MAX / sizeof(int); and predict whether overflow rejected appears. Then add + 1 to the initializer and run again. Both edits test the comparison without attempting a large allocation.",
+        "exampleTable": {
+          "caption": "An illustrative byte limit of 255 with four bytes per element",
+          "headings": [
+            "Element count",
+            "Bytes needed",
+            "Representable?"
+          ],
+          "rows": [
+            [
+              "63",
+              "252",
+              "Yes"
+            ],
+            [
+              "64",
+              "256",
+              "No"
+            ]
+          ]
+        }
       },
       "4": {
         "intro": "Ownership is a program convention explaining who releases an allocation. Copying a pointer does not copy the allocation or create another independent owner.",
-        "explanation": "A helper that returns a newly allocated copy transfers ownership to its caller. A borrowed pointer permits use under a stated lifetime but does not transfer the obligation to free. Define whether a function borrows, takes, or returns ownership in its interface. After free, every alias into that allocation is invalid for access; setting one owner variable to NULL does not update other aliases.",
+        "explanation": "A borrowed pointer lets a function access an object during a stated period. The caller keeps responsibility for that object. <code>copy_text</code> borrows source during the call. It returns a separate allocation on success and transfers responsibility for releasing the copy to the caller.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *copy_text(const char *source) {\n    size_t bytes = strlen(source) + 1;\n    char *copy = malloc(bytes);\n    if (copy) memcpy(copy, source, bytes);\n    return copy;\n}\n\nint main(void) {\n    char original[] = \"Hi\";\n    char *copy = copy_text(original);\n    if (!copy) return 1;\n    copy[0] = 'B';\n    printf(\"%s %s\\n\", original, copy);\n    free(copy);\n    copy = NULL;\n    return 0;\n}\n",
         "expected": "Hi Bi",
-        "walkthrough": "The source is borrowed and must be a valid terminated string whose length plus one is representable. The helper copies its bytes into separate storage. Changing copy does not change original. The caller frees the returned allocation once and does not attempt to free the automatic original array.",
-        "pitfall": "A double free is not harmless cleanup, and a dangling pointer is not made safe by being non-null. Review all returns and error paths for the same ownership rule.",
+        "walkthrough": "original is a local array. copy_text allocates enough bytes for Hi and its terminator and copies all those bytes. Changing the copy to Bi leaves original as Hi. The caller releases copy after printing both strings and then assigns NULL to the pointer variable.",
+        "pitfall": "A leak leaves an allocation unreachable without releasing it. A dangling pointer has lost its live target. A double free tries to release the same allocation a second time. Check that each return path transfers or releases every allocation it owns. Assigning NULL to one pointer leaves other aliases unchanged.",
         "question": "If p and copy are char * variables, does p = copy allocate a second string?",
         "choices": [
           "Yes",
@@ -386,16 +412,18 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "It copies an address. Both pointers would reach the same allocation.",
-        "tryit": "In main.c, change copy[0] = 'B'; to copy[0] = 'P';. Choose Run code and compare both words in Console. Which string did the write change, and why does original keep its first letter?",
+        "tryit": "In main.c, change copy[0] from B to P. Predict both strings, run and compare Console. Identify which code allocates the copy and which code must release it.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "When you change the first character through copy, what will each printed string contain?",
+        "extension": "Before copy[0] = 'P'; add char *alias = copy;. Change the assignment to alias[0] = 'P';. Predict both strings and run. Both pointers refer to one allocated string. Keep its single free and use alias only before that call."
       },
       "5": {
-        "intro": "A growable buffer separates length from capacity. Length describes initialized content in use; capacity describes how much storage is currently available.",
-        "explanation": "A string builder also needs one spare byte for its zero terminator. Before appending, compute the required size without overflow, grow through a temporary realloc result if necessary, and copy the new text including its terminator. This append interface borrows suffix and requires that it not point into the builder’s own allocation, since growth could invalidate such an alias. On failure, the caller still owns the previous buffer.",
+        "intro": "Length tells you how many elements are in use. Capacity tells you how many fit in the allocated buffer. A string also needs a byte for its zero terminator.",
+        "explanation": "This starter is a builder for a zero-terminated string. It begins with a null pointer, length zero and capacity zero. After initialization, <code>length + 1</code> fits within capacity. append receives the addresses of the pointer, length and capacity so it can update them. It borrows a separate zero-terminated suffix. Keep the suffix outside the builder’s storage because growing can end that storage’s lifetime and memcpy requires disjoint areas.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <stdbool.h>\n\nbool append(char **text, size_t *length, size_t *capacity, const char *suffix) {\n    size_t extra = strlen(suffix);\n    if (*length == SIZE_MAX || extra > SIZE_MAX - *length - 1) return false;\n    size_t needed = *length + extra + 1;\n    if (needed > *capacity) {\n        size_t next = *capacity ? *capacity : 8;\n        while (next < needed) {\n            if (next > SIZE_MAX / 2) { next = needed; break; }\n            next *= 2;\n        }\n        char *grown = realloc(*text, next);\n        if (!grown) return false;\n        *text = grown;\n        *capacity = next;\n    }\n    memcpy(*text + *length, suffix, extra + 1);\n    *length += extra;\n    return true;\n}\n\nint main(void) {\n    char *text = NULL;\n    size_t length = 0, capacity = 0;\n    if (!append(&text, &length, &capacity, \"hello\") ||\n        !append(&text, &length, &capacity, \" C\")) {\n        free(text);\n        return 1;\n    }\n    printf(\"%s\\nlength=%zu fits=%d\\n\", text, length, capacity >= length + 1);\n    free(text);\n    return 0;\n}\n",
         "expected": "hello C\nlength=7 fits=1",
-        "walkthrough": "The first append creates storage and writes a valid string. The second reuses capacity if it fits. length excludes the zero terminator; needed includes it. The pointer-to-pointer lets append replace the caller’s owner after growth. The chapter project applies the same rules to a dynamic int array.",
+        "walkthrough": "The helper checks the addition before computing needed. It grows through a temporary pointer when needed exceeds capacity. A failed request leaves the previous bytes, length and capacity intact. After securing room, memcpy copies the suffix and its terminating zero over the previous terminator, and the helper updates length. The original first append needs six bytes and chooses capacity 8. The second needs eight bytes total and fits without another allocation.",
         "pitfall": "Capacity is not the number of initialized elements. Never traverse unused capacity as though it were meaningful content, and never discard the owner on a failed growth request.",
         "question": "For a string of length 7, what minimum capacity is needed?",
         "choices": [
@@ -404,12 +432,113 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "The terminator needs one additional char element.",
-        "tryit": "In main.c, change the second append argument \" C\" to \" C17\". Choose Run code and compare the text, length=, and fits=. Which count excludes the terminating zero?",
+        "tryit": "In main.c, replace the second append argument \" C\" with \" C17\". Replace the final printf with printf(\"%s\\nlength=%zu capacity=%zu\\n\", text, length, capacity);. Predict the string, length and capacity. Run, then restore only the suffix to \" C\" and compare the two runs.",
         "input": "",
         "runtime": "browser",
-        "extension": "For a follow-up, open the chapter’s growable-array exercise from the chapter overview. Its supplied cases check growth, input rejection, and cleanup."
+        "extension": "Keep the printf that displays capacity. Compare second suffixes \"\", \" C\" and \" C!\". Predict which one first grows the capacity and use Console to check. The growable integer array in chapter practice tracks its length and capacity in elements and has no string terminator.",
+        "prediction": "How many bytes are in use after each append, including the terminator? Does the second append require more capacity?",
+        "sourceTrace": {
+          "title": "Follow the original builder",
+          "scope": "These steps show the original successful run. Run code to check changes or simulated failures.",
+          "stateLabels": [
+            "String bytes",
+            "Length",
+            "Capacity"
+          ],
+          "steps": [
+            {
+              "line": 29,
+              "what": "Initialize an empty builder.",
+              "why": "The pointer is NULL, so the two sizes start at zero.",
+              "output": "",
+              "values": [
+                "",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "line": 17,
+              "what": "Request space for the first append.",
+              "why": "hello needs six bytes with the terminator. The initial capacity choice is eight.",
+              "output": "",
+              "values": [
+                "",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "line": 20,
+              "what": "Save capacity 8.",
+              "why": "The caller can now write within eight allocated bytes.",
+              "output": "",
+              "values": [
+                "",
+                "0",
+                "8"
+              ]
+            },
+            {
+              "line": 23,
+              "what": "Record five bytes of content.",
+              "why": "The copied bytes include a zero terminator at index 5.",
+              "output": "",
+              "values": [
+                "hello\\0",
+                "5",
+                "8"
+              ]
+            },
+            {
+              "line": 10,
+              "what": "Calculate the second append’s space requirement.",
+              "why": "Five current bytes, two suffix bytes and the terminator need eight bytes. The request fits.",
+              "output": "",
+              "values": [
+                "hello\\0",
+                "5",
+                "8"
+              ]
+            },
+            {
+              "line": 23,
+              "what": "Record seven bytes of content.",
+              "why": "The suffix starts where the previous terminator was. Its own terminator lands at index 7.",
+              "output": "",
+              "values": [
+                "hello C\\0",
+                "7",
+                "8"
+              ]
+            },
+            {
+              "line": 35,
+              "what": "Print the string, length and fit check.",
+              "why": "The allocated space includes the terminator.",
+              "output": "hello C\nlength=7 fits=1",
+              "values": [
+                "hello C\\0",
+                "7",
+                "8"
+              ]
+            },
+            {
+              "line": 36,
+              "what": "Release the allocated storage.",
+              "why": "The program is finished with the builder’s contents.",
+              "output": "hello C\nlength=7 fits=1",
+              "values": [
+                "",
+                "7",
+                "8"
+              ]
+            }
+          ]
+        }
       }
-    }
+    },
+    "practiceIntro": "Allocate and release an array in the square-number exercise. Then practise growing an integer buffer while keeping length and capacity separate."
   },
   "structured-data": {
     "intro": "Represent related values and relationships with structs, enums, and tagged unions. Separate logical records from their layout, and document borrowed pointers into collections.",

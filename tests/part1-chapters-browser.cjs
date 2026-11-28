@@ -241,6 +241,69 @@ const chapters = {
       ]
     },
     afterPredictionFigures: { 2: 'pointer-arguments', 3: 'pointer-endpoint', 4: 'pointer-const' }
+  },
+  allocation: {
+    practices: ['heap', 'grow'],
+    starters: ['15', 'first=0\nlast=6', 'overflow rejected\nsimulated failure handled', 'Hi Bi', 'hello C\nlength=7 fits=1'],
+    variants: {
+      1: [
+        { edits: [['printf("%d\\n", total);\n    free(values);', 'free(values);\n    printf("%d\\n", total);']],
+          output: '15' },
+        { edits: [['printf("%d\\n", total);\n    free(values);', 'free(values);\n    printf("%d\\n", total);'],
+          ['count = 5', 'count = 3']], output: '6' }
+      ],
+      2: [
+        { edits: [['    int *grown', '    values[0] = 12;\n    int *grown'],
+          ['values = grown;', 'values = grown;\n    printf("preserved_first=%d\\n", values[0]);']],
+          output: 'first=0\npreserved_first=12\nlast=6' },
+        { edits: [['int *grown = realloc(values, 6 * sizeof *values);', 'values[0] = 12;\n    int *grown = NULL;'],
+          ['if (!grown) { free(values); return 1; }',
+            'if (!grown) { printf("still_owned=%d\\n", values[0]); free(values); return 0; }']],
+          output: 'first=0\nstill_owned=12' }
+      ],
+      3: [
+        { edits: [['sizeof *values, true', 'sizeof *values, false'],
+          ['if (!values) puts("simulated failure handled");',
+            'if (!values) puts("allocation failed"); else { values[0] = 5; printf("allocated=%d\\n", values[0]); }']],
+          output: 'overflow rejected\nallocated=5' },
+        { edits: [['count = SIZE_MAX;', 'count = SIZE_MAX / sizeof(int);']],
+          output: 'simulated failure handled' },
+        { edits: [['count = SIZE_MAX;', 'count = SIZE_MAX / sizeof(int) + 1;']],
+          output: 'overflow rejected\nsimulated failure handled' }
+      ],
+      4: [
+        { edits: [["copy[0] = 'B';", "copy[0] = 'P';"]], output: 'Hi Pi' },
+        { edits: [["copy[0] = 'B';", "char *alias = copy;\n    alias[0] = 'P';"]], output: 'Hi Pi' }
+      ],
+      5: [
+        ...[['', 'hello', 5, 8], [' C', 'hello C', 7, 8], [' C!', 'hello C!', 8, 16], [' C17', 'hello C17', 9, 16]]
+          .map(([suffix, text, length, capacity]) => ({
+            edits: [['&capacity, " C"', '&capacity, "' + suffix + '"'],
+              ['printf("%s\\nlength=%zu fits=%d\\n", text, length, capacity >= length + 1);',
+                'printf("%s\\nlength=%zu capacity=%zu\\n", text, length, capacity);']],
+            output: text + '\nlength=' + length + ' capacity=' + capacity
+          })),
+        { edits: [['&capacity, " C"', '&capacity, " C17"'],
+          ['        char *grown = realloc', '        if (*capacity) return false;\n        char *grown = realloc'],
+          ['        free(text);\n        return 1;',
+            '        if (text) printf("preserved=%s length=%zu capacity=%zu\\n", text, length, capacity);\n        free(text);\n        return 0;']],
+          output: 'preserved=hello length=5 capacity=8' }
+      ]
+    },
+    models: {
+      5: [
+        [29, ['', '0', '0'], ''],
+        [17, ['', '0', '0'], ''],
+        [20, ['', '0', '8'], ''],
+        [23, ['hello\\0', '5', '8'], ''],
+        [10, ['hello\\0', '5', '8'], ''],
+        [23, ['hello C\\0', '7', '8'], ''],
+        [35, ['hello C\\0', '7', '8'], 'hello C\nlength=7 fits=1'],
+        [36, ['', '7', '8'], 'hello C\nlength=7 fits=1']
+      ]
+    },
+    tables: { 3: ['63', '64'] },
+    afterPredictionFigures: { 2: 'realloc', 4: 'model-allocation-4', 5: 'builder' }
   }
 };
 
@@ -256,9 +319,26 @@ async function verifyModel(page, chapter, topic, expected, starter) {
   const trace = page.locator('.source-trace');
   const next = trace.getByRole('button', { name: 'Next step' });
   const previous = trace.getByRole('button', { name: 'Previous step' });
+  const source = trace.getByRole('list', { name: 'Original main.c' });
   const lines = starter.trimEnd().split('\n');
-  assert.deepEqual(await trace.locator('.source-trace-code code').allTextContents(), lines.map(line => line || ' '));
+  assert.deepEqual(await source.locator('code').allTextContents(), lines.map(line => line || ' '));
+  assert.equal(await source.getAttribute('tabindex'), '0');
   assert.equal(await previous.getAttribute('aria-disabled'), 'true');
+  async function checkVisibility(withControls = false) {
+    const { lineInsideSource, lineAndControlsVisible } = await trace.evaluate(host => {
+      const panel = host.querySelector('.source-trace-code');
+      const top = panel.getBoundingClientRect().top + panel.clientTop;
+      const line = panel.querySelector('[aria-current="step"]').getBoundingClientRect();
+      const controls = host.querySelector('.source-trace-controls').getBoundingClientRect();
+      return {
+        lineInsideSource: line.top >= top - 1 && line.bottom <= top + panel.clientHeight + 1,
+        lineAndControlsVisible: line.top >= 0 && line.bottom <= innerHeight &&
+          controls.top >= 0 && controls.bottom <= innerHeight
+      };
+    });
+    assert.ok(lineInsideSource, 'The selected line should be visible inside the source scroll panel');
+    if (withControls) assert.ok(lineAndControlsVisible, 'The selected line and step controls should share the viewport');
+  }
   let pointerBoxes;
   async function checkStep([line, values, output, linked]) {
     assert.match(await trace.locator('.source-step-position').textContent(), new RegExp('line ' + line + '$'));
@@ -274,18 +354,31 @@ async function verifyModel(page, chapter, topic, expected, starter) {
     }
   }
   await checkStep(expected[0]);
+  await checkVisibility();
+  await next.evaluate(button => button.scrollIntoView({ block: 'center' }));
+  const pagePosition = await page.evaluate(() => scrollY);
   for (let i = 1; i < expected.length; i++) {
     await next.focus();
     await page.keyboard.press('Enter');
     await checkStep(expected[i]);
+    await checkVisibility(true);
+    assert.equal(await page.evaluate(() => scrollY), pagePosition);
+    assert.ok(await next.evaluate(button => button === document.activeElement));
   }
   assert.equal(await next.getAttribute('aria-disabled'), 'true');
   await previous.tap();
   await checkStep(expected.at(-2));
-  for (const width of [320, 768]) {
+  for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
+      await next.evaluate(button => button.scrollIntoView({ block: 'center' }));
+      const before = await page.evaluate(() => scrollY);
+      await next.tap();
+      await checkVisibility(true);
+      await previous.tap();
+      await checkVisibility(true);
+      assert.equal(await page.evaluate(() => scrollY), before);
       assert.ok(await trace.evaluate(element => element.clientWidth >= element.scrollWidth));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.ok(await trace.locator('.source-trace-code').evaluate(list => {
