@@ -13,7 +13,8 @@ const ledgers = [
   ['allocation', '07'],
   ['structured-data', '08'],
   ['larger-programs', '09'],
-  ['files-bytes', '10']
+  ['files-bytes', '10'],
+  ['big-o', '11']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -334,6 +335,27 @@ function collect(chapterId, revision, overrides = {}) {
           ...(!firstChapter && { assessment: lesson.assessment, example: lesson.example }) }, practice.id + '.');
     }
 
+    if (chapterId === 'big-o') {
+      const route = '#/big-o';
+      const page = 'dist/index.html';
+      const parsed = new window.DOMParser().parseFromString(sourceText(page), 'text/html');
+      window.document.body.innerHTML = parsed.body.innerHTML;
+      window.eval(sourceText('dist/visuals.js'));
+      const view = window.document.getElementById('complexity-view');
+      for (const [index, item] of [...view.querySelectorAll('h1,h2,p,label,a,th,td')].entries()) {
+        add(route, page, 'explorer.' + item.localName + '.' + index, item.textContent.trim());
+      }
+      const slider = view.querySelector('#complexity-size');
+      for (const power of [3, 4, 5]) {
+        slider.value = String(power);
+        slider.dispatchEvent(new window.Event('input'));
+        const data = [...view.querySelectorAll('#complexity-n,#search-comparison th,#search-comparison td,#doubling-note')];
+        for (const [index, item] of data.entries()) {
+          add(route, 'dist/visuals.js', 'explorer.' + power + '.' + index, item.textContent.trim(), 'literal');
+        }
+      }
+    }
+
     if (!firstChapter) return { routes: [...routes], rows, key };
 
     const manualTopic = chapter.topics.find(topic => topic.id === '6');
@@ -525,5 +547,10 @@ if (mode === '--diff') {
   const projectMutation = mutate(fs.readFileSync(projectTool, 'utf8'), 'Project checks failed.', 'Unreviewed project error.');
   assert.throws(() => reconcile(collect(projectChapter, undefined, { [projectTool]: projectMutation }),
     projectChapter, projectAudit), /tools\/project\.py exit\.line/);
+  const explorer = 'dist/visuals.js';
+  const explorerAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-11.json', 'utf8'));
+  const changedExplorer = mutate(fs.readFileSync(explorer, 'utf8'), 'binary adds', 'unreviewed binary label');
+  assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedExplorer }),
+    'big-o', explorerAudit), /dist\/visuals\.js explorer/);
   console.log('PASS chapter audit mutation checks');
 }

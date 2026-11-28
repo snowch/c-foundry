@@ -59,3 +59,7 @@ The [Chapter 9 ledger](chapter-09.json) covers 343 items across the overview, fi
 ## Chapter 10 · Files, bytes, and native tools
 
 The [Chapter 10 ledger](chapter-10.json) covers 570 items across the overview, seven readings and the binary-record project. It includes the optional GDB workspace, the native project guide and tests, and the program and runner messages. Chromium checks the mask operations, byte fixtures, array guard and failed-copy behavior. Browser Linux exercises the stream editor and both GDB breakpoints. The native GCC checks cover the independent codec reference and the local GDB stepping and watchpoint workflow. [Chapter 10 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243044201)
+
+## Chapter 11 · Correctness and Big O
+
+The [Chapter 11 ledger](chapter-11.json) covers 543 items across the overview, seven readings, the editable workshop and the comparison explorer. It records the two source models, the formula tables and the rendered slider output. Chromium checks absent and first-match counts, prefix sums, modeled copies, the workshop and the explorer’s last-element case. GCC checks the Part 3 native examples. [Chapter 11 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243076860)

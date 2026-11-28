@@ -447,6 +447,72 @@ const chapters = {
       ]
     },
     afterPredictionFigures: { 2: 'flag-bits', 3: 'little-endian-array', 6: 'record-fields' }
+  },
+  'big-o': {
+    practices: [],
+    searchExplorer: true,
+    starters: [
+      'comparisons=4',
+      'n=1 count=5 upper=5\nn=2 count=8 upper=10\nn=4 count=14 upper=20',
+      'n=4 constant=1 log=2 linear=4 nlog=8 square=16\nn=8 constant=1 log=3 linear=8 nlog=24 square=64',
+      'first=1 last=4 absent=4', 'appends=8 copied=7 capacity=8',
+      'before i=0 sum=0\nbefore i=1 sum=3\nbefore i=2 sum=4\ntotal=8', 'small=4 large=8 ratio=2'
+    ],
+    variants: {
+      1: [
+        { edits: [['{2, 4, 6, 8}', '{2, 4, 6, 8, 10, 12, 14, 16}'], ['scan(a, 4, 7)', 'scan(a, 8, 7)']],
+          output: 'comparisons=8' },
+        { edits: [['{2, 4, 6, 8}', '{2, 4, 6, 8, 10, 12, 14, 16}'], ['scan(a, 4, 7)', 'scan(a, 8, 2)']],
+          output: 'comparisons=1' },
+        { edits: [['scan(a, 4, 7)', 'scan(a, 0, 2)']], output: 'comparisons=0' }
+      ],
+      2: [
+        { edits: [['n <= 4', 'n <= 8']], output: 'n=1 count=5 upper=5\nn=2 count=8 upper=10\nn=4 count=14 upper=20\nn=8 count=26 upper=40' },
+        { edits: [['n <= 4', 'n <= 8'], ['count=%zu upper=', 'count=%zu lower=%zu upper='],
+          ['3 * n + 2, 5 * n', '3 * n + 2, 3 * n, 5 * n']],
+          output: 'n=1 count=5 lower=3 upper=5\nn=2 count=8 lower=6 upper=10\nn=4 count=14 lower=12 upper=20\nn=8 count=26 lower=24 upper=40' }
+      ],
+      3: [
+        { edits: [['n <= 8', 'n <= 16']],
+          output: 'n=4 constant=1 log=2 linear=4 nlog=8 square=16\nn=8 constant=1 log=3 linear=8 nlog=24 square=64\nn=16 constant=1 log=4 linear=16 nlog=64 square=256' }
+      ],
+      4: [
+        { edits: [['scan(a, 4, 2)', 'scan(a, 4, 4)'], ['first=', 'target4=']], output: 'target4=2 last=4 absent=4' },
+        { edits: [['scan(a, 4, 2)', 'scan(a, 4, 6)'], ['first=', 'target6=']], output: 'target6=3 last=4 absent=4' }
+      ],
+      5: [
+        { edits: [['appends = 8', 'appends = 9']], output: 'appends=9 copied=15 capacity=16' },
+        { edits: [['appends = 8', 'appends = 0']], output: 'appends=0 copied=0 capacity=0' },
+        { edits: [['cap = cap ? cap * 2 : 1;', 'cap += 1;']], output: 'appends=8 copied=28 capacity=8' }
+      ],
+      6: [
+        { edits: [['{3, 1, 4}', '{3, 7, 4}']], output: 'before i=0 sum=0\nbefore i=1 sum=3\nbefore i=2 sum=10\ntotal=14' },
+        { edits: [['sum = 0', 'sum = 1']], output: 'before i=0 sum=1\nbefore i=1 sum=4\nbefore i=2 sum=5\ntotal=9' },
+        { edits: [['n = sizeof a / sizeof a[0]', 'n = 0']], output: 'total=0' }
+      ],
+      7: [
+        { edits: [['scan(a, 4, 99), large = scan(a, 8, 99)', 'scan(a, 2, 99), large = scan(a, 4, 99)']],
+          output: 'small=2 large=4 ratio=2' },
+        { edits: [['scan(a, 4, 99)', 'scan(a, 3, 99)']], output: 'small=3 large=8 ratio=2' }
+      ]
+    },
+    models: {
+      1: [
+        [7, ['0', '2', '1'], ''], [7, ['1', '4', '2'], ''], [7, ['2', '6', '3'], ''],
+        [7, ['3', '8', '4'], ''], [5, ['4', '', '4'], ''], [15, ['', '', '4'], 'comparisons=4']
+      ],
+      6: [
+        [7, ['0', '', '0'], 'before i=0 sum=0'],
+        [8, ['0', '3', '3'], 'before i=0 sum=0'],
+        [7, ['1', '3', '3'], 'before i=0 sum=0\nbefore i=1 sum=3'],
+        [8, ['1', '3, 1', '4'], 'before i=0 sum=0\nbefore i=1 sum=3'],
+        [7, ['2', '3, 1', '4'], 'before i=0 sum=0\nbefore i=1 sum=3\nbefore i=2 sum=4'],
+        [8, ['2', '3, 1, 4', '8'], 'before i=0 sum=0\nbefore i=1 sum=3\nbefore i=2 sum=4'],
+        [10, ['', '3, 1, 4', '8'], 'before i=0 sum=0\nbefore i=1 sum=3\nbefore i=2 sum=4\ntotal=8']
+      ]
+    },
+    tables: { 2: ['1', '2', '4'], 3: ['1', 'log₂(n)', 'n', 'n log₂(n)', 'n²'], 5: ['1', '2', '3', '5'] },
+    afterPredictionFigures: { 7: 'growth' }
   }
 };
 
@@ -572,7 +638,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject) practiceRoutes.push('#/chapter/' + chapter + '/practice');
+    if (cases.nativeProject || cases.searchExplorer) practiceRoutes.push('#/chapter/' + chapter + '/practice');
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
     for (const [index, expected] of cases.starters.entries()) {
       const topic = index + 1;
@@ -666,6 +732,24 @@ async function verifyChapter(browser, url, chapter, cases) {
       await project.getByRole('link', { name: 'Open Browser Linux' }).click();
       assert.equal(await page.locator('#linux-command').textContent(), command);
       assert.equal(await page.locator('#linux-return').getAttribute('href'), '#/chapter/' + chapter + '/practice');
+    }
+    if (cases.searchExplorer) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const variant = cases.variants[7][0];
+      await editor.fill(edited(await editor.inputValue(), variant.edits));
+      await run(variant.output);
+      await page.goto(url + '#/' + chapter);
+      const slider = page.locator('#complexity-size');
+      await slider.focus();
+      await page.keyboard.press('Home');
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowRight');
+      const comparison = page.locator('#search-comparison tbody td');
+      assert.deepEqual(await comparison.allTextContents(), ['8', '8', '4', '16 (doubled)', '16', '5']);
+      await page.keyboard.press('ArrowRight');
+      assert.deepEqual(await comparison.allTextContents(), ['16', '16', '5', '32 (doubled)', '32', '6']);
+      assert.match(await page.locator('#complexity-view').textContent(), /look for the final value/);
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
