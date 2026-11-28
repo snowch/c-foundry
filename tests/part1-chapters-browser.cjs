@@ -405,7 +405,7 @@ static int path_valid(const Edge edges[V][V], int start, int target,
 int main(void) {
   unsigned checked=0;
   for(unsigned mask=0;mask<4096;++mask) {
-    Edge edges[V][V]={0};
+    Edge edges[V][V]={{{false,0}}};
     unsigned bit=0;
     for(int u=0;u<V;++u)for(int v=0;v<V;++v)if(u!=v) {
       if(mask&(1u<<bit))edges[u][v]=(Edge){true,(int)((mask+u+2*v)%7)};
@@ -427,7 +427,7 @@ int main(void) {
   int d[V]={99},p[V]={88};Work work={7,8,9};
   int rejected=!routes(invalid,0,d,p,&work);
   printf("negative=%d kept=%d\n",rejected,d[0]==99&&p[0]==88&&work.processed==7);
-  const Edge valid_graph[V][V]={0};
+  const Edge valid_graph[V][V]={{{false,0}}};
   printf("bad-start=%d\n",!routes(valid_graph,-1,d,p,&work));
   return 0;
 }
@@ -1383,7 +1383,8 @@ const chapters = {
         { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0,1,1,0},{0,0,0,1},{0,0,0,1},{1,0,0,0}}']], output:'no complete order\nacyclic=0 emitted=0' },
         { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,0,0}}']], output:'no complete order\nacyclic=0 emitted=2' },
         { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{1,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}']], output:'no complete order\nacyclic=0 emitted=0' },
-        { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0}}']], output:'order: 0 1 2 3\nacyclic=1 emitted=4' }
+        { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0}}']], output:'order: 0 1 2 3\nacyclic=1 emitted=4' },
+        { edits: [['  if (head == V) {', '  if (head == V) {\n    int position[V], valid=1;\n    for(int v=0;v<V;++v)position[v]=-1;\n    for(size_t i=0;i<head;++i) { int v=queue[i]; if(v<0||v>=V||position[v]!=-1)valid=0; else position[v]=(int)i; }\n    for(int u=0;u<V;++u)for(int v=0;v<V;++v)if(edges[u][v] && position[u]>=position[v])valid=0;\n    printf("valid_order=%d\\n",valid);']], output:'valid_order=1\norder: 0 1 2 3\nacyclic=1 emitted=4' }
       ],
       5: [
         { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,6},{true,5},{0}}']], output:'distances=0,6,5,6' },
