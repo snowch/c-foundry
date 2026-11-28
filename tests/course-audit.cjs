@@ -284,6 +284,11 @@ function collect(chapterId, revision, overrides = {}) {
           }
         }
         if (authored.nativePractice) {
+          const runner = 'tools/project.py';
+          for (const [index, line] of sourceText(runner).split('\n').entries()) {
+            const message = /^\s*raise SystemExit\((['"])(.*?)\1\)\s*$/.exec(line);
+            if (message) add(route, runner, 'exit.line' + (index + 1), message[2]);
+          }
           const directory = 'native/projects/' + authored.nativePractice.id;
           const readme = directory + '/README.md';
           let literal = false;
@@ -490,5 +495,11 @@ if (mode === '--diff') {
       assert.throws(() => reconcile(inventory, recordsChapter, recordsAudit), new RegExp('records\\.' + field + '\\.output'));
     }
   }
+  const projectChapter = 'larger-programs';
+  const projectAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-09.json', 'utf8'));
+  const projectTool = 'tools/project.py';
+  const projectMutation = mutate(fs.readFileSync(projectTool, 'utf8'), 'Project checks failed.', 'Unreviewed project error.');
+  assert.throws(() => reconcile(collect(projectChapter, undefined, { [projectTool]: projectMutation }),
+    projectChapter, projectAudit), /tools\/project\.py exit\.line/);
   console.log('PASS chapter audit mutation checks');
 }

@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 9,
   "part": 2,
-  "reviewedItems": 341,
+  "reviewedItems": 343,
   "routes": {
     "#/chapter/larger-programs": {
       "prerequisites": [],
@@ -47,7 +47,7 @@
         "Read a header contract",
         "Use Browser Linux"
       ],
-      "reviewedItems": 62
+      "reviewedItems": 64
     }
   },
   "rationales": {
@@ -275,6 +275,7 @@
     {"route": "#/chapter/larger-programs/practice", "source": "dist/readings.js", "field": "project.nav.16.aria-label", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Lesson sequence", "Lesson sequence"]]},
     {"route": "#/chapter/larger-programs/practice", "source": "dist/readings.js", "field": "project.a.17", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "PreviousInterfaces, ownership contracts, and error reporting", "PreviousInterfaces, ownership contracts, and error reporting"]]},
     {"route": "#/chapter/larger-programs/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Next lesson · Chapter 10Text and binary file I/O", "Next lesson · Chapter 10Text and binary file I/O"]]},
+    {"route": "#/chapter/larger-programs/practice", "source": "tools/project.py", "field": "exit.line29", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Project checks failed.", "Project checks failed."], ["s2", "pass", "Complete the TODOs or compare the documented reference.", "Complete the TODOs or compare the documented reference."]]},
     {"route": "#/chapter/larger-programs/practice", "source": "native/projects/record-store/README.md", "field": "line1", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "# Chapter 9 project: owned record-store module", "# Chapter 9 project: owned record-store module"]]},
     {"route": "#/chapter/larger-programs/practice", "source": "native/projects/record-store/README.md", "field": "line3", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Read the chapter first: https://snowch.github.io/c-foundry/#/chapter/larger-programs", "Read the chapter first: https://snowch.github.io/c-foundry/#/chapter/larger-programs"]]},
     {"route": "#/chapter/larger-programs/practice", "source": "native/projects/record-store/README.md", "field": "line5", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "This is an exercise, not a completed database. `store.h` defines the contract; fill the TODOs in `store.c`. `tests.c` is a separate caller that checks the public interface.", "This is an exercise, not a completed database. `store.h` defines the contract; fill the TODOs in `store.c`. `tests.c` is a separate caller that checks the public interface."]]},
