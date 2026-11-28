@@ -377,6 +377,62 @@ const schedulerWorkshopFixture = String.raw`int main(void) {
 }
 `;
 
+
+const graphWorkshopFixture = String.raw`static void reference(const Edge edges[V][V], int source, int *dist) {
+  for(int v=0;v<V;++v)dist[v]=INF;
+  dist[source]=0;
+  for(int pass=0;pass<V-1;++pass)
+    for(int u=0;u<V;++u)
+      for(int v=0;v<V;++v)
+        if(edges[u][v].present && dist[u]!=INF && dist[u]+edges[u][v].weight<dist[v])
+          dist[v]=dist[u]+edges[u][v].weight;
+}
+
+static int path_valid(const Edge edges[V][V], int start, int target,
+                      const int *dist,const int *parent) {
+  if(dist[target]==INF)return parent[target]==-1;
+  int current=target,total=0;
+  for(int step=0;step<V;++step) {
+    if(current==start)return total==dist[target];
+    int previous=parent[current];
+    if(previous<0 || previous>=V || !edges[previous][current].present)return 0;
+    total+=edges[previous][current].weight;
+    current=previous;
+  }
+  return 0;
+}
+
+int main(void) {
+  unsigned checked=0;
+  for(unsigned mask=0;mask<4096;++mask) {
+    Edge edges[V][V]={0};
+    unsigned bit=0;
+    for(int u=0;u<V;++u)for(int v=0;v<V;++v)if(u!=v) {
+      if(mask&(1u<<bit))edges[u][v]=(Edge){true,(int)((mask+u+2*v)%7)};
+      ++bit;
+    }
+    const Edge (*graph)[V]=(const Edge (*)[V])edges;
+    for(int start=0;start<V;++start) {
+      int dist[V],expected[V],parent[V];Work work;
+      if(!routes(graph,start,dist,parent,&work))return 1;
+      reference(graph,start,expected);
+      for(int target=0;target<V;++target) {
+        if(dist[target]!=expected[target]||!path_valid(graph,start,target,dist,parent))return 1;
+        ++checked;
+      }
+    }
+  }
+  printf("verified=%u\n",checked);
+  const Edge invalid[V][V]={{{0},{true,-1},{0},{0}}};
+  int d[V]={99},p[V]={88};Work work={7,8,9};
+  int rejected=!routes(invalid,0,d,p,&work);
+  printf("negative=%d kept=%d\n",rejected,d[0]==99&&p[0]==88&&work.processed==7);
+  const Edge valid_graph[V][V]={0};
+  printf("bad-start=%d\n",!routes(valid_graph,-1,d,p,&work));
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -1296,6 +1352,83 @@ const chapters = {
       ]
     },
     tables: { 6: ['101','102','103'] }
+  },
+  graphs: {
+    practices: [],
+    graphWorkshop: true,
+    starters: [
+      'vertices=4 undirected_edges=3 matrix_cells=16 list_entries=6\n0: 1 2\n1: 0\n2: 0 3\n3: 2',
+      'bfs: 0 1 2 3\ndfs: 0 1 3 2\ndistance: 0 1 1 2', 'components=2 cycle=0',
+      'order: 0 1 2 3\nacyclic=1 emitted=4', 'distances=0,1,3,4',
+      'distances=0,1,3,4\ncost=4 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5'
+    ],
+    variants: {
+      1: [
+        { edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0,1,1,1},{1,0,0,0},{1,0,0,1},{1,0,1,0}}']], output:'vertices=4 undirected_edges=4 matrix_cells=16 list_entries=8\n0: 1 2 3\n1: 0\n2: 0 3\n3: 0 2' },
+        { edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0,1,1,0},{1,0,0,0},{1,0,0,0},{0,0,0,0}}']], output:'vertices=4 undirected_edges=2 matrix_cells=16 list_entries=4\n0: 1 2\n1: 0\n2: 0\n3:' },
+        { edits: [['{{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}}','{{0}}']], output:'vertices=4 undirected_edges=0 matrix_cells=16 list_entries=0\n0:\n1:\n2:\n3:' }
+      ],
+      2: [
+        { edits: [['start = 0','start = 3']], output:'bfs: 3 1 0 2\ndfs: 3 1 0 2\ndistance: 2 1 3 0' },
+        { edits: [['{{0,1,1,0},{1,0,0,1},{1,0,0,0},{0,1,0,0}}','{{0,1,0,0},{1,0,0,1},{0,0,0,0},{0,1,0,0}}']], output:'bfs: 0 1 3\ndfs: 0 1 3\ndistance: 0 1 -1 2' },
+        { edits: [['{{0,1,1,0},{1,0,0,1},{1,0,0,0},{0,1,0,0}}','{{0,1,1,0},{1,0,0,1},{1,0,0,1},{0,1,1,0}}']], output:'bfs: 0 1 2 3\ndfs: 0 1 3 2\ndistance: 0 1 1 2' },
+        { edits: [['start = 0','start = -1']], output:'invalid start' }
+      ],
+      3: [
+        { edits: [['{{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,1,0}}','{{0,1,0,0},{1,0,1,0},{0,1,0,1},{0,0,1,0}}']], output:'components=1 cycle=0' },
+        { edits: [['{{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,1,0}}','{{0,1,0,1},{1,0,1,0},{0,1,0,1},{1,0,1,0}}']], output:'components=1 cycle=1' },
+        { edits: [['{{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,1,0}}','{{0,1,0,0},{1,0,0,0},{0,0,0,0},{0,0,0,0}}']], output:'components=3 cycle=0' }
+      ],
+      4: [
+        { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0,1,1,0},{0,0,0,1},{0,0,0,1},{1,0,0,0}}']], output:'no complete order\nacyclic=0 emitted=0' },
+        { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,0,0}}']], output:'no complete order\nacyclic=0 emitted=2' },
+        { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{1,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}']], output:'no complete order\nacyclic=0 emitted=0' },
+        { edits: [['{{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}','{{0}}']], output:'order: 0 1 2 3\nacyclic=1 emitted=4' }
+      ],
+      5: [
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,6},{true,5},{0}}']], output:'distances=0,6,5,6' },
+        { edits: [['{true,7}', '{0}'], ['{{0},{0},{0},{true,1}}','{{0},{0},{0},{0}}']], output:'distances=0,1,3,unreachable' },
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,0},{true,5},{0}}']], output:'distances=0,0,2,3' },
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,-1},{true,5},{0}}']], output:'rejected' },
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,1001},{true,5},{0}}']], output:'rejected' },
+        { edits: [['distances(edges, 0, dist)','distances(edges, -1, dist)']], output:'rejected' }
+      ],
+      6: [
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,6},{true,5},{0}}']], output:'distances=0,6,5,6\ncost=6 reverse_path=3,2,0\nprocessed=4 stale=0 inspections=5' },
+        { edits: [['{true,7}', '{0}'], ['{{0},{0},{0},{true,1}}','{{0},{0},{0},{0}}']], output:'distances=0,1,3,unreachable\nunreachable\nprocessed=3 stale=1 inspections=3' },
+        { edits: [['target = 3','target = 0']], output:'distances=0,1,3,4\ncost=0 reverse_path=0\nprocessed=4 stale=2 inspections=5' },
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,0},{true,5},{0}}']], output:'distances=0,0,2,3\ncost=3 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5' },
+        { edits: [['{{0},{true,1},{true,5},{0}}','{{0},{true,-1},{true,5},{0}}']], output:'rejected' },
+        { edits: [['target = 3','target = 4']], output:'rejected' },
+        { edits: [['Pending a[32]','Pending a[1]'],['q->n == 32','q->n == 1']], output:'rejected' }
+      ]
+    },
+    models: {
+      2: [
+        [12,['0','0 / 1','0, −1, −1, −1',''],''],[16,['','1 / 1','0, −1, −1, −1','0'],'bfs: 0'],
+        [20,['1','1 / 2','0, 1, −1, −1','0'],'bfs: 0'],[20,['1, 2','1 / 3','0, 1, 1, −1','0'],'bfs: 0'],
+        [16,['2','2 / 3','0, 1, 1, −1','0, 1'],'bfs: 0 1'],
+        [20,['2, 3','2 / 4','0, 1, 1, 2','0, 1'],'bfs: 0 1'],[16,['3','3 / 4','0, 1, 1, 2','0, 1, 2'],'bfs: 0 1 2'],
+        [16,['','4 / 4','0, 1, 1, 2','0, 1, 2, 3'],'bfs: 0 1 2 3']
+      ],
+      4: [
+        [13,['0','0,1,1,2',''],''],[15,['','0,1,1,2','0'],''],[17,['1,2','0,0,0,2','0'],''],
+        [15,['2','0,0,0,1','0,1'],''],[17,['3','0,0,0,0','0,1,2'],''],
+        [15,['','0,0,0,0','0,1,2,3'],''],[24,['','0,0,0,0','0,1,2,3'],'order: 0 1 2 3\nacyclic=1 emitted=4']
+      ],
+      5: [
+        [30,['','0,∞,∞,∞','0'],''],[36,['0','0,∞,∞,∞','0'],''],[42,['0','0,1,5,∞','1'],''],
+        [42,['0,1','0,1,3,8','2'],''],[42,['0,1,2','0,1,3,4','3'],''],
+        [36,['0,1,2,3','0,1,3,4',''],''],[58,['0,1,2,3','0,1,3,4',''],'distances=0,1,3,4']
+      ],
+      6: [
+        [86,['0:0','0,∞,∞,∞','−,−,−,−'],''],[100,['1:1, 2:5','0,1,5,∞','−,0,0,−'],''],
+        [100,['2:3, 2:5, 3:8','0,1,3,8','−,0,1,1'],''],[100,['3:4, 2:5, 3:8','0,1,3,4','−,0,1,2'],''],
+        [90,['2:5, 3:8','0,1,3,4','−,0,1,2'],''],[89,['3:8','0,1,3,4','−,0,1,2'],''],
+        [89,['','0,1,3,4','−,0,1,2'],''],[137,['','0,1,3,4','−,0,1,2'],'distances=0,1,3,4\ncost=4 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5']
+      ]
+    },
+    tables: { 1: ['0–1','0–2','2–3'] }
   }
 };
 
@@ -1430,7 +1563,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1666,6 +1799,15 @@ async function verifyChapter(browser, url, chapter, cases) {
         'full=1 count=16 next=16', 'order: 100 103 106 109 112 115 101 104 107 110 113 102 105 108 111 114',
         'empty=1 kept=1','last=1 rejected=1 count=1 saturated=1','last-key=7 sequence=1'
       ].join('\n'));
+    }
+    if (cases.graphWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(source.slice(0, main) + graphWorkshopFixture);
+      await run('verified=65536\nnegative=1 kept=1\nbad-start=1');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

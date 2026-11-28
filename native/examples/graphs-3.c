@@ -1,64 +1,29 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { V = 4, INF = 10000 };
-void bfs(const int edges[V][V], int start) {
-  bool seen[V] = {0};
-  int queue[V];
-  size_t head = 0, count = 0;
-  seen[start] = true;
-  queue[count++] = start;
-  while (head < count) {
-    int u = queue[head++];
-    printf("%d ", u);
-    for (int v = 0; v < V; ++v)
-      if (edges[u][v] && !seen[v]) {
-        seen[v] = true;
-        queue[count++] = v;
-      }
-  }
-  puts("");
-}
-void dfs(const int edges[V][V], int u, bool *seen) {
+enum { V = 4 };
+
+bool visit(const int edges[V][V], int u, int parent, bool *seen) {
   seen[u] = true;
-  for (int v = 0; v < V; ++v)
-    if (edges[u][v] && !seen[v])
-      dfs(edges, v, seen);
-}
-void distances(const int edges[V][V], int start, int *dist) {
-  bool done[V] = {0};
-  for (int i = 0; i < V; ++i)
-    dist[i] = INF;
-  dist[start] = 0;
-  for (int step = 0; step < V; ++step) {
-    int u = -1;
-    for (int i = 0; i < V; ++i)
-      if (!done[i] && (u < 0 || dist[i] < dist[u]))
-        u = i;
-    if (u < 0 || dist[u] == INF)
-      break;
-    done[u] = true;
-    for (int v = 0; v < V; ++v)
-      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])
-        dist[v] = dist[u] + edges[u][v];
+  bool cycle = false;
+  for (int v = 0; v < V; ++v) {
+    if (!edges[u][v]) continue;
+    if (!seen[v]) {
+      if (visit(edges, v, u, seen)) cycle = true;
+    } else if (v != parent) cycle = true;
   }
+  return cycle;
 }
 
 int main(void) {
-  const int edges[V][V] = {
-      {0, 1, 0, 0}, {1, 0, 0, 0}, {0, 0, 0, 1}, {0, 0, 1, 0}};
-  bool seen[V] = {0};
+  const int edges[V][V] = {{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,1,0}};
+  bool seen[V] = {0}, cycle = false;
   unsigned components = 0;
   for (int u = 0; u < V; ++u)
     if (!seen[u]) {
       ++components;
-      dfs(edges, u, seen);
+      if (visit(edges, u, -1, seen)) cycle = true;
     }
-  printf("components=%u\n", components);
+  printf("components=%u cycle=%d\n", components, cycle);
   return 0;
 }
