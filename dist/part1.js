@@ -159,20 +159,21 @@ window.PART_ONE = {
     }
   },
   "values": {
-    "intro": "Learn what your data can represent, how expressions are evaluated, and when conversions change the result. These rules are the foundation of reliable arithmetic in every later project.",
+    "intro": "Choose types for the values your program uses. Learn how assignments store results, how C calculates expressions, and what happens at the limits of an integer type.",
     "outcomes": [
       "Choose and initialize basic C17 types with matching printf formats.",
+      "Predict which variables change after an assignment.",
       "Predict integer division, precedence, and casts before executing.",
       "Distinguish defined unsigned wrap from undefined signed overflow."
     ],
     "practice": "numbers",
     "topics": {
       "1": {
-        "intro": "A type determines the values an object can represent and the operations that make sense for it. Choose a type from the meaning and range of the data, rather than assuming every number should be an int.",
-        "explanation": "<code>int</code> represents whole numbers, while <code>double</code> represents floating-point approximations. <code>char</code> is an integer type used for character-sized storage; a character literal such as <code>'A'</code> uses single quotes. In C17, include <code>&lt;stdbool.h&gt;</code> to use <code>bool</code>, <code>true</code>, and <code>false</code>. The language also provides short, long, long long, and unsigned integer variants, and float and long double for other floating-point ranges or precision. This introduction uses double for fractional calculations. A float argument to printf is promoted to double; scanf follows different format rules, so do not transfer printf formats to input functions without checking their contracts.",
+        "intro": "A type tells C what kind of value an object can hold and which operations are available. Choose a type that fits what the value means and the range you need.",
+        "explanation": "<code>int</code> holds whole numbers. <code>double</code> holds floating-point numbers, which can represent or approximate fractions. <code>char</code> is an integer type used for character-sized storage. Use single quotes for a character constant such as <code>'A'</code>. In C17, <code>&lt;stdbool.h&gt;</code> provides <code>bool</code>, <code>true</code> and <code>false</code>.",
         "code": "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n    int count = 7;\n    double distance = 2.5;\n    char letter = 'A';\n    bool ready = true;\n    printf(\"%d %.1f %c %d\\n\", count, distance, letter, ready);\n    double tenth = 0.1;\n    printf(\"rounded: %.1f\\n\", tenth);\n    printf(\"more digits: %.17f\\n\", tenth);\n    return 0;\n}\n",
         "expected": "7 2.5 A 1\nrounded: 0.1\nmore digits: 0.10000000000000001",
-        "walkthrough": "The first line uses %d for int, %.1f for double with one fractional digit, and %c for a character value. The bool argument is promoted to int and prints as 1. The last two lines print the same stored tenth with different formats. On this browser target, double uses binary fractions: 2.5 is exact, but 0.1 lies between representable values. The extra digits expose its approximation. Formatting changes the displayed digits, not the stored value. <a href=\"#/chapter/c-guarantees/8\">Part 7 explores rounding and choosing tolerances for comparisons</a>.",
+        "walkthrough": "The first line displays count, distance, letter and ready in that order. The bool argument converts to int for printf, so true appears as 1 and false appears as 0. The next two calls print the same stored tenth with different numbers of decimal places. On this target, double stores binary fractions. It represents 2.5 exactly and approximates 0.1. Printing more digits exposes the approximation without changing the stored value. <a href=\"#/chapter/c-guarantees/8\">Part 7 explores floating-point rounding</a>.",
         "pitfall": "The format string does not convert an incorrectly typed argument into the expected type. For example, passing a double to %d is not a safe shortcut.",
         "question": "Which format is appropriate for printing a double with one decimal place?",
         "choices": [
@@ -182,20 +183,52 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "The f conversion expects a double; .1 requests one digit after the decimal point.",
-        "tryit": "In main.c after the first run, change count from 7 to 9, distance from 2.5 to 4.0, letter from 'A' to 'B', and ready from true to false. Predict the four fields and choose Run code. In Console, which field shows a Boolean as an integer? Then change tenth from 0.1 to 0.5 and run again. Compare rounded: and more digits:. Can this binary floating-point type represent one half exactly?",
+        "tryit": "In main.c, start with the original program and choose Run code. Change ready from true to false. Predict which of the four first-line fields will change, then run and inspect that field in Console. Next change tenth from 0.1 to 0.5. Predict the rounded: and more digits: lines, then run. Use those lines to explain why extra printed digits can expose an approximation.",
         "input": "",
         "keyPoint": {
-          "title": "One compiler’s sizes are not a C guarantee",
-          "body": "C guarantees minimum ranges, not one size for every type. For example, <code>int</code> must represent at least −32767 through 32767; it need not be 32 bits. A C byte is the size of <code>char</code> and has at least 8 bits. <code>&lt;stdint.h&gt;</code> provides exact-width names such as <code>uint32_t</code> when that width is supported; <code>uint_least32_t</code> guarantees at least 32 value bits. <a href=\"#/chapter/files-bytes/2\">Chapter 10 shows fixed-width values and their print formats</a>; <a href=\"#/chapter/portable-c/2\">Part 7 applies them to portable files</a>."
-        }
+          "title": "Read a type’s range as its smallest and largest possible values",
+          "body": "C17 requires <code>int</code> to represent at least −32767 through 32767. A C byte is the size of <code>char</code> and contains at least 8 bits. <a href=\"#/chapter/files-bytes/2\">Chapter 10 shows exact-width types and their formats</a>. <a href=\"#/chapter/portable-c/2\">Part 7 distinguishes integer width from storage size</a>."
+        },
+        "exampleTable": {
+          "caption": "How the first printf displays each field",
+          "headings": [
+            "Declaration",
+            "Format",
+            "Console"
+          ],
+          "rows": [
+            [
+              "int count = 7",
+              "%d",
+              "7"
+            ],
+            [
+              "double distance = 2.5",
+              "%.1f",
+              "2.5"
+            ],
+            [
+              "char letter = 'A'",
+              "%c",
+              "A"
+            ],
+            [
+              "bool ready = true",
+              "%d",
+              "1"
+            ]
+          ]
+        },
+        "prediction": "Which value will each format display on the first line?",
+        "extension": "Keep ready false. Set count to 9, distance to 4.0 and letter to B in single quotes. Predict the four first-line fields. Choose Run code and check the order, letter and decimal precision."
       },
       "2": {
-        "intro": "A variable is a named object whose stored value may change. Initialization gives it a starting value at its declaration. A later assignment replaces the value it holds.",
-        "explanation": "Declare and initialize small local variables near their first use. An uninitialized automatic int has an indeterminate value; do not read it before assigning a valid value. <code>const</code> expresses that an object should not be modified through that declaration. It helps document intent and lets the compiler reject accidental writes. In C, a const-qualified object is not automatically an integer constant expression in every context; that distinction matters later for array bounds and declarations.",
+        "intro": "A variable is a name you use to access a stored value. Initialization gives an object its starting value at its declaration. Assignment changes the value of an object that can be modified.",
+        "explanation": "Give local variables starting values when possible. <code>int quantity = 3;</code> initializes quantity to 3. With <code>int quantity;</code> inside main, assign a value before reading quantity. <code>const int unit_price = 7;</code> gives the price a fixed value. The compiler can diagnose a later assignment to that const object.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    const int unit_price = 7;\n    int quantity = 3;\n    int total = unit_price * quantity;\n    quantity = 4;\n    printf(\"%d %d\\n\", total, quantity);\n    return 0;\n}\n",
         "expected": "21 4",
         "walkthrough": "total is calculated when its initializer runs. It stores 21; it is not a formula that automatically tracks quantity. Assigning 4 to quantity changes that object only. The later printf therefore prints the old calculated total and the new quantity. To update total, evaluate the multiplication and assign again.",
-        "pitfall": "Use = for assignment. It stores a value and is different from ==, which compares values. A statement such as total = quantity changes total, even if the names suggest a calculation.",
+        "pitfall": "Use = to assign and == to compare. The statement total = quantity; copies the current value of quantity into total. A later assignment to quantity leaves total unchanged.",
         "question": "If total was initialized using quantity = 3, does assigning quantity = 4 alone recompute total?",
         "choices": [
           "Yes",
@@ -203,16 +236,62 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "An initializer is evaluated once at that point in execution. C does not maintain spreadsheet-like dependencies.",
-        "tryit": "In main.c, add total = unit_price * quantity; just after quantity = 4;. Choose Run code. The first Console field changes from 21 to 28 and the second remains 4. When does C evaluate the multiplication?",
-        "input": ""
+        "tryit": "In main.c, add total = unit_price * quantity; immediately after quantity = 4;. Predict both numbers before choosing Run code. Compare the two numbers in Console with your prediction. Which statement recalculates total?",
+        "input": "",
+        "prediction": "What will the original program print for total and quantity?",
+        "extension": "After restoring the starter, add unit_price = 8; immediately before printf. Choose Run code and find the const assignment error in Compiler and execution messages. Remove that line, run again and check for the original output.",
+        "sourceTrace": {
+          "title": "Follow the stored values",
+          "scope": "This model follows the original main.c. Use Run code to test a new assignment.",
+          "stateLabels": [
+            "unit_price",
+            "quantity",
+            "total"
+          ],
+          "steps": [
+            {
+              "line": 6,
+              "what": "Multiply 7 by 3 and initialize total to 21.",
+              "why": "The initializer stores the result of the calculation at this point.",
+              "output": "",
+              "values": [
+                "7",
+                "3",
+                "21"
+              ]
+            },
+            {
+              "line": 7,
+              "what": "Assign 4 to quantity.",
+              "why": "The assignment writes to quantity only. The earlier result stays in total.",
+              "output": "",
+              "values": [
+                "7",
+                "4",
+                "21"
+              ]
+            },
+            {
+              "line": 8,
+              "what": "Print the two current values.",
+              "why": "The two arguments are read from the objects as they are when printf runs.",
+              "output": "21 4",
+              "values": [
+                "7",
+                "4",
+                "21"
+              ]
+            }
+          ]
+        }
       },
       "3": {
         "intro": "An expression combines values and operators to compute a result. Parentheses make grouping explicit; they are often clearer than expecting a reader to remember every precedence rule.",
-        "explanation": "Multiplication, division, and remainder bind more tightly than addition and subtraction. When both operands of division are integers, the result is an integer truncated toward zero: 7 / 2 is 3. The remainder operator % works on integers; for these positive operands, 7 % 2 is 1. Division by zero is invalid. Evaluation order is a separate issue from precedence: grouping does not generally tell you the order in which unrelated function calls or side effects are evaluated.",
+        "explanation": "Multiplication, division and remainder group more tightly than addition and subtraction. Parentheses let you choose a different grouping. With two integer operands, division discards the fractional part toward zero. For example, 7 / 2 gives 3, and 7 % 2 gives the remainder 1 because 7 = 3 × 2 + 1. An integer divisor must be nonzero.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d\\n\", 7 / 2, 7 % 2);\n    printf(\"%d %d\\n\", 2 + 3 * 4, (2 + 3) * 4);\n    return 0;\n}\n",
         "expected": "3 1\n14 20",
-        "walkthrough": "The first line reports three complete groups of two, with one left over: 7 = 3 × 2 + 1. On the second line, multiplication happens within the higher-precedence subexpression, yielding 14. Parentheses change the grouping to add first and yield 20. To obtain a fractional quotient, make a division operand floating point before division, as the next topic shows.",
-        "pitfall": "Avoid expressions that modify and read the same object in unsequenced ways. Write separate, simple statements instead of clever chains of increments and assignments.",
+        "walkthrough": "The first line gives the quotient and remainder when 7 is divided by 2. On the second line, 2 + 3 * 4 groups as 2 + (3 * 4), giving 14. In (2 + 3) * 4, the grouped sum is 5, giving 20. The next lesson shows how to keep the fractional part of a quotient.",
+        "pitfall": "Precedence determines grouping. C can leave the evaluation order of separate expressions unspecified. Use separate statements for separate updates to a variable. <a href=\"#/chapter/c-guarantees/3\">Part 7 explains what happens when C leaves behavior undefined</a>.",
         "question": "What is the value of (2 + 3) * 4?",
         "choices": [
           "14",
@@ -221,16 +300,18 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "Parentheses group the addition, producing 5 before the multiplication produces 20.",
-        "tryit": "In main.c, replace 7 / 2 and 7 % 2 in the first printf with 9 / 4 and 9 % 4. Choose Run code and read the first Console row. How do its quotient and remainder reconstruct 9?",
-        "input": ""
+        "tryit": "In main.c, change 7 / 2 to 9 / 4 and 7 % 2 to 9 % 4. Predict the quotient and remainder before choosing Run code. Read the first Console line. Multiply the quotient by 4 and add the remainder to check whether you recover 9.",
+        "input": "",
+        "prediction": "What quotient and remainder do 7 / 2 and 7 % 2 give? What does each grouping on the second line give?",
+        "extension": "In the first printf, change the two 9 operands to -9. Predict the quotient and remainder, then run. Check that quotient × 4 + remainder reconstructs -9 even when the quotient is truncated toward zero."
       },
       "4": {
         "intro": "C converts values when types differ, but the point at which a conversion happens matters. Converting a completed integer result cannot recover a fraction that integer division already discarded.",
-        "explanation": "In a mixed expression involving double and an ordinary integer, the integer can be converted to double before arithmetic. A cast explicitly requests a conversion. Thus <code>(double)7 / 2</code> performs floating-point division, whereas <code>(double)(7 / 2)</code> first computes the integer quotient. Smaller integer types commonly undergo integer promotion in expressions. Signed/unsigned combinations have additional conversion rules, so avoid mixing them casually when testing ranges. Part 7’s numeric-boundary lessons revisit promotions and signed/unsigned comparisons with checked interfaces after functions and pointers have been introduced.",
+        "explanation": "When arithmetic mixes an int and a double, C converts the int to double before the calculation. A cast explicitly requests a conversion. In (double)7 / 2, the conversion applies to the first operand. In (double)(7 / 2), it applies to the result of the integer division. <a href=\"#/chapter/c-guarantees/4\">Part 7 covers integer promotions and mixed signedness</a>.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    double fractional = (double)7 / 2;\n    double truncated = 7 / 2;\n    printf(\"%.1f %.1f\\n\", fractional, truncated);\n    return 0;\n}\n",
         "expected": "3.5 3.0",
         "walkthrough": "fractional receives 3.5 because conversion happens before division. truncated receives the double value 3.0 because the integer expression has already produced 3. Changing the receiving variable’s type does not change how the right-hand expression was evaluated. Cast at a specific, justified boundary rather than scattering casts to suppress warnings.",
-        "pitfall": "A cast is not proof that a value fits. Converting a floating-point value outside the representable range of an integer type is not a valid way to clamp it. Validate the range before converting.",
+        "pitfall": "A cast requests a conversion. Before converting a floating-point value to an integer type, check that the value is finite and that its integer part fits in the destination type.",
         "question": "Which expression preserves the fractional part of seven divided by two?",
         "choices": [
           "(double)(7 / 2)",
@@ -238,15 +319,42 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "The second expression converts an operand before division; the first converts an already truncated quotient.",
-        "tryit": "In main.c, replace (double)7 / 2 with 7.0 / 2 in fractional. Choose Run code and compare both Console fields with the starter. Which operand now makes the first division floating-point?",
-        "input": ""
+        "tryit": "In main.c, replace the initializer of fractional with (double)(7 / 2). Predict both numbers, then choose Run code and check Console. Open Editor tools and choose Restore starter. Try 7.0 / 2 as the initializer of fractional and run again. For each version, identify the type of the operands before division.",
+        "input": "",
+        "exampleTable": {
+          "caption": "When the quotient acquires its type",
+          "headings": [
+            "Expression",
+            "Division result",
+            "Stored double"
+          ],
+          "rows": [
+            [
+              "(double)7 / 2",
+              "double 3.5",
+              "3.5"
+            ],
+            [
+              "(double)(7 / 2)",
+              "int 3",
+              "3.0"
+            ],
+            [
+              "7 / 2",
+              "int 3",
+              "3.0"
+            ]
+          ]
+        },
+        "prediction": "What does each division produce before assignment to double?",
+        "extension": "In main.c, add int a = 3; and int b = 4; before printf. Set fractional = ((double)a + b) / 2; immediately before printf. Predict the first field and run. Explain how changing an operand before division preserves the fraction."
       },
       "5": {
-        "intro": "C’s numeric types have finite ranges. Correct code distinguishes unsigned arithmetic, which wraps modulo its type’s range, from signed overflow, whose behavior is undefined.",
-        "explanation": "Use <code>&lt;limits.h&gt;</code> for bounds such as INT_MAX, INT_MIN, and UINT_MAX. Use <code>sizeof(int)</code> to find its storage size in C bytes, and <code>CHAR_BIT</code> for the number of bits in a byte; storage bits may include padding. Neither result replaces the value bounds in limits.h. A signed addition must be checked before it overflows, not afterward. Unsigned wrap is defined, but it can still be a bug in sizes or indexes. Floating-point types have separate limits and precision characteristics described by <code>&lt;float.h&gt;</code>. Part 7’s What C guarantees chapter extends this introduction with checked arithmetic, exceptional division and negation, rounding, NaN/infinity, and underflow.",
+        "intro": "C integer types represent finite ranges. Arithmetic on unsigned int wraps modulo one more than UINT_MAX. If an ordinary int calculation produces a value outside its range, C leaves the behavior undefined.",
+        "explanation": "<code>&lt;limits.h&gt;</code> supplies <code>INT_MIN</code>, <code>INT_MAX</code> and <code>UINT_MAX</code>. Those limits describe values. Check signed arithmetic before evaluating an expression whose result might overflow. Defined unsigned wrap can still give an unintended array index or allocation size. <a href=\"#/chapter/c-guarantees/6\">Part 7 develops checked integer arithmetic</a>.",
         "code": "#include <stdio.h>\n#include <limits.h>\n\nint main(void) {\n    unsigned int value = 0;\n    value -= 1;\n    printf(\"%d\\n\", value == UINT_MAX);\n    return 0;\n}\n",
         "expected": "1",
-        "walkthrough": "Subtracting one from unsigned zero wraps to UINT_MAX. The comparison is true, so printf prints 1. This is a defined unsigned operation. Replacing value with a signed int and deliberately overflowing its range would not be a comparable experiment: a particular output would provide no guarantee about that invalid program.",
+        "walkthrough": "value starts at unsigned zero. Subtracting one produces UINT_MAX. The comparison is true, so printf displays 1. C guarantees that result for unsigned int arithmetic. Undefined signed overflow provides no guaranteed result to check.",
         "pitfall": "Do not use an observed wraparound result from signed overflow as evidence of a language rule. Optimizers can assume undefined signed overflow does not occur. Later portability chapters revisit these guarantees in depth.",
         "question": "Is overflowing a signed int guaranteed to wrap?",
         "choices": [
@@ -255,11 +363,18 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "Unsigned arithmetic has defined modular behavior. Ordinary signed overflow does not.",
-        "tryit": "In main.c, change value -= 1; to value -= 2;. Choose Run code and compare the printed test against UINT_MAX with the starter. Then change the test to value == UINT_MAX - 1 and run again. Which value does defined unsigned subtraction produce?",
+        "tryit": "In main.c, change value -= 1; to value -= 2;. Predict whether value == UINT_MAX is true, then choose Run code. Change the comparison to value == UINT_MAX - 1. Predict and run again. Explain both results in Console.",
         "input": "",
-        "extension": "Before return 0;, add printf(\"int bytes=%zu bits per byte=%d max=%d\\n\", sizeof(int), CHAR_BIT, INT_MAX); and run again. In Console, identify the storage size, bits per byte, and largest int value on this target. These are measurements of this implementation, not sizes guaranteed for every C platform."
+        "extension": "Add printf(\"%u %u\\n\", value, UINT_MAX); before return 0; to compare the actual unsigned values. Then add printf(\"int bytes=%zu bits per byte=%d max=%d\\n\", sizeof(int), CHAR_BIT, INT_MAX);. Run and identify the storage size in C bytes, the bits per C byte and the largest int on this target.",
+        "exampleTable": {
+          "caption": "Illustrative 4-bit unsigned range, 0 through 15. The actual unsigned int uses its own range.",
+          "headings": ["Start", "Subtract", "Wrapped value"],
+          "rows": [["0", "1", "15"], ["0", "2", "14"]]
+        },
+        "prediction": "Will subtracting one from unsigned zero make the comparison true?"
       }
-    }
+    },
+    "practiceIntro": "Calculate an integer total and a fractional share from the same amount."
   },
   "control-flow": {
     "intro": "Turn a sequence of statements into decisions and repetitions. Finish with a bounded-input guessing game that can reject a bad guess and terminate deliberately.",

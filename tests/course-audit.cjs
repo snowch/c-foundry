@@ -3,9 +3,10 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const { JSDOM } = require('jsdom');
 
-const chapterId = 'first-program';
-const chapterRoute = '#/chapter/' + chapterId;
-const ledger = 'docs/course-audit/chapter-01.json';
+const ledgers = [
+  ['first-program', '01'],
+  ['values', '02']
+];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'readings'];
 const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
@@ -44,7 +45,9 @@ function cComments(source) {
   return comments;
 }
 
-function collect(revision, overrides = {}) {
+function collect(chapterId, revision, overrides = {}) {
+  const chapterRoute = '#/chapter/' + chapterId;
+  const firstChapter = chapterId === 'first-program';
   const dom = new JSDOM('', { url: 'https://example.test', runScripts: 'outside-only' });
   const { window } = dom;
   try {
@@ -94,13 +97,25 @@ function collect(revision, overrides = {}) {
           collectFields(route, source, value, field + '.');
         } else if (typeof value === 'string') {
           const literal = ['output', 'expected', 'input', 'command', 'choices', 'hint'].some(
-            key => name === key || field.includes('.' + key + '.'));
+            key => name === key || field.includes('.' + key + '.')) ||
+            field.includes('.exampleTable.') || field.includes('.values.') ||
+            (source === 'dist/concepts.js' && !firstChapter && field.includes('.data.'));
           add(route, source, field, value, literal ? 'literal' : 'prose');
         }
       }
     };
 
-    collectFields(chapterRoute, 'dist/part1.js', { intro: authored.intro, outcomes: authored.outcomes });
+    function diagramText(data) {
+      if (Array.isArray(data)) return data.map(diagramText);
+      if (data === null || typeof data !== 'object') return data;
+      return Object.fromEntries(Object.entries(data)
+        .filter(([key]) => key !== 'state' && key !== 'kind')
+        .map(([key, value]) => [key, diagramText(value)]));
+    }
+
+    collectFields(chapterRoute, 'dist/part1.js', {
+      intro: authored.intro, outcomes: authored.outcomes, practiceIntro: authored.practiceIntro
+    });
     add(chapterRoute, 'dist/course.js', 'project', chapter.project);
     add(chapterRoute, 'dist/course.js', 'title', chapter.title);
     add(chapterRoute, 'dist/course.js', 'execution.reason', chapter.execution.reason);
@@ -115,7 +130,8 @@ function collect(revision, overrides = {}) {
         const { title, caption, description, note, data } = diagram;
         collectFields(route, 'dist/concepts.js', {
           title, caption, description, note,
-          data: data.map(({ label, value, detail }) => ({ label, value, detail }))
+          data: firstChapter ? data.map(({ label, value, detail }) => ({ label, value, detail }))
+            : diagramText(data)
         }, diagram.id + '.');
       }
       const references = window.lessonReferences.getView(chapter, topic, lesson);
@@ -131,6 +147,17 @@ function collect(revision, overrides = {}) {
       }
       window.document.body.innerHTML = window.authoredLessons.render(chapter, topic);
       const rendered = window.document.body;
+      const tables = rendered.querySelectorAll('.lesson-table');
+      const expectedTable = lesson.exampleTable;
+      assert.equal(tables.length, expectedTable ? 1 : 0, route + ' authored example table count');
+      if (expectedTable) {
+        const [table] = tables;
+        assert.equal(table.caption?.textContent, expectedTable.caption, route + ' exampleTable caption');
+        const headings = [...table.querySelectorAll('thead th')].map(cell => cell.textContent);
+        assert.deepEqual(headings, [...expectedTable.headings], route + ' exampleTable headings');
+        const rows = [...table.querySelectorAll('tbody tr')].map(row => [...row.cells].map(cell => cell.textContent));
+        assert.deepEqual(rows, Array.from(expectedTable.rows, row => [...row]), route + ' exampleTable rows');
+      }
       // Exercise the real Next handler so labels in every dynamic state are collected.
       if (lesson.sourceTrace) {
         for (let index = 0; index < lesson.sourceTrace.steps.length; index++) {
@@ -167,8 +194,11 @@ function collect(revision, overrides = {}) {
       const lesson = window.LESSONS.find(lesson => lesson.id === practice.id);
       const { title, time, tag, concept, body, detail, task, hint, code, solution, input, tests } = lesson;
       collectFields(practice.href, 'dist/lessons.js',
-        { title, time, tag, concept, body, detail, task, hint, code, solution, input, tests }, practice.id + '.');
+        { title, time, tag, concept, body, detail, task, hint, code, solution, input, tests,
+          ...(!firstChapter && { assessment: lesson.assessment, example: lesson.example }) }, practice.id + '.');
     }
+
+    if (!firstChapter) return { routes: [...routes], rows, key };
 
     const manualTopic = chapter.topics.find(topic => topic.id === '6');
     const manualRoute = chapterRoute + '/' + manualTopic.id;
@@ -248,56 +278,66 @@ function collect(revision, overrides = {}) {
   }
 }
 
-const { routes, rows, key } = collect();
-if (process.argv[2] === '--diff') {
-  const original = collect(process.argv[3]);
+const mode = process.argv[2];
+if (mode === '--diff') {
+  const chapterId = process.argv[4] || 'first-program';
+  const { routes, rows } = collect(chapterId);
+  const original = collect(chapterId, process.argv[3]);
   console.log(JSON.stringify({ routes, original: [...original.rows.values()], current: [...rows.values()] }));
 } else {
-  const audit = JSON.parse(fs.readFileSync(ledger, 'utf8'));
-  function reconcile({routes, rows, key}, checkBaseline = false) {
-  assert.deepEqual(Object.keys(audit.routes), routes, 'Update the Chapter 1 route inventory');
-  const originals = record => record.items.flatMap(([, , original]) => original === null ? [] : [original]);
-  const replacements = record => record.items.flatMap(([, , , replacement]) => replacement === null ? [] : [replacement]);
-  if (checkBaseline) {
-    const original = collect(audit.baseline);
+  function reconcile({routes, rows, key}, chapterId, audit, checkBaseline = false) {
+    assert.deepEqual(Object.keys(audit.routes), routes, 'Update the ' + chapterId + ' route inventory');
+    const originals = record => record.items.flatMap(([, , original]) => original === null ? [] : [original]);
+    const replacements = record => record.items.flatMap(([, , , replacement]) => replacement === null ? [] : [replacement]);
+    if (checkBaseline) {
+      const original = collect(chapterId, audit.baseline);
+      for (const record of audit.fields) {
+        const id = key(record.route, record.source, record.field);
+        assert.deepEqual(originals(record), original.rows.get(id)?.sentences || [], id);
+        original.rows.delete(id);
+      }
+      assert.equal(original.rows.size, 0, 'Unreviewed fields in the baseline');
+    }
+    const counts = Object.fromEntries(routes.map(route => [route, 0]));
+    const audited = new Set();
     for (const record of audit.fields) {
       const id = key(record.route, record.source, record.field);
-      assert.deepEqual(originals(record), original.rows.get(id)?.sentences || [], id);
-      original.rows.delete(id);
+      assert.ok(!audited.has(id), 'Repeated field ' + id);
+      audited.add(id);
+      assert.ok(audit.rationales[record.rationale], 'Missing rationale for ' + id);
+      assert.ok(audit.evidence[record.evidence], 'Missing evidence for ' + id);
+      const replacement = replacements(record);
+      assert.deepEqual(replacement, rows.get(id)?.sentences || [], id);
+      const itemIds = new Set();
+      for (const [item, disposition, original, updated] of record.items) {
+        assert.match(item, /^[sa]\d+$/, id);
+        assert.ok(!itemIds.has(item), 'Repeated item ' + id + ' ' + item);
+        itemIds.add(item);
+        const expected = original === null ? 'add' : updated === null ? 'remove' : original === updated ? 'pass' : 'rewrite';
+        assert.equal(disposition, expected, id + ' ' + item);
+      }
+      counts[record.route] += replacement.length;
+      rows.delete(id);
     }
-    assert.equal(original.rows.size, 0, 'Unreviewed fields in the baseline');
-  }
-  const counts = Object.fromEntries(routes.map(route => [route, 0]));
-  const audited = new Set();
-  for (const record of audit.fields) {
-    const id = key(record.route, record.source, record.field);
-    assert.ok(!audited.has(id), 'Repeated field ' + id);
-    audited.add(id);
-    assert.ok(audit.rationales[record.rationale], 'Missing rationale for ' + id);
-    assert.ok(audit.evidence[record.evidence], 'Missing evidence for ' + id);
-    const current = rows.get(id);
-    const replacement = replacements(record);
-    assert.deepEqual(replacement, current?.sentences || [], id);
-    const itemIds = new Set();
-    for (const [item, disposition, original, updated] of record.items) {
-      assert.match(item, /^[sa]\d+$/, id);
-      assert.ok(!itemIds.has(item), 'Repeated item ' + id + ' ' + item);
-      itemIds.add(item);
-      const expected = original === null ? 'add' : updated === null ? 'remove' : original === updated ? 'pass' : 'rewrite';
-      assert.equal(disposition, expected, id + ' ' + item);
+    assert.equal(rows.size, 0, 'Unreviewed authored fields: ' + [...rows.keys()].join(', '));
+    for (const route of routes) {
+      assert.equal(audit.routes[route].reviewedItems, counts[route], route);
+      assert.ok(Array.isArray(audit.routes[route].prerequisites), route);
     }
-    counts[record.route] += replacement.length;
-    rows.delete(id);
+    assert.equal(audit.reviewedItems, Object.values(counts).reduce((sum, count) => sum + count, 0));
   }
-  assert.equal(rows.size, 0, 'Unreviewed authored fields: ' + [...rows.keys()].join(', '));
-  for (const route of routes) {
-    assert.equal(audit.routes[route].reviewedItems, counts[route], route);
-    assert.ok(Array.isArray(audit.routes[route].prerequisites), route);
-  }
-  assert.equal(audit.reviewedItems, Object.values(counts).reduce((sum, count) => sum + count, 0));
-  }
-  reconcile({routes, rows, key}, process.argv[2] === '--baseline');
 
+  for (const [chapterId, number] of ledgers) {
+    const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-' + number + '.json', 'utf8'));
+    const chapter = collect(chapterId);
+    reconcile(chapter, chapterId, audit, mode === '--baseline');
+    console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
+      audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
+  }
+
+  const chapterId = 'first-program';
+  const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-01.json', 'utf8'));
+  const reconcileMutation = overrides => reconcile(collect(chapterId, undefined, overrides), chapterId, audit);
   // These mutations exercise the same collector and reconciliation path used
   // for the ledger. No repository files are modified by the tests.
   const readings = fs.readFileSync('dist/readings.js', 'utf8');
@@ -306,18 +346,26 @@ if (process.argv[2] === '--diff') {
     assert.ok(source.includes(from), 'Mutation anchor missing: ' + from);
     return source.replace(from, () => to);
   };
-  assert.throws(() => reconcile(collect(undefined, {
+  assert.throws(() => reconcileMutation({
     'dist/readings.js': mutate(readings, 'class="source-step-position">Step ', 'class="source-step-position">Position ')
-  })), /sourceTrace\.position/);
+  }), /sourceTrace\.position/);
   for (const comment of [' /* Unreviewed block. */', ' /* First line.\nSecond line. */', ' // Unreviewed trailing comment.']) {
     // Insert into the authored JSON string, not into JavaScript outside the C source.
     const encoded = JSON.stringify(comment).slice(1, -1);
-    assert.throws(() => reconcile(collect(undefined, {
+    assert.throws(() => reconcileMutation({
       'dist/part1.js': mutate(part, 'printf(\\"Hello, C!\\\\n\\");', 'printf(\\"Hello, C!\\\\n\\");' + encoded)
-    })), /Unreviewed authored fields|topics\.1\.code\.line/);
+    }), /Unreviewed authored fields|topics\.1\.code\.line/);
   }
   assert.deepEqual(cComments('printf("/* not a comment */ // literal"); char q = \'\\\'\'; // actual\n/* block\ncomment */')
     .map(item => item.text), ['actual', 'block\ncomment']);
-  console.log('PASS Chapter 1 audit reconciles ' + audit.fields.length + ' fields and ' +
-    audit.reviewedItems + ' current items on ' + routes.length + ' routes; mutation checks passed');
+  const values = 'values';
+  for (const [part, from, to] of [
+    ['caption', '<caption>', '<caption>Unreviewed caption. '],
+    ['headings', '<th scope="col">', '<th scope="col">Unreviewed heading. '],
+    ['rows', "'<td>' + escape(value)", "'<td>Unreviewed cell. ' + escape(value)"]
+  ]) {
+    const override = { 'dist/readings.js': mutate(readings, from, to) };
+    assert.throws(() => collect(values, undefined, override), new RegExp('exampleTable ' + part));
+  }
+  console.log('PASS chapter audit mutation checks');
 }

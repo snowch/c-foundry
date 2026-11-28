@@ -1,0 +1,191 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium } = require('playwright');
+const { start } = require('./server.cjs');
+
+// Use independent expected results rather than the authored output fixtures.
+const chapters = {
+  values: {
+    practices: ['numbers'],
+    variants: {
+      1: [
+        { edits: [['true', 'false']], output: '7 2.5 A 0\nrounded: 0.1\nmore digits: 0.10000000000000001' },
+        { edits: [['true', 'false'], ['tenth = 0.1', 'tenth = 0.5']], output: '7 2.5 A 0\nrounded: 0.5\nmore digits: 0.50000000000000000' },
+        { edits: [['true', 'false'], ['count = 7', 'count = 9'], ['distance = 2.5', 'distance = 4.0'],
+          ["letter = 'A'", "letter = 'B'"]], output: '9 4.0 B 0\nrounded: 0.1\nmore digits: 0.10000000000000001' }
+      ],
+      2: [
+        { edits: [['quantity = 4;', 'quantity = 4;\n    total = unit_price * quantity;']], output: '28 4' },
+        { edits: [['quantity = 4;', 'quantity = 4;\n    unit_price = 8;']], error: /cannot assign|read-only/ }
+      ],
+      3: [
+        { edits: [['7 / 2', '9 / 4'], ['7 % 2', '9 % 4']], output: '2 1\n14 20' },
+        { edits: [['7 / 2', '-9 / 4'], ['7 % 2', '-9 % 4']], output: '-2 -1\n14 20' }
+      ],
+      4: [
+        { edits: [['(double)7 / 2', '(double)(7 / 2)']], output: '3.0 3.0' },
+        { edits: [['(double)7 / 2', '7.0 / 2']], output: '3.5 3.0' },
+        { edits: [['    printf', '    int a = 3;\n    int b = 4;\n    fractional = ((double)a + b) / 2;\n    printf']], output: '3.5 3.0' }
+      ],
+      5: [
+        { edits: [['value -= 1;', 'value -= 2;']], output: '0' },
+        { edits: [['value -= 1;', 'value -= 2;'], ['== UINT_MAX', '== UINT_MAX - 1']], output: '1' }
+      ]
+    },
+    starters: ['7 2.5 A 1\nrounded: 0.1\nmore digits: 0.10000000000000001', '21 4', '3 1\n14 20', '3.5 3.0', '1'],
+    models: {
+      2: [
+        [6, ['7', '3', '21'], ''],
+        [7, ['7', '4', '21'], ''],
+        [8, ['7', '4', '21'], '21 4']
+      ]
+    },
+    tables: {
+      1: ['int count = 7', 'double distance = 2.5', "char letter = 'A'", 'bool ready = true'],
+      4: ['(double)7 / 2', '(double)(7 / 2)', '7 / 2'],
+      5: ['0', '0']
+    }
+  }
+};
+
+function edited(source, edits = []) {
+  for (const [before, after] of edits) {
+    assert.ok(source.includes(before), 'Missing edit target ' + before);
+    source = source.replace(before, () => after);
+  }
+  return source;
+}
+
+async function verifyModel(page, chapter, topic, expected, starter) {
+  const trace = page.locator('.source-trace');
+  const next = trace.getByRole('button', { name: 'Next step' });
+  const previous = trace.getByRole('button', { name: 'Previous step' });
+  const lines = starter.trimEnd().split('\n');
+  assert.deepEqual(await trace.locator('.source-trace-code code').allTextContents(), lines.map(line => line || ' '));
+  assert.equal(await previous.getAttribute('aria-disabled'), 'true');
+  async function checkStep([line, values, output]) {
+    assert.match(await trace.locator('.source-step-position').textContent(), new RegExp('line ' + line + '$'));
+    assert.equal(await trace.locator('[aria-current="step"] code').textContent(), lines[line - 1]);
+    assert.deepEqual(await trace.locator('.source-trace-values dd').allTextContents(), values.map(value => value || '—'));
+    assert.equal(await trace.locator('.source-trace-state pre').textContent(), output);
+  }
+  await checkStep(expected[0]);
+  for (let i = 1; i < expected.length; i++) {
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await checkStep(expected[i]);
+  }
+  assert.equal(await next.getAttribute('aria-disabled'), 'true');
+  await previous.tap();
+  await checkStep(expected.at(-2));
+  for (const width of [320, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
+      assert.ok(await trace.evaluate(element => element.clientWidth >= element.scrollWidth));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (width === 320) {
+        await trace.screenshot({ path: 'test-results/' + chapter + '-' + topic + '-' + theme + '.png' });
+      }
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 900 });
+}
+
+async function verifyChapter(browser, url, chapter, cases) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 900 }, hasTouch: true });
+  try {
+    await context.addInitScript(() => localStorage.setItem('c-foundry:runner-intro:1', '1'));
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('dialog', dialog => dialog.accept());
+    const editor = page.locator('#editor');
+    const run = async (output, error) => {
+      await page.locator('#run-button').click();
+      await page.waitForFunction(() => !document.querySelector('#editor').readOnly);
+      if (error) {
+        assert.match(await page.locator('#run-diagnostics pre').textContent(), error);
+      } else {
+        assert.equal(await page.locator('#engine-status').textContent(), 'Run finished');
+        assert.equal(await page.locator('#output').textContent(), output);
+      }
+    };
+
+    await page.goto(url + '#/chapter/' + chapter);
+    assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)),
+      cases.practices.map(id => '#/lesson/' + id));
+    for (const [index, expected] of cases.starters.entries()) {
+      const topic = index + 1;
+      await page.goto(url + '#/chapter/' + chapter + '/' + topic);
+      await page.locator('#inline-editor-host[data-topic="' + topic + '"] #editor').waitFor();
+      const starter = await editor.inputValue();
+      if (cases.tables?.[topic]) {
+        const table = page.locator('.lesson-table');
+        assert.ok(await table.evaluate(element => ['#course-prediction', '#inline-editor-host'].every(selector => {
+          const prior = document.querySelector(selector);
+          return prior && !!(prior.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+        })), 'The prediction and editor must precede the example table');
+        assert.deepEqual(await table.locator('tbody th').allTextContents(), cases.tables[topic]);
+        await page.setViewportSize({ width: 320, height: 900 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.setViewportSize({ width: 390, height: 900 });
+      }
+      if (cases.models?.[topic]) await verifyModel(page, chapter, topic, cases.models[topic], starter);
+      await run(expected);
+      assert.equal(await page.locator('[data-lesson-complete]').isChecked(), false);
+      for (const variant of cases.variants[topic]) {
+        await editor.fill(edited(starter, variant.edits));
+        if (variant.input !== undefined) {
+          await page.locator('[data-console="input"]').click();
+          await page.locator('#stdin').fill(variant.input);
+        }
+        await run(variant.output, variant.error);
+      }
+      if (cases.variants[topic].length) {
+        const tools = page.locator('#editor-tools');
+        if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+        await page.locator('#reset-button').click();
+        assert.equal(await editor.inputValue(), starter);
+        await run(expected);
+      }
+    }
+    for (const id of cases.practices) {
+      await page.goto(url + '#/lesson/' + id);
+      await page.locator('#practice-editor-host #editor').waitFor();
+      const reference = await page.evaluate(key => {
+        const lesson = LESSONS.find(item => item.id === key);
+        return { code: lesson.solution, cases: lesson.tests.length };
+      }, id);
+      await editor.fill(reference.code);
+      await page.locator('#check-button').click();
+      await page.waitForFunction(() => document.querySelector('#engine-status').textContent === 'Practice checks finished');
+      assert.equal(await page.locator('#test-count').textContent(), reference.cases + '/' + reference.cases);
+    }
+    assert.deepEqual(errors, []);
+    console.log('PASS ' + chapter + ' browser starters, edits, restored examples, models and graded practices');
+  } finally {
+    await context.close();
+  }
+}
+
+(async () => {
+  const { server, url } = await start({ root: '.build/site' });
+  let browser;
+  try {
+    browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH ||
+        (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : chromium.executablePath()),
+      headless: true
+    });
+    const selected = process.argv.slice(2);
+    if (selected.length) assert.ok(selected.every(key => Object.hasOwn(chapters, key)), 'Unknown chapter');
+    for (const chapter of selected.length ? selected : Object.keys(chapters)) {
+      await verifyChapter(browser, url, chapter, chapters[chapter]);
+    }
+  } finally {
+    await browser?.close();
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
