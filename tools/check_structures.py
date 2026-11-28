@@ -50,6 +50,10 @@ int main(void){
 }
 ''',
  'trees-heaps-4':r'''
+#include <stdbool.h>
+#include <stdint.h>
+#include <limits.h>
+
 int validate_avl(const Node *node,int lo,int hi,bool *seen){
     if(!node)return 0;
     if(node->key<=lo||node->key>=hi||node->key<0||node->key>=64||seen[node->key])return -1000;

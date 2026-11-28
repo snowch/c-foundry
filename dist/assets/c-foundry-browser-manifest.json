@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1073916,
-  "sha256": "8cacaf5a95cb1d1046fde45880c22f9b6d8c10ca770e22c50581295e2d7521d1",
+  "bytes": 1073941,
+  "sha256": "cd0878e7496ca7f87e62b3ef34dff88f19294767a84b4c80d8598def448700e1",
   "files": [
     {
       "path": "LICENSE",
@@ -3411,8 +3411,8 @@
     },
     {
       "path": "tools/check_structures.py",
-      "bytes": 4134,
-      "sha256": "7d3ea8a0b3ee518eca682982f477d56968615facbc3927ee37a036c68fcff3ad"
+      "bytes": 4196,
+      "sha256": "87b080c0512c1d2268523f58dab37a2275009e1c225305ce5e919d6942ab61fa"
     },
     {
       "path": "tools/debug_lab.py",
