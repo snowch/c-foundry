@@ -1,48 +1,11 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void show(const int *a, size_t n) {
   for (size_t i = 0; i < n; ++i)
     printf("%s%d", i ? " " : "", a[i]);
   puts("");
 }
-size_t insertion(int *a, size_t n) {
-  size_t moves = 0;
-  for (size_t i = 1; i < n; ++i) {
-    int x = a[i];
-    size_t j = i;
-    while (j && a[j - 1] > x) {
-      a[j] = a[j - 1];
-      --j;
-      ++moves;
-    }
-    a[j] = x;
-  }
-  return moves;
-}
-void selection(int *a, size_t n) {
-  for (size_t i = 0; i < n; ++i) {
-    size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
-  }
-}
-int compare_int(const void *x, const void *y) {
-  int a = *(const int *)x, b = *(const int *)y;
-  return (a > b) - (a < b);
-}
-void quick(int *a, size_t n) {
-  if (n < 2)
-    return;
+size_t partition(int *a, size_t n) {
   int pivot = a[n - 1];
   size_t boundary = 0;
   for (size_t j = 0; j + 1 < n; ++j)
@@ -53,8 +16,15 @@ void quick(int *a, size_t n) {
     }
   a[n - 1] = a[boundary];
   a[boundary] = pivot;
-  quick(a, boundary);
-  quick(a + boundary + 1, n - boundary - 1);
+  return boundary;
+}
+
+size_t quick(int *a, size_t n) {
+  if (n < 2) return 0;
+  size_t boundary = partition(a, n);
+  size_t left = quick(a, boundary);
+  size_t right = quick(a + boundary + 1, n - boundary - 1);
+  return n - 1 + left + right;
 }
 
 int main(void) {

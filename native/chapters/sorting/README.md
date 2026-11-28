@@ -2,30 +2,24 @@
 
 Part 3: Learn to reason about algorithms. Teaching baseline: C17.
 
-Compare algorithms by their invariants, movement, stability, and sensitivity to input order.
+Rearrange values into order and preserve every occurrence. Count selected operations, track extra storage and compare the order of equal keys. This chapter uses arrays, loop invariants, growth bounds and the comparison callback from Chapter 9.
 
 ## Outcomes
 
 - Maintain sorted regions without losing values.
-- Compare O(n²), O(n log n), and pivot-dependent behavior.
+- Compare quadratic worst-case work with merge sort’s Θ(n log n) work and quicksort’s dependence on partition balance.
 - Use callbacks and auxiliary storage safely.
 
 ## 13.1 Selection sort and insertion sort
 
-Selection sort chooses the smallest remaining element. Insertion sort places the next element into an already sorted prefix.
+Selection sort searches the unsorted suffix for its smallest value. Insertion sort places the next value into the sorted prefix. Both extend a sorted region.
 
-Before insertion iteration i, a[0..i) is sorted and contains the original prefix values. Shift larger values right, then fill the resulting gap. Using > rather than ≥ preserves equal-element order. Selection sort always scans the remaining suffix; insertion sort can exploit already sorted input. Both have quadratic worst-case time and constant auxiliary storage.
+Before selection iteration i, the prefix contains the i smallest values in order. Find the smallest remaining value and swap it into position i. Before insertion iteration i, the prefix contains the original first i values in order. Save a[i] as x, shift the larger prefix values right, then insert x. Using a strict comparison preserves the order of equal values in this insertion method. Both algorithms have quadratic worst-case work and use constant extra space here.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void show(const int *a, size_t n) {
   for (size_t i = 0; i < n; ++i)
@@ -46,42 +40,60 @@ size_t insertion(int *a, size_t n) {
   }
   return moves;
 }
-void selection(int *a, size_t n) {
+typedef struct { size_t comparisons, swaps; } Work;
+
+Work selection(int *a, size_t n) {
+  Work work = {0, 0};
   for (size_t i = 0; i < n; ++i) {
     size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
+    for (size_t j = i + 1; j < n; ++j) {
+      ++work.comparisons;
+      if (a[j] < a[least]) least = j;
+    }
+    if (least != i) {
+      int t = a[i];
+      a[i] = a[least];
+      a[least] = t;
+      ++work.swaps;
+    }
   }
-}
-int compare_int(const void *x, const void *y) {
-  int a = *(const int *)x, b = *(const int *)y;
-  return (a > b) - (a < b);
+  return work;
 }
 
 int main(void) {
   int a[] = {4, 1, 3, 2}, b[] = {4, 1, 3, 2};
-  selection(a, 4);
-  insertion(b, 4);
+  Work selection_work = selection(a, 4);
+  size_t shifts = insertion(b, 4);
   show(a, 4);
   show(b, 4);
+  printf("comparisons=%zu swaps=%zu shifts=%zu\n", selection_work.comparisons, selection_work.swaps, shifts);
   return 0;
 }
 ```
+
+**Predict before running:** Which counters will change when both algorithms receive an already sorted array?
 
 Output:
 
 ```text
 1 2 3 4
 1 2 3 4
+comparisons=6 swaps=2 shifts=4
 ```
 
-The two methods produce the same ordered collection with the same values and duplicate counts through different operations. A matching result alone does not establish the algorithm or its cost.
+Both arrays begin with 4, 1, 3 and 2. Selection locates 1 and swaps it into index 0. Insertion saves 1, shifts 4 and fills the gap. Both arrays finish with 1, 2, 3 and 4. The counters report selection’s key comparisons and swaps between distinct indexes, and insertion’s rightward shifts.
 
-**Watch for:** Shifting without saving the insertion value first destroys information.
+### Selection and insertion on the same values
+
+- Line 27. Start the minimum search at index 0. The selected prefix is empty. (Method = Selection, Array = 4, 1, 3, 2, Cursor or saved key = least=0)
+- Line 30. Find the smaller value 1 at index 1. Later values in this suffix are larger. (Method = Selection, Array = 4, 1, 3, 2, Cursor or saved key = least=1)
+- Line 34. Copy the minimum to index 0. The old 4 is held in t. (Method = Selection, Array = 1, 1, 3, 2, Cursor or saved key = t=4)
+- Line 35. Put the old first value into index 1. The swap restores every occurrence. (Method = Selection, Array = 1, 4, 3, 2, Cursor or saved key = prefix: 1)
+- Line 11. Now consider insertion on its own original copy. Save 1. The original first value is the sorted prefix. (Method = Insertion, Array = 4, 1, 3, 2, Cursor or saved key = x=1)
+- Line 14. Shift 4 right. The saved key is still separate. (Method = Insertion, Array = 4, 4, 3, 2, Cursor or saved key = x=1)
+- Line 18. Fill the gap with 1. The two-element prefix is sorted. (Method = Insertion, Array = 1, 4, 3, 2, Cursor or saved key = prefix: 1, 4)
+
+**Watch for:** Shifting without saving the insertion value first destroys information. Saving x makes the gap conceptual: the array still has storage at every index.
 
 **Check:** Which region is sorted before insertion iteration i?
 
@@ -94,7 +106,9 @@ a[0..i). The next value at i has not yet been inserted.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/1). In main.c, set a to {1, 2, 3, 4} and b to {4, 3, 2, 1}. Run code and compare the two output rows. Does the identical final ordering establish that both algorithms made the same number of moves?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/1). Set both initializers to {1, 2, 3, 4}. Predict the two sorted rows and the three counters, then run. Repeat with {4, 3, 2, 1} for both. Explain why each comparison count uses the same input size.
+
+**Extend the example:** Use {2, 1, 2, 1} for both arrays. Predict the number of occurrences of each key after sorting. Compare the complete rows with the original values.
 
 ### References and help
 
@@ -116,9 +130,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 13.2 Merge sort
 
-Merge sort sorts two halves and combines them by consuming their smallest remaining values.
+Start by merging two already sorted runs into one sorted sequence. The complete code also shows how merge sort uses the same operation after sorting smaller halves.
 
-During merging, the output prefix is sorted and contains exactly the consumed inputs. Selecting the left element on equality makes this merge stable. Each level handles O(n) values and there are O(log n) levels, giving Θ(n log n) time. This implementation borrows an n-element temporary array and uses O(log n) call-stack depth.
+In merge_runs, i and j mark the unread positions in the two sorted runs, and k marks the next scratch slot. Copy the smaller value while both runs have elements. Take the left value first on equality. Copy the remainder when one run is empty. The scratch array contains all consumed values in order. merge_sort first handles two smaller halves, then merges and copies back. The recursion chapter explains why these smaller calls terminate.
 
 ### Merge consumes the smaller next value
 
@@ -129,54 +143,14 @@ The left input is 2, 7 and the right input is 3, 9. Compare their current first 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void show(const int *a, size_t n) {
   for (size_t i = 0; i < n; ++i)
     printf("%s%d", i ? " " : "", a[i]);
   puts("");
 }
-size_t insertion(int *a, size_t n) {
-  size_t moves = 0;
-  for (size_t i = 1; i < n; ++i) {
-    int x = a[i];
-    size_t j = i;
-    while (j && a[j - 1] > x) {
-      a[j] = a[j - 1];
-      --j;
-      ++moves;
-    }
-    a[j] = x;
-  }
-  return moves;
-}
-void selection(int *a, size_t n) {
-  for (size_t i = 0; i < n; ++i) {
-    size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
-  }
-}
-int compare_int(const void *x, const void *y) {
-  int a = *(const int *)x, b = *(const int *)y;
-  return (a > b) - (a < b);
-}
-void merge_sort(int *a, int *tmp, size_t n) {
-  if (n < 2)
-    return;
-  size_t m = n / 2;
-  merge_sort(a, tmp, m);
-  merge_sort(a + m, tmp + m, n - m);
+void merge_runs(const int *a, size_t m, size_t n, int *tmp) {
   size_t i = 0, j = m, k = 0;
   while (i < m && j < n)
     tmp[k++] = a[i] <= a[j] ? a[i++] : a[j++];
@@ -184,7 +158,16 @@ void merge_sort(int *a, int *tmp, size_t n) {
     tmp[k++] = a[i++];
   while (j < n)
     tmp[k++] = a[j++];
-  for (k = 0; k < n; ++k)
+}
+
+void merge_sort(int *a, int *tmp, size_t n) {
+  if (n < 2)
+    return;
+  size_t m = n / 2;
+  merge_sort(a, tmp, m);
+  merge_sort(a + m, tmp + m, n - m);
+  merge_runs(a, m, n, tmp);
+  for (size_t k = 0; k < n; ++k)
     a[k] = tmp[k];
 }
 
@@ -196,15 +179,27 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which run supplies the first value when the two current keys are equal?
+
 Output:
 
 ```text
 1 1 3 4 5
 ```
 
-Both duplicates survive. Each recursive subproblem has fewer elements and the n<2 base case ends recursion.
+The input splits into 5, 1 and 4, 1, 3. After sorting the halves, merge_runs receives 1, 5 and 1, 3, 4. It first chooses the left 1 on equality. It then takes 1, 3 and 4 from the right, followed by 5. The finished array contains both occurrences of 1.
 
-**Watch for:** Do not allocate an n-element temporary array at every recursive level when one reusable buffer suffices.
+### Merge two sorted runs
+
+- Line 9. Start at the first value of each run. The sorted runs are [1, 5] and [1, 3, 4]. (Left index = 0, Right index = 2, Scratch prefix = —)
+- Line 11. Copy the left 1. The comparison prefers the left run on equality. (Left index = 1, Right index = 2, Scratch prefix = 1)
+- Line 11. Copy the right 1. It is smaller than the current left value 5. (Left index = 1, Right index = 3, Scratch prefix = 1, 1)
+- Line 11. Copy the right 3. It is the next smallest unread value. (Left index = 1, Right index = 4, Scratch prefix = 1, 1, 3)
+- Line 11. Copy the right 4. The right run is now exhausted. (Left index = 1, Right index = 5, Scratch prefix = 1, 1, 3, 4)
+- Line 13. Copy the remaining left 5. There is no other unread value to compare. (Left index = 2, Right index = 5, Scratch prefix = 1, 1, 3, 4, 5)
+- Line 32. Print the array after copying back. The scratch prefix now contains all values in order. (Left index = —, Right index = —, Scratch prefix = 1, 1, 3, 4, 5)
+
+**Watch for:** Provide a separate writable scratch array with room for n elements. This implementation uses Θ(n log n) work for n of at least two, an n-element scratch buffer and logarithmic logical call depth. Scratch storage must not overlap the input array. Its cell count is separate from the logical recursive call state.
 
 **Check:** How much temporary array space does the original merge-sort implementation use for n elements?
 
@@ -217,7 +212,9 @@ O(n). The merge buffer has one slot per input element.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/2). In main.c, change the first 5 in a to a second 4. Run code. Count the repeated 1 and 4 values in Console and compare with the input. What additional tags would let you inspect stability?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/2). Change the input to {1, 5, 1, 3, 4}. Replace merge_sort(a, tmp, 5); with merge_runs(a, 2, 5, tmp); and show(a, 5); with show(tmp, 5);. Predict the merged array and run. Identify the left and right input runs.
+
+**Extend the example:** Restore the starter and change the first 5 in a to 4. Predict the two occurrences of 1 and 4 in the final array. Run and check that both values appear twice.
 
 ### References and help
 
@@ -239,58 +236,21 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 13.3 Quicksort and pivot selection
 
-A partition places one pivot in its final position and divides the remaining values into smaller subproblems.
+Partition a range around a pivot before sorting its subranges. Here the last element provides the pivot. Partition places strictly smaller values to its left and all other values to its right.
 
-The example uses the last value as pivot, keeping values smaller than it before boundary. After partitioning, the pivot is excluded from both recursive calls. Balanced partitions give O(n log n) work; persistently one-sided partitions give Θ(n²) work and Θ(n) stack depth. Randomization can improve expected behavior but does not eliminate the worst case.
+boundary marks the end of the known smaller region. Before checking j, every scanned element between boundary and j is at least the pivot. A smaller value moves to boundary and advances it. At the end, place the pivot at boundary. The complete quick function skips the pivot and sorts the two smaller regions. Calls with fewer than two elements return immediately. Balanced splits give Θ(n log n) work. Repeated extreme splits give Θ(n²) work and linear logical call depth.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void show(const int *a, size_t n) {
   for (size_t i = 0; i < n; ++i)
     printf("%s%d", i ? " " : "", a[i]);
   puts("");
 }
-size_t insertion(int *a, size_t n) {
-  size_t moves = 0;
-  for (size_t i = 1; i < n; ++i) {
-    int x = a[i];
-    size_t j = i;
-    while (j && a[j - 1] > x) {
-      a[j] = a[j - 1];
-      --j;
-      ++moves;
-    }
-    a[j] = x;
-  }
-  return moves;
-}
-void selection(int *a, size_t n) {
-  for (size_t i = 0; i < n; ++i) {
-    size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
-  }
-}
-int compare_int(const void *x, const void *y) {
-  int a = *(const int *)x, b = *(const int *)y;
-  return (a > b) - (a < b);
-}
-void quick(int *a, size_t n) {
-  if (n < 2)
-    return;
+size_t partition(int *a, size_t n) {
   int pivot = a[n - 1];
   size_t boundary = 0;
   for (size_t j = 0; j + 1 < n; ++j)
@@ -301,8 +261,15 @@ void quick(int *a, size_t n) {
     }
   a[n - 1] = a[boundary];
   a[boundary] = pivot;
-  quick(a, boundary);
-  quick(a + boundary + 1, n - boundary - 1);
+  return boundary;
+}
+
+size_t quick(int *a, size_t n) {
+  if (n < 2) return 0;
+  size_t boundary = partition(a, n);
+  size_t left = quick(a, boundary);
+  size_t right = quick(a + boundary + 1, n - boundary - 1);
+  return n - 1 + left + right;
 }
 
 int main(void) {
@@ -313,13 +280,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Where will the first pivot land if it is equal to the minimum?
+
 Output:
 
 ```text
 1 2 3 4 5
 ```
 
-The first pivot is 3. Its partition leaves two values on each side; later calls sort those regions.
+For 5, 2, 4, 1 and 3 the pivot is 3. The scan moves 2 and 1 to the left. Placing the pivot produces 2, 1, 3, 5, 4. The two subranges still need sorting. The complete call finishes with 1, 2, 3, 4, 5.
 
 ### Partition fixes one pivot position
 
@@ -329,7 +298,17 @@ The supplied array starts as 5, 2, 4, 1, 3. The last value, 3, is the pivot. The
 
 This is the state after the first partition of the unchanged starter, not the final output or a trace of edited code.
 
-**Watch for:** This simple partition degenerates on many equal keys. Three-way partitioning is one useful improvement.
+### Follow the first partition
+
+- Line 10. Save pivot 3 and begin the scan. No smaller values have been classified. (Array = 5, 2, 4, 1, 3, Boundary = 0, Scan or pivot = pivot=3)
+- Line 12. Inspect 5. It is greater than the pivot. (Array = 5, 2, 4, 1, 3, Boundary = 0, Scan or pivot = j=0)
+- Line 15. Move 2 into the smaller region. The boundary advances. (Array = 2, 5, 4, 1, 3, Boundary = 1, Scan or pivot = j=1)
+- Line 12. Inspect 4. It stays outside the smaller region. (Array = 2, 5, 4, 1, 3, Boundary = 1, Scan or pivot = j=2)
+- Line 15. Move 1 into the smaller region. The boundary advances again. (Array = 2, 1, 4, 5, 3, Boundary = 2, Scan or pivot = j=3)
+- Line 17. Move 4 to the last slot. The pivot is still saved in its own variable. (Array = 2, 1, 4, 5, 4, Boundary = 2, Scan or pivot = pivot=3)
+- Line 18. Place the saved pivot at index 2. The two remaining regions need sorting. (Array = 2, 1, 3, 5, 4, Boundary = 2, Scan or pivot = pivot=3)
+
+**Watch for:** This simple partition degenerates on many equal keys. Three-way partitioning is one useful improvement. The partition helper requires a nonempty valid range. Three-way partitioning can group equal elements together without recursively sorting that middle group.
 
 **Check:** Does choosing the final element guarantee balanced partitions?
 
@@ -338,11 +317,13 @@ This is the state after the first partition of the unchanged starter, not the fi
 
 <details><summary>Answer</summary>
 
-No. Sorted input repeatedly selects an extreme pivot in this version.
+No. On increasing distinct input the last pivot is the maximum. The first partition leaves n − 1 elements to its left and none to its right.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/3). In main.c, change a to {5, 5, 5, 1, 1}. Run code and compare the sorted sequence with this input. The output confirms ordering. Does it reveal how many recursive calls the repeated equal keys required? Which branch of partition receives values equal to the pivot?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/3). Set a to {5, 5, 5, 1, 1}. Replace quick(a, 5); with printf("position=%zu\n", partition(a, 5));. Predict the pivot position and run. Check that values equal to the pivot belong to the right of that chosen pivot.
+
+**Extend the example:** Restore the original quick call but save its return in a size_t named comparisons. Add printf("comparisons=%zu\n", comparisons); after show. Compare the original array, {1, 2, 3, 4, 5}, and {4, 4, 4, 4, 4}. Explain which splits lead to repeated work.
 
 ### References and help
 
@@ -364,20 +345,14 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 13.4 Stability, in-place algorithms, and memory costs
 
-Stable means equal keys retain their relative order. In-place describes auxiliary storage; these are independent properties.
+A stable sort preserves the relative order of records that compare equal. An in-place sort uses little extra storage under a stated accounting convention.
 
-Sort records by key while keeping a distinguishing tag. The strict comparison in insertion sort moves only larger keys, preserving equal-key order. A common selection-sort swap can reverse equal records even when the final keys are sorted. Always specify whether stack storage is included when describing an algorithm as in-place.
+Each record has a sort key and a tag that identifies it. Insertion shifts an earlier record only when its key is greater than the saved key. This leaves equal records in their original order. A greater-or-equal condition can shift an equal record past the saved record. Selection can also change that order with a swap. Selection illustrates the risk: swapping the minimum 1C to the front of 2A, 2B, 1C produces 1C, 2B, 2A.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
   struct Item {
@@ -399,13 +374,23 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What happens to the two tags with key 2 if the comparison includes equality?
+
 Output:
 
 ```text
 1B 2A 2C
 ```
 
-The equal-key records A and C remain in their original order. The tag makes stability observable.
+The input holds 2A, 1B and 2C. The first insertion places 1B before 2A. The strict comparison preserves 2A before 2C. The output shows both the key order and the two tagged records.
+
+**Extra storage used by the supplied methods**
+
+| Method | Temporary data | Logical call depth |
+| --- | --- | --- |
+| Insertion | One saved record and indexes | Constant |
+| Merge sort | One n-element scratch array | Logarithmic |
+| Quicksort | A saved pivot and indexes per call | Logarithmic on balanced splits, linear on repeated extreme splits |
 
 ### Equal keys keep their original order
 
@@ -424,11 +409,13 @@ Tags identify records; they are not an additional sort key. The supplied code de
 
 <details><summary>Answer</summary>
 
-The original order among equal keys. Different keys must move; equal-key relative order is the preserved relation.
+The original order among equal keys. Stability describes relative order among equal keys even when their positions change.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/4). In main.c, change a[j - 1].key > x.key to a[j - 1].key >= x.key. Run code and compare the positions of 2A and 2C. Did the keys become unordered, or did equal-key order change?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/4). Change only a[j - 1].key > x.key to a[j - 1].key >= x.key. Predict the positions of tags A and C, then run. Compare the key order and tag order separately.
+
+**Extend the example:** Restore the original comparison and give all three records key 2. Run it, then try >= again. Use the tags to check how each comparison treats equal keys.
 
 ### References and help
 
@@ -450,51 +437,17 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 13.5 Using qsort safely
 
-qsort accepts an ordering callback and an element size; neither is inferred from the array at runtime.
+Use the callback contract from Chapter 9 to sort a complete array. Pass the element count, element size and compare_int to qsort.
 
-The callback receives pointers to elements and returns a negative, zero, or positive value. Subtracting two arbitrary ints can overflow, so compare relationally. The standard does not promise stability or a particular algorithm for qsort. Pass sizeof a[0] and the actual initialized element count.
+The comparison callback receives element addresses as const void pointers. compare_int converts them to pointers to const int. A negative, zero or positive result orders the two values. Subtracting the results of two Boolean comparisons produces the sign without subtracting the potentially extreme keys. The library chooses the algorithm and the relative order of ties.
 
 ### main.c
 
 ```c
 #include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-void show(const int *a, size_t n) {
-  for (size_t i = 0; i < n; ++i)
-    printf("%s%d", i ? " " : "", a[i]);
-  puts("");
-}
-size_t insertion(int *a, size_t n) {
-  size_t moves = 0;
-  for (size_t i = 1; i < n; ++i) {
-    int x = a[i];
-    size_t j = i;
-    while (j && a[j - 1] > x) {
-      a[j] = a[j - 1];
-      --j;
-      ++moves;
-    }
-    a[j] = x;
-  }
-  return moves;
-}
-void selection(int *a, size_t n) {
-  for (size_t i = 0; i < n; ++i) {
-    size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
-  }
-}
 int compare_int(const void *x, const void *y) {
   int a = *(const int *)x, b = *(const int *)y;
   return (a > b) - (a < b);
@@ -510,15 +463,17 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What remains true if the input contains two INT_MIN values?
+
 Output:
 
 ```text
 ordered=1 extremes=1
 ```
 
-The test checks ordering and both extreme values without assuming that int is exactly 32 bits.
+The input contains INT_MAX, −7, 0 and INT_MIN. The output checks nondecreasing order and the two extremes. To check that every value survived, inspect the complete array and compare the number of occurrences of each value.
 
-**Watch for:** Casting an incompatible callback type does not make the function call valid.
+**Watch for:** Casting an incompatible callback type does not make the function call valid. Supply the actual element size and count of initialized elements, with a consistent comparison function.
 
 **Check:** Why avoid returning a-b for arbitrary int keys?
 
@@ -531,7 +486,9 @@ Signed subtraction can overflow. Only the sign is needed, and relational compari
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/5). In main.c, change -7 to INT_MIN in a. Run code and compare ordered= and extremes=. Do ordered= and extremes= tell you whether both copies of INT_MIN survived? Add show(a, 4); after qsort and run again to inspect all four values.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/5). Change -7 to INT_MIN. Predict ordered= and extremes=. Run, then add for (size_t i = 0; i < 4; ++i) printf("%d\n", a[i]); before return 0;. Compare the printed values with the input, including the two copies of the minimum.
+
+**Extend the example:** Change the callback to return (a < b) - (a > b);. Predict the descending array. The original ordered check expects ascending order, so use the full array output to verify your edit.
 
 ### References and help
 
@@ -562,71 +519,83 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 13.6 Comparisons, moves, and input order
 
-Comparisons and moves can respond differently to the same input. Instrument both when choosing an algorithm for a workload.
+Input order changes work even when both algorithms receive the same input length. This program counts key comparisons in insertion and merge sort, and rightward shifts in insertion sort.
 
-For insertion sort, sorted input causes no shifts; reversed distinct input causes n(n−1)/2 shifts. An assignment that writes the saved key back is not counted as a shift here. State that convention, keep output outside timing, and verify that every run preserves the multiset: the same values with the same duplicate counts.
+Insertion increments comparisons just before testing a[j - 1] <= x, including a test that stops shifting. It increments shifts after a rightward assignment. Merge increments comparisons only when both runs have unread elements and the next two keys are compared. These counts use explicit operations; merge also copies remaining values and copies scratch data back. Compare each metric independently.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+
+typedef struct { size_t comparisons, shifts; } Work;
+
+void insertion(int *a, size_t n, Work *work) {
+  for (size_t i = 1; i < n; ++i) {
+    int x = a[i];
+    size_t j = i;
+    while (j > 0) {
+      ++work->comparisons;
+      if (a[j - 1] <= x) break;
+      a[j] = a[j - 1];
+      --j;
+      ++work->shifts;
+    }
+    a[j] = x;
+  }
+}
+
+void merge_runs(const int *a, size_t m, size_t n, int *tmp,
+                Work *work) {
+  size_t i = 0, j = m, k = 0;
+  while (i < m && j < n) {
+    ++work->comparisons;
+    tmp[k++] = a[i] <= a[j] ? a[i++] : a[j++];
+  }
+  while (i < m) tmp[k++] = a[i++];
+  while (j < n) tmp[k++] = a[j++];
+}
+
+void merge_sort(int *a, int *tmp, size_t n, Work *work) {
+  if (n < 2) return;
+  size_t m = n / 2;
+  merge_sort(a, tmp, m, work);
+  merge_sort(a + m, tmp + m, n - m, work);
+  merge_runs(a, m, n, tmp, work);
+  for (size_t i = 0; i < n; ++i) a[i] = tmp[i];
+}
 
 void show(const int *a, size_t n) {
   for (size_t i = 0; i < n; ++i)
     printf("%s%d", i ? " " : "", a[i]);
   puts("");
 }
-size_t insertion(int *a, size_t n) {
-  size_t moves = 0;
-  for (size_t i = 1; i < n; ++i) {
-    int x = a[i];
-    size_t j = i;
-    while (j && a[j - 1] > x) {
-      a[j] = a[j - 1];
-      --j;
-      ++moves;
-    }
-    a[j] = x;
-  }
-  return moves;
-}
-void selection(int *a, size_t n) {
-  for (size_t i = 0; i < n; ++i) {
-    size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
-  }
-}
-int compare_int(const void *x, const void *y) {
-  int a = *(const int *)x, b = *(const int *)y;
-  return (a > b) - (a < b);
-}
 
 int main(void) {
-  int sorted[] = {1, 2, 3, 4}, reverse[] = {4, 3, 2, 1};
-  printf("sorted shifts=%zu reverse shifts=%zu\n", insertion(sorted, 4),
-         insertion(reverse, 4));
+  int a[] = {4, 3, 2, 1}, b[] = {4, 3, 2, 1}, tmp[4];
+  Work iw = {0, 0}, mw = {0, 0};
+  insertion(a, 4, &iw);
+  merge_sort(b, tmp, 4, &mw);
+  show(a, 4);
+  show(b, 4);
+  printf("insertion comparisons=%zu shifts=%zu\n", iw.comparisons, iw.shifts);
+  printf("merge comparisons=%zu\n", mw.comparisons);
   return 0;
 }
 ```
 
+**Predict before running:** How many insertion shifts and comparisons will an already sorted four-element input need?
+
 Output:
 
 ```text
-sorted shifts=0 reverse shifts=6
+1 2 3 4
+1 2 3 4
+insertion comparisons=6 shifts=6
+merge comparisons=4
 ```
 
-The reversed input shifts 1+2+3 values. This illustrates an input-sensitive cost while keeping n fixed.
+Both input arrays start with 4, 3, 2 and 1. Insertion needs 1, 2 and 3 shifts and six key comparisons. Merge compares once for each two-element half and twice for the final merge, for four key comparisons. Both sorted rows contain all four values.
 
 **Watch for:** A count labeled moves is ambiguous unless you define whether final placement and swaps count once or multiple times.
 
@@ -641,7 +610,9 @@ Rightward shifts of existing elements. The counter changes only inside the shift
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/6). In main.c, replace reverse[] = {4, 3, 2, 1} with reverse[] = {1, 3, 2, 4}. Run code. Compare reverse shifts= with the starter. Which out-of-order pair requires a move now?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/sorting/6). Set both initializers to {1, 2, 3, 4}. Predict the two sorted rows and counters. Run and compare with the original. Repeat with {1, 3, 2, 4} to isolate the one rightward shift.
+
+**Extend the example:** Give both arrays {3, 1, 3, 2}. Predict the complete output, including both occurrences of 3. Then compare the counts. Explain which operations the merge comparison count excludes.
 
 ### References and help
 
@@ -663,22 +634,45 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
+Implement insertion sort, merge two sorted runs and partition around the last value. Then compare work counts on identical inputs in the workshop.
+
+### Insertion sort
+
 Edit `native/exercises/sort.c`, then run:
 
 ```sh
 make exercise EXERCISE=sort
 ```
 
+### Merge two sorted runs
+
+Edit `native/exercises/merge-runs.c`, then run:
+
+```sh
+make exercise EXERCISE=merge-runs
+```
+
+### Partition around the last value
+
+Edit `native/exercises/partition-values.c`, then run:
+
+```sh
+make exercise EXERCISE=partition-values
+```
+
 ## Build it yourself
 
-Implement and compare sorting algorithms on different input orders.
+Compare sorting work on identical input copies.
 
-1. Build a comparison table for insertion and merge sort on four input orders, retaining correctness checks.
-2. Use sorted, reversed, all-equal, and duplicate-containing inputs; compare both values and duplicate counts after sorting.
+1. The supplied editor contains instrumented insertion and merge sort. Read the two comparison increments and the insertion shift increment.
+2. Run the unchanged reverse-order input. Set both initializers to {1, 2, 3, 4} and then {3, 1, 3, 2}. Before each run, predict both sorted rows and all three counters.
+3. Extend show to print a label identifying the algorithm. Keep the original input copies identical, then test {4, 4, 4, 4} and compare the results.
 
 ### Check your work
 
-- Use tags on equal keys to check stability, and report shifts separately from comparisons.
+- Both output rows must preserve the values and their multiplicities. The first three input orders should produce 1 2 3 4, 1 2 3 4 and 1 2 3 3.
+- On reverse distinct input the counts are insertion comparisons 6, shifts 6 and merge comparisons 4. On sorted distinct input the counts are insertion comparisons 3, shifts 0 and merge comparisons 4.
+- Record each kind of operation separately. These counts are not elapsed times.
 
 Baseline command (checks original output, not every extension):
 

@@ -230,7 +230,7 @@ const { chromium, expect } = require("playwright/test"),
         );
         practiceCount++;
       }
-    assert.equal(practiceCount, 15);
+    assert.equal(practiceCount, 17);
     let projectCount=0;
     for(const chapter of chapters){
       const project=chapter.practices.find(p=>p.project);if(!project)continue;

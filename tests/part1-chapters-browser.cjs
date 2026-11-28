@@ -586,6 +586,70 @@ const chapters = {
       ]
     },
     tables: { 3: ['Lower bound', 'Exact search practice'], 4: ['0', '1', '2', '3', '4'] }
+  },
+  sorting: {
+    practices: ['sort', 'merge-runs', 'partition-values'],
+    sortingWorkshop: true,
+    starters: [
+      '1 2 3 4\n1 2 3 4\ncomparisons=6 swaps=2 shifts=4',
+      '1 1 3 4 5', '1 2 3 4 5', '1B 2A 2C', 'ordered=1 extremes=1',
+      '1 2 3 4\n1 2 3 4\ninsertion comparisons=6 shifts=6\nmerge comparisons=4'
+    ],
+    variants: {
+      1: [
+        { edits: [['{4, 1, 3, 2}, b[] = {4, 1, 3, 2}', '{1, 2, 3, 4}, b[] = {1, 2, 3, 4}']], output: '1 2 3 4\n1 2 3 4\ncomparisons=6 swaps=0 shifts=0' },
+        { edits: [['{4, 1, 3, 2}, b[] = {4, 1, 3, 2}', '{4, 3, 2, 1}, b[] = {4, 3, 2, 1}']], output: '1 2 3 4\n1 2 3 4\ncomparisons=6 swaps=2 shifts=6' },
+        { edits: [['{4, 1, 3, 2}, b[] = {4, 1, 3, 2}', '{2, 1, 2, 1}, b[] = {2, 1, 2, 1}']], output: '1 1 2 2\n1 1 2 2\ncomparisons=6 swaps=2 shifts=3' },
+        { edits: [['selection(a, 4)', 'selection(a, 0)'], ['insertion(b, 4)', 'insertion(b, 0)']], output: '4 1 3 2\n4 1 3 2\ncomparisons=0 swaps=0 shifts=0' }
+      ],
+      2: [
+        { edits: [['{5, 1, 4, 1, 3}', '{4, 1, 4, 1, 3}']], output: '1 1 3 4 4' },
+        { edits: [['{5, 1, 4, 1, 3}', '{1, 5, 1, 3, 4}'], ['merge_sort(a, tmp, 5);', 'merge_runs(a, 2, 5, tmp);'], ['show(a, 5)', 'show(tmp, 5)']], output: '1 1 3 4 5' },
+        { edits: [['{5, 1, 4, 1, 3}', '{3, 3, 3, 3, 3}']], output: '3 3 3 3 3' },
+        { edits: [['merge_sort(a, tmp, 5);', 'merge_sort(a, tmp, 0); merge_sort(a, tmp, 1);']], output: '5 1 4 1 3' }
+      ],
+      3: [
+        { edits: [['{5, 2, 4, 1, 3}', '{5, 5, 5, 1, 1}'], ['quick(a, 5);', 'printf("position=%zu\\n", partition(a, 5));']], output: 'position=0\n1 5 5 1 5' },
+        ...[['5, 2, 4, 1, 3', '1 2 3 4 5', 6], ['1, 2, 3, 4, 5', '1 2 3 4 5', 10], ['4, 4, 4, 4, 4', '4 4 4 4 4', 10]].map(([a, row, count]) => ({
+          edits: [['{5, 2, 4, 1, 3}', '{' + a + '}'], ['quick(a, 5);', 'size_t count = quick(a, 5);'], ['show(a, 5);', 'show(a, 5); printf("comparisons=%zu\\n", count);']],
+          output: row + '\ncomparisons=' + count
+        }))
+      ],
+      4: [
+        { edits: [['a[j - 1].key > x.key', 'a[j - 1].key >= x.key']], output: '1B 2C 2A' },
+        { edits: [["{1, 'B'}", "{2, 'B'}"]], output: '2A 2B 2C' },
+        { edits: [["{1, 'B'}", "{2, 'B'}"], ['a[j - 1].key > x.key', 'a[j - 1].key >= x.key']], output: '2C 2B 2A' }
+      ],
+      5: [
+        { edits: [['INT_MAX, -7, 0, INT_MIN', 'INT_MAX, INT_MIN, 0, INT_MIN'], ['  return 0;', '  printf("preserved=%d\\n", a[0] == INT_MIN && a[1] == INT_MIN && a[2] == 0 && a[3] == INT_MAX);\n  return 0;']], output: 'ordered=1 extremes=1\npreserved=1' },
+        { edits: [['(a > b) - (a < b)', '(a < b) - (a > b)'], ['  return 0;', '  printf("preserved=%d\\n", a[0] == INT_MAX && a[1] == 0 && a[2] == -7 && a[3] == INT_MIN);\n  return 0;']], output: 'ordered=0 extremes=0\npreserved=1' }
+      ],
+      6: [
+        { edits: [['{4, 3, 2, 1}, b[] = {4, 3, 2, 1}', '{1, 2, 3, 4}, b[] = {1, 2, 3, 4}']], output: '1 2 3 4\n1 2 3 4\ninsertion comparisons=3 shifts=0\nmerge comparisons=4' },
+        { edits: [['{4, 3, 2, 1}, b[] = {4, 3, 2, 1}', '{1, 3, 2, 4}, b[] = {1, 3, 2, 4}']], output: '1 2 3 4\n1 2 3 4\ninsertion comparisons=4 shifts=1\nmerge comparisons=5' },
+        { edits: [['{4, 3, 2, 1}, b[] = {4, 3, 2, 1}', '{3, 1, 3, 2}, b[] = {3, 1, 3, 2}']], output: '1 2 3 3\n1 2 3 3\ninsertion comparisons=5 shifts=3\nmerge comparisons=5' }
+      ]
+    },
+    models: {
+      1: [
+        [27, ['Selection', '4, 1, 3, 2', 'least=0'], ''], [30, ['Selection', '4, 1, 3, 2', 'least=1'], ''],
+        [34, ['Selection', '1, 1, 3, 2', 't=4'], ''], [35, ['Selection', '1, 4, 3, 2', 'prefix: 1'], ''],
+        [11, ['Insertion', '4, 1, 3, 2', 'x=1'], ''], [14, ['Insertion', '4, 4, 3, 2', 'x=1'], ''],
+        [18, ['Insertion', '1, 4, 3, 2', 'prefix: 1, 4'], '']
+      ],
+      2: [
+        [9, ['0', '2', ''], ''], [11, ['1', '2', '1'], ''], [11, ['1', '3', '1, 1'], ''],
+        [11, ['1', '4', '1, 1, 3'], ''], [11, ['1', '5', '1, 1, 3, 4'], ''],
+        [13, ['2', '5', '1, 1, 3, 4, 5'], ''], [32, ['', '', '1, 1, 3, 4, 5'], '1 1 3 4 5']
+      ],
+      3: [
+        [10, ['5, 2, 4, 1, 3', '0', 'pivot=3'], ''], [12, ['5, 2, 4, 1, 3', '0', 'j=0'], ''],
+        [15, ['2, 5, 4, 1, 3', '1', 'j=1'], ''], [12, ['2, 5, 4, 1, 3', '1', 'j=2'], ''],
+        [15, ['2, 1, 4, 5, 3', '2', 'j=3'], ''], [17, ['2, 1, 4, 5, 4', '2', 'pivot=3'], ''],
+        [18, ['2, 1, 3, 5, 4', '2', 'pivot=3'], '']
+      ]
+    },
+    tables: { 4: ['Insertion', 'Merge sort', 'Quicksort'] }
   }
 };
 
@@ -712,14 +776,15 @@ async function verifyChapter(browser, url, chapter, cases) {
       if (error) {
         assert.match(await page.locator('#run-diagnostics pre').textContent(), error);
       } else {
-        assert.equal(await page.locator('#engine-status').textContent(), 'Run finished');
+        assert.equal(await page.locator('#engine-status').textContent(), 'Run finished',
+          page.url() + ': ' + await page.locator('#run-diagnostics pre').textContent());
         assert.equal(await page.locator('#output').textContent(), output);
       }
     };
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -867,6 +932,15 @@ async function verifyChapter(browser, url, chapter, cases) {
       await editor.fill(starter.slice(0, main) + insertionFixture);
       await run('duplicate=0\n2 5 9\ninserted=1\n2 5 7 9\nfull=0\n2 5 7 9');
     }
+    if (cases.sortingWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const starter = await editor.inputValue();
+      for (const variant of cases.variants[6]) {
+        await editor.fill(edited(starter, variant.edits));
+        await run(variant.output);
+      }
+    }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
       await page.locator('#practice-editor-host #editor').waitFor();
@@ -874,6 +948,12 @@ async function verifyChapter(browser, url, chapter, cases) {
         const lesson = LESSONS.find(item => item.id === key);
         return { code: lesson.solution, cases: lesson.tests.length };
       }, id);
+      if (id === 'merge-runs') {
+        await editor.fill(edited(reference.code, [['a[i].key <= b[j].key', 'a[i].key < b[j].key']]));
+        await page.locator('#check-button').click();
+        await page.waitForFunction(() => document.querySelector('#engine-status').textContent === 'Practice checks finished');
+        assert.equal(await page.locator('#test-count').textContent(), '3/5');
+      }
       if (id === 'records') {
         await editor.fill(edited(reference.code, [['return UPDATED;', "rows[(i + 1) % count].name[0] = '?';\n            return UPDATED;"]]));
         await run('unexpected row change');
