@@ -757,7 +757,7 @@ window.PART_FIVE = {
     }
   },
   "execution": {
-    "intro": "Execute typed, validated statements and build query operators with explicit input and output contracts.",
+    "intro": "Learn how a query scans, filters, projects, orders and summarizes rows. The first five examples are isolated direct C operators; the final example connects the supported single-statement INSERT and SELECT parser to the actual operators it implements.",
     "outcomes": [
       "Scan and filter only initialized rows.",
       "Separate projection and ordering from storage mutation.",
@@ -765,29 +765,40 @@ window.PART_FIVE = {
     ],
     "topics": {
       "1": {
-        "intro": "A scan supplies every initialized row to the next operator. Keep its bounds independent of unused capacity.",
-        "explanation": "A scan’s basic invariant is that every emitted row came from a valid index below count and no earlier index is emitted again. It is Θ(n) in table size and requires O(1) cursor state. The initial table’s insertion-order behavior is explicit; SQL without ORDER BY should not generally promise a stable presentation order.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  insert_row(&t, (Row){3, \"Ken\", 90});\n  display(&t);\n  return 0;\n}\n",
-        "expected": "1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90",
-        "walkthrough": "All three initialized rows are emitted once. The remaining five capacity slots are not rows.",
+        "intro": "A table scan visits logical rows in storage order, not every reserved array slot.",
+        "explanation": "The loop starts at index zero and visits each index i < t.count exactly once. It uses constant cursor state and makes Θ(n) row visits for n logical rows, plus the formatting and output work. The table appends rows and preserves relative order after deletion; SQL without ORDER BY need not promise presentation order. Five spare slots in this fixture are not rows. table.c provides the familiar checked insertion operation.",
+        "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  size_t examined = 0, emitted = 0;\n  for (size_t i = 0; i < t.count; ++i) {\n    ++examined;\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t.rows[i].id, t.rows[i].name, t.rows[i].score);\n    ++emitted;\n  }\n  printf(\"examined=%zu emitted=%zu\\n\", examined, emitted);\n  return 0;\n}\n",
+        "expected": "1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90\nexamined=3 emitted=3",
+        "walkthrough": "The checked inserts store Ada, Grace and Ken at indexes 0, 1 and 2. Each inspection emits exactly one row. The count reports three logical rows, not the eight allocated slots.",
         "pitfall": "Using capacity instead of count exposes storage that does not belong to the logical table.",
-        "question": "Which value bounds the table-scan loop in the original main.c?",
+        "question": "Which value bounds the scan in main.c?",
         "choices": [
           "The initialized row count",
           "The maximum table capacity"
         ],
         "answer": 0,
         "why": "Unused capacity is reserved storage, not query input.",
-        "tryit": "In main.c, swap the first and last insert_row calls. Run code and compare the row order. Is the scan ordered by keys or by the table’s current storage order?",
+        "tryit": "Swap the entire first and last checked insert_row calls. Predict the row order and both counters. Run and explain why IDs and contents are unchanged but presentation order changes.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "native",
+        "extension": "Restore the starter. Remove all three checked insertion lines. Predict no row lines and examined=0 emitted=0. In a separate run fill all eight slots with distinct IDs and verify both counters equal eight.",
+        "prediction": "How many rows will the scan visit and emit, despite eight reserved slots?",
+        "files": {
+          "main.c": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  size_t examined = 0, emitted = 0;\n  for (size_t i = 0; i < t.count; ++i) {\n    ++examined;\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t.rows[i].id, t.rows[i].name, t.rows[i].score);\n    ++emitted;\n  }\n  printf(\"examined=%zu emitted=%zu\\n\", examined, emitted);\n  return 0;\n}\n",
+          "table.h": "#ifndef TABLE_H\n#define TABLE_H\n#include <stdint.h>\n#include <stddef.h>\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nStatus insert_row(Table *t, Row row);\n\nvoid display(const Table *t);\n#endif\n",
+          "table.c": "#include \"table.h\"\n#include <string.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\n\nvoid display(const Table *t) {\n  for (size_t i=0; i<t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id,t->rows[i].name,t->rows[i].score);\n}\n"
+        },
+        "browser": {
+          "note": "Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft."
+        },
+        "legacySingleFile": true
       },
       "2": {
-        "intro": "Filtering retains rows whose predicate evaluates true. A rejected row still contributes to scan work.",
-        "explanation": "The fixture selects scores at least ninety. Two rows pass, but all three are examined. A later index may reduce candidates; it must preserve the same predicate result. This simple numeric predicate has no SQL NULL semantics, coercion rules, or three-valued logic, and the schema deliberately omits nullable fields.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  insert_row(&t, (Row){3, \"Ken\", 90});\n  size_t examined = 0, matched = 0;\n  for (size_t i = 0; i < t.count; ++i) {\n    ++examined;\n    if (t.rows[i].score >= 90) {\n      ++matched;\n      printf(\"%s\\n\", t.rows[i].name);\n    }\n  }\n  printf(\"examined=%zu matched=%zu\\n\", examined, matched);\n  return 0;\n}\n",
+        "intro": "A filter selects rows that satisfy a true/false predicate. The full scan still examines every rejected row.",
+        "explanation": "passes compares score with threshold. The loop increments examined once for every logical row before calling passes. Only a true predicate increments matched and emits the row’s name. This is a direct C filter plus name-only display, not a parsed SQL score predicate. There are no null fields or three-valued logic. A later index may reduce candidates but must preserve results.",
+        "code": "#include <stdbool.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nbool passes(Row row, uint32_t threshold) {\n  return row.score >= threshold;\n}\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  uint32_t threshold = 90;\n  size_t examined = 0, matched = 0;\n  for (size_t i=0; i<t.count; ++i) {\n    ++examined;\n    if (passes(t.rows[i], threshold)) {\n      ++matched;\n      puts(t.rows[i].name);\n    }\n  }\n  printf(\"examined=%zu matched=%zu\\n\", examined, matched);\n  return 0;\n}\n",
         "expected": "Ada\nKen\nexamined=3 matched=2",
-        "walkthrough": "Filtering changes output size without making this full scan sublinear. The counters distinguish those two quantities.",
+        "walkthrough": "Ada’s score 90 passes, Grace’s 80 fails, Ken’s 90 passes. Two matches come from three inspections; equality with threshold passes.",
         "pitfall": "Reporting only matching-row count as query work hides rejected-row comparisons.",
         "question": "In a full table scan, does emitting two matching rows imply that only two rows were examined?",
         "choices": [
@@ -796,16 +807,56 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "This operator must inspect the predicate for every scanned row.",
-        "tryit": "In main.c, change t.rows[i].score >= 90 to t.rows[i].score >= 80. Run code and compare the names, examined=, and matched=. Does matching more rows make this scan visit more rows?",
+        "tryit": "Change threshold from 90 to 80. Predict the three names and both counts. Run, then change threshold to 91 and compare the no-match result. Explain why examined remains three.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "native",
+        "extension": "Restore the starter and remove all three checked insertion lines. The empty table visits no rows and matches none. Restore again and use threshold 90 to observe that equality passes.",
+        "prediction": "At threshold 90, which rows satisfy the predicate and how many rows are inspected?",
+        "exampleTable": {
+          "caption": "Predicate outcomes for the original fixture",
+          "headings": [
+            "Row",
+            "Score",
+            "score ≥ 90",
+            "Emitted"
+          ],
+          "rows": [
+            [
+              "Ada",
+              "90",
+              "true",
+              "Ada"
+            ],
+            [
+              "Grace",
+              "80",
+              "false",
+              "—"
+            ],
+            [
+              "Ken",
+              "90",
+              "true",
+              "Ken"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include <stdbool.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nbool passes(Row row, uint32_t threshold) {\n  return row.score >= threshold;\n}\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  uint32_t threshold = 90;\n  size_t examined = 0, matched = 0;\n  for (size_t i=0; i<t.count; ++i) {\n    ++examined;\n    if (passes(t.rows[i], threshold)) {\n      ++matched;\n      puts(t.rows[i].name);\n    }\n  }\n  printf(\"examined=%zu matched=%zu\\n\", examined, matched);\n  return 0;\n}\n",
+          "table.h": "#ifndef TABLE_H\n#define TABLE_H\n#include <stdint.h>\n#include <stddef.h>\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nStatus insert_row(Table *t, Row row);\n\nvoid display(const Table *t);\n#endif\n",
+          "table.c": "#include \"table.h\"\n#include <string.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\n\nvoid display(const Table *t) {\n  for (size_t i=0; i<t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id,t->rows[i].name,t->rows[i].score);\n}\n"
+        },
+        "browser": {
+          "note": "Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft."
+        },
+        "legacySingleFile": true
       },
       "3": {
-        "intro": "Projection selects fields for output. It need not mutate stored records or copy every field.",
-        "explanation": "The output operator prints ID and name while leaving score in storage. A typed projection representation can choose fields explicitly, rather than interpreting column strings repeatedly during row iteration. SELECT of duplicate column combinations still preserves duplicate rows unless a DISTINCT capability is deliberately added.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  insert_row(&t, (Row){3, \"Ken\", 90});\n  for (size_t i = 0; i < t.count; ++i)\n    printf(\"%u | %s\\n\", (unsigned)t.rows[i].id, t.rows[i].name);\n  return 0;\n}\n",
+        "intro": "Projection chooses the result fields. It does not remove fields from storage.",
+        "explanation": "The display loop prints id and name for every live row. score remains stored in the same Row objects. This direct C operator demonstration does not extend the SELECT * grammar to accept column lists. Ordinary SQL SELECT without DISTINCT can preserve multiple result rows with identical projected values; DISTINCT is separate.",
+        "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  for (size_t i=0; i<t.count; ++i)\n    printf(\"%\" PRIu32 \" | %s\\n\", t.rows[i].id, t.rows[i].name);\n  return 0;\n}\n",
         "expected": "1 | Ada\n2 | Grace\n3 | Ken",
-        "walkthrough": "The score values remain stored but are not part of the output shape. Projection and filtering answer different questions.",
+        "walkthrough": "Each output line omits the score, but all three original scores remain in the table. Filtering chooses rows; projection chooses result columns.",
         "pitfall": "Do not erase unselected fields from the table while formatting a query result.",
         "question": "Does projection delete stored columns?",
         "choices": [
@@ -814,16 +865,52 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "It controls the result representation, not the underlying row schema.",
-        "tryit": "In main.c, replace the id argument to printf with (unsigned)t.rows[i].score, leaving the %u format and name unchanged. Run code and compare the two displayed columns. Which data stays in the table even when its column is omitted?",
+        "tryit": "Replace t.rows[i].id in the printf argument with t.rows[i].score, keeping PRIu32 and the name argument. Predict the three output lines. Then add display(&t); before return 0 to verify the original IDs and all stored fields remain.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "native",
+        "extension": "Restore the starter. Replace the whole printf with printf(\"%\" PRIu32 \"\\n\", t.rows[i].score);. Predict 90, 80, 90 on three lines. Duplicate projected scores are retained. The example prints fields directly; a typed operator could instead return a bounded array of value records.",
+        "prediction": "Which original fields remain stored even when the output omits those fields?",
+        "exampleTable": {
+          "caption": "Stored fields and the projected output",
+          "headings": [
+            "Stored Row",
+            "Output fields",
+            "Stored score"
+          ],
+          "rows": [
+            [
+              "1 | Ada | 90",
+              "1 | Ada",
+              "90"
+            ],
+            [
+              "2 | Grace | 80",
+              "2 | Grace",
+              "80"
+            ],
+            [
+              "3 | Ken | 90",
+              "3 | Ken",
+              "90"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  for (size_t i=0; i<t.count; ++i)\n    printf(\"%\" PRIu32 \" | %s\\n\", t.rows[i].id, t.rows[i].name);\n  return 0;\n}\n",
+          "table.h": "#ifndef TABLE_H\n#define TABLE_H\n#include <stdint.h>\n#include <stddef.h>\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nStatus insert_row(Table *t, Row row);\n\nvoid display(const Table *t);\n#endif\n",
+          "table.c": "#include \"table.h\"\n#include <string.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\n\nvoid display(const Table *t) {\n  for (size_t i=0; i<t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id,t->rows[i].name,t->rows[i].score);\n}\n"
+        },
+        "browser": {
+          "note": "Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft."
+        },
+        "legacySingleFile": true
       },
       "4": {
-        "intro": "Ordering before limiting is different from limiting before ordering. Specify a deterministic tie-break where reproducible output is required.",
-        "explanation": "Copy the initialized rows into a result buffer, sort by score then ID, and return the first two. The table itself retains its storage order. This full-sort approach needs O(n) result storage; more advanced top-k or index-order plans can reduce work under additional assumptions. The C qsort interface does not guarantee stability.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\nint by_score(const void *pa, const void *pb) {\n  const Row *a = pa, *b = pb;\n  if (a->score != b->score)\n    return (a->score > b->score) - (a->score < b->score);\n  return (a->id > b->id) - (a->id < b->id);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  insert_row(&t, (Row){3, \"Ken\", 90});\n  Row result[TABLE_CAP];\n  memcpy(result, t.rows, t.count * sizeof result[0]);\n  qsort(result, t.count, sizeof result[0], by_score);\n  for (size_t i = 0; i < 2 && i < t.count; ++i)\n    printf(\"%s %u\\n\", result[i].name, (unsigned)result[i].score);\n  return 0;\n}\n",
-        "expected": "Grace 80\nAda 90",
-        "walkthrough": "Grace sorts before both ninety-score rows. The ID tie-break puts Ada before Ken. Taking the first two original rows first would be a different query.",
+        "intro": "ORDER BY determines result order; LIMIT keeps at most a requested number. Taking a prefix before ordering may change which rows are returned.",
+        "explanation": "The direct C operator copies the count live rows into a disjoint bounded result array. qsort compares score ascending, then ID ascending to break ties; it does not rely on a stable sort. The output loop checks both limit and count. This fixture reserves eight slots regardless of count; a scalable copy needs O(n) additional row storage. ISO C does not specify qsort’s algorithm or stability. A valid top-k algorithm or appropriate index can reduce work while preserving results. The parser has no ORDER BY or LIMIT syntax yet.",
+        "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint by_score(const void *pa, const void *pb) {\n  const Row *a = pa, *b = pb;\n  if (a->score != b->score)\n    return (a->score > b->score) - (a->score < b->score);\n  return (a->id > b->id) - (a->id < b->id);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  size_t limit = 2;\n  Row result[TABLE_CAP];\n  memcpy(result, t.rows, t.count * sizeof result[0]);\n  qsort(result, t.count, sizeof result[0], by_score);\n  puts(\"result:\");\n  for (size_t i = 0; i < limit && i < t.count; ++i)\n    printf(\"%s %\" PRIu32 \"\\n\", result[i].name, result[i].score);\n  puts(\"stored:\");\n  display(&t);\n  return 0;\n}\n",
+        "expected": "result:\nGrace 80\nAda 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80",
+        "walkthrough": "Storage order is Ken90, Ada90, Grace80. Sorted order is Grace80, Ada90, Ken90; ID 1 precedes ID 3 at the tied score. The first two sorted rows differ from the first two stored rows. The printed stored table proves sorting the copy leaves storage untouched.",
         "pitfall": "A limit does not generally permit stopping before sorting unless the input already satisfies the requested order or a correct top-k method is used.",
         "question": "Which happens first for ORDER BY score LIMIT 2?",
         "choices": [
@@ -832,16 +919,52 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "The limit applies to the ordered result.",
-        "tryit": "In main.c, change i < 2 to i < 3 in the display loop. Run code and compare all displayed names and scores. Which ordering rule keeps the tied score rows in this order?",
+        "tryit": "Change limit from 2 to 3. Predict all three sorted rows and the unchanged stored order. Then set limit to 0, and to 4, in separate runs. Explain why a limit above count never reads a spare slot.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "native",
+        "extension": "Restore the starter. Change only the count argument in qsort from t.count to limit. Here limit is 2 and count is 3. Predict Ada90, Ken90 instead of Grace80, Ada90. This intentionally sorts only the original prefix so it demonstrates why limiting before ordering can change membership. Restore before experimenting with any other limit.",
+        "prediction": "Which two rows are returned after sorting, and would the same two be selected if only the initial prefix were sorted?",
+        "exampleTable": {
+          "caption": "Result ordering versus original row positions",
+          "headings": [
+            "Storage position",
+            "Stored row",
+            "Sorted position"
+          ],
+          "rows": [
+            [
+              "0",
+              "Ken, 90, ID 3",
+              "2"
+            ],
+            [
+              "1",
+              "Ada, 90, ID 1",
+              "1"
+            ],
+            [
+              "2",
+              "Grace, 80, ID 2",
+              "0"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint by_score(const void *pa, const void *pb) {\n  const Row *a = pa, *b = pb;\n  if (a->score != b->score)\n    return (a->score > b->score) - (a->score < b->score);\n  return (a->id > b->id) - (a->id < b->id);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  size_t limit = 2;\n  Row result[TABLE_CAP];\n  memcpy(result, t.rows, t.count * sizeof result[0]);\n  qsort(result, t.count, sizeof result[0], by_score);\n  puts(\"result:\");\n  for (size_t i = 0; i < limit && i < t.count; ++i)\n    printf(\"%s %\" PRIu32 \"\\n\", result[i].name, result[i].score);\n  puts(\"stored:\");\n  display(&t);\n  return 0;\n}\n",
+          "table.h": "#ifndef TABLE_H\n#define TABLE_H\n#include <stdint.h>\n#include <stddef.h>\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nStatus insert_row(Table *t, Row row);\n\nvoid display(const Table *t);\n#endif\n",
+          "table.c": "#include \"table.h\"\n#include <string.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\n\nvoid display(const Table *t) {\n  for (size_t i=0; i<t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id,t->rows[i].name,t->rows[i].score);\n}\n"
+        },
+        "browser": {
+          "note": "Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft."
+        },
+        "legacySingleFile": true
       },
       "5": {
-        "intro": "Aggregation summarizes a set of rows. Define empty-set behavior and arithmetic representation before implementing it.",
-        "explanation": "COUNT is zero on an empty input. This example uses a 64-bit sum for a table with at most eight unsigned 32-bit scores, so the sum is representable. An average is computed only when count is nonzero; a general SQL engine might return NULL for empty AVG and SUM. Here an empty input prints count=0 sum=0 average=0.00; the program skips division.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  insert_row(&t, (Row){3, \"Ken\", 90});\n  uint64_t sum = 0;\n  for (size_t i = 0; i < t.count; ++i)\n    sum += t.rows[i].score;\n  printf(\"count=%zu sum=%llu average=%.2f\\n\", t.count, (unsigned long long)sum,\n         t.count ? (double)sum / t.count : 0.0);\n  return 0;\n}\n",
+        "intro": "An aggregate combines rows into a summary. Decide on the empty-input result before dividing.",
+        "explanation": "At most eight uint32_t scores sum to at most 8 × UINT32_MAX, which fits uint64_t. Accumulate in this wide type; convert sum to double before division to preserve a fractional result. The conditional divides only when count is nonzero. This direct C example chooses count=0, sum=0 and average=0.00 for empty input. Standard SQL COUNT(*) returns zero for an empty result, while SUM and AVG return NULL. This demo has no nullable fields or aggregate syntax.",
+        "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  uint64_t sum = 0;\n  for (size_t i=0; i<t.count; ++i) sum += t.rows[i].score;\n  double average = t.count ? (double)sum / (double)t.count : 0.0;\n  printf(\"count=%zu sum=%\" PRIu64 \" average=%.2f\\n\", t.count, sum, average);\n  return 0;\n}\n",
         "expected": "count=3 sum=260 average=86.67",
-        "walkthrough": "The average is 260 divided by three, formatted to two decimal places. The widening occurs in the accumulator rather than after an overflowing narrow sum.",
+        "walkthrough": "The scores are 90, 80, 90; the running sum is 90, 170, 260. The mean is approximately 86.666…, printed as 86.67. A wide accumulator prevents wrapping on the bounded maximum sum.",
         "pitfall": "Widening a result after arithmetic does not repair an overflow that already occurred in the original type.",
         "question": "When is division for average permitted?",
         "choices": [
@@ -850,16 +973,52 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "Empty input requires a separate result policy.",
-        "tryit": "In main.c, replace Ken’s score of 90 with 100. Run code and compare count=, sum=, and average=. Which two change, and why can the remaining quantity stay fixed?",
+        "tryit": "Change Ken’s score from 90 to 100. Predict count, sum and average before running. Explain why count stays fixed. Restore and remove all three checked insertion lines to observe the explicit empty policy.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "native",
+        "extension": "Restore the starter. Replace the three scores with UINT32_MAX (keep the three distinct IDs). Predict sum=12884901885 and average=4294967295.00. Verify that the 64-bit accumulator does not wrap.",
+        "prediction": "What are the successive sums and the formatted final average?",
+        "exampleTable": {
+          "caption": "Running aggregate in the original scan",
+          "headings": [
+            "Input score",
+            "New sum",
+            "Rows processed"
+          ],
+          "rows": [
+            [
+              "90 (Ada)",
+              "90",
+              "1"
+            ],
+            [
+              "80 (Grace)",
+              "170",
+              "2"
+            ],
+            [
+              "90 (Ken)",
+              "260",
+              "3"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  uint64_t sum = 0;\n  for (size_t i=0; i<t.count; ++i) sum += t.rows[i].score;\n  double average = t.count ? (double)sum / (double)t.count : 0.0;\n  printf(\"count=%zu sum=%\" PRIu64 \" average=%.2f\\n\", t.count, sum, average);\n  return 0;\n}\n",
+          "table.h": "#ifndef TABLE_H\n#define TABLE_H\n#include <stdint.h>\n#include <stddef.h>\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nStatus insert_row(Table *t, Row row);\n\nvoid display(const Table *t);\n#endif\n",
+          "table.c": "#include \"table.h\"\n#include <string.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\n\nvoid display(const Table *t) {\n  for (size_t i=0; i<t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id,t->rows[i].name,t->rows[i].score);\n}\n"
+        },
+        "browser": {
+          "note": "Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft."
+        },
+        "legacySingleFile": true
       },
       "6": {
-        "intro": "A clean query path parses syntax, validates meaning, and only then executes. This makes failure preservation testable.",
-        "explanation": "The parser returns a typed temporary statement. Validation enforces schema constraints before execute can mutate the table. SELECT uses a scan or filtered scan, while INSERT delegates uniqueness and capacity to the table API. The fixture exercises the complete implemented SQL subset; ordering and aggregation examples are operators to extend into its grammar, not syntax already accepted by this parser.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\ntypedef enum {\n  END,\n  WORD,\n  NUMBER,\n  STRING,\n  SEMI,\n  LP,\n  RP,\n  COMMA,\n  STAR,\n  EQUAL,\n  BAD\n} Token;\ntypedef struct {\n  const char *p;\n  char text[32];\n  uint32_t number;\n} Lexer;\nToken next(Lexer *l) {\n  while (*l->p == ' ' || *l->p == '\\t' || *l->p == '\\n' || *l->p == '\\r')\n    ++l->p;\n  unsigned char ch = (unsigned char)*l->p;\n  l->text[0] = 0;\n  if (!ch)\n    return END;\n  if (ch >= '0' && ch <= '9') {\n    uint32_t n = 0;\n    do {\n      unsigned digit = (unsigned)(*l->p - '0');\n      if (n > (UINT32_MAX - digit) / 10)\n        return BAD;\n      n = n * 10 + digit;\n      ++l->p;\n    } while (*l->p >= '0' && *l->p <= '9');\n    l->number = n;\n    return NUMBER;\n  }\n  if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch == '_') {\n    size_t n = 0;\n    while ((*l->p >= 'A' && *l->p <= 'Z') || (*l->p >= 'a' && *l->p <= 'z') ||\n           (*l->p >= '0' && *l->p <= '9') || *l->p == '_') {\n      if (n + 1 == sizeof l->text)\n        return BAD;\n      l->text[n++] = *l->p++;\n    }\n    l->text[n] = 0;\n    return WORD;\n  }\n  ++l->p;\n  if (ch == '\\'') {\n    size_t n = 0;\n    for (;;) {\n      if (!*l->p)\n        return BAD;\n      if (*l->p == '\\'' && l->p[1] != '\\'') {\n        ++l->p;\n        l->text[n] = 0;\n        return STRING;\n      }\n      if (n + 1 == sizeof l->text)\n        return BAD;\n      l->text[n++] = *l->p;\n      if (*l->p == '\\'')\n        ++l->p;\n      ++l->p;\n    }\n  }\n  switch (ch) {\n  case ';':\n    return SEMI;\n  case '(':\n    return LP;\n  case ')':\n    return RP;\n  case ',':\n    return COMMA;\n  case '*':\n    return STAR;\n  case '=':\n    return EQUAL;\n  default:\n    return BAD;\n  }\n}\nbool keyword(Lexer *l, const char *word) {\n  return next(l) == WORD && strcmp(l->text, word) == 0;\n}\ntypedef enum { INSERT_STMT, SELECT_STMT } Kind;\ntypedef struct {\n  Kind kind;\n  Row row;\n  bool filtered;\n  uint32_t key;\n} Statement;\nbool parse(const char *sql, Statement *out) {\n  Lexer l = {sql, {0}, 0};\n  Statement s = {0};\n  if (next(&l) != WORD)\n    return false;\n  if (strcmp(l.text, \"INSERT\") == 0) {\n    s.kind = INSERT_STMT;\n    if (!keyword(&l, \"INTO\") || !keyword(&l, \"people\") ||\n        !keyword(&l, \"VALUES\") || next(&l) != LP || next(&l) != NUMBER)\n      return false;\n    s.row.id = l.number;\n    if (next(&l) != COMMA || next(&l) != STRING)\n      return false;\n    memcpy(s.row.name, l.text, sizeof s.row.name);\n    if (next(&l) != COMMA || next(&l) != NUMBER)\n      return false;\n    s.row.score = l.number;\n    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)\n      return false;\n  } else if (strcmp(l.text, \"SELECT\") == 0) {\n    s.kind = SELECT_STMT;\n    if (next(&l) != STAR || !keyword(&l, \"FROM\") || !keyword(&l, \"people\"))\n      return false;\n    Token t = next(&l);\n    if (t == WORD && strcmp(l.text, \"WHERE\") == 0) {\n      if (!keyword(&l, \"id\") || next(&l) != EQUAL || next(&l) != NUMBER)\n        return false;\n      s.filtered = true;\n      s.key = l.number;\n      t = next(&l);\n    }\n    if (t != SEMI || next(&l) != END)\n      return false;\n  } else\n    return false;\n  *out = s;\n  return true;\n}\nbool validate(const Statement *s) {\n  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);\n}\nbool execute(Table *t, const Statement *s) {\n  if (!validate(s))\n    return false;\n  if (s->kind == INSERT_STMT)\n    return insert_row(t, s->row) == OK;\n  for (size_t i = 0; i < t->count; ++i)\n    if (!s->filtered || t->rows[i].id == s->key)\n      printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n             (unsigned)t->rows[i].score);\n  return true;\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  const char *sql[] = {\"INSERT INTO people VALUES (1, 'Ada', 90);\",\n                       \"SELECT * FROM people WHERE id = 1;\"};\n  for (size_t i = 0; i < 2; ++i) {\n    Statement s = {0};\n    if (!parse(sql[i], &s) || !validate(&s) || !execute(&t, &s))\n      return 1;\n  }\n  printf(\"rows=%zu\\n\", t.count);\n  return 0;\n}\n",
-        "expected": "1 | Ada | 90\nrows=1",
-        "walkthrough": "The first statement inserts and the second retrieves by logical key. Every stage can be tested independently as well as through this end-to-end path.",
+        "intro": "Turn complete SQL into a typed Statement, validate its schema, then execute a table operation. Keep result collection separate from formatting.",
+        "explanation": "query calls parse then execute; execute validates its public typed input even if it came from somewhere other than parse. Invalid or unknown statement kinds are rejected. INSERT uses insert_row, which reports duplicate and full table separately. SELECT scans live rows and copies matches into a bounded Result; result publication takes place only on success. No mutation occurs for SELECT. Parsing, schema and execution errors retain the earlier stage, and rejection preserves both table and result. ORDER BY and LIMIT are standalone workshop helper operations, not yet recognized by the SQL grammar. Logical success does not guarantee delivery of printf output. Inspect executor.c for the new operator; parser.c, lexer.c and table.c are the previously studied components. The typed input Table and output Result obey their bounded count contracts; order_limit sorts a valid Result without changing the original table.",
+        "code": "#include <inttypes.h>\n#include <stdio.h>\n#include \"executor.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  Result result = {.count = 0};\n  const char *sql[] = {\"INSERT INTO people VALUES (1, 'Ada', 90);\",\n                       \"SELECT * FROM people WHERE id = 1;\"};\n  for (size_t i = 0; i < sizeof sql / sizeof *sql; ++i) {\n    Error error = query(&t, sql[i], &result);\n    if (error.stage != ACCEPTED) {\n      printf(\"%s\", stage_name(error.stage));\n      if (error.stage == LEXICAL || error.stage == GRAMMAR) printf(\" offset=%zu\", error.offset);\n      printf(\" expected=%s\\n\", error.expected);\n      continue;\n    }\n    for (size_t j=0; j<result.count; ++j)\n      printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\", result.rows[j].id,\n             result.rows[j].name, result.rows[j].score);\n    printf(\"matched=%zu\\n\", result.count);\n  }\n  printf(\"rows=%zu\\n\", t.count);\n  return 0;\n}\n",
+        "expected": "matched=0\n1 | Ada | 90\nmatched=1\nrows=1",
+        "walkthrough": "The INSERT appends Ada and returns an empty result (matched=0). The SELECT with id=1 returns a copied Row and matched=1. rows=1 is the stored table’s count. The result can be inspected without interpreting printed output. A missing key produces matched=0 without removing the stored row.",
         "pitfall": "Do not describe ORDER BY or SUM as accepted SQL until their grammar, validation, and executor paths are implemented together.",
         "question": "Which stage is allowed to mutate the table?",
         "choices": [
@@ -868,19 +1027,62 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "Malformed or invalid statements must leave stored state untouched.",
-        "tryit": "In main.c, change the SELECT filter from id = 1 to id = 2. Run code and compare the printed result rows and rows=. What shows that a valid query can return nothing without removing the stored row?",
+        "tryit": "Change only the SELECT key from 1 to 2. Predict both matched counts and rows, then run. The valid SELECT returns no rows; storage still contains Ada.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "native",
+        "extension": "Restore the starter. Insert an additional string immediately after the successful INSERT: \"INSERT INTO people VALUES (1, 'Other', 9);\", (the trailing comma separates array elements). Run and observe execution expected=new key, followed by the original Ada row and rows=1. Repeat independently with ID zero and an incomplete INSERT; observe schema and grammar instead. Compare all logical fields in the contract workshop.",
+        "prediction": "How many result rows does each command produce, and how many rows stay in storage?",
+        "exampleTable": {
+          "caption": "Actual pipeline for the starter",
+          "headings": [
+            "Command",
+            "After parse/validate",
+            "Execution effect",
+            "Result rows"
+          ],
+          "rows": [
+            [
+              "INSERT",
+              "Typed Row",
+              "Append Ada",
+              "0"
+            ],
+            [
+              "SELECT WHERE id=1",
+              "Predicate flag and key",
+              "Read copied Ada",
+              "1"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include <inttypes.h>\n#include <stdio.h>\n#include \"executor.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  Result result = {.count = 0};\n  const char *sql[] = {\"INSERT INTO people VALUES (1, 'Ada', 90);\",\n                       \"SELECT * FROM people WHERE id = 1;\"};\n  for (size_t i = 0; i < sizeof sql / sizeof *sql; ++i) {\n    Error error = query(&t, sql[i], &result);\n    if (error.stage != ACCEPTED) {\n      printf(\"%s\", stage_name(error.stage));\n      if (error.stage == LEXICAL || error.stage == GRAMMAR) printf(\" offset=%zu\", error.offset);\n      printf(\" expected=%s\\n\", error.expected);\n      continue;\n    }\n    for (size_t j=0; j<result.count; ++j)\n      printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\", result.rows[j].id,\n             result.rows[j].name, result.rows[j].score);\n    printf(\"matched=%zu\\n\", result.count);\n  }\n  printf(\"rows=%zu\\n\", t.count);\n  return 0;\n}\n",
+          "table.h": "#ifndef TABLE_H\n#define TABLE_H\n#include <stdint.h>\n#include <stddef.h>\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nStatus insert_row(Table *t, Row row);\n\nvoid display(const Table *t);\n#endif\n",
+          "table.c": "#include \"table.h\"\n#include <string.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\n\nvoid display(const Table *t) {\n  for (size_t i=0; i<t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id,t->rows[i].name,t->rows[i].score);\n}\n",
+          "lexer.h": "#ifndef LEXER_H\n#define LEXER_H\n#include <stdint.h>\ntypedef enum {\n  END,\n  WORD,\n  NUMBER,\n  STRING,\n  SEMI,\n  LP,\n  RP,\n  COMMA,\n  STAR,\n  EQUAL,\n  BAD\n} Token;\ntypedef struct {\n  const char *p;\n  char text[32];\n  uint32_t number;\n  const char *start;\n} Lexer;\nToken next(Lexer *l);\nconst char *token_name(Token t);\n\n#endif\n",
+          "lexer.c": "#include \"lexer.h\"\n#include <stddef.h>\n\nToken next(Lexer *l) {\n  while (*l->p == ' ' || *l->p == '\\t' || *l->p == '\\n' || *l->p == '\\r')\n    ++l->p;\n  l->start = l->p;\n  unsigned char ch = (unsigned char)*l->p;\n  l->text[0] = 0;\n  if (!ch)\n    return END;\n  if (ch >= '0' && ch <= '9') {\n    uint32_t n = 0;\n    do {\n      unsigned digit = (unsigned)(*l->p - '0');\n      if (n > (UINT32_MAX - digit) / 10)\n        return BAD;\n      n = n * 10 + digit;\n      ++l->p;\n    } while (*l->p >= '0' && *l->p <= '9');\n    l->number = n;\n    return NUMBER;\n  }\n  if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch == '_') {\n    size_t n = 0;\n    while ((*l->p >= 'A' && *l->p <= 'Z') || (*l->p >= 'a' && *l->p <= 'z') ||\n           (*l->p >= '0' && *l->p <= '9') || *l->p == '_') {\n      if (n + 1 == sizeof l->text)\n        return BAD;\n      l->text[n++] = *l->p++;\n    }\n    l->text[n] = 0;\n    return WORD;\n  }\n  ++l->p;\n  if (ch == '\\'') {\n    size_t n = 0;\n    for (;;) {\n      if (!*l->p)\n        return BAD;\n      if (*l->p == '\\'' && l->p[1] != '\\'') {\n        ++l->p;\n        l->text[n] = 0;\n        return STRING;\n      }\n      if (n + 1 == sizeof l->text)\n        return BAD;\n      l->text[n++] = *l->p;\n      if (*l->p == '\\'')\n        ++l->p;\n      ++l->p;\n    }\n  }\n  switch (ch) {\n  case ';':\n    return SEMI;\n  case '(':\n    return LP;\n  case ')':\n    return RP;\n  case ',':\n    return COMMA;\n  case '*':\n    return STAR;\n  case '=':\n    return EQUAL;\n  default:\n    return BAD;\n  }\n}\nconst char *token_name(Token t) {\n  const char *names[] = {\"END\", \"WORD\", \"NUMBER\", \"STRING\", \"SEMI\", \"LP\",\n                         \"RP\", \"COMMA\", \"STAR\", \"EQUAL\", \"BAD\"};\n  return names[t];\n}\n",
+          "parser.h": "#ifndef PARSER_H\n#define PARSER_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include \"table.h\"\ntypedef enum { INSERT_STMT, SELECT_STMT } Kind;\ntypedef struct {\n  Kind kind;\n  Row row;\n  bool filtered;\n  uint32_t key;\n} Statement;\n\ntypedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;\ntypedef struct { Stage stage; size_t offset; const char *expected; } Error;\nconst char *stage_name(Stage stage);\nbool parse(const char *sql, Statement *out, Error *error);\nbool validate(const Statement *s, Error *error);\nError check_or_insert(Table *t, const char *sql);\n\n#endif\n",
+          "parser.c": "#include \"parser.h\"\n#include \"lexer.h\"\n#include <string.h>\n\nconst char *stage_name(Stage stage) {\n  const char *names[] = {\"accepted\", \"lexical\", \"grammar\", \"schema\", \"execution\"};\n  return names[stage];\n}\nbool match(Lexer *l, Token got, Token want, const char *word,\n           const char *sql, Error *error) {\n  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;\n  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,\n                   (size_t)(l->start - sql), word ? word : token_name(want)};\n  return false;\n}\nbool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {\n  return match(l, next(l), want, word, sql, error);\n}\n\nbool parse(const char *sql, Statement *out, Error *error) {\n  Lexer l = {.p = sql};\n  Statement s = {0};\n  *error = (Error){ACCEPTED, 0, \"\"};\n  Token first = next(&l);\n  if (first == WORD && strcmp(l.text, \"INSERT\") == 0) {\n    s.kind = INSERT_STMT;\n    if (!take(&l, WORD, \"INTO\", sql, error) ||\n        !take(&l, WORD, \"people\", sql, error) ||\n        !take(&l, WORD, \"VALUES\", sql, error) ||\n        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;\n    s.row.id = l.number;\n    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;\n    memcpy(s.row.name, l.text, strlen(l.text) + 1);\n    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;\n    s.row.score = l.number;\n    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;\n  } else if (first == WORD && strcmp(l.text, \"SELECT\") == 0) {\n    s.kind = SELECT_STMT;\n    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, \"FROM\", sql, error) ||\n        !take(&l, WORD, \"people\", sql, error)) return false;\n    Token t = next(&l);\n    if (t == WORD && strcmp(l.text, \"WHERE\") == 0) {\n      if (!take(&l, WORD, \"id\", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||\n          !take(&l, NUMBER, NULL, sql, error)) return false;\n      s.filtered = true;\n      s.key = l.number;\n      t = next(&l);\n    }\n    if (!match(&l, t, SEMI, NULL, sql, error)) return false;\n  } else {\n    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,\n                     (size_t)(l.start - sql), \"INSERT or SELECT\"};\n    return false;\n  }\n  if (!take(&l, END, NULL, sql, error)) return false;\n  *out = s;\n  return true;\n}\nbool validate(const Statement *s, Error *error) {\n  *error = (Error){ACCEPTED, 0, \"\"};\n  if (s->kind == SELECT_STMT) return true;\n  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&\n      memchr(s->row.name, 0, sizeof s->row.name)) return true;\n  *error = (Error){SCHEMA, 0, \"valid kind, positive inserted ID and terminated nonempty name\"};\n  return false;\n}\n\nError check_or_insert(Table *t, const char *sql) {\n  Statement s = {0};\n  Error error;\n  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;\n  if (s.kind == INSERT_STMT) {\n    Status status = insert_row(t, s.row);\n    if (status == DUPLICATE) error = (Error){EXECUTION, 0, \"new key\"};\n    else if (status == FULL) error = (Error){EXECUTION, 0, \"available capacity\"};\n    else if (status != OK) error = (Error){EXECUTION, 0, \"valid row\"};\n  }\n  return error;\n}\n",
+          "executor.h": "#ifndef EXECUTOR_H\n#define EXECUTOR_H\n#include \"parser.h\"\ntypedef struct { Row rows[TABLE_CAP]; size_t count; } Result;\nError execute(Table *t, const Statement *s, Result *out);\nError query(Table *t, const char *sql, Result *out);\nvoid order_limit(Result *result, size_t limit);\n#endif\n",
+          "executor.c": "#include \"executor.h\"\n#include <stdlib.h>\n\nError execute(Table *t, const Statement *s, Result *out) {\n  Error error;\n  if (!validate(s, &error)) return error;\n  Result result = {.count = 0};\n  if (s->kind == INSERT_STMT) {\n    Status status = insert_row(t, s->row);\n    if (status == DUPLICATE) return (Error){EXECUTION, 0, \"new key\"};\n    if (status == FULL) return (Error){EXECUTION, 0, \"available capacity\"};\n    if (status != OK) return (Error){EXECUTION, 0, \"valid row\"};\n  } else {\n    for (size_t i=0; i<t->count; ++i)\n      if (!s->filtered || t->rows[i].id == s->key)\n        result.rows[result.count++] = t->rows[i];\n  }\n  *out = result;\n  return error;\n}\n\nError query(Table *t, const char *sql, Result *out) {\n  Statement s;\n  Error error;\n  if (!parse(sql, &s, &error)) return error;\n  return execute(t, &s, out);\n}\n\nint by_score(const void *pa, const void *pb) {\n  const Row *a = pa, *b = pb;\n  if (a->score != b->score)\n    return (a->score > b->score) - (a->score < b->score);\n  return (a->id > b->id) - (a->id < b->id);\n}\n\n/* Workshop helper: the supported SQL parser does not call this yet. */\nvoid order_limit(Result *result, size_t limit) {\n  qsort(result->rows, result->count, sizeof result->rows[0], by_score);\n  if (limit < result->count) result->count = limit;\n}\n"
+        },
+        "browser": {
+          "note": "Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft."
+        },
+        "legacySingleFile": true
       }
     },
     "practicePlan": {
-      "goal": "Execute validated statements over an in-memory table.",
+      "goal": "Extend the bounded typed SELECT result with one earlier operator.",
       "tasks": [
-        "Extend the grammar with one earlier operator, add end-to-end tests, and preserve all existing rejection behavior.",
-        "Add ORDER BY score LIMIT 2 to your own parser and executor, then test ties and fewer than two matching rows."
+        "First read executor.c and run the original INSERT and SELECT. Use the provided independent contract fixture to compare logical state after rejected statements.",
+        "Add optional ordered and limit fields to Statement in parser.h. In parser.c, accept ORDER BY score LIMIT 2 (or another unsigned limit) after the optional WHERE and before the required semicolon. Validate that these new fields are meaningful only for SELECT. Preserve all existing grammar and rejection behavior.",
+        "After collecting SELECT rows, call the supplied order_limit helper only for the ordered form. Preserve the original storage order. Keep result collection separate from output.",
+        "Test an empty table, fewer than two matches, ties, zero limit and a limit above the result count. Test no ORDER BY, malformed order/limit syntax, duplicate insertion and preserved state."
       ],
       "checks": [
-        "Compare complete result rows with an independent sort-then-limit reference and retain the earlier INSERT/SELECT rejection checks."
+        "Compare complete sorted result rows with an independent minimum-selection reference, including tie ID and original storage order.",
+        "The provided contract verifies current grammar, operators and state preservation; extend it to cover your newly accepted SQL syntax before marking this workshop complete."
       ],
       "example": "execution-6"
     }

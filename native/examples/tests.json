@@ -933,42 +933,69 @@
     {
       "name": "Table scans",
       "input": "",
-      "expected": "1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90"
+      "expected": "1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90\nexamined=3 emitted=3",
+      "sources": [
+        "execution-1/main.c",
+        "execution-1/table.c"
+      ]
     }
   ],
   "execution-2": [
     {
       "name": "Filtering with WHERE",
       "input": "",
-      "expected": "Ada\nKen\nexamined=3 matched=2"
+      "expected": "Ada\nKen\nexamined=3 matched=2",
+      "sources": [
+        "execution-2/main.c",
+        "execution-2/table.c"
+      ]
     }
   ],
   "execution-3": [
     {
       "name": "Selecting columns",
       "input": "",
-      "expected": "1 | Ada\n2 | Grace\n3 | Ken"
+      "expected": "1 | Ada\n2 | Grace\n3 | Ken",
+      "sources": [
+        "execution-3/main.c",
+        "execution-3/table.c"
+      ]
     }
   ],
   "execution-4": [
     {
       "name": "Ordering and limiting results",
       "input": "",
-      "expected": "Grace 80\nAda 90"
+      "expected": "result:\nGrace 80\nAda 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80",
+      "sources": [
+        "execution-4/main.c",
+        "execution-4/table.c"
+      ]
     }
   ],
   "execution-5": [
     {
       "name": "Simple aggregation",
       "input": "",
-      "expected": "count=3 sum=260 average=86.67"
+      "expected": "count=3 sum=260 average=86.67",
+      "sources": [
+        "execution-5/main.c",
+        "execution-5/table.c"
+      ]
     }
   ],
   "execution-6": [
     {
       "name": "Separating parsing, validation, and execution",
       "input": "",
-      "expected": "1 | Ada | 90\nrows=1"
+      "expected": "matched=0\n1 | Ada | 90\nmatched=1\nrows=1",
+      "sources": [
+        "execution-6/main.c",
+        "execution-6/table.c",
+        "execution-6/lexer.c",
+        "execution-6/parser.c",
+        "execution-6/executor.c"
+      ]
     }
   ],
   "persistence-1": [
