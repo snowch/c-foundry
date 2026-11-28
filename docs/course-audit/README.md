@@ -22,7 +22,7 @@ Each field in [the Chapter 1 ledger](chapter-01.json) identifies its route, sour
 
 The browser walkthrough runs the original and edited C in Chromium using the course’s WebAssembly toolchain. The first missing-semicolon diagnostic points to `main.c:4:22` and reports `error: expected ';' after expression`. The run preserves the earlier successful `Hello` and labels it. The source model independently shows line 5 printing `First`, line 6 adding `Second`, and line 7 adding no output. The walkthrough checks these states, a single-call run, and the swapped calls. The manual exercise verifies `Hi!` with `count=4` and `C%` with `count=3`. Reindenting either program keeps the prediction comparison with its corresponding example. A further edit produces `count=13` and reports the observed Console output.
 
-The browser suite checks phone, tablet, and desktop viewport sizes, light and dark themes, keyboard and touch controls, and a fresh offline browser tab. The Chapter 1 walkthrough writes build and source-model screenshots to `test-results/`. Independent review of the implemented batch, a novice walkthrough, and physical-device testing remain pending.
+The browser suite checks phone, tablet, and desktop viewport sizes, light and dark themes, keyboard and touch controls, and a fresh offline browser tab. The Chapter 1 walkthrough writes build and source-model screenshots to `test-results/`. Novice sessions and physical-device testing remain outside the verification. The PR records the independent review. [Chapter 1 PR](https://github.com/snowch/c-foundry/pull/14)
 
 ## Chapter 2 · Values, types, and expressions
 
@@ -47,3 +47,7 @@ The [Chapter 6 ledger](chapter-06.json) covers 395 items across the overview, fi
 ## Chapter 7 · Dynamic memory and ownership
 
 The [Chapter 7 ledger](chapter-07.json) covers 433 items across the overview, five readings and two allocation practices. It records allocation ownership, checked byte counts, separate string copies and a source model of builder capacity. The browser walkthrough tests the allocation-size boundary, simulated growth failure and the empty, exact-fit and growing suffix cases. [Chapter 7 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243015184)
+
+## Chapter 8 · Structured data
+
+The [Chapter 8 ledger](chapter-08.json) covers 456 items across the overview, five readings and two practices. It records the embedded-array copy, multi-step tagged union, measured struct layout and linked-node cleanup. The inventory includes direct Console strings from C source and both copies of the graded scaffold. The browser walkthrough checks a pending union tag, both cleanup paths, the borrowed lookup and all three record-update diagnostics. [Chapter 8 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243029664)

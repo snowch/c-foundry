@@ -2,7 +2,7 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Represent related values and relationships with structs, enums, and tagged unions. Separate logical records from their layout, and document borrowed pointers into collections.
+Group related values into records and connect records with pointers. Inspect a struct’s layout, then find and update records in a collection. This chapter builds on arrays, pointers and ownership.
 
 ## Outcomes
 
@@ -14,7 +14,7 @@ Represent related values and relationships with structs, enums, and tagged union
 
 A struct groups fields into one object with a defined type. Each field has a name and type, so a record can express more meaning than parallel arrays with matching indexes.
 
-Use the dot operator on a struct object and the arrow operator on a pointer to one. A designated initializer names the fields being initialized; omitted fields receive zero initialization in this aggregate initializer. Assignment between compatible structs copies their members, including embedded arrays. That copy is not a deep copy of separately allocated objects reached through pointer members.
+`struct Row` defines the integer id and the character array name. These named parts are members. Use a dot to access row.id or row.name. A designated initializer selects a member by name, as in `.id = 1`. Unspecified members receive the initialization used for static storage, such as zero for an omitted int. Assigning one Row to another copies its member values, including the elements of its embedded array.
 
 ### main.c
 
@@ -32,6 +32,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** After the edit to copy.name, what ID and name will each row print?
+
 Output:
 
 ```text
@@ -39,9 +41,16 @@ Output:
 2 | Ada
 ```
 
-row and copy have distinct embedded name arrays. Updating copy.id leaves row.id unchanged. No heap storage is involved, so neither object needs free. If name were a char * instead, struct assignment would copy that pointer value rather than allocate another string.
+row starts with id 1 and the string Ada. The initialization of copy makes another row object with its own name array. Assigning 2 to copy.id leaves row.id at 1. The two local objects remain alive through the printf.
 
-**Watch for:** Do not assume that copying a struct containing owning pointers creates independent ownership. You need an explicit clone or transfer policy for those members.
+**The two row objects after changing copy.id**
+
+| Object | id | Beginning of its name array |
+| --- | --- | --- |
+| row | 1 | A, d, a, \0 |
+| copy | 2 | A, d, a, \0 |
+
+**Watch for:** An embedded array is part of the struct. If a struct has a pointer member, a struct assignment copies the address and both pointers can reach the same object. To make an independent copy of dynamically allocated data, copy the bytes into a separate allocation and document who frees it.
 
 **Check:** Does struct assignment automatically duplicate a heap string reached by a pointer member?
 
@@ -54,7 +63,9 @@ No. Pointer members are copied as values; the pointed-to allocation is not dupli
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/1). In main.c, insert copy.name[0] = 'E'; after copy.id = 2;. Choose Run code and compare the two rows. Did editing the copied array also edit row.name?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/1). In main.c, add copy.name[0] = 'E'; after copy.id = 2;. Predict both lines, then choose Run code. Compare the IDs and names in Console and explain which object each assignment changes.
+
+**Extend the example:** Keep the first edit and add row.name[1] = 'l'; after it. Predict both lines and run. Identify which array each assignment reaches.
 
 ### References and help
 
@@ -78,9 +89,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.2 typedef, enums, and tagged unions
 
-An enum gives meaningful names to integer choices. A union stores alternatives in overlapping storage. A tagged union combines them so the program knows which alternative it may interpret.
+An enum names a set of integer choices. A union lets several member types use overlapping storage. A tagged union pairs that storage with a tag field that tells the program which member holds the intended value.
 
-Maintain a rule, called an invariant, connecting the tag to the union member you most recently established. A switch on the tag selects the appropriate interpretation. typedef can give the whole record a concise type name, but it does not create lifetime management. In this example, the text member borrows a string literal whose lifetime covers the program; an owned heap string would need a different cleanup rule.
+Kind names NUMBER and TEXT. `typedef` gives the struct the name Value. It holds a Kind tag and a union named data. NUMBER goes with data.number. TEXT goes with data.text pointing to a valid string. This rule is an invariant because it must hold whenever show reads the two fields. The text literal lives for the whole program.
 
 ### main.c
 
@@ -110,6 +121,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which case of show handles each call after changing the text literal?
+
 Output:
 
 ```text
@@ -117,17 +130,17 @@ number=7
 text=Ada
 ```
 
-The first value establishes the number alternative. Before the second call, both tag and text member are updated. show therefore follows the matching branch each time. The union reuses storage; it is not a record holding both independent payloads simultaneously.
+The first initializer sets the tag to NUMBER and stores 7. show gets a copy of the Value and selects the NUMBER case. The next two assignments prepare a matching TEXT tag and text pointer before the second call. show copies the pointer value when copying the struct. The string literal itself stays in its original storage.
 
-### The tag selects one union interpretation
+### Follow the tag and overlapping payload
 
-Which member is valid for each established tag?
+- Line 17. Initialize the NUMBER alternative. The tag and stored integer agree. (kind = NUMBER, Payload for this tag = number = 7)
+- Line 18. Call show with a copy. The switch selects the NUMBER case and prints the int. (kind = NUMBER, Payload for this tag = number = 7)
+- Line 19. Change kind to TEXT. The tag now expects a text pointer. The corresponding payload is still being prepared. (kind = TEXT, Payload for this tag = Text pointer pending)
+- Line 20. Store the address of Ada in data.text. The payload now agrees with the TEXT tag. (kind = TEXT, Payload for this tag = text points to Ada)
+- Line 21. Call show again. The TEXT case uses the stored pointer to print the string. (kind = TEXT, Payload for this tag = text points to Ada)
 
-Which member is valid for each established tag? Value.kind. NUMBER. data.number = 7. show reads the integer member.; TEXT. data.text points to Ada. show reads the pointer member.. The starter establishes NUMBER/7, prints it, then establishes TEXT/Ada and prints that. These are alternative active interpretations over time, not two simultaneously active union payloads.
-
-The starter establishes NUMBER/7, prints it, then establishes TEXT/Ada and prints that. These are alternative active interpretations over time, not two simultaneously active union payloads. Illustration of the supplied example; edits do not update this picture.
-
-**Watch for:** Reading another union member to guess a different representation is not a portable serialization strategy. Keep the tag and payload consistent instead.
+**Watch for:** Assigning kind changes just the tag. Prepare the matching payload before passing the Value to show. The example’s contract admits the two named kinds. A parser accepting other values needs to reject them before treating data as a payload.
 
 **Check:** Which field tells show whether to read value.data.number or value.data.text?
 
@@ -140,7 +153,9 @@ The tag. The program’s invariant associates each Kind value with an establishe
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/2). In main.c, change value.data.text = "Ada"; to value.data.text = "Grace"; after assigning the TEXT tag. Choose Run code. Which of number= and text= changes, and which tag tells show how to read each value?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/2). In main.c, change value.data.text = "Ada"; to value.data.text = "Grace";. Predict the two Console lines and run. Match each line with its tag.
+
+**Extend the example:** After the second show(value);, add value.kind = NUMBER; value.data.number = 9; show(value);. Predict all three lines and run. Explain why changing both fields matters.
 
 ### References and help
 
@@ -164,17 +179,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.3 Padding, alignment, and sizeof
 
-A struct’s size may include padding between members and at its end. Its layout meets alignment requirements, but a particular arrangement is not a portable file format.
+A struct can contain unused bytes between members or after the last member. These bytes are padding. Alignment constrains where an object may start. The compiler chooses a valid layout for its target.
 
-sizeof reports the storage required for an object of that type, including padding. offsetof from stddef.h reports a member’s byte offset, and _Alignof reports a type’s alignment requirement in C11 and later. Use these for inspection or deliberate low-level interfaces, not to hardcode one machine’s layout into a persistent format. A file format should specify byte order and field widths independently.
-
-### Object layout is not a portable file format
-
-Padding can separate members even when the source lists them together.
-
-One possible layout for a struct containing char tag followed by int value has tag at byte offset 0, padding at offsets 1 through 3, and value at offsets 4 through 7. Its size is eight bytes on this illustrative target. Other implementations can use different int sizes, alignment, and padding.
-
-Illustrative target: 8-bit bytes, a 4-byte int, and 4-byte int alignment. Inspect sizeof and offsetof on the actual target. Boxes are not to scale.
+`sizeof(Row)` counts every byte of the struct, including padding. `offsetof(Row, count)` from stddef.h gives the count member’s byte offset from the start. `_Alignof(int)` gives the alignment requirement of int. Inspect these quantities on the active target before drawing a byte layout. A file format specifies its field widths and byte order separately.
 
 ### main.c
 
@@ -191,6 +198,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** If count moves to the front, must sizeof(Row) also change?
+
 Output:
 
 ```text
@@ -198,9 +207,17 @@ fields fit=1
 count aligned=1
 ```
 
-The checks describe properties instead of assuming a particular number of padding bytes. On the course toolchains, the int member is placed at a suitably aligned offset. You can additionally print sizeof(Row) and offsetof(Row, count) to inspect a concrete platform, while remembering those numeric results are not universal C guarantees.
+The first output field checks that the complete struct has storage for both member sizes. The second checks one alignment property: whether the count offset is a multiple of int alignment. Both print 1. Add a printf to see the measured byte sizes and offsets.
 
-**Watch for:** memcmp over an entire struct can compare padding rather than just logical field values. Likewise, fwrite(&row, sizeof row, 1, file) exposes layout and representation assumptions.
+### Padding in one layout of Row
+
+Padding can separate members even when the source lists them together.
+
+One possible layout gives flag byte offset 0, padding offsets 1 through 3, and count offsets 4 through 7. An entire Row uses eight bytes in this layout. Two consecutive Row elements in an array begin eight bytes apart. Inspect sizeof and offsetof to check the active target.
+
+This illustration uses 8-bit bytes and a 4-byte int with 4-byte alignment.
+
+**Watch for:** Compare member values explicitly for equality. memcmp compares whole bytes, including padding that may differ. Writing a raw struct with fwrite also writes its target-specific representation. The files chapter shows how to encode chosen bytes.
 
 **Check:** Does sizeof(Row) necessarily equal the sum of its field sizes?
 
@@ -213,7 +230,9 @@ No. Padding can make the complete object larger.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/3). In main.c, add printf("size=%zu offset=%zu alignment=%zu\n", sizeof(Row), offsetof(Row, count), _Alignof(int)); before return. Run code, then swap the two field declarations in Row and run again. Which size and position values change on this browser target?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/3). Before return 0; add printf("size=%zu offset=%zu alignment=%zu\n", sizeof(Row), offsetof(Row, count), _Alignof(int));. Run and record all three quantities. Then change the declaration to typedef struct { int count; char flag; } Row; and run again. Compare size and offset. If size stays the same, locate the padding in each layout.
+
+**Extend the example:** Keep the added printf. Compare typedef struct { char flag; int count; char state; } Row; with typedef struct { int count; char flag; char state; } Row;. Predict where each layout can place padding. Run both declarations and check the two measured sizes.
 
 ### References and help
 
@@ -247,7 +266,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A struct can contain a pointer to another object of the same type. This lets objects represent relationships, but each relationship needs a clear ownership and lifetime policy.
 
-A self-referential type uses a pointer because an object cannot contain an infinitely nested instance of itself by value. Here, a two-node chain owns both allocations. During cleanup, save the next pointer before freeing the current node. A pointer borrowed from a node is not usable after that node is released. Later data-structure chapters develop insertion and deletion algorithms on this foundation.
+A Node contains a value and a pointer named next. A pointer fits even while the Node type is being defined. The arrow operator reads or writes a member through a pointer: first->value means (*first).value. The expression `(Node){.value = 1, .next = second}` builds a struct value to assign to the allocated object. A NULL next marks the end of the chain.
 
 ### main.c
 
@@ -273,15 +292,28 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What sum will the starter print, and which node will each cleanup iteration release?
+
 Output:
 
 ```text
 sum=3
 ```
 
-The arrows follow pointers to live Node objects. The cleanup loop remembers the successor while the current node is still alive, frees the current allocation, then advances using the saved pointer. The failure path also releases whichever allocation succeeded, since free(NULL) is permitted.
+first points to the node storing 1. Its next leads to the node storing 2. first->next->value follows that reference and reads 2. To release the nodes, the loop saves the current next pointer while the node is alive, frees the node, then continues at the saved next. If either allocation fails, the early branch calls free for each result. free(NULL) has no effect.
 
-**Watch for:** Reading first->next after free(first) is a use-after-free, even if the old bytes seem unchanged. Save what cleanup needs before ending the object’s lifetime.
+### Follow the two cleanup iterations
+
+- Line 11. Finish the two-node chain. first reaches node 1. Its next reaches node 2, whose next is NULL. (Node reached by first = Node 1, Saved successor = —, Live nodes = 1 and 2)
+- Line 12. Read and print the sum. The two nodes are still live when main reads their values. (Node reached by first = Node 1, Saved successor = —, Live nodes = 1 and 2)
+- Line 14. Save the address of node 2. Read the next member while node 1 exists. (Node reached by first = Node 1, Saved successor = Node 2, Live nodes = 1 and 2)
+- Line 15. Release node 1. The saved pointer still reaches the separate live node 2. (Node reached by first = —, Saved successor = Node 2, Live nodes = 2)
+- Line 16. Advance to node 2. Assign the saved pointer to first for the next iteration. (Node reached by first = Node 2, Saved successor = Node 2, Live nodes = 2)
+- Line 14. Save node 2’s next value. NULL marks the end of the chain. (Node reached by first = Node 2, Saved successor = NULL, Live nodes = 2)
+- Line 15. Release node 2. Both allocations have been released. (Node reached by first = —, Saved successor = NULL, Live nodes = —)
+- Line 16. Assign NULL to first. The loop test will stop before another member access. (Node reached by first = NULL, Saved successor = NULL, Live nodes = —)
+
+**Watch for:** Reads from a node after free have undefined behavior. Save the successor while the node is live. Copying a Node by value copies the next pointer and gives another way to reach the same successor.
 
 **Check:** When must the loop read the next pointer?
 
@@ -294,7 +326,9 @@ Before freeing the current node. Accessing a member requires the current node to
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/4). In main.c, change the second node’s .value from 2 to 20. Choose Run code and read sum=. Which dereference follows first->next, and where does the cleanup loop free that allocation?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/4). In main.c, set .value = 20 in the second node initializer. Predict sum=, then run and check Console. Follow first->next->value to the changed field, then trace the two cleanup iterations.
+
+**Extend the example:** Restore the starter. Set the second allocation’s initializer to NULL. Inside the early failure branch, add puts("allocation failed"); before the calls to free. Change that branch to return 0 after cleanup so you can inspect the message. Run and identify which pointer still needs to be released.
 
 ### References and help
 
@@ -318,9 +352,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.5 An in-memory record collection
 
-A collection interface should make lookup success, failure, and mutation explicit. Returning a borrowed pointer can be convenient while the collection remains in place and alive.
+Find a row by ID and update its score when the row exists. The helper returns a borrowed pointer into the existing collection.
 
-The helper searches only the supplied count of initialized rows and returns either a row address or NULL. Its caller checks the result before modifying a field. The embedded name storage remains owned by each row. If the table were dynamically resized, a previously returned row pointer could become invalid; a larger interface must document that invalidation rule.
+`find` checks count initialized rows in order. It returns the address of the first match, or NULL if every ID differs. The caller checks the result before assigning through it. The returned pointer is valid while that row remains alive at that location. Resizing the underlying array can end the old storage’s lifetime. Moving rows within it can change which logical row occupies a location.
 
 ### main.c
 
@@ -345,13 +379,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What score will Grace keep if the lookup requests an absent ID?
+
 Output:
 
 ```text
 Grace 99
 ```
 
-The returned address reaches the second element. Updating found->score therefore updates rows[1]. The pointer is borrowed, so the caller does not free it. With an unknown ID, find returns NULL and the conditional prevents a dereference.
+ID 2 belongs to Grace at index 1. find returns that row’s address. The assignment through found changes the score at rows[1] to 99. The returned pointer borrows the existing array member, so responsibility for storage stays with the caller. With a missing ID, the conditional skips the write.
 
 ### A returned pointer reaches an existing row
 
@@ -361,7 +397,7 @@ Which row changes when the caller writes found->score = 99? Row index; Before fi
 
 This starter has an exact two-element Row array. find returns a pointer into that array or NULL; the caller checks before dereferencing. It does not allocate a new row. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** Passing capacity instead of initialized count could expose uninitialized rows. Also, a successful lookup does not justify keeping its pointer past the collection’s lifetime or a relocation.
+**Watch for:** Give the helper a count within the number of initialized rows in the array. Keep its borrowed result only while the row locations are stable. State which operations can move or release rows.
 
 **Check:** When find returns a pointer into the caller’s automatic rows array, should the caller free that pointer?
 
@@ -374,7 +410,9 @@ No. It designates an element inside an existing array, not an independently owne
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/5). In main.c, change find(rows, 2, 2) to find(rows, 2, 3). Choose Run code and read Grace’s score. Why is the original score still present when find returns NULL?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/structured-data/5). In main.c, change find(rows, 2, 2) to find(rows, 2, 3). Predict the name and score that Console will show. Run and use the return value of find to explain whether the write runs.
+
+**Extend the example:** Add printf("found=%d\n", found != NULL); before the final printf. Compare find(rows, 2, 2), find(rows, 2, 1), and find(rows, 0, 2). Predict both fields and explain why the zero-count call checks no row.
 
 ### References and help
 
@@ -397,6 +435,18 @@ make example EXAMPLE=structured-data-5 RUN_ONLY=1
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
+
+Use the readings to update a bounded name in a record. Check that an absent ID or invalid name leaves the collection intact.
+
+### Your first database row
+
+Edit `native/exercises/rows.c`, then run:
+
+```sh
+make exercise EXERCISE=rows
+```
+
+### Update a record collection
 
 Edit `native/exercises/records.c`, then run:
 
