@@ -95,7 +95,7 @@ Yes. A compatible struct assignment copies its array members as part of the stru
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/tables/1). Change source.name[0] from X to E. Predict count, stored and source, then run. Explain why only the source field changes.
 
-**Extend the example:** After the name edit, add source.id = 9; source.score = 0; and print the stored ID and score with printf("stored_id=%" PRIu32 " stored_score=%" PRIu32 "\n", t.rows[0].id, t.rows[0].score);. Verify both stored numeric fields.
+**Extend the example:** After the name edit, add source.id = 9; source.score = 0; and print the stored ID and score with printf("stored_id=%" PRIu32 " stored_score=%" PRIu32 "\n", t.rows[0].id, t.rows[0].score); immediately before return 0. Expect the previous source=Eda output and stored_id=7 stored_score=95.
 
 ### References and help
 
@@ -487,7 +487,7 @@ No. Shifting changes the position-to-row mapping.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/tables/4). Change only the first checked delete_row(&t, 1) to delete_row(&t, 2). Predict the displayed record, missing and final count. Explain why the second deletion now succeeds.
 
-**Extend the example:** Try a missing update before the valid one, compare all current fields with a saved logical copy, then restore and test deleting the only remaining row.
+**Extend the example:** Restore the starter. Immediately before the checked update of ID 2, add Status missing=update_score(&t,9,0); then printf("missing_update=%d\n",missing==MISSING); and display(&t);. Compare the printed rows with the initial logical table: ID 1 Ada score 90, ID 2 Grace score 80, count 2. Expect missing_update=1 and both original rows, followed by the usual updated Grace and missing=1 count=1. Restore again. After the final printf, add Status last=delete_row(&t,2); and printf("last_ok=%d count=%zu\n",last==OK,t.count);. Expect last_ok=1 count=0.
 
 ### References and help
 
@@ -651,7 +651,7 @@ Public results and logical state against a reference. An independent model can d
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/tables/5). Change only update_score(&t, 2, 88) to use 95. Run and observe the named failed state check. Restore the starter, then create a separate expected record for score 95 if intentionally changing the contract.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/tables/5). Change only update_score(&t, 2, 88) to use 95. Run and observe the named failed state check. Restore the starter. To test a separate score-95 scenario, change the actual update from 88 to 95 again, change before.rows[1].score = 88 to 95, and change the final t.rows[i].score != 88 comparison to 95. Predict the successful output and explain why the actual operation and both independently expected comparisons must agree.
 
 **Extend the example:** Add unit cases for update and delete of missing IDs and for removing the final row. Compare the complete table before and after each rejected call.
 
