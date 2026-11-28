@@ -4141,7 +4141,11 @@ function learningFigure(model, id, cls='concept-diagram') {
   window.addEventListener?.('c-foundry:program-run',event=>{
     const host=memoryHost(),run=event.detail;if(!host||run.lessonId!=='example-arrays-strings-3')return;
     const starter=window.authoredLessons.content['arrays-strings'].topics['3'].code;
-    if(run.code!==starter){const source='This fixed 32-byte model does not inspect your edited C program. Its reads may differ.';host._memory??={input:diagrams['fgets-buffer'].data.input,step:14};host._memory.source=source;host.querySelector('.memory-source').textContent=source;return;}
+    if(run.code!==starter){
+      const state=host._memory||{input:diagrams['fgets-buffer'].data.input,step:14};
+      updateMemory(host,state.input,state.step,'This fixed 32-byte model does not inspect your edited C program. Its reads may differ.');
+      return;
+    }
     host._customInput=run.input;updateMemory(host,run.input,fgetsModel(run.input).total,'Input from the last completed run. Memory is illustrated, not inspected.');const select=host.querySelector('#memory-example');select.querySelector('[value="custom"]').hidden=false;select.value='custom';select.dataset.current='custom';
   });
   function render(chapter,topic,placement){

@@ -38,7 +38,7 @@ The [Chapter 4 ledger](chapter-04.json) covers 407 items across the overview, fi
 
 ## Chapter 5 · Arrays and strings
 
-The [Chapter 5 ledger](chapter-05.json) covers 620 items across the overview, five readings and text-counting practice. It includes the array and word-count traces, the rendered fgets controls and feedback, and the byte and terminator contracts. The browser walkthrough compares the original and edited programs and checks exact-fit, truncated and empty reads. [Chapter 5 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242763139)
+The [Chapter 5 ledger](chapter-05.json) covers 628 items across the overview, five readings and text-counting practice. It includes the array and word-count traces, the rendered fgets controls, the edited-run text alternative and the byte and terminator contracts. The browser walkthrough compares the original and edited programs and checks exact-fit, truncated and empty reads. [Chapter 5 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242763139)
 
 ## Chapter 6 · Pointers and memory
 

@@ -203,8 +203,9 @@ function collect(chapterId, revision, overrides = {}) {
         }));
         dispatchRun(lesson.code);
         snapshot('completedRun');
-        dispatchRun(lesson.code + '\\n');
+        dispatchRun(lesson.code.replace('line[32]', 'line[8]'));
         read('editedRun.source', model.querySelector('.memory-source'));
+        read('editedRun.description', model.querySelector('.concept-text p'));
       }
       const tables = rendered.querySelectorAll('.lesson-table');
       const expectedTable = lesson.exampleTable;
