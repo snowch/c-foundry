@@ -740,15 +740,19 @@ async function verifyChapter(browser, url, chapter, cases) {
       await editor.fill(edited(await editor.inputValue(), variant.edits));
       await run(variant.output);
       await page.goto(url + '#/' + chapter);
-      const slider = page.locator('#complexity-size');
+      const slider = page.getByRole('slider', { name: 'List size', exact: true });
       await slider.focus();
       await page.keyboard.press('Home');
+      assert.equal(await slider.getAttribute('aria-valuetext'), '2 elements');
       await page.keyboard.press('ArrowRight');
       await page.keyboard.press('ArrowRight');
+      assert.equal(await slider.getAttribute('aria-valuetext'), '8 elements');
       const comparison = page.locator('#search-comparison tbody td');
       assert.deepEqual(await comparison.allTextContents(), ['8', '8', '4', '16 (doubled)', '16', '5']);
       await page.keyboard.press('ArrowRight');
       assert.deepEqual(await comparison.allTextContents(), ['16', '16', '5', '32 (doubled)', '32', '6']);
+      await page.keyboard.press('End');
+      assert.equal(await slider.getAttribute('aria-valuetext'), await page.evaluate(() => (1024).toLocaleString() + ' elements'));
       assert.match(await page.locator('#complexity-view').textContent(), /look for the final value/);
     }
     for (const id of cases.practices) {

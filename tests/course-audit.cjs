@@ -346,9 +346,12 @@ function collect(chapterId, revision, overrides = {}) {
         add(route, page, 'explorer.' + item.localName + '.' + index, item.textContent.trim());
       }
       const slider = view.querySelector('#complexity-size');
-      for (const power of [3, 4, 5]) {
+      const step = Number(slider.step) || 1;
+      for (let power = Number(slider.min); power <= Number(slider.max); power += step) {
         slider.value = String(power);
         slider.dispatchEvent(new window.Event('input'));
+        add(route, 'dist/visuals.js', 'explorer.' + power + '.aria-valuetext',
+          slider.getAttribute('aria-valuetext'), 'literal');
         const data = [...view.querySelectorAll('#complexity-n,#search-comparison th,#search-comparison td,#doubling-note')];
         for (const [index, item] of data.entries()) {
           add(route, 'dist/visuals.js', 'explorer.' + power + '.' + index, item.textContent.trim(), 'literal');
@@ -549,8 +552,14 @@ if (mode === '--diff') {
     projectChapter, projectAudit), /tools\/project\.py exit\.line/);
   const explorer = 'dist/visuals.js';
   const explorerAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-11.json', 'utf8'));
-  const changedExplorer = mutate(fs.readFileSync(explorer, 'utf8'), 'binary adds', 'unreviewed binary label');
-  assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedExplorer }),
-    'big-o', explorerAudit), /dist\/visuals\.js explorer/);
+  const explorerSource = fs.readFileSync(explorer, 'utf8');
+  const changedEndpoint = mutate(explorerSource, 'binary adds ${doubledBinary-binary}.',
+    'binary adds ${doubledBinary-binary}.${n === 1024 ? " Unreviewed endpoint feedback." : ""}');
+  assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedEndpoint }),
+    'big-o', explorerAudit), /dist\/visuals\.js explorer\.10\./);
+  const changedValue = mutate(explorerSource, "slider.setAttribute('aria-valuetext',valueText);",
+    "slider.setAttribute('aria-valuetext',n === 2 ? 'Unreviewed value' : valueText);");
+  assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedValue }),
+    'big-o', explorerAudit), /dist\/visuals\.js explorer\.1\.aria-valuetext/);
   console.log('PASS chapter audit mutation checks');
 }
