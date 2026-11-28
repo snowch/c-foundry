@@ -18,9 +18,9 @@ const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
 const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
 
-// Scan C comments outside quoted strings and character literals. Translation-phase
-// line splices are removed while retaining their original source line numbers.
-function cComments(source) {
+// Keep original line numbers when removing C line splices. Match comments and
+// direct Console output strings only while scanning C code.
+function scanC(source) {
   let text = '', line = 1;
   const locations = [];
   for (let i = 0; i < source.length; i++) {
@@ -30,7 +30,8 @@ function cComments(source) {
     text += source[i];
     if (source[i] === '\n') line++;
   }
-  const comments = [];
+  const comments = [], output = [];
+  const printCall = /^(?:(?:puts|printf)\s*\(\s*|fprintf\s*\(\s*(?:stdout|stderr)\s*,\s*)"((?:[^"\\]|\\.)*)"/;
   for (let i = 0; i < text.length;) {
     const start = i;
     if (text[i] === '"' || text[i] === "'") {
@@ -47,9 +48,16 @@ function cComments(source) {
       const end = text.indexOf('*/', i + 2);
       i = end < 0 ? text.length : end + 2;
       comments.push({ line: locations[start], text: text.slice(start + 2, end < 0 ? i : end).trim() });
-    } else i++;
+    } else {
+      const call = (text[i] === 'p' || text[i] === 'f') && !/[A-Za-z0-9_]/.test(text[i - 1] || '') &&
+        printCall.exec(text.slice(i));
+      if (call) {
+        output.push({ line: locations[start], text: call[1] });
+        i += call[0].length;
+      } else i++;
+    }
   }
-  return comments;
+  return { comments, output };
 }
 
 function collect(chapterId, revision, overrides = {}) {
@@ -95,12 +103,17 @@ function collect(chapterId, revision, overrides = {}) {
         const field = prefix + name;
         if (typeof value === 'string' && (name === 'code' || name === 'solution' ||
             (field.includes('files.') && /\.(?:c|h)$/.test(name)))) {
-          const seen = new Map();
-          for (const comment of cComments(value)) {
-            const ordinal = (seen.get(comment.line) || 0) + 1;
-            seen.set(comment.line, ordinal);
-            add(route, source, field + '.line' + comment.line + (ordinal > 1 ? '.' + ordinal : ''),
-              comment.text, 'comment');
+          const { comments, output } = scanC(value);
+          for (const [kind, fieldPart, items] of [
+            ['comment', '.line', comments],
+            ['literal', '.output.line', chapter.number >= 8 ? output : []]
+          ]) {
+            const seen = new Map();
+            for (const item of items) {
+              const ordinal = (seen.get(item.line) || 0) + 1;
+              seen.set(item.line, ordinal);
+              add(route, source, field + fieldPart + item.line + (ordinal > 1 ? '.' + ordinal : ''), item.text, kind);
+            }
           }
         } else if (typeof value === 'object' && value) {
           collectFields(route, source, value, field + '.');
@@ -452,8 +465,10 @@ if (mode === '--diff') {
       'dist/part1.js': mutate(part, 'printf(\\"Hello, C!\\\\n\\");', 'printf(\\"Hello, C!\\\\n\\");' + encoded)
     }), /Unreviewed authored fields|topics\.1\.code\.line/);
   }
-  assert.deepEqual(cComments('printf("/* not a comment */ // literal"); char q = \'\\\'\'; // actual\n/* block\ncomment */')
-    .map(item => item.text), ['actual', 'block\ncomment']);
+  assert.deepEqual(scanC('printf("/* not a comment */ // literal"); char q = \'\\\'\'; // actual\n/* block\ncomment */')
+    .comments.map(item => item.text), ['actual', 'block\ncomment']);
+  assert.deepEqual(scanC('/* puts("not printed"); */\nprintf("prefix %d", value); fprintf(stderr, "failure");')
+    .output.map(item => item.text), ['prefix %d', 'failure']);
   const values = 'values';
   for (const [part, from, to] of [
     ['caption', '<caption>', '<caption>Unreviewed caption. '],
@@ -462,6 +477,18 @@ if (mode === '--diff') {
   ]) {
     const override = { 'dist/readings.js': mutate(readings, from, to) };
     assert.throws(() => collect(values, undefined, override), new RegExp('exampleTable ' + part));
+  }
+  const recordsChapter = 'structured-data';
+  const recordsAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-08.json', 'utf8'));
+  const recordsSource = fs.readFileSync('dist/lessons.js', 'utf8');
+  for (const message of ['unexpected row change', 'invalid update status', 'name is missing its terminator']) {
+    const entries = [['code', recordsSource.indexOf(message)], ['solution', recordsSource.lastIndexOf(message)]];
+    assert.ok(entries[0][1] >= 0 && entries[1][1] > entries[0][1], 'Missing record scaffold or reference message');
+    for (const [field, index] of entries) {
+      const changed = recordsSource.slice(0, index) + 'Unreviewed message' + recordsSource.slice(index + message.length);
+      const inventory = collect(recordsChapter, undefined, { 'dist/lessons.js': changed });
+      assert.throws(() => reconcile(inventory, recordsChapter, recordsAudit), new RegExp('records\\.' + field + '\\.output'));
+    }
   }
   console.log('PASS chapter audit mutation checks');
 }
