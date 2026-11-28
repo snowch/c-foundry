@@ -1,53 +1,41 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { V = 4, INF = 10000 };
-void bfs(const int edges[V][V], int start) {
-  bool seen[V] = {0};
-  int queue[V];
-  size_t head = 0, count = 0;
-  seen[start] = true;
-  queue[count++] = start;
-  while (head < count) {
-    int u = queue[head++];
-    printf("%d ", u);
+enum { V = 4, INF = 10000, MAX_WEIGHT = 1000 };
+typedef struct { bool present; int weight; } Edge;
+
+bool valid(const Edge edges[V][V], int start) {
+  if (start < 0 || start >= V) return false;
+  for (int u = 0; u < V; ++u)
     for (int v = 0; v < V; ++v)
-      if (edges[u][v] && !seen[v]) {
-        seen[v] = true;
-        queue[count++] = v;
-      }
+      if (edges[u][v].present &&
+          (edges[u][v].weight < 0 || edges[u][v].weight > MAX_WEIGHT)) return false;
+  return true;
+}
+
+void print_distances(const int *dist) {
+  printf("distances=");
+  for (int i = 0; i < V; ++i) {
+    if (i) printf(",");
+    if (dist[i] == INF) printf("unreachable");
+    else printf("%d", dist[i]);
   }
   puts("");
 }
-void dfs(const int edges[V][V], int u, bool *seen) {
-  seen[u] = true;
-  for (int v = 0; v < V; ++v)
-    if (edges[u][v] && !seen[v])
-      dfs(edges, v, seen);
-}
-void distances(const int edges[V][V], int start, int *dist) {
-  bool done[V] = {0};
-  for (int i = 0; i < V; ++i)
-    dist[i] = INF;
-  dist[start] = 0;
-  for (int step = 0; step < V; ++step) {
-    int u = -1;
-    for (int i = 0; i < V; ++i)
-      if (!done[i] && (u < 0 || dist[i] < dist[u]))
-        u = i;
-    if (u < 0 || dist[u] == INF)
-      break;
-    done[u] = true;
+
+typedef struct { int to, weight; } Arc;
+typedef struct { size_t offset[V + 1]; Arc arcs[V * V]; } Graph;
+
+void build_graph(const Edge edges[V][V], Graph *g) {
+  size_t n = 0;
+  for (int u = 0; u < V; ++u) {
+    g->offset[u] = n;
     for (int v = 0; v < V; ++v)
-      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])
-        dist[v] = dist[u] + edges[u][v];
+      if (edges[u][v].present) g->arcs[n++] = (Arc){v, edges[u][v].weight};
   }
+  g->offset[V] = n;
 }
+
 typedef struct {
   int vertex, distance;
 } Pending;
@@ -84,28 +72,69 @@ Pending take(MinQueue *q) {
   return result;
 }
 
-int main(void) {
-  const int edges[V][V] = {
-      {0, 1, 5, 0}, {0, 0, 2, 7}, {0, 0, 0, 1}, {0, 0, 0, 0}};
-  int dist[V] = {0, INF, INF, INF}, parent[V] = {-1, -1, -1, -1};
+typedef struct { size_t processed, stale, inspections; } Work;
+
+bool routes(const Edge edges[V][V], int start, int *dist,
+            int *parent, Work *work) {
+  if (!valid(edges, start)) return false;
+  Graph g;
+  build_graph(edges, &g);
+  *work = (Work){0};
+  for (int i = 0; i < V; ++i) { dist[i] = INF; parent[i] = -1; }
+  dist[start] = 0;
   MinQueue q = {0};
-  if (!offer(&q, (Pending){0, 0}))
-    return 1;
+  if (!offer(&q, (Pending){start, 0})) return false;
   while (q.n) {
     Pending x = take(&q);
-    if (x.distance != dist[x.vertex])
-      continue;
-    for (int v = 0; v < V; ++v)
-      if (edges[x.vertex][v] > 0 && x.distance + edges[x.vertex][v] < dist[v]) {
-        dist[v] = x.distance + edges[x.vertex][v];
+    if (x.distance != dist[x.vertex]) { ++work->stale; continue; }
+    ++work->processed;
+    for (size_t i = g.offset[x.vertex]; i < g.offset[x.vertex + 1]; ++i) {
+      ++work->inspections;
+      Arc edge = g.arcs[i];
+      int v = edge.to;
+      if (x.distance > INF - 1 - edge.weight) return false;
+      int candidate = x.distance + edge.weight;
+      if (candidate < dist[v]) {
+        dist[v] = candidate;
         parent[v] = x.vertex;
-        if (!offer(&q, (Pending){v, dist[v]}))
-          return 1;
+        if (!offer(&q, (Pending){v, candidate})) return false;
       }
+    }
   }
-  printf("cost=%d reverse_path=3", dist[3]);
-  for (int v = parent[3]; v >= 0; v = parent[v])
-    printf(",%d", v);
+  return true;
+}
+
+bool print_route(const int *dist, const int *parent, int start, int target) {
+  if (start < 0 || start >= V || target < 0 || target >= V) return false;
+  if (dist[target] == INF) { puts("unreachable"); return true; }
+  int path[V], v = target;
+  size_t n = 0;
+  while (n < V && v >= 0 && v < V) {
+    path[n++] = v;
+    if (v == start) break;
+    v = parent[v];
+  }
+  if (!n || path[n - 1] != start) return false;
+  printf("cost=%d reverse_path=", dist[target]);
+  for (size_t i = 0; i < n; ++i) printf("%s%d", i ? "," : "", path[i]);
   puts("");
+  return true;
+}
+
+int main(void) {
+  const Edge edges[V][V] = {
+    {{0},{true,1},{true,5},{0}},
+    {{0},{0},{true,2},{true,7}},
+    {{0},{0},{0},{true,1}},
+    {{0},{0},{0},{0}}
+  };
+
+  int start = 0, target = 3, dist[V], parent[V];
+  Work work;
+  if (target < 0 || target >= V || !routes(edges, start, dist, parent, &work)) { puts("rejected"); return 0; }
+  print_distances(dist);
+  if (!print_route(dist, parent, start, target)) { puts("invalid path"); return 0; }
+  printf("processed=%zu stale=%zu inspections=%zu\n",
+         work.processed, work.stale, work.inspections);
   return 0;
 }

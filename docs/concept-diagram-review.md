@@ -412,12 +412,12 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [19.4 Rotations and a balanced-tree implementation](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/4) | Add | How does inserting 2 rebalance the keys 3, 1, 2? |
 | [19.5 Binary heaps and priority queues](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/5) | Source steps or table | Follow the actual heap operations and the scheduler’s priority/sequence rule. |
 | [19.6 A task scheduler](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/6) | Source steps or table | Follow the actual heap operations and the scheduler’s priority/sequence rule. |
-| [20.1 Adjacency matrices and adjacency lists](https://snowch.github.io/c-foundry/#/chapter/graphs/1) | Retain | Traversal tracks visited vertices so shared destinations are handled deliberately. |
-| [20.2 Breadth-first and depth-first search](https://snowch.github.io/c-foundry/#/chapter/graphs/2) | Retain | Traversal tracks visited vertices so shared destinations are handled deliberately. |
+| [20.1 Adjacency matrices and adjacency lists](https://snowch.github.io/c-foundry/#/chapter/graphs/1) | Replace with source steps or table | Use the exact graph and actual neighbor or queue state for this lesson. |
+| [20.2 Breadth-first and depth-first search](https://snowch.github.io/c-foundry/#/chapter/graphs/2) | Replace with source steps or table | Use the exact graph and actual neighbor or queue state for this lesson. |
 | [20.3 Connected components and cycle detection](https://snowch.github.io/c-foundry/#/chapter/graphs/3) | Keep text/output | The graph topology already appears in this chapter; the component/cycle result and visited checks are the new evidence. |
-| [20.4 Topological sorting](https://snowch.github.io/c-foundry/#/chapter/graphs/4) | Retain | Traversal tracks visited vertices so shared destinations are handled deliberately. |
+| [20.4 Topological sorting](https://snowch.github.io/c-foundry/#/chapter/graphs/4) | Replace with source steps or table | Use the exact graph and actual neighbor or queue state for this lesson. |
 | [20.5 Dijkstra’s shortest-path algorithm](https://snowch.github.io/c-foundry/#/chapter/graphs/5) | Add | Why are the final distances to vertices 2 and 3 smaller than the first candidates? |
-| [20.6 Route finding with a priority queue](https://snowch.github.io/c-foundry/#/chapter/graphs/6) | Source steps or table | Follow the actual heap operations and the scheduler’s priority/sequence rule. |
+| [20.6 Route finding with a priority queue](https://snowch.github.io/c-foundry/#/chapter/graphs/6) | Source steps | Follow the pending distances, parent updates and stale candidates. |
 
 ### Part 5: Build TinyDB
 

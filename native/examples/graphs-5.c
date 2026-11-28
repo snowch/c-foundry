@@ -1,59 +1,60 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { V = 4, INF = 10000 };
-void bfs(const int edges[V][V], int start) {
-  bool seen[V] = {0};
-  int queue[V];
-  size_t head = 0, count = 0;
-  seen[start] = true;
-  queue[count++] = start;
-  while (head < count) {
-    int u = queue[head++];
-    printf("%d ", u);
+enum { V = 4, INF = 10000, MAX_WEIGHT = 1000 };
+typedef struct { bool present; int weight; } Edge;
+
+bool valid(const Edge edges[V][V], int start) {
+  if (start < 0 || start >= V) return false;
+  for (int u = 0; u < V; ++u)
     for (int v = 0; v < V; ++v)
-      if (edges[u][v] && !seen[v]) {
-        seen[v] = true;
-        queue[count++] = v;
-      }
+      if (edges[u][v].present &&
+          (edges[u][v].weight < 0 || edges[u][v].weight > MAX_WEIGHT)) return false;
+  return true;
+}
+
+void print_distances(const int *dist) {
+  printf("distances=");
+  for (int i = 0; i < V; ++i) {
+    if (i) printf(",");
+    if (dist[i] == INF) printf("unreachable");
+    else printf("%d", dist[i]);
   }
   puts("");
 }
-void dfs(const int edges[V][V], int u, bool *seen) {
-  seen[u] = true;
-  for (int v = 0; v < V; ++v)
-    if (edges[u][v] && !seen[v])
-      dfs(edges, v, seen);
-}
-void distances(const int edges[V][V], int start, int *dist) {
+
+bool distances(const Edge edges[V][V], int start, int *dist) {
+  if (!valid(edges, start)) return false;
   bool done[V] = {0};
-  for (int i = 0; i < V; ++i)
-    dist[i] = INF;
+  for (int i = 0; i < V; ++i) dist[i] = INF;
   dist[start] = 0;
   for (int step = 0; step < V; ++step) {
     int u = -1;
     for (int i = 0; i < V; ++i)
-      if (!done[i] && (u < 0 || dist[i] < dist[u]))
-        u = i;
-    if (u < 0 || dist[u] == INF)
-      break;
+      if (!done[i] && dist[i] != INF && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0) break;
     done[u] = true;
-    for (int v = 0; v < V; ++v)
-      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])
-        dist[v] = dist[u] + edges[u][v];
+    for (int v = 0; v < V; ++v) {
+      if (!edges[u][v].present) continue;
+      int weight = edges[u][v].weight;
+      if (dist[u] > INF - 1 - weight) return false;
+      int candidate = dist[u] + weight;
+      if (candidate < dist[v]) dist[v] = candidate;
+    }
   }
+  return true;
 }
 
 int main(void) {
-  const int edges[V][V] = {
-      {0, 1, 5, 0}, {0, 0, 2, 7}, {0, 0, 0, 1}, {0, 0, 0, 0}};
+  const Edge edges[V][V] = {
+    {{0},{true,1},{true,5},{0}},
+    {{0},{0},{true,2},{true,7}},
+    {{0},{0},{0},{true,1}},
+    {{0},{0},{0},{0}}
+  };
+
   int dist[V];
-  distances(edges, 0, dist);
-  printf("distances=%d,%d,%d,%d\n", dist[0], dist[1], dist[2], dist[3]);
+  if (!distances(edges, 0, dist)) { puts("rejected"); return 0; }
+  print_distances(dist);
   return 0;
 }

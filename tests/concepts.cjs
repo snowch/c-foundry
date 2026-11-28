@@ -26,14 +26,14 @@ for(const [id,diagram] of Object.entries(w.conceptDiagrams.diagrams)){
   if(diagram.placement==='after-example'){assert.equal(reading.querySelector('.worked-example').contains(placed),true);assert.ok(reading.querySelector('.example-walkthrough').compareDocumentPosition(placed)&w.Node.DOCUMENT_POSITION_FOLLOWING);}else assert.ok(placed.compareDocumentPosition(reading.querySelector('.worked-example'))&w.Node.DOCUMENT_POSITION_FOLLOWING);
  }
 }
-assert.equal(placements,113);assert.equal(parts.size,9);
+assert.equal(placements,109);assert.equal(parts.size,9);
 for(const input of ['','Ada\n','ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789\n','A\nB\n','é'.repeat(18),'a\0b\n']){
  const bytes=Buffer.from(input),newline=bytes.indexOf(10),count=Math.min(31,newline<0?bytes.length:newline+1),m=w.conceptDiagrams.fgetsModel(input);assert.deepEqual(Array.from(m.copied),Array.from(bytes.subarray(0,count)));assert.deepEqual(Array.from(m.remaining),Array.from(bytes.subarray(count)));assert.equal(m.total,count?count+1:0);
 }
 const flags=w.conceptDiagrams.diagrams['flag-bits'].data.rows.map(row=>parseInt(row.bits.join(''),2));assert.equal(flags[0],36);assert.equal(flags[1],flags[0]&~(1<<2));assert.equal(flags[1]&(1<<5),1<<5);
 const record=Buffer.from(w.conceptDiagrams.diagrams['record-fields'].data.bytes.map(byte=>parseInt(byte,16))),recordSource=w.authoredLessons.content['files-bytes'].topics['6'].code.match(/Record original = \{(\d+), (\d+)\}/);assert.equal(record.length,10);assert.equal(record.readUInt32LE(4),Number(recordSource[1]));assert.equal(record.readUInt16LE(8),Number(recordSource[2]));
-const edges=JSON.parse(w.authoredLessons.content.graphs.topics['5'].code.match(/const int edges\[V\]\[V\] = (\{[\s\S]*?\});/)[1].replaceAll('{','[').replaceAll('}',']'));
-for(const destination of w.conceptDiagrams.diagrams['dijkstra-relaxation'].data)for(const path of destination.paths){assert.equal(path.cost,path.weights.reduce((a,b)=>a+b,0));assert.equal(path.vertices.at(-1),destination.vertex);path.weights.forEach((weight,i)=>assert.equal(weight,edges[path.vertices[i]][path.vertices[i+1]]));}
+const edges=JSON.parse(w.authoredLessons.content.graphs.topics['5'].code.match(/const Edge edges\[V\]\[V\] = (\{[\s\S]*?\});/)[1].replaceAll('{','[').replaceAll('}',']'));
+for(const destination of w.conceptDiagrams.diagrams['dijkstra-relaxation'].data)for(const path of destination.paths){assert.equal(path.cost,path.weights.reduce((a,b)=>a+b,0));assert.equal(path.vertices.at(-1),destination.vertex);path.weights.forEach((weight,i)=>{const edge=edges[path.vertices[i]][path.vertices[i+1]];assert.equal(edge[0],true);assert.equal(weight,edge[1]);});}
 const review=fs.readFileSync('docs/concept-diagram-review.md','utf8');for(const route of knownRoutes)assert.ok(review.includes('https://snowch.github.io/c-foundry/#/chapter/'+route+')'),'Missing review decision: '+route);
 for(const lesson of w.LESSONS.filter(l=>!l.isExample))assert.ok(review.includes('`'+lesson.id+'` — '+lesson.title),'Missing practice review: '+lesson.id);
 // The string pictures must show one C escape, not a double-backslash spelling.
@@ -41,4 +41,4 @@ for(const [id,index] of [['string',3],['builder',5]])assert.equal(w.conceptDiagr
 // Check comparison counts against the same specified search problem independently.
 function binaryCount(n){let lo=0,hi=n-1,count=0;while(lo<=hi){count++;const mid=lo+Math.floor((hi-lo)/2);if(mid===n-1)return count;lo=mid+1;}}
 for(const row of w.conceptDiagrams.diagrams.growth.data.rows){const n=parseInt(row[0]);assert.equal(parseInt(row[1]),n);assert.equal(parseInt(row[2]),binaryCount(n));}
-console.log('PASS original diagrams across all nine parts, 113 valid placements, accessible text, local assets, model counts, native reading parity and preserved editor/completion state');dom.window.close();
+console.log('PASS original diagrams across all nine parts, 109 valid placements, accessible text, local assets, model counts, native reading parity and preserved editor/completion state');dom.window.close();

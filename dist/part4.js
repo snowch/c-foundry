@@ -1651,19 +1651,19 @@ window.PART_FOUR = {
     }
   },
   "graphs": {
-    "intro": "Choose a graph representation, track discovery state, and match the route algorithm to the edge-weight contract.",
+    "intro": "Represent objects as vertices and relationships as edges. Choose a representation, explore reachable vertices, find components and ordering constraints, then compute shortest paths under an explicit weight contract.",
     "outcomes": [
       "Traverse without enqueuing the same vertex repeatedly.",
-      "Detect components, cycles, and ordering constraints.",
-      "Apply Dijkstra only to nonnegative weights."
+      "Find undirected components and cycles, then produce or reject a topological ordering of a directed graph.",
+      "Apply Dijkstra to bounded nonnegative edge weights, distinguishing absent edges and unreachable vertices."
     ],
     "topics": {
       "1": {
-        "intro": "A graph representation determines which operations are cheap and how much memory is reserved.",
-        "explanation": "Let V count vertices (nodes) and E count edges (connections). A V×V adjacency matrix reserves Θ(V²) entries and tests one edge in O(1). An adjacency list uses Θ(V+E) storage and scans actual neighbors. This matrix fixture uses zero for absent edges, so it cannot represent a zero-weight edge; a more general format needs a separate presence flag or sentinel.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { V = 4, INF = 10000 };\nvoid bfs(const int edges[V][V], int start) {\n  bool seen[V] = {0};\n  int queue[V];\n  size_t head = 0, count = 0;\n  seen[start] = true;\n  queue[count++] = start;\n  while (head < count) {\n    int u = queue[head++];\n    printf(\"%d \", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && !seen[v]) {\n        seen[v] = true;\n        queue[count++] = v;\n      }\n  }\n  puts(\"\");\n}\nvoid dfs(const int edges[V][V], int u, bool *seen) {\n  seen[u] = true;\n  for (int v = 0; v < V; ++v)\n    if (edges[u][v] && !seen[v])\n      dfs(edges, v, seen);\n}\nvoid distances(const int edges[V][V], int start, int *dist) {\n  bool done[V] = {0};\n  for (int i = 0; i < V; ++i)\n    dist[i] = INF;\n  dist[start] = 0;\n  for (int step = 0; step < V; ++step) {\n    int u = -1;\n    for (int i = 0; i < V; ++i)\n      if (!done[i] && (u < 0 || dist[i] < dist[u]))\n        u = i;\n    if (u < 0 || dist[u] == INF)\n      break;\n    done[u] = true;\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])\n        dist[v] = dist[u] + edges[u][v];\n  }\n}\n\nint main(void) {\n  const int edges[V][V] = {\n      {0, 1, 1, 0}, {1, 0, 0, 0}, {1, 0, 0, 1}, {0, 0, 1, 0}};\n  size_t directed_entries = 0;\n  for (int u = 0; u < V; ++u)\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v])\n        ++directed_entries;\n  printf(\"vertices=%d undirected_edges=%zu matrix_cells=%d\\n\", V,\n         directed_entries / 2, V * V);\n  return 0;\n}\n",
-        "expected": "vertices=4 undirected_edges=3 matrix_cells=16",
-        "walkthrough": "Each undirected edge appears twice in the symmetric matrix. Six stored adjacency entries describe three undirected edges.",
+        "intro": "A graph has vertices and edges connecting them. The storage representation determines how connections are found.",
+        "explanation": "For V vertices and E edges, a matrix has V rows and V columns. edges[u][v] selects the cell from u to v. This simple undirected graph has symmetric 0/1 entries and no self-loops. Matrix storage is Θ(V²) cells and one pair is tested with a constant number of accesses. The compact adjacency list stores one actual neighbor for each directed entry, plus V+1 offsets; neighbors of u occupy offset[u] through offset[u+1] exclusive. For an undirected edge there are two list entries. This representation uses Θ(V+E) logical storage. Its allocation holds exactly the six entries for the starter. A weighted graph later uses a separate presence field so an edge with cost zero can still exist.",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nenum { V = 4 };\n\nint main(void) {\n  const int edges[V][V] = {{0,1,1,0},{1,0,0,0},{1,0,0,1},{0,0,1,0}};\n  size_t offset[V + 1] = {0};\n  for (int u = 0; u < V; ++u) {\n    for (int v = 0; v < V; ++v) {\n      if (edges[u][v] != edges[v][u] || (u == v && edges[u][v]) ||\n          (edges[u][v] != 0 && edges[u][v] != 1)) return 1;\n      offset[u + 1] += edges[u][v] != 0;\n    }\n    offset[u + 1] += offset[u];\n  }\n  size_t entries = offset[V];\n  int *neighbors = entries ? malloc(entries * sizeof *neighbors) : NULL;\n  if (entries && !neighbors) return 1;\n  for (int u = 0; u < V; ++u) {\n    size_t at = offset[u];\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v]) neighbors[at++] = v;\n  }\n  printf(\"vertices=%d undirected_edges=%zu matrix_cells=%d list_entries=%zu\\n\",\n         V, entries / 2, V * V, entries);\n  for (int u = 0; u < V; ++u) {\n    printf(\"%d:\", u);\n    for (size_t i = offset[u]; i < offset[u + 1]; ++i) printf(\" %d\", neighbors[i]);\n    puts(\"\");\n  }\n  free(neighbors);\n  return 0;\n}\n",
+        "expected": "vertices=4 undirected_edges=3 matrix_cells=16 list_entries=6\n0: 1 2\n1: 0\n2: 0 3\n3: 2",
+        "walkthrough": "Vertices are 0, 1, 2 and 3. Edges 0–1, 0–2 and 2–3 produce six directed matrix entries and six list entries. The matrix has sixteen cells including zeroes. The printed rows show each actual neighbor list, including isolated vertices as empty rows.",
         "pitfall": "Dividing by two assumes symmetry and no special self-loop counting; it is not a generic directed-edge count.",
         "question": "Which representation is usually smaller for a sparse graph?",
         "choices": [
@@ -1672,16 +1672,43 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "It stores actual edges rather than every possible pair.",
-        "tryit": "In main.c, change edges[0][3] and edges[3][0] from 0 to 1 in the initializer. Run code. Compare vertices=, undirected_edges=, and matrix_cells=. Why does one new undirected edge use two entries but no extra cells?",
+        "tryit": "Set edges[0][3] and edges[3][0] to 1. Predict and run the counts and all neighbor lists. The matrix still has sixteen cells.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Why does one added undirected edge add two neighbor entries?",
+        "extension": "Restore the original matrix before this experiment. Remove edge 2–3 by changing edges[2][3] and edges[3][2] to zero. Predict vertex 3’s empty neighbor row and run.",
+        "exampleTable": {
+          "caption": "One undirected edge corresponds to two entries",
+          "headings": [
+            "Edge",
+            "Matrix cells",
+            "List entries"
+          ],
+          "rows": [
+            [
+              "0–1",
+              "[0][1], [1][0]",
+              "0 lists 1; 1 lists 0"
+            ],
+            [
+              "0–2",
+              "[0][2], [2][0]",
+              "0 lists 2; 2 lists 0"
+            ],
+            [
+              "2–3",
+              "[2][3], [3][2]",
+              "2 lists 3; 3 lists 2"
+            ]
+          ]
+        }
       },
       "2": {
-        "intro": "Breadth-first search (BFS) explores by edge distance using a queue. Depth-first search (DFS) follows one path at a time using recursion or a stack.",
-        "explanation": "Mark a vertex discovered when adding it to the queue, not when removing it, so multiple incoming edges cannot enqueue it repeatedly. The queue then needs at most V entries. With adjacency lists, traversal is O(V+E); this matrix implementation scans V possible neighbors per visited vertex and is O(V²).",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { V = 4, INF = 10000 };\nvoid bfs(const int edges[V][V], int start) {\n  bool seen[V] = {0};\n  int queue[V];\n  size_t head = 0, count = 0;\n  seen[start] = true;\n  queue[count++] = start;\n  while (head < count) {\n    int u = queue[head++];\n    printf(\"%d \", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && !seen[v]) {\n        seen[v] = true;\n        queue[count++] = v;\n      }\n  }\n  puts(\"\");\n}\nvoid dfs(const int edges[V][V], int u, bool *seen) {\n  seen[u] = true;\n  for (int v = 0; v < V; ++v)\n    if (edges[u][v] && !seen[v])\n      dfs(edges, v, seen);\n}\nvoid distances(const int edges[V][V], int start, int *dist) {\n  bool done[V] = {0};\n  for (int i = 0; i < V; ++i)\n    dist[i] = INF;\n  dist[start] = 0;\n  for (int step = 0; step < V; ++step) {\n    int u = -1;\n    for (int i = 0; i < V; ++i)\n      if (!done[i] && (u < 0 || dist[i] < dist[u]))\n        u = i;\n    if (u < 0 || dist[u] == INF)\n      break;\n    done[u] = true;\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])\n        dist[v] = dist[u] + edges[u][v];\n  }\n}\n\nint main(void) {\n  const int edges[V][V] = {\n      {0, 1, 1, 0}, {1, 0, 0, 0}, {1, 0, 0, 1}, {0, 0, 1, 0}};\n  bfs(edges, 0);\n  return 0;\n}\n",
-        "expected": "0 1 2 3",
-        "walkthrough": "Vertices one and two are discovered from zero before three is discovered from two. Neighbor index order fixes the deterministic tie order.",
+        "intro": "Breadth-first search explores reachable vertices by increasing edge-count distance using a FIFO queue. Depth-first search follows a branch before backtracking.",
+        "explanation": "The unweighted matrix uses 0/1 presence. distance starts at −1 for every unseen vertex. On enqueue, assign the vertex its distance before appending it. head is the next vertex to process; count counts all enqueued vertices, including processed ones. Each vertex enters once, so the append-only V-slot queue suffices. Neighbors are considered in increasing index order. A discovered vertex can still be pending. BFS computes minimum numbers of edges, and −1 denotes unreachable. DFS marks a vertex before recursively following unseen neighbors. This matrix scans V potential neighbors per visited vertex, costing O(V²) worst-case work. A list traversal uses O(V+E) logical work.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { V = 4 };\n\nbool bfs(const int edges[V][V], int start, int *distance) {\n  if (start < 0 || start >= V) return false;\n  int queue[V];\n  size_t head = 0, count = 0;\n  for (int i = 0; i < V; ++i) distance[i] = -1;\n  distance[start] = 0;\n  queue[count++] = start;\n  printf(\"bfs:\");\n  while (head < count) {\n    int u = queue[head++];\n    printf(\" %d\", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && distance[v] < 0) {\n        distance[v] = distance[u] + 1;\n        queue[count++] = v;\n      }\n  }\n  puts(\"\");\n  return true;\n}\n\nvoid dfs(const int edges[V][V], int u, bool *seen) {\n  seen[u] = true;\n  printf(\" %d\", u);\n  for (int v = 0; v < V; ++v)\n    if (edges[u][v] && !seen[v]) dfs(edges, v, seen);\n}\n\nint main(void) {\n  const int edges[V][V] = {{0,1,1,0},{1,0,0,1},{1,0,0,0},{0,1,0,0}};\n  int start = 0, distance[V];\n  bool seen[V] = {0};\n  if (!bfs(edges, start, distance)) { puts(\"invalid start\"); return 0; }\n  printf(\"dfs:\"); dfs(edges, start, seen); puts(\"\");\n  printf(\"distance:\");\n  for (int i = 0; i < V; ++i) printf(\" %d\", distance[i]);\n  puts(\"\");\n  return 0;\n}\n",
+        "expected": "bfs: 0 1 2 3\ndfs: 0 1 3 2\ndistance: 0 1 1 2",
+        "walkthrough": "This graph connects 0 to 1 and 2, and 1 to 3. BFS starting at 0 discovers 1 and 2, then 3 from 1, producing 0,1,2,3. DFS follows 0,1,3 before returning to visit 2. The distance vector reports 0,1,1,2 in vertex-index order.",
         "pitfall": "BFS minimizes edge count on unweighted graphs, not total cost on arbitrary weighted graphs.",
         "question": "In the BFS queue algorithm, when should a vertex be marked seen?",
         "choices": [
@@ -1690,16 +1717,126 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "Early marking prevents duplicate pending copies.",
-        "tryit": "In main.c, call bfs(edges, 3) instead of bfs(edges, 0). Run code. Which vertex is printed first, and how does the queue order put vertices nearer to 3 ahead of more distant ones?",
+        "tryit": "Change start to 3. Predict both orders and all distances, then run. Next disconnect vertex 2 by removing both directions of edge 0–2. The unreachable distance is −1.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Why can DFS visit 3 before the vertex 2 at distance one?",
+        "extension": "Add both directions of edge 2–3 to the original graph. Predict when the shared neighbor is first discovered and why no vertex appears twice in either traversal.",
+        "sourceTrace": {
+          "title": "Watch the breadth-first queue",
+          "scope": "This models the original BFS. Pending vertices are the unprocessed portion of the append-only array.",
+          "stateLabels": [
+            "Pending FIFO",
+            "Head / total",
+            "Distances by vertex",
+            "Printed order"
+          ],
+          "steps": [
+            {
+              "line": 12,
+              "what": "Enqueue start vertex 0.",
+              "why": "Assign its distance before enqueuing.",
+              "values": [
+                "0",
+                "0 / 1",
+                "0, −1, −1, −1",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 16,
+              "what": "Process vertex 0.",
+              "why": "Advance head before inspecting neighbors.",
+              "values": [
+                "",
+                "1 / 1",
+                "0, −1, −1, −1",
+                "0"
+              ],
+              "output": "bfs: 0"
+            },
+            {
+              "line": 20,
+              "what": "Discover and enqueue vertex 1.",
+              "why": "Its distance is 1.",
+              "values": [
+                "1",
+                "1 / 2",
+                "0, 1, −1, −1",
+                "0"
+              ],
+              "output": "bfs: 0"
+            },
+            {
+              "line": 20,
+              "what": "Discover and enqueue vertex 2.",
+              "why": "Both children are one edge away.",
+              "values": [
+                "1, 2",
+                "1 / 3",
+                "0, 1, 1, −1",
+                "0"
+              ],
+              "output": "bfs: 0"
+            },
+            {
+              "line": 16,
+              "what": "Process vertex 1.",
+              "why": "Vertex 2 remains pending.",
+              "values": [
+                "2",
+                "2 / 3",
+                "0, 1, 1, −1",
+                "0, 1"
+              ],
+              "output": "bfs: 0 1"
+            },
+            {
+              "line": 20,
+              "what": "Discover vertex 3 through vertex 1.",
+              "why": "Its distance is 2.",
+              "values": [
+                "2, 3",
+                "2 / 4",
+                "0, 1, 1, 2",
+                "0, 1"
+              ],
+              "output": "bfs: 0 1"
+            },
+            {
+              "line": 16,
+              "what": "Process vertex 2.",
+              "why": "No new neighbor remains.",
+              "values": [
+                "3",
+                "3 / 4",
+                "0, 1, 1, 2",
+                "0, 1, 2"
+              ],
+              "output": "bfs: 0 1 2"
+            },
+            {
+              "line": 16,
+              "what": "Process vertex 3.",
+              "why": "The queue is exhausted after all four vertices.",
+              "values": [
+                "",
+                "4 / 4",
+                "0, 1, 1, 2",
+                "0, 1, 2, 3"
+              ],
+              "output": "bfs: 0 1 2 3"
+            }
+          ]
+        }
       },
       "3": {
-        "intro": "A disconnected graph needs a traversal from every still-unseen vertex. A cycle detector also needs to distinguish a parent edge from a new back edge.",
-        "explanation": "The fixture counts undirected connected components with repeated DFS. An undirected cycle detector can track the traversal parent and report an edge to another already discovered vertex. Directed cycle detection needs a different rule, such as gray active-stack vertices; simply seeing any previously visited vertex is insufficient.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { V = 4, INF = 10000 };\nvoid bfs(const int edges[V][V], int start) {\n  bool seen[V] = {0};\n  int queue[V];\n  size_t head = 0, count = 0;\n  seen[start] = true;\n  queue[count++] = start;\n  while (head < count) {\n    int u = queue[head++];\n    printf(\"%d \", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && !seen[v]) {\n        seen[v] = true;\n        queue[count++] = v;\n      }\n  }\n  puts(\"\");\n}\nvoid dfs(const int edges[V][V], int u, bool *seen) {\n  seen[u] = true;\n  for (int v = 0; v < V; ++v)\n    if (edges[u][v] && !seen[v])\n      dfs(edges, v, seen);\n}\nvoid distances(const int edges[V][V], int start, int *dist) {\n  bool done[V] = {0};\n  for (int i = 0; i < V; ++i)\n    dist[i] = INF;\n  dist[start] = 0;\n  for (int step = 0; step < V; ++step) {\n    int u = -1;\n    for (int i = 0; i < V; ++i)\n      if (!done[i] && (u < 0 || dist[i] < dist[u]))\n        u = i;\n    if (u < 0 || dist[u] == INF)\n      break;\n    done[u] = true;\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])\n        dist[v] = dist[u] + edges[u][v];\n  }\n}\n\nint main(void) {\n  const int edges[V][V] = {\n      {0, 1, 0, 0}, {1, 0, 0, 0}, {0, 0, 0, 1}, {0, 0, 1, 0}};\n  bool seen[V] = {0};\n  unsigned components = 0;\n  for (int u = 0; u < V; ++u)\n    if (!seen[u]) {\n      ++components;\n      dfs(edges, u, seen);\n    }\n  printf(\"components=%u\\n\", components);\n  return 0;\n}\n",
-        "expected": "components=2",
-        "walkthrough": "A traversal from zero reaches one, and a separate traversal from two reaches three. An isolated vertex would form a component of size one.",
+        "intro": "An undirected connected component groups vertices that can reach each other. A cycle returns to its starting vertex without repeating the other vertices.",
+        "explanation": "Keep seen across traversals. The outer loop launches a traversal from each unseen vertex, counting one component. The DFS carries its parent vertex. In this simple symmetric graph with no self-loops or parallel edges, encountering a previously discovered neighbor other than the parent identifies a cycle. Continue visiting even after finding a cycle so all components are counted. An isolated vertex is one component. Visiting each vertex and scanning its complete matrix row needs O(V²) worst-case work. Directed graphs need a different cycle policy, such as topological sorting or tracking active and finished DFS states.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { V = 4 };\n\nbool visit(const int edges[V][V], int u, int parent, bool *seen) {\n  seen[u] = true;\n  bool cycle = false;\n  for (int v = 0; v < V; ++v) {\n    if (!edges[u][v]) continue;\n    if (!seen[v]) {\n      if (visit(edges, v, u, seen)) cycle = true;\n    } else if (v != parent) cycle = true;\n  }\n  return cycle;\n}\n\nint main(void) {\n  const int edges[V][V] = {{0,1,0,0},{1,0,0,0},{0,0,0,1},{0,0,1,0}};\n  bool seen[V] = {0}, cycle = false;\n  unsigned components = 0;\n  for (int u = 0; u < V; ++u)\n    if (!seen[u]) {\n      ++components;\n      if (visit(edges, u, -1, seen)) cycle = true;\n    }\n  printf(\"components=%u cycle=%d\\n\", components, cycle);\n  return 0;\n}\n",
+        "expected": "components=2 cycle=0",
+        "walkthrough": "The starter has separate edges 0–1 and 2–3. The first traversal marks vertices 0 and 1. The second marks 2 and 3. Each return follows the expected parent edge; there is no cycle.",
         "pitfall": "The edge back to a DFS node’s parent is expected in an undirected graph and is not by itself a cycle.",
         "question": "What starts a new component?",
         "choices": [
@@ -1708,16 +1845,18 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "A completed traversal already reached every vertex in its component.",
-        "tryit": "In main.c, join the two components by setting entries [1][2] and [2][1] to 1 in edges. Run code and compare components=. Which previously separate searches now meet?",
+        "tryit": "Set edges[1][2] and edges[2][1] to 1. Predict the component and cycle flags, then run. Also set edges[3][0] and edges[0][3] to 1; predict which field changes.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Can an added edge create a cycle without changing the component count?",
+        "extension": "Restore the original and remove both directions of edge 2–3. Predict the two isolated components in addition to the connected pair."
       },
       "4": {
-        "intro": "A topological order places every prerequisite before its dependents. It exists only for a directed acyclic graph.",
-        "explanation": "Kahn’s algorithm repeatedly removes a vertex with zero indegree (no remaining incoming edges) and decrements its outgoing neighbors. If fewer than V vertices are emitted, a cycle prevents completion. The fixed array queue is safe because each vertex enters only when its indegree becomes zero, once. Different available zero-indegree choices can produce different valid orders.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  enum { V = 4 };\n  int edges[V][V] = {{0, 1, 1, 0}, {0, 0, 0, 1}, {0, 0, 0, 1}, {0, 0, 0, 0}},\n      degree[V] = {0}, queue[V];\n  size_t head = 0, n = 0;\n  for (int u = 0; u < V; ++u)\n    for (int v = 0; v < V; ++v)\n      degree[v] += edges[u][v];\n  for (int u = 0; u < V; ++u)\n    if (degree[u] == 0)\n      queue[n++] = u;\n  while (head < n) {\n    int u = queue[head++];\n    printf(\"%s%d\", head == 1 ? \"\" : \" \", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && --degree[v] == 0)\n        queue[n++] = v;\n  }\n  printf(\"\\nacyclic=%d\\n\", n == V);\n  return 0;\n}\n",
-        "expected": "0 1 2 3\nacyclic=1",
-        "walkthrough": "Zero enables one and two, which together enable three. All four vertices are emitted.",
+        "intro": "A topological order places u before v for every directed edge u→v. A finite directed graph has such an order exactly when it has no directed cycle.",
+        "explanation": "Kahn’s algorithm counts incoming edges, called indegrees. Enqueue each vertex with indegree zero. When processing a vertex, subtract one from the remaining indegree of each outgoing neighbor; enqueue a neighbor when its count reaches zero. The matrix uses presence entries and degree counts nonzero cells. Each vertex enters the queue at most once. If head reaches V after draining, the queue array is a complete valid order. Otherwise the remaining graph contains a directed cycle and no complete order is reported. Different zero-indegree choices can produce different valid orders. The matrix implementation scans O(V²) cells.",
+        "code": "#include <stdio.h>\n\nenum { V = 4 };\n\nint main(void) {\n  int edges[V][V] = {{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}};\n  int degree[V] = {0}, queue[V];\n  size_t head = 0, count = 0;\n  for (int u = 0; u < V; ++u)\n    for (int v = 0; v < V; ++v)\n      degree[v] += edges[u][v] != 0;\n  for (int u = 0; u < V; ++u)\n    if (degree[u] == 0) queue[count++] = u;\n  while (head < count) {\n    int u = queue[head++];\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && --degree[v] == 0) queue[count++] = v;\n  }\n  if (head == V) {\n    printf(\"order:\");\n    for (size_t i = 0; i < head; ++i) printf(\" %d\", queue[i]);\n    puts(\"\");\n  } else puts(\"no complete order\");\n  printf(\"acyclic=%d emitted=%zu\\n\", head == V, head);\n  return 0;\n}\n",
+        "expected": "order: 0 1 2 3\nacyclic=1 emitted=4",
+        "walkthrough": "Initial indegrees for 0→1, 0→2, 1→3 and 2→3 are 0,1,1,2. Queue 0, then processing 0 unlocks 1 and 2. Processing 1 leaves degree 3 equal to one; processing 2 reduces it to zero. Queue and process 3. All four vertices were emitted.",
         "pitfall": "Returning a partial ordering as a full solution hides cycles.",
         "question": "What indicates a cycle in the indegree-based topological-sort algorithm?",
         "choices": [
@@ -1726,17 +1865,107 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "A cycle retains positive indegrees after removable vertices are exhausted.",
-        "tryit": "In main.c, put a 1 at column zero of the fourth matrix row to add edge 3 to 0. Run code and read acyclic=. Why is no full order possible once that edge closes the cycle?",
+        "tryit": "Change edges[3][0] from 0 to 1. Predict the initial indegrees and whether the queue can start. Run and inspect the explicit rejection.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What initial indegree changes if edge 3→0 is added?",
+        "extension": "Use a directed cycle between vertices 0 and 1, and an edge 2→3. Predict emitted=2 despite rejection of a complete order. For any successful result, check the positions of both ends of every edge.",
+        "sourceTrace": {
+          "title": "Follow remaining indegrees",
+          "scope": "The model follows the original directed acyclic graph. Processing removes outgoing edge contributions from the counts.",
+          "stateLabels": [
+            "Pending queue",
+            "Indegrees",
+            "Emitted vertices"
+          ],
+          "steps": [
+            {
+              "line": 13,
+              "what": "Enqueue vertex 0.",
+              "why": "Only 0 has no incoming edge.",
+              "values": [
+                "0",
+                "0,1,1,2",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 15,
+              "what": "Process 0.",
+              "why": "Its outgoing edges allow two vertices to become ready.",
+              "values": [
+                "",
+                "0,1,1,2",
+                "0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 17,
+              "what": "Finish its outgoing updates.",
+              "why": "Both 1 and 2 are now ready.",
+              "values": [
+                "1,2",
+                "0,0,0,2",
+                "0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 15,
+              "what": "Process 1 and reduce degree 3.",
+              "why": "Vertex 3 still has one unprocessed prerequisite.",
+              "values": [
+                "2",
+                "0,0,0,1",
+                "0,1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 17,
+              "what": "Process 2 and unlock vertex 3.",
+              "why": "Its remaining indegree is now zero.",
+              "values": [
+                "3",
+                "0,0,0,0",
+                "0,1,2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 15,
+              "what": "Process vertex 3.",
+              "why": "All vertices are emitted.",
+              "values": [
+                "",
+                "0,0,0,0",
+                "0,1,2,3"
+              ],
+              "output": ""
+            },
+            {
+              "line": 24,
+              "what": "Report success after printing the order.",
+              "why": "The complete order meets every directed edge constraint.",
+              "values": [
+                "",
+                "0,0,0,0",
+                "0,1,2,3"
+              ],
+              "output": "order: 0 1 2 3\nacyclic=1 emitted=4"
+            }
+          ]
+        }
       },
       "5": {
-        "intro": "Dijkstra finalizes the nearest unsettled vertex under a nonnegative-weight assumption. Negative edges invalidate that argument.",
-        "explanation": "The matrix implementation scans for the next minimum, giving O(V²) time. Distances start at a sentinel larger than every possible path in this bounded fixture. Relaxation replaces a distance only when a shorter path is found. A general implementation must represent unreachable separately or check addition before combining path cost and weight.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { V = 4, INF = 10000 };\nvoid bfs(const int edges[V][V], int start) {\n  bool seen[V] = {0};\n  int queue[V];\n  size_t head = 0, count = 0;\n  seen[start] = true;\n  queue[count++] = start;\n  while (head < count) {\n    int u = queue[head++];\n    printf(\"%d \", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && !seen[v]) {\n        seen[v] = true;\n        queue[count++] = v;\n      }\n  }\n  puts(\"\");\n}\nvoid dfs(const int edges[V][V], int u, bool *seen) {\n  seen[u] = true;\n  for (int v = 0; v < V; ++v)\n    if (edges[u][v] && !seen[v])\n      dfs(edges, v, seen);\n}\nvoid distances(const int edges[V][V], int start, int *dist) {\n  bool done[V] = {0};\n  for (int i = 0; i < V; ++i)\n    dist[i] = INF;\n  dist[start] = 0;\n  for (int step = 0; step < V; ++step) {\n    int u = -1;\n    for (int i = 0; i < V; ++i)\n      if (!done[i] && (u < 0 || dist[i] < dist[u]))\n        u = i;\n    if (u < 0 || dist[u] == INF)\n      break;\n    done[u] = true;\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])\n        dist[v] = dist[u] + edges[u][v];\n  }\n}\n\nint main(void) {\n  const int edges[V][V] = {\n      {0, 1, 5, 0}, {0, 0, 2, 7}, {0, 0, 0, 1}, {0, 0, 0, 0}};\n  int dist[V];\n  distances(edges, 0, dist);\n  printf(\"distances=%d,%d,%d,%d\\n\", dist[0], dist[1], dist[2], dist[3]);\n  return 0;\n}\n",
+        "intro": "Dijkstra finds shortest weighted paths when edges have nonnegative costs. It repeatedly settles the reachable vertex with the smallest tentative distance.",
+        "explanation": "An Edge has separate presence and weight fields, so a present zero-cost edge is valid. This bounded four-vertex graph accepts weights 0 through 1000 and validates all represented edges and the start before using them. INF is an internal marker for an unknown distance, larger than the possible finite shortest-path costs here. Initialize the start to zero, then choose the unsettled vertex with the smallest known cost. If none remains, every reachable vertex is settled. Check candidate arithmetic and relax a represented edge by replacing a larger tentative cost. Nonnegative weights ensure a settled minimum cannot later improve. Scanning vertices and complete rows costs O(V²) logical operations.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { V = 4, INF = 10000, MAX_WEIGHT = 1000 };\ntypedef struct { bool present; int weight; } Edge;\n\nbool valid(const Edge edges[V][V], int start) {\n  if (start < 0 || start >= V) return false;\n  for (int u = 0; u < V; ++u)\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v].present &&\n          (edges[u][v].weight < 0 || edges[u][v].weight > MAX_WEIGHT)) return false;\n  return true;\n}\n\nvoid print_distances(const int *dist) {\n  printf(\"distances=\");\n  for (int i = 0; i < V; ++i) {\n    if (i) printf(\",\");\n    if (dist[i] == INF) printf(\"unreachable\");\n    else printf(\"%d\", dist[i]);\n  }\n  puts(\"\");\n}\n\nbool distances(const Edge edges[V][V], int start, int *dist) {\n  if (!valid(edges, start)) return false;\n  bool done[V] = {0};\n  for (int i = 0; i < V; ++i) dist[i] = INF;\n  dist[start] = 0;\n  for (int step = 0; step < V; ++step) {\n    int u = -1;\n    for (int i = 0; i < V; ++i)\n      if (!done[i] && dist[i] != INF && (u < 0 || dist[i] < dist[u])) u = i;\n    if (u < 0) break;\n    done[u] = true;\n    for (int v = 0; v < V; ++v) {\n      if (!edges[u][v].present) continue;\n      int weight = edges[u][v].weight;\n      if (dist[u] > INF - 1 - weight) return false;\n      int candidate = dist[u] + weight;\n      if (candidate < dist[v]) dist[v] = candidate;\n    }\n  }\n  return true;\n}\n\nint main(void) {\n  const Edge edges[V][V] = {\n    {{0},{true,1},{true,5},{0}},\n    {{0},{0},{true,2},{true,7}},\n    {{0},{0},{0},{true,1}},\n    {{0},{0},{0},{0}}\n  };\n\n  int dist[V];\n  if (!distances(edges, 0, dist)) { puts(\"rejected\"); return 0; }\n  print_distances(dist);\n  return 0;\n}\n",
         "expected": "distances=0,1,3,4",
-        "walkthrough": "The best path to two goes through one, and the best path to three goes through two, totaling four.",
-        "pitfall": "This representation excludes zero-weight edges; supporting them requires changing the edge-presence representation.",
+        "walkthrough": "Settle 0, giving tentative costs 1 to vertex 1 and 5 to vertex 2. Settle 1, improving 2 to cost 3 and discovering 3 at cost 8. Settle 2, improving 3 to cost 4. Settle 3. The resulting distances by vertex are 0,1,3,4.",
+        "pitfall": "Negative represented edges violate Dijkstra’s assumptions and this implementation explicitly rejects them. Absent edges have present=false. Unreachable distances are displayed as unreachable.",
         "question": "Can Dijkstra’s algorithm safely accept arbitrary negative edge weights?",
         "choices": [
           "No",
@@ -1744,17 +1973,107 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "A settled distance may later decrease through a negative edge, breaking the proof.",
-        "tryit": "In main.c, raise the 1 at edges[0][1] to 6 and run. Inspect distances=. Why does the shortest path to vertex 2 now use the direct edge of cost 5?",
+        "tryit": "Change {true,1} in row 0 to {true,6}. Predict all four distances and run. Then restore it and replace the two present edges into vertex 3 with {0}. Predict the unreachable field.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What will the distance to vertex 2 be if the weight from 0 to 1 becomes six?",
+        "extension": "Restore the original and change the edge 0→1 to {true,0}; a zero-weight edge remains present. Then try {true,-1} and confirm that validation rejects it instead of silently skipping it.",
+        "sourceTrace": {
+          "title": "Settle and relax",
+          "scope": "The model uses the original graph. Tentative distances show unknown vertices as ∞. Current vertex identifies the vertex being settled or whose outgoing edges are being relaxed; it is empty before selection and after completion.",
+          "stateLabels": [
+            "Settled vertices",
+            "Distances 0–3",
+            "Current vertex"
+          ],
+          "steps": [
+            {
+              "line": 30,
+              "what": "Initialize the start cost.",
+              "why": "Other vertices are unknown.",
+              "values": [
+                "",
+                "0,∞,∞,∞",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 36,
+              "what": "Settle vertex 0.",
+              "why": "It is the reachable minimum.",
+              "values": [
+                "0",
+                "0,∞,∞,∞",
+                "0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 42,
+              "what": "Relax outgoing edges from 0.",
+              "why": "Costs to 1 and 2 become 1 and 5.",
+              "values": [
+                "0",
+                "0,1,5,∞",
+                "0"
+              ],
+              "output": ""
+            },
+            {
+              "line": 42,
+              "what": "Settle 1 and relax its outgoing edges.",
+              "why": "Cost 3 improves vertex 2 and cost 8 reaches vertex 3.",
+              "values": [
+                "0,1",
+                "0,1,3,8",
+                "1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 42,
+              "what": "Settle 2 and improve vertex 3.",
+              "why": "The new candidate 3 + 1 is 4.",
+              "values": [
+                "0,1,2",
+                "0,1,3,4",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 36,
+              "what": "Settle vertex 3.",
+              "why": "Every vertex is now finalized.",
+              "values": [
+                "0,1,2,3",
+                "0,1,3,4",
+                "3"
+              ],
+              "output": ""
+            },
+            {
+              "line": 58,
+              "what": "Print all final costs.",
+              "why": "No vertex is unreachable in this fixture.",
+              "values": [
+                "0,1,2,3",
+                "0,1,3,4",
+                ""
+              ],
+              "output": "distances=0,1,3,4"
+            }
+          ]
+        }
       },
       "6": {
-        "intro": "A heap can replace the linear minimum scan. A simple implementation inserts a new candidate whenever a shorter route is found.",
-        "explanation": "The lazy-duplicate approach leaves older candidates in the heap and skips them when their stored distance differs from the current best. This avoids a decrease-key API but needs enough queue capacity or dynamic growth. With adjacency lists, the usual bound is O((V+E) log(V+E)); this teaching fixture still scans matrix rows, so it does not achieve the sparse-graph bound.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { V = 4, INF = 10000 };\nvoid bfs(const int edges[V][V], int start) {\n  bool seen[V] = {0};\n  int queue[V];\n  size_t head = 0, count = 0;\n  seen[start] = true;\n  queue[count++] = start;\n  while (head < count) {\n    int u = queue[head++];\n    printf(\"%d \", u);\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] && !seen[v]) {\n        seen[v] = true;\n        queue[count++] = v;\n      }\n  }\n  puts(\"\");\n}\nvoid dfs(const int edges[V][V], int u, bool *seen) {\n  seen[u] = true;\n  for (int v = 0; v < V; ++v)\n    if (edges[u][v] && !seen[v])\n      dfs(edges, v, seen);\n}\nvoid distances(const int edges[V][V], int start, int *dist) {\n  bool done[V] = {0};\n  for (int i = 0; i < V; ++i)\n    dist[i] = INF;\n  dist[start] = 0;\n  for (int step = 0; step < V; ++step) {\n    int u = -1;\n    for (int i = 0; i < V; ++i)\n      if (!done[i] && (u < 0 || dist[i] < dist[u]))\n        u = i;\n    if (u < 0 || dist[u] == INF)\n      break;\n    done[u] = true;\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v] > 0 && dist[u] + edges[u][v] < dist[v])\n        dist[v] = dist[u] + edges[u][v];\n  }\n}\ntypedef struct {\n  int vertex, distance;\n} Pending;\ntypedef struct {\n  Pending a[32];\n  size_t n;\n} MinQueue;\nbool offer(MinQueue *q, Pending x) {\n  if (q->n == 32)\n    return false;\n  size_t i = q->n++;\n  while (i && q->a[(i - 1) / 2].distance > x.distance) {\n    q->a[i] = q->a[(i - 1) / 2];\n    i = (i - 1) / 2;\n  }\n  q->a[i] = x;\n  return true;\n}\nPending take(MinQueue *q) {\n  Pending result = q->a[0], x = q->a[--q->n];\n  if (!q->n)\n    return result;\n  size_t i = 0;\n  while (i * 2 + 1 < q->n) {\n    size_t child = i * 2 + 1;\n    if (child + 1 < q->n && q->a[child + 1].distance < q->a[child].distance)\n      ++child;\n    if (q->a[child].distance >= x.distance)\n      break;\n    q->a[i] = q->a[child];\n    i = child;\n  }\n  q->a[i] = x;\n  return result;\n}\n\nint main(void) {\n  const int edges[V][V] = {\n      {0, 1, 5, 0}, {0, 0, 2, 7}, {0, 0, 0, 1}, {0, 0, 0, 0}};\n  int dist[V] = {0, INF, INF, INF}, parent[V] = {-1, -1, -1, -1};\n  MinQueue q = {0};\n  if (!offer(&q, (Pending){0, 0}))\n    return 1;\n  while (q.n) {\n    Pending x = take(&q);\n    if (x.distance != dist[x.vertex])\n      continue;\n    for (int v = 0; v < V; ++v)\n      if (edges[x.vertex][v] > 0 && x.distance + edges[x.vertex][v] < dist[v]) {\n        dist[v] = x.distance + edges[x.vertex][v];\n        parent[v] = x.vertex;\n        if (!offer(&q, (Pending){v, dist[v]}))\n          return 1;\n      }\n  }\n  printf(\"cost=%d reverse_path=3\", dist[3]);\n  for (int v = parent[3]; v >= 0; v = parent[v])\n    printf(\",%d\", v);\n  puts(\"\");\n  return 0;\n}\n",
-        "expected": "cost=4 reverse_path=3,2,1,0",
-        "walkthrough": "The predecessor chain reconstructs three←two←one←zero. Stale distance-five and distance-eight candidates are harmless because the current-best comparison skips them.",
-        "pitfall": "Silently dropping a candidate on queue overflow can produce incorrect routes; propagate failure.",
+        "intro": "A min-heap can choose the next candidate by tentative cost. Store new candidates when a shorter route is discovered; older candidates can remain pending until removed.",
+        "explanation": "A Pending contains a vertex and the distance at admission. The heap orders candidates by distance; take is called only when nonempty. The input matrix validates presence/weight and is converted into a compact neighbor list with offsets. This small fixture reserves V² arc slots but only scans stored neighbors. If an extracted distance differs from the current distance, skip that stale candidate. Otherwise relax actual outgoing arcs, record parent on every strict improvement and admit the new candidate. Failure to admit or represent a cost rejects the run. For an already supplied adjacency list, lazy-duplicate heap processing uses O((V+E) log(V+E)) work under the bounded-weight assumptions, plus matrix construction’s O(V²) scan here. The work fields count processed candidates, stale candidates and inspected actual arcs.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { V = 4, INF = 10000, MAX_WEIGHT = 1000 };\ntypedef struct { bool present; int weight; } Edge;\n\nbool valid(const Edge edges[V][V], int start) {\n  if (start < 0 || start >= V) return false;\n  for (int u = 0; u < V; ++u)\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v].present &&\n          (edges[u][v].weight < 0 || edges[u][v].weight > MAX_WEIGHT)) return false;\n  return true;\n}\n\nvoid print_distances(const int *dist) {\n  printf(\"distances=\");\n  for (int i = 0; i < V; ++i) {\n    if (i) printf(\",\");\n    if (dist[i] == INF) printf(\"unreachable\");\n    else printf(\"%d\", dist[i]);\n  }\n  puts(\"\");\n}\n\ntypedef struct { int to, weight; } Arc;\ntypedef struct { size_t offset[V + 1]; Arc arcs[V * V]; } Graph;\n\nvoid build_graph(const Edge edges[V][V], Graph *g) {\n  size_t n = 0;\n  for (int u = 0; u < V; ++u) {\n    g->offset[u] = n;\n    for (int v = 0; v < V; ++v)\n      if (edges[u][v].present) g->arcs[n++] = (Arc){v, edges[u][v].weight};\n  }\n  g->offset[V] = n;\n}\n\ntypedef struct {\n  int vertex, distance;\n} Pending;\ntypedef struct {\n  Pending a[32];\n  size_t n;\n} MinQueue;\nbool offer(MinQueue *q, Pending x) {\n  if (q->n == 32)\n    return false;\n  size_t i = q->n++;\n  while (i && q->a[(i - 1) / 2].distance > x.distance) {\n    q->a[i] = q->a[(i - 1) / 2];\n    i = (i - 1) / 2;\n  }\n  q->a[i] = x;\n  return true;\n}\nPending take(MinQueue *q) {\n  Pending result = q->a[0], x = q->a[--q->n];\n  if (!q->n)\n    return result;\n  size_t i = 0;\n  while (i * 2 + 1 < q->n) {\n    size_t child = i * 2 + 1;\n    if (child + 1 < q->n && q->a[child + 1].distance < q->a[child].distance)\n      ++child;\n    if (q->a[child].distance >= x.distance)\n      break;\n    q->a[i] = q->a[child];\n    i = child;\n  }\n  q->a[i] = x;\n  return result;\n}\n\ntypedef struct { size_t processed, stale, inspections; } Work;\n\nbool routes(const Edge edges[V][V], int start, int *dist,\n            int *parent, Work *work) {\n  if (!valid(edges, start)) return false;\n  Graph g;\n  build_graph(edges, &g);\n  *work = (Work){0};\n  for (int i = 0; i < V; ++i) { dist[i] = INF; parent[i] = -1; }\n  dist[start] = 0;\n  MinQueue q = {0};\n  if (!offer(&q, (Pending){start, 0})) return false;\n  while (q.n) {\n    Pending x = take(&q);\n    if (x.distance != dist[x.vertex]) { ++work->stale; continue; }\n    ++work->processed;\n    for (size_t i = g.offset[x.vertex]; i < g.offset[x.vertex + 1]; ++i) {\n      ++work->inspections;\n      Arc edge = g.arcs[i];\n      int v = edge.to;\n      if (x.distance > INF - 1 - edge.weight) return false;\n      int candidate = x.distance + edge.weight;\n      if (candidate < dist[v]) {\n        dist[v] = candidate;\n        parent[v] = x.vertex;\n        if (!offer(&q, (Pending){v, candidate})) return false;\n      }\n    }\n  }\n  return true;\n}\n\nbool print_route(const int *dist, const int *parent, int start, int target) {\n  if (start < 0 || start >= V || target < 0 || target >= V) return false;\n  if (dist[target] == INF) { puts(\"unreachable\"); return true; }\n  int path[V], v = target;\n  size_t n = 0;\n  while (n < V && v >= 0 && v < V) {\n    path[n++] = v;\n    if (v == start) break;\n    v = parent[v];\n  }\n  if (!n || path[n - 1] != start) return false;\n  printf(\"cost=%d reverse_path=\", dist[target]);\n  for (size_t i = 0; i < n; ++i) printf(\"%s%d\", i ? \",\" : \"\", path[i]);\n  puts(\"\");\n  return true;\n}\n\nint main(void) {\n  const Edge edges[V][V] = {\n    {{0},{true,1},{true,5},{0}},\n    {{0},{0},{true,2},{true,7}},\n    {{0},{0},{0},{true,1}},\n    {{0},{0},{0},{0}}\n  };\n\n  int start = 0, target = 3, dist[V], parent[V];\n  Work work;\n  if (target < 0 || target >= V || !routes(edges, start, dist, parent, &work)) { puts(\"rejected\"); return 0; }\n  print_distances(dist);\n  if (!print_route(dist, parent, start, target)) { puts(\"invalid path\"); return 0; }\n  printf(\"processed=%zu stale=%zu inspections=%zu\\n\",\n         work.processed, work.stale, work.inspections);\n  return 0;\n}\n",
+        "expected": "distances=0,1,3,4\ncost=4 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5",
+        "walkthrough": "Admit (0,0). Processing it offers (1,1) and (2,5). Processing (1,1) improves 2 to 3 and discovers 3 at 8. Processing (2,3) improves 3 to 4. Process (3,4); older (2,5) and (3,8) are stale and skipped. The final route follows parents 3,2,1,0 back to the start, with cost 4. An unreachable destination produces no path.",
+        "pitfall": "An older candidate is stale if its recorded cost differs from the current distance. Validate weights and endpoints, and bound predecessor traversal so an unreachable or broken chain cannot be presented as a valid route.",
         "question": "What makes an older pending entry stale?",
         "choices": [
           "Its vertex number is larger than the start",
@@ -1762,20 +2081,123 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "A newer relaxation established a better candidate for that vertex.",
-        "tryit": "In main.c, raise the 1 at edges[0][1] to 6 and run. Compare cost= and reverse_path=. Which earlier predecessor drops out of the reconstructed route?",
+        "tryit": "In row 0, change the present edge to vertex 1 from {true,1} to {true,6}. Predict the cost and reverse route to target 3, then run. Make the identical weight edit in the matrix-scan lesson and compare all four distances. Restore both original examples before the extension.",
         "input": "",
         "runtime": "browser",
-        "extension": "An adjacency list is a separate implementation. Track each vertex’s neighbours and compare shortest-path cost and reachability with the supplied matrix version before counting work."
+        "extension": "Start each experiment from the original matrix (including {true,1} in row 0, column 1), start=0 and target=3, restoring these settings after each run. To disconnect vertex 3, replace row 1, column 3 ({true,7}) and row 2, column 3 ({true,1}) with {0}; verify no route appears, and make the same edits in the matrix-scan lesson. Restore both edges, then set target=0 to test the zero-cost singleton. Restore target=3 and change row 0, column 1 to {true,0} to test a present zero-cost edge; compare the same edit in the matrix-scan lesson. Restore the original again and change that edge to {true,-1}; confirm rejection in both lessons.",
+        "prediction": "Which stale candidate will be skipped first in the original example?",
+        "sourceTrace": {
+          "title": "Follow pending distances and predecessors",
+          "scope": "Pending entries are displayed in increasing cost order for readability. This is a model of the original candidate sequence, not the physical heap array.",
+          "stateLabels": [
+            "Pending (vertex:cost)",
+            "Distances by vertex",
+            "Parents by vertex"
+          ],
+          "steps": [
+            {
+              "line": 86,
+              "what": "Admit start vertex 0.",
+              "why": "All parents are initially unset.",
+              "values": [
+                "0:0",
+                "0,∞,∞,∞",
+                "−,−,−,−"
+              ],
+              "output": ""
+            },
+            {
+              "line": 100,
+              "what": "Process 0, adding 1 and 2.",
+              "why": "Record parent 0 for both improvements.",
+              "values": [
+                "1:1, 2:5",
+                "0,1,5,∞",
+                "−,0,0,−"
+              ],
+              "output": ""
+            },
+            {
+              "line": 100,
+              "what": "Process 1, improving 2 and discovering 3.",
+              "why": "The earlier candidate 2:5 remains pending.",
+              "values": [
+                "2:3, 2:5, 3:8",
+                "0,1,3,8",
+                "−,0,1,1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 100,
+              "what": "Process 2 at cost 3, improving 3 to 4.",
+              "why": "The old cost 8 remains pending.",
+              "values": [
+                "3:4, 2:5, 3:8",
+                "0,1,3,4",
+                "−,0,1,2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 90,
+              "what": "Process 3 at cost 4.",
+              "why": "There are no outgoing arcs.",
+              "values": [
+                "2:5, 3:8",
+                "0,1,3,4",
+                "−,0,1,2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 89,
+              "what": "Skip old candidate 2:5.",
+              "why": "Its recorded cost is no longer current.",
+              "values": [
+                "3:8",
+                "0,1,3,4",
+                "−,0,1,2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 89,
+              "what": "Skip old candidate 3:8.",
+              "why": "The queue is now empty.",
+              "values": [
+                "",
+                "0,1,3,4",
+                "−,0,1,2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 137,
+              "what": "Report distances, route and observed work.",
+              "why": "The checked parent chain reaches the source.",
+              "values": [
+                "",
+                "0,1,3,4",
+                "−,0,1,2"
+              ],
+              "output": "distances=0,1,3,4\ncost=4 reverse_path=3,2,1,0\nprocessed=4 stale=2 inspections=5"
+            }
+          ]
+        }
       }
     },
     "practicePlan": {
-      "goal": "Find routes in a graph and explain the cost of its representation.",
+      "goal": "Verify route finding with an independent bounded reference.",
       "tasks": [
-        "Replace matrix rows with adjacency lists and benchmark only after verifying route costs against the simpler implementation.",
-        "Test an unreachable vertex, two routes to one vertex, and a rejected negative weight; compare matrix and list results."
+        "Use the supplied neighbor-list and heap editor. Compare the full distance vector with the scanning Dijkstra example for the same represented edges. Count actual inspected arcs and stale candidates separately.",
+        "Create an independent small reference for four vertices by repeatedly relaxing every present edge for V−1 passes, starting at cost zero for the source. Compare the final distances and unreachable marker on the original, changed-weight, zero-cost and disconnected fixtures.",
+        "Check each reconstructed reverse route: its first vertex is the target, its last is the start, every directed edge in the forward route is present, and their weights sum to the reported optimal cost. Handle source=target, ties and unreachable targets.",
+        "Test rejection for a represented negative weight or out-of-range endpoint before using any result. Check that candidate-capacity failure cannot be reported as success."
       ],
       "checks": [
-        "Compare reachability and complete route costs before counting edge visits or timing either representation."
+        "The original vector is 0,1,3,4; the reverse route 3,2,1,0 has forward edge costs 1,2,1. The changed 0→1 weight of six gives route 3,2,0 at cost six.",
+        "An unreachable target produces no route. A zero-cost edge is still present. A valid route to the start contains one vertex and costs zero. Equal minimum routes may differ in parent choice."
       ],
       "example": "graphs-6"
     }
