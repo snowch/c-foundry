@@ -62,7 +62,7 @@ The [Chapter 10 ledger](chapter-10.json) covers 570 items across the overview, s
 
 ## Chapter 11 · Correctness and Big O
 
-The [Chapter 11 ledger](chapter-11.json) covers 543 items across the overview, seven readings, the editable workshop and the comparison explorer. It records the two source models, the formula tables and the rendered slider output. Chromium checks absent and first-match counts, prefix sums, modeled copies, the workshop and the explorer’s last-element case. GCC checks the Part 3 native examples. [Chapter 11 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243076860)
+The [Chapter 11 ledger](chapter-11.json) covers 642 items across the overview, seven readings, the editable workshop and the comparison explorer. It records the two source models, the formula tables and every slider state, including the accessible element count and bounds. Chromium checks the actual accessibility tree and keyboard and touch input. The English explorer’s numeric formatting is consistent across system locales. GCC checks the Part 3 native examples. [Chapter 11 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243076860)
 
 ## Chapter 12 · Searching
 
