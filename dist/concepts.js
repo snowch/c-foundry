@@ -256,64 +256,6 @@ function learningFigure(model, id, cls='concept-diagram') {
     ],
     "note": "This models non-VLA automatic objects, not a required physical stack layout. Static and allocated storage have different lifetime rules."
   },
-  "free-alias": {
-    "title": "Freeing storage does not clear every alias",
-    "caption": "Once the allocation is released, both pointers lose their valid target.",
-    "description": "Before free(p), p and borrowed alias q designate the same live allocation. After free(p), that allocation’s lifetime has ended. Neither p nor q may be dereferenced. free does not automatically assign a null pointer to those variables.",
-    "kind": "lanes",
-    "data": [
-      {
-        "label": "Before free(p)",
-        "cards": [
-          {
-            "label": "Owner",
-            "value": "p",
-            "detail": "",
-            "state": "normal"
-          },
-          {
-            "label": "Borrowed alias",
-            "value": "q = p",
-            "detail": "",
-            "state": "normal"
-          },
-          {
-            "label": "Target",
-            "value": "live allocation",
-            "detail": "may be used",
-            "state": "normal"
-          }
-        ]
-      },
-      {
-        "label": "After free(p)",
-        "cards": [
-          {
-            "label": "Old pointer",
-            "value": "p",
-            "detail": "do not dereference",
-            "state": "boundary"
-          },
-          {
-            "label": "Old alias",
-            "value": "q",
-            "detail": "do not dereference",
-            "state": "boundary"
-          },
-          {
-            "label": "Old target",
-            "value": "lifetime ended",
-            "detail": "",
-            "state": "muted"
-          }
-        ]
-      }
-    ],
-    "routes": [
-      "lists/4"
-    ],
-    "note": ""
-  },
   "realloc": {
     "title": "Save the result before replacing values",
     "caption": "For a nonzero size, the result decides which allocation the caller releases.",
@@ -406,44 +348,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       "allocation/5"
     ],
     "placement": "after-example"
-  },
-  "vector": {
-    "title": "Length and capacity answer different questions",
-    "caption": "Only the live prefix contains elements belonging to the vector.",
-    "description": "A vector has capacity four and length two. Positions 0 and 1 contain initialized elements 7 and 9. Positions 2 and 3 are spare capacity, not live vector elements. Appending can initialize a spare position; growing may reallocate the storage.",
-    "kind": "cells",
-    "data": {
-      "cells": [
-        {
-          "label": "[0]",
-          "value": "7",
-          "detail": "live",
-          "state": "active"
-        },
-        {
-          "label": "[1]",
-          "value": "9",
-          "detail": "live",
-          "state": "active"
-        },
-        {
-          "label": "[2]",
-          "value": "spare",
-          "detail": "not a live element",
-          "state": "muted"
-        },
-        {
-          "label": "[3]",
-          "value": "spare",
-          "detail": "not a live element",
-          "state": "muted"
-        }
-      ]
-    },
-    "routes": [
-      "lists/1"
-    ],
-    "note": "Spare capacity is not permission to read uninitialized values."
   },
   "padding": {
     "title": "Padding in one layout of Row",
@@ -666,31 +570,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       "recursion/1"
     ],
     "note": "This illustrates the course’s small checked factorial domain, not an arbitrary-precision calculation."
-  },
-  "linked-list": {
-    "title": "The links define the traversal order",
-    "caption": "Nodes do not need to be adjacent in storage.",
-    "description": "The head pointer designates the first node, whose value is 4. Its next pointer designates a different node with value 9. That node’s next pointer is null, so traversal ends. The arrows represent stored pointers, not physical adjacency.",
-    "kind": "link",
-    "data": [
-      {
-        "label": "Head target",
-        "value": "value 4",
-        "detail": "next points to node 9",
-        "state": "normal"
-      },
-      {
-        "label": "Next node",
-        "value": "value 9",
-        "detail": "next = NULL",
-        "state": "normal"
-      }
-    ],
-    "routes": [
-      "lists/2",
-      "lists/3"
-    ],
-    "note": "Removal must repair the appropriate link before releasing a removed node."
   },
   "fifo": {
     "title": "Stacks and queues remove from different ends",

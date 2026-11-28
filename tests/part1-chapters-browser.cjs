@@ -141,6 +141,76 @@ int main(void) {
 }
 `;
 
+
+const listWorkshopFixture = String.raw`typedef struct DNode {
+  int value;
+  struct DNode *next, *previous;
+} DNode;
+
+static void detach(DNode **head, DNode **tail, DNode *node) {
+  if (node->previous) node->previous->next = node->next;
+  else *head = node->next;
+  if (node->next) node->next->previous = node->previous;
+  else *tail = node->previous;
+  node->next = NULL;
+  node->previous = NULL;
+}
+
+static void check(DNode *head, DNode *tail) {
+  DNode *previous = NULL, *next = NULL;
+  int valid = 1;
+  size_t forward = 0, backward = 0;
+  printf("forward:");
+  for (DNode *p = head; p; p = p->next) {
+    if (p->previous != previous || ++forward > 3) { valid = 0; break; }
+    printf(" %d", p->value);
+    previous = p;
+  }
+  printf(" backward:");
+  for (DNode *p = tail; p; p = p->previous) {
+    if (p->next != next || ++backward > 3) { valid = 0; break; }
+    printf(" %d", p->value);
+    next = p;
+  }
+  valid &= previous == tail && next == head && forward == backward;
+  printf(" valid=%d\n", valid);
+}
+
+int main(void) {
+  Node *head = NULL;
+  for (int i = 3; i > 0; --i) {
+    Node *n = malloc(sizeof *n);
+    if (!n) {
+      while (head) remove_value(&head, head->value);
+      return 1;
+    }
+    *n = (Node){i == 3 ? 2 : i, head};
+    head = n;
+  }
+  int removed = remove_value(&head, 2);
+  printf("removed=%d remaining:", removed);
+  for (Node *n = head; n; n = n->next) printf(" %d", n->value);
+  puts("");
+  removed = remove_value(&head, 9);
+  printf("absent=%d\n", removed);
+  while (head) remove_value(&head, head->value);
+  printf("empty=%d\n", head == NULL);
+  DNode a = {1, NULL, NULL}, b = {2, NULL, &a}, middle = {9, &b, &a};
+  a.next = &middle;
+  b.previous = &middle;
+  DNode *first = &a, *last = &b;
+  check(first, last);
+  detach(&first, &last, &middle);
+  check(first, last);
+  detach(&first, &last, &a);
+  check(first, last);
+  detach(&first, &last, &b);
+  check(first, last);
+  printf("detached=%d\n", !a.next && !a.previous && !b.next && !b.previous && !middle.next && !middle.previous);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -837,6 +907,63 @@ const chapters = {
       ]
     },
     tables: { 5: ['None', 'Weight 2', 'Weight 3', 'Weight 4'] }
+  },
+  lists: {
+    practices: [],
+    listWorkshop: true,
+    starters: ['length=5 capacity=8 last=5', 'forward=1,9,2 backward=9', 'removed=1\n1 3', 'reacquired=20', 'value=6 link_steps=2 indexed=6'],
+    variants: {
+      1: [
+        { edits: [['i <= 5', 'i <= 9'], ['v.data[4]', 'v.data[v.length - 1]']], output: 'length=9 capacity=16 last=9' },
+        ...[0, 2, 4, 8].map(capacity => ({
+          edits: [['i <= 5', 'i <= 9'],
+            ['int *next = realloc(v->data, cap * sizeof *next);', 'int *next = v->capacity == ' + capacity + ' ? NULL : realloc(v->data, cap * sizeof *next);'],
+            ['for (int i = 1; i <= 9; ++i)\n', 'for (int i = 1; i <= 9; ++i) {\n    int *before = v.data;\n'],
+            ['    }\n  printf("length=', '    }\n  }\n  printf("length='],
+            ['      free(v.data);\n      return 1;', '      printf("length=%zu capacity=%zu owner=%d\\n", v.length, v.capacity, before == v.data);\n      for (size_t j = 0; j < v.length; ++j) printf("%d%s", v.data[j], j + 1 == v.length ? "\\n" : " ");\n      free(v.data);\n      return 0;']],
+          output: 'length=' + capacity + ' capacity=' + capacity + ' owner=1' + (capacity ? '\n' + Array.from({length:capacity}, (_,i)=>i+1).join(' ') : '')
+        }))
+      ],
+      2: [
+        { edits: [['link_after(&a, &middle)', 'link_after(&b, &middle)'], ['b.previous->value', 'middle.previous->value']], output: 'forward=1,2,9 backward=2' },
+        { edits: [['  return 0;', '  printf("reciprocal=%d\\n", a.previous == NULL && a.next->previous == &a && a.next->next->previous == a.next && a.next->next->next == NULL);\n  return 0;']], output: 'forward=1,9,2 backward=9\nreciprocal=1' }
+      ],
+      3: [
+        ...[[1, 'removed=1\n2 3'], [3, 'removed=1\n1 2'], [9,'removed=0\n1 2 3']].map(([target,output])=>({edits:[['remove_value(&head, 2)', 'remove_value(&head, '+target+')']],output})),
+        { edits: [['int x = 3', 'int x = 1'], ['remove_value(&head, 2)', 'remove_value(&head, 1)']], output: 'removed=1' },
+        { edits: [['int x = 3', 'int x = 0']], output: 'removed=0' },
+        { edits: [['*n = (Node){x, head}', '*n = (Node){x == 3 ? 2 : x, head}']], output: 'removed=1\n1 2' }
+      ],
+      4: [
+        { edits: [['selected = 1', 'selected = 0']], output: 'reacquired=10' },
+        { edits: [['  if (!append(&v, 30))', '  printf("before=%zu,%zu\\n", v.length, v.capacity);\n  if (!append(&v, 30))'],
+          ['  printf("reacquired=', '  printf("after=%zu,%zu\\n", v.length, v.capacity);\n  printf("reacquired=']], output: 'before=2,2\nafter=3,4\nreacquired=20' }
+      ],
+      5: [
+        { edits: [['target = 2', 'target = 1']], output: 'value=5 link_steps=1 indexed=5' },
+        { edits: [['target = 2', 'target = 0']], output: 'value=4 link_steps=0 indexed=4' },
+        { edits: [['  return 0;', '  size_t visits = 0; for (Node *p = nodes; p; p = p->next) ++visits;\n  printf("visits=%zu indexed=%zu node-larger=%d\\n", visits, sizeof nodes / sizeof nodes[0], sizeof(Node) > sizeof(int));\n  return 0;']], output: 'value=6 link_steps=2 indexed=6\nvisits=3 indexed=3 node-larger=1' }
+      ]
+    },
+    models: {
+      1: [
+        [27,['0','0',''],''],[19,['0','2',''],''],[22,['1','2','1'],''],[22,['2','2','1, 2'],''],
+        [19,['2','4','1, 2'],''],[22,['3','4','1, 2, 3'],''],[22,['4','4','1, 2, 3, 4'],''],[19,['4','8','1, 2, 3, 4'],''],
+        [22,['5','8','1, 2, 3, 4, 5'],''],[33,['5','8','1, 2, 3, 4, 5'],'length=5 capacity=8 last=5']
+      ],
+      2: [
+        [8,['NULL, b','NULL, b','a, NULL'],''],[9,['NULL, b','a, b','a, NULL'],''],
+        [11,['NULL, b','a, b','middle, NULL'],''],[12,['NULL, middle','a, b','middle, NULL'],''],
+        [19,['NULL, middle','a, b','middle, NULL'],'forward=1,9,2 backward=9']
+      ],
+      3: [
+        [10,['head','1 → 2 → 3',''],''],[10,['node 1.next','1 → 2 → 3',''],''],
+        [12,['node 1.next','1 → 2 → 3','2 (alive)'],''],[13,['node 1.next','1 → 3','2 (detached)'],''],
+        [14,['node 1.next','1 → 3','released'],''],[36,['','1 → 3','released'],'removed=1'],
+        [39,['','1 → 3','released'],'removed=1\n1 3']
+      ]
+    },
+    tables: { 4: ['Append within capacity','Successful growth','Insertion, removal or reorder','Free or remove an owned node'] }
   }
 };
 
@@ -971,7 +1098,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1151,6 +1278,21 @@ async function verifyChapter(browser, url, chapter, cases) {
         'picked: 1 0 weight=5 value=7 oracle=7', 'picked: weight=0 value=0 oracle=0',
         'picked: 2 weight=4 value=9 oracle=9', 'picked: 1 0 weight=4 value=6 oracle=6',
         'picked: weight=0 value=0 oracle=0'
+      ].join('\n'));
+    }
+    if (cases.listWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(source.slice(0, main) + listWorkshopFixture);
+      await run([
+        'removed=1 remaining: 1 2', 'absent=0', 'empty=1',
+        'forward: 1 9 2 backward: 2 9 1 valid=1',
+        'forward: 1 2 backward: 2 1 valid=1',
+        'forward: 2 backward: 2 valid=1',
+        'forward: backward: valid=1', 'detached=1'
       ].join('\n'));
     }
     for (const id of cases.practices) {

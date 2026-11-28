@@ -1,10 +1,7 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct {
   int *data;
@@ -12,16 +9,17 @@ typedef struct {
 } Vector;
 bool append(Vector *v, int x) {
   if (v->length == v->capacity) {
+    if (v->capacity > SIZE_MAX / 2) return false;
     size_t cap = v->capacity ? v->capacity * 2 : 2;
-    if (v->capacity > SIZE_MAX / 2 || cap > SIZE_MAX / sizeof *v->data)
-      return false;
+    if (cap > SIZE_MAX / sizeof *v->data) return false;
     int *next = realloc(v->data, cap * sizeof *next);
     if (!next)
       return false;
     v->data = next;
     v->capacity = cap;
   }
-  v->data[v->length++] = x;
+  v->data[v->length] = x;
+  ++v->length;
   return true;
 }
 
