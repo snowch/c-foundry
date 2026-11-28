@@ -29,16 +29,29 @@
   $('step-next').onclick=()=>{if(step===current.steps.length-1){$('step-details').open=false;$('exercise-title').scrollIntoView({block:'start'});$('editor').focus({preventScroll:true});}else{step++;renderStep();}};
   $('prediction-check').onclick=()=>{const choice=document.querySelector('input[name="prediction"]:checked');$('prediction-feedback').textContent=choice?`${Number(choice.value)===current.answer?'Correct.':'Not quite.'} ${current.why}`:'Choose an answer first.';};
   function comparisons(n){let lo=0,hi=n-1,count=0;while(lo<=hi){count++;const mid=lo+Math.floor((hi-lo)/2);if(mid===n-1)break;lo=mid+1;}return count;}
+  const sizeRange=$('complexity-size'), sizeSlider=$('complexity-slider');
+  sizeSlider.setAttribute('aria-valuemin',String(2**Number(sizeRange.min)));
+  sizeSlider.setAttribute('aria-valuemax',String(2**Number(sizeRange.max)));
   function updateComplexity(){
-    const slider=$('complexity-size');
-    const n=2**Number(slider.value),size=n.toLocaleString(),doubledSize=(n*2).toLocaleString();
+    const n=2**Number(sizeRange.value),size=n.toLocaleString('en'),doubledSize=(n*2).toLocaleString('en');
     const binary=comparisons(n),doubledBinary=comparisons(n*2);
     const valueText=`${size} elements`;
     $('complexity-n').textContent=valueText;
-    slider.setAttribute('aria-valuetext',valueText);
+    sizeSlider.setAttribute('aria-valuenow',String(n));
+    sizeSlider.setAttribute('aria-valuetext',valueText);
     $('search-comparison').innerHTML=`<table><thead><tr><th>List size</th><th>Linear comparisons</th><th>Binary comparisons</th></tr></thead><tbody><tr><td>${size}</td><td>${size}</td><td>${binary}</td></tr><tr><td>${doubledSize} (doubled)</td><td>${doubledSize}</td><td>${doubledBinary}</td></tr></tbody></table>`;
     $('doubling-note').textContent=`Doubling from ${size} to ${doubledSize}: linear adds ${size} comparisons; binary adds ${doubledBinary-binary}.`;
   }
-  $('complexity-size').oninput=updateComplexity;
+  sizeRange.oninput=updateComplexity;
+  sizeRange.onfocus=()=>sizeSlider.focus({preventScroll:true});
+  sizeSlider.onkeydown=event=>{
+    const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-2,PageUp:2}[event.key];
+    if(event.key==='Home')sizeRange.value=sizeRange.min;
+    else if(event.key==='End')sizeRange.value=sizeRange.max;
+    else if(Number.isInteger(delta))sizeRange.value=String(Number(sizeRange.value)+delta);
+    else return;
+    event.preventDefault();
+    updateComplexity();
+  };
   window.lessonVisuals={show,updateComplexity};
 })();

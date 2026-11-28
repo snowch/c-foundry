@@ -741,18 +741,37 @@ async function verifyChapter(browser, url, chapter, cases) {
       await run(variant.output);
       await page.goto(url + '#/' + chapter);
       const slider = page.getByRole('slider', { name: 'List size', exact: true });
+      assert.equal(await page.getByRole('slider').count(), 1);
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Accessibility.enable');
+      const { root } = await cdp.send('DOM.getDocument');
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#complexity-slider' });
+      async function expectAccessibleSize(size) {
+        assert.equal(await slider.getAttribute('aria-valuetext'), size.toLocaleString('en') + ' elements');
+        const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false });
+        assert.equal(nodes[0].name.value, 'List size');
+        assert.equal(nodes[0].value.value, size);
+      }
       await slider.focus();
       await page.keyboard.press('Home');
-      assert.equal(await slider.getAttribute('aria-valuetext'), '2 elements');
+      await expectAccessibleSize(2);
       await page.keyboard.press('ArrowRight');
       await page.keyboard.press('ArrowRight');
-      assert.equal(await slider.getAttribute('aria-valuetext'), '8 elements');
+      await expectAccessibleSize(8);
       const comparison = page.locator('#search-comparison tbody td');
       assert.deepEqual(await comparison.allTextContents(), ['8', '8', '4', '16 (doubled)', '16', '5']);
       await page.keyboard.press('ArrowRight');
       assert.deepEqual(await comparison.allTextContents(), ['16', '16', '5', '32 (doubled)', '32', '6']);
       await page.keyboard.press('End');
-      assert.equal(await slider.getAttribute('aria-valuetext'), await page.evaluate(() => (1024).toLocaleString() + ' elements'));
+      await expectAccessibleSize(1024);
+      const range = page.locator('#complexity-size');
+      const bounds = await range.boundingBox();
+      await range.tap({ position: { x: Math.floor(bounds.width / 2), y: Math.floor(bounds.height / 2) } });
+      const tappedSize = 2 ** Number(await range.inputValue());
+      assert.notEqual(tappedSize, 1024);
+      assert.ok(await slider.evaluate(element => element === document.activeElement));
+      await expectAccessibleSize(tappedSize);
+      await cdp.detach();
       assert.match(await page.locator('#complexity-view').textContent(), /look for the final value/);
     }
     for (const id of cases.practices) {
