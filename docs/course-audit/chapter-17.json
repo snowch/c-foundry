@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 17,
   "part": 4,
-  "reviewedItems": 429,
+  "reviewedItems": 431,
   "routes": {
     "#/chapter/queues": {
       "prerequisites": [],
@@ -43,7 +43,7 @@
       "prerequisites": [
         "Verify a ring invariant and postfix output"
       ],
-      "reviewedItems": 47
+      "reviewedItems": 49
     }
   },
   "rationales": {
@@ -368,7 +368,7 @@
     {"route": "#/chapter/queues/5", "source": "dist/readings.js", "field": "sourceTrace.stepLabels.4", "severity": "moderate", "rationale": "chapter5", "evidence": "model", "items": [["a1", "add", null, "Operation"]]},
     {"route": "#/chapter/queues/5", "source": "dist/readings.js", "field": "sourceTrace.outputLabel.0", "severity": "moderate", "rationale": "chapter5", "evidence": "model", "items": [["a1", "add", null, "Modeled output"]]},
     {"route": "#/chapter/queues/practice", "source": "dist/part4.js", "field": "project.goal", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Build a circular queue and use a stack to evaluate expressions.", "Verify a circular queue and a postfix evaluator."]]},
-    {"route": "#/chapter/queues/practice", "source": "dist/part4.js", "field": "project.tasks.0", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Extend tokenization to multi-digit integers and add checked arithmetic and division-by-zero handling.", "Use the supplied circular queue editor."], ["a2", "add", null, "Check each successful and rejected operation."], ["a3", "add", null, "Fill, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound."]]},
+    {"route": "#/chapter/queues/practice", "source": "dist/part4.js", "field": "project.tasks.0", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Extend tokenization to multi-digit integers and add checked arithmetic and division-by-zero handling.", "This editor shares your saved draft of Circular buffers (lesson 2)."], ["a2", "add", null, "If you previously edited Expression evaluation (lesson 5), that draft remains available in lesson 5."], ["a3", "add", null, "Check the queue’s successful and rejected operations."], ["a4", "add", null, "Fill it, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/part4.js", "field": "project.tasks.1", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Test an empty pop, a full push, wrapped indices, missing operands, an unknown operator, and overflowing arithmetic.", "In the separate expression-evaluation lesson, use its checked evaluate and apply functions."], ["a2", "add", null, "Test invalid strings and a rejected arithmetic operation."], ["a3", "add", null, "Save a sentinel in the output and verify rejection preserves it."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/part4.js", "field": "project.tasks.2", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "For a successful expression, compare the result with a hand calculation."], ["a2", "add", null, "For a queue, compare the entire drained sequence and check head and count at each operation."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/part4.js", "field": "project.checks.0", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Check FIFO order for the ring and right-before-left popping for postfix subtraction; rejected operations must preserve state.", "Both full and empty rejections preserve documented state and output."], ["a2", "add", null, "Wrapped physical slots still drain in insertion order."]]},
@@ -380,7 +380,7 @@
     {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.p.3", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "Extend the example from Circular buffers."], ["a2", "add", null, "The tasks below are changes for you to make; the page does not implement them automatically."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.a.4", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "Circular buffers"]]},
     {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.h2.5", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "Your task"]]},
-    {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.li.6", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Test an empty pop, a full push, wrapped indices, missing operands, an unknown operator, and overflowing arithmetic.", "Use the supplied circular queue editor."], ["a2", "add", null, "Check each successful and rejected operation."], ["a3", "add", null, "Fill, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound."]]},
+    {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.li.6", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Test an empty pop, a full push, wrapped indices, missing operands, an unknown operator, and overflowing arithmetic.", "This editor shares your saved draft of Circular buffers (lesson 2)."], ["a2", "add", null, "If you previously edited Expression evaluation (lesson 5), that draft remains available in lesson 5."], ["a3", "add", null, "Check the queue’s successful and rejected operations."], ["a4", "add", null, "Fill it, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.li.7", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "In the separate expression-evaluation lesson, use its checked evaluate and apply functions."], ["a2", "add", null, "Test invalid strings and a rejected arithmetic operation."], ["a3", "add", null, "Save a sentinel in the output and verify rejection preserves it."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.li.8", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["a1", "add", null, "For a successful expression, compare the result with a hand calculation."], ["a2", "add", null, "For a queue, compare the entire drained sequence and check head and count at each operation."]]},
     {"route": "#/chapter/queues/practice", "source": "dist/readings.js", "field": "project.h2.9", "severity": "moderate", "rationale": "chapter6", "evidence": "practice", "items": [["s1", "rewrite", "Check your work", "Implement your changes"]]},

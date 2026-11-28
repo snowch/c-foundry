@@ -512,7 +512,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Verify a circular queue and a postfix evaluator.
 
-1. Use the supplied circular queue editor. Check each successful and rejected operation. Fill, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound.
+1. This editor shares your saved draft of Circular buffers (lesson 2). If you previously edited Expression evaluation (lesson 5), that draft remains available in lesson 5. Check the queue’s successful and rejected operations. Fill it, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound.
 2. In the separate expression-evaluation lesson, use its checked evaluate and apply functions. Test invalid strings and a rejected arithmetic operation. Save a sentinel in the output and verify rejection preserves it.
 3. For a successful expression, compare the result with a hand calculation. For a queue, compare the entire drained sequence and check head and count at each operation.
 

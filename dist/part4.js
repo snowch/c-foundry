@@ -410,7 +410,7 @@ window.PART_FOUR = {
     "practicePlan": {
       "goal": "Implement list operations and compare them with a dynamic array.",
       "tasks": [
-        "The editor supplies the singly linked removal example and its heap cleanup. Run head, middle, tail and missing-value removal by changing the target. Test the singleton and empty cases and a duplicate value, where only the first match is removed.",
+        "This editor shares your saved draft of Insertion, removal, and traversal (lesson 3). If you previously edited Locality, memory overhead, and operation costs (lesson 5), that draft remains available in lesson 5. Run head, middle, tail and missing-value removal by changing the target. Test the singleton and empty cases and a duplicate value, where only the first match is removed.",
         "Use the local Node fixture and link_after from the doubly linked lesson as your second starter. Add a detach helper for local nodes: update the previous node’s next or the head pointer, update the successor’s previous or the tail pointer, then set both links of the detached node to NULL. This helper does not release caller-owned local objects.",
         "Check forward and reverse traversals after each edit. Verify reciprocal links, empty head and tail, and endpoints. Compare a known-node splice with indexed lookup in the growable array."
       ],
@@ -824,7 +824,7 @@ window.PART_FOUR = {
     "practicePlan": {
       "goal": "Verify a circular queue and a postfix evaluator.",
       "tasks": [
-        "Use the supplied circular queue editor. Check each successful and rejected operation. Fill, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound.",
+        "This editor shares your saved draft of Circular buffers (lesson 2). If you previously edited Expression evaluation (lesson 5), that draft remains available in lesson 5. Check the queue’s successful and rejected operations. Fill it, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound.",
         "In the separate expression-evaluation lesson, use its checked evaluate and apply functions. Test invalid strings and a rejected arithmetic operation. Save a sentinel in the output and verify rejection preserves it.",
         "For a successful expression, compare the result with a hand calculation. For a queue, compare the entire drained sequence and check head and count at each operation."
       ],
