@@ -44,8 +44,60 @@ assert.equal(projects,36);
 // Browser Linux keeps a stable return to the project, including after a direct reload.
 go('/chapter/larger-programs/practice');const launch=$('[data-linux-command]');assert.ok(launch.getAttribute('href').endsWith('/practice'));launch.click();assert.equal($('#linux-return').getAttribute('href'),'#/chapter/larger-programs/practice');$('#linux-return').click();assert.ok($('[data-project-complete]'));
 go('/linux/larger-programs/'+encodeURIComponent('make project PROJECT=record-store')+'/practice');assert.equal($('#linux-return').getAttribute('href'),'#/chapter/larger-programs/practice');
-// A project continues the same example draft rather than silently replacing edits.
-go('/chapter/lists/5');$('#editor').value='// shared chapter project draft';$('#editor').dispatchEvent(new w.Event('input'));go('/chapter/lists/practice');assert.equal($('#editor').value,'// shared chapter project draft');
+// Retain a draft stored by the previous workshop route, and keep the new
+// workshop draft shared with its current example without moving or resetting work.
+function snapshotStorage(window) {
+ return Object.fromEntries(Object.keys(window.localStorage).map(key=>[key,window.localStorage.getItem(key)]));
+}
+function verifyChangedWorkshop(chapter, previousTopic, currentTopic) {
+ const oldId='example-'+chapter+'-'+previousTopic, currentId='example-'+chapter+'-'+currentTopic;
+ const oldDraft='// previous workshop draft', newDraft='// current workshop draft';
+ const oldInput='old input', newInput='new input';
+ const previousRoute='/chapter/'+chapter+'/'+previousTopic;
+ const currentRoute='/chapter/'+chapter+'/'+currentTopic;
+ const projectRoute='/chapter/'+chapter+'/practice';
+ const seed={
+  'c-foundry-v1':JSON.stringify({selected:oldId,drafts:{[oldId]:oldDraft},inputs:{[oldId]:oldInput}}),
+  ['c-foundry:lesson-done:v1:'+chapter+'/'+previousTopic]:'true',
+  ['c-foundry:practice-done:v1:project-'+chapter]:'true'
+ };
+ const upgrade=setup({saved:seed});
+ upgrade.go(projectRoute);
+ const starter=upgrade.w.LESSONS.find(l=>l.id===currentId).code;
+ assert.equal(upgrade.$('#editor').value,starter);
+ assert.equal(upgrade.$('[data-project-complete]').checked,true);
+ assert.match(upgrade.$('.practice-content').textContent,new RegExp('lesson '+currentTopic));
+ assert.match(upgrade.$('.practice-content').textContent,new RegExp('draft remains available in lesson '+previousTopic));
+ upgrade.$('#editor').value=newDraft;
+ upgrade.$('#editor').dispatchEvent(new upgrade.w.Event('input'));
+ upgrade.$('#stdin').value=newInput;
+ upgrade.$('#stdin').dispatchEvent(new upgrade.w.Event('input'));
+ upgrade.go(currentRoute);
+ assert.equal(upgrade.$('#editor').value,newDraft);
+ assert.equal(upgrade.$('#stdin').value,newInput);
+ upgrade.go(previousRoute);
+ assert.equal(upgrade.$('#editor').value,oldDraft);
+ assert.equal(upgrade.$('#stdin').value,oldInput);
+ assert.equal(upgrade.$('[data-lesson-complete]').checked,true);
+ upgrade.go(projectRoute);
+ assert.equal(upgrade.$('#editor').value,newDraft);
+ const persisted=snapshotStorage(upgrade.w);
+ upgrade.dom.window.close();
+ const reloaded=setup({saved:persisted});
+ reloaded.go(projectRoute);
+ assert.equal(reloaded.$('#editor').value,newDraft);
+ assert.equal(reloaded.$('#stdin').value,newInput);
+ assert.equal(reloaded.$('[data-project-complete]').checked,true);
+ reloaded.go(currentRoute);
+ assert.equal(reloaded.$('#editor').value,newDraft);
+ reloaded.go(previousRoute);
+ assert.equal(reloaded.$('#editor').value,oldDraft);
+ assert.equal(reloaded.$('#stdin').value,oldInput);
+ assert.equal(reloaded.$('[data-lesson-complete]').checked,true);
+ reloaded.dom.window.close();
+}
+verifyChangedWorkshop('lists','5','3');
+verifyChangedWorkshop('queues','5','2');
 t.dom.window.close();
 const failed=setup({fail:'c-foundry:practice-done:'});failed.go('/lesson/hello');failed.$('#practice-complete').click();assert.match(failed.$('#practice-completion-note').textContent,/session only/);assert.throws(()=>failed.w.cFoundryApp.saveForRestart(),/completion/);failed.dom.window.close();
 const readingFailed=setup({fail:'c-foundry:lesson-done:'});readingFailed.$('[data-lesson-complete]').click();readingFailed.$('#preview-content .page-navigation a:last-child').click();assert.equal(readingFailed.w.location.hash,'#/lesson/hello');assert.match(readingFailed.$('#practice-reading-note').textContent,/session only/);readingFailed.dom.window.close();
