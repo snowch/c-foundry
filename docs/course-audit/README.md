@@ -35,3 +35,7 @@ The [Chapter 3 ledger](chapter-03.json) covers 368 items across the overview, fi
 ## Chapter 4 · Functions and program structure
 
 The [Chapter 4 ledger](chapter-04.json) covers 407 items across the overview, five readings, rectangle practice and running-sum practice. It records the call/return model, caller and parameter values, static and automatic storage, and the distinction between source assertions and Console output. The browser walkthrough runs a prototype edit, checks both storage durations, verifies assertion failure and repair, and runs both graded practices. [Chapter 4 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242763139)
+
+## Chapter 5 · Arrays and strings
+
+The [Chapter 5 ledger](chapter-05.json) covers 628 items across the overview, five readings and text-counting practice. It includes the array and word-count traces, the rendered fgets controls, the edited-run text alternative and the byte and terminator contracts. The browser walkthrough compares the original and edited programs and checks exact-fit, truncated and empty reads. [Chapter 5 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242763139)

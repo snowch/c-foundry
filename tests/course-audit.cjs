@@ -7,7 +7,8 @@ const ledgers = [
   ['first-program', '01'],
   ['values', '02'],
   ['control-flow', '03'],
-  ['functions', '04']
+  ['functions', '04'],
+  ['arrays-strings', '05']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'readings'];
@@ -50,7 +51,8 @@ function cComments(source) {
 function collect(chapterId, revision, overrides = {}) {
   const chapterRoute = '#/chapter/' + chapterId;
   const firstChapter = chapterId === 'first-program';
-  const dom = new JSDOM('', { url: 'https://example.test', runScripts: 'outside-only' });
+  const modelRoute = chapterId === 'arrays-strings' ? chapterRoute + '/3' : '';
+  const dom = new JSDOM('', { url: 'https://example.test/' + modelRoute, runScripts: 'outside-only' });
   const { window } = dom;
   try {
     for (const file of files) {
@@ -149,6 +151,60 @@ function collect(chapterId, revision, overrides = {}) {
       }
       window.document.body.innerHTML = window.authoredLessons.render(chapter, topic);
       const rendered = window.document.body;
+      if (route === modelRoute) {
+        const model = rendered.querySelector('[data-concept="fgets-buffer"]');
+        const read = (field, element, kind) => {
+          const text = element?.getAttribute('aria-label') || element?.textContent;
+          add(route, 'dist/concepts.js', 'fgets-buffer.' + field, text, kind);
+        };
+        for (const [field, selector] of [
+          ['inputLabel', '.memory-examples label'], ['customLabel', 'option[value="custom"]'],
+          ['instructions', '.memory-help'], ['streamLabel', '.memory-stream-label'],
+          ['groupLabel', '.memory-controls'], ['descriptionLabel', '.concept-text summary']
+        ]) read(field, model.querySelector(selector));
+        for (const button of model.querySelectorAll('[data-memory]')) read('button.' + button.dataset.memory, button);
+        for (const [index, item] of [...model.querySelectorAll('.memory-legend li')].entries()) read('legend.' + index, item);
+        const snapshot = (state) => {
+          for (const selector of ['phase', 'count', 'equation', 'source', 'unread', 'stream']) {
+            const element = model.querySelector('.memory-' + selector);
+            if (element && !element.hidden) read(state + '.' + selector, element, selector === 'stream' ? 'literal' : 'prose');
+          }
+          read(state + '.description', model.querySelector('.concept-text p'));
+        };
+        const input = window.document.createElement('textarea');
+        input.id = 'stdin';
+        const editor = input.cloneNode();
+        editor.id = 'editor';
+        editor.value = lesson.code;
+        rendered.append(input, editor);
+        snapshot('starter');
+        model.querySelector('[data-memory="before"]').click();
+        snapshot('before');
+        model.querySelector('[data-memory="next"]').click();
+        snapshot('copiedByte');
+        const examples = model.querySelector('#memory-example');
+        for (const name of ['short', 'long']) {
+          examples.value = name;
+          examples.dispatchEvent(new window.Event('change', { bubbles: true }));
+          snapshot(name);
+        }
+        input.readOnly = true;
+        examples.value = 'original';
+        examples.dispatchEvent(new window.Event('change', { bubbles: true }));
+        read('waiting.source', model.querySelector('.memory-source'));
+        input.readOnly = false;
+        input.value = '';
+        input.dispatchEvent(new window.Event('input', { bubbles: true }));
+        snapshot('emptyInput');
+        const dispatchRun = code => window.dispatchEvent(new window.CustomEvent('c-foundry:program-run', {
+          detail: { lessonId: 'example-arrays-strings-3', code, input: lesson.input }
+        }));
+        dispatchRun(lesson.code);
+        snapshot('completedRun');
+        dispatchRun(lesson.code.replace('line[32]', 'line[8]'));
+        read('editedRun.source', model.querySelector('.memory-source'));
+        read('editedRun.description', model.querySelector('.concept-text p'));
+      }
       const tables = rendered.querySelectorAll('.lesson-table');
       const expectedTable = lesson.exampleTable;
       assert.equal(tables.length, expectedTable ? 1 : 0, route + ' authored example table count');

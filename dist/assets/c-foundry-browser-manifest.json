@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1042338,
-  "sha256": "284aa4dc1c20c7ecb322a74722697969fcce1a860a955ad76082d11680bd2ded",
+  "bytes": 1043222,
+  "sha256": "addfc0eba74a0ac8ebe8ad4b9a6c7ae6679ee97133ddfdadbc087e3149b320be",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 50818,
-      "sha256": "b099c97f5b6a33f8090a9e705267ba01e2bbd05625d2c1da98d4c99d7a88662d"
+      "bytes": 50844,
+      "sha256": "cb270ea7862866963423918774536c8f94bb75c7fc9e5ddff3e5c7c651ef83be"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -711,8 +711,8 @@
     },
     {
       "path": "native/chapters/arrays-strings/README.md",
-      "bytes": 21139,
-      "sha256": "9157902e5bb8bc9a83617993d65253e412fdbc052be516fd206eb596aca5ae08"
+      "bytes": 24643,
+      "sha256": "c12686e87b177749602f0709465ed6bf2691b49c18767bcdabbf12f0c6677dab"
     },
     {
       "path": "native/chapters/atomics/README.md",
