@@ -1,9 +1,6 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 enum { TABLE_CAP = 8 };
@@ -33,33 +30,12 @@ Status insert_row(Table *t, Row row) {
   t->rows[t->count++] = row;
   return OK;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-
 int main(void) {
   Table t = {.count = 0};
-  insert_row(&t, (Row){1, "Ada", 90});
-  insert_row(&t, (Row){2, "Grace", 80});
+  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;
+  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;
   int i = find_row(&t, 2);
-  printf("position=%d id=%u\n", i, (unsigned)t.rows[i].id);
+  if (i < 0) puts("missing");
+  else printf("position=%d id=%" PRIu32 "\n", i, t.rows[i].id);
   return 0;
 }

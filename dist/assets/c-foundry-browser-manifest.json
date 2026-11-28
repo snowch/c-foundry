@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1078832,
-  "sha256": "c019e69f1a9b975cd91309cd3ac80b2a2f7e453270182ffa8d871dcf40aaa356",
+  "bytes": 1081189,
+  "sha256": "c411e925cf13baba8bb2db2ba990bef219cca591bf349ff9c04851e16175c7fc",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86092,
-      "sha256": "6f007de7baf88a58c6d25a6d57195c0da785fb5bb426e9783aa0ad6cde5dafef"
+      "bytes": 86103,
+      "sha256": "33e3d0a83c90d93686919d22c01f9bffff3a5d29423d4e9f7d51b9456ce61110"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -751,8 +751,8 @@
     },
     {
       "path": "native/chapters/database-foundations/README.md",
-      "bytes": 23514,
-      "sha256": "1b588aa8fdd953e1f2d3968108f62656296f8ab6cdd4fd73f2eabc6685fc8f29"
+      "bytes": 26910,
+      "sha256": "31f61b9860e9a77dd72990181fa948010ef08eedba99ac013319a5b27346b10a"
     },
     {
       "path": "native/chapters/execution/README.md",
@@ -1331,28 +1331,28 @@
     },
     {
       "path": "native/examples/database-foundations-1.c",
-      "bytes": 1500,
-      "sha256": "2b137a5dfaa610568d14159c6830c33c94dbb58ecbffd27aaa7ecbc80713c879"
+      "bytes": 1058,
+      "sha256": "fdbae95483a2885fa591f0a01124a7aa0fdb22832969983b27e9ba0dd26dd065"
     },
     {
       "path": "native/examples/database-foundations-2.c",
-      "bytes": 1589,
-      "sha256": "d404cf2a2dc520944147c84e088b8e6899df322fc5e279709d0d3d69dd5a0598"
+      "bytes": 1038,
+      "sha256": "223e2038ee03a07c98755a15dae159f875217a9bad67ec6e9ba5dc51b061f734"
     },
     {
       "path": "native/examples/database-foundations-3.c",
-      "bytes": 1631,
-      "sha256": "200d3bb2a1c26a8b6dfff37ba1670ee65febf12c321467c16006ac51b9915e93"
+      "bytes": 1230,
+      "sha256": "3c806e79ba616559a6d5b5786727c1a84e9e94c46495d235da956ef668ae9d41"
     },
     {
       "path": "native/examples/database-foundations-4.c",
-      "bytes": 2012,
-      "sha256": "48e6d0bfdaa3afdedde1a3a60cea3a2c87d8bca0f21aac6aaaa0c89f6f35c7ef"
+      "bytes": 2213,
+      "sha256": "91b08829777bb80c154eff72c757952b347f6e90b51837a01f26232272ecf951"
     },
     {
       "path": "native/examples/database-foundations-5.c",
-      "bytes": 1672,
-      "sha256": "3dcd44bcdc216b0ea2a5415c7d4b6e5b4b27c08846b795fb38910f342fe32ebf"
+      "bytes": 1286,
+      "sha256": "8c7e723e511e9479bb86ff96e98046d0339b1c033554206e3b77d8ef0122baa1"
     },
     {
       "path": "native/examples/execution-1.c",
@@ -2541,8 +2541,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 42442,
-      "sha256": "97f19706eb470f935c3074757cd812351c8cb149e0820d62976397b7eceae538"
+      "bytes": 42468,
+      "sha256": "57308de0d3ab63d5f7d54180f744e08560fe8fdd68b430b48e37c6aa604f5228"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -3381,8 +3381,8 @@
     },
     {
       "path": "tools/check_examples.py",
-      "bytes": 1714,
-      "sha256": "4d3bd91e95453588a679180e30fa99f794a472233dd55951b87dac6f4ed5440b"
+      "bytes": 3006,
+      "sha256": "fcf7f12834bd59e0272b506a2e28b55d8ff7fde89386b1f9c8789c180a78af2f"
     },
     {
       "path": "tools/check_help.py",

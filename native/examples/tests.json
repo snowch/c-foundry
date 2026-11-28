@@ -818,7 +818,7 @@
     {
       "name": "Designing a deliberately small database",
       "input": "",
-      "expected": "inserted=1 duplicate=1 rows=1"
+      "expected": "inserted=1 duplicate=1 second_ok=0 rows=1\n1 | Ada | 90"
     }
   ],
   "database-foundations-4": [

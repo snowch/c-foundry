@@ -1,9 +1,7 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 enum { TABLE_CAP = 8 };
@@ -33,31 +31,38 @@ Status insert_row(Table *t, Row row) {
   t->rows[t->count++] = row;
   return OK;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
 void display(const Table *t) {
   for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id, t->rows[i].name, t->rows[i].score);
 }
+
+typedef enum { END, LINE, TOO_LONG, INVALID_LINE, IO_ERROR } ReadStatus;
+
+ReadStatus read_line(char line[65]) {
+  size_t n = 0;
+  bool long_line = false, invalid = false;
+  int ch;
+  while ((ch = getchar()) != EOF && ch != '\n') {
+    if (n < 64) line[n++] = (char)ch;
+    else long_line = true;
+    if (ch == 0) invalid = true;
+  }
+  if (ch == EOF && ferror(stdin)) return IO_ERROR;
+  if (ch == EOF && n == 0 && !long_line) return END;
+  if (ch == '\n' && n && line[n - 1] == '\r') --n;
+  if (long_line || n > 63) return TOO_LONG;
+  for (size_t i = 0; i < n; ++i)
+    if (line[i] == '\r') invalid = true;
+  if (invalid) return INVALID_LINE;
+  line[n] = 0;
+  return LINE;
+}
+
 void command(Table *t, const char *line) {
-  if (strcmp(line, "insert-demo") == 0) {
+  if (strcmp(line, "insert-demo") == 0)
     puts(insert_row(t, (Row){1, "Ada", 90}) == OK ? "inserted" : "rejected");
-  } else if (strcmp(line, "select") == 0)
+  else if (strcmp(line, "select") == 0)
     display(t);
   else
     puts("unknown command");
@@ -65,19 +70,14 @@ void command(Table *t, const char *line) {
 
 int main(void) {
   Table t = {.count = 0};
-  char line[64];
-  while (fgets(line, sizeof line, stdin)) {
-    if (!strchr(line, '\n') && !feof(stdin)) {
-      int c;
-      while ((c = getchar()) != '\n' && c != EOF) {
-      }
-      puts("line too long");
-      continue;
-    }
-    line[strcspn(line, "\r\n")] = 0;
-    command(&t, line);
+  char line[65];
+  for (;;) {
+    ReadStatus status = read_line(line);
+    if (status == END) break;
+    if (status == IO_ERROR) return 1;
+    if (status == TOO_LONG) puts("line too long");
+    else if (status == INVALID_LINE) puts("invalid line");
+    else command(&t, line);
   }
-  if (ferror(stdin))
-    return 1;
   return 0;
 }

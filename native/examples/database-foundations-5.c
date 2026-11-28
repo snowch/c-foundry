@@ -1,9 +1,6 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 enum { TABLE_CAP = 8 };
@@ -33,35 +30,22 @@ Status insert_row(Table *t, Row row) {
   t->rows[t->count++] = row;
   return OK;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-
 int main(void) {
   Table t = {.count = 0};
-  if (insert_row(&t, (Row){1, "Ada", 90}) != OK)
+  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) {
+    puts("FAIL first insert");
     return 1;
-  if (insert_row(&t, (Row){1, "Other", 0}) != DUPLICATE || t.count != 1 ||
-      strcmp(t.rows[0].name, "Ada") != 0)
+  }
+  if (insert_row(&t, (Row){1, "Other", 0}) != DUPLICATE) {
+    puts("FAIL duplicate status");
     return 1;
+  }
+  int i = find_row(&t, 1);
+  if (t.count != 1 || i < 0 || (size_t)i >= t.count || t.rows[i].id != 1 ||
+      strcmp(t.rows[i].name, "Ada") != 0 || t.rows[i].score != 90) {
+    puts("FAIL retained row");
+    return 1;
+  }
   puts("acceptance: insert duplicate preserve passed");
   return 0;
 }

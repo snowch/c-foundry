@@ -433,6 +433,42 @@ int main(void) {
 }
 `;
 
+
+const databaseWorkshopFixture = String.raw`static int same(const Table *a, const Table *b) {
+  if(a->count!=b->count || a->count>TABLE_CAP)return 0;
+  for(size_t i=0;i<a->count;++i) {
+    const Row *x=&a->rows[i],*y=&b->rows[i];
+    if(x->id!=y->id || x->score!=y->score || !memchr(x->name,0,sizeof x->name) || !memchr(y->name,0,sizeof y->name) || strcmp(x->name,y->name)!=0)return 0;
+  }
+  return 1;
+}
+
+int main(void) {
+  Table t={.count=0};
+  int empty=find_row(&t,1)==-1 && t.count==0;
+  Table before=t;
+  int invalid=insert_row(&t,(Row){0,"Zero",0})==INVALID && same(&t,&before);
+  invalid &= insert_row(&t,(Row){2,"",5})==INVALID && same(&t,&before);
+  Row long_name={3,"",6};memset(long_name.name,'x',sizeof long_name.name);
+  invalid &= insert_row(&t,long_name)==INVALID && same(&t,&before);
+  Row source={1,"",UINT32_MAX};memset(source.name,'a',31);source.name[31]=0;
+  if(insert_row(&t,source)!=OK)return 1;
+  source.name[0]='z';
+  int copied=t.rows[0].name[0]=='a'&&memchr(t.rows[0].name,0,sizeof t.rows[0].name)==&t.rows[0].name[31]&&t.rows[0].score==UINT32_MAX;
+  for(uint32_t id=2;id<=TABLE_CAP;++id)if(insert_row(&t,(Row){id,"Name",id})!=OK)return 1;
+  before=t;
+  int full=insert_row(&t,(Row){9,"Extra",0})==FULL;
+  int preserved=same(&t,&before);
+  int duplicate=insert_row(&t,(Row){1,"Different",0})==DUPLICATE;
+  preserved &= same(&t,&before);
+  int invalid_full=insert_row(&t,(Row){1,"",0})==INVALID;
+  preserved &= same(&t,&before);
+  printf("empty=%d invalid=%d copied=%d full=%d duplicate=%d invalid_full=%d preserved=%d count=%zu\n",
+         empty,invalid,copied,full,duplicate,invalid_full,preserved,t.count);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -1430,6 +1466,52 @@ const chapters = {
       ]
     },
     tables: { 1: ['0–1','0–2','2–3'] }
+  },
+  'database-foundations': {
+    practices: [],
+    databaseWorkshop: true,
+    starters: [
+      '1 | Ada | 90','position=1 id=2','inserted=1 duplicate=1 second_ok=0 rows=1\n1 | Ada | 90',
+      'inserted\n1 | Ada | 90\nunknown command','acceptance: insert duplicate preserve passed'
+    ],
+    variants: {
+      1: [
+        { edits: [['{1, "Ada", 90}', '{1, "Ada", 95}']], output:'1 | Ada | 95' },
+        { edits: [['  display(&t);','  Status duplicate = insert_row(&t,(Row){1,"Other",10});\n  printf("duplicate=%d\\n",duplicate==DUPLICATE);\n  display(&t);']], output:'duplicate=1\n1 | Ada | 90' }
+      ],
+      2: [
+        { edits: [['  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;',
+          '  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;']], output:'position=0 id=2' },
+        { edits: [['find_row(&t, 2)','find_row(&t, 9)']], output:'missing' }
+      ],
+      3: [
+        { edits: [['{1, "Other", 0}','{2, "Other", 0}']], output:'inserted=1 duplicate=0 second_ok=1 rows=2\n1 | Ada | 90\n2 | Other | 0' },
+        { edits: [['{1, "Other", 0}','{1, "", 0}'],['  display(&t);','  printf("invalid=%d\\n",again==INVALID);\n  display(&t);']], output:'inserted=1 duplicate=0 second_ok=0 rows=1\ninvalid=1\n1 | Ada | 90' }
+      ],
+      4: [
+        { input:'insert-demo\nselect\nwat\nselect\n', output:'inserted\n1 | Ada | 90\nunknown command\n1 | Ada | 90' },
+        { input:'insert-demo\n'+'x'.repeat(64)+'select\nselect\n', output:'inserted\nline too long\n1 | Ada | 90' },
+        { input:'insert-demo\n'+'x'.repeat(63)+'\nselect', output:'inserted\nunknown command\n1 | Ada | 90' },
+        { input:'insert-demo\nselect', output:'inserted\n1 | Ada | 90' },
+        { input:'insert-demo\r\nselect\r\n', normalizedInput:'insert-demo\nselect\n', output:'inserted\n1 | Ada | 90' }
+      ],
+      5: [
+        { edits: [['{1, "Other", 0}','{1, "Grace", 0}']], output:'acceptance: insert duplicate preserve passed' },
+        { edits: [['t.rows[i].score != 90','t.rows[i].score != 95']], error:/FAIL retained row/ }
+      ]
+    },
+    models: {
+      2: [
+        [35,['0: 1 | Ada | 90','',''],''],[36,['0: 1 | Ada | 90; 1: 2 | Grace | 80','',''],''],
+        [19,['0: 1 | Ada | 90; 1: 2 | Grace | 80','2','0'],''],[19,['0: 1 | Ada | 90; 1: 2 | Grace | 80','2','1'],''],
+        [39,['0: 1 | Ada | 90; 1: 2 | Grace | 80','2','1'],'position=1 id=2']
+      ],
+      3: [
+        [40,['0','',''],''],[30,['1','1 | Ada | 90','OK'],''],[26,['1','1 | Ada | 90','DUPLICATE'],''],
+        [45,['1','1 | Ada | 90','second_ok=0'],'inserted=1 duplicate=1 second_ok=0 rows=1\n1 | Ada | 90']
+      ]
+    },
+    tables: { 1: ['id','name','score'],4:['insert-demo','select','Other line'] }
   }
 };
 
@@ -1564,7 +1646,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1609,6 +1691,7 @@ async function verifyChapter(browser, url, chapter, cases) {
         if (variant.input !== undefined) {
           await page.locator('[data-console="input"]').click();
           await page.locator('#stdin').fill(variant.input);
+          if (variant.normalizedInput !== undefined) assert.equal(await page.locator('#stdin').inputValue(), variant.normalizedInput);
         }
         await run(variant.output, variant.error);
         if (chapter === 'pointers' && topic === 1) {
@@ -1809,6 +1892,15 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.ok(main > 0);
       await editor.fill(source.slice(0, main) + graphWorkshopFixture);
       await run('verified=65536\nnegative=1 kept=1\nbad-start=1');
+    }
+    if (cases.databaseWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(source.slice(0, main) + databaseWorkshopFixture);
+      await run('empty=1 invalid=1 copied=1 full=1 duplicate=1 invalid_full=1 preserved=1 count=8');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
