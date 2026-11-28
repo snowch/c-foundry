@@ -1,22 +1,22 @@
 window.PART_ONE = {
   "first-program": {
-    "intro": "Write, run, and diagnose a complete C program. You will learn which parts of the source are declarations, statements, and output, and what the browser runner does with them.",
+    "intro": "Write and run your first C program. Learn how to change its output, fix a compiler error and look up a function in the documentation.",
     "outcomes": [
-      "Trace source through compilation, linking, and execution.",
+      "Describe how Run code turns C source into a running program.",
       "Write a valid main and format a short output message.",
-      "Use diagnostics to fix a missing-semicolon error and export a file.",
+      "Use the first compiler error to repair a missing semicolon and optionally export your source file.",
       "Find a function reference, identify its contract, and verify a documented result."
     ],
     "practice": "hello",
     "topics": {
       "1": {
-        "intro": "Your main.c file is text. Before it can run, tools prepare it, translate it, and connect it to library code.",
-        "orientation": "You don’t need to understand every build step yet. <strong>Run code</strong> handles those steps for you. For now, focus on running the program and changing its greeting. We’ll explore preprocessing, compilation, and linking further in <a href=\"#/chapter/larger-programs\">Chapter 9, Building larger programs</a>.",
-        "explanation": "<strong>Preprocessing</strong> handles lines such as <code>#include &lt;stdio.h&gt;</code>, which brings in descriptions of available functions. The <strong>compiler</strong> checks your C and translates it into an object file, one piece of the program. The <strong>linker</strong> connects that piece to library code such as <code>printf</code>. Together, these steps <strong>build</strong> the program. Here the result is <strong>WebAssembly</strong>: a binary program format the browser can run. A local build can instead produce an executable for your computer.",
+        "intro": "The editor contains a complete C program in a file named main.c. What will appear in Console when you run it?",
+        "orientation": "<strong>Run code</strong> builds and runs the program for you. If a first-run prompt appears, choose <strong>Continue run</strong>.",
+        "explanation": "Code is what you write in the editor. Output is what the program writes when it runs. Find the greeting in <strong>Console</strong> after the first run.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");\n    return 0;\n}\n",
         "expected": "Hello, C!",
-        "walkthrough": "The header declares printf. Calling printf writes the greeting and a newline. Returning zero reports successful completion to the runtime.",
-        "pitfall": "A compiler error prevents the new program from running. A runtime error happens after compilation and linking have succeeded. Treat these as different points in the process.",
+        "walkthrough": "<code>stdio.h</code> is a header that declares <code>printf</code>. A declaration tells the compiler how a function can be called. The call to <code>printf</code> writes the greeting and then a newline. The final statement, <code>return 0;</code>, reports successful completion to the runner.",
+        "pitfall": "If the build fails, the new program never starts. A runtime error occurs after a successful build. Read the diagnostic in Console to see which happened.",
         "question": "Which stage connects your program to the library code for printf?",
         "choices": [
           "Editing",
@@ -25,16 +25,18 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "The linker connects the translated program with the library code it needs.",
-        "tryit": "In main.c, replace Hello, C! with Hello, Ada! inside the printf string. Leave the newline escape in place. Choose Run code again and find Hello, Ada! in Console. The new run replaces the earlier output. Which characters changed from the original greeting?",
-        "input": ""
+        "tryit": "In main.c, change Hello, C! inside the quotes to Hello, Ada! Leave the quotes and the \\n that starts a new line. Predict the new greeting. Choose Run code and find Hello, Ada! in Console. Which part of the source controls the greeting?",
+        "input": "",
+        "prediction": "What greeting will appear in Console?",
+        "afterRun": "Your source is text. Preprocessing handles instructions such as <code>#include</code>. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. <a href=\"#/chapter/larger-programs\">Chapter 9 covers these build steps in more detail</a>."
       },
       "2": {
-        "intro": "Execution begins in main for the small hosted C programs in this course. Read the function body from its opening brace to its closing brace: statements normally execute in order.",
-        "explanation": "<code>int main(void)</code> says that main returns an integer status and takes no arguments. The braces delimit its body. An expression statement such as a function call ends in a semicolon. A <code>//</code> comment continues to the end of its line; a <code>/* ... */</code> comment can span several lines. Comments help a reader understand intent but do not execute. Function definitions and return values get a fuller treatment in Chapter 4.",
+        "intro": "Your code starts in main in the programs you run here. How does changing the order of two calls change the output?",
+        "explanation": "<code>int main(void)</code> defines a function, a named group of instructions. Here <code>main</code> takes no arguments and returns an integer status. The braces surround its body. A call such as <code>printf(...);</code> is a statement, an instruction that ends with a semicolon in this case. A <code>//</code> comment extends to the end of the line. A <code>/* ... */</code> comment can span several lines and ends at <code>*/</code>. Comments explain the code to a reader. <a href=\"#/chapter/functions\">Chapter 4 explains functions and return values in more depth</a>.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    // Print two messages, in order.\n    printf(\"First\\n\");\n    printf(\"Second\\n\");\n    return 0;\n}\n",
         "expected": "First\nSecond",
         "walkthrough": "The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero.",
-        "pitfall": "Braces group statements; semicolons terminate many statements. A missing semicolon can cause an error on the following line, where the compiler finally notices the problem.",
+        "pitfall": "Braces group statements. Many statements end in a semicolon. A missing semicolon can cause an error on the following line. <a href=\"#/chapter/first-program/4\">Lesson 4 shows how to find and fix that error</a>.",
         "question": "Does return 0 print a zero in the console?",
         "choices": [
           "Yes",
@@ -42,16 +44,41 @@ window.PART_ONE = {
         ],
         "answer": 1,
         "why": "Returning a status and writing output are separate operations.",
-        "tryit": "In main.c, move the printf line for Second above the line for First. Choose Run code. Does Console now print Second before First, and does return 0 add a line?",
-        "input": ""
+        "tryit": "In main.c, move the line that prints Second above the line that prints First. Move the entire line, including its semicolon. Predict the two lines before choosing Run code. Compare Console with your prediction. Did return 0 add a third output line?",
+        "input": "",
+        "prediction": "Which two lines will Console show, and will returning zero add a line?",
+        "sourceTrace": {
+          "title": "Follow the original main.c",
+          "scope": "This model shows the original file. To test your edits, choose Run code in the editor above.",
+          "steps": [
+            {
+              "line": 5,
+              "what": "The first printf writes First and a newline.",
+              "why": "The next message starts on a new line.",
+              "output": "First"
+            },
+            {
+              "line": 6,
+              "what": "The second printf writes Second and a newline.",
+              "why": "The order of these calls determines the order of the two messages.",
+              "output": "First\nSecond"
+            },
+            {
+              "line": 7,
+              "what": "main returns the success status 0.",
+              "why": "The runner receives that status, and the printed lines stay the same.",
+              "output": "First\nSecond"
+            }
+          ]
+        }
       },
       "3": {
-        "intro": "printf writes formatted text. The first argument is a format string: ordinary characters are printed, while conversion specifications describe how to print later arguments.",
-        "explanation": "A string literal uses double quotes. Within it, <code>\\n</code> represents a newline, <code>\\t</code> a tab, <code>\\\\</code> a backslash, and <code>\\\"</code> a double quote. The specification <code>%d</code> expects an int; <code>%%</code> prints a literal percent sign and consumes no argument. The order and types of arguments must match the format. Chapter 2 introduces additional types and their formats.",
+        "intro": "How can one printf call print a number and another print a percent sign? Both write to standard output, the program’s normal output stream shown in Console.",
+        "explanation": "A string literal is text enclosed in double quotes. Inside those quotes, escapes such as <code>\\n</code> (newline), <code>\\t</code> (tab), <code>\\\\</code> (backslash) and <code>\\\"</code> (double quote) represent individual characters.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Count: %d\\n\", 3);\n    printf(\"Progress: 100%%\\n\");\n    return 0;\n}\n",
         "expected": "Count: 3\nProgress: 100%",
-        "walkthrough": "The first call substitutes 3 for %d and then starts a new line. The second prints a percent sign from %%. A newline is part of the output string; it does not come automatically from printf. Incorrect format/argument combinations can cause undefined behavior, so read format warnings carefully.",
-        "pitfall": "Writing /n uses a forward slash and the letter n. It is not the newline escape. Also, avoid using user-provided text as the format string; print text through a suitable fixed format instead.",
+        "walkthrough": "The first argument to <code>printf</code> is the format string. Its ordinary text is copied to the output. In the first call, <code>%d</code> uses the <code>int</code> argument <code>3</code> and prints its decimal digits. In the second call, <code>%%</code> writes one percent sign without using an additional argument. Both calls specify a newline with <code>\\n</code>. <a href=\"#/chapter/values/1\">Chapter 2 introduces more types and formats</a>.",
+        "pitfall": "Write <code>\\n</code> with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as <code>printf(\"%s\", text)</code> so percent signs in that text are printed as data.",
         "question": "What does printf(\"%d%%\", 25) print?",
         "choices": [
           "25%",
@@ -60,34 +87,36 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "The %d consumes 25; %% contributes one literal percent sign.",
-        "tryit": "In main.c, change the 3 argument in the first printf to 7 and change 100%% to 75%% in the second string. Choose Run code. Find Count: 7 and Progress: 75% in Console. Why does the second line display one percent sign?",
-        "input": ""
+        "tryit": "In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string. Predict both lines before choosing Run code. Compare Count: 7 and Progress: 75% in Console with your prediction. How many arguments after the format string does each call use?",
+        "input": "",
+        "extension": "Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console."
       },
       "4": {
-        "intro": "A diagnostic is evidence about where the compiler became unable to understand or accept your source. Read the first error, inspect its location, and make one small correction before compiling again.",
-        "explanation": "Consider <code>printf(\"Hello\")</code> followed by <code>return 0;</code>. The call is missing its semicolon. The compiler may point at return because that is where it discovers the previous statement was not terminated. Warnings describe suspicious constructs that a compiler may still translate. Keep warnings visible: a successful build does not establish correct behavior. Linking failures, such as an undefined function reference, belong to a later stage.",
+        "intro": "A diagnostic is a message from the build tools about your code. When a build fails, read the first error, find the source location it reports and make one small correction.",
+        "explanation": "The starter is valid. Removing the semicolon after <code>printf(\"Hello\\n\")</code> makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\");\n    return 0;\n}\n",
         "expected": "Hello",
-        "walkthrough": "A diagnostic may point to the next statement because that is where the compiler discovers the missing terminator. Read the first diagnostic before chasing later ones. Its exact wording depends on the compiler.",
+        "walkthrough": "The original program prints <code>Hello</code>. After removing the semicolon, open <strong>Compiler and execution messages</strong> in Console if it is collapsed. Find the file, line and column near the first error. The exact wording and location can vary with the compiler. After this failure, Console keeps any previous successful output and labels it as earlier output.",
         "pitfall": "Do not change a large number of lines to silence a list of errors. A small edit-and-recompile cycle makes it easier to connect a cause with its effect.",
         "question": "The compiler points at return, but the preceding printf has no semicolon. What should you inspect first?",
         "choices": [
-          "The preceding statement",
-          "The browser storage",
-          "The output font"
+          "The preceding printf statement",
+          "The value returned from main",
+          "The closing brace of main"
         ],
         "answer": 0,
-        "why": "The reported location is where parsing failed, which can follow the actual mistake.",
-        "tryit": "In main.c, remove the semicolon immediately after printf(\"Hello\\n\"). Choose Run code and read the first compiler diagnostic in Console. Put the semicolon back and run again. Which source line does the first diagnostic identify? Why can the compiler report the line after the missing semicolon?",
-        "input": ""
+        "why": "Start at the preceding statement. The compiler can discover that a statement is incomplete after the place where the semicolon belongs.",
+        "tryit": "Choose Run code with the unchanged main.c and find Hello in Console. Remove only the semicolon after printf(\"Hello\\n\"); and run again. Find the first error in Compiler and execution messages and note where it points. Restore the semicolon, run again and confirm that the successful output is Hello.",
+        "input": "",
+        "extension": "Remove the semicolon after return 0, then choose Run code. Locate the first error in Compiler and execution messages and repair it. Run again to confirm that Hello appears and the diagnostic clears."
       },
       "5": {
-        "intro": "The browser runs compiled C and supplies a small operating-system interface.",
-        "explanation": "Input passes text to the program before execution. For example, scanf or fgets can read this prepared text during the run. Use Console to see the program output and any diagnostics.",
+        "intro": "This page builds your C program into WebAssembly and runs it on your device. Which programs use the text you put in Input?",
+        "explanation": "Open <strong>Input</strong> next to Console to supply text before a run. A program can read that text with a function such as <code>scanf</code> or <code>fgets</code>. <strong>Console</strong> shows program output and messages from the build and runner.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"This program runs in the browser.\\n\");\n    return 0;\n}\n",
         "expected": "This program runs in the browser.",
-        "walkthrough": "This starter writes to standard output. The page compiles it into WebAssembly and runs it locally. Stop is available while a run is active.",
-        "pitfall": "The inline runner supplies no Linux processes, sockets, or threads. Lessons that need them provide an Open Browser Linux button; that terminal also runs in your browser.",
+        "walkthrough": "This program writes a message with <code>printf</code>. It has no call that reads Input, so it prints the same message whether Input is empty or contains text. You can choose <strong>Stop</strong> while a run is active. <a href=\"#/chapter/control-flow/5\">Try a program that reads input in Chapter 3</a>.",
+        "pitfall": "The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the <a href=\"#/setup\">execution and setup guide</a> for the two environments.",
         "question": "When should you supply input for the current browser runner?",
         "choices": [
           "Before pressing Run code",
@@ -95,31 +124,26 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "The runner passes the Input text at the start. It does not offer an interactive stdin prompt.",
-        "tryit": "In main.c, replace “This program runs in the browser.” inside the printf string with “I changed this message.” Leave the newline escape at the end of the string and the surrounding quotation marks unchanged. Choose Run code, then confirm Console shows the new line. In Editor tools, choose Export to save the edited main.c. The chapter’s greeting exercise uses Check output for separate practice.",
+        "tryit": "Keep main.c unchanged. Open Input and clear any text. Choose Run code and look for the program’s message in Console. Open Input again, type sample and choose Run code. Compare the two outputs. Then replace only the message in the printf string with I changed this message. Run again and check the new line in Console. To save the edited main.c outside your browser, open Editor tools and choose Export.",
         "input": ""
       },
       "6": {
         "intro": "Find an answer in C documentation, turn it into a prediction, and check it with a small program.",
-        "explanation": "A function reference describes a contract: the header to include, the arguments to supply, the result it returns, and conditions you must handle. Start with one concrete question. For <code>printf</code>, ask “What does it return?” before trying to memorize the complete format table. C17 is this course’s baseline; a reference can also describe newer C revisions, POSIX facilities, or Linux extensions. Check those labels before assuming an API or format is available in the browser.",
+        "explanation": "A function reference explains its contract. It tells you which header to include, which arguments to pass, what result to expect and how failure is reported. Start with one question. What does <code>printf</code> return? C17 is this course’s language baseline. Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux.",
         "guide": [
           {
-            "title": "Choose the right entry",
-            "body": "Open printf(3) in the lesson’s manual reader, then select RETURN VALUE. You can also use man 3 printf in the Browser Linux terminal. Section 3 describes C library functions; section 1 describes shell commands. The course bundles selected C library and Linux manuals. Shell-command manuals such as printf(1) are separate online references.",
-            "command": "man 3 printf\nman -k printf"
+            "title": "Look up the return value",
+            "body": "In the lesson, choose Open printf(3) and select RETURN VALUE in Manual section. In Browser Linux, open the same entry with man 3 printf and search for RETURN VALUE. Look up what a successful call returns and how the function reports failure.",
+            "command": "man 3 printf"
           },
           {
-            "title": "Read the contract before the examples",
-            "body": "In SYNOPSIS, find stdio.h and the function’s int return type. DESCRIPTION explains conversion specifiers and the types they require. RETURN VALUE gives the success and failure results. ERRORS and STANDARDS add failure conditions and portability details. You do not need to understand every pointer annotation yet; pointers are covered later.",
-            "command": "int printf(const char *restrict format, ...);"
-          },
-          {
-            "title": "Search, predict, then verify",
-            "body": "Use your browser’s Find feature to locate RETURN VALUE in the bundled printf(3) manual. Read that success returns the transmitted character count and output or encoding failure returns a negative value. Predict the result for Hi! followed by a newline, then run the example. The Linux terminal also has Find in manual, Previous page, Next page and Close manual controls. The keyboard equivalents are /RETURN VALUE, n and q. man -k printf searches available names and descriptions."
+            "title": "Predict and check",
+            "body": "Predict the return value for Hi! followed by a newline, then run the unchanged example and look for count= in the output. Change Hi! to C%%, keeping the newline, and predict the count before running again."
           }
         ],
         "code": "#include <stdio.h>\n\nint main(void) {\n    int written = printf(\"Hi!\\n\");\n    printf(\"count=%d\\n\", written);\n    return 0;\n}\n",
         "expected": "Hi!\ncount=4",
-        "walkthrough": "With the original Hi! string, the first call writes H, i, !, and a newline: four characters. The terminating null byte in the C string is not transmitted. int written stores that return value; the next chapter develops variables and types. The second call prints the stored count using %d. Read printf’s own return contract, rather than assuming every C function uses zero to mean success.",
+        "walkthrough": "The original first call writes H, i, ! and a newline. That makes four characters. The string’s terminating zero byte stays in memory. The variable <code>written</code> stores the value returned by that call. The second call uses <code>%d</code> to display it. Other functions can use different rules for their return values. Look up the contract when you use a new function.",
         "pitfall": "Do not confuse printf(1), the command-line utility, with printf(3), the C library function. Match format specifiers to argument types, and check whether a documented facility belongs to ISO C, POSIX, or a particular implementation. A reference describing a feature does not establish support in every compiler or runtime.",
         "question": "Which command opens the manual for the C library function printf?",
         "choices": [
@@ -129,7 +153,7 @@ window.PART_ONE = {
         ],
         "answer": 0,
         "why": "Section 3 describes C library functions. Section 1 describes commands. man -k searches available names and descriptions; it does not open the function’s manual.",
-        "tryit": "In main.c, replace Hi! inside the first printf string with C%%. Keep the newline escape and quotation marks. Predict the new return value below, choose Run code, and compare count= in Console with your prediction. Use the manual’s DESCRIPTION to find what %% prints if you are unsure.",
+        "tryit": "In main.c, replace Hi! in the first printf format string with C%%. Leave \\n and the quotation marks unchanged. Enter your predicted return value below, then choose Run code. Compare your prediction with count= in Console. If you are unsure, open printf(3) and select DESCRIPTION to check what %% writes.",
         "input": ""
       }
     }

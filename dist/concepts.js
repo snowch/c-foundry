@@ -95,11 +95,26 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "first-program/1",
       "first-program/5",
       "larger-programs/1"
     ],
     "note": "The target determines whether the final program is native code or a WebAssembly module."
+  },
+  "first-build": {
+    "title": "From main.c to Console",
+    "caption": "Build prepares the program. Execution produces its output.",
+    "description": "The preprocessor follows the include instruction in main.c and supplies the header declarations. The compiler translates the resulting C. The linker combines the translated code with the needed library code to produce a WebAssembly program. Running that program sends the greeting to Console.",
+    "kind": "flow",
+    "data": [
+      {"label": "Source", "value": "main.c", "detail": "C text", "state": "normal"},
+      {"label": "Preprocess", "value": "Prepared C", "detail": "Includes header declarations", "state": "normal"},
+      {"label": "Compile", "value": "Translated code", "detail": "Prepared for the target", "state": "normal"},
+      {"label": "Link", "value": "WebAssembly program", "detail": "Combines code and library routines", "state": "normal"},
+      {"label": "Run", "value": "Console output", "detail": "Shows the greeting", "state": "normal"}
+    ],
+    "routes": ["first-program/1"],
+    "placement": "after-example",
+    "note": "This diagram describes the stages. Console shows the result of your actual run."
   },
   "by-value": {
     "title": "A parameter is a separate object",

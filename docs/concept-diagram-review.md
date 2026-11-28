@@ -294,11 +294,11 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
-| [1.1 Source code, compilation, linking, and execution](https://snowch.github.io/c-foundry/#/chapter/first-program/1) | Retain | Preprocessing, compilation, linking, and execution have different jobs. |
-| [1.2 main, statements, comments, and return values](https://snowch.github.io/c-foundry/#/chapter/first-program/2) | Keep text/output | Follow the short main function in code; a second process picture would repeat lesson 1. |
+| [1.1 Run your first C program](https://snowch.github.io/c-foundry/#/chapter/first-program/1) | Retain after the first run | The optional build flow shows what each stage hands off before execution. |
+| [1.2 main, statements, comments, and return values](https://snowch.github.io/c-foundry/#/chapter/first-program/2) | Add a source model | Step through both calls and the return status using the full original file and cumulative modeled output. |
 | [1.3 Printing with printf](https://snowch.github.io/c-foundry/#/chapter/first-program/3) | Keep text/output | The two printf calls and their exact output show substitution and the literal percent sign directly. |
 | [1.4 Reading compiler errors](https://snowch.github.io/c-foundry/#/chapter/first-program/4) | Keep text/output | The diagnostic already names the file, line and error; practise reading that real evidence. |
-| [1.5 C, WebAssembly, and standard input/output](https://snowch.github.io/c-foundry/#/chapter/first-program/5) | Retain | Preprocessing, compilation, linking, and execution have different jobs. |
+| [1.5 How the browser runs C](https://snowch.github.io/c-foundry/#/chapter/first-program/5) | Retain | Preprocessing, compilation, linking, and execution have different jobs. |
 | [1.6 Finding and reading C documentation](https://snowch.github.io/c-foundry/#/chapter/first-program/6) | Keep text/output | The reference page and declaration are the objects to inspect; a navigation illustration would go stale. |
 | [2.1 Integers, floating-point numbers, characters, and Boolean values](https://snowch.github.io/c-foundry/#/chapter/values/1) | Keep text/output | The declarations and printed values introduce the scalar types directly; avoid implying a universal object layout. |
 | [2.2 Variables, initialization, and constants](https://snowch.github.io/c-foundry/#/chapter/values/2) | Add | Does total change when quantity changes later? |

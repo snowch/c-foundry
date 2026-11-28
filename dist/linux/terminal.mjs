@@ -3,7 +3,7 @@ import {FitAddon} from './vendor/addon-fit.mjs';
 import {V86} from './runtime/libv86.mjs';
 const $=id=>document.getElementById(id),term=new Terminal({convertEol:true,fontSize:16,scrollback:4000,theme:{background:'#101d1b',foreground:'#e0ece7'}}),fit=new FitAddon();
 term.loadAddon(fit);term.open($('terminal'));
-let transcript='';globalThis.foundryLinux={getTranscript:()=>transcript,getTerminalSize:()=>({cols:term.cols,rows:term.rows,pager})};
+let transcript='';globalThis.foundryLinux={getTranscript:()=>transcript,getTerminalSize:()=>({cols:term.cols,rows:term.rows,pager}),getScreenText:()=>{const b=term.buffer.active;return Array.from({length:Math.max(0,term.rows-1)},(_,i)=>b.getLine(b.viewportY+i)?.translateToString(true)||'').join('\n');}};
 let vm,ready=false,pager=false,pagerReady=false,pagerClosing=false,findBusy=false,pagerSession=0,focusView=false,exportLine='',counter=0,resizeSerial=0,resizeTimer,pagerReadyTimer,dimensions='';const encoder=new TextEncoder();
 const notify=(type,detail={})=>{if(parent!==self)parent.postMessage({channel:'foundry-linux',type,...detail},location.origin)};
 function status(message){$('status').textContent=message;notify('status',{message})}

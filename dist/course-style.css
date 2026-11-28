@@ -98,3 +98,19 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 
 .breadcrumb-item{display:inline-flex;align-items:baseline;gap:10px;min-width:0;max-width:100%}
 .breadcrumb-item>.breadcrumb-separator{flex:none}
+
+.lesson-after-run,.source-trace{margin-block:20px}
+.source-trace{min-inline-size:0}
+.source-trace-code{
+  margin-block:12px;padding:8px 8px 8px 2.6rem;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);font:16px/1.6 var(--mono)
+}
+.source-trace-code li{min-block-size:1.6em;padding-inline:6px}
+.source-trace-code code{white-space:pre-wrap;overflow-wrap:anywhere;background:none}
+.source-trace-code [aria-current=step]{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
+.source-trace-controls{display:flex;flex-wrap:wrap;gap:8px}
+.source-trace-controls [aria-disabled=true]{color:var(--muted);background:var(--soft);cursor:default}
+.source-trace-state dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.source-trace-state dt,.source-step-output-label{font-weight:600}
+.source-trace-state dd{margin:0}
+.topic-content .source-trace-state pre{min-block-size:calc(2lh + 26px)}

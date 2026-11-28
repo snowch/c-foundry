@@ -1,7 +1,7 @@
 {
   "first-program-1": [
     {
-      "name": "Source code, compilation, linking, and execution",
+      "name": "Run your first C program",
       "input": "",
       "expected": "Hello, C!"
     }
@@ -29,7 +29,7 @@
   ],
   "first-program-5": [
     {
-      "name": "C, WebAssembly, and standard input/output",
+      "name": "How the browser runs C",
       "input": "",
       "expected": "This program runs in the browser."
     }

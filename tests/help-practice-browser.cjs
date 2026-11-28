@@ -17,9 +17,26 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  const frame=await (await page.locator('#linux-terminal iframe').elementHandle()).contentFrame();await frame.locator('#quit-pager').waitFor({state:'visible',timeout:300000});
  assert.equal(await frame.locator('#terminal-command').isDisabled(),true);await frame.locator('#pager-query').fill('RETURN VALUE');await frame.locator('#manual-search-form button').tap();await frame.waitForFunction(()=>foundryLinux.getTranscript().includes('Upon successful return'),null,{timeout:90000});
  await page.locator('#linux-fullscreen').tap();assert.equal(await page.locator('#linux-terminal').evaluate(e=>e.classList.contains('is-expanded')),true);await page.locator('#linux-exit-expanded').waitFor({state:'visible'});
- await frame.locator('#page-down').tap();await frame.locator('#page-up').tap();assert.equal(await frame.locator('#quit-pager').isVisible(),true);
- const before=await frame.evaluate(()=>foundryLinux.getTranscript().length),box=await frame.locator('#terminal').boundingBox(),cdp=await context.newCDPSession(page),x=box.x+box.width/2,y=box.y+box.height*.75;
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let i=1;i<=5;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-i*24}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await frame.waitForFunction(n=>foundryLinux.getTranscript().length>n,before,{timeout:15000});
+
+ // The fullscreen resize can temporarily disable the pager controls. Wait for
+ // the fitted manual, then require real visible content changes, not growth of
+ // the capped serial transcript (which can stay the same length forever).
+ const pagerReady=()=>frame.waitForFunction(()=>document.body.dataset.pagerLayout==='ready'&&!document.querySelector('#page-down').disabled);
+ const screen=()=>frame.evaluate(()=>foundryLinux.getScreenText());
+ const changedScreen=before=>frame.waitForFunction(previous=>foundryLinux.getScreenText()!==previous, before,{timeout:15000});
+ await pagerReady();
+ const downBefore=await screen();await frame.locator('#page-down').tap();await changedScreen(downBefore);
+ const upBefore=await screen();await frame.locator('#page-up').tap();await changedScreen(upBefore);
+ assert.equal(await frame.locator('#quit-pager').isVisible(),true);
+ await pagerReady();
+ // Wait for the visible screen to settle before testing the independent swipe.
+ let before=await screen();
+ for(let i=0;i<10;i++){await page.waitForTimeout(150);const current=await screen();if(current===before)break;before=current;}
+ const box=await frame.locator('#terminal').boundingBox(),cdp=await context.newCDPSession(page),x=box.x+box.width/2,y=box.y+box.height*.75;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ for(let i=1;i<=5;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-i*24}]});await page.waitForTimeout(35);}
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await changedScreen(before);
  await page.setViewportSize({width:390,height:844});await frame.waitForFunction(()=>foundryLinux.getTerminalSize().cols<45);await frame.waitForFunction(()=>!document.querySelector('#manual-search-form button').disabled);await frame.locator('#page-up').tap();await page.screenshot({path:'test-results/linux-man-phone-focus.png'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await frame.locator('#pager-query').fill('a deliberately unfinished search');await frame.locator('#manual-search-form button').tap();await frame.locator('#quit-pager').tap();await frame.locator('#terminal-command').waitFor({state:'visible'});await frame.waitForFunction(()=>!document.querySelector('#terminal-command').disabled);
  const verifySize=async()=>{for(let attempt=0;attempt<5;attempt++){const size=await frame.evaluate(()=>foundryLinux.getTerminalSize());await frame.locator('#terminal-command').fill('stty size');await frame.locator('#send-command').tap();const matched=await frame.waitForFunction(({rows,cols})=>new RegExp('(?:^|[\\r\\n])'+rows+' '+cols+'\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),size,{timeout:1000}).then(()=>true,()=>false);if(matched)return;}assert.fail('Guest stty size must follow the frontend after layout changes');};

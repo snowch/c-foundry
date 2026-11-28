@@ -2,30 +2,22 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Write, run, and diagnose a complete C program. You will learn which parts of the source are declarations, statements, and output, and what the browser runner does with them.
+Write and run your first C program. Learn how to change its output, fix a compiler error and look up a function in the documentation.
 
 ## Outcomes
 
-- Trace source through compilation, linking, and execution.
+- Describe how Run code turns C source into a running program.
 - Write a valid main and format a short output message.
-- Use diagnostics to fix a missing-semicolon error and export a file.
+- Use the first compiler error to repair a missing semicolon and optionally export your source file.
 - Find a function reference, identify its contract, and verify a documented result.
 
-## 1.1 Source code, compilation, linking, and execution
+## 1.1 Run your first C program
 
-Your main.c file is text. Before it can run, tools prepare it, translate it, and connect it to library code.
+The editor contains a complete C program in a file named main.c. What will appear in Console when you run it?
 
-You don’t need to understand every build step yet. <strong>Run code</strong> handles those steps for you. For now, focus on running the program and changing its greeting. We’ll explore preprocessing, compilation, and linking further in [Chapter 9, Building larger programs](https://snowch.github.io/c-foundry/#/chapter/larger-programs).
+<strong>Run code</strong> builds and runs the program for you. If a first-run prompt appears, choose <strong>Continue run</strong>.
 
-<strong>Preprocessing</strong> handles lines such as `#include <stdio.h>`, which brings in descriptions of available functions. The <strong>compiler</strong> checks your C and translates it into an object file, one piece of the program. The <strong>linker</strong> connects that piece to library code such as `printf`. Together, these steps <strong>build</strong> the program. Here the result is <strong>WebAssembly</strong>: a binary program format the browser can run. A local build can instead produce an executable for your computer.
-
-### Source becomes a runnable program
-
-Preprocessing, compilation, linking, and execution have different jobs.
-
-Start with main.c. Preprocessing expands includes and macros. Compilation translates the resulting C into object code. The linker resolves references between objects and libraries and produces a program. A native operating system or a Wasm runtime executes the result. A successful translation is separate from a successful run.
-
-The target determines whether the final program is native code or a WebAssembly module.
+Code is what you write in the editor. Output is what the program writes when it runs. Find the greeting in <strong>Console</strong> after the first run.
 
 ### main.c
 
@@ -38,15 +30,29 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What greeting will appear in Console?
+
 Output:
 
 ```text
 Hello, C!
 ```
 
-The header declares printf. Calling printf writes the greeting and a newline. Returning zero reports successful completion to the runtime.
+`stdio.h` is a header that declares `printf`. A declaration tells the compiler how a function can be called. The call to `printf` writes the greeting and then a newline. The final statement, `return 0;`, reports successful completion to the runner.
 
-**Watch for:** A compiler error prevents the new program from running. A runtime error happens after compilation and linking have succeeded. Treat these as different points in the process.
+### How the browser builds this program
+
+Your source is text. Preprocessing handles instructions such as `#include`. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. [Chapter 9 covers these build steps in more detail](https://snowch.github.io/c-foundry/#/chapter/larger-programs).
+
+### From main.c to Console
+
+Build prepares the program. Execution produces its output.
+
+The preprocessor follows the include instruction in main.c and supplies the header declarations. The compiler translates the resulting C. The linker combines the translated code with the needed library code to produce a WebAssembly program. Running that program sends the greeting to Console.
+
+This diagram describes the stages. Console shows the result of your actual run.
+
+**Watch for:** If the build fails, the new program never starts. A runtime error occurs after a successful build. Read the diagnostic in Console to see which happened.
 
 **Check:** Which stage connects your program to the library code for printf?
 
@@ -60,7 +66,7 @@ Linking. The linker connects the translated program with the library code it nee
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/1). In main.c, replace Hello, C! with Hello, Ada! inside the printf string. Leave the newline escape in place. Choose Run code again and find Hello, Ada! in Console. The new run replaces the earlier output. Which characters changed from the original greeting?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/1). In main.c, change Hello, C! inside the quotes to Hello, Ada! Leave the quotes and the \n that starts a new line. Predict the new greeting. Choose Run code and find Hello, Ada! in Console. Which part of the source controls the greeting?
 
 ### References and help
 
@@ -84,9 +90,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 1.2 main, statements, comments, and return values
 
-Execution begins in main for the small hosted C programs in this course. Read the function body from its opening brace to its closing brace: statements normally execute in order.
+Your code starts in main in the programs you run here. How does changing the order of two calls change the output?
 
-`int main(void)` says that main returns an integer status and takes no arguments. The braces delimit its body. An expression statement such as a function call ends in a semicolon. A `//` comment continues to the end of its line; a `/* ... */` comment can span several lines. Comments help a reader understand intent but do not execute. Function definitions and return values get a fuller treatment in Chapter 4.
+`int main(void)` defines a function, a named group of instructions. Here `main` takes no arguments and returns an integer status. The braces surround its body. A call such as `printf(...);` is a statement, an instruction that ends with a semicolon in this case. A `//` comment extends to the end of the line. A `/* ... */` comment can span several lines and ends at `*/`. Comments explain the code to a reader. [Chapter 4 explains functions and return values in more depth](https://snowch.github.io/c-foundry/#/chapter/functions).
 
 ### main.c
 
@@ -101,6 +107,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which two lines will Console show, and will returning zero add a line?
+
 Output:
 
 ```text
@@ -110,7 +118,13 @@ Second
 
 The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero.
 
-**Watch for:** Braces group statements; semicolons terminate many statements. A missing semicolon can cause an error on the following line, where the compiler finally notices the problem.
+### Follow the original main.c
+
+- Line 5. The first printf writes First and a newline. The next message starts on a new line.
+- Line 6. The second printf writes Second and a newline. The order of these calls determines the order of the two messages.
+- Line 7. main returns the success status 0. The runner receives that status, and the printed lines stay the same.
+
+**Watch for:** Braces group statements. Many statements end in a semicolon. A missing semicolon can cause an error on the following line. [Lesson 4 shows how to find and fix that error](https://snowch.github.io/c-foundry/#/chapter/first-program/4).
 
 **Check:** Does return 0 print a zero in the console?
 
@@ -123,7 +137,7 @@ No. Returning a status and writing output are separate operations.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/2). In main.c, move the printf line for Second above the line for First. Choose Run code. Does Console now print Second before First, and does return 0 add a line?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/2). In main.c, move the line that prints Second above the line that prints First. Move the entire line, including its semicolon. Predict the two lines before choosing Run code. Compare Console with your prediction. Did return 0 add a third output line?
 
 ### References and help
 
@@ -147,9 +161,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 1.3 Printing with printf
 
-printf writes formatted text. The first argument is a format string: ordinary characters are printed, while conversion specifications describe how to print later arguments.
+How can one printf call print a number and another print a percent sign? Both write to standard output, the program’s normal output stream shown in Console.
 
-A string literal uses double quotes. Within it, `\n` represents a newline, `\t` a tab, `\\` a backslash, and `\"` a double quote. The specification `%d` expects an int; `%%` prints a literal percent sign and consumes no argument. The order and types of arguments must match the format. Chapter 2 introduces additional types and their formats.
+A string literal is text enclosed in double quotes. Inside those quotes, escapes such as `\n` (newline), `\t` (tab), `\\` (backslash) and `\"` (double quote) represent individual characters.
 
 ### main.c
 
@@ -170,9 +184,9 @@ Count: 3
 Progress: 100%
 ```
 
-The first call substitutes 3 for %d and then starts a new line. The second prints a percent sign from %%. A newline is part of the output string; it does not come automatically from printf. Incorrect format/argument combinations can cause undefined behavior, so read format warnings carefully.
+The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1).
 
-**Watch for:** Writing /n uses a forward slash and the letter n. It is not the newline escape. Also, avoid using user-provided text as the format string; print text through a suitable fixed format instead.
+**Watch for:** Write `\n` with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as `printf("%s", text)` so percent signs in that text are printed as data.
 
 **Check:** What does printf("%d%%", 25) print?
 
@@ -186,7 +200,9 @@ The first call substitutes 3 for %d and then starts a new line. The second print
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/3). In main.c, change the 3 argument in the first printf to 7 and change 100%% to 75%% in the second string. Choose Run code. Find Count: 7 and Progress: 75% in Console. Why does the second line display one percent sign?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/3). In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string. Predict both lines before choosing Run code. Compare Count: 7 and Progress: 75% in Console with your prediction. How many arguments after the format string does each call use?
+
+**Extend the example:** Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console.
 
 ### References and help
 
@@ -212,9 +228,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 1.4 Reading compiler errors
 
-A diagnostic is evidence about where the compiler became unable to understand or accept your source. Read the first error, inspect its location, and make one small correction before compiling again.
+A diagnostic is a message from the build tools about your code. When a build fails, read the first error, find the source location it reports and make one small correction.
 
-Consider `printf("Hello")` followed by `return 0;`. The call is missing its semicolon. The compiler may point at return because that is where it discovers the previous statement was not terminated. Warnings describe suspicious constructs that a compiler may still translate. Keep warnings visible: a successful build does not establish correct behavior. Linking failures, such as an undefined function reference, belong to a later stage.
+The starter is valid. Removing the semicolon after `printf("Hello\n")` makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking.
 
 ### main.c
 
@@ -233,23 +249,25 @@ Output:
 Hello
 ```
 
-A diagnostic may point to the next statement because that is where the compiler discovers the missing terminator. Read the first diagnostic before chasing later ones. Its exact wording depends on the compiler.
+The original program prints `Hello`. After removing the semicolon, open <strong>Compiler and execution messages</strong> in Console if it is collapsed. Find the file, line and column near the first error. The exact wording and location can vary with the compiler. After this failure, Console keeps any previous successful output and labels it as earlier output.
 
 **Watch for:** Do not change a large number of lines to silence a list of errors. A small edit-and-recompile cycle makes it easier to connect a cause with its effect.
 
 **Check:** The compiler points at return, but the preceding printf has no semicolon. What should you inspect first?
 
-1. The preceding statement
-2. The browser storage
-3. The output font
+1. The preceding printf statement
+2. The value returned from main
+3. The closing brace of main
 
 <details><summary>Answer</summary>
 
-The preceding statement. The reported location is where parsing failed, which can follow the actual mistake.
+The preceding printf statement. Start at the preceding statement. The compiler can discover that a statement is incomplete after the place where the semicolon belongs.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/4). In main.c, remove the semicolon immediately after printf("Hello\n"). Choose Run code and read the first compiler diagnostic in Console. Put the semicolon back and run again. Which source line does the first diagnostic identify? Why can the compiler report the line after the missing semicolon?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/4). Choose Run code with the unchanged main.c and find Hello in Console. Remove only the semicolon after printf("Hello\n"); and run again. Find the first error in Compiler and execution messages and note where it points. Restore the semicolon, run again and confirm that the successful output is Hello.
+
+**Extend the example:** Remove the semicolon after return 0, then choose Run code. Locate the first error in Compiler and execution messages and repair it. Run again to confirm that Hello appears and the diagnostic clears.
 
 ### References and help
 
@@ -269,11 +287,11 @@ make example EXAMPLE=first-program-4 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 1.5 C, WebAssembly, and standard input/output
+## 1.5 How the browser runs C
 
-The browser runs compiled C and supplies a small operating-system interface.
+This page builds your C program into WebAssembly and runs it on your device. Which programs use the text you put in Input?
 
-Input passes text to the program before execution. For example, scanf or fgets can read this prepared text during the run. Use Console to see the program output and any diagnostics.
+Open <strong>Input</strong> next to Console to supply text before a run. A program can read that text with a function such as `scanf` or `fgets`. <strong>Console</strong> shows program output and messages from the build and runner.
 
 ### Source becomes a runnable program
 
@@ -300,9 +318,9 @@ Output:
 This program runs in the browser.
 ```
 
-This starter writes to standard output. The page compiles it into WebAssembly and runs it locally. Stop is available while a run is active.
+This program writes a message with `printf`. It has no call that reads Input, so it prints the same message whether Input is empty or contains text. You can choose <strong>Stop</strong> while a run is active. [Try a program that reads input in Chapter 3](https://snowch.github.io/c-foundry/#/chapter/control-flow/5).
 
-**Watch for:** The inline runner supplies no Linux processes, sockets, or threads. Lessons that need them provide an Open Browser Linux button; that terminal also runs in your browser.
+**Watch for:** The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the [execution and setup guide](https://snowch.github.io/c-foundry/#/setup) for the two environments.
 
 **Check:** When should you supply input for the current browser runner?
 
@@ -315,7 +333,7 @@ Before pressing Run code. The runner passes the Input text at the start. It does
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/5). In main.c, replace “This program runs in the browser.” inside the printf string with “I changed this message.” Leave the newline escape at the end of the string and the surrounding quotation marks unchanged. Choose Run code, then confirm Console shows the new line. In Editor tools, choose Export to save the edited main.c. The chapter’s greeting exercise uses Check output for separate practice.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/5). Keep main.c unchanged. Open Input and clear any text. Choose Run code and look for the program’s message in Console. Open Input again, type sample and choose Run code. Compare the two outputs. Then replace only the message in the printf string with I changed this message. Run again and check the new line in Console. To save the edited main.c outside your browser, open Editor tools and choose Export.
 
 ### References and help
 
@@ -341,28 +359,19 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Find an answer in C documentation, turn it into a prediction, and check it with a small program.
 
-A function reference describes a contract: the header to include, the arguments to supply, the result it returns, and conditions you must handle. Start with one concrete question. For `printf`, ask “What does it return?” before trying to memorize the complete format table. C17 is this course’s baseline; a reference can also describe newer C revisions, POSIX facilities, or Linux extensions. Check those labels before assuming an API or format is available in the browser.
+A function reference explains its contract. It tells you which header to include, which arguments to pass, what result to expect and how failure is reported. Start with one question. What does `printf` return? C17 is this course’s language baseline. Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux.
 
-### Choose the right entry
+### Look up the return value
 
-Open printf(3) in the lesson’s manual reader, then select RETURN VALUE. You can also use man 3 printf in the Browser Linux terminal. Section 3 describes C library functions; section 1 describes shell commands. The course bundles selected C library and Linux manuals. Shell-command manuals such as printf(1) are separate online references.
+In the lesson, choose Open printf(3) and select RETURN VALUE in Manual section. In Browser Linux, open the same entry with man 3 printf and search for RETURN VALUE. Look up what a successful call returns and how the function reports failure.
 
 ```text
 man 3 printf
-man -k printf
 ```
 
-### Read the contract before the examples
+### Predict and check
 
-In SYNOPSIS, find stdio.h and the function’s int return type. DESCRIPTION explains conversion specifiers and the types they require. RETURN VALUE gives the success and failure results. ERRORS and STANDARDS add failure conditions and portability details. You do not need to understand every pointer annotation yet; pointers are covered later.
-
-```text
-int printf(const char *restrict format, ...);
-```
-
-### Search, predict, then verify
-
-Use your browser’s Find feature to locate RETURN VALUE in the bundled printf(3) manual. Read that success returns the transmitted character count and output or encoding failure returns a negative value. Predict the result for Hi! followed by a newline, then run the example. The Linux terminal also has Find in manual, Previous page, Next page and Close manual controls. The keyboard equivalents are /RETURN VALUE, n and q. man -k printf searches available names and descriptions.
+Predict the return value for Hi! followed by a newline, then run the unchanged example and look for count= in the output. Change Hi! to C%%, keeping the newline, and predict the count before running again.
 
 ### main.c
 
@@ -383,7 +392,7 @@ Hi!
 count=4
 ```
 
-With the original Hi! string, the first call writes H, i, !, and a newline: four characters. The terminating null byte in the C string is not transmitted. int written stores that return value; the next chapter develops variables and types. The second call prints the stored count using %d. Read printf’s own return contract, rather than assuming every C function uses zero to mean success.
+The original first call writes H, i, ! and a newline. That makes four characters. The string’s terminating zero byte stays in memory. The variable `written` stores the value returned by that call. The second call uses `%d` to display it. Other functions can use different rules for their return values. Look up the contract when you use a new function.
 
 **Watch for:** Do not confuse printf(1), the command-line utility, with printf(3), the C library function. Match format specifiers to argument types, and check whether a documented facility belongs to ISO C, POSIX, or a particular implementation. A reference describing a feature does not establish support in every compiler or runtime.
 
@@ -399,7 +408,7 @@ man 3 printf: C library function. Section 3 describes C library functions. Secti
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/6). In main.c, replace Hi! inside the first printf string with C%%. Keep the newline escape and quotation marks. Predict the new return value below, choose Run code, and compare count= in Console with your prediction. Use the manual’s DESCRIPTION to find what %% prints if you are unsure.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/6). In main.c, replace Hi! in the first printf format string with C%%. Leave \n and the quotation marks unchanged. Enter your predicted return value below, then choose Run code. Compare your prediction with count= in Console. If you are unsure, open printf(3) and select DESCRIPTION to check what %% writes.
 
 ### References and help
 
