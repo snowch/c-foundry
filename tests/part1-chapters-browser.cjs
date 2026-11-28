@@ -288,6 +288,11 @@ async function verifyModel(page, chapter, topic, expected, starter) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (width === 320) {
         await trace.screenshot({ path: 'test-results/' + chapter + '-' + topic + '-' + theme + '.png' });
+        if (pointerBoxes) {
+          await previous.tap();
+          await trace.screenshot({ path: 'test-results/' + chapter + '-' + topic + '-linked-' + theme + '.png' });
+          await next.tap();
+        }
       }
     }
   }
