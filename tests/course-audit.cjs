@@ -20,7 +20,8 @@ const ledgers = [
   ['recursion', '14'],
   ['strategies', '15'],
   ['lists', '16'],
-  ['queues', '17']
+  ['queues', '17'],
+  ['hash-tables', '18']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];

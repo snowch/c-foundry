@@ -402,10 +402,10 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [17.5 Expression evaluation](https://snowch.github.io/c-foundry/#/chapter/queues/5) | Replace with source steps | Why does the minus token compute 8 − 3 rather than 3 − 8? |
 | [18.1 Hash functions for integers and strings](https://snowch.github.io/c-foundry/#/chapter/hash-tables/1) | Keep text/output | The code computes an actual hash value; a decorative bucket picture would not explain that arithmetic. |
 | [18.2 Separate chaining and open addressing](https://snowch.github.io/c-foundry/#/chapter/hash-tables/2) | Retain | A collision policy decides where the second key goes. |
-| [18.3 Collisions, load factor, and resizing](https://snowch.github.io/c-foundry/#/chapter/hash-tables/3) | Retain | A collision policy decides where the second key goes. |
-| [18.4 Deletion and tombstones](https://snowch.github.io/c-foundry/#/chapter/hash-tables/4) | Retain | A tombstone keeps the search moving toward colliding keys. |
+| [18.3 Collisions, load factor, and resizing](https://snowch.github.io/c-foundry/#/chapter/hash-tables/3) | Replace with source steps | Follow actual reinsertion under the changed capacity. |
+| [18.4 Deletion and tombstones](https://snowch.github.io/c-foundry/#/chapter/hash-tables/4) | Replace with source steps | Track the deleted slot and surviving lookup. |
 | [18.5 Average versus worst-case complexity](https://snowch.github.io/c-foundry/#/chapter/hash-tables/5) | Keep text/output | The probe counts and collision assumptions are the relevant evidence; existing collision figures cover the spatial relationship. |
-| [18.6 A word-frequency index](https://snowch.github.io/c-foundry/#/chapter/hash-tables/6) | Keep text/output | The word/count output is already the index result; reuse the earlier probe-chain model rather than repeat it. |
+| [18.6 A word-frequency index](https://snowch.github.io/c-foundry/#/chapter/hash-tables/6) | Keep text/output | The source steps follow actual occupied slots, repeated words, ownership and rehash. |
 | [19.1 Binary trees and traversals](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/1) | Keep text/output | The small traversal functions and printed visit order are directly traceable; ordered routing and shape receive separate figures in lessons 2–4. |
 | [19.2 Binary search trees](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/2) | Retain | For this tree, smaller keys go left and larger keys go right. |
 | [19.3 Why balancing matters](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/3) | Add | How many node levels must a root-to-leaf path cross? |

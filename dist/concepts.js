@@ -644,54 +644,9 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "hash-tables/2",
-      "hash-tables/3"
+      "hash-tables/2"
     ],
     "note": "Illustrative five-slot table; this does not promise constant worst-case lookup cost."
-  },
-  "tombstone": {
-    "title": "A deleted slot must not break a probe chain",
-    "caption": "Illustrative five-slot table: deleting key 1 must not hide colliding key 6.",
-    "description": "Keys 1 and 6 originally collided at slot 1 in a five-slot linear-probing table. After deleting 1, mark slot 1 as deleted. Searching for 6 continues through that tombstone and finds key 6 at slot 2. Changing slot 1 to never-used empty would incorrectly stop this lookup.",
-    "kind": "cells",
-    "data": {
-      "cells": [
-        {
-          "label": "Slot 0",
-          "value": "empty",
-          "detail": "",
-          "state": "muted"
-        },
-        {
-          "label": "Slot 1",
-          "value": "DEL",
-          "detail": "keep probing",
-          "state": "boundary"
-        },
-        {
-          "label": "Slot 2",
-          "value": "key 6",
-          "detail": "still reachable",
-          "state": "active"
-        },
-        {
-          "label": "Slot 3",
-          "value": "empty",
-          "detail": "can stop here",
-          "state": "muted"
-        },
-        {
-          "label": "Slot 4",
-          "value": "empty",
-          "detail": "",
-          "state": "muted"
-        }
-      ]
-    },
-    "routes": [
-      "hash-tables/4"
-    ],
-    "note": ""
   },
   "bst": {
     "title": "A search tree routes by ordered keys",

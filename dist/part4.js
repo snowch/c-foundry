@@ -836,7 +836,7 @@ window.PART_FOUR = {
     }
   },
   "hash-tables": {
-    "intro": "Resolve collisions explicitly, preserve probe chains on deletion, and connect expected costs to load and hashing assumptions.",
+    "intro": "Choose a starting bucket with a hash and resolve collisions by comparing actual keys. Follow probe sequences during lookup, insertion and deletion, then reinsert live entries when capacity changes.",
     "outcomes": [
       "Implement lookup, insertion, and tombstone deletion.",
       "Rehash live entries when capacity changes.",
@@ -844,12 +844,12 @@ window.PART_FOUR = {
     ],
     "topics": {
       "1": {
-        "intro": "A hash maps a key to a bucket; equality still decides whether two keys are the same. Collisions are normal.",
-        "explanation": "The integer fixture uses remainder with a power-of-two-sized table to make collisions easy to see. It is deliberately not a robust adversarial integer hash. The string helper consumes unsigned bytes with a 32-bit FNV-style recurrence. Equal strings must hash equally, while different strings may share a hash or bucket. Keep hashing and key equality consistent.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nbool erase(Slot *table, int key) {\n  int i = lookup(table, key);\n  if (i < 0)\n    return false;\n  table[i].state = DEAD;\n  return true;\n}\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\n\nint main(void) {\n  printf(\"bucket1=%zu bucket9=%zu same_text=%d\\n\", bucket(1), bucket(9),\n         hash_text(\"cat\") == hash_text(\"cat\"));\n  return 0;\n}\n",
+        "intro": "A hash function maps a key to a numeric hash. A table reduces that value to a home bucket. Different keys may share a hash or a home bucket, so an actual key comparison establishes a match.",
+        "explanation": "The integer example converts each key to unsigned and takes its remainder modulo HCAP, eight. This simple mapping makes collisions easy to see. hash_text begins with a fixed 32-bit value, XORs each unsigned character byte, then multiplies by a constant using the supported target’s unsigned 32-bit arithmetic. The terminating zero stops the loop. Equal strings produce equal hash values. Different strings can still share a hash or bucket.",
+        "code": "#include <stdint.h>\n#include <stdio.h>\n\nenum { HCAP = 8 };\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\n\nint main(void) {\n  printf(\"bucket1=%zu bucket9=%zu same_text=%d\\n\", bucket(1), bucket(9),\n         hash_text(\"cat\") == hash_text(\"cat\"));\n  return 0;\n}\n",
         "expected": "bucket1=1 bucket9=1 same_text=1",
-        "walkthrough": "Keys one and nine collide in bucket one but remain distinct keys. Lookup must examine candidates rather than treating the bucket number as identity.",
-        "pitfall": "A noncryptographic hash is not a security boundary against deliberately chosen inputs.",
+        "walkthrough": "Keys 1 and 9 both have remainder 1 modulo 8. They remain different keys. The repeated hash computation on the same string shows agreement for that key; it does not establish uniqueness across strings.",
+        "pitfall": "This noncryptographic hash is a lookup aid. Collision resolution must still compare keys.",
         "question": "Can different keys share a bucket?",
         "choices": [
           "Yes",
@@ -857,17 +857,19 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "A finite bucket set generally has fewer positions than possible keys.",
-        "tryit": "In main.c, replace bucket(9) with bucket(17) and change its printed label to bucket17=. Run code. Why do 1 and 17 still use the same bucket?",
+        "tryit": "Replace bucket(9) with bucket(17) and rename bucket9= to bucket17=. Predict the bucket values and run. Then change HCAP to 16 and predict why these two keys still collide.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What are the home buckets of 1, 9 and 17 at capacity 8?",
+        "extension": "With HCAP=16, compare keys 1 and 9 instead. Both keys started at bucket 1 when capacity was eight, and their new starting buckets differ."
       },
       "2": {
-        "intro": "Separate chaining stores multiple entries in a bucket’s list; open addressing searches alternate slots within the table.",
-        "explanation": "The fixture demonstrates linear probing: after a collision, try the next slot modulo capacity. Lookup follows the same sequence as insertion. Chaining instead follows links from a bucket head and can keep entries outside the bucket array. Both require a clear policy for duplicates, allocation failure, and key ownership.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nbool erase(Slot *table, int key) {\n  int i = lookup(table, key);\n  if (i < 0)\n    return false;\n  table[i].state = DEAD;\n  return true;\n}\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\n\nint main(void) {\n  Slot table[HCAP] = {0};\n  put(table, 1, 10);\n  put(table, 9, 90);\n  printf(\"one=%d nine=%d missing=%d\\n\", lookup(table, 1), lookup(table, 9),\n         lookup(table, 17));\n  return 0;\n}\n",
-        "expected": "one=1 nine=2 missing=-1",
-        "walkthrough": "The second key lands in slot two. The empty slot after that terminates an unsuccessful probe for 17.",
-        "pitfall": "Inserting with one probe sequence and searching with another makes stored entries unreachable.",
+        "intro": "Colliding keys require a collision-resolution policy. Separate chaining keeps entries in a list for each bucket. Open addressing stores them in the slot array.",
+        "explanation": "For linear probing, examine the home slot and following slots, wrapping at the capacity limit. Lookup stops at an equal live key, an unused EMPTY slot or after visiting the whole bounded array. put first looks for an existing key to update. Otherwise, insert in the first non-live slot. DEAD is the deleted state explained later. The separate chained example keeps two caller-owned nodes in one bucket and follows links to compare the actual keys. The integers are copied into slots or nodes.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\ntypedef struct Node {\n  int key, value;\n  const struct Node *next;\n} Node;\n\nconst Node *chain_lookup(const Node *node, int key) {\n  while (node && node->key != key) node = node->next;\n  return node;\n}\n\nint main(void) {\n  Slot table[HCAP] = {0};\n  if (!put(table, 1, 10) || !put(table, 9, 90)) return 1;\n  printf(\"one=%d nine=%d missing=%d\\n\", lookup(table, 1), lookup(table, 9),\n         lookup(table, 17));\n  Node first = {1, 10, NULL}, second = {9, 90, &first};\n  const Node *buckets[HCAP] = {0};\n  buckets[bucket(9)] = &second;\n  const Node *a = chain_lookup(buckets[bucket(1)], 1);\n  const Node *b = chain_lookup(buckets[bucket(9)], 9);\n  if (!a || !b) return 1;\n  printf(\"chained values=%d,%d\\n\", a->value, b->value);\n  return 0;\n}\n",
+        "expected": "one=1 nine=2 missing=-1\nchained values=10,90",
+        "walkthrough": "The open-addressed table inserts key 1 in slot 1 and key 9 in slot 2. A lookup of 17 sees two different live keys and then EMPTY in slot 3. The first row reports slot indexes. The chained lookup starts at the same bucket for both keys, follows the local nodes and returns values 10 and 90 in the second row.",
+        "pitfall": "Insertion and lookup must follow the same probing policy. A bounded probe stops after at most the capacity, including when all slots are occupied.",
         "question": "Why must lookup continue past the first occupied nonmatching slot?",
         "choices": [
           "The first bucket cannot contain valid data",
@@ -875,16 +877,18 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "An occupied slot is evidence to continue, not evidence of absence.",
-        "tryit": "In main.c, insert put(table, 17, 170); before printf. Run code and compare missing= with -1. Why can the table find key 17 even though it shares the same initial slot?",
+        "tryit": "Insert if (!put(table, 17, 170)) return 1; before the first printf. Rename missing= to seventeen= and predict the printed indexes. The separate chained fixture is unchanged.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which slot will open addressing use for a new key 17?",
+        "extension": "Use a fresh open-addressed table with keys 7 and 15 to observe wrap from slot 7 to slot 0. Update key 15 and check both the slot and its new value."
       },
       "3": {
-        "intro": "Load factor measures live entries divided by bucket capacity. Open-addressed tables need spare empty slots for short probes.",
-        "explanation": "Resizing means allocating a new empty table and recomputing every live entry’s bucket under the new capacity. Copying slots at their old indices is not sufficient when the modulus changes. The small fixture shows how capacity changes a key’s home bucket; a complete rehash must preserve all key/value pairs and leave the old owner intact on allocation failure.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  unsigned keys[] = {1, 9, 17};\n  for (size_t i = 0; i < 3; ++i)\n    printf(\"key=%u old=%u new=%u\\n\", keys[i], keys[i] % 8, keys[i] % 16);\n  return 0;\n}\n",
-        "expected": "key=1 old=1 new=1\nkey=9 old=1 new=9\nkey=17 old=1 new=1",
-        "walkthrough": "Key nine changes its home bucket when capacity doubles. Collisions may remain after growth, so the new insertion routine must still resolve them.",
+        "intro": "Live load is the number of live entries divided by capacity. Deleted slots can also lengthen a probe even though they are outside the live count.",
+        "explanation": "This program uses owned dynamically allocated slots. A lookup returns the capacity itself as a missing sentinel. resize checks the new capacity and byte count, allocates an empty replacement and reinserts every live pair using the new modulus. If allocation or any insertion fails, it releases the new array and leaves the original unchanged. After all insertions succeed it frees the original and publishes the replacement table. Linear probing still resolves collisions under the new capacity. Expected linear reinsertion work relies on suitable key distribution and enough spare slots; clustered insertions can cost more.",
+        "code": "#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n\nenum { EMPTY, LIVE, DEAD };\ntypedef struct { int key, value; unsigned state; } Slot;\ntypedef struct { Slot *slots; size_t capacity; } Table;\n\nsize_t lookup(const Table *t, int key) {\n  if (!t->capacity) return 0;\n  size_t i = (unsigned)key % t->capacity;\n  for (size_t k = 0; k < t->capacity; ++k) {\n    Slot s = t->slots[i];\n    if (s.state == EMPTY) break;\n    if (s.state == LIVE && s.key == key) return i;\n    if (++i == t->capacity) i = 0;\n  }\n  return t->capacity;\n}\n\nbool put(Table *t, int key, int value) {\n  if (!t->capacity) return false;\n  size_t i = lookup(t, key);\n  if (i < t->capacity) {\n    t->slots[i].value = value;\n    return true;\n  }\n  i = (unsigned)key % t->capacity;\n  for (size_t k = 0; k < t->capacity; ++k) {\n    if (t->slots[i].state != LIVE) {\n      t->slots[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n    if (++i == t->capacity) i = 0;\n  }\n  return false;\n}\n\nbool resize(Table *t, size_t capacity) {\n  if (!capacity || capacity > SIZE_MAX / sizeof(Slot)) return false;\n  Table next = {calloc(capacity, sizeof(Slot)), capacity};\n  if (!next.slots) return false;\n  for (size_t i = 0; i < t->capacity; ++i) {\n    Slot s = t->slots[i];\n    if (s.state == LIVE && !put(&next, s.key, s.value)) {\n      free(next.slots);\n      return false;\n    }\n  }\n  free(t->slots);\n  *t = next;\n  return true;\n}\n\nint main(void) {\n  int keys[] = {1, 9, 17};\n  size_t old[3];\n  Table t = {0};\n  if (!resize(&t, 8)) return 1;\n  for (size_t i = 0; i < 3; ++i) {\n    if (!put(&t, keys[i], (int)(10 * (i + 1)))) {\n      free(t.slots);\n      return 1;\n    }\n    old[i] = lookup(&t, keys[i]);\n  }\n  if (!resize(&t, 16)) {\n    free(t.slots);\n    return 1;\n  }\n  for (size_t i = 0; i < 3; ++i) {\n    size_t slot = lookup(&t, keys[i]);\n    if (slot == t.capacity) {\n      free(t.slots);\n      return 1;\n    }\n    printf(\"key=%d old=%zu new=%zu value=%d\\n\", keys[i], old[i], slot,\n           t.slots[slot].value);\n  }\n  size_t live = 0;\n  for (size_t i = 0; i < t.capacity; ++i)\n    if (t.slots[i].state == LIVE) ++live;\n  printf(\"live=%zu capacity=%zu\\n\", live, t.capacity);\n  free(t.slots);\n  return 0;\n}\n",
+        "expected": "key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=17 old=3 new=2 value=30\nlive=3 capacity=16",
+        "walkthrough": "At capacity eight, the home bucket is 1 for keys 1, 9 and 17, and their physical slots are 1, 2 and 3. After rehash at capacity sixteen, insertion places them at 1, 9 and 2 respectively, preserving values 10, 20 and 30. The home bucket of 17 is still 1. The live load changes from 3/8 to 3/16.",
         "pitfall": "Load factor alone does not describe clustering; a poor hash can create long probes even at low load.",
         "question": "Should a resize copy slots to the same indices?",
         "choices": [
@@ -893,16 +897,95 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "The bucket calculation depends on table capacity.",
-        "tryit": "In main.c, change the last key in keys from 17 to 25. Run code and compare the old= and new= fields for each key. Which keys collide after the capacity doubles?",
+        "tryit": "Change the third key from 17 to 25. Predict the actual new physical slot after rehash and run. Which keys now share a home bucket?",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which old physical slot will key 9 move to after growth?",
+        "extension": "Simulate a failed allocation during growth by making the calloc expression return NULL for capacity 16. In the second resize failure branch, print capacity and each old lookup value before freeing the original table; return 0 so the report appears in Console. Repeat by requesting capacity 2 instead, which cannot hold all three live keys.",
+        "sourceTrace": {
+          "title": "Reinsert under the new capacity",
+          "scope": "The original three records are scanned in old physical-slot order. They are published only after the replacement is complete.",
+          "stateLabels": [
+            "Old slots (key:value)",
+            "New slots (key:value)",
+            "Capacity"
+          ],
+          "steps": [
+            {
+              "line": 42,
+              "what": "Allocate a new empty array.",
+              "why": "The original table still owns all three records.",
+              "values": [
+                "1=1:10, 2=9:20, 3=17:30",
+                "",
+                "8 → 16"
+              ],
+              "output": ""
+            },
+            {
+              "line": 46,
+              "what": "Reinsert key 1.",
+              "why": "Its home bucket is slot 1.",
+              "values": [
+                "1=1:10, 2=9:20, 3=17:30",
+                "1=1:10",
+                "8 → 16"
+              ],
+              "output": ""
+            },
+            {
+              "line": 46,
+              "what": "Reinsert key 9.",
+              "why": "Its new home is slot 9, which is unused.",
+              "values": [
+                "1=1:10, 2=9:20, 3=17:30",
+                "1=1:10, 9=9:20",
+                "8 → 16"
+              ],
+              "output": ""
+            },
+            {
+              "line": 46,
+              "what": "Reinsert key 17.",
+              "why": "Its home 1 already holds key 1; probing reaches slot 2.",
+              "values": [
+                "1=1:10, 2=9:20, 3=17:30",
+                "1=1:10, 2=17:30, 9=9:20",
+                "8 → 16"
+              ],
+              "output": ""
+            },
+            {
+              "line": 52,
+              "what": "Publish the replacement after freeing the old slots.",
+              "why": "Every value remains accessible through the new probe sequence.",
+              "values": [
+                "released",
+                "1=1:10, 2=17:30, 9=9:20",
+                "16"
+              ],
+              "output": ""
+            },
+            {
+              "line": 84,
+              "what": "Report the lookup results and capacity.",
+              "why": "Three live keys are present.",
+              "values": [
+                "released",
+                "1=1:10, 2=17:30, 9=9:20",
+                "16"
+              ],
+              "output": "key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=17 old=3 new=2 value=30\nlive=3 capacity=16"
+            }
+          ]
+        }
       },
       "4": {
-        "intro": "Deletion must preserve the evidence that lookup should continue. A tombstone means formerly occupied, not never used.",
-        "explanation": "An empty slot can end a probe because insertion would have stopped there. A deleted slot cannot: a later colliding key may depend on passing it. Mark deletion DEAD and allow insertion to reuse it after checking the entire existing-key lookup, preventing duplicate keys from being accidentally created.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nbool erase(Slot *table, int key) {\n  int i = lookup(table, key);\n  if (i < 0)\n    return false;\n  table[i].state = DEAD;\n  return true;\n}\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\n\nint main(void) {\n  Slot table[HCAP] = {0};\n  put(table, 1, 10);\n  put(table, 9, 90);\n  erase(table, 1);\n  printf(\"removed=%d survivor=%d tombstone=%u\\n\", lookup(table, 1),\n         lookup(table, 9), table[1].state);\n  return 0;\n}\n",
-        "expected": "removed=-1 survivor=2 tombstone=2",
-        "walkthrough": "Key nine remains reachable through the deleted first slot. Replacing that state with EMPTY would break this lookup.",
+        "intro": "An open-addressed deletion must preserve the probe path for colliding keys. A tombstone marks a formerly occupied slot.",
+        "explanation": "EMPTY means never used since initialization or rehash. LIVE holds a valid pair, and DEAD marks deletion. lookup stops on EMPTY because the consistent insertion sequence would have stopped there. DEAD does not establish absence. erase marks a matching live slot DEAD. put first searches the complete possible lookup path for an equal key, updating it if found; only after absence is established does it reuse the first non-live slot. Integer keys and values are copied, and no separate key allocation is owned here.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nbool erase(Slot *table, int key) {\n  int i = lookup(table, key);\n  if (i < 0)\n    return false;\n  table[i].state = DEAD;\n  return true;\n}\nconst char *state_name(unsigned state) {\n  return state == EMPTY ? \"EMPTY\" : state == LIVE ? \"LIVE\" : \"DEAD\";\n}\nint main(void) {\n  Slot table[HCAP] = {0};\n  if (!put(table, 1, 10) || !put(table, 9, 90) || !erase(table, 1)) return 1;\n  printf(\"removed=%d survivor=%d slot1=%s\\n\", lookup(table, 1),\n         lookup(table, 9), state_name(table[1].state));\n  return 0;\n}\n",
+        "expected": "removed=-1 survivor=2 slot1=DEAD",
+        "walkthrough": "Insert keys 1 and 9 into physical slots 1 and 2, then mark slot 1 DEAD. Lookup of 1 fails. Lookup of 9 skips slot 1 and returns slot 2. If slot 1 were incorrectly changed to EMPTY, key 9 would become unreachable through the lookup path.",
         "pitfall": "Accumulated tombstones can make probes long even when few entries remain live; periodic rehashing removes them.",
         "question": "Can lookup stop at a tombstone?",
         "choices": [
@@ -911,56 +994,218 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "A collision chain may continue beyond a deleted entry.",
-        "tryit": "In main.c, add put(table, 17, 170); just after erase(table, 1);. Run code. Compare removed=, survivor=, and tombstone=. Which field shows that insertion reused the former tombstone?",
+        "tryit": "Insert if (!put(table, 17, 170)) return 1; after the setup. Predict the removed, survivor and slot1 fields. Add a printf of lookup(table, 17) and confirm its physical slot.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What happens when a new key 17 visits the deleted slot?",
+        "extension": "Instead update key 9 with put(table, 9, 99). Inspect lookup(table, 9), table[2].value and slot1. The update must keep a single live key 9 at slot 2 and leave slot 1 DEAD.",
+        "sourceTrace": {
+          "title": "Follow deletion and lookup",
+          "scope": "The original table has two colliding entries. Only live slots display a valid key and value.",
+          "stateLabels": [
+            "Slot 1",
+            "Slot 2",
+            "Probe"
+          ],
+          "steps": [
+            {
+              "line": 39,
+              "what": "Mark key 1 deleted.",
+              "why": "Its old key bytes are outside the live set.",
+              "values": [
+                "DEAD",
+                "LIVE 9:90",
+                "erase 1 at slot 1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Begin lookup of key 9.",
+              "why": "Slot 1 is DEAD, not EMPTY.",
+              "values": [
+                "DEAD",
+                "LIVE 9:90",
+                "9 at slot 1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 15,
+              "what": "Continue to slot 2.",
+              "why": "The slot is live and its key is 9.",
+              "values": [
+                "DEAD",
+                "LIVE 9:90",
+                "9 at slot 2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 48,
+              "what": "Report both lookups.",
+              "why": "The colliding survivor is reachable.",
+              "values": [
+                "DEAD",
+                "LIVE 9:90",
+                "removed=-1, survivor=2"
+              ],
+              "output": "removed=-1 survivor=2 slot1=DEAD"
+            }
+          ]
+        }
       },
       "5": {
-        "intro": "Hash-table complexity depends on hashing assumptions, load, and collision policy. Expected constant time is not an unconditional worst-case guarantee.",
-        "explanation": "With a suitable distribution and bounded load, expected lookup and insertion can be O(1). A set of colliding keys can require Θ(n) probes for one operation; resizing also costs Θ(n) occasionally. The fixture constructs a collision cluster. Its probe counter counts every inspected slot, including the empty slot that ends an unsuccessful search.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nbool erase(Slot *table, int key) {\n  int i = lookup(table, key);\n  if (i < 0)\n    return false;\n  table[i].state = DEAD;\n  return true;\n}\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\n\nint main(void) {\n  Slot table[HCAP] = {0};\n  put(table, 1, 1);\n  put(table, 9, 2);\n  put(table, 17, 3);\n  size_t probes = 0;\n  for (size_t k = 0; k < HCAP; ++k) {\n    ++probes;\n    if (table[(1 + k) % HCAP].state == EMPTY)\n      break;\n  }\n  printf(\"absent_probes=%zu\\n\", probes);\n  return 0;\n}\n",
-        "expected": "absent_probes=4",
-        "walkthrough": "An absent colliding key examines three live entries and then an empty slot. The probe count grows with cluster length.",
+        "intro": "Hash-table work depends on key placement, effective occupancy and collision policy. Constant expected probes require distribution and occupancy assumptions.",
+        "explanation": "With suitable hashing and effective occupancy bounded away from one, expected lookup and insertion can use O(1) probes. A cluster of n live colliding entries may require Θ(n) probes, and many deleted slots may lead to Θ(capacity) probes despite few live entries. Rehash insertion work can be expected linear under suitable conditions, or much greater with repeated clusters. This lookup counts every inspected slot, including an EMPTY slot. Computing a hash and comparing variable-length string keys may incur additional work.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key, size_t *probes) {\n  *probes = 0;\n  for (size_t k = 0; k < HCAP; ++k) {\n    ++*probes;\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  size_t probes;\n  int existing = lookup(table, key, &probes);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nint main(void) {\n  Slot table[HCAP] = {0};\n  if (!put(table, 1, 1) || !put(table, 9, 2) || !put(table, 17, 3)) return 1;\n  size_t probes;\n  int found = lookup(table, 25, &probes);\n  printf(\"slot=%d absent_probes=%zu\\n\", found, probes);\n  return 0;\n}\n",
+        "expected": "slot=-1 absent_probes=4",
+        "walkthrough": "Insert 1, 9 and 17 into slots 1, 2 and 3. Key 25 starts at slot 1; its absent lookup examines three live slots and EMPTY at slot 4. Using inserted keys 1, 2 and 3 creates the same occupied cluster despite different home buckets. With keys 1, 3 and 5 the absent lookup stops at slot 2.",
         "pitfall": "A benchmark using uniformly distributed keys does not test chosen-collision behavior.",
-        "question": "With n stored entries, what can a worst-case hash-table lookup cost?",
+        "question": "How many probes can an absent lookup require when a cluster contains n live entries?",
         "choices": [
           "Θ(n)",
           "Always exactly one probe"
         ],
         "answer": 0,
-        "why": "Collision resolution may examine a linear number of entries.",
-        "tryit": "In main.c, change the inserted keys 9 and 17 to 2 and 3 to give distinct home slots. Run code. Does this particular missing key inspect fewer slots? Next set the three put calls’ keys to 1, 3, and 5 and run again. Compare absent_probes=. Where does the search first encounter an empty slot in each arrangement?",
-        "input": "",
-        "runtime": "browser"
-      },
-      "6": {
-        "intro": "A frequency index combines token identity, collision resolution, and a count update. Borrowed keys need a lifetime contract.",
-        "explanation": "The example receives already tokenized immutable string literals and borrows them for the table’s lifetime. increment either establishes a new entry or updates an equal key. It rejects a full table; a production counter also checks count overflow and owns copies of tokens whose source buffers may change. Tokenization and case normalization are deliberately separate policies.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { HCAP = 8, EMPTY = 0, LIVE = 1, DEAD = 2 };\ntypedef struct {\n  int key, value;\n  unsigned state;\n} Slot;\nsize_t bucket(int key) { return (unsigned)key % HCAP; }\nint lookup(const Slot *table, int key) {\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state == EMPTY)\n      return -1;\n    if (table[i].state == LIVE && table[i].key == key)\n      return (int)i;\n  }\n  return -1;\n}\nbool put(Slot *table, int key, int value) {\n  int existing = lookup(table, key);\n  if (existing >= 0) {\n    table[existing].value = value;\n    return true;\n  }\n  for (size_t k = 0; k < HCAP; ++k) {\n    size_t i = (bucket(key) + k) % HCAP;\n    if (table[i].state != LIVE) {\n      table[i] = (Slot){key, value, LIVE};\n      return true;\n    }\n  }\n  return false;\n}\nbool erase(Slot *table, int key) {\n  int i = lookup(table, key);\n  if (i < 0)\n    return false;\n  table[i].state = DEAD;\n  return true;\n}\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\ntypedef struct {\n  const char *word;\n  unsigned count;\n} Word;\nbool increment(Word *table, const char *word) {\n  size_t first = hash_text(word) % HCAP;\n  for (size_t k = 0; k < HCAP; ++k) {\n    Word *slot = &table[(first + k) % HCAP];\n    if (!slot->word) {\n      *slot = (Word){word, 1};\n      return true;\n    }\n    if (strcmp(slot->word, word) == 0) {\n      ++slot->count;\n      return true;\n    }\n  }\n  return false;\n}\nunsigned frequency(const Word *table, const char *word) {\n  size_t first = hash_text(word) % HCAP;\n  for (size_t k = 0; k < HCAP; ++k) {\n    const Word *slot = &table[(first + k) % HCAP];\n    if (!slot->word)\n      return 0;\n    if (strcmp(slot->word, word) == 0)\n      return slot->count;\n  }\n  return 0;\n}\n\nint main(void) {\n  Word table[HCAP] = {{0}};\n  const char *tokens[] = {\"red\", \"blue\", \"red\", \"green\", \"red\"};\n  for (size_t i = 0; i < 5; ++i)\n    if (!increment(table, tokens[i]))\n      return 1;\n  printf(\"red=%u blue=%u absent=%u\\n\", frequency(table, \"red\"),\n         frequency(table, \"blue\"), frequency(table, \"black\"));\n  return 0;\n}\n",
-        "expected": "red=3 blue=1 absent=0",
-        "walkthrough": "Three red tokens update one entry rather than creating duplicate key slots. The absent key returns zero frequency.",
-        "pitfall": "Storing pointers into a reused input line makes previously inserted words change underneath the table.",
-        "question": "Under what lifetime condition may the word-frequency table borrow pointers to immutable keys?",
-        "choices": [
-          "Whenever the pointer is non-null",
-          "While their immutable storage outlives the table"
-        ],
-        "answer": 1,
-        "why": "A valid address today does not establish its future lifetime.",
-        "tryit": "In main.c, replace the last \"red\" in tokens with \"blue\". Run code and inspect red=, blue=, and absent=. Which counts track new token occurrences without increasing distinct words?",
+        "why": "A lookup may inspect every clustered entry. Deleted slots can also increase inspection count to the capacity.",
+        "tryit": "Replace inserted keys 9 and 17 with 2 and 3, leaving the absent key 25 unchanged. Predict and run. Then use inserted keys 1, 3 and 5. Draw the occupied slots and compare the first EMPTY position.",
         "input": "",
         "runtime": "browser",
-        "extension": "Try a longer token list after updating the loop length. The example borrows immutable string literals; an index that allocates individual copies must release each distinct owner."
+        "prediction": "How many slots will be inspected if the middle key moves to slot 3 and the last to slot 5?",
+        "extension": "Fill all eight slots with distinct keys and look up absent 25 again. The bounded probe inspects all eight slots before reporting absence."
+      },
+      "6": {
+        "intro": "A word-frequency table keeps one record for each distinct token and its number of occurrences. The table compares string contents, even when equal words have different addresses.",
+        "explanation": "The input is already separated into valid terminated strings. find probes from the hash and compares live words with strcmp. increment updates an equal record unless its unsigned count is at the limit. For a new word, first locate a non-live slot, allocate space for the characters and terminating zero, copy the entire word, then publish the entry. The index owns these copies, which remain stable when source buffers change. erase releases the matching copy and leaves DEAD; resize transfers live records to a newly allocated slot array after checking the capacity. The existing key allocations remain owned by the index and are released once by erase or destroy. A new entry is rejected when the table is full or allocation fails, while an existing key can still be updated. The example has explicit cleanup on all main failure paths.",
+        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { EMPTY, LIVE, DEAD };\ntypedef struct { char *word; unsigned count, state; } Word;\ntypedef struct { Word *slots; size_t capacity, length; } Index;\n\nuint32_t hash_text(const char *s) {\n  uint32_t h = UINT32_C(2166136261);\n  for (; *s; ++s) {\n    h ^= (unsigned char)*s;\n    h *= UINT32_C(16777619);\n  }\n  return h;\n}\n\nsize_t find(const Index *index, const char *word) {\n  if (!index->capacity) return 0;\n  size_t i = hash_text(word) % index->capacity;\n  for (size_t k = 0; k < index->capacity; ++k) {\n    Word s = index->slots[i];\n    if (s.state == EMPTY) break;\n    if (s.state == LIVE && strcmp(s.word, word) == 0) return i;\n    if (++i == index->capacity) i = 0;\n  }\n  return index->capacity;\n}\n\nsize_t available(const Index *index, const char *word) {\n  if (!index->capacity) return 0;\n  size_t i = hash_text(word) % index->capacity;\n  for (size_t k = 0; k < index->capacity; ++k) {\n    if (index->slots[i].state != LIVE) return i;\n    if (++i == index->capacity) i = 0;\n  }\n  return index->capacity;\n}\n\nbool increment(Index *index, const char *word) {\n  size_t i = find(index, word);\n  if (i < index->capacity) {\n    if (index->slots[i].count == UINT_MAX) return false;\n    ++index->slots[i].count;\n    return true;\n  }\n  i = available(index, word);\n  if (i == index->capacity) return false;\n  size_t n = strlen(word);\n  if (n == SIZE_MAX) return false;\n  char *copy = malloc(n + 1);\n  if (!copy) return false;\n  memcpy(copy, word, n + 1);\n  index->slots[i] = (Word){copy, 1, LIVE};\n  ++index->length;\n  return true;\n}\n\nunsigned frequency(const Index *index, const char *word) {\n  size_t i = find(index, word);\n  return i == index->capacity ? 0 : index->slots[i].count;\n}\n\nbool erase(Index *index, const char *word) {\n  size_t i = find(index, word);\n  if (i == index->capacity) return false;\n  free(index->slots[i].word);\n  index->slots[i] = (Word){NULL, 0, DEAD};\n  --index->length;\n  return true;\n}\n\nbool resize(Index *index, size_t cap) {\n  if (!cap || cap < index->length || cap > SIZE_MAX / sizeof(Word)) return false;\n  Index next = {calloc(cap, sizeof(Word)), cap, index->length};\n  if (!next.slots) return false;\n  for (size_t i = 0; i < index->capacity; ++i) {\n    Word s = index->slots[i];\n    if (s.state != LIVE) continue;\n    size_t at = available(&next, s.word);\n    if (at == cap) {\n      free(next.slots);\n      return false;\n    }\n    next.slots[at] = s;\n  }\n  free(index->slots);\n  *index = next;\n  return true;\n}\n\nvoid destroy(Index *index) {\n  for (size_t i = 0; i < index->capacity; ++i)\n    if (index->slots[i].state == LIVE) free(index->slots[i].word);\n  free(index->slots);\n  *index = (Index){0};\n}\n\nint main(void) {\n  const char *tokens[] = {\"red\", \"blue\", \"red\", \"green\", \"red\"};\n  Index index = {0};\n  if (!resize(&index, 8)) return 1;\n  for (size_t i = 0; i < sizeof tokens / sizeof tokens[0]; ++i) {\n    if (!increment(&index, tokens[i])) {\n      destroy(&index);\n      return 1;\n    }\n  }\n  if (!resize(&index, 16)) {\n    destroy(&index);\n    return 1;\n  }\n  printf(\"red=%u blue=%u green=%u absent=%u distinct=%zu\\n\",\n         frequency(&index, \"red\"), frequency(&index, \"blue\"),\n         frequency(&index, \"green\"), frequency(&index, \"black\"), index.length);\n  destroy(&index);\n  return 0;\n}\n",
+        "expected": "red=3 blue=1 green=1 absent=0 distinct=3",
+        "walkthrough": "Five tokens include red three times, blue once and green once. Three distinct owned strings are stored. The main program rehashes the records from eight slots to sixteen before printing their counts. Black is absent, so its frequency is zero. destroy releases the three copies and the slot array.",
+        "pitfall": "Borrowing words would require both valid lifetimes and immutable contents; a reused input buffer can change earlier keys. Owned copies instead retain the stored key contents until deletion.",
+        "question": "Why must an owned-key table copy the complete word including its terminating zero?",
+        "choices": [
+          "Only for visual formatting",
+          "To preserve a valid independent string for hashing and comparison"
+        ],
+        "answer": 1,
+        "why": "A stable, terminated copy remains valid when the input buffer is reused.",
+        "tryit": "Replace the last red token with blue. Predict red, blue, green, absent and distinct before running. The two counts change while every distinct word remains represented.",
+        "input": "",
+        "runtime": "browser",
+        "extension": "Before the resize to 16, call erase(&index, \"red\") and increment(&index, \"red\"), checking both returned statuses. Predict the new red count and explain why the original red allocation is released exactly once. Test equal strings from different source buffers and a full table that can still update an existing word.",
+        "prediction": "What will the distinct count be after the last red token becomes blue?",
+        "sourceTrace": {
+          "title": "Follow new and repeated words",
+          "scope": "The supported course target uses ASCII-compatible bytes. These modeled slots follow the original token list and the successful resize.",
+          "stateLabels": [
+            "Live slots (key:count)",
+            "Distinct",
+            "Capacity"
+          ],
+          "steps": [
+            {
+              "line": 105,
+              "what": "Start with an empty eight-slot index.",
+              "why": "All slots start EMPTY.",
+              "values": [
+                "",
+                "0",
+                "8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 58,
+              "what": "Store an independent copy of red.",
+              "why": "Its home bucket is 4.",
+              "values": [
+                "4=red:1",
+                "1",
+                "8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 58,
+              "what": "Store blue at its home bucket 5.",
+              "why": "It is a distinct word.",
+              "values": [
+                "4=red:1, 5=blue:1",
+                "2",
+                "8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 47,
+              "what": "Increment the existing red record.",
+              "why": "The equality test compares contents.",
+              "values": [
+                "4=red:2, 5=blue:1",
+                "2",
+                "8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 58,
+              "what": "Store green.",
+              "why": "The home slot 4 is occupied, so probe to 6.",
+              "values": [
+                "4=red:2, 5=blue:1, 6=green:1",
+                "3",
+                "8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 47,
+              "what": "Increment red again.",
+              "why": "The live record count stays three.",
+              "values": [
+                "4=red:3, 5=blue:1, 6=green:1",
+                "3",
+                "8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 91,
+              "what": "Publish the new slot array.",
+              "why": "All live key owners and counts survive rehash.",
+              "values": [
+                "12=red:3, 13=blue:1, 14=green:1",
+                "3",
+                "16"
+              ],
+              "output": ""
+            },
+            {
+              "line": 116,
+              "what": "Print the observed counts.",
+              "why": "Missing black returns zero.",
+              "values": [
+                "12=red:3, 13=blue:1, 14=green:1",
+                "3",
+                "16"
+              ],
+              "output": "red=3 blue=1 green=1 absent=0 distinct=3"
+            }
+          ]
+        }
       }
     },
     "practicePlan": {
-      "goal": "Build a hash table that remains correct through collisions and resizing.",
+      "goal": "Verify owned-word lookup, deletion and rehash through collisions.",
       "tasks": [
-        "Read bounded tokens, allocate owned copies for new words, and free all owners when the index is destroyed.",
-        "Force colliding words, delete the first colliding key, reinsert it, and fill the table; compare frequencies with a simple list."
+        "The supplied word-frequency editor owns copies and supports explicit resize, erase and destroy. With capacity eight on the course target, red and green share home bucket 4. Add them from separate mutable char arrays, alter those source arrays after insertion, and confirm the index still finds its independent copies.",
+        "Delete the first of the two colliding keys. Confirm the other remains reachable. Reinsert the removed word, then grow the index and check the counts against an independent small list of expected words.",
+        "Fill a small table, test rejection of one new word and success when incrementing an existing key. Simulate a failed key allocation or a failed slot-array allocation by returning NULL from the selected allocation expression. Confirm all live counts and capacity survive the failure.",
+        "Release each owned word exactly once on deletion or destroy, and every temporary slot array on a failed resize. Check that destroy resets the fields."
       ],
       "checks": [
-        "Check that a deleted slot does not hide a surviving key and that each allocated distinct word is freed once."
+        "Every stored key has exactly one live record and a positive count. The survivor remains reachable after deletion, and rehash keeps all live counts while discarding tombstones.",
+        "A failed allocation or full-table insertion preserves the original owner, capacity, counts and keys. Each complete run ends with owned allocations released."
       ],
       "example": "hash-tables-6"
     }

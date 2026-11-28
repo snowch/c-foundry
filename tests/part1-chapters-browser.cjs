@@ -230,6 +230,55 @@ const queueWorkshopFixture = String.raw`int main(void) {
 }
 `;
 
+
+const hashWorkshopFixture = String.raw`int main(void) {
+  Index index = {0};
+  char red[] = "red", green[] = "green", again[] = "red";
+  if (!resize(&index, 8) || !increment(&index, red) || !increment(&index, green) ||
+      !increment(&index, again)) return 1;
+  red[0] = 'b'; green[0] = 'b';
+  printf("copied=%u,%u distinct=%zu collision=%d\n",
+         frequency(&index,"red"),frequency(&index,"green"),index.length,
+         hash_text("red") % 8 == hash_text("green") % 8);
+  if (!erase(&index,"red")) return 1;
+  printf("deleted=%u survivor=%u\n",frequency(&index,"red"),frequency(&index,"green"));
+  if (!increment(&index,"red") || !increment(&index,"black") || !erase(&index,"black")) return 1;
+  size_t dead_before = 0, dead_after = 0;
+  for (size_t i = 0; i < index.capacity; ++i) dead_before += index.slots[i].state == DEAD;
+  if (!resize(&index,16)) return 1;
+  for (size_t i = 0; i < index.capacity; ++i) dead_after += index.slots[i].state == DEAD;
+  printf("dead-before=%zu dead-after=%zu\n",dead_before,dead_after);
+  printf("rehash=%u,%u distinct=%zu cap=%zu\n",frequency(&index,"red"),
+         frequency(&index,"green"),index.length,index.capacity);
+  Word *saved = index.slots;
+  fail_copy = true;
+  bool added = increment(&index,"blue");
+  printf("copy-failure=%d unchanged=%d counts=%u,%u,%u length=%zu\n",
+         !added, saved == index.slots, frequency(&index,"red"),frequency(&index,"green"),
+         frequency(&index,"blue"),index.length);
+  fail_copy = false;
+  fail_slots = true;
+  bool grown = resize(&index,32);
+  printf("resize-failure=%d unchanged=%d cap=%zu counts=%u,%u\n", !grown,
+         saved == index.slots, index.capacity, frequency(&index,"red"),frequency(&index,"green"));
+  fail_slots = false;
+  destroy(&index);
+  printf("destroyed=%d\n",index.slots == NULL && index.capacity == 0 && index.length == 0);
+  Index full = {0};
+  if (!resize(&full,2) || !increment(&full,"red") || !increment(&full,"green")) return 1;
+  bool rejected = !increment(&full,"blue");
+  bool updated = increment(&full,"red");
+  printf("full=%d update=%d red=%u green=%u distinct=%zu\n",rejected,updated,
+         frequency(&full,"red"),frequency(&full,"green"),full.length);
+  size_t at = find(&full,"red");
+  full.slots[at].count = UINT_MAX;
+  bool overflow = !increment(&full,"red");
+  printf("overflow=%d kept=%d\n",overflow,frequency(&full,"red") == UINT_MAX);
+  destroy(&full);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -1030,6 +1079,69 @@ const chapters = {
         [36,['','7','result=7'],''],[43,['','7','result=7'],'ok=1 result=7']
       ]
     }
+  },
+  'hash-tables': {
+    practices: [],
+    hashWorkshop: true,
+    starters: [
+      'bucket1=1 bucket9=1 same_text=1', 'one=1 nine=2 missing=-1\nchained values=10,90',
+      'key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=17 old=3 new=2 value=30\nlive=3 capacity=16',
+      'removed=-1 survivor=2 slot1=DEAD', 'slot=-1 absent_probes=4', 'red=3 blue=1 green=1 absent=0 distinct=3'
+    ],
+    variants: {
+      1: [
+        { edits: [['bucket9=', 'bucket17='], ['bucket(9)', 'bucket(17)']], output: 'bucket1=1 bucket17=1 same_text=1' },
+        { edits: [['HCAP = 8','HCAP = 16']], output: 'bucket1=1 bucket9=9 same_text=1' },
+        { edits: [['HCAP = 8','HCAP = 16'], ['bucket9=', 'bucket17='], ['bucket(9)', 'bucket(17)']], output: 'bucket1=1 bucket17=1 same_text=1' }
+      ],
+      2: [
+        { edits: [['  printf("one=', '  if (!put(table, 17, 170)) return 1;\n  printf("one='], ['missing=', 'seventeen=']], output: 'one=1 nine=2 seventeen=3\nchained values=10,90' },
+        { edits: [['  return 0;', '  Slot wrap[HCAP] = {0};\n  if (!put(wrap, 7, 70) || !put(wrap, 15, 150) || !put(wrap, 15, 99)) return 1;\n  printf("seven=%d fifteen=%d value=%d\\n", lookup(wrap, 7), lookup(wrap,15), wrap[0].value);\n  return 0;']], output: 'one=1 nine=2 missing=-1\nchained values=10,90\nseven=7 fifteen=0 value=99' }
+      ],
+      3: [
+        { edits: [['{1, 9, 17}', '{1, 9, 25}']], output: 'key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=25 old=3 new=10 value=30\nlive=3 capacity=16' },
+        ...[2, 16].map(cap => ({
+          edits: [
+            ['  if (!resize(&t, 16)) {\n    free(t.slots);\n    return 1;\n  }',
+              '  Slot *saved = t.slots;\n  if (!resize(&t, '+cap+')) {\n    printf("unchanged=%d capacity=%zu values=", saved == t.slots, t.capacity);\n    for (size_t i = 0; i < 3; ++i) { size_t slot = lookup(&t, keys[i]); printf("%s%d", i ? "," : "", slot < t.capacity ? t.slots[slot].value : -1); }\n    puts(""); free(t.slots); return 0;\n  }'],
+            ...(cap===16 ? [['calloc(capacity, sizeof(Slot))', 'capacity == 16 ? NULL : calloc(capacity, sizeof(Slot))']] : [])
+          ],
+          output:'unchanged=1 capacity=8 values=10,20,30'
+        }))
+      ],
+      4: [
+        { edits: [['  printf("removed=', '  if (!put(table, 17, 170)) return 1;\n  printf("seventeen=%d\\n", lookup(table, 17));\n  printf("removed=']], output:'seventeen=1\nremoved=-1 survivor=2 slot1=LIVE' },
+        { edits: [['  printf("removed=', '  if (!put(table, 9, 99)) return 1;\n  printf("updated=%d\\n", table[2].value);\n  printf("removed=']], output:'updated=99\nremoved=-1 survivor=2 slot1=DEAD' },
+        { edits: [['  return 0;', '  Slot all[HCAP] = {0};\n  for (int k = 0; k < HCAP; ++k) if (!put(all,k,k)) return 1;\n  bool filled = put(all, 99, 99);\n  bool missing = erase(all,99);\n  for (int k = 0; k < HCAP; ++k) if (!erase(all,k)) return 1;\n  printf("full=%d missing=%d deadlookup=%d\\n", filled, missing,lookup(all,99));\n  bool reused=put(all,99,99); printf("reused=%d slot=%d\\n", reused,lookup(all,99));\n  return 0;']], output:'removed=-1 survivor=2 slot1=DEAD\nfull=0 missing=0 deadlookup=-1\nreused=1 slot=3' }
+      ],
+      5: [
+        { edits: [['put(table, 9, 2)', 'put(table, 2, 2)'], ['put(table, 17, 3)', 'put(table, 3, 3)']], output:'slot=-1 absent_probes=4' },
+        { edits: [['put(table, 9, 2)', 'put(table, 3, 2)'], ['put(table, 17, 3)', 'put(table, 5, 3)']], output:'slot=-1 absent_probes=2' },
+        { edits: [['  size_t probes;\n  int found', '  Slot all[HCAP] = {0};\n  for (int i = 0; i < HCAP; ++i) if (!put(all, i, i)) return 1;\n  size_t probes;\n  int found'], ['lookup(table, 25, &probes)', 'lookup(all, 25, &probes)']], output:'slot=-1 absent_probes=8' }
+      ],
+      6: [
+        { edits: [['"red", "green", "red"', '"red", "green", "blue"']], output:'red=2 blue=2 green=1 absent=0 distinct=3' },
+        { edits: [['  if (!resize(&index, 16))', '  if (!erase(&index, "red") || !increment(&index, "red")) { destroy(&index); return 1; }\n  if (!resize(&index, 16))']], output:'red=1 blue=1 green=1 absent=0 distinct=3' }
+      ]
+    },
+    models: {
+      3: [
+        [42,['1=1:10, 2=9:20, 3=17:30','','8 → 16'],''],[46,['1=1:10, 2=9:20, 3=17:30','1=1:10','8 → 16'],''],
+        [46,['1=1:10, 2=9:20, 3=17:30','1=1:10, 9=9:20','8 → 16'],''],[46,['1=1:10, 2=9:20, 3=17:30','1=1:10, 2=17:30, 9=9:20','8 → 16'],''],
+        [52,['released','1=1:10, 2=17:30, 9=9:20','16'],''],
+        [84,['released','1=1:10, 2=17:30, 9=9:20','16'],'key=1 old=1 new=1 value=10\nkey=9 old=2 new=9 value=20\nkey=17 old=3 new=2 value=30\nlive=3 capacity=16']
+      ],
+      4: [
+        [39,['DEAD','LIVE 9:90','erase 1 at slot 1'],''],[13,['DEAD','LIVE 9:90','9 at slot 1'],''],
+        [15,['DEAD','LIVE 9:90','9 at slot 2'],''],[48,['DEAD','LIVE 9:90','removed=-1, survivor=2'],'removed=-1 survivor=2 slot1=DEAD']
+      ],
+      6: [
+        [105,['','0','8'],''],[58,['4=red:1','1','8'],''],[58,['4=red:1, 5=blue:1','2','8'],''],
+        [47,['4=red:2, 5=blue:1','2','8'],''],[58,['4=red:2, 5=blue:1, 6=green:1','3','8'],''],
+        [47,['4=red:3, 5=blue:1, 6=green:1','3','8'],''],[91,['12=red:3, 13=blue:1, 14=green:1','3','16'],''],
+        [116,['12=red:3, 13=blue:1, 14=green:1','3','16'],'red=3 blue=1 green=1 absent=0 distinct=3']
+      ]
+    }
   }
 };
 
@@ -1164,7 +1276,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1369,6 +1481,25 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.ok(main > 0);
       await editor.fill(source.slice(0, main) + queueWorkshopFixture);
       await run('empty=0 kept=1\nfull=0 head=0 count=4\nhead=1 count=4 slots=5,2,3,4\n2 3 4 5\nempty=0 kept=1 head=1 count=0');
+    }
+    if (cases.hashWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      const injected = edited(source.slice(0, main), [
+        ['uint32_t hash_text', 'static bool fail_copy, fail_slots;\n\nuint32_t hash_text'],
+        ['char *copy = malloc(n + 1);', 'char *copy = fail_copy ? NULL : malloc(n + 1);'],
+        ['calloc(cap, sizeof(Word))', 'fail_slots ? NULL : calloc(cap, sizeof(Word))']
+      ]);
+      await editor.fill(injected + hashWorkshopFixture);
+      await run([
+        'copied=2,1 distinct=2 collision=1', 'deleted=0 survivor=1', 'dead-before=1 dead-after=0', 'rehash=1,1 distinct=2 cap=16',
+        'copy-failure=1 unchanged=1 counts=1,1,0 length=2',
+        'resize-failure=1 unchanged=1 cap=16 counts=1,1', 'destroyed=1',
+        'full=1 update=1 red=2 green=1 distinct=2', 'overflow=1 kept=1'
+      ].join('\n'));
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
