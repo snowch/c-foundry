@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 23,
   "part": 5,
-  "reviewedItems": 331,
+  "reviewedItems": 336,
   "routes": {
     "#/chapter/parsing": {
       "prerequisites": [],
@@ -12,31 +12,31 @@
       "prerequisites": [
         "Read a NUL-terminated byte string and checked unsigned arithmetic"
       ],
-      "reviewedItems": 48
+      "reviewedItems": 49
     },
     "#/chapter/parsing/2": {
       "prerequisites": [
         "Track decoded byte length and termination"
       ],
-      "reviewedItems": 40
+      "reviewedItems": 41
     },
     "#/chapter/parsing/3": {
       "prerequisites": [
         "Follow required token sequences and conditional branches"
       ],
-      "reviewedItems": 66
+      "reviewedItems": 67
     },
     "#/chapter/parsing/4": {
       "prerequisites": [
         "Copy struct fields and understand object lifetime"
       ],
-      "reviewedItems": 71
+      "reviewedItems": 72
     },
     "#/chapter/parsing/5": {
       "prerequisites": [
         "Compare error stages, offsets and table status"
       ],
-      "reviewedItems": 58
+      "reviewedItems": 59
     },
     "#/chapter/parsing/practice": {
       "prerequisites": [
@@ -92,7 +92,7 @@
     {"route": "#/chapter/parsing/1", "source": "dist/part5.js", "field": "topics.1.files.main.c.output.line14", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "(%s)"]]},
     {"route": "#/chapter/parsing/1", "source": "dist/part5.js", "field": "topics.1.files.main.c.output.line15", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "(%\" PRIu32 \")"]]},
     {"route": "#/chapter/parsing/1", "source": "dist/part5.js", "field": "topics.1.files.main.c.output.line23", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "words=%u numbers=%u strings=%u punctuation=%u\\n"]]},
-    {"route": "#/chapter/parsing/1", "source": "dist/part5.js", "field": "topics.1.browser.note", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."]]},
+    {"route": "#/chapter/parsing/1", "source": "dist/part5.js", "field": "topics.1.browser.note", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."], ["a2", "add", null, "If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft."]]},
     {"route": "#/chapter/parsing/1", "source": "dist/references.js", "field": "links.sql.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: SELECT", "Course notes: SELECT"]]},
     {"route": "#/chapter/parsing/1", "source": "dist/references.js", "field": "links.sql.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare SQL clause behavior with the deliberately smaller TinyDB grammar.", "Compare SQL clause behavior with the deliberately smaller TinyDB grammar."]]},
     {"route": "#/chapter/parsing/1", "source": "dist/references.js", "field": "links.strings.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Read strlen(3)", "Read strlen(3)"]]},
@@ -118,7 +118,7 @@
     {"route": "#/chapter/parsing/2", "source": "dist/part5.js", "field": "topics.2.prediction", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "Predict how many decoded bytes the doubled quote contributes to the second string."]]},
     {"route": "#/chapter/parsing/2", "source": "dist/part5.js", "field": "topics.2.files.main.c.output.line12", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "string=[%s] bytes=%zu\\n"]]},
     {"route": "#/chapter/parsing/2", "source": "dist/part5.js", "field": "topics.2.files.main.c.output.line15", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "unterminated=%d\\n"]]},
-    {"route": "#/chapter/parsing/2", "source": "dist/part5.js", "field": "topics.2.browser.note", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."]]},
+    {"route": "#/chapter/parsing/2", "source": "dist/part5.js", "field": "topics.2.browser.note", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."], ["a2", "add", null, "If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft."]]},
     {"route": "#/chapter/parsing/2", "source": "dist/references.js", "field": "links.sql.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: SELECT", "Course notes: SELECT"]]},
     {"route": "#/chapter/parsing/2", "source": "dist/references.js", "field": "links.sql.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare SQL clause behavior with the deliberately smaller TinyDB grammar.", "Compare SQL clause behavior with the deliberately smaller TinyDB grammar."]]},
     {"route": "#/chapter/parsing/2", "source": "dist/references.js", "field": "links.strings.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Read strlen(3)", "Read strlen(3)"]]},
@@ -144,7 +144,7 @@
     {"route": "#/chapter/parsing/3", "source": "dist/part5.js", "field": "topics.3.prediction", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "Which input changes the caller-owned statement?"]]},
     {"route": "#/chapter/parsing/3", "source": "dist/part5.js", "field": "topics.3.files.main.c.output.line11", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "valid=%d second_rejected=%d trailing=%d\\n"]]},
     {"route": "#/chapter/parsing/3", "source": "dist/part5.js", "field": "topics.3.files.main.c.output.line12", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "retained_insert=%d id=%\" PRIu32 \" name=%s score=%\" PRIu32 \"\\n"]]},
-    {"route": "#/chapter/parsing/3", "source": "dist/part5.js", "field": "topics.3.browser.note", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."]]},
+    {"route": "#/chapter/parsing/3", "source": "dist/part5.js", "field": "topics.3.browser.note", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."], ["a2", "add", null, "If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft."]]},
     {"route": "#/chapter/parsing/3", "source": "dist/concepts.js", "field": "select-grammar.title", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Both SELECT branches must reach the end", "Both SELECT branches must reach the end"]]},
     {"route": "#/chapter/parsing/3", "source": "dist/concepts.js", "field": "select-grammar.caption", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Where may the optional WHERE clause appear?", "Where may the optional WHERE clause appear?"]]},
     {"route": "#/chapter/parsing/3", "source": "dist/concepts.js", "field": "select-grammar.description", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "For the SELECT grammar in this lesson, begin with SELECT * FROM people.", "For the SELECT grammar in this lesson, begin with SELECT * FROM people."], ["s2", "pass", "Either follow it directly with a semicolon, or add WHERE id = a number and then a semicolon.", "Either follow it directly with a semicolon, or add WHERE id = a number and then a semicolon."], ["s3", "pass", "Both branches must then reach end of input.", "Both branches must then reach end of input."], ["s4", "pass", "The keywords and table name are case-sensitive.", "The keywords and table name are case-sensitive."], ["s5", "pass", "INSERT follows its own grammar and is not drawn here.", "INSERT follows its own grammar and is not drawn here."]]},
@@ -196,7 +196,7 @@
     {"route": "#/chapter/parsing/4", "source": "dist/part5.js", "field": "topics.4.exampleTable.rows.2.2", "severity": "moderate", "rationale": "chapter4", "evidence": "model", "items": [["a1", "add", null, "row"]]},
     {"route": "#/chapter/parsing/4", "source": "dist/part5.js", "field": "topics.4.files.main.c.output.line9", "severity": "moderate", "rationale": "chapter4", "evidence": "example", "items": [["a1", "add", null, "select=%d filtered=%d id=%\" PRIu32 \"\\n"]]},
     {"route": "#/chapter/parsing/4", "source": "dist/part5.js", "field": "topics.4.files.main.c.output.line13", "severity": "moderate", "rationale": "chapter4", "evidence": "example", "items": [["a1", "add", null, "insert=%d id=%\" PRIu32 \" name=%s score=%\" PRIu32 \"\\n"]]},
-    {"route": "#/chapter/parsing/4", "source": "dist/part5.js", "field": "topics.4.browser.note", "severity": "moderate", "rationale": "chapter4", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."]]},
+    {"route": "#/chapter/parsing/4", "source": "dist/part5.js", "field": "topics.4.browser.note", "severity": "moderate", "rationale": "chapter4", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."], ["a2", "add", null, "If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft."]]},
     {"route": "#/chapter/parsing/4", "source": "dist/concepts.js", "field": "query.title", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "A query passes through distinct responsibilities", "A query passes through distinct responsibilities"]]},
     {"route": "#/chapter/parsing/4", "source": "dist/concepts.js", "field": "query.caption", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Parsing syntax is different from validating and executing it.", "Parsing syntax is different from validating and executing it."]]},
     {"route": "#/chapter/parsing/4", "source": "dist/concepts.js", "field": "query.description", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "A SQL source string is tokenized and parsed into a statement representation.", "A SQL source string is tokenized and parsed into a statement representation."], ["s2", "pass", "Validation checks supported operations and schema rules.", "Validation checks supported operations and schema rules."], ["s3", "pass", "Planning chooses a strategy such as a scan or index lookup.", "Planning chooses a strategy such as a scan or index lookup."], ["s4", "pass", "Execution performs that strategy and produces rows or an error.", "Execution performs that strategy and produces rows or an error."], ["s5", "pass", "These boxes name responsibilities; small implementations can combine some stages.", "These boxes name responsibilities; small implementations can combine some stages."]]},
@@ -252,7 +252,7 @@
     {"route": "#/chapter/parsing/5", "source": "dist/part5.js", "field": "topics.5.files.main.c.output.line9", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["a1", "add", null, " offset=%zu"]]},
     {"route": "#/chapter/parsing/5", "source": "dist/part5.js", "field": "topics.5.files.main.c.output.line10", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["a1", "add", null, " expected=%s"]]},
     {"route": "#/chapter/parsing/5", "source": "dist/part5.js", "field": "topics.5.files.main.c.output.line21", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["a1", "add", null, "rows=%zu first=%\" PRIu32 \" | %s | %\" PRIu32 \"\\n"]]},
-    {"route": "#/chapter/parsing/5", "source": "dist/part5.js", "field": "topics.5.browser.note", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."]]},
+    {"route": "#/chapter/parsing/5", "source": "dist/part5.js", "field": "topics.5.browser.note", "severity": "moderate", "rationale": "chapter5", "evidence": "example", "items": [["a1", "add", null, "The same named files compile together inline or with native GCC in Browser Linux."], ["a2", "add", null, "If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft."]]},
     {"route": "#/chapter/parsing/5", "source": "dist/references.js", "field": "links.sql.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: SELECT", "Course notes: SELECT"]]},
     {"route": "#/chapter/parsing/5", "source": "dist/references.js", "field": "links.sql.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare SQL clause behavior with the deliberately smaller TinyDB grammar.", "Compare SQL clause behavior with the deliberately smaller TinyDB grammar."]]},
     {"route": "#/chapter/parsing/5", "source": "dist/references.js", "field": "links.strings.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Read strlen(3)", "Read strlen(3)"]]},

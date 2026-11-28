@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Single quotes enclose a string token. Two consecutive quotes inside the string represent one quote character in the decoded value; spaces inside the quotes belong to that value.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 next copies decoded bytes into its 32-byte text buffer after the opening quote. A single closing quote finishes the token; two consecutive quotes copy one quote and advance past both. A terminator before a closing quote returns BAD. Each decoded byte must leave room for the final zero, so at most 31 decoded bytes fit. Space, tab, LF and CR outside tokens are skipped; inside quotes nonzero bytes are preserved except for doubled quotes. The lexer is byte-oriented, not a Unicode validator. The input must already be a valid NUL-terminated string. The cursor and token rules are in lexer.c; lexer.h exposes the types and function declarations. Use main.c for the experiments.
 

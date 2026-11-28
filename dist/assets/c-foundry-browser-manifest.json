@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1095479,
-  "sha256": "67bbec53bfde907bb4e5d1aecf9a16eb7793037a82177f9977c68396ee74f927",
+  "bytes": 1095656,
+  "sha256": "c6263b5904b6b6d29c8cc375650eaf8c095359bbe67ac7ae8d320fe6c709cee3",
   "files": [
     {
       "path": "LICENSE",
@@ -821,8 +821,8 @@
     },
     {
       "path": "native/chapters/parsing/README.md",
-      "bytes": 43229,
-      "sha256": "71061ba9fb6b634ef2bee49058efc863ab25fcf63fe7a29c8585444070bdc512"
+      "bytes": 43949,
+      "sha256": "32a8ed86ce9d36f76304a900902336d218838ac93f6bd20fa67f3409264233d6"
     },
     {
       "path": "native/chapters/parsing/contract.c",
@@ -1861,8 +1861,8 @@
     },
     {
       "path": "native/examples/parsing-1/README.md",
-      "bytes": 6546,
-      "sha256": "c3629e5dd2a4c7df9ad621ff1e4fb4298d11096918843555a22ae7cb834719a9"
+      "bytes": 6690,
+      "sha256": "f19d98c68aa66243c183dc1ebecfdadf4bb25f5c7927bc2b00fc13bced881d76"
     },
     {
       "path": "native/examples/parsing-1/lexer.c",
@@ -1881,8 +1881,8 @@
     },
     {
       "path": "native/examples/parsing-2/README.md",
-      "bytes": 6118,
-      "sha256": "4d32884c7b9593497211129f99e12f2b52eca4fb9b9fd54804e317a2a397e7a3"
+      "bytes": 6262,
+      "sha256": "9fe9239731e6ac9b365d8dc30ef7faf47501ade44564d74cefc6404d0d6ef6a6"
     },
     {
       "path": "native/examples/parsing-2/lexer.c",
@@ -1901,8 +1901,8 @@
     },
     {
       "path": "native/examples/parsing-3/README.md",
-      "bytes": 8962,
-      "sha256": "71de7653954b04147ec6a79de0cb64496ab7a20f612fdd575c967a364096a83f"
+      "bytes": 9106,
+      "sha256": "fe718bd15bb4583464fd754332f7e521930d9998bc8206f0ca4ba965521ab073"
     },
     {
       "path": "native/examples/parsing-3/lexer.c",
@@ -1931,8 +1931,8 @@
     },
     {
       "path": "native/examples/parsing-4/README.md",
-      "bytes": 8577,
-      "sha256": "b4b4ca8ad5b82bbda66373aa57560d03b8dd7716feb01182facf7d0e89b36e73"
+      "bytes": 8721,
+      "sha256": "faffa10704de3f5c432352c575023784d571113913b291c497c767f354ea7efb"
     },
     {
       "path": "native/examples/parsing-4/lexer.c",
@@ -1961,8 +1961,8 @@
     },
     {
       "path": "native/examples/parsing-5/README.md",
-      "bytes": 11615,
-      "sha256": "8fcd7c90484299de25e0fd56e147a6256832876c6cc32d2be290d346639b1050"
+      "bytes": 11759,
+      "sha256": "ca35b733e1c6e21b91efb5bdaf261cd0fb2a7b69a5989c9daa585c25dc2a8b4d"
     },
     {
       "path": "native/examples/parsing-5/lexer.c",

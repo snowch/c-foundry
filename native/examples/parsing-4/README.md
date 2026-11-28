@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 After checking syntax, copy the meaning into typed fields that outlive the local lexer.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 Statement has a kind and fields for both statement shapes; it is not a union. INSERT uses row.id, row.name and row.score. Copy the decoded name because l.text is reused for later tokens and has automatic lifetime ending when parse returns. SELECT uses filtered and, only if filtered is true, key. The parser zero-initializes unused fields. A filtered SELECT with key zero is syntactically valid; the positive-key rule applies to inserted rows. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader.
 

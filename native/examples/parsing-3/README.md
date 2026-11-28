@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A grammar defines the complete legal token sequence. This parser accepts two statement shapes, and a valid prefix alone is not enough.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 INSERT requires INSERT INTO people VALUES ( number , string , number ) ; then END. SELECT requires SELECT * FROM people, optionally WHERE id = number, then ; and END. Uppercase keywords and lowercase names are matched exactly. The lexer skips trailing space, tab, LF and CR before END. Numeric tokens are unsigned; signs, expressions and multiple statements are not supported. parse builds a local Statement and assigns *out only after the whole grammar succeeds; rejection preserves the caller’s fields. Syntax does not check schema or table state. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader.
 

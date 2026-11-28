@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A grammatically valid statement can violate the schema. Report which stage fails before changing a table.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 For syntax, take reads the next token and match compares its kind and, for a word, spelling. Errors distinguish BAD (lexical) from a grammar mismatch, store the unexpected token’s zero-based byte offset in the original valid NUL-terminated source, and name the expected token or word. The parser commits the new Statement only after END. validate then rejects unknown kinds and INSERT rows with a zero ID or an empty or unterminated name. SELECT accepts key zero. Schema and execution diagnostics identify the rule, not a source position. Duplicate IDs and capacity are checked by the table operation after validation. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader. table.c contains the established insertion contract.
 

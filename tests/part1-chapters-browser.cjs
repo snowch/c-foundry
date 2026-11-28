@@ -2111,6 +2111,38 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.waitForFunction(() => document.querySelector('#engine-status').textContent === 'Practice checks finished');
       assert.equal(await page.locator('#test-count').textContent(), reference.cases + '/' + reference.cases);
     }
+    if (cases.parsingWorkshop) {
+      const legacy = '#include <stdio.h>\nint main(void) { puts("my existing single-file draft"); return 0; }\n';
+      await page.evaluate(({ legacy }) => {
+        const key='c-foundry-v1', state=JSON.parse(localStorage.getItem(key));
+        const id='example-parsing-1';
+        state.drafts[id]=legacy;
+        delete state.fileDrafts[id];
+        delete state.multiFileDrafts[id];
+        delete state.replacements[id];
+        localStorage.setItem(key, JSON.stringify(state));
+      }, { legacy });
+      await page.goto(url + '#/chapter/parsing/1');
+      await page.reload();
+      await editor.waitFor();
+      assert.equal(await editor.inputValue(), legacy);
+      assert.equal(await page.locator('#source-files').isVisible(), false);
+      await run('my existing single-file draft');
+      const tools = page.locator('#editor-tools');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#reset-button').click();
+      await page.getByRole('button', { name:'lexer.c', exact:true }).waitFor();
+      await run(cases.starters[0]);
+      await editor.fill('#include <stdio.h>\nint main(void) { puts("new draft without lexer include"); return 0; }\n');
+      await page.reload();
+      await page.getByRole('button', { name:'lexer.c', exact:true }).waitFor();
+      await run('new draft without lexer include');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#undo-replace-button').click();
+      assert.equal(await editor.inputValue(), legacy);
+      assert.equal(await page.locator('#source-files').isVisible(), false);
+      await run('my existing single-file draft');
+    }
     assert.deepEqual(errors, []);
     console.log('PASS ' + chapter + ' browser starters, edits, restored examples, models and graded practices');
   } finally {

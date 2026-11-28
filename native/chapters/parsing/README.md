@@ -14,7 +14,7 @@ Turn a NUL-terminated SQL string into tokens, check whether they form one suppor
 
 A lexer groups source characters into tokens: words, numbers, quoted strings or punctuation. It does not execute a query.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 next advances l->p through a valid NUL-terminated input. It skips spaces, tabs, LF and CR outside tokens. A word starts with an ASCII letter or underscore, then may contain letters, digits and underscores; at most 31 bytes fit before the terminator. Decimal digits become uint32_t values, with a checked multiplication and addition. The lexer returns WORD for both keywords and names; the parser decides which words are allowed. Quoted strings and ; ( ) , * = have their own kinds. BAD means invalid or oversized input: stop rather than attempting recovery. The cursor may be inside the bad token. Quoted payload bytes are not validated as Unicode. The cursor and token rules are in lexer.c; lexer.h exposes the types and function declarations. Use main.c for the experiments.
 
@@ -218,7 +218,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Single quotes enclose a string token. Two consecutive quotes inside the string represent one quote character in the decoded value; spaces inside the quotes belong to that value.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 next copies decoded bytes into its 32-byte text buffer after the opening quote. A single closing quote finishes the token; two consecutive quotes copy one quote and advance past both. A terminator before a closing quote returns BAD. Each decoded byte must leave room for the final zero, so at most 31 decoded bytes fit. Space, tab, LF and CR outside tokens are skipped; inside quotes nonzero bytes are preserved except for doubled quotes. The lexer is byte-oriented, not a Unicode validator. The input must already be a valid NUL-terminated string. The cursor and token rules are in lexer.c; lexer.h exposes the types and function declarations. Use main.c for the experiments.
 
@@ -409,7 +409,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A grammar defines the complete legal token sequence. This parser accepts two statement shapes, and a valid prefix alone is not enough.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 INSERT requires INSERT INTO people VALUES ( number , string , number ) ; then END. SELECT requires SELECT * FROM people, optionally WHERE id = number, then ; and END. Uppercase keywords and lowercase names are matched exactly. The lexer skips trailing space, tab, LF and CR before END. Numeric tokens are unsigned; signs, expressions and multiple statements are not supported. parse builds a local Statement and assigns *out only after the whole grammar succeeds; rejection preserves the caller’s fields. Syntax does not check schema or table state. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader.
 
@@ -688,7 +688,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 After checking syntax, copy the meaning into typed fields that outlive the local lexer.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 Statement has a kind and fields for both statement shapes; it is not a union. INSERT uses row.id, row.name and row.score. Copy the decoded name because l.text is reused for later tokens and has automatic lifetime ending when parse returns. SELECT uses filtered and, only if filtered is true, key. The parser zero-initializes unused fields. A filtered SELECT with key zero is syntactically valid; the positive-key rule applies to inserted rows. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader.
 
@@ -967,7 +967,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A grammatically valid statement can violate the schema. Report which stage fails before changing a table.
 
-Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux. If you saved an earlier single-file draft, it still runs on its own; Reset loads the new tabs and Undo replacement restores your earlier draft.
 
 For syntax, take reads the next token and match compares its kind and, for a word, spelling. Errors distinguish BAD (lexical) from a grammar mismatch, store the unexpected token’s zero-based byte offset in the original valid NUL-terminated source, and name the expected token or word. The parser commits the new Statement only after END. validate then rejects unknown kinds and INSERT rows with a zero ID or an empty or unterminated name. SELECT accepts key zero. Schema and execution diagnostics identify the rule, not a source position. Duplicate IDs and capacity are checked by the table operation after validation. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader. table.c contains the established insertion contract.
 

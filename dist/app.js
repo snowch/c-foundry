@@ -8,10 +8,11 @@
       return saved&&typeof saved==='object'?saved:null;
     }catch(_){return null;}
   }
-  let state={drafts:{},fileDrafts:{},inputs:{},replacements:{},completed:[],selected:'hello',
+  let state={drafts:{},fileDrafts:{},multiFileDrafts:{},inputs:{},replacements:{},completed:[],selected:'hello',
     ...(readSaved('sessionStorage')||readSaved('localStorage'))};
   if(!state.drafts||typeof state.drafts!=='object')state.drafts={};
   if(!state.fileDrafts||typeof state.fileDrafts!=='object')state.fileDrafts={};
+  if(!state.multiFileDrafts||typeof state.multiFileDrafts!=='object')state.multiFileDrafts={};
   if(!state.inputs||typeof state.inputs!=='object')state.inputs={};
   state.results??={};state.predictions??={};
   if(!state.replacements||typeof state.replacements!=='object')state.replacements={};
@@ -24,7 +25,7 @@
   let baseline=JSON.parse(JSON.stringify(state));
   function save(){
     const latest=readSaved('sessionStorage')||readSaved('localStorage');
-    if(latest){for(const field of ['drafts','fileDrafts','inputs','replacements','results','predictions']){
+    if(latest){for(const field of ['drafts','fileDrafts','multiFileDrafts','inputs','replacements','results','predictions']){
       const merged={...(latest[field]||{})},own=state[field]||{},before=baseline[field]||{};
       for(const id of new Set([...Object.keys(own),...Object.keys(before)]))if(JSON.stringify(own[id])!==JSON.stringify(before[id])){if(own[id]===undefined)delete merged[id];else merged[id]=own[id];}
       state[field]=merged;
@@ -136,7 +137,8 @@
   }
   function lines(){$('line-numbers').textContent=Array.from({length:$('editor').value.split('\n').length},(_,i)=>i+1).join('\n');$('line-numbers').scrollTop=$('editor').scrollTop;}
   function showView(next){view=next;['lab','curriculum','capstone','preview','complexity','setup','workspace','linux'].forEach(v=>$(v+'-view').hidden=v!==next);document.querySelectorAll('[data-view]').forEach(b=>{const readingTopic=next==='preview'&&!!document.querySelector('#preview-content .topic-content');const active=(b.dataset.view==='lab'&&(next==='lab'||readingTopic))||(b.dataset.view==='curriculum'&&(next==='curriculum'||(!readingTopic&&['preview','complexity','setup'].includes(next))));b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});const cliNav=document.querySelector('.topbar a[href="#/workspace"]');cliNav?.classList.toggle('active',next==='workspace');cliNav?.setAttribute('aria-current',next==='workspace'?'page':'false');const linuxNav=$('linux-nav');linuxNav?.classList.toggle('active',next==='linux');linuxNav?.setAttribute('aria-current',next==='linux'?'page':'false');nav();}
-  function sourceFiles(){const l=LESSONS[selected];return Object.fromEntries(Object.entries(l.files||{'main.c':l.code}).map(([name,code])=>[name,name==='main.c'?(state.drafts[l.id]??code):(state.fileDrafts[l.id]?.[name]??code)]));}
+  function legacyDraft(l){return l.legacySingleFile&&typeof state.drafts[l.id]==='string'&&!state.multiFileDrafts[l.id]&&!Object.keys(state.fileDrafts[l.id]||{}).length;}
+  function sourceFiles(){const l=LESSONS[selected];if(legacyDraft(l))return {'main.c':state.drafts[l.id]};return Object.fromEntries(Object.entries(l.files||{'main.c':l.code}).map(([name,code])=>[name,name==='main.c'?(state.drafts[l.id]??code):(state.fileDrafts[l.id]?.[name]??code)]));}
   function showFile(name){
     activeFile=name;$('editor').value=sourceFiles()[name];$('editor').scrollTop=0;
     $('editor-file-name').textContent=name;$('editor').setAttribute('aria-label',name+' source code');
@@ -150,10 +152,10 @@
     if(!l.isExample){const context=practiceContext(l);$('practice-return').href='#/chapter/'+context.readingId;$('practice-return').textContent='← Back to reading: '+context.readingTitle;$('practice-reading-label').textContent='Mark reading complete: '+context.readingTitle;}
     $('lesson-number').textContent=`${l.isExample?'Worked example':'Practice'} · Chapter ${chapter.number}`;$('duration').textContent=l.time;
     $('lesson-title').textContent=l.title;$('lesson-concept').textContent=l.concept;
-    $('lesson-body').innerHTML=l.body;$('lesson-detail').innerHTML=l.detail;$('lesson-task').innerHTML=l.task;$('lesson-hint').textContent=l.hint;
+    $('lesson-body').innerHTML=l.body;$('lesson-detail').innerHTML=l.detail;$('lesson-task').innerHTML=l.task;$('lesson-hint').textContent=legacyDraft(l)?'Your earlier single-file draft is preserved. Reset loads the current file tabs; Undo replacement restores this draft. '+l.hint:l.hint;
     $('sample-input').textContent=l.input||'(no input)';$('expected-output').textContent=l.tests[0].expected;
     $('lesson-status').textContent=state.completed.includes(l.id)?'✓ Output checked':'';
-    const names=Object.keys(l.files||{'main.c':l.code});
+    const names=Object.keys(sourceFiles());
     $('source-files').hidden=names.length===1;
     $('source-files').innerHTML=names.map(name=>`<button data-source-file="${escape(name)}" aria-pressed="false">${escape(name)}</button>`).join('');
     $('workspace-button').hidden=names.length>1;
@@ -302,7 +304,7 @@
   }
 
   $('source-files').onclick=event=>{const button=event.target.closest('[data-source-file]');if(button&&!busy)showFile(button.dataset.sourceFile);};
-  $('editor').addEventListener('input',()=>{const id=LESSONS[selected].id;if(activeFile==='main.c')state.drafts[id]=$('editor').value;else{state.fileDrafts[id]??={};state.fileDrafts[id][activeFile]=$('editor').value;}lines();save();draftChanged();});
+  $('editor').addEventListener('input',()=>{const l=LESSONS[selected],id=l.id;if(l.legacySingleFile&&!legacyDraft(l))state.multiFileDrafts[id]=true;if(activeFile==='main.c')state.drafts[id]=$('editor').value;else{state.fileDrafts[id]??={};state.fileDrafts[id][activeFile]=$('editor').value;}lines();save();draftChanged();});
   $('editor').addEventListener('scroll',()=>{$('line-numbers').scrollTop=$('editor').scrollTop;});
   $('stdin').oninput=()=>{state.inputs[LESSONS[selected].id]=$('stdin').value;$('input-dot').textContent=$('stdin').value?'•':'';save();draftChanged();};
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&(view==='lab'||inlineActive)){e.preventDefault();run(e.shiftKey);}});
@@ -340,6 +342,7 @@
     rememberDraft(id);
     delete state.drafts[id];
     delete state.fileDrafts[id];
+    delete state.multiFileDrafts[id];
     delete state.inputs[id];
     refreshDraft();
     toast('Starter files and input restored. Use Undo replacement to recover the draft.');
@@ -349,6 +352,7 @@
     if(!snapshot)return;
     const {'main.c':main,...other}=snapshot.files;
     state.drafts[id]=main;state.fileDrafts[id]=other;state.inputs[id]=snapshot.input;
+    if(LESSONS[selected].legacySingleFile){if(Object.keys(other).length)state.multiFileDrafts[id]=true;else delete state.multiFileDrafts[id];}
     delete state.replacements[id];
     refreshDraft();
     $('reset-button').focus();

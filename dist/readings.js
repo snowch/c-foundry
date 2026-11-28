@@ -10,7 +10,7 @@
         title:topic.title,time:'Worked example',tag:`Part ${chapter.part+1}`,concept:'Read, run, and change a complete program.',body:t.intro,
         detail:`This is an ungraded worked example. <a href="#/chapter/${chapter.id}/${topic.id}">Return to its explanation and question</a>.`,
         task:t.tryit,hint:'Run the unchanged example first. Change one thing at a time, predict the result, then run again.',
-        code:t.code,files:t.files,solution:t.code,input:t.input,tests:[{name:'Original example output',input:t.input,expected:t.expected}],
+        code:t.code,files:t.files,legacySingleFile:t.legacySingleFile,solution:t.code,input:t.input,tests:[{name:'Original example output',input:t.input,expected:t.expected}],
         assessment:'Checking an example compares it with the original output; it does not add to practice progress.',
         example:{code:t.code,html:'<pre>'+escape(t.expected)+'</pre>',question:t.question,choices:t.choices,answer:t.answer,why:t.why}});
     }
