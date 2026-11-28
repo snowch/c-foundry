@@ -6,8 +6,15 @@ void swap(int *a, int *b) {
 
 int main(void) {
     int a, b;
-    if (scanf("%d %d", &a, &b) != 2) return 1;
-    swap(&a, &b);
-    printf("%d %d\n", a, b);
+    int count = scanf("%d %d", &a, &b);
+    if (count == 1 && feof(stdin)) {
+        swap(&a, &a);
+        printf("%d\n", a);
+    } else if (count == 2) {
+        swap(&a, &b);
+        printf("%d %d\n", a, b);
+    } else {
+        return 1;
+    }
     return 0;
 }

@@ -1,6 +1,6 @@
 window.PART_TWO = {
   "pointers": {
-    "intro": "Follow addresses without losing track of the objects they designate. Learn which writes change values, which change pointers, and how array bounds and const constrain access.",
+    "intro": "Use an address to read or change an object. Follow the stored address as you redirect a pointer, step through array elements and apply const restrictions. This chapter builds on passing arguments by value, array bounds and object lifetime.",
     "outcomes": [
       "Distinguish a pointer object, its value, and its live target.",
       "Pass addresses and pointer-to-pointer outputs deliberately.",
@@ -9,30 +9,109 @@ window.PART_TWO = {
     "practice": "pointers",
     "topics": {
       "1": {
-        "intro": "A pointer is an object whose value can designate another object. Keep three things separate: the pointer variable, the address value it holds, and the object reached through that address.",
-        "explanation": "<code>&amp;x</code> produces the address of x. In an expression, <code>*p</code> accesses the object that p points to; in a declaration, the * is part of declaring a pointer. A null pointer designates no object. Test a pointer when its contract permits NULL, and never dereference it in that state. Being non-null alone does not prove that its target is alive or accessible.",
+        "intro": "A pointer value can identify an object by its address. In this program, p holds an address and value holds an integer.",
+        "explanation": "The expression <code>&amp;value</code> obtains the address of value. <code>int *p = &amp;value;</code> initializes a pointer to int with that address. In an expression, <code>*p</code> accesses the object at the stored address. This is called dereferencing. A null pointer designates no object. Before accessing an object through a pointer, make sure the object is still alive and the access is within bounds.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 10;\n    int *p = &value;\n    *p = 42;\n    printf(\"value=%d\\n\", value);\n    p = NULL;\n    printf(\"null=%d\\n\", p == NULL);\n    return 0;\n}\n",
         "expected": "value=42\nnull=1",
-        "walkthrough": "p first holds an address that reaches value. The assignment through *p changes value, not the address in p. Assigning NULL afterward changes the pointer itself. It does not undo the earlier write or destroy value. The program compares the null pointer but never dereferences it.",
-        "pitfall": "An uninitialized pointer is not an empty pointer. Initialize it to a valid address or NULL, and establish lifetime and bounds before use.",
+        "walkthrough": "p first holds the address of value. The statement *p = 42; changes value through that address. The first printf reads value directly. Assigning NULL changes the address held in p. value is still alive and contains 42. The second printf reports 1 because p == NULL.",
+        "pitfall": "Initialize an automatic pointer before reading its value. A usable pointer must designate a live object that the access is allowed to reach. NULL fails that condition, and other pointer values can fail it too.",
         "question": "When p points to a live, modifiable int, which statement writes a new value into that int?",
         "choices": [
           "p = NULL;",
           "*p = 42;"
         ],
         "answer": 1,
-        "why": "Dereferencing selects the pointed-to object as the destination of the assignment.",
-        "tryit": "In main.c, change *p = 42; to *p = 21;. Choose Run code. Compare value= and null= in Console. Which changes when you write through p, and which comes from the later assignment to p itself?",
+        "why": "The left-hand side *p names the object reached by dereferencing p. The assignment writes to that object.",
+        "tryit": "In main.c, change *p = 42; to *p = 21;. Predict value= and null=, then choose Run code and compare both Console lines. Explain which assignment changes value and which changes p.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which of the two assignments changes the integer, and which changes the pointer?",
+        "extension": "With the edit still in place, insert printf(\"after=%d\\n\", value); immediately after p = NULL;. Predict the new line and run. Explain how the program can still read value directly.",
+        "sourceTrace": {
+          "title": "Follow the pointer and its target",
+          "scope": "A stands for value’s address in this model. Run code to see the program’s output for your actual edits.",
+          "stateLabels": [
+            "p holds",
+            "value at A"
+          ],
+          "steps": [
+            {
+              "line": 4,
+              "what": "Create value and initialize it to 10.",
+              "why": "The integer has storage before its address is assigned to p.",
+              "output": "",
+              "values": [
+                "",
+                "10"
+              ],
+              "linked": false
+            },
+            {
+              "line": 5,
+              "what": "Store the address of value in p.",
+              "why": "Dereferencing p can now reach the integer.",
+              "output": "",
+              "values": [
+                "A",
+                "10"
+              ],
+              "linked": true
+            },
+            {
+              "line": 6,
+              "what": "Write 42 through p.",
+              "why": "The write changes the integer at A. p still holds A.",
+              "output": "",
+              "values": [
+                "A",
+                "42"
+              ],
+              "linked": true
+            },
+            {
+              "line": 7,
+              "what": "Print value directly.",
+              "why": "The previous write through p changed this same integer.",
+              "output": "value=42",
+              "values": [
+                "A",
+                "42"
+              ],
+              "linked": true
+            },
+            {
+              "line": 8,
+              "what": "Assign NULL to p.",
+              "why": "p no longer designates value. The integer keeps its value and lifetime.",
+              "output": "value=42",
+              "values": [
+                "NULL",
+                "42"
+              ],
+              "linked": false
+            },
+            {
+              "line": 9,
+              "what": "Print the result of p == NULL.",
+              "why": "The comparison tests the pointer value without dereferencing it.",
+              "output": "value=42\nnull=1",
+              "values": [
+                "NULL",
+                "42"
+              ],
+              "linked": false
+            }
+          ],
+          "pointerLink": true
+        }
       },
       "2": {
         "intro": "Passing a pointer still passes a value: the callee receives a copy of an address. That copy can reach a caller-owned object, so writing through it can change that object.",
-        "explanation": "A swap takes two int pointers and exchanges the pointed-to values. To change a caller’s pointer variable itself, a function instead needs the address of that pointer: an int ** parameter. Read the levels deliberately. <code>*destination = target</code> writes an int * into the caller’s pointer object; <code>**destination</code> would access the integer reached through it.",
+        "explanation": "A caller is the function making a call. When main calls <code>swap(&amp;a, &amp;b)</code>, the two parameters receive copies of its integers’ addresses. Writing through the parameters reaches the caller’s integers. Start with that call, then trace how <code>point_to</code> uses the address of a pointer variable.",
         "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int saved = *a;\n    *a = *b;\n    *b = saved;\n}\n\nvoid point_to(int **destination, int *target) {\n    *destination = target;\n}\n\nint main(void) {\n    int a = 10, b = 42;\n    swap(&a, &b);\n    int *p = &a;\n    point_to(&p, &b);\n    printf(\"%d %d %d\\n\", a, b, *p);\n    return 0;\n}\n",
         "expected": "42 10 10",
-        "walkthrough": "The swap writes 42 into a and 10 into b. The local pointer p initially reaches a. point_to receives &p, so its assignment redirects p to b. These helpers require non-null pointers to live objects; the caller supplies them. Each pointer parameter is still a separate copy.",
-        "pitfall": "Assigning to a plain int * parameter cannot redirect the caller’s pointer. It only replaces the callee’s copy unless the function returns a new pointer or receives a pointer-to-pointer.",
+        "walkthrough": "After swap, a contains 42 and b contains 10. p first points to a. In point_to(&amp;p, &amp;b), destination holds the address of p and target holds the address of b. destination has type int **. The assignment through destination stores an int * in main’s p. The third printed number comes from b and is 10. The two ints remain live, modifiable objects for these operations.",
+        "pitfall": "Assigning a different address to a pointer parameter updates its local copy. To change the caller’s pointer variable, return and assign the pointer, or pass the address of the variable as point_to does.",
         "question": "What parameter type allows a helper to replace a caller’s int *?",
         "choices": [
           "int",
@@ -41,16 +120,18 @@ window.PART_TWO = {
         ],
         "answer": 2,
         "why": "The helper needs access to the pointer object itself, through its address.",
-        "tryit": "In main.c, change point_to(&p, &b) to point_to(&p, &a). Choose Run code and compare the third Console value with a and b. Did point_to move either integer or change which one p refers to?",
+        "tryit": "In main.c, change point_to(&p, &b) to point_to(&p, &a). Predict the three printed numbers and choose Run code. Explain why only the third number changes.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which object does point_to update, and which object does the final *p read?",
+        "extension": "Add *p = 99; immediately after point_to. Predict all three fields and run. Change the second argument back to &b, then predict and run again. Identify which integer gets 99 in each run."
       },
       "3": {
         "intro": "Pointer arithmetic moves in elements of the pointed-to type. It is constrained by the array object involved; it is not permission to inspect arbitrary neighboring memory.",
-        "explanation": "For an array with n elements, a pointer may designate an element or the one-past position used as an endpoint. A one-past pointer may be compared or subtracted within the appropriate array range, but not dereferenced. Subtracting pointers into the same array produces ptrdiff_t. Most array expressions convert to a pointer to their first element; an array parameter therefore needs an explicit length rather than sizeof on the parameter.",
+        "explanation": "The array values has three int elements. In most expressions, values becomes a pointer to its first element. Adding one to such a pointer advances by one int element. Pointer arithmetic can reach elements of that array and its one-past endpoint. Use the endpoint for comparison or subtraction within the same array. Dereferencing it is outside the array. Subtracting two pointers in that permitted range gives their distance in elements, as ptrdiff_t, if the result is representable. An array parameter such as int a[] is adjusted to a pointer, so pass its length separately.",
         "code": "#include <stdio.h>\n#include <stddef.h>\n\nint main(void) {\n    int values[] = {2, 4, 6};\n    int *p = values + 1;\n    int *end = values + 3;\n    printf(\"%d %d %td\\n\", *p, *(p + 1), end - values);\n    return 0;\n}\n",
         "expected": "4 6 3",
-        "walkthrough": "p reaches the second int, so *p is 4 and *(p + 1) is 6. end is one past the third element, and end - values counts three int elements, not their byte size. The %td format prints ptrdiff_t. No expression reads *end.",
+        "walkthrough": "p points to values[1], so *p reads 4. p + 1 points to values[2], so *(p + 1) reads 6. end is one position beyond the last element. The difference end - values is 3 elements, so %td prints 3.",
         "pitfall": "Subtracting unrelated pointers or dereferencing the endpoint has undefined behavior. An apparently plausible address is not evidence that an access is valid.",
         "question": "For int values[] = {2, 4, 6} and int *end = values + 3, may the program read *end?",
         "choices": [
@@ -59,17 +140,19 @@ window.PART_TWO = {
         ],
         "answer": 1,
         "why": "The one-past position supports iteration boundaries, not reading another element.",
-        "tryit": "In main.c, change int *p = values + 1; to int *p = values;. Choose Run code. Which two elements are now read through p, and why does end - values stay 3?",
+        "tryit": "In main.c, change int *p = values + 1; to int *p = values;. Predict the three fields, then choose Run code. Explain why the first two fields change while end - values stays the same.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which elements will *p and *(p + 1) read, and what distance will the program print?",
+        "extension": "Add printf(\"remaining=%td\\n\", end - p); before return 0;. Compare runs with the two initial positions of p. Explain why the result counts elements."
       },
       "4": {
-        "intro": "const can constrain the pointed-to object, the pointer object, or both. Read each declaration from the name outward and ask which assignment the compiler should reject.",
-        "explanation": "<code>const int *read</code> prevents modifying an int through read, but read may be redirected. <code>int *const fixed</code> fixes the pointer after initialization, while permitting writes through it to a modifiable int. These declarations do not create ownership or extend the target’s lifetime. A read-only interface can accept a modifiable object without promising that the entire program has no other writer.",
+        "intro": "A pointer declaration can restrict redirecting the pointer, writing through it, or both. Ask those two questions for read and fixed.",
+        "explanation": "<code>const int *read</code> can be redirected, and access through it cannot modify the int. <code>int *const fixed</code> keeps its initial address and can write to a modifiable int. <code>const int *const</code> imposes both restrictions. A different permitted access path can still change a modifiable object. These restrictions leave object lifetime and allocation ownership separate.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 10, b = 20;\n    const int *read = &a;\n    int *const fixed = &a;\n    *fixed = 11;\n    read = &b;\n    printf(\"%d %d\\n\", a, *read);\n    return 0;\n}\n",
         "expected": "11 20",
-        "walkthrough": "fixed keeps the address of a and writes 11 into a. read can then point at b and read 20. Trying *read = 7 or fixed = &b is rejected by the relevant type constraint. A cast that removes const does not make a genuinely const object modifiable.",
-        "pitfall": "const is not a lock and does not make shared access thread-safe. Also, a const-qualified pointer can still dangle when the target’s lifetime ends.",
+        "walkthrough": "fixed points to a and cannot be reassigned. *fixed = 11; changes a. read is redirected to b, which contains 20. The final printf displays 11 and 20. Trying to write through read or reassign fixed violates a type constraint that the compiler must diagnose.",
+        "pitfall": "const leaves lifetime and synchronization unchanged. A target can cease to exist, and shared access from multiple threads needs its own rules.",
         "question": "Which assignment is allowed by const int *read?",
         "choices": [
           "read = &b;",
@@ -77,16 +160,18 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "The pointer may change, but this access path does not permit modifying the int.",
-        "tryit": "In main.c, replace read = &b; with *read = 20; and choose Run code. Read the compiler diagnostic about writing through read. Restore read = &b; and rerun to see 11 20 again. What is const protecting?",
+        "tryit": "Run the starter and confirm 11 20 in Console. Replace read = &b; with *read = 20;, run and read the diagnostic. Restore the starter, then insert fixed = &b; after *fixed = 11; and read that diagnostic. Restore the starter again and run it. Explain the two restrictions.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which statement changes a, and which statement changes the address read holds?",
+        "extension": "With the starter restored, insert printf(\"through read=%d\\n\", *read); after *fixed = 11; and before read = &b;. Predict the new first line, then run. Explain how read can observe a change made through fixed."
       },
       "5": {
-        "intro": "Implementing swap is a small way to check your understanding of addresses, reads, and writes. Explain where the original value goes before either destination is overwritten.",
+        "intro": "Swap two integers without losing an original value. Follow the three assignments, then implement the operation in the chapter practice.",
         "explanation": "Save *a in an ordinary local int, assign *b into *a, then assign the saved int into *b. The saved value is a copy, so a later write through a cannot change it. This version also works when both pointers designate the same int. Aliasing means that multiple access paths can reach one object; do not assume different parameter names imply different storage.",
         "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int saved = *a;\n    *a = *b;\n    *b = saved;\n}\n\nint main(void) {\n    int x = 10, y = 42;\n    swap(&x, &y);\n    int same = 7;\n    swap(&same, &same);\n    printf(\"%d %d %d\\n\", x, y, same);\n    return 0;\n}\n",
         "expected": "42 10 7",
-        "walkthrough": "The first call exchanges two objects. The second reads and writes the same object through both parameters; each step leaves a valid value and the final result is still 7. Both calls satisfy the helper’s requirement of pointers to live, modifiable ints.",
+        "walkthrough": "In the first call, saved receives 10. *a = *b; writes 42 to x. *b = saved; writes 10 to y. The second call passes the same address twice. Both parameters designate same, so each write stores the existing 7 in that one integer. Using two names to access the same object is a form of aliasing.",
         "pitfall": "Overwriting *a before saving it loses the original value. Conversely, changing a rather than *a changes only a pointer copy.",
         "question": "In swap, why does saved retain its value after *a = *b?",
         "choices": [
@@ -95,11 +180,134 @@ window.PART_TWO = {
         ],
         "answer": 0,
         "why": "The initializer copies the integer into a separate local object.",
-        "tryit": "In main.c, initialize x to 3 and y to 8, leaving same at 7. Choose Run code and compare all three values. Why does the call with two pointers to same leave its value unchanged?",
+        "tryit": "Set x to 3 and y to 8 in main.c. Keep same at 7. Predict x, y and same after both calls and choose Run code. Explain why the same-object call leaves 7 unchanged, then implement swap in the chapter practice.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What do x and y contain after the first write and before the second?",
+        "extension": "Change *b = saved; to *b = *a; and add (void)saved; before that line. Predict the duplicated value, then run. Restore *b = saved; to repair the swap.",
+        "sourceTrace": {
+          "title": "Follow both calls to swap",
+          "scope": "These steps model the original starter. Run code to check your edits.",
+          "stateLabels": [
+            "x",
+            "y",
+            "same",
+            "saved during this call"
+          ],
+          "steps": [
+            {
+              "line": 10,
+              "what": "Initialize x and y.",
+              "why": "The two integers are separate objects.",
+              "output": "",
+              "values": [
+                "10",
+                "42",
+                "",
+                ""
+              ]
+            },
+            {
+              "line": 4,
+              "what": "Save the value reached by a.",
+              "why": "In the first call a holds the address of x, so saved gets 10.",
+              "output": "",
+              "values": [
+                "10",
+                "42",
+                "",
+                "10"
+              ]
+            },
+            {
+              "line": 5,
+              "what": "Write the value reached by b into x.",
+              "why": "b holds the address of y. x now contains 42 as well.",
+              "output": "",
+              "values": [
+                "42",
+                "42",
+                "",
+                "10"
+              ]
+            },
+            {
+              "line": 6,
+              "what": "Copy the saved value into y.",
+              "why": "This write completes the exchange between the two objects.",
+              "output": "",
+              "values": [
+                "42",
+                "10",
+                "",
+                "10"
+              ]
+            },
+            {
+              "line": 12,
+              "what": "Initialize same to 7.",
+              "why": "The previous call has returned and its saved object has reached the end of its lifetime.",
+              "output": "",
+              "values": [
+                "42",
+                "10",
+                "7",
+                ""
+              ]
+            },
+            {
+              "line": 4,
+              "what": "Save the value reached by a again.",
+              "why": "Both pointers now hold the address of same. This call creates its own saved object.",
+              "output": "",
+              "values": [
+                "42",
+                "10",
+                "7",
+                "7"
+              ]
+            },
+            {
+              "line": 5,
+              "what": "Write 7 through a.",
+              "why": "The read through b reached the same object.",
+              "output": "",
+              "values": [
+                "42",
+                "10",
+                "7",
+                "7"
+              ]
+            },
+            {
+              "line": 6,
+              "what": "Write the saved 7 through b.",
+              "why": "The same object still contains 7.",
+              "output": "",
+              "values": [
+                "42",
+                "10",
+                "7",
+                "7"
+              ]
+            },
+            {
+              "line": 14,
+              "what": "Print all three integers.",
+              "why": "The two-object call exchanged values. The same-object call preserved 7.",
+              "output": "42 10 7",
+              "values": [
+                "42",
+                "10",
+                "7",
+                ""
+              ]
+            }
+          ]
+        }
       }
-    }
+    },
+    "practiceIntro": "Practise reading and changing caller-owned integers by implementing swap. Compare a call with two integers to a call that passes the same object twice."
   },
   "allocation": {
     "intro": "Make memory lifetimes explicit. Allocate and initialize safely, preserve ownership across failures, and build buffers whose length and capacity have separate meanings.",

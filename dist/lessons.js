@@ -60,12 +60,12 @@ window.LESSONS = [
     "time": "15 min",
     "tag": "Follow the address",
     "concept": "Change a value through its address.",
-    "body": "A pointer stores a memory address. <code>&x</code> gets the address of x, and <code>*p</code> accesses the value at the address stored in p. This lets a function change its caller’s variables.",
-    "detail": "C passes arguments by value—even pointers. The copied pointer still points to the original object. Use a temporary variable so neither value gets lost during a swap.",
-    "task": "In main.c, complete swap so it exchanges *a and *b. With the supplied Input 10 42, choose Run code and find 42 10 in Console. Choose Check output to test negative and equal values as well.",
+    "body": "A pointer can hold the address of an object. <code>&amp;x</code> gets the address of x, and <code>*p</code> accesses the object at the address held in p.",
+    "detail": "C passes pointer arguments by value. Both copied addresses may designate the same integer. Save one value in a temporary integer before either write.",
+    "task": "In main.c, replace the TODO in swap. Pass two integers in Input to swap two objects, or one integer to pass the same object twice. Use numbers representable as int. Run with 10 42 and compare Console with 42 10. Then run with only 8 and predict the result. Choose Check output to test both kinds of calls.",
     "hint": "Save *a in a temporary integer, assign *b to *a, then assign the saved value to *b.",
-    "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // TODO: exchange the values at these addresses.\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
+    "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // TODO: exchange the values at these addresses.\n}\n\nint main(void) {\n    int a, b;\n    int count = scanf(\"%d %d\", &a, &b);\n    if (count == 1 && feof(stdin)) {\n        swap(&a, &a);\n        printf(\"%d\\n\", a);\n    } else if (count == 2) {\n        swap(&a, &b);\n        printf(\"%d %d\\n\", a, b);\n    } else {\n        return 1;\n    }\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int a, b;\n    int count = scanf(\"%d %d\", &a, &b);\n    if (count == 1 && feof(stdin)) {\n        swap(&a, &a);\n        printf(\"%d\\n\", a);\n    } else if (count == 2) {\n        swap(&a, &b);\n        printf(\"%d %d\\n\", a, b);\n    } else {\n        return 1;\n    }\n    return 0;\n}\n",
     "input": "10 42",
     "tests": [
       {
@@ -82,6 +82,11 @@ window.LESSONS = [
         "name": "Equal values",
         "input": "8 8",
         "expected": "8 8"
+      },
+      {
+        "name": "Same object passed twice",
+        "input": "8",
+        "expected": "8"
       }
     ]
   },

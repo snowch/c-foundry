@@ -64,7 +64,8 @@
   function traceState(trace, index) {
     const step = trace.steps[index];
     const values = trace.stateLabels?.length
-      ? '<dl class="source-trace-values">' + trace.stateLabels.map((label, position) => {
+      ? '<dl class="source-trace-values' + (trace.pointerLink ? ' source-trace-pointer' : '') +
+        '"' + (step.linked ? ' data-linked' : '') + '>' + trace.stateLabels.map((label, position) => {
         const value = step.values[position];
         return '<div><dt>' + escape(label) + '</dt><dd>' + (value ? escape(value) : '—') + '</dd></div>';
       }).join('') + '</dl>'

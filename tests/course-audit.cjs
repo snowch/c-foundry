@@ -8,7 +8,8 @@ const ledgers = [
   ['values', '02'],
   ['control-flow', '03'],
   ['functions', '04'],
-  ['arrays-strings', '05']
+  ['arrays-strings', '05'],
+  ['pointers', '06']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'readings'];
@@ -61,8 +62,9 @@ function collect(chapterId, revision, overrides = {}) {
         ? execFileSync('git', ['show', revision + ':' + path], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })
         : overrides[path] ?? fs.readFileSync(path, 'utf8'));
     }
-    const authored = window.PART_ONE[chapterId];
     const chapter = window.COURSE.chapters.find(chapter => chapter.id === chapterId);
+    const authored = window.authoredLessons.content[chapterId];
+    const authoredSource = 'dist/part' + (chapter.part + 1) + '.js';
     const rows = new Map();
     const routes = new Set();
     const key = (route, source, field) => [route, source, field].join(' ');
@@ -117,7 +119,7 @@ function collect(chapterId, revision, overrides = {}) {
         .map(([key, value]) => [key, diagramText(value)]));
     }
 
-    collectFields(chapterRoute, 'dist/part1.js', {
+    collectFields(chapterRoute, authoredSource, {
       intro: authored.intro, outcomes: authored.outcomes, practiceIntro: authored.practiceIntro
     });
     add(chapterRoute, 'dist/course.js', 'project', chapter.project);
@@ -127,7 +129,7 @@ function collect(chapterId, revision, overrides = {}) {
       const route = chapterRoute + '/' + topic.id;
       const lesson = authored.topics[topic.id];
       add(route, 'dist/course.js', 'topics.' + topic.id + '.title', topic.title);
-      collectFields(route, 'dist/part1.js', lesson, 'topics.' + topic.id + '.');
+      collectFields(route, authoredSource, lesson, 'topics.' + topic.id + '.');
 
       const diagram = window.conceptDiagrams.get(chapterId, topic.id);
       if (diagram) {
