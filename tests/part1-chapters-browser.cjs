@@ -655,6 +655,14 @@ async function verifyModel(page, chapter, topic, expected, starter) {
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
       await next.evaluate(button => button.scrollIntoView({ block: 'center' }));
+      assert.ok(await trace.locator('.source-trace-controls').evaluate(controls => {
+        const bounds = controls.getBoundingClientRect();
+        const previous = controls.querySelector('[data-trace-move="-1"]').getBoundingClientRect();
+        const next = controls.querySelector('[data-trace-move="1"]').getBoundingClientRect();
+        return Math.abs(previous.left - bounds.left) < 1 && Math.abs(next.right - bounds.right) < 1 &&
+          previous.right <= next.left && Math.abs(previous.top - next.top) < 1 &&
+          previous.height >= 44 && next.height >= 44;
+      }), 'Previous and Next need separate touch targets at opposite edges');
       const before = await page.evaluate(() => scrollY);
       await next.tap();
       await checkVisibility(true);
