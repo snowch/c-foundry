@@ -50,4 +50,4 @@ The [Chapter 7 ledger](chapter-07.json) covers 433 items across the overview, fi
 
 ## Chapter 8 · Structured data
 
-The [Chapter 8 ledger](chapter-08.json) covers 429 items across the overview, five readings and two practices. It records the embedded-array copy, multi-step tagged union, measured struct layout and linked-node cleanup. The browser walkthrough checks a pending union tag, both cleanup paths, the borrowed lookup and grading feedback when an update changes another row. [Chapter 8 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243029664)
+The [Chapter 8 ledger](chapter-08.json) covers 456 items across the overview, five readings and two practices. It records the embedded-array copy, multi-step tagged union, measured struct layout and linked-node cleanup. The inventory includes direct Console strings from C source and both copies of the graded scaffold. The browser walkthrough checks a pending union tag, both cleanup paths, the borrowed lookup and all three record-update diagnostics. [Chapter 8 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243029664)

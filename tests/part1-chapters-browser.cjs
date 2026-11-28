@@ -571,6 +571,11 @@ async function verifyChapter(browser, url, chapter, cases) {
       if (id === 'records') {
         await editor.fill(edited(reference.code, [['return UPDATED;', "rows[(i + 1) % count].name[0] = '?';\n            return UPDATED;"]]));
         await run('unexpected row change');
+        await editor.fill(edited(reference.code, [['return UPDATED;', 'return (Result)99;']]));
+        await run('invalid update status');
+        await editor.fill(edited(reference.code, [['memcpy(rows[i].name, name, strlen(name) + 1);',
+          "memset(rows[i].name, 'x', sizeof rows[i].name);"]]));
+        await run('name is missing its terminator');
         await editor.fill(edited(reference.code, [['    if (!name', "    rows[0].name[0] = '?';\n    if (!name"]]));
         await page.locator('[data-console="input"]').click();
         await page.locator('#stdin').fill('2\n\n');
