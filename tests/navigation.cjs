@@ -156,7 +156,7 @@ const { chromium, expect } = require("playwright/test"),
     await page.locator('#editor').fill(editedLoop);
     await expect(page.locator('.topic-content .prediction legend')).toContainText('original printing loop');
     await expect(page.locator('.topic-content .prediction legend')).toContainText('i < 3');
-    await expect(page.locator('label[for="course-prediction"]')).toContainText('Try a change');
+    await expect(page.locator('label[for="course-prediction"]')).toHaveText('Which values reach printf, and what is remaining at the end? (optional)');
     await expect(page.locator('.original-explanation-title')).toHaveText('How the original example works');
     await page.locator('input[name="topic-check"][value="1"]').check();
     await page.locator('[data-topic-check]').click();

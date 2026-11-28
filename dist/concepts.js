@@ -616,7 +616,8 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "control-flow/2"
     ],
-    "note": "This guard addresses division by zero. Signed INT_MIN / -1 also needs its own range check."
+    "note": "This guard addresses division by zero. Signed INT_MIN / -1 also needs its own range check.",
+    "placement": "after-example"
   },
   "binary-search": {
     "title": "Keep the original array while bounds move",

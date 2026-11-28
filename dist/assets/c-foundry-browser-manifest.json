@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1041276,
-  "sha256": "cc2983e6f0dd6347c60f37e8548cd1c3961b2db980e3bc852e2650ebe5eb38c0",
+  "bytes": 1041281,
+  "sha256": "82ccd42580d43e450f16e5f338a815625f678e9f1709e04c4993d01fd0278bbc",
   "files": [
     {
       "path": "LICENSE",
@@ -742,7 +742,7 @@
     {
       "path": "native/chapters/control-flow/README.md",
       "bytes": 19631,
-      "sha256": "0a8fd7ea246295ecbcf36fb7721d1213aa2685add9c7ace37e4338b2708bd34d"
+      "sha256": "5d27908a11a2202678cd2f548a049667e0b1ea7b63b34bcd200fc0a8e16d239b"
     },
     {
       "path": "native/chapters/coordination/README.md",
@@ -922,7 +922,7 @@
     {
       "path": "native/chapters/values/README.md",
       "bytes": 19982,
-      "sha256": "4f864388663dcdda3fdfff9d57a7ffd078a9e05ae969bf698cb9980abf360772"
+      "sha256": "cad8dcc27d77375344dc1df770545037832accc7357fb394fe73774b2cba4f9e"
     },
     {
       "path": "native/cli/tinydb.c",
@@ -3477,7 +3477,7 @@
     {
       "path": "tools/sync_readings.cjs",
       "bytes": 8367,
-      "sha256": "a54bd17fe53c2857f63f99e1f245626e93c120e5efc3cfb4240bbfd8399c8a54"
+      "sha256": "c7e083e1356423f30507566969894432ecd9beb6a4c9e598d7237acec6d57460"
     }
   ]
 }
