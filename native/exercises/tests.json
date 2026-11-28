@@ -458,17 +458,17 @@
     {
       "name": "Unequal lengths and duplicates",
       "input": "2 3 1 5 1 3 4",
-      "expected": "merged: 1 1 3 4 5"
+      "expected": "merged: 1[0] 1[2] 3[3] 4[4] 5[1]"
     },
     {
       "name": "Empty left run",
       "input": "0 3 -2 -2 4",
-      "expected": "merged: -2 -2 4"
+      "expected": "merged: -2[0] -2[1] 4[2]"
     },
     {
       "name": "Empty right run",
       "input": "1 0 7",
-      "expected": "merged: 7"
+      "expected": "merged: 7[0]"
     },
     {
       "name": "Both empty",
@@ -478,7 +478,7 @@
     {
       "name": "All equal",
       "input": "2 2 3 3 3 3",
-      "expected": "merged: 3 3 3 3"
+      "expected": "merged: 3[0] 3[1] 3[2] 3[3]"
     }
   ],
   "partition-values": [

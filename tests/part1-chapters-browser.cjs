@@ -948,6 +948,12 @@ async function verifyChapter(browser, url, chapter, cases) {
         const lesson = LESSONS.find(item => item.id === key);
         return { code: lesson.solution, cases: lesson.tests.length };
       }, id);
+      if (id === 'merge-runs') {
+        await editor.fill(edited(reference.code, [['a[i].key <= b[j].key', 'a[i].key < b[j].key']]));
+        await page.locator('#check-button').click();
+        await page.waitForFunction(() => document.querySelector('#engine-status').textContent === 'Practice checks finished');
+        assert.equal(await page.locator('#test-count').textContent(), '3/5');
+      }
       if (id === 'records') {
         await editor.fill(edited(reference.code, [['return UPDATED;', "rows[(i + 1) % count].name[0] = '?';\n            return UPDATED;"]]));
         await run('unexpected row change');
