@@ -138,7 +138,8 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "functions/2"
     ],
-    "note": "The arrow represents copying the argument. This diagram illustrates C objects and leaves registers and physical storage unspecified."
+    "note": "The arrow represents copying the argument. This diagram illustrates C objects and leaves registers and physical storage unspecified.",
+    "placement": "after-example"
   },
   "string": {
     "title": "Length is different from storage size",
@@ -616,7 +617,8 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "control-flow/2"
     ],
-    "note": "This guard addresses division by zero. Signed INT_MIN / -1 also needs its own range check."
+    "note": "This guard addresses division by zero. Signed INT_MIN / -1 also needs its own range check.",
+    "placement": "after-example"
   },
   "binary-search": {
     "title": "Keep the original array while bounds move",

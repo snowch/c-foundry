@@ -16,15 +16,6 @@ A function is a named piece of code that can receive values and return a result.
 
 A function definition includes its body. A declaration tells the compiler the function’s name and type. A prototype is a declaration that specifies parameter types. In `int twice(int value)`, value is the parameter, and int is both its type and the return type. The call `twice(21)` supplies the argument 21. In C17, use `void` in the parameter list to declare a function that takes no arguments.
 
-**Read the interface of twice**
-
-| Role | Example |
-| --- | --- |
-| Return type | int |
-| Function name | twice |
-| Parameter | int value |
-| Argument at the call | 21 |
-
 ### main.c
 
 ```c
@@ -49,6 +40,15 @@ Output:
 ```
 
 The argument 21 initializes the parameter value. The body computes 42 and returns it. That return value becomes the argument passed to printf. Defining twice above main also declares it before the call; in a larger file, a prototype can appear first and the definition later.
+
+**Read the interface of twice**
+
+| Role | Example |
+| --- | --- |
+| Return type | int |
+| Function name | twice |
+| Parameter | int value |
+| Argument at the call | 21 |
 
 ### Follow the call and the return
 
@@ -109,14 +109,6 @@ C passes arguments by value: a parameter receives a value of its own. Assigning 
 
 A function parameter is a separate object initialized from the argument value. Changing the parameter leaves the caller’s object unchanged. Return a result and assign it in the caller when the caller needs an update. Part 2 passes addresses so a function can access existing objects. Those addresses are also passed by value.
 
-### Changing the parameter leaves original at 10
-
-Follow the value copied to add_one and the result returned to main.
-
-main stores 10 in original. The call copies 10 into the parameter value. add_one increments only that parameter, returns 11, and leaves main’s original at 10. main stores the returned 11 in result, then prints original and result as 10 11.
-
-The arrow represents copying the argument. This diagram illustrates C objects and leaves registers and physical storage unspecified.
-
 ### main.c
 
 ```c
@@ -144,6 +136,14 @@ Output:
 ```
 
 value begins at 10 inside add_one, then becomes 11. original in main remains 10. result receives the returned 11. If you instead want original to hold 11, write original = add_one(original). This makes the data flow visible at the call site.
+
+### Changing the parameter leaves original at 10
+
+Follow the value copied to add_one and the result returned to main.
+
+main stores 10 in original. The call copies 10 into the parameter value. add_one increments only that parameter, returns 11, and leaves main’s original at 10. main stores the returned 11 in result, then prints original and result as 10 11.
+
+The arrow represents copying the argument. This diagram illustrates C objects and leaves registers and physical storage unspecified.
 
 **Watch for:** Matching variable names do not create shared storage. A local variable or parameter named original in another function would still be a separate object.
 
@@ -188,13 +188,6 @@ Where can you use the name count? When does its object exist? Scope answers the 
 
 Scope is the region of source where a name is visible. Storage duration describes how long an object has storage. An ordinary local int has automatic storage duration. Each call creates a new instance for its block. A local static int has static storage duration and exists for the whole program run. Its name is still visible only within its scope. [Chapter 9 covers names and linkage across files](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2).
 
-**Compare count in one program run**
-
-| Declaration | When initialized | Call 1 | Call 2 |
-| --- | --- | --- | --- |
-| static int count = 0 | Before program startup | 1 | 2 |
-| int count = 0 | Each call | 1 | 1 |
-
 ### Scope entry and object lifetime
 
 An ordinary automatic local object cannot be used after its lifetime ends.
@@ -231,6 +224,13 @@ Output:
 ```
 
 The static count is initialized to zero before program startup. The first call increments it and returns 1. The second call uses that same object and returns 2. An ordinary local initialized to zero on each call would return 1 both times. A fresh run starts with a fresh static count.
+
+**Compare count in one program run**
+
+| Declaration | When initialized | Call 1 | Call 2 |
+| --- | --- | --- | --- |
+| static int count = 0 | Before program startup | 1 | 2 |
+| int count = 0 | Each call | 1 | 1 |
 
 ### Follow the shared count across calls
 

@@ -86,7 +86,8 @@ const chapters = {
         [11, ['', '0'], '0\n1\n2\nremaining=0']
       ]
     },
-    tables: { 2: ['0', '2', '5'] }
+    tables: { 2: ['0', '2', '5'] },
+    afterPredictionFigures: { 2: 'short-circuit' }
   },
   functions: {
     practices: ['functions', 'loops'],
@@ -130,7 +131,8 @@ const chapters = {
     tables: {
       1: ['Return type', 'Function name', 'Parameter', 'Argument at the call'],
       3: ['static int count = 0', 'int count = 0']
-    }
+    },
+    afterPredictionFigures: { 2: 'by-value' }
   },
 };
 
@@ -187,6 +189,12 @@ async function verifyChapter(browser, url, chapter, cases) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('dialog', dialog => dialog.accept());
     const editor = page.locator('#editor');
+    async function assertAfterPrediction(artifact) {
+      assert.ok(await artifact.evaluate(element => ['#course-prediction', '#inline-editor-host'].every(selector => {
+        const prior = document.querySelector(selector);
+        return prior && !!(prior.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+      })), 'The prediction and editor must precede the worked answer');
+    }
     const run = async (output, error) => {
       await page.locator('#run-button').click();
       await page.waitForFunction(() => !document.querySelector('#editor').readOnly);
@@ -208,11 +216,14 @@ async function verifyChapter(browser, url, chapter, cases) {
       const starter = await editor.inputValue();
       if (cases.tables?.[topic]) {
         const table = page.locator('.lesson-table');
+        await assertAfterPrediction(table);
         assert.deepEqual(await table.locator('tbody th').allTextContents(), cases.tables[topic]);
         await page.setViewportSize({ width: 320, height: 900 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.setViewportSize({ width: 390, height: 900 });
       }
+      const figure = cases.afterPredictionFigures?.[topic];
+      if (figure) await assertAfterPrediction(page.locator('[data-concept="' + figure + '"]'));
       if (cases.models?.[topic]) await verifyModel(page, chapter, topic, cases.models[topic], starter);
       await run(expected);
       assert.equal(await page.locator('[data-lesson-complete]').isChecked(), false);

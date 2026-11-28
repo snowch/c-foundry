@@ -17,15 +17,6 @@ A type tells C what kind of value an object can hold and which operations are av
 
 `int` holds whole numbers. `double` holds floating-point numbers, which can represent or approximate fractions. `char` is an integer type used for character-sized storage. Use single quotes for a character constant such as `'A'`. In C17, `<stdbool.h>` provides `bool`, `true` and `false`.
 
-**How the first printf displays each field**
-
-| Declaration | Format | Console |
-| --- | --- | --- |
-| int count = 7 | %d | 7 |
-| double distance = 2.5 | %.1f | 2.5 |
-| char letter = 'A' | %c | A |
-| bool ready = true | %d | 1 |
-
 **Read a type’s range as its smallest and largest possible values**
 
 C17 requires `int` to represent at least −32767 through 32767. A C byte is the size of `char` and contains at least 8 bits. [Chapter 10 shows exact-width types and their formats](https://snowch.github.io/c-foundry/#/chapter/files-bytes/2). [Part 7 distinguishes integer width from storage size](https://snowch.github.io/c-foundry/#/chapter/portable-c/2).
@@ -60,6 +51,15 @@ more digits: 0.10000000000000001
 ```
 
 The first line displays count, distance, letter and ready in that order. The bool argument converts to int for printf, so true appears as 1 and false appears as 0. The next two calls print the same stored tenth with different numbers of decimal places. On this target, double stores binary fractions. It represents 2.5 exactly and approximates 0.1. Printing more digits exposes the approximation without changing the stored value. [Part 7 explores floating-point rounding](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/8).
+
+**How the first printf displays each field**
+
+| Declaration | Format | Console |
+| --- | --- | --- |
+| int count = 7 | %d | 7 |
+| double distance = 2.5 | %.1f | 2.5 |
+| char letter = 'A' | %c | A |
+| bool ready = true | %d | 1 |
 
 **Watch for:** The format string does not convert an incorrectly typed argument into the expected type. For example, passing a double to %d is not a safe shortcut.
 
@@ -253,14 +253,6 @@ C converts values when types differ, but the point at which a conversion happens
 
 When arithmetic mixes an int and a double, C converts the int to double before the calculation. A cast explicitly requests a conversion. In (double)7 / 2, the conversion applies to the first operand. In (double)(7 / 2), it applies to the result of the integer division. [Part 7 covers integer promotions and mixed signedness](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/4).
 
-**When the quotient acquires its type**
-
-| Expression | Division result | Stored double |
-| --- | --- | --- |
-| (double)7 / 2 | double 3.5 | 3.5 |
-| (double)(7 / 2) | int 3 | 3.0 |
-| 7 / 2 | int 3 | 3.0 |
-
 ### main.c
 
 ```c
@@ -283,6 +275,14 @@ Output:
 ```
 
 fractional receives 3.5 because conversion happens before division. truncated receives the double value 3.0 because the integer expression has already produced 3. Changing the receiving variable’s type does not change how the right-hand expression was evaluated. Cast at a specific, justified boundary rather than scattering casts to suppress warnings.
+
+**When the quotient acquires its type**
+
+| Expression | Division result | Stored double |
+| --- | --- | --- |
+| (double)7 / 2 | double 3.5 | 3.5 |
+| (double)(7 / 2) | int 3 | 3.0 |
+| 7 / 2 | int 3 | 3.0 |
 
 **Watch for:** A cast requests a conversion. Before converting a floating-point value to an integer type, check that the value is finite and that its integer part fits in the destination type.
 
@@ -325,13 +325,6 @@ C integer types represent finite ranges. Arithmetic on unsigned int wraps modulo
 
 `<limits.h>` supplies `INT_MIN`, `INT_MAX` and `UINT_MAX`. Those limits describe values. Check signed arithmetic before evaluating an expression whose result might overflow. Defined unsigned wrap can still give an unintended array index or allocation size. [Part 7 develops checked integer arithmetic](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/6).
 
-**Illustrative 4-bit unsigned range, 0 through 15. The actual unsigned int uses its own range.**
-
-| Start | Subtract | Wrapped value |
-| --- | --- | --- |
-| 0 | 1 | 15 |
-| 0 | 2 | 14 |
-
 ### Unsigned wrap and signed overflow are different
 
 Only the unsigned result is defined to wrap modulo its type’s range.
@@ -363,6 +356,13 @@ Output:
 ```
 
 value starts at unsigned zero. Subtracting one produces UINT_MAX. The comparison is true, so printf displays 1. C guarantees that result for unsigned int arithmetic. Undefined signed overflow provides no guaranteed result to check.
+
+**Illustrative 4-bit unsigned range, 0 through 15. The actual unsigned int uses its own range.**
+
+| Start | Subtract | Wrapped value |
+| --- | --- | --- |
+| 0 | 1 | 15 |
+| 0 | 2 | 14 |
 
 **Watch for:** Do not use an observed wraparound result from signed overflow as evidence of a language rule. Optimizers can assume undefined signed overflow does not occur. Later portability chapters revisit these guarantees in depth.
 

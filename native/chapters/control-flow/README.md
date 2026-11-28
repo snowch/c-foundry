@@ -99,22 +99,6 @@ Combine two conditions with && when both must be true, or || when either can be 
 
 C evaluates the left operand of && first. Only a true left operand leads to the right operand. For ||, only a false left operand leads to the right operand. Write `x > 0 && x < 10` for an open range. C groups `0 < x < 10` as `(0 < x) < 10`, comparing the first comparison’s result, 0 or 1, with 10.
 
-**Modeled paths for numerator = 10**
-
-| divisor | Division | Console |
-| --- | --- | --- |
-| 0 | Skipped | not evaluated or too small |
-| 2 | Evaluated, quotient 5 | large quotient |
-| 5 | Evaluated, quotient 2 | not evaluated or too small |
-
-### A guard can prevent an invalid operation
-
-&& evaluates its right operand only if its left operand is true.
-
-For divisor != 0 && numerator / divisor > 2, first test the divisor. If it is zero, the whole expression is false and the division is not evaluated. If it is nonzero, the division expression is evaluated next, so it must also be valid for those operand values.
-
-This guard addresses division by zero. Signed INT_MIN / -1 also needs its own range check.
-
 ### main.c
 
 ```c
@@ -141,6 +125,22 @@ not evaluated or too small
 ```
 
 In the starter, the left comparison is false and && skips the division. With divisor 5, the left comparison is true and the quotient is 2, so the else body still runs. The same Console message can come from different evaluation paths. Keep the nonzero check on the left. Reversing these operands would let division by zero happen.
+
+**Modeled paths for numerator = 10**
+
+| divisor | Division | Console |
+| --- | --- | --- |
+| 0 | Skipped | not evaluated or too small |
+| 2 | Evaluated, quotient 5 | large quotient |
+| 5 | Evaluated, quotient 2 | not evaluated or too small |
+
+### A guard can prevent an invalid operation
+
+&& evaluates its right operand only if its left operand is true.
+
+For divisor != 0 && numerator / divisor > 2, first test the divisor. If it is zero, the whole expression is false and the division is not evaluated. If it is nonzero, the division expression is evaluated next, so it must also be valid for those operand values.
+
+This guard addresses division by zero. Signed INT_MIN / -1 also needs its own range check.
 
 **Watch for:** The bitwise operators & and | do not provide the same short-circuit rule. They have useful roles in bit manipulation, but should not replace && and || in these guards.
 
