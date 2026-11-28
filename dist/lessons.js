@@ -260,7 +260,7 @@ window.LESSONS = [
     "concept": "In this program, unit_price and quantity are integers, so multiplying them gives an integer total. Use floating-point division to keep a fractional share.",
     "body": "For this exercise, unit_price is a whole number of units and quantity is an item count. Calculate their product in total, then divide that total between 8 people in share. Other programs may need fractional prices or quantities.",
     "detail": "The operand types determine how C calculates a result. Here, total / 8 performs integer division even if assigned to double. Convert an operand to double before dividing to retain the fractional part.",
-    "task": "Calculate 4 items at 7 units each, then split that total equally between 8 people. Print the total and share using the supplied printf.",
+    "task": "In main.c, replace the two TODO initializers. Calculate 4 items at 7 units each in total, then divide total evenly among 8 people in share. Keep the supplied printf. Predict both fields, choose Run code, then use Check output for the original quantities.",
     "hint": "Use multiplication for total. For share, convert total to double before division.",
     "code": "#include <stdio.h>\n\nint main(void) {\n    const int unit_price = 7;\n    int quantity = 4;\n    int total = 0;     // TODO: calculate the total.\n    double share = 0;  // TODO: split total equally between 8 people.\n    printf(\"%d %.1f\\n\", total, share);\n    return 0;\n}\n",
     "solution": "#include <stdio.h>\n\nint main(void) {\n    const int unit_price = 7;\n    int quantity = 4;\n    int total = unit_price * quantity;\n    double share = (double)total / 8;\n    printf(\"%d %.1f\\n\", total, share);\n    return 0;\n}\n",
@@ -272,7 +272,7 @@ window.LESSONS = [
         "expected": "28 3.5"
       }
     ],
-    "assessment": "Explain why assigning total / 8 to a double would still lose the fraction. Change quantity and reason about the new result; the fixed output check covers the original values only.",
+    "assessment": "Explain why total / 8 loses the fraction before assignment to a double. After passing the original check, try quantity = 5 and predict the two Console fields before running.",
     "example": {
       "code": "int total = 3 * 7;\ndouble share = (double)total / 2;",
       "html": "<p>Example with three items and two people:</p><pre>total = 21\nshare = 10.5</pre>",

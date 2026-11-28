@@ -64,7 +64,7 @@
   ],
   "values-4": [
     {
-      "name": "Conversions, casts, and integer promotions",
+      "name": "Conversions and casts",
       "input": "",
       "expected": "3.5 3.0"
     }

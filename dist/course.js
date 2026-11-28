@@ -83,7 +83,7 @@ window.COURSE = {
         },
         {
           "id": "4",
-          "title": "Conversions, casts, and integer promotions",
+          "title": "Conversions and casts",
           "status": "ready"
         },
         {

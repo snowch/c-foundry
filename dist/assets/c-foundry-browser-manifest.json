@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1040270,
-  "sha256": "de6da53d33fbceccce83de5aca6fe69a89dcf66697e9f0d09c9eed5facf7e1b9",
+  "bytes": 1040518,
+  "sha256": "8bd46ccb6e56b701e784c9d22599b5119d5fa6d23507053c8e727b846b934a44",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 50289,
-      "sha256": "98ab60673dba2ee5b24d0967b3c30b8685e7d379a9edef656cee0e4d79cd6fda"
+      "bytes": 50402,
+      "sha256": "ac7b3e7d2a37fcb261939e90dbfef977d4d2fd1867f938a631c7e17b81d10d13"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 85693,
-      "sha256": "216f523805146ff4acc6c8f42f7444c848a77c87977bce8e109348758579f764"
+      "bytes": 85565,
+      "sha256": "e841ba53fcbd937dfdacb47407159a8354c272c8712f61dd7d1751d332e0e58c"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -921,8 +921,8 @@
     },
     {
       "path": "native/chapters/values/README.md",
-      "bytes": 19215,
-      "sha256": "375c92ce5b1f9feed398a41a5bbe1f2dd18a84504104f856d16e9f9d5d114fe9"
+      "bytes": 19982,
+      "sha256": "6a2b3b8c8e1acc7c4c799d157225a3d747909d5e499c8cb1314d5dba9d2afc4c"
     },
     {
       "path": "native/cli/tinydb.c",
@@ -931,8 +931,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 55152,
-      "sha256": "24542b281dd4360d7c71f006b033dfd89c56c05720e5fa7018e2c518e9c69ef9"
+      "bytes": 55131,
+      "sha256": "aa147ad7b882e5ed78320edf568090ed0aa6addbbd0cc3b8deb2ded8407a07b4"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -2541,8 +2541,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 41927,
-      "sha256": "d4e5f5c3c1a01f85044e80fadcb6705fdb79c058ea5e1a2cdecfa8ad008be6f7"
+      "bytes": 41906,
+      "sha256": "543f80198eca1047d9fcf10f087c6e724fb955e83a7c7e7e83659a4e322fa129"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -3476,8 +3476,8 @@
     },
     {
       "path": "tools/sync_readings.cjs",
-      "bytes": 7597,
-      "sha256": "28044f11d75263c33e377f8c9f6346143e85d0249cb7f3b7a5270ad51ab64a7b"
+      "bytes": 8367,
+      "sha256": "a54bd17fe53c2857f63f99e1f245626e93c120e5efc3cfb4240bbfd8399c8a54"
     }
   ]
 }

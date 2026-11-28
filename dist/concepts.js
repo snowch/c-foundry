@@ -2341,56 +2341,6 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": "SP = space. ? = uninitialized, not a stored character.",
     "focus": true
   },
-  "assignment-snapshot": {
-    "title": "Assignment stores a value at that moment",
-    "caption": "Does total change when quantity changes later?",
-    "description": "With unit_price equal to 7 and quantity equal to 3, the initialization stores 21 in total. The later assignment stores 4 in quantity. It does not repeat the multiplication: total still contains 21. The program therefore prints total 21 followed by quantity 4.",
-    "kind": "state-rows",
-    "data": {
-      "rows": [
-        {
-          "label": "Initialize total · unit_price = 7",
-          "cards": [
-            {
-              "label": "quantity",
-              "value": "3",
-              "detail": "",
-              "state": "normal"
-            },
-            {
-              "label": "total",
-              "value": "21",
-              "detail": "",
-              "state": "normal"
-            }
-          ]
-        },
-        {
-          "label": "Assign quantity = 4",
-          "cards": [
-            {
-              "label": "quantity",
-              "value": "4",
-              "detail": "changed",
-              "state": "active"
-            },
-            {
-              "label": "total",
-              "value": "21",
-              "detail": "unchanged",
-              "state": "normal"
-            }
-          ]
-        }
-      ]
-    },
-    "routes": [
-      "values/2"
-    ],
-    "note": "These are values in the supplied example, not a live view of your edits. Reassign total to calculate a new product.",
-    "placement": "after-example",
-    "focus": true
-  },
   "loop-exits": {
     "title": "Continue and break take different paths",
     "caption": "Which values reach printf in the supplied for loop?",
