@@ -50,14 +50,14 @@ for name, cases in tests.items():
                                      timeout=5, check=True, cwd=work)
                 assert run.stdout == expected, (name, label, run.stdout, expected)
         if name == 'parsing-5':
-            source = (root / 'native/examples/parsing-5.c').read_text()
-            fixture = (root / 'native/chapters/parsing/contract.c').read_text()
-            harness = Path(work) / 'contract.c'
-            harness.write_text(source[:source.index('int main(void)')] + fixture)
+            example = root / 'native/examples/parsing-5'
+            fixture = root / 'native/chapters/parsing/contract.c'
             contract = Path(work) / 'contract'
             subprocess.run(shlex.split(args.compiler) + ['-std=c17', '-Wall', '-Wextra',
-                           '-Wpedantic', '-Werror', '-g', '-O1', str(harness),
-                           '-o', str(contract)] + flags, check=True)
+                           '-Wpedantic', '-Werror', '-g', '-O1', '-I', str(example),
+                           str(fixture)] + [str(example / f) for f in
+                           ('lexer.c', 'parser.c', 'table.c')] + ['-o', str(contract)] +
+                           flags, check=True)
             run = subprocess.run([str(contract)], capture_output=True, text=True,
                                  timeout=5, check=True, cwd=work)
             assert run.stdout == 'parser contract passed\n', run.stdout

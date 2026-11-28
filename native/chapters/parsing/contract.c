@@ -1,6 +1,10 @@
-/* Append this independent contract test after the parsing-5 helpers,
-   replacing the original main. It does not depend on printed diagnostics. */
+/* Replace parsing-5 main.c with this independent contract test.
+   It does not depend on printed diagnostics. */
 #include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "parser.h"
+#include "lexer.h"
 
 static bool same_row(Row a, Row b) {
   return a.id == b.id && a.score == b.score && strcmp(a.name, b.name) == 0;
@@ -23,7 +27,7 @@ int main(void) {
     {"INSERT INTO people VALUES (1, 'Ada', 90;", GRAMMAR, 39, "RP"},
     {"SELECT * FROM people WHERE id = 5; SELECT", GRAMMAR, 35, "END"}
   };
-  Table t = {0};
+  Table t = {.count = 0};
   assert(check_or_insert(&t, "INSERT INTO people VALUES (2, 'Grace', 80);").stage == ACCEPTED);
   Row original = {2, "Grace", 80};
   for (size_t i = 0; i < sizeof bad / sizeof *bad; ++i) {

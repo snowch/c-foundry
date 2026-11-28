@@ -2074,10 +2074,10 @@ async function verifyChapter(browser, url, chapter, cases) {
     if (cases.parsingWorkshop) {
       await page.goto(url + '#/chapter/' + chapter + '/practice');
       await page.locator('#inline-editor-host #editor').waitFor();
-      const source = await editor.inputValue();
-      const main = source.indexOf('int main(void)');
-      assert.ok(main > 0);
-      await editor.fill(source.slice(0, main) + fs.readFileSync('native/chapters/parsing/contract.c','utf8'));
+      await page.getByRole('button', { name: 'parser.c', exact: true }).click();
+      assert.match(await editor.inputValue(), /bool parse\(/);
+      await page.getByRole('button', { name: 'main.c', exact: true }).click();
+      await editor.fill(fs.readFileSync('native/chapters/parsing/contract.c','utf8'));
       await run('parser contract passed');
     }
     for (const id of cases.practices) {

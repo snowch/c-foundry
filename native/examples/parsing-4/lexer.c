@@ -1,29 +1,6 @@
-#include <stdbool.h>
+#include "lexer.h"
 #include <stddef.h>
-#include <stdint.h>
-#include <inttypes.h>
-#include <stdio.h>
-#include <string.h>
 
-typedef enum {
-  END,
-  WORD,
-  NUMBER,
-  STRING,
-  SEMI,
-  LP,
-  RP,
-  COMMA,
-  STAR,
-  EQUAL,
-  BAD
-} Token;
-typedef struct {
-  const char *p;
-  char text[32];
-  uint32_t number;
-  const char *start;
-} Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
@@ -95,17 +72,4 @@ const char *token_name(Token t) {
   const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
                          "RP", "COMMA", "STAR", "EQUAL", "BAD"};
   return names[t];
-}
-
-int main(void) {
-  Lexer l = {.p = "  'Ada Lovelace'  'O''Brien'"};
-  for (;;) {
-    Token t = next(&l);
-    if (t == END) break;
-    if (t != STRING) { puts(token_name(t)); break; }
-    printf("string=[%s] bytes=%zu\n", l.text, strlen(l.text));
-  }
-  Lexer bad = {.p = "'unfinished"};
-  printf("unterminated=%d\n", next(&bad) == BAD);
-  return 0;
 }

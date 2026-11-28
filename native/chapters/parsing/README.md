@@ -14,18 +14,47 @@ Turn a NUL-terminated SQL string into tokens, check whether they form one suppor
 
 A lexer groups source characters into tokens: words, numbers, quoted strings or punctuation. It does not execute a query.
 
-next advances l->p through a valid NUL-terminated input. It skips spaces, tabs, LF and CR outside tokens. A word starts with an ASCII letter or underscore, then may contain letters, digits and underscores; at most 31 bytes fit before the terminator. Decimal digits become uint32_t values, with a checked multiplication and addition. The lexer returns WORD for both keywords and names; the parser decides which words are allowed. Quoted strings and ; ( ) , * = have their own kinds. BAD means invalid or oversized input: stop rather than attempting recovery. The cursor may be inside the bad token. Quoted payload bytes are not validated as Unicode.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+
+next advances l->p through a valid NUL-terminated input. It skips spaces, tabs, LF and CR outside tokens. A word starts with an ASCII letter or underscore, then may contain letters, digits and underscores; at most 31 bytes fit before the terminator. Decimal digits become uint32_t values, with a checked multiplication and addition. The lexer returns WORD for both keywords and names; the parser decides which words are allowed. Quoted strings and ; ( ) , * = have their own kinds. BAD means invalid or oversized input: stop rather than attempting recovery. The cursor may be inside the bad token. Quoted payload bytes are not validated as Unicode. The cursor and token rules are in lexer.c; lexer.h exposes the types and function declarations. Use main.c for the experiments.
 
 ### main.c
 
 ```c
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+#include "lexer.h"
 
+int main(void) {
+  const char *sql = "SELECT * FROM people;";
+  Lexer l = {.p = sql};
+  unsigned words = 0, numbers = 0, strings = 0, punctuation = 0;
+  for (;;) {
+    Token t = next(&l);
+    printf("[%zu,%zu) %s", (size_t)(l.start - sql),
+           (size_t)(l.p - sql), token_name(t));
+    if (t == WORD || t == STRING) printf("(%s)", l.text);
+    if (t == NUMBER) printf("(%" PRIu32 ")", l.number);
+    puts("");
+    if (t == END || t == BAD) break;
+    if (t == WORD) ++words;
+    else if (t == NUMBER) ++numbers;
+    else if (t == STRING) ++strings;
+    else ++punctuation;
+  }
+  printf("words=%u numbers=%u strings=%u punctuation=%u\n",
+         words, numbers, strings, punctuation);
+  return 0;
+}
+```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
 typedef enum {
   END,
   WORD,
@@ -45,6 +74,18 @@ typedef struct {
   uint32_t number;
   const char *start;
 } Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
@@ -118,27 +159,6 @@ const char *token_name(Token t) {
   return names[t];
 }
 
-int main(void) {
-  const char *sql = "SELECT * FROM people;";
-  Lexer l = {.p = sql};
-  unsigned words = 0, numbers = 0, strings = 0, punctuation = 0;
-  for (;;) {
-    Token t = next(&l);
-    printf("[%zu,%zu) %s", (size_t)(l.start - sql),
-           (size_t)(l.p - sql), token_name(t));
-    if (t == WORD || t == STRING) printf("(%s)", l.text);
-    if (t == NUMBER) printf("(%" PRIu32 ")", l.number);
-    puts("");
-    if (t == END || t == BAD) break;
-    if (t == WORD) ++words;
-    else if (t == NUMBER) ++numbers;
-    else if (t == STRING) ++strings;
-    else ++punctuation;
-  }
-  printf("words=%u numbers=%u strings=%u punctuation=%u\n",
-         words, numbers, strings, punctuation);
-  return 0;
-}
 ```
 
 **Predict before running:** Predict the numbers of words, numbers, strings and punctuation in the original starter.
@@ -186,7 +206,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: SELECT](https://www.sqlite.org/lang_select.html)
 - [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
 
-Native source: `native/examples/parsing-1.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/parsing-1/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=parsing-1 RUN_ONLY=1
@@ -198,18 +218,38 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Single quotes enclose a string token. Two consecutive quotes inside the string represent one quote character in the decoded value; spaces inside the quotes belong to that value.
 
-next copies decoded bytes into its 32-byte text buffer after the opening quote. A single closing quote finishes the token; two consecutive quotes copy one quote and advance past both. A terminator before a closing quote returns BAD. Each decoded byte must leave room for the final zero, so at most 31 decoded bytes fit. Space, tab, LF and CR outside tokens are skipped; inside quotes nonzero bytes are preserved except for doubled quotes. The lexer is byte-oriented, not a Unicode validator. The input must already be a valid NUL-terminated string.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+
+next copies decoded bytes into its 32-byte text buffer after the opening quote. A single closing quote finishes the token; two consecutive quotes copy one quote and advance past both. A terminator before a closing quote returns BAD. Each decoded byte must leave room for the final zero, so at most 31 decoded bytes fit. Space, tab, LF and CR outside tokens are skipped; inside quotes nonzero bytes are preserved except for doubled quotes. The lexer is byte-oriented, not a Unicode validator. The input must already be a valid NUL-terminated string. The cursor and token rules are in lexer.c; lexer.h exposes the types and function declarations. Use main.c for the experiments.
 
 ### main.c
 
 ```c
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+#include "lexer.h"
 
+int main(void) {
+  Lexer l = {.p = "  'Ada Lovelace'  'O''Brien'"};
+  for (;;) {
+    Token t = next(&l);
+    if (t == END) break;
+    if (t != STRING) { puts(token_name(t)); break; }
+    printf("string=[%s] bytes=%zu\n", l.text, strlen(l.text));
+  }
+  Lexer bad = {.p = "'unfinished"};
+  printf("unterminated=%d\n", next(&bad) == BAD);
+  return 0;
+}
+```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
 typedef enum {
   END,
   WORD,
@@ -229,6 +269,18 @@ typedef struct {
   uint32_t number;
   const char *start;
 } Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
@@ -302,18 +354,6 @@ const char *token_name(Token t) {
   return names[t];
 }
 
-int main(void) {
-  Lexer l = {.p = "  'Ada Lovelace'  'O''Brien'"};
-  for (;;) {
-    Token t = next(&l);
-    if (t == END) break;
-    if (t != STRING) { puts(token_name(t)); break; }
-    printf("string=[%s] bytes=%zu\n", l.text, strlen(l.text));
-  }
-  Lexer bad = {.p = "'unfinished"};
-  printf("unterminated=%d\n", next(&bad) == BAD);
-  return 0;
-}
 ```
 
 **Predict before running:** Predict how many decoded bytes the doubled quote contributes to the second string.
@@ -357,7 +397,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: SELECT](https://www.sqlite.org/lang_select.html)
 - [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
 
-Native source: `native/examples/parsing-2.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/parsing-2/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=parsing-2 RUN_ONLY=1
@@ -369,7 +409,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A grammar defines the complete legal token sequence. This parser accepts two statement shapes, and a valid prefix alone is not enough.
 
-INSERT requires INSERT INTO people VALUES ( number , string , number ) ; then END. SELECT requires SELECT * FROM people, optionally WHERE id = number, then ; and END. Uppercase keywords and lowercase names are matched exactly. The lexer skips trailing space, tab, LF and CR before END. Numeric tokens are unsigned; signs, expressions and multiple statements are not supported. parse builds a local Statement and assigns *out only after the whole grammar succeeds; rejection preserves the caller’s fields. Syntax does not check schema or table state.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+
+INSERT requires INSERT INTO people VALUES ( number , string , number ) ; then END. SELECT requires SELECT * FROM people, optionally WHERE id = number, then ; and END. Uppercase keywords and lowercase names are matched exactly. The lexer skips trailing space, tab, LF and CR before END. Numeric tokens are unsigned; signs, expressions and multiple statements are not supported. parse builds a local Statement and assigns *out only after the whole grammar succeeds; rejection preserves the caller’s fields. Syntax does not check schema or table state. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader.
 
 ### Both SELECT branches must reach the end
 
@@ -382,18 +424,29 @@ This shows only the supported SELECT subset, not general SQL. Both paths require
 ### main.c
 
 ```c
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+#include "parser.h"
 
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
+int main(void) {
+  Statement s = {0};
+  bool good = parse("INSERT INTO people VALUES (1, 'Ada', 90);", &s);
+  bool second = parse("SELECT * FROM people", &s);
+  bool trailing = parse("SELECT * FROM people; garbage", &s);
+  printf("valid=%d second_rejected=%d trailing=%d\n", good, !second, !trailing);
+  printf("retained_insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
+         s.kind == INSERT_STMT, s.row.id, s.row.name, s.row.score);
+  return 0;
+}
+```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
 typedef enum {
   END,
   WORD,
@@ -413,6 +466,18 @@ typedef struct {
   uint32_t number;
   const char *start;
 } Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
@@ -485,9 +550,21 @@ const char *token_name(Token t) {
                          "RP", "COMMA", "STAR", "EQUAL", "BAD"};
   return names[t];
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
-}
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -495,6 +572,21 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
+bool parse(const char *sql, Statement *out);
+
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
+bool keyword(Lexer *l, const char *word) {
+  return next(l) == WORD && strcmp(l->text, word) == 0;
+}
 bool parse(const char *sql, Statement *out) {
   Lexer l = {.p = sql};
   Statement s = {0};
@@ -534,16 +626,6 @@ bool parse(const char *sql, Statement *out) {
   return true;
 }
 
-int main(void) {
-  Statement s = {0};
-  bool good = parse("INSERT INTO people VALUES (1, 'Ada', 90);", &s);
-  bool second = parse("SELECT * FROM people", &s);
-  bool trailing = parse("SELECT * FROM people; garbage", &s);
-  printf("valid=%d second_rejected=%d trailing=%d\n", good, !second, !trailing);
-  printf("retained_insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
-         s.kind == INSERT_STMT, s.row.id, s.row.name, s.row.score);
-  return 0;
-}
 ```
 
 **Predict before running:** Which input changes the caller-owned statement?
@@ -594,7 +676,7 @@ No. This parser’s implemented grammar does not include JOIN, GROUP BY, or UNIO
 
 </details>
 
-Native source: `native/examples/parsing-3.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/parsing-3/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=parsing-3 RUN_ONLY=1
@@ -606,7 +688,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 After checking syntax, copy the meaning into typed fields that outlive the local lexer.
 
-Statement has a kind and fields for both statement shapes; it is not a union. INSERT uses row.id, row.name and row.score. Copy the decoded name because l.text is reused for later tokens and has automatic lifetime ending when parse returns. SELECT uses filtered and, only if filtered is true, key. The parser zero-initializes unused fields. A filtered SELECT with key zero is syntactically valid; the positive-key rule applies to inserted rows.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+
+Statement has a kind and fields for both statement shapes; it is not a union. INSERT uses row.id, row.name and row.score. Copy the decoded name because l.text is reused for later tokens and has automatic lifetime ending when parse returns. SELECT uses filtered and, only if filtered is true, key. The parser zero-initializes unused fields. A filtered SELECT with key zero is syntactically valid; the positive-key rule applies to inserted rows. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader.
 
 ### A query passes through distinct responsibilities
 
@@ -619,18 +703,31 @@ A conceptual pipeline, not evidence that every SQL feature or optimizer transfor
 ### main.c
 
 ```c
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+#include "parser.h"
 
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
+int main(void) {
+  Statement s = {0};
+  if (!parse("SELECT * FROM people WHERE id = 7;", &s)) return 1;
+  printf("select=%d filtered=%d id=%" PRIu32 "\n",
+         s.kind == SELECT_STMT, s.filtered, s.key);
+  Statement insertion = {0};
+  if (!parse("INSERT INTO people VALUES (1, 'Ada', 90);", &insertion)) return 1;
+  printf("insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
+         insertion.kind == INSERT_STMT, insertion.row.id,
+         insertion.row.name, insertion.row.score);
+  return 0;
+}
+```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
 typedef enum {
   END,
   WORD,
@@ -650,6 +747,18 @@ typedef struct {
   uint32_t number;
   const char *start;
 } Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
@@ -722,9 +831,21 @@ const char *token_name(Token t) {
                          "RP", "COMMA", "STAR", "EQUAL", "BAD"};
   return names[t];
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
-}
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -732,6 +853,21 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
+bool parse(const char *sql, Statement *out);
+
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
+bool keyword(Lexer *l, const char *word) {
+  return next(l) == WORD && strcmp(l->text, word) == 0;
+}
 bool parse(const char *sql, Statement *out) {
   Lexer l = {.p = sql};
   Statement s = {0};
@@ -771,18 +907,6 @@ bool parse(const char *sql, Statement *out) {
   return true;
 }
 
-int main(void) {
-  Statement s = {0};
-  if (!parse("SELECT * FROM people WHERE id = 7;", &s)) return 1;
-  printf("select=%d filtered=%d id=%" PRIu32 "\n",
-         s.kind == SELECT_STMT, s.filtered, s.key);
-  Statement insertion = {0};
-  if (!parse("INSERT INTO people VALUES (1, 'Ada', 90);", &insertion)) return 1;
-  printf("insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
-         insertion.kind == INSERT_STMT, insertion.row.id,
-         insertion.row.name, insertion.row.score);
-  return 0;
-}
 ```
 
 Output:
@@ -831,7 +955,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: SELECT](https://www.sqlite.org/lang_select.html)
 - [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
 
-Native source: `native/examples/parsing-4.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/parsing-4/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=parsing-4 RUN_ONLY=1
@@ -843,45 +967,45 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A grammatically valid statement can violate the schema. Report which stage fails before changing a table.
 
-For syntax, take reads the next token and match compares its kind and, for a word, spelling. Errors distinguish BAD (lexical) from a grammar mismatch, store the unexpected token’s zero-based byte offset in the original valid NUL-terminated source, and name the expected token or word. The parser commits the new Statement only after END. validate then rejects unknown kinds and INSERT rows with a zero ID or an empty or unterminated name. SELECT accepts key zero. Schema and execution diagnostics identify the rule, not a source position. Duplicate IDs and capacity are checked by the table operation after validation.
+Also editable and runnable inline in the browser course. The same named files compile together inline or with native GCC in Browser Linux.
+
+For syntax, take reads the next token and match compares its kind and, for a word, spelling. Errors distinguish BAD (lexical) from a grammar mismatch, store the unexpected token’s zero-based byte offset in the original valid NUL-terminated source, and name the expected token or word. The parser commits the new Statement only after END. validate then rejects unknown kinds and INSERT rows with a zero ID or an empty or unterminated name. SELECT accepts key zero. Schema and execution diagnostics identify the rule, not a source position. Duplicate IDs and capacity are checked by the table operation after validation. The example starts in main.c. Open parser.c for the grammar and parser.h for the representation; lexer.c holds the earlier token reader. table.c contains the established insertion contract.
 
 ### main.c
 
 ```c
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+#include "parser.h"
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+void report(const Error *error) {
+  printf("%s", stage_name(error->stage));
+  if (error->stage == LEXICAL || error->stage == GRAMMAR)
+    printf(" offset=%zu", error->offset);
+  if (error->stage != ACCEPTED) printf(" expected=%s", error->expected);
+  puts("");
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+int main(void) {
+  Table t = {.count = 0};
+  Error e = check_or_insert(&t, "INSERT INTO people VALUES (2, 'Grace', 80);");
+  report(&e);
+  e = check_or_insert(&t, "INSERT INTO people VALUES (0, 'Ada', 90);");
+  report(&e);
+  e = check_or_insert(&t, "INSERT INTO people VALUES (1, 'Ada', 90;");
+  report(&e);
+  printf("rows=%zu first=%" PRIu32 " | %s | %" PRIu32 "\n",
+         t.count, t.rows[0].id, t.rows[0].name, t.rows[0].score);
+  return 0;
 }
+```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
 typedef enum {
   END,
   WORD,
@@ -901,6 +1025,18 @@ typedef struct {
   uint32_t number;
   const char *start;
 } Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
@@ -973,6 +1109,64 @@ const char *token_name(Token t) {
                          "RP", "COMMA", "STAR", "EQUAL", "BAD"};
   return names[t];
 }
+```
+
+### table.h
+
+```c
+#ifndef TABLE_H
+#define TABLE_H
+#include <stdint.h>
+#include <stddef.h>
+enum { TABLE_CAP = 8 };
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
+typedef struct {
+  Row rows[TABLE_CAP];
+  size_t count;
+} Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
+Status insert_row(Table *t, Row row);
+
+#endif
+```
+
+### table.c
+
+```c
+#include "table.h"
+#include <string.h>
+
+int find_row(const Table *t, uint32_t id) {
+  for (size_t i = 0; i < t->count; ++i)
+    if (t->rows[i].id == id)
+      return (int)i;
+  return -1;
+}
+Status insert_row(Table *t, Row row) {
+  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
+    return INVALID;
+  if (find_row(t, row.id) >= 0)
+    return DUPLICATE;
+  if (t->count == TABLE_CAP)
+    return FULL;
+  t->rows[t->count++] = row;
+  return OK;
+}
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "table.h"
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -983,6 +1177,21 @@ typedef struct {
 
 typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
 typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage);
+bool parse(const char *sql, Statement *out, Error *error);
+bool validate(const Statement *s, Error *error);
+Error check_or_insert(Table *t, const char *sql);
+
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
 const char *stage_name(Stage stage) {
   const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
   return names[stage];
@@ -1046,13 +1255,6 @@ bool validate(const Statement *s, Error *error) {
   return false;
 }
 
-void report(const Error *error) {
-  printf("%s", stage_name(error->stage));
-  if (error->stage == LEXICAL || error->stage == GRAMMAR)
-    printf(" offset=%zu", error->offset);
-  if (error->stage != ACCEPTED) printf(" expected=%s", error->expected);
-  puts("");
-}
 Error check_or_insert(Table *t, const char *sql) {
   Statement s = {0};
   Error error;
@@ -1064,18 +1266,6 @@ Error check_or_insert(Table *t, const char *sql) {
     else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
   }
   return error;
-}
-int main(void) {
-  Table t = {0};
-  Error e = check_or_insert(&t, "INSERT INTO people VALUES (2, 'Grace', 80);");
-  report(&e);
-  e = check_or_insert(&t, "INSERT INTO people VALUES (0, 'Ada', 90);");
-  report(&e);
-  e = check_or_insert(&t, "INSERT INTO people VALUES (1, 'Ada', 90;");
-  report(&e);
-  printf("rows=%zu first=%" PRIu32 " | %s | %" PRIu32 "\n",
-         t.count, t.rows[0].id, t.rows[0].name, t.rows[0].score);
-  return 0;
 }
 ```
 
@@ -1127,7 +1317,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: SELECT](https://www.sqlite.org/lang_select.html)
 - [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
 
-Native source: `native/examples/parsing-5.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/parsing-5/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=parsing-5 RUN_ONLY=1
