@@ -1,19 +1,19 @@
 window.PART_FOUR = {
   "lists": {
-    "intro": "Choose a sequence representation by its operation costs, ownership rules, and access patterns.",
+    "intro": "Compare a growable array with a chain of linked nodes. Learn how edits change a sequence, which saved access paths remain valid, and what each representation costs.",
     "outcomes": [
       "Grow a vector without losing its owner on failure.",
-      "Splice and remove linked nodes while preserving links.",
-      "Explain iterator invalidation and locality tradeoffs."
+      "Reconnect and remove linked nodes while preserving the list’s relationships.",
+      "Explain when saved references become invalid and compare logical access costs."
     ],
     "topics": {
       "1": {
-        "intro": "A vector keeps initialized length separate from allocated capacity. Spare capacity makes most appends inexpensive.",
-        "explanation": "The append helper grows through a temporary owner, checks byte-size arithmetic, and updates the public state only after successful allocation. Doubling capacity gives O(1) amortized append over a sequence, although a growth operation copies or relocates Θ(n) elements. The caller frees the final allocation exactly once.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  int *data;\n  size_t length, capacity;\n} Vector;\nbool append(Vector *v, int x) {\n  if (v->length == v->capacity) {\n    size_t cap = v->capacity ? v->capacity * 2 : 2;\n    if (v->capacity > SIZE_MAX / 2 || cap > SIZE_MAX / sizeof *v->data)\n      return false;\n    int *next = realloc(v->data, cap * sizeof *next);\n    if (!next)\n      return false;\n    v->data = next;\n    v->capacity = cap;\n  }\n  v->data[v->length++] = x;\n  return true;\n}\n\nint main(void) {\n  Vector v = {0};\n  for (int i = 1; i <= 5; ++i)\n    if (!append(&v, i)) {\n      free(v.data);\n      return 1;\n    }\n  printf(\"length=%zu capacity=%zu last=%d\\n\", v.length, v.capacity, v.data[4]);\n  free(v.data);\n  return 0;\n}\n",
+        "intro": "A vector is a growable array. Length counts elements in the sequence; capacity counts the allocated slots. Appending can fill an existing spare slot.",
+        "explanation": "A valid Vector has length at most capacity and storage for capacity integers when capacity is positive. Start with Vector v = {0}. When length equals capacity, append checks the size_t doubling bound before computing the larger capacity, then checks the byte multiplication. It asks realloc for the new storage and saves the returned pointer in next. On failure all three fields and the existing values stay unchanged. On success replace data and capacity, write at the current length, then increment length. Across a sequence, doubling gives O(1) amortized modeled append work; a single growth may copy all existing elements. The caller releases the final allocation once.",
+        "code": "#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int *data;\n  size_t length, capacity;\n} Vector;\nbool append(Vector *v, int x) {\n  if (v->length == v->capacity) {\n    if (v->capacity > SIZE_MAX / 2) return false;\n    size_t cap = v->capacity ? v->capacity * 2 : 2;\n    if (cap > SIZE_MAX / sizeof *v->data) return false;\n    int *next = realloc(v->data, cap * sizeof *next);\n    if (!next)\n      return false;\n    v->data = next;\n    v->capacity = cap;\n  }\n  v->data[v->length] = x;\n  ++v->length;\n  return true;\n}\n\nint main(void) {\n  Vector v = {0};\n  for (int i = 1; i <= 5; ++i)\n    if (!append(&v, i)) {\n      free(v.data);\n      return 1;\n    }\n  printf(\"length=%zu capacity=%zu last=%d\\n\", v.length, v.capacity, v.data[4]);\n  free(v.data);\n  return 0;\n}\n",
         "expected": "length=5 capacity=8 last=5",
-        "walkthrough": "The capacities are two, four, and eight. Only the first five elements are initialized logical values.",
-        "pitfall": "Pointers into the old allocation cannot be retained across a successful realloc.",
+        "walkthrough": "The empty vector begins with length and capacity zero. Append 1 grows to capacity 2 and append 2 fills it. Append 3 grows to 4, and append 5 grows to 8. The final length is 5, and the element at index 4 is 5. The remaining slots are spare capacity.",
+        "pitfall": "After successful realloc, old pointer values into the original allocation are invalid. Recompute element access from the current data pointer for an index that still exists.",
         "question": "May code read unused capacity as initialized elements?",
         "choices": [
           "No",
@@ -21,52 +21,333 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "Capacity reserves storage; length defines which elements belong to the sequence.",
-        "tryit": "In main.c, extend the loop from i <= 5 to i <= 9 and print v.data[v.length - 1] in place of v.data[4]. Run code and compare length=, capacity=, and last=. Which append triggers capacity to grow past 8?",
+        "tryit": "Change i <= 5 to i <= 9 and replace v.data[4] with v.data[v.length - 1]. Predict the printed fields and run. The ninth append is the first needing capacity above 8.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which append first grows capacity above four?",
+        "extension": "Simulate a failed growth from capacity 2 by replacing int *next = realloc(v->data, cap * sizeof *next); with int *next = v->capacity == 2 ? NULL : realloc(v->data, cap * sizeof *next);. In main’s failure branch, print length, capacity and all live values before free(v.data). Change that branch to return 0 so the intentional simulation reports in Console. Verify that values 1 and 2 survive and length and capacity stay 2.",
+        "sourceTrace": {
+          "title": "Follow length and capacity",
+          "scope": "The model follows successful appends from the original empty vector. Spare cells have no logical element value.",
+          "stateLabels": [
+            "Length",
+            "Capacity",
+            "Live sequence"
+          ],
+          "steps": [
+            {
+              "line": 27,
+              "what": "Start with an empty vector.",
+              "why": "No allocation is required yet.",
+              "values": [
+                "0",
+                "0",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 19,
+              "what": "Grow for the first append.",
+              "why": "Allocation has succeeded.",
+              "values": [
+                "0",
+                "2",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 22,
+              "what": "Append value 1.",
+              "why": "One slot becomes part of the sequence.",
+              "values": [
+                "1",
+                "2",
+                "1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 22,
+              "what": "Append value 2.",
+              "why": "The allocated slots are now full.",
+              "values": [
+                "2",
+                "2",
+                "1, 2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 19,
+              "what": "Grow for value 3.",
+              "why": "The existing two values survive successful realloc.",
+              "values": [
+                "2",
+                "4",
+                "1, 2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 22,
+              "what": "Append value 3.",
+              "why": "One of the new slots becomes live.",
+              "values": [
+                "3",
+                "4",
+                "1, 2, 3"
+              ],
+              "output": ""
+            },
+            {
+              "line": 22,
+              "what": "Append value 4.",
+              "why": "The newly allocated slots are now full.",
+              "values": [
+                "4",
+                "4",
+                "1, 2, 3, 4"
+              ],
+              "output": ""
+            },
+            {
+              "line": 19,
+              "what": "Grow for value 5.",
+              "why": "Capacity doubles to eight.",
+              "values": [
+                "4",
+                "8",
+                "1, 2, 3, 4"
+              ],
+              "output": ""
+            },
+            {
+              "line": 22,
+              "what": "Append value 5.",
+              "why": "Three slots remain spare.",
+              "values": [
+                "5",
+                "8",
+                "1, 2, 3, 4, 5"
+              ],
+              "output": ""
+            },
+            {
+              "line": 33,
+              "what": "Print the final state.",
+              "why": "The index 4 is within the live prefix.",
+              "values": [
+                "5",
+                "8",
+                "1, 2, 3, 4, 5"
+              ],
+              "output": "length=5 capacity=8 last=5"
+            }
+          ]
+        }
       },
       "2": {
-        "intro": "A singly linked node names its successor; a doubly linked node also names its predecessor. The extra link supports different update costs.",
-        "explanation": "The fixture uses stack-allocated nodes so link changes can be inspected without adding allocation code. link_after sets both sides of each relationship. In a doubly linked list, if x->next is y then y->previous should be x. Ownership is separate from connectivity: these borrowed nodes must not be freed by the linking helper.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int value;\n  struct Node *next, *previous;\n} Node;\nvoid link_after(Node *a, Node *b) {\n  b->next = a->next;\n  b->previous = a;\n  if (a->next)\n    a->next->previous = b;\n  a->next = b;\n}\n\nint main(void) {\n  Node a = {1, NULL, NULL}, b = {2, NULL, NULL}, middle = {9, NULL, NULL};\n  link_after(&a, &b);\n  link_after(&a, &middle);\n  printf(\"forward=%d,%d,%d backward=%d\\n\", a.value, a.next->value,\n         a.next->next->value, b.previous->value);\n  return 0;\n}\n",
+        "intro": "A singly linked node points to its successor. A doubly linked node also points to its predecessor. Inserting a node must preserve both directions.",
+        "explanation": "The starter uses three ordinary caller-owned Node objects with automatic storage duration. next is the successor, previous the predecessor, and NULL marks an absent neighbor. In link_after(a,b), a belongs to a consistent list and b is a distinct detached node. Set b’s next to a’s old successor and b’s previous to a. If the old successor exists, set its previous to b. Finally set a’s next to b. For every adjacent pair, x->next == y implies y->previous == x, and a non-null previous link implies the corresponding next link. The head has previous NULL and the tail has next NULL in this noncircular list. In a singly linked list, insertion after a known node requires only the two next assignments.",
+        "code": "#include <stdio.h>\n\ntypedef struct Node {\n  int value;\n  struct Node *next, *previous;\n} Node;\nvoid link_after(Node *a, Node *b) {\n  b->next = a->next;\n  b->previous = a;\n  if (a->next)\n    a->next->previous = b;\n  a->next = b;\n}\n\nint main(void) {\n  Node a = {1, NULL, NULL}, b = {2, NULL, NULL}, middle = {9, NULL, NULL};\n  link_after(&a, &b);\n  link_after(&a, &middle);\n  printf(\"forward=%d,%d,%d backward=%d\\n\", a.value, a.next->value,\n         a.next->next->value, b.previous->value);\n  return 0;\n}\n",
         "expected": "forward=1,9,2 backward=9",
-        "walkthrough": "The new node is between a and b. Updating b.previous is essential; a forward-only walk would not reveal a stale backward link.",
-        "pitfall": "A data structure can look correct in one traversal direction while violating another invariant.",
+        "walkthrough": "Link a to b, then insert middle after a. The forward sequence becomes 1, 9, 2; b.previous points to middle. The displayed backward value checks only one of the reverse links. Full invariant checking follows all reciprocal relationships.",
+        "pitfall": "A forward traversal alone can succeed with stale backward links. The borrowed objects belong to their caller and the linking operations never free them.",
         "question": "When inserting a node immediately before b in a doubly linked list, which existing backward link must change?",
         "choices": [
           "Only the new node’s value",
           "b.previous"
         ],
         "answer": 1,
-        "why": "Both neighboring relationships must agree.",
-        "tryit": "In main.c, change middle’s value from 9 to 7 without changing either link_after call. Run code. Which position in forward= and which backward= value identify the same middle node?",
+        "why": "Before insertion b.previous points to a. Afterwards it must point back to middle, in agreement with the forward link.",
+        "tryit": "Replace link_after(&a, &middle) with link_after(&b, &middle) and b.previous->value with middle.previous->value in printf. Predict the new forward and backward output, then run.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which existing links will change when middle is placed between a and b?",
+        "extension": "Before return 0;, add printf(\"reciprocal=%d\\n\", a.previous == NULL && a.next->previous == &a && a.next->next->previous == a.next && a.next->next->next == NULL);. Run this for the original and tail-insertion variants.",
+        "sourceTrace": {
+          "title": "Reconnect the two directions",
+          "scope": "This model follows the second link_after call on the original a ↔ b chain and detached middle.",
+          "stateLabels": [
+            "a links (prev, next)",
+            "middle links",
+            "b links"
+          ],
+          "steps": [
+            {
+              "line": 8,
+              "what": "Set the detached middle’s successor to the original b.",
+              "why": "The original forward chain still skips middle.",
+              "values": [
+                "NULL, b",
+                "NULL, b",
+                "a, NULL"
+              ],
+              "output": ""
+            },
+            {
+              "line": 9,
+              "what": "Set middle’s predecessor.",
+              "why": "The two links of middle now name its intended neighbors.",
+              "values": [
+                "NULL, b",
+                "a, b",
+                "a, NULL"
+              ],
+              "output": ""
+            },
+            {
+              "line": 11,
+              "what": "Repair the original successor’s reverse link.",
+              "why": "The function parameter b names the new middle node.",
+              "values": [
+                "NULL, b",
+                "a, b",
+                "middle, NULL"
+              ],
+              "output": ""
+            },
+            {
+              "line": 12,
+              "what": "Point a’s successor to middle.",
+              "why": "Both adjacent relationships now agree.",
+              "values": [
+                "NULL, middle",
+                "a, b",
+                "middle, NULL"
+              ],
+              "output": ""
+            },
+            {
+              "line": 19,
+              "what": "Report the forward chain and one backward value.",
+              "why": "All three nodes are still alive.",
+              "values": [
+                "NULL, middle",
+                "a, b",
+                "middle, NULL"
+              ],
+              "output": "forward=1,9,2 backward=9"
+            }
+          ]
+        }
       },
       "3": {
-        "intro": "Removal changes the owner of an incoming link. A pointer-to-pointer handles removing the head and an interior node with one pattern.",
-        "explanation": "Walk the address of the link that reaches the current node. On a match, replace that link with the successor before freeing the node. The helper owns the heap nodes it removes. Traversal is O(n); unlinking is O(1) once the incoming link is known. Returning immediately prevents using the freed node.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int value;\n  struct Node *next, *previous;\n} Node;\nvoid link_after(Node *a, Node *b) {\n  b->next = a->next;\n  b->previous = a;\n  if (a->next)\n    a->next->previous = b;\n  a->next = b;\n}\nbool remove_value(Node **head, int x) {\n  for (Node **link = head; *link; link = &(*link)->next)\n    if ((*link)->value == x) {\n      Node *old = *link;\n      *link = old->next;\n      free(old);\n      return true;\n    }\n  return false;\n}\n\nint main(void) {\n  Node *head = NULL;\n  for (int x = 3; x >= 1; --x) {\n    Node *n = malloc(sizeof *n);\n    if (!n) {\n      while (head) {\n        Node *next = head->next;\n        free(head);\n        head = next;\n      }\n      return 1;\n    }\n    *n = (Node){x, head, NULL};\n    head = n;\n  }\n  remove_value(&head, 2);\n  for (Node *n = head; n; n = n->next)\n    printf(\"%d \", n->value);\n  puts(\"\");\n  while (head) {\n    Node *next = head->next;\n    free(head);\n    head = next;\n  }\n  return 0;\n}\n",
-        "expected": "1 3",
-        "walkthrough": "The incoming link in node one is redirected to node three before node two is freed. Cleanup saves the successor while the current node is alive.",
-        "pitfall": "This singly linked removal does not maintain previous links; do not reuse it as a doubly linked removal API.",
+        "intro": "To remove a singly linked node, redirect the pointer slot that currently reaches it. A pointer-to-pointer handles the head pointer and an interior next member with the same code.",
+        "explanation": "Start link at head, the address of the caller’s head pointer. If *link is non-null, it points to the current node. When the value does not match, advance link to &(*link)->next, the address of the live node’s next member. On a match, save *link as old, assign old->next to *link, then free old. The list owns the allocated nodes and authorizes removal to release them. Searching for the first match may take O(n) steps; redirecting a known incoming slot takes constant logical link operations.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n  int value;\n  struct Node *next;\n} Node;\nbool remove_value(Node **head, int x) {\n  for (Node **link = head; *link; link = &(*link)->next)\n    if ((*link)->value == x) {\n      Node *old = *link;\n      *link = old->next;\n      free(old);\n      return true;\n    }\n  return false;\n}\n\nint main(void) {\n  Node *head = NULL;\n  for (int x = 3; x >= 1; --x) {\n    Node *n = malloc(sizeof *n);\n    if (!n) {\n      while (head) {\n        Node *next = head->next;\n        free(head);\n        head = next;\n      }\n      return 1;\n    }\n    *n = (Node){x, head};\n    head = n;\n  }\n  bool removed = remove_value(&head, 2);\n  printf(\"removed=%d\\n\", removed);\n  for (Node *n = head; n; n = n->next)\n    printf(\"%d%s\", n->value, n->next ? \" \" : \"\");\n  puts(\"\");\n  while (head) {\n    Node *next = head->next;\n    free(head);\n    head = next;\n  }\n  return 0;\n}\n",
+        "expected": "removed=1\n1 3",
+        "walkthrough": "The successful allocations form head → 1 → 2 → 3 → NULL. After inspecting 1, link names the next member of node 1. On finding 2, old points to node 2. Redirect the incoming slot to node 3 before freeing node 2. The remaining traversal reports 1 3, and cleanup saves each successor before releasing its current node.",
+        "pitfall": "This representation has only next links. A doubly linked removal must also repair previous links. Pass only owned heap nodes to this releasing helper.",
         "question": "What is redirected before freeing the removed node?",
         "choices": [
           "The incoming link",
           "The freed node’s value afterward"
         ],
         "answer": 0,
-        "why": "No access to the node is valid after free.",
-        "tryit": "In main.c, change remove_value(&head, 2) to remove_value(&head, 1). Run code and compare the printed traversal with 1 3. Which value becomes the new head after the edit?",
+        "why": "Read the successor and update the incoming slot while old is alive. After free, do not read old->next.",
+        "tryit": "Replace remove_value(&head, 2) with remove_value(&head, 1). Predict removed=, the new head and traversal. Restore the original and repeat for 3 and an absent value.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which pointer slot will change when the first element is removed?",
+        "extension": "Change the allocation loop to start at x=1 and remove 1. Verify removed=1 and an empty printed row. Change the loop to start at x=0 and confirm removal from an empty list returns zero.",
+        "sourceTrace": {
+          "title": "Redirect a live incoming slot",
+          "scope": "The model follows removal of value 2 from the original owned singly linked list.",
+          "stateLabels": [
+            "Incoming slot",
+            "Live sequence",
+            "Removed node"
+          ],
+          "steps": [
+            {
+              "line": 10,
+              "what": "Begin at the caller’s head pointer.",
+              "why": "The first node contains 1.",
+              "values": [
+                "head",
+                "1 → 2 → 3",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 10,
+              "what": "Advance to the next pointer field of node 1.",
+              "why": "Its successor holds the target value.",
+              "values": [
+                "node 1.next",
+                "1 → 2 → 3",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 12,
+              "what": "Save the node that will be released.",
+              "why": "It still owns a next member naming node 3.",
+              "values": [
+                "node 1.next",
+                "1 → 2 → 3",
+                "2 (alive)"
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Redirect the incoming pointer to node 3.",
+              "why": "Node 2 is detached but still alive.",
+              "values": [
+                "node 1.next",
+                "1 → 3",
+                "2 (detached)"
+              ],
+              "output": ""
+            },
+            {
+              "line": 14,
+              "what": "Release the detached node.",
+              "why": "Its lifetime has ended.",
+              "values": [
+                "node 1.next",
+                "1 → 3",
+                "released"
+              ],
+              "output": ""
+            },
+            {
+              "line": 36,
+              "what": "Report a successful removal.",
+              "why": "The remaining sequence is printed by the next loop.",
+              "values": [
+                "",
+                "1 → 3",
+                "released"
+              ],
+              "output": "removed=1"
+            },
+            {
+              "line": 39,
+              "what": "Finish the output row.",
+              "why": "The traversal followed live nodes only.",
+              "values": [
+                "",
+                "1 → 3",
+                "released"
+              ],
+              "output": "removed=1\n1 3"
+            }
+          ]
+        }
       },
       "4": {
-        "intro": "An iterator is a contract about which operations leave an access path valid. Capacity growth and node deletion have different invalidation rules.",
-        "explanation": "Save a logical index rather than an element pointer when the next operation may relocate a vector. After a successful append, reacquire the pointer from the current allocation. A linked-node pointer may survive insertion elsewhere but becomes invalid when that node is freed. Neither representation permits a borrowed result to outlive its owner.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  int *data;\n  size_t length, capacity;\n} Vector;\nbool append(Vector *v, int x) {\n  if (v->length == v->capacity) {\n    size_t cap = v->capacity ? v->capacity * 2 : 2;\n    if (v->capacity > SIZE_MAX / 2 || cap > SIZE_MAX / sizeof *v->data)\n      return false;\n    int *next = realloc(v->data, cap * sizeof *next);\n    if (!next)\n      return false;\n    v->data = next;\n    v->capacity = cap;\n  }\n  v->data[v->length++] = x;\n  return true;\n}\n\nint main(void) {\n  Vector v = {0};\n  if (!append(&v, 10) || !append(&v, 20)) {\n    free(v.data);\n    return 1;\n  }\n  size_t selected = 1;\n  if (!append(&v, 30)) {\n    free(v.data);\n    return 1;\n  }\n  printf(\"reacquired=%d\\n\", v.data[selected]);\n  free(v.data);\n  return 0;\n}\n",
+        "intro": "A saved reference is an access path into a collection. Its validity depends on the operation contract: array growth and linked-node removal have different effects.",
+        "explanation": "Appending to this vector preserves existing indexes. A successful growth through realloc invalidates pointers into the old allocation. Save a valid index and evaluate it with the current data pointer. Inserting or deleting before an index can change which logical value it denotes. Linked-node insertion elsewhere may preserve the identity of a live borrowed node; deleting it ends its lifetime. Borrowed access cannot outlive the relevant object.",
+        "code": "#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n  int *data;\n  size_t length, capacity;\n} Vector;\nbool append(Vector *v, int x) {\n  if (v->length == v->capacity) {\n    if (v->capacity > SIZE_MAX / 2) return false;\n    size_t cap = v->capacity ? v->capacity * 2 : 2;\n    if (cap > SIZE_MAX / sizeof *v->data) return false;\n    int *next = realloc(v->data, cap * sizeof *next);\n    if (!next)\n      return false;\n    v->data = next;\n    v->capacity = cap;\n  }\n  v->data[v->length] = x;\n  ++v->length;\n  return true;\n}\n\nint main(void) {\n  Vector v = {0};\n  if (!append(&v, 10) || !append(&v, 20)) {\n    free(v.data);\n    return 1;\n  }\n  size_t selected = 1;\n  if (!append(&v, 30)) {\n    free(v.data);\n    return 1;\n  }\n  printf(\"reacquired=%d\\n\", v.data[selected]);\n  free(v.data);\n  return 0;\n}\n",
         "expected": "reacquired=20",
-        "walkthrough": "The index still identifies the same logical element because this operation appends rather than inserting before it. The pointer is acquired only after possible growth.",
+        "walkthrough": "Appending 10 and 20 fills capacity 2. selected=1 identifies 20. Appending 30 grows to 4. The expression v.data[selected] evaluates an index in the current allocation; no old pointer is stored or compared.",
         "pitfall": "An index can also become stale after insertion or deletion changes logical positions.",
         "question": "Why can a saved element index be reused after an append that preserves earlier positions but may relocate the vector?",
         "choices": [
@@ -75,16 +356,42 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "The guarantee is specific to append preserving earlier positions.",
-        "tryit": "In main.c, change selected from 1 to 0. Run code and compare reacquired= with the starter. Why is an index defined against the new allocation safer than a pointer kept across growth?",
+        "tryit": "Change selected from 1 to 0. Predict reacquired= and run. Add printf calls of length and capacity before and after append(&v, 30). Explain why the index still refers to the first value.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What will selected=0 access after the third append?",
+        "exampleTable": {
+          "caption": "Validity rules for the supplied vector and linked nodes",
+          "headings": [
+            "Edit",
+            "Saved access"
+          ],
+          "rows": [
+            [
+              "Append within capacity",
+              "Existing live element pointers and indexes remain valid."
+            ],
+            [
+              "Successful growth",
+              "Old allocation pointers are invalid; recompute from a valid index."
+            ],
+            [
+              "Insertion, removal or reorder",
+              "An index may now refer to a different logical element."
+            ],
+            [
+              "Free or remove an owned node",
+              "Borrowed pointers to the ended object become invalid."
+            ]
+          ]
+        }
       },
       "5": {
-        "intro": "Asymptotic operation counts do not capture every practical cost. Contiguous storage often improves cache locality while nodes carry pointer and allocator overhead.",
-        "explanation": "A vector provides constant-time indexed access; locating the ith linked node requires following i links. Both full traversals are Θ(n), but pointer chasing and scattered allocations can change hardware behavior. The example counts logical link steps, not cache misses or timings. Avoid claiming a universal speed ratio from this model.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct Node {\n  int value;\n  struct Node *next, *previous;\n} Node;\nvoid link_after(Node *a, Node *b) {\n  b->next = a->next;\n  b->previous = a;\n  if (a->next)\n    a->next->previous = b;\n  a->next = b;\n}\n\nint main(void) {\n  Node nodes[] = {{4, NULL, NULL}, {5, NULL, NULL}, {6, NULL, NULL}};\n  nodes[0].next = &nodes[1];\n  nodes[1].next = &nodes[2];\n  Node *n = nodes;\n  size_t steps = 0;\n  while (steps < 2) {\n    n = n->next;\n    ++steps;\n  }\n  printf(\"value=%d link_steps=%zu indexed=%d\\n\", n->value, steps,\n         nodes[2].value);\n  return 0;\n}\n",
+        "intro": "Two representations can have the same growth bound for a full traversal but different operation costs. Compare indexing with following successive links.",
+        "explanation": "An array accesses a valid index i with a constant number of index operations. A singly linked list starting at its head follows i next links to reach index i. A full traversal of either visits n elements. Nodes also carry link fields and may have padding and allocator overhead. Contiguous layouts often improve cache locality, while separately allocated nodes may be scattered. This example uses contiguous Node array elements and counts logical link steps. It measures neither hardware cache events nor elapsed time.",
+        "code": "#include <stdio.h>\n\ntypedef struct Node {\n  int value;\n  struct Node *next;\n} Node;\n\nint main(void) {\n  Node nodes[] = {{4, NULL}, {5, NULL}, {6, NULL}};\n  nodes[0].next = &nodes[1];\n  nodes[1].next = &nodes[2];\n  Node *n = nodes;\n  size_t target = 2, steps = 0;\n  while (steps < target) {\n    n = n->next;\n    ++steps;\n  }\n  printf(\"value=%d link_steps=%zu indexed=%d\\n\", n->value, steps,\n         nodes[target].value);\n  return 0;\n}\n",
         "expected": "value=6 link_steps=2 indexed=6",
-        "walkthrough": "Two successor traversals locate the third node. The indexed expression reaches its array element directly. These nodes happen to be contiguous; a general heap list need not be.",
+        "walkthrough": "The three nodes are array elements linked in their array order. From the head, two successor operations reach value 6; nodes[target].value indexes the same array directly. The output confirms equal values and a link count of two.",
         "pitfall": "The sample’s contiguous node array must not be presented as evidence about scattered heap allocation performance.",
         "question": "Which operation is O(1) for a vector but O(n) for a list?",
         "choices": [
@@ -93,21 +400,26 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "A list must follow links to find an index.",
-        "tryit": "In main.c, change both the loop limit steps < 2 and the array access nodes[2] to index 1. Run code and compare value=, link_steps=, and indexed=. Which changes as the target moves one link closer?",
+        "tryit": "Change target to 1. Predict all fields and run. Repeat for target 0. Explain why moving one position closer changes the link count and why a complete traversal always visits all three values.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "How many successor links lead to the first element?",
+        "extension": "Add printf(\"node=%zu int=%zu\\n\", sizeof(Node), sizeof(int)); before return 0;. Compare sizes on the active target. The link field and any padding contribute to sizeof(Node); individual heap allocator overhead is outside that object size."
       }
     },
     "practicePlan": {
       "goal": "Implement list operations and compare them with a dynamic array.",
       "tasks": [
-        "Choose a representation for mostly indexed reads and for frequent splices with known neighboring nodes; justify both choices.",
-        "Test removing the head, an interior node, the last node, and an absent value; check both directions of a doubly linked list."
+        "This editor shares your saved draft of Insertion, removal, and traversal (lesson 3). If you previously edited Locality, memory overhead, and operation costs (lesson 5), that draft remains available in lesson 5. Run head, middle, tail and missing-value removal by changing the target. Test the singleton and empty cases and a duplicate value, where only the first match is removed.",
+        "Use the local Node fixture and link_after from the doubly linked lesson as your second starter. Add a detach helper for local nodes: update the previous node’s next or the head pointer, update the successor’s previous or the tail pointer, then set both links of the detached node to NULL. This helper does not release caller-owned local objects.",
+        "Check forward and reverse traversals after each edit. Verify reciprocal links, empty head and tail, and endpoints. Compare a known-node splice with indexed lookup in the growable array."
       ],
       "checks": [
-        "State which pointers become invalid after removal or vector growth and identify each allocation’s cleanup owner."
+        "A missing value in the owned singly linked chain leaves the original sequence intact. Successful removal releases one node and preserves the order of the rest. The final owner frees the remaining nodes.",
+        "In the doubly linked fixture each traversed next link agrees with the reverse link, and detaching the last node sets both head and tail to NULL. Detached local objects stay alive.",
+        "State which saved access paths are invalidated by vector growth and node removal."
       ],
-      "example": "lists-5"
+      "example": "lists-3"
     }
   },
   "queues": {

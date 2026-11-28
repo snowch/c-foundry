@@ -333,7 +333,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [7.1 Stack storage and heap allocation](https://snowch.github.io/c-foundry/#/chapter/allocation/1) | Add a source model and retain the lifetime diagram | Follow one static object across calls and compare with an automatic local recreated on each call. |
 | [7.2 malloc, calloc, realloc, and free](https://snowch.github.io/c-foundry/#/chapter/allocation/2) | Retain | For a nonzero size, failure preserves the original allocation. |
 | [7.3 Allocation failure and size calculations](https://snowch.github.io/c-foundry/#/chapter/allocation/3) | Retain | For a nonzero size, failure preserves the original allocation. |
-| [7.4 Leaks, dangling pointers, and double frees](https://snowch.github.io/c-foundry/#/chapter/allocation/4) | Retain | Once the allocation is released, both pointers lose their valid target. |
+| [7.4 Leaks, dangling pointers, and double frees](https://snowch.github.io/c-foundry/#/chapter/allocation/4) | Replace with a table | Compare saved-reference validity after edits and allocation changes. |
 | [7.5 A growing array and string builder](https://snowch.github.io/c-foundry/#/chapter/allocation/5) | Retain | Length counts content; capacity includes every allocated character position. |
 | [8.1 Structs, initialization, and member access](https://snowch.github.io/c-foundry/#/chapter/structured-data/1) | Keep text/output | The aggregate initializer and named fields are directly visible; byte layout is intentionally deferred to lesson 3. |
 | [8.2 typedef, enums, and tagged unions](https://snowch.github.io/c-foundry/#/chapter/structured-data/2) | Keep text/output | The tag and selected union member are explicit in the small switch; a storage drawing could distract from the active-member rule. |
@@ -390,10 +390,10 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
-| [16.1 Capacity growth and amortized append](https://snowch.github.io/c-foundry/#/chapter/lists/1) | Retain | Only the live prefix contains elements belonging to the vector. |
-| [16.2 Singly and doubly linked lists](https://snowch.github.io/c-foundry/#/chapter/lists/2) | Retain | Nodes do not need to be adjacent in storage. |
-| [16.3 Insertion, removal, and traversal](https://snowch.github.io/c-foundry/#/chapter/lists/3) | Retain | Nodes do not need to be adjacent in storage. |
-| [16.4 Ownership and iterator invalidation](https://snowch.github.io/c-foundry/#/chapter/lists/4) | Retain | Once the allocation is released, both pointers lose their valid target. |
+| [16.1 Capacity growth and amortized append](https://snowch.github.io/c-foundry/#/chapter/lists/1) | Replace with source steps | Follow length, capacity and live values through appends. |
+| [16.2 Singly and doubly linked lists](https://snowch.github.io/c-foundry/#/chapter/lists/2) | Replace with source steps | Follow the four link assignments or the incoming pointer used for removal. |
+| [16.3 Insertion, removal, and traversal](https://snowch.github.io/c-foundry/#/chapter/lists/3) | Replace with source steps | Follow the four link assignments or the incoming pointer used for removal. |
+| [16.4 Ownership and iterator invalidation](https://snowch.github.io/c-foundry/#/chapter/lists/4) | Replace with a table | Compare saved-reference validity after edits and allocation changes. |
 | [16.5 Locality, memory overhead, and operation costs](https://snowch.github.io/c-foundry/#/chapter/lists/5) | Keep text/output | The storage/cost discussion explicitly separates operation counts from hardware timing; a locality cartoon would not measure a cache effect. |
 | [17.1 Array-backed and linked implementations](https://snowch.github.io/c-foundry/#/chapter/queues/1) | Revise | After adding 10 then 20, which item leaves first? |
 | [17.2 Circular buffers](https://snowch.github.io/c-foundry/#/chapter/queues/2) | Retain | With capacity 4, the next position after index 3 is index 0. |
