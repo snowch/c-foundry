@@ -38,6 +38,11 @@
       "name": "Equal values",
       "input": "8 8",
       "expected": "8 8"
+    },
+    {
+      "name": "Same object passed twice",
+      "input": "8",
+      "expected": "8"
     }
   ],
   "heap": [

@@ -185,6 +185,62 @@ const chapters = {
     },
     tables: { 2: ['0', '1', '2', '3'], 4: ['strcmp', 'snprintf', 'strtol'] },
     afterPredictionFigures: { 1: 'array-bounds' }
+  },
+  pointers: {
+    practices: ['pointers'],
+    starters: ['value=42\nnull=1', '42 10 10', '4 6 3', '11 20', '42 10 7'],
+    variants: {
+      1: [
+        { edits: [['*p = 42;', '*p = 21;']], output: 'value=21\nnull=1' },
+        { edits: [['*p = 42;', '*p = 21;'], ['p = NULL;', 'p = NULL;\n    printf("after=%d\\n", value);']],
+          output: 'value=21\nafter=21\nnull=1' }
+      ],
+      2: [
+        { edits: [['point_to(&p, &b);', 'point_to(&p, &a);']], output: '42 10 42' },
+        { edits: [['point_to(&p, &b);', 'point_to(&p, &a);\n    *p = 99;']], output: '99 10 99' },
+        { edits: [['point_to(&p, &b);', 'point_to(&p, &b);\n    *p = 99;']], output: '42 99 99' }
+      ],
+      3: [
+        { edits: [['p = values + 1;', 'p = values;']], output: '2 4 3' },
+        { edits: [['    return 0;', '    printf("remaining=%td\\n", end - p);\n    return 0;']],
+          output: '4 6 3\nremaining=2' },
+        { edits: [['p = values + 1;', 'p = values;'],
+          ['    return 0;', '    printf("remaining=%td\\n", end - p);\n    return 0;']],
+          output: '2 4 3\nremaining=3' }
+      ],
+      4: [
+        { edits: [['read = &b;', '*read = 20;']], error: /read-only|cannot assign|const-qualified/i },
+        { edits: [['*fixed = 11;', '*fixed = 11;\n    fixed = &b;']], error: /read-only|cannot assign|const-qualified/i },
+        { edits: [['*fixed = 11;', '*fixed = 11;\n    printf("through read=%d\\n", *read);']],
+          output: 'through read=11\n11 20' }
+      ],
+      5: [
+        { edits: [['x = 10, y = 42', 'x = 3, y = 8']], output: '8 3 7' },
+        { edits: [['*b = saved;', '(void)saved;\n    *b = *a;']], output: '42 42 7' }
+      ]
+    },
+    models: {
+      1: [
+        [4, ['', '10'], '', false],
+        [5, ['A', '10'], '', true],
+        [6, ['A', '42'], '', true],
+        [7, ['A', '42'], 'value=42', true],
+        [8, ['NULL', '42'], 'value=42', false],
+        [9, ['NULL', '42'], 'value=42\nnull=1', false]
+      ],
+      5: [
+        [10, ['10', '42', '', ''], ''],
+        [4, ['10', '42', '', '10'], ''],
+        [5, ['42', '42', '', '10'], ''],
+        [6, ['42', '10', '', '10'], ''],
+        [12, ['42', '10', '7', ''], ''],
+        [4, ['42', '10', '7', '7'], ''],
+        [5, ['42', '10', '7', '7'], ''],
+        [6, ['42', '10', '7', '7'], ''],
+        [14, ['42', '10', '7', ''], '42 10 7']
+      ]
+    },
+    afterPredictionFigures: { 2: 'pointer-arguments', 3: 'pointer-endpoint', 4: 'pointer-const' }
   }
 };
 
@@ -203,11 +259,19 @@ async function verifyModel(page, chapter, topic, expected, starter) {
   const lines = starter.trimEnd().split('\n');
   assert.deepEqual(await trace.locator('.source-trace-code code').allTextContents(), lines.map(line => line || ' '));
   assert.equal(await previous.getAttribute('aria-disabled'), 'true');
-  async function checkStep([line, values, output]) {
+  let pointerBoxes;
+  async function checkStep([line, values, output, linked]) {
     assert.match(await trace.locator('.source-step-position').textContent(), new RegExp('line ' + line + '$'));
     assert.equal(await trace.locator('[aria-current="step"] code').textContent(), lines[line - 1]);
     assert.deepEqual(await trace.locator('.source-trace-values dd').allTextContents(), values.map(value => value || '—'));
     assert.equal(await trace.locator('.source-trace-state pre').textContent(), output);
+    if (linked !== undefined) {
+      const cells = trace.locator('.source-trace-pointer > div');
+      assert.equal(await cells.first().evaluate(cell => getComputedStyle(cell, '::before').content !== 'none'), linked);
+      const boxes = await cells.evaluateAll(elements => elements.map(cell => [cell.offsetLeft, cell.offsetWidth]));
+      pointerBoxes ??= boxes;
+      assert.deepEqual(boxes, pointerBoxes);
+    }
   }
   await checkStep(expected[0]);
   for (let i = 1; i < expected.length; i++) {
@@ -224,8 +288,20 @@ async function verifyModel(page, chapter, topic, expected, starter) {
       await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
       assert.ok(await trace.evaluate(element => element.clientWidth >= element.scrollWidth));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.ok(await trace.locator('.source-trace-code').evaluate(list => {
+        const style = getComputedStyle(list);
+        const context = document.createElement('canvas').getContext('2d');
+        context.font = style.fontSize + ' ' + style.fontFamily;
+        const marker = list.childElementCount + '.  ';
+        return parseFloat(style.paddingInlineStart) + 1 >= context.measureText(marker).width;
+      }), 'Source lines need room for their full numbers');
       if (width === 320) {
         await trace.screenshot({ path: 'test-results/' + chapter + '-' + topic + '-' + theme + '.png' });
+        if (pointerBoxes) {
+          await previous.tap();
+          await trace.screenshot({ path: 'test-results/' + chapter + '-' + topic + '-linked-' + theme + '.png' });
+          await next.tap();
+        }
       }
     }
   }
@@ -276,7 +352,11 @@ async function verifyChapter(browser, url, chapter, cases) {
       }
       const figure = cases.afterPredictionFigures?.[topic];
       if (figure) await assertAfterPrediction(page.locator('[data-concept="' + figure + '"]'));
-      if (cases.models?.[topic]) await verifyModel(page, chapter, topic, cases.models[topic], starter);
+      if (cases.models?.[topic]) {
+        const trace = page.locator('.source-trace');
+        await assertAfterPrediction(trace);
+        await verifyModel(page, chapter, topic, cases.models[topic], starter);
+      }
       await run(expected);
       assert.equal(await page.locator('[data-lesson-complete]').isChecked(), false);
       for (const variant of cases.variants[topic]) {
@@ -286,6 +366,10 @@ async function verifyChapter(browser, url, chapter, cases) {
           await page.locator('#stdin').fill(variant.input);
         }
         await run(variant.output, variant.error);
+        if (chapter === 'pointers' && topic === 1) {
+          assert.equal(await page.locator('.source-trace-state pre').textContent(), 'value=42');
+          assert.notEqual(await editor.inputValue(), starter);
+        }
         if (variant.repeat) await run(variant.output);
         if (variant.buffer) {
           const buffer = page.locator('[data-concept="fgets-buffer"]');

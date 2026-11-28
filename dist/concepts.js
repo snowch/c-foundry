@@ -225,67 +225,40 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "pointers/3",
       "searching/3"
     ],
     "note": "This marks a valid search interval within a six-element array; hi is not an index to dereference in this interval."
   },
-  "pointer": {
-    "title": "A pointer stores an address",
-    "caption": "Dereferencing p accesses the object designated by the address it holds.",
-    "description": "An int object x has value 42. Pointer object p holds the address of x, written as &x. Following that address makes *p designate x. The pointer object and its target are different objects. A null or dangling pointer has no valid target to access.",
-    "kind": "link",
-    "data": [
-      {
-        "label": "Pointer object",
-        "value": "p = &x",
-        "detail": "holds an address",
-        "state": "normal"
-      },
-      {
-        "label": "Target object",
-        "value": "x = 42",
-        "detail": "*p designates x",
-        "state": "normal"
-      }
-    ],
-    "routes": [
-      "pointers/1"
-    ],
-    "note": "Object boxes show relationships, not physical addresses or sizes."
-  },
-  "pointer-copy": {
-    "title": "Copying a pointer can preserve a shared target",
-    "caption": "The parameter has its own pointer value and still points to the caller’s object.",
-    "description": "The caller’s pointer p and the function’s pointer parameter a are separate pointer objects holding the same address &x. Both designate caller object x. Writing *a changes x. Assigning a different address to a alone does not reassign p.",
-    "kind": "converge",
+  "pointer-arguments": {
+    "title": "Follow the copied addresses",
+    "caption": "swap writes to two integers. point_to writes to the pointer p.",
+    "description": "In swap, parameters a and b hold the addresses of the two integers in main. Writes through those addresses exchange the integers. In point_to, destination holds the address of main’s p, and target holds the address of main’s b. The assignment changes p so it holds the address of b.",
+    "kind": "comparison",
     "data": {
-      "sources": [
-        {
-          "label": "Caller pointer",
-          "value": "p = &x",
-          "detail": "",
-          "state": "normal"
-        },
-        {
-          "label": "Copied parameter",
-          "value": "a = &x",
-          "detail": "",
-          "state": "normal"
-        }
-      ],
-      "target": {
-        "label": "One shared target",
-        "value": "x: 10 → 42",
-        "detail": "write through *a",
-        "state": "normal"
-      }
+      "headings": ["Call", "Parameter copies", "Write targets"],
+      "rows": [
+        ["swap(&a, &b)", "a holds &a from main, b holds &b from main", "The integers a and b in main"],
+        ["point_to(&p, &b)", "destination holds &p, target holds &b", "p in main now holds &b"]
+      ]
     },
-    "routes": [
-      "pointers/2",
-      "pointers/5"
-    ],
-    "note": "C still passes the pointer argument by value."
+    "routes": ["pointers/2"],
+    "placement": "after-example"
+  },
+  "pointer-endpoint": {
+    "title": "Three elements and a one-past endpoint",
+    "caption": "p and p + 1 point to elements. end marks the position after the last element.",
+    "description": "The array holds 2 at index 0, 4 at index 1 and 6 at index 2. p points to index 1 and p + 1 points to index 2. end has index position 3. No object occupies that position. Subtracting values from end gives 3 elements.",
+    "kind": "cells",
+    "data": {
+      "cells": [
+        {"label": "[0]", "value": "2", "detail": "values", "state": "normal"},
+        {"label": "[1]", "value": "4", "detail": "p", "state": "active"},
+        {"label": "[2]", "value": "6", "detail": "p + 1", "state": "active"},
+        {"label": "Position 3", "value": "end", "detail": "no object", "state": "boundary"}
+      ]
+    },
+    "routes": ["pointers/3"],
+    "placement": "after-example"
   },
   "automatic-lifetime": {
     "title": "Scope entry and object lifetime",
@@ -2403,7 +2376,7 @@ function learningFigure(model, id, cls='concept-diagram') {
   "pointer-const": {
     "title": "Const can restrict two different objects",
     "caption": "May the pointer move, and may it change its target?",
-    "description": "For const int *read, read may be assigned another valid address, but the integer cannot be changed through read. For int *const fixed, fixed cannot be redirected after initialization, but it may change the modifiable integer it points to. These are restrictions on operations through each declared pointer, not ownership or synchronization guarantees.",
+    "description": "For const int *read, read may be assigned another valid address while writes through read are restricted. For int *const fixed, fixed keeps its initial address and can write to a modifiable integer. const int *const restricts both redirection and writes through the pointer. Ownership and synchronization require separate rules.",
     "kind": "comparison",
     "data": {
       "headings": [
@@ -2421,14 +2394,19 @@ function learningFigure(model, id, cls='concept-diagram') {
           "int *const fixed",
           "No",
           "Yes, for a modifiable int"
+        ],
+        [
+          "const int *const",
+          "No",
+          "No"
         ]
       ]
     },
     "routes": [
       "pointers/4"
     ],
-    "note": "Dereferencing either pointer requires a live int object at that address. A read-only pointer to a modifiable int does not prevent changes through another writable pointer.",
-    "placement": "explanation",
+    "note": "Dereference these pointers only when they designate a live int. A pointer to const int can still point to a modifiable int. Another pointer can update that int when it permits writing.",
+    "placement": "after-example",
     "focus": true
   },
   "module-state": {
