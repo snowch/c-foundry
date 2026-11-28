@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1078832,
-  "sha256": "c019e69f1a9b975cd91309cd3ac80b2a2f7e453270182ffa8d871dcf40aaa356",
+  "bytes": 1078967,
+  "sha256": "e43b369a9b60df58c296ff89a9fec2935aad8b8baa432786664f2d2809979653",
   "files": [
     {
       "path": "LICENSE",
@@ -776,8 +776,8 @@
     },
     {
       "path": "native/chapters/graphs/README.md",
-      "bytes": 35459,
-      "sha256": "cb2ed0dd66eb0b321a66876e31dee8c143390d72eadf3a429a9b04d0a9f79562"
+      "bytes": 36003,
+      "sha256": "63c466709fd5a3c52ee59d2853ddedd3903d938ca1c74841d63e0619de5f9256"
     },
     {
       "path": "native/chapters/hardening-tinydb/README.md",
