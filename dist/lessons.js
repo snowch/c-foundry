@@ -207,29 +207,29 @@ window.LESSONS = [
     "title": "Merge two sorted runs",
     "time": "15 min",
     "tag": "Combine two runs",
-    "concept": "Consume the next smallest unread value and preserve every occurrence.",
-    "body": "Two sorted input arrays can be merged by keeping one index per input and one output index.",
-    "detail": "The input supplies two lengths from 0 through 8 followed by their sorted values. The caller provides a separate output array with enough space. Use the left value first on equality and copy the rest of whichever input is still unread.",
-    "task": "Complete merge in main.c. Run the supplied input and check the merged row. Choose Check output for duplicates, empty and unequal runs.",
-    "hint": "Guard both indexes before comparing their elements. After one run ends, copy the remaining values of the other run.",
-    "code": "#include <stdio.h>\n\nvoid merge(const int *a, int m, const int *b, int n, int *out) {\n    (void)a; (void)m; (void)b; (void)n; (void)out;\n    // TODO: merge the two sorted runs into out.\n}\n\nint main(void) {\n    int m, n, a[8], b[8], out[16] = {0};\n    if (scanf(\"%d %d\", &m, &n) != 2 || m < 0 || m > 8 || n < 0 || n > 8) return 1;\n    for (int i = 0; i < m; ++i)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int j = 0; j < n; ++j)\n        if (scanf(\"%d\", &b[j]) != 1) return 1;\n    merge(a, m, b, n, out);\n    printf(\"merged:\");\n    for (int k = 0; k < m + n; ++k) printf(\" %d\", out[k]);\n    puts(\"\");\n    return 0;\n}\n",
-    "solution": "#include <stdio.h>\n\nvoid merge(const int *a, int m, const int *b, int n, int *out) {\n    int i = 0, j = 0, k = 0;\n    while (i < m && j < n)\n        out[k++] = a[i] <= b[j] ? a[i++] : b[j++];\n    while (i < m) out[k++] = a[i++];\n    while (j < n) out[k++] = b[j++];\n}\n\nint main(void) {\n    int m, n, a[8], b[8], out[16] = {0};\n    if (scanf(\"%d %d\", &m, &n) != 2 || m < 0 || m > 8 || n < 0 || n > 8) return 1;\n    for (int i = 0; i < m; ++i)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int j = 0; j < n; ++j)\n        if (scanf(\"%d\", &b[j]) != 1) return 1;\n    merge(a, m, b, n, out);\n    printf(\"merged:\");\n    for (int k = 0; k < m + n; ++k) printf(\" %d\", out[k]);\n    puts(\"\");\n    return 0;\n}\n",
+    "concept": "Merge the next smallest unread record, preserving every record and the order of equal keys.",
+    "body": "Two sorted input arrays can be merged by keeping one index per input and one output index. The scaffold assigns each record its original position as an identity tag.",
+    "detail": "The input supplies two lengths from 0 through 8 followed by their sorted integer keys. The scaffold stores them in Item records with origin tags numbered across the left run and then the right run. The caller provides a separate output array. Compare only key members, choose the left record first on equality, and copy each complete Item.",
+    "task": "Complete merge in main.c. Run the supplied input. Each output shows key[origin]; the original position distinguishes records with equal keys. Choose Check output for stable duplicate order, empty and unequal runs.",
+    "hint": "Guard both indexes before comparing key members. On equality copy the left record first. Copy the complete Item and then the remaining run.",
+    "code": "#include <stdio.h>\n\ntypedef struct { int key, origin; } Item;\n\nvoid merge(const Item *a, int m, const Item *b, int n, Item *out) {\n    (void)a; (void)m; (void)b; (void)n; (void)out;\n    // TODO: merge the two sorted runs into out.\n}\n\nint main(void) {\n    int m, n;\n    Item a[8], b[8], out[16] = {{0, 0}};\n    if (scanf(\"%d %d\", &m, &n) != 2 || m < 0 || m > 8 || n < 0 || n > 8) return 1;\n    for (int i = 0; i < m; ++i) {\n        if (scanf(\"%d\", &a[i].key) != 1) return 1;\n        a[i].origin = i;\n    }\n    for (int j = 0; j < n; ++j) {\n        if (scanf(\"%d\", &b[j].key) != 1) return 1;\n        b[j].origin = m + j;\n    }\n    merge(a, m, b, n, out);\n    printf(\"merged:\");\n    for (int k = 0; k < m + n; ++k) printf(\" %d[%d]\", out[k].key, out[k].origin);\n    puts(\"\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\ntypedef struct { int key, origin; } Item;\n\nvoid merge(const Item *a, int m, const Item *b, int n, Item *out) {\n    int i = 0, j = 0, k = 0;\n    while (i < m && j < n)\n        out[k++] = a[i].key <= b[j].key ? a[i++] : b[j++];\n    while (i < m) out[k++] = a[i++];\n    while (j < n) out[k++] = b[j++];\n}\n\nint main(void) {\n    int m, n;\n    Item a[8], b[8], out[16] = {{0, 0}};\n    if (scanf(\"%d %d\", &m, &n) != 2 || m < 0 || m > 8 || n < 0 || n > 8) return 1;\n    for (int i = 0; i < m; ++i) {\n        if (scanf(\"%d\", &a[i].key) != 1) return 1;\n        a[i].origin = i;\n    }\n    for (int j = 0; j < n; ++j) {\n        if (scanf(\"%d\", &b[j].key) != 1) return 1;\n        b[j].origin = m + j;\n    }\n    merge(a, m, b, n, out);\n    printf(\"merged:\");\n    for (int k = 0; k < m + n; ++k) printf(\" %d[%d]\", out[k].key, out[k].origin);\n    puts(\"\");\n    return 0;\n}\n",
     "input": "2 3\n1 5\n1 3 4",
     "tests": [
       {
         "name": "Unequal lengths and duplicates",
         "input": "2 3 1 5 1 3 4",
-        "expected": "merged: 1 1 3 4 5"
+        "expected": "merged: 1[0] 1[2] 3[3] 4[4] 5[1]"
       },
       {
         "name": "Empty left run",
         "input": "0 3 -2 -2 4",
-        "expected": "merged: -2 -2 4"
+        "expected": "merged: -2[0] -2[1] 4[2]"
       },
       {
         "name": "Empty right run",
         "input": "1 0 7",
-        "expected": "merged: 7"
+        "expected": "merged: 7[0]"
       },
       {
         "name": "Both empty",
@@ -239,12 +239,12 @@ window.LESSONS = [
       {
         "name": "All equal",
         "input": "2 2 3 3 3 3",
-        "expected": "merged: 3 3 3 3"
+        "expected": "merged: 3[0] 3[1] 3[2] 3[3]"
       }
     ],
     "example": {
-      "code": "// Left run: 1, 5. Right run: 1, 3, 4.\n// Copy the left 1 on equality.",
-      "html": "<pre>Left: 1 5\nRight: 1 3 4\nOutput: 1 1 3 4 5</pre>",
+      "code": "// Left: 1[0], 5[1]. Right: 1[2], 3[3], 4[4].\n// Compare keys; copy the complete left record on equality.",
+      "html": "<pre>Left: 1[0] 5[1]\nRight: 1[2] 3[3] 4[4]\nOutput: 1[0] 1[2] 3[3] 4[4] 5[1]</pre>",
       "question": "When one run is exhausted, what should happen to the other run?",
       "choices": [
         "Discard it",

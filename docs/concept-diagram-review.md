@@ -574,7 +574,7 @@ The 17 practice pages already contain an example or an optional illustration. Ke
 | `heap` — Allocate & release | Retain allocation/release ownership steps; the reading figures cover lifetime and reallocation failure. |
 | `search` — Binary search | Retain the shrinking candidate range; it already shows discarded halves and comparisons. |
 | `sort` — Insertion sort | Retain the step-through insertion example; separate readings now picture partitioning and tagged stability. |
-| `merge-runs` — Merge two sorted runs | Show the original sorted runs and complete merged output, including duplicates. |
+| `merge-runs` — Merge two sorted runs | Show the original sorted runs and complete tagged output, including the order of equal keys. |
 | `partition-values` — Partition around the last value | Show one valid partition and test the pivot boundary and preserved values. |
 | `rows` — Your first database row | Retain the struct-to-row illustration and actual fields; this is the concrete representation task. |
 | `query` — Insert & query rows | Retain the insert/scan illustration and actual table output; no larger database architecture is needed. |

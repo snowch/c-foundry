@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1058672,
-  "sha256": "ea81c6392f5f8c4010cdfad952e1bd2967c57040585776581f34f9932d9d9247",
+  "bytes": 1058989,
+  "sha256": "b62c411d2bc470bec2d05eeab7d7186a1bdf22fff8b668cb2e730e13e9edd263",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 60971,
-      "sha256": "56a1b663553d8b7883a0bef171a7f80808c95d91ca3809f82a1bd2b1a680c65c"
+      "bytes": 61724,
+      "sha256": "813a7a79d030e5bafea200184a66f4e4eda5699940a386d80d4a806a990ee564"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 85996,
-      "sha256": "c4ea09a1362a245cd46758745594f5b446036b42739414e0912f6d33045ce0f2"
+      "bytes": 86009,
+      "sha256": "1f1014fd1f9c12f78da262328a71b977486bd714f42c18a9eb9551266aa1421a"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -2666,8 +2666,8 @@
     },
     {
       "path": "native/exercises/merge-runs.c",
-      "bytes": 627,
-      "sha256": "5737c8dc521553f902ca8d7560640f98903ca6c98249cf2c03ff0238f1547f6f"
+      "bytes": 788,
+      "sha256": "3ba28133624e1c123fd6e5680940d728a128a24dd01225bd3e046bcd0bb46b9c"
     },
     {
       "path": "native/exercises/numbers.c",
@@ -2711,8 +2711,8 @@
     },
     {
       "path": "native/exercises/tests.json",
-      "bytes": 10507,
-      "sha256": "750736b3f1049f4a3872a348ee7f7ec9387d6e493245365857ef3d66f22be0e6"
+      "bytes": 10546,
+      "sha256": "7dd66b4893bef3e5b4652982db93fa3122b51825daa16f44fe4a225d39f71aa8"
     },
     {
       "path": "native/exercises/textstats.c",
