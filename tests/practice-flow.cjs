@@ -97,6 +97,7 @@ function verifyChangedWorkshop(chapter, previousTopic, currentTopic) {
  reloaded.dom.window.close();
 }
 verifyChangedWorkshop('lists','5','3');
+verifyChangedWorkshop('queues','5','2');
 t.dom.window.close();
 const failed=setup({fail:'c-foundry:practice-done:'});failed.go('/lesson/hello');failed.$('#practice-complete').click();assert.match(failed.$('#practice-completion-note').textContent,/session only/);assert.throws(()=>failed.w.cFoundryApp.saveForRestart(),/completion/);failed.dom.window.close();
 const readingFailed=setup({fail:'c-foundry:lesson-done:'});readingFailed.$('[data-lesson-complete]').click();readingFailed.$('#preview-content .page-navigation a:last-child').click();assert.equal(readingFailed.w.location.hash,'#/lesson/hello');assert.match(readingFailed.$('#practice-reading-note').textContent,/session only/);readingFailed.dom.window.close();

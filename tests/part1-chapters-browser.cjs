@@ -211,6 +211,25 @@ int main(void) {
 }
 `;
 
+
+const queueWorkshopFixture = String.raw`int main(void) {
+  Queue q = {0};
+  int x = 99;
+  bool empty = pop(&q, &x);
+  printf("empty=%d kept=%d\n", empty, x == 99);
+  for (int i = 1; i <= 4; ++i) if (!push(&q, i)) return 1;
+  bool full = push(&q, 99);
+  printf("full=%d head=%zu count=%zu\n", full, q.head, q.count);
+  if (!pop(&q, &x) || x != 1 || !push(&q, 5)) return 1;
+  printf("head=%zu count=%zu slots=%d,%d,%d,%d\n", q.head, q.count, q.data[0], q.data[1], q.data[2], q.data[3]);
+  while (pop(&q, &x)) printf("%d%s", x, q.count ? " " : "\n");
+  x = 42;
+  empty = pop(&q, &x);
+  printf("empty=%d kept=%d head=%zu count=%zu\n", empty, x == 42, q.head, q.count);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -964,6 +983,53 @@ const chapters = {
       ]
     },
     tables: { 4: ['Append within capacity','Successful growth','Insertion, removal or reorder','Free or remove an owned node'] }
+  },
+  queues: {
+    practices: [],
+    queueWorkshop: true,
+    starters: ['popped=20 remaining=1', '2 3 4 5', 'empty_ok=0 output=99 final_push_ok=0 count=4\n0 1 2 3', 'balanced=1 crossed=0', 'ok=1 result=7'],
+    variants: {
+      1: [
+        { edits: [['|| !pop(&s, &out)', '|| !push(&s, 30) || !pop(&s, &out)']], output: 'popped=30 remaining=2' },
+        { edits: [['  if (!push(&s, 10)', '  bool empty = pop(&s, &out);\n  printf("empty=%d unchanged=%d\\n", empty, out == 0);\n  if (!push(&s, 10)'],
+          ['|| !pop(&s, &out)) return 1;', '|| !push(&s, 30)) return 1;\n  bool full = push(&s, 40);\n  printf("full=%d count=%zu\\n", full, s.count);\n  while (pop(&s, &out)) printf("%d%s", out, s.count ? " " : "\\n");'],
+          ['  printf("popped=%d remaining=%zu\\n", out, s.count);','']], output: 'empty=0 unchanged=1\nfull=0 count=3\n30 20 10' }
+      ],
+      2: [
+        { edits: [['push(&q, 5)', 'push(&q, 9)']], output: '2 3 4 9' },
+        { edits: [['  while (pop(&q, &x))', '  printf("head=%zu count=%zu slots=%d,%d,%d,%d\\n", q.head, q.count, q.data[0], q.data[1], q.data[2], q.data[3]);\n  while (pop(&q, &x))']], output: 'head=1 count=4 slots=5,2,3,4\n2 3 4 5' }
+      ],
+      3: [
+        { edits: [['i < 4', 'i < 3']], output: 'empty_ok=0 output=99 final_push_ok=1 count=4\n0 1 2 8' },
+        { edits: [['  return 0;', '  x = 42; bool ok = pop(&q, &x); printf("empty=%d output=%d\\n", ok, x);\n  return 0;']], output: 'empty_ok=0 output=99 final_push_ok=0 count=4\n0 1 2 3\nempty=0 output=42' }
+      ],
+      4: [
+        ...[['[()]',1],['',1],[']',0],['(',0],['{a[b]}',1],['{',1],['('.repeat(32)+')'.repeat(32),1],['('.repeat(33)+')'.repeat(33),0]]
+          .map(([value,valid]) => ({edits:[['balanced("([)]")','balanced("'+value+'")']],output:'balanced=1 crossed='+valid}))
+      ],
+      5: [
+        { edits: [['8 3 - 2 +','8 3 - 2 -']], output: 'ok=1 result=3' },
+        ...['8 +','2 3','8 3 *','','1'.repeat(33), '1\\t2 +'].map(expr => ({edits:[['8 3 - 2 +',expr]],output:'ok=0 output_unchanged=1'})),
+        { edits: [['  return 0;', '  int saved = 99; bool limit = apply(\'+\', INT_MAX, 1, &saved);\n  printf("add-rejected=%d kept=%d\\n", !limit, saved == 99);\n  limit = apply(\'-\', INT_MIN, 1, &saved);\n  printf("sub-rejected=%d kept=%d\\n", !limit, saved == 99);\n  limit = apply(\'+\', INT_MIN, -1, &saved);\n  printf("negative-add-rejected=%d kept=%d\\n", !limit, saved == 99);\n  limit = apply(\'-\', INT_MAX, -1, &saved);\n  printf("negative-sub-rejected=%d kept=%d\\n", !limit, saved == 99);\n  return 0;']], output:'ok=1 result=7\nadd-rejected=1 kept=1\nsub-rejected=1 kept=1\nnegative-add-rejected=1 kept=1\nnegative-sub-rejected=1 kept=1' }
+      ]
+    },
+    models: {
+      2: [
+        [26,['—, —, —, —','0','0',''],''],[13,['1, —, —, —','0','1','1'],''],
+        [13,['1, 2, —, —','0','2','1, 2'],''],[21,['—, 2, —, —','1','1','2'],''],
+        [13,['—, 2, 3, —','1','2','2, 3'],''],[13,['—, 2, 3, 4','1','3','2, 3, 4'],''],
+        [13,['5, 2, 3, 4','1','4','2, 3, 4, 5'],''],[32,['—, —, —, —','1','0',''],'2 3 4 5']
+      ],
+      4: [
+        [6,['','','0',''],''],[11,['(','(','1',''],''],[11,['[','( [','2',''],''],
+        [15,[')','(','1','open=['],''],[16,[')','(','1','false'],'']
+      ],
+      5: [
+        [25,['8','8',''],''],[25,['3','8, 3',''],''],[28,['-','8','right=3'],''],[29,['-','','left=8'],''],
+        [32,['-','5','8 − 3 = 5'],''],[25,['2','5, 2',''],''],[32,['+','7','5 + 2 = 7'],''],
+        [36,['','7','result=7'],''],[43,['','7','result=7'],'ok=1 result=7']
+      ]
+    }
   }
 };
 
@@ -1098,7 +1164,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1294,6 +1360,15 @@ async function verifyChapter(browser, url, chapter, cases) {
         'forward: 2 backward: 2 valid=1',
         'forward: backward: valid=1', 'detached=1'
       ].join('\n'));
+    }
+    if (cases.queueWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(source.slice(0, main) + queueWorkshopFixture);
+      await run('empty=0 kept=1\nfull=0 head=0 count=4\nhead=1 count=4 slots=5,2,3,4\n2 3 4 5\nempty=0 kept=1 head=1 count=0');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
