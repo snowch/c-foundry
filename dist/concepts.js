@@ -708,8 +708,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "trees-heaps/5",
-      "trees-heaps/6",
       "graphs/6"
     ],
     "note": "This is a priority-queue property, not the binary-search-tree ordering property."

@@ -279,6 +279,104 @@ const hashWorkshopFixture = String.raw`int main(void) {
 }
 `;
 
+
+const avlWorkshopFixture = String.raw`static int check(const Node *n, const Node *lower, const Node *upper, size_t *count, size_t depth) {
+  if (!n) return 0;
+  if (depth > 9 || (lower && n->key <= lower->key) || (upper && n->key >= upper->key)) return -1;
+  ++*count;
+  int left = check(n->left, lower, n, count, depth + 1);
+  int right = check(n->right, n, upper, count, depth + 1);
+  if (left < 0 || right < 0 || left - right > 1 || right - left > 1) return -1;
+  int computed = 1 + (left > right ? left : right);
+  return computed == n->height ? computed : -1;
+}
+static const Node *lookup_node(const Node *n, int key) {
+  while (n && n->key != key) n = key < n->key ? n->left : n->right;
+  return n;
+}
+static int check_insertions(void) {
+  Node nodes[] = {{9,0,0,1},{5,0,0,1},{10,0,0,1},{0,0,0,1},{6,0,0,1},{11,0,0,1},{-1,0,0,1},{1,0,0,1},{2,0,0,1}};
+  Node *root = NULL;
+  size_t count = 0;
+  int valid = 1;
+  for (size_t i = 0; i < 9; ++i) {
+    root = avl_insert(root,&nodes[i]);
+    count = 0;
+    if (check(root,NULL,NULL,&count,0) < 0 || count != i + 1) { valid = 0; break; }
+    for (size_t j = 0; j <= i; ++j)
+      if (lookup_node(root,nodes[j].key) != &nodes[j]) valid = 0;
+  }
+  Node duplicate={9,NULL,NULL,1};
+  root=avl_insert(root,&duplicate);
+  count=0;
+  int kept=check(root,NULL,NULL,&count,0)>=0 && count==9 && lookup_node(root,9)==&nodes[0];
+  printf("independent AVL fixture valid=%d count=%zu duplicate=%d\n",valid,count,kept);
+  return 0;
+}
+int original_main(void);
+int main(void) {
+  int result=original_main();
+  if (result) return result;
+  return check_insertions();
+}
+int original_main(void) {`;
+
+const heapWorkshopFixture = String.raw`static int valid_heap(const Heap *h) {
+  for (size_t i=1;i<h->n;++i) if (h->data[(i-1)/2] > h->data[i]) return 0;
+  return 1;
+}
+static int check_heap(void) {
+  Heap h={0};
+  int values[]={7,2,5,2,9,0,4,-1,8,3,6,6,10,11,-2,1};
+  int valid=1;
+  for(size_t i=0;i<16;++i) {
+    if(!heap_push(&h,values[i]))return 1;
+    valid &= valid_heap(&h);
+  }
+  Heap before=h;
+  int full=!heap_push(&h,99), unchanged=h.n==before.n;
+  for(size_t i=0;i<h.n;++i)unchanged &= h.data[i]==before.data[i];
+  int sorted[16], out; size_t n=0;
+  while(heap_pop(&h,&out)) {
+    if(n>=16)return 1;
+    sorted[n++]=out;valid &= valid_heap(&h);
+  }
+  printf("heap invariant=%d full=%d unchanged=%d sorted:",valid,full,unchanged);
+  for(size_t i=0;i<n;++i)printf(" %d",sorted[i]);
+  puts("");
+  out=99;bool empty=!heap_pop(&h,&out);
+  printf("empty=%d kept=%d\n",empty,out==99);
+  return 0;
+}
+int original_main(void);
+int main(void) {
+  int result=original_main();
+  if(result)return result;
+  return check_heap();
+}
+int original_main(void) {`;
+
+const schedulerWorkshopFixture = String.raw`int main(void) {
+  Scheduler h={0};
+  for (int i=0;i<16;++i) if(!submit(&h,i%3,100+i))return 1;
+  bool full=!submit(&h,0,999);
+  printf("full=%d count=%zu next=%zu\n",full,h.n,h.next_sequence);
+  Task t;
+  printf("order:");
+  while(take(&h,&t))printf(" %d",t.id);
+  puts("");
+  t=(Task){9,99,42};
+  bool empty=!take(&h,&t);
+  printf("empty=%d kept=%d\n",empty,t.priority==9&&t.id==99&&t.sequence==42);
+  h.next_sequence=SIZE_MAX-1;
+  bool last=submit(&h,1,7), rejected=!submit(&h,1,8);
+  printf("last=%d rejected=%d count=%zu saturated=%d\n",last,rejected,h.n,h.next_sequence==SIZE_MAX);
+  if(!take(&h,&t))return 1;
+  printf("last-key=%d sequence=%d\n",t.id,t.sequence==SIZE_MAX-1);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -1142,6 +1240,62 @@ const chapters = {
         [116,['12=red:3, 13=blue:1, 14=green:1','3','16'],'red=3 blue=1 green=1 absent=0 distinct=3']
       ]
     }
+  },
+  'trees-heaps': {
+    practices: [],
+    schedulerWorkshop: true,
+    starters: [
+      'inorder: 1 2 3\npreorder: 2 1 3\npostorder: 1 3 2',
+      'three=1 second_missing=1','chain_height=3 balanced_height=2\nvisits=3,2',
+      'root=2 height=2 order: 1 2 3\nleft_rotations=1 right_rotations=1',
+      '2 5 7','priority=1 sequence=1 id=102\npriority=1 sequence=2 id=103\npriority=2 sequence=0 id=101'
+    ],
+    variants: {
+      1: [
+        { edits: [['root = {2, &a, &b}', 'root = {7, &a, &b}']], output:'inorder: 1 7 3\npreorder: 7 1 3\npostorder: 1 3 7' },
+        { edits: [['  return 0;', '  printf("empty:"); inorder(NULL); puts("");\n  return 0;']], output:'inorder: 1 2 3\npreorder: 2 1 3\npostorder: 1 3 2\nempty:' }
+      ],
+      2: [
+        { edits: [['find(root, 7)', 'find(root, 2)']], output:'three=1 second_missing=0' },
+        { edits: [['  return 0;', '  printf("left=%d right=%d root=%d empty=%d\\n", find(root,1)==&nodes[1],find(root,3)==&nodes[2],find(root,2)==&nodes[0],find(NULL,2)==NULL);\n  Node duplicate={2,NULL,NULL}; root=insert(root,&duplicate);\n  printf("duplicate=%d\\n",find(root,2)==&nodes[0]);\n  return 0;']], output:'three=1 second_missing=1\nleft=1 right=1 root=1 empty=1\nduplicate=1' }
+      ],
+      3: [
+        { edits: [['visits(chain, 3), visits(balanced, 3)','visits(chain, 1), visits(balanced, 1)']], output:'chain_height=3 balanced_height=2\nvisits=1,2' },
+        { edits: [['balanced_nodes[] = {{2, NULL, NULL}, {1, NULL, NULL}, {3, NULL, NULL}}','balanced_nodes[] = {{3, NULL, NULL}, {2, NULL, NULL}, {1, NULL, NULL}}']], output:'chain_height=3 balanced_height=3\nvisits=3,1' }
+      ],
+      4: [
+        ...[[1,2,3,1,0],[3,2,1,0,1],[1,3,2,1,1]].map(([a,b,c,left,right])=>({
+          edits:[['{{3, NULL, NULL, 1}, {1, NULL, NULL, 1}, {2, NULL, NULL, 1}}', '{{'+a+', NULL, NULL, 1}, {'+b+', NULL, NULL, 1}, {'+c+', NULL, NULL, 1}}']],
+          output:'root=2 height=2 order: 1 2 3\nleft_rotations='+left+' right_rotations='+right
+        })),
+        { edits: [['int main(void) {', avlWorkshopFixture]], output:'root=2 height=2 order: 1 2 3\nleft_rotations=1 right_rotations=1\nindependent AVL fixture valid=1 count=9 duplicate=1' }
+      ],
+      5: [
+        { edits: [['heap_push(&h, 5)', 'heap_push(&h, 2)']], output:'2 2 7' },
+        { edits: [['int main(void) {', heapWorkshopFixture]], output:'2 5 7\nheap invariant=1 full=1 unchanged=1 sorted: -2 -1 0 1 2 2 3 4 5 6 6 7 8 9 10 11\nempty=1 kept=1' }
+      ],
+      6: [
+        { edits: [['  Task task;', '  if (!submit(&h, 1, 104)) return 1;\n  Task task;']], output:'priority=1 sequence=1 id=102\npriority=1 sequence=2 id=103\npriority=1 sequence=3 id=104\npriority=2 sequence=0 id=101' }
+      ]
+    },
+    models: {
+      1: [
+        [10,['2',''],'inorder:'],[10,['2 → 1',''],'inorder:'],[11,['2 → 1','1'],'inorder: 1'],
+        [11,['2','1, 2'],'inorder: 1 2'],[12,['2 → 3','1, 2'],'inorder: 1 2'],[11,['2 → 3','1, 2, 3'],'inorder: 1 2 3']
+      ],
+      4: [
+        [50,['3.left=1; 1.right=2','3:3; 1:2; 2:1','0,0'],''],[34,['1.right=NULL; 2.left=NULL','3:3; 1:2; 2:1','1,0'],''],
+        [35,['2.left=1; 1.right=NULL','3:3; 1:2; 2:1','1,0'],''],[53,['3.left=2; 2.left=1','3:3; 1:1; 2:2','1,0'],''],
+        [25,['3.left=NULL; 2.left=1','3:3; 1:1; 2:2','1,1'],''],[26,['2.left=1; 2.right=3','3:3; 1:1; 2:2','1,1'],''],
+        [72,['2.left=1; 2.right=3','3:1; 1:1; 2:2','1,1'],'root=2 height=2 order: 1 2 3\nleft_rotations=1 right_rotations=1']
+      ],
+      5: [
+        [41,['','0',''],''],[16,['7','1',''],''],[13,['7, 7 (temporary gap at 0)','2',''],''],
+        [16,['2, 7','2',''],''],[16,['2, 7, 5','3',''],''],[23,['2, 7 (temporary gap at 0)','2','2'],''],
+        [36,['5, 7','2','2'],''],[46,['5, 7','2','2'],'2'],[47,['','0','2, 5, 7'],'2 5 7']
+      ]
+    },
+    tables: { 6: ['101','102','103'] }
   }
 };
 
@@ -1276,7 +1430,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1499,6 +1653,18 @@ async function verifyChapter(browser, url, chapter, cases) {
         'copy-failure=1 unchanged=1 counts=1,1,0 length=2',
         'resize-failure=1 unchanged=1 cap=16 counts=1,1', 'destroyed=1',
         'full=1 update=1 red=2 green=1 distinct=2', 'overflow=1 kept=1'
+      ].join('\n'));
+    }
+    if (cases.schedulerWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(source.slice(0, main) + schedulerWorkshopFixture);
+      await run([
+        'full=1 count=16 next=16', 'order: 100 103 106 109 112 115 101 104 107 110 113 102 105 108 111 114',
+        'empty=1 kept=1','last=1 rejected=1 count=1 saturated=1','last-key=7 sequence=1'
       ].join('\n'));
     }
     for (const id of cases.practices) {

@@ -406,18 +406,18 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [18.4 Deletion and tombstones](https://snowch.github.io/c-foundry/#/chapter/hash-tables/4) | Replace with source steps | Track the deleted slot and surviving lookup. |
 | [18.5 Average versus worst-case complexity](https://snowch.github.io/c-foundry/#/chapter/hash-tables/5) | Keep text/output | The probe counts and collision assumptions are the relevant evidence; existing collision figures cover the spatial relationship. |
 | [18.6 A word-frequency index](https://snowch.github.io/c-foundry/#/chapter/hash-tables/6) | Keep text/output | The source steps follow actual occupied slots, repeated words, ownership and rehash. |
-| [19.1 Binary trees and traversals](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/1) | Keep text/output | The small traversal functions and printed visit order are directly traceable; ordered routing and shape receive separate figures in lessons 2–4. |
+| [19.1 Binary trees and traversals](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/1) | Keep text/output | Follow the actual inorder source steps and compare real preorder and postorder outputs. |
 | [19.2 Binary search trees](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/2) | Retain | For this tree, smaller keys go left and larger keys go right. |
 | [19.3 Why balancing matters](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/3) | Add | How many node levels must a root-to-leaf path cross? |
 | [19.4 Rotations and a balanced-tree implementation](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/4) | Add | How does inserting 2 rebalance the keys 3, 1, 2? |
-| [19.5 Binary heaps and priority queues](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/5) | Retain | Sibling positions do not imply a fully sorted sequence. |
-| [19.6 A task scheduler](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/6) | Retain | Sibling positions do not imply a fully sorted sequence. |
+| [19.5 Binary heaps and priority queues](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/5) | Source steps or table | Follow the actual heap operations and the scheduler’s priority/sequence rule. |
+| [19.6 A task scheduler](https://snowch.github.io/c-foundry/#/chapter/trees-heaps/6) | Source steps or table | Follow the actual heap operations and the scheduler’s priority/sequence rule. |
 | [20.1 Adjacency matrices and adjacency lists](https://snowch.github.io/c-foundry/#/chapter/graphs/1) | Retain | Traversal tracks visited vertices so shared destinations are handled deliberately. |
 | [20.2 Breadth-first and depth-first search](https://snowch.github.io/c-foundry/#/chapter/graphs/2) | Retain | Traversal tracks visited vertices so shared destinations are handled deliberately. |
 | [20.3 Connected components and cycle detection](https://snowch.github.io/c-foundry/#/chapter/graphs/3) | Keep text/output | The graph topology already appears in this chapter; the component/cycle result and visited checks are the new evidence. |
 | [20.4 Topological sorting](https://snowch.github.io/c-foundry/#/chapter/graphs/4) | Retain | Traversal tracks visited vertices so shared destinations are handled deliberately. |
 | [20.5 Dijkstra’s shortest-path algorithm](https://snowch.github.io/c-foundry/#/chapter/graphs/5) | Add | Why are the final distances to vertices 2 and 3 smaller than the first candidates? |
-| [20.6 Route finding with a priority queue](https://snowch.github.io/c-foundry/#/chapter/graphs/6) | Retain | Sibling positions do not imply a fully sorted sequence. |
+| [20.6 Route finding with a priority queue](https://snowch.github.io/c-foundry/#/chapter/graphs/6) | Source steps or table | Follow the actual heap operations and the scheduler’s priority/sequence rule. |
 
 ### Part 5: Build TinyDB
 
