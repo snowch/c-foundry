@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1040517,
-  "sha256": "8692c1e168cc22e05b69389e582368f1a07ce59ea1379a9acec31f9f8abc30ab",
+  "bytes": 1041281,
+  "sha256": "82ccd42580d43e450f16e5f338a815625f678e9f1709e04c4993d01fd0278bbc",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 50402,
-      "sha256": "ac7b3e7d2a37fcb261939e90dbfef977d4d2fd1867f938a631c7e17b81d10d13"
+      "bytes": 50587,
+      "sha256": "9acdb685336632bc31c4a9faf14402f6697ff57ae3133621dcc40c252d312ca3"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 85565,
-      "sha256": "e841ba53fcbd937dfdacb47407159a8354c272c8712f61dd7d1751d332e0e58c"
+      "bytes": 85528,
+      "sha256": "95d35d6289921bf8741b9b79a5f3b908afa01723c093250dc0f84ccace7c1614"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -741,8 +741,8 @@
     },
     {
       "path": "native/chapters/control-flow/README.md",
-      "bytes": 16643,
-      "sha256": "38656f291f98f741fb8ec1030cc4024db8c65a1a22ea159e82f9ccb4f70e55bd"
+      "bytes": 19631,
+      "sha256": "5d27908a11a2202678cd2f548a049667e0b1ea7b63b34bcd200fc0a8e16d239b"
     },
     {
       "path": "native/chapters/coordination/README.md",
@@ -931,8 +931,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 55131,
-      "sha256": "aa147ad7b882e5ed78320edf568090ed0aa6addbbd0cc3b8deb2ded8407a07b4"
+      "bytes": 55132,
+      "sha256": "e75b81ab533e05adad86c0b561a5404be40f4a69544da9ef00f10255348e207a"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -2541,8 +2541,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 41906,
-      "sha256": "543f80198eca1047d9fcf10f087c6e724fb955e83a7c7e7e83659a4e322fa129"
+      "bytes": 41907,
+      "sha256": "8d99863d92a674791d7c28649b7cc585401f4586959ab3e1f14ad831aaec9ba3"
     },
     {
       "path": "native/examples/threads-1/README.md",

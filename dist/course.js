@@ -122,7 +122,7 @@ window.COURSE = {
         },
         {
           "id": "3",
-          "title": "while, do, and for",
+          "title": "for and while loops",
           "status": "ready"
         },
         {

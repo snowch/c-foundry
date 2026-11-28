@@ -27,3 +27,7 @@ The browser suite checks phone, tablet, and desktop viewport sizes, light and da
 ## Chapter 2 · Values, types, and expressions
 
 The [Chapter 2 ledger](chapter-02.json) covers 326 items across the overview, five readings and numeric practice. It includes the declaration and conversion tables, every assignment-model step, and the original static diagram it replaces. The browser walkthrough checks stored values, the const diagnostic, signed quotient and remainder, cast timing, and unsigned wrap against a real C run. Shared routes and independent sign-off follow the scope above. [Chapter 2 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242749790)
+
+## Chapter 3 · Decisions and repetition
+
+The [Chapter 3 ledger](chapter-03.json) covers 368 items across the overview, five readings and repeated-guess practice. It records the branch and loop models, the short-circuit path table, and the single-guess input contract. The Chromium walkthrough checks each model state and runs boundary scores, both short-circuit paths, a bounded do–while variant, and empty, invalid and out-of-range input. [Chapter 3 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242749790)

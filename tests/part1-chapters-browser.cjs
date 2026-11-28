@@ -45,7 +45,50 @@ const chapters = {
       4: ['(double)7 / 2', '(double)(7 / 2)', '7 / 2'],
       5: ['0', '0']
     }
-  }
+  },
+  'control-flow': {
+    practices: ['guess'],
+    starters: ['pass\nstop', 'not evaluated or too small', '0\n1\n2\nremaining=0', '0\n1\n3\n4', 'correct'],
+    variants: {
+      1: [
+        { edits: [['score = 72', 'score = 49']], output: 'retry\nstop' },
+        { edits: [['score = 72', 'score = 49'], ['command = 2', 'command = 9']], output: 'retry\nunknown' },
+        { edits: [['score = 72', 'score = 50']], output: 'pass\nstop' },
+        { edits: [['score = 72', 'score = 51']], output: 'pass\nstop' }
+      ],
+      2: [
+        { edits: [['divisor = 0', 'divisor = 2']], output: 'large quotient' },
+        { edits: [['divisor = 0', 'divisor = 5']], output: 'not evaluated or too small' },
+        { edits: [['divisor != 0 &&', 'divisor == 0 ||']], output: 'large quotient' }
+      ],
+      3: [
+        { edits: [['while (remaining > 0) {\n        remaining--;\n    }', 'for (; remaining > 0; remaining--) { }']], output: '0\n1\n2\nremaining=0' },
+        { edits: [['remaining = 2', 'remaining = 0'],
+          ['while (remaining > 0) {\n        remaining--;\n    }', 'do { remaining--; } while (remaining > 0);']], output: '0\n1\n2\nremaining=-1' }
+      ],
+      4: [{ edits: [['i == 5', 'i == 4']], output: '0\n1\n3' }],
+      5: [
+        { input: '11', output: 'out of range' },
+        { input: 'abc', output: 'invalid input' },
+        { input: '', output: 'invalid input' },
+        { input: '5', output: 'try again' }
+      ]
+    },
+    models: {
+      1: [[5, [], ''], [6, [], 'pass'], [11, [], 'pass'], [13, [], 'pass\nstop']],
+      3: [
+        [5, ['0', ''], '0'],
+        [5, ['1', ''], '0\n1'],
+        [5, ['2', ''], '0\n1\n2'],
+        [4, ['3', ''], '0\n1\n2'],
+        [9, ['', '1'], '0\n1\n2'],
+        [9, ['', '0'], '0\n1\n2'],
+        [11, ['', '0'], '0\n1\n2\nremaining=0']
+      ]
+    },
+    tables: { 2: ['0', '2', '5'] },
+    afterPredictionFigures: { 2: 'short-circuit' }
+  },
 };
 
 function edited(source, edits = []) {
@@ -101,6 +144,12 @@ async function verifyChapter(browser, url, chapter, cases) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('dialog', dialog => dialog.accept());
     const editor = page.locator('#editor');
+    async function assertAfterPrediction(artifact) {
+      assert.ok(await artifact.evaluate(element => ['#course-prediction', '#inline-editor-host'].every(selector => {
+        const prior = document.querySelector(selector);
+        return prior && !!(prior.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+      })), 'The prediction and editor must precede the worked answer');
+    }
     const run = async (output, error) => {
       await page.locator('#run-button').click();
       await page.waitForFunction(() => !document.querySelector('#editor').readOnly);
@@ -122,15 +171,14 @@ async function verifyChapter(browser, url, chapter, cases) {
       const starter = await editor.inputValue();
       if (cases.tables?.[topic]) {
         const table = page.locator('.lesson-table');
-        assert.ok(await table.evaluate(element => ['#course-prediction', '#inline-editor-host'].every(selector => {
-          const prior = document.querySelector(selector);
-          return prior && !!(prior.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
-        })), 'The prediction and editor must precede the example table');
+        await assertAfterPrediction(table);
         assert.deepEqual(await table.locator('tbody th').allTextContents(), cases.tables[topic]);
         await page.setViewportSize({ width: 320, height: 900 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         await page.setViewportSize({ width: 390, height: 900 });
       }
+      const figure = cases.afterPredictionFigures?.[topic];
+      if (figure) await assertAfterPrediction(page.locator('[data-concept="' + figure + '"]'));
       if (cases.models?.[topic]) await verifyModel(page, chapter, topic, cases.models[topic], starter);
       await run(expected);
       assert.equal(await page.locator('[data-lesson-complete]').isChecked(), false);

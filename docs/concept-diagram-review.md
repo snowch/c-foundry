@@ -305,11 +305,11 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [2.3 Operators and precedence](https://snowch.github.io/c-foundry/#/chapter/values/3) | Keep text/output | Parentheses and evaluated expressions show precedence more precisely than another flow. |
 | [2.4 Conversions and casts](https://snowch.github.io/c-foundry/#/chapter/values/4) | Add a table | Compare the type at division with the double stored after conversion. |
 | [2.5 Integer ranges, signed overflow, and unsigned arithmetic](https://snowch.github.io/c-foundry/#/chapter/values/5) | Retain | Only the unsigned result is defined to wrap modulo its type’s range. |
-| [3.1 if, else, and switch](https://snowch.github.io/c-foundry/#/chapter/control-flow/1) | Keep text/output | The two short if/switch blocks and selected output expose each alternative without a separate branch chart. |
+| [3.1 if, else, and switch](https://snowch.github.io/c-foundry/#/chapter/control-flow/1) | Add a source model | Follow the if and switch separately using the original source and cumulative output. |
 | [3.2 Logical expressions and short-circuit evaluation](https://snowch.github.io/c-foundry/#/chapter/control-flow/2) | Retain | && evaluates its right operand only if its left operand is true. |
-| [3.3 while, do, and for](https://snowch.github.io/c-foundry/#/chapter/control-flow/3) | Keep text/output | Each small loop keeps its condition and update visible; the nonlocal loop paths get a trace in lesson 4. |
+| [3.3 for and while loops](https://snowch.github.io/c-foundry/#/chapter/control-flow/3) | Add a source model | Follow each loop’s updates and stopping condition before comparing a bounded do–while edit. |
 | [3.4 break and continue](https://snowch.github.io/c-foundry/#/chapter/control-flow/4) | Add | Which values reach printf in the supplied for loop? |
-| [3.5 Number guessing and input validation](https://snowch.github.io/c-foundry/#/chapter/control-flow/5) | Keep text/output | The input check and lower/higher feedback are the actual decision evidence; retain the interactive guessing task. |
+| [3.5 Number guessing and input validation](https://snowch.github.io/c-foundry/#/chapter/control-flow/5) | Keep text/output | The starter classifies a single guess. The separate practice adds repetition and higher/lower feedback. |
 | [4.1 Parameters, return values, and prototypes](https://snowch.github.io/c-foundry/#/chapter/functions/1) | Keep text/output | The prototype, call and return value are adjacent in the short program; retain their concrete syntax. |
 | [4.2 Passing arguments by value](https://snowch.github.io/c-foundry/#/chapter/functions/2) | Retain | Changing a copied integer does not change the caller’s integer. |
 | [4.3 Scope, lifetime, and storage duration](https://snowch.github.io/c-foundry/#/chapter/functions/3) | Retain | An ordinary automatic local object cannot be used after its lifetime ends. |
