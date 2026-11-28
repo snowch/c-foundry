@@ -1,10 +1,5 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 enum { QCAP = 4 };
 typedef struct {
@@ -33,8 +28,11 @@ int main(void) {
   bool empty = pop(&q, &x);
   for (int i = 0; i < 4; ++i)
     push(&q, i);
-  bool full = push(&q, 8);
-  printf("empty_ok=%d output=%d full_ok=%d count=%zu\n", empty, x, full,
+  bool final_push_ok = push(&q, 8);
+  printf("empty_ok=%d output=%d final_push_ok=%d count=%zu\n", empty, x, final_push_ok,
          q.count);
+  while (pop(&q, &x))
+    printf("%d%s", x, q.count ? " " : "");
+  puts("");
   return 0;
 }

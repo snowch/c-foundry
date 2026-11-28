@@ -423,7 +423,7 @@ window.PART_FOUR = {
     }
   },
   "queues": {
-    "intro": "Define bounded stack and queue operations before using them to parse or schedule work.",
+    "intro": "Learn last-in, first-out removal for stacks and first-in, first-out removal for queues. Build bounded operations, follow circular slots and reject operations while preserving state. Apply a stack to nested brackets and postfix arithmetic.",
     "outcomes": [
       "Maintain head, count, and capacity invariants in a ring.",
       "Reject overflow and underflow without changing state.",
@@ -431,12 +431,12 @@ window.PART_FOUR = {
     ],
     "topics": {
       "1": {
-        "intro": "A stack removes the most recently added value; a queue removes the oldest. The operation contract matters more than the container’s name.",
-        "explanation": "An array-backed stack keeps its next free position in count. Push checks capacity before writing; pop checks count before decrementing and reading. A linked implementation avoids a fixed array limit but introduces allocation failure and node ownership. Both can implement constant-time push/pop when their required node locations are known.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  int stack[3], out;\n  size_t count = 0;\n  stack[count++] = 10;\n  stack[count++] = 20;\n  out = stack[--count];\n  printf(\"popped=%d remaining=%zu\\n\", out, count);\n  return 0;\n}\n",
+        "intro": "A stack removes the newest value: last in, first out (LIFO). A queue removes the oldest value: first in, first out (FIFO). Storage choices do not change these removal rules.",
+        "explanation": "The array-backed Stack keeps its live count, which is also the next free index when space remains. push rejects a full stack before writing at count and incrementing. pop rejects an empty stack before decrementing and reading, preserving the caller’s output on rejection. Both use constant logical work with fixed capacity. A linked stack can push and pop at its head; a linked FIFO queue can maintain head and tail pointers. Those operations require allocation and ownership rules. The circular queue lesson implements FIFO with an array.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { CAP = 3 };\ntypedef struct { int data[CAP]; size_t count; } Stack;\n\nbool push(Stack *s, int value) {\n  if (s->count == CAP) return false;\n  s->data[s->count++] = value;\n  return true;\n}\n\nbool pop(Stack *s, int *out) {\n  if (!s->count) return false;\n  *out = s->data[--s->count];\n  return true;\n}\n\nint main(void) {\n  Stack s = {0};\n  int out = 0;\n  if (!push(&s, 10) || !push(&s, 20) || !pop(&s, &out)) return 1;\n  printf(\"popped=%d remaining=%zu\\n\", out, s.count);\n  return 0;\n}\n",
         "expected": "popped=20 remaining=1",
-        "walkthrough": "The small trusted fixture establishes both pushes before popping. A public interface must expose the capacity and empty checks rather than relying on the caller’s fixed sequence.",
-        "pitfall": "Pre-decrementing an empty size_t wraps before any array bound can be checked.",
+        "walkthrough": "The stack has three slots. The two pushes add 10 then 20. Pop reduces count from 2 to 1 and returns value 20. Only 10 remains in the logical stack.",
+        "pitfall": "Check count before decrementing an unsigned size_t or writing into a full array. Stale bytes in an unused slot are outside the logical sequence.",
         "question": "Which item leaves a stack first?",
         "choices": [
           "The most recently pushed item",
@@ -444,16 +444,18 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "LIFO is the defining removal order.",
-        "tryit": "In main.c, add stack[count++] = 30; just before out = stack[--count];. Run code and compare popped= and remaining=. Why does 30 leave first even though it arrived last?",
+        "tryit": "Add || !push(&s, 30) immediately before || !pop(&s, &out) in main’s status check. Predict and run; the third value fits because CAP is 3.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "If 30 is inserted after 20, which value will pop return?",
+        "extension": "Fill all three slots, then call push once more, saving its result. Drain the stack with a loop of pop calls and check the reverse insertion order. After it empties, set out to 99 and call pop once more. Check that both rejected operations report false and preserve the documented state."
       },
       "2": {
-        "intro": "A circular queue reuses freed slots without shifting every remaining element. Keep a count to distinguish empty from full.",
-        "explanation": "The next write is at (head+count)%capacity. Pop advances head modulo capacity. The invariant 0≤count≤capacity makes both operations bounded. This fixed small implementation cannot overflow the index addition; a general size_t ring must account for large-capacity arithmetic. Neither function provides thread synchronization.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { QCAP = 4 };\ntypedef struct {\n  int data[QCAP];\n  size_t head, count;\n} Queue;\nbool push(Queue *q, int x) {\n  if (q->count == QCAP)\n    return false;\n  q->data[(q->head + q->count) % QCAP] = x;\n  ++q->count;\n  return true;\n}\nbool pop(Queue *q, int *out) {\n  if (!q->count)\n    return false;\n  *out = q->data[q->head];\n  q->head = (q->head + 1) % QCAP;\n  --q->count;\n  return true;\n}\n\nint main(void) {\n  Queue q = {0};\n  int x;\n  push(&q, 1);\n  push(&q, 2);\n  pop(&q, &x);\n  push(&q, 3);\n  push(&q, 4);\n  push(&q, 5);\n  while (pop(&q, &x))\n    printf(\"%d \", x);\n  puts(\"\");\n  return 0;\n}\n",
+        "intro": "A circular queue treats the end of a fixed array as connected to its beginning. A later insertion can reuse slots freed by removal.",
+        "explanation": "head is the physical index of the oldest queued element when count is positive. If room remains, push writes at (head + count) % QCAP. For example, (1 + 3) % 4 is zero. pop rejects an empty queue before reading; otherwise it writes data[head] to a valid caller output, advances head modulo QCAP, and decreases count. The logical sequence uses data[(head + i) % QCAP] for 0 ≤ i < count. The invariant is head < QCAP and count ≤ QCAP; the four-slot arithmetic stays representable. These functions require valid queue state and no concurrent access without synchronization.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { QCAP = 4 };\ntypedef struct {\n  int data[QCAP];\n  size_t head, count;\n} Queue;\nbool push(Queue *q, int x) {\n  if (q->count == QCAP)\n    return false;\n  q->data[(q->head + q->count) % QCAP] = x;\n  ++q->count;\n  return true;\n}\nbool pop(Queue *q, int *out) {\n  if (!q->count)\n    return false;\n  *out = q->data[q->head];\n  q->head = (q->head + 1) % QCAP;\n  --q->count;\n  return true;\n}\n\nint main(void) {\n  Queue q = {0};\n  int x;\n  if (!push(&q, 1) || !push(&q, 2) || !pop(&q, &x) ||\n      !push(&q, 3) || !push(&q, 4) || !push(&q, 5)) return 1;\n  while (pop(&q, &x))\n    printf(\"%d%s\", x, q.count ? \" \" : \"\");\n  puts(\"\");\n  return 0;\n}\n",
         "expected": "2 3 4 5",
-        "walkthrough": "The slot freed by removing one is reused after the tail wraps. FIFO order is independent of the physical slot numbering.",
+        "walkthrough": "Push 1 and 2 at slots 0 and 1. Pop 1, leaving head=1 and count=1. Push 3 at slot 2, 4 at slot 3 and 5 at slot 0. The physical array is 5, 2, 3, 4, while the FIFO order from head is 2, 3, 4, 5. The program drains that order.",
         "pitfall": "A modulo expression does not by itself prevent writing when the queue is full.",
         "question": "In the circular queue with an explicit count field, what distinguishes full from empty?",
         "choices": [
@@ -461,17 +463,127 @@ window.PART_FOUR = {
           "The count field"
         ],
         "answer": 1,
-        "why": "Both states may have the same head and tail positions.",
-        "tryit": "In main.c, replace the final push value 5 with 9. Run code and read the logical order. Which slot changes its value, and why does wraparound leave the order of the other values intact?",
+        "why": "The computed insertion index equals head in both full and empty states. count distinguishes them.",
+        "tryit": "Change push(&q, 5) to push(&q, 9). Predict the overwritten physical slot and drained order, then run.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which physical slot will the final push reuse?",
+        "extension": "Before the draining loop, print head and count and all four data slots. At that point every slot contains a live value. Compare physical array order with FIFO order.",
+        "sourceTrace": {
+          "title": "Follow circular slots",
+          "scope": "The slot display marks removed and unused cells as —. The count describes the live FIFO sequence.",
+          "stateLabels": [
+            "Physical slots 0–3",
+            "Head",
+            "Count",
+            "FIFO order"
+          ],
+          "steps": [
+            {
+              "line": 26,
+              "what": "Begin empty.",
+              "why": "No physical slot belongs to the sequence.",
+              "values": [
+                "—, —, —, —",
+                "0",
+                "0",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Push 1.",
+              "why": "Slot 0 is the next insertion position.",
+              "values": [
+                "1, —, —, —",
+                "0",
+                "1",
+                "1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Push 2.",
+              "why": "The oldest element remains at head 0.",
+              "values": [
+                "1, 2, —, —",
+                "0",
+                "2",
+                "1, 2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 21,
+              "what": "Pop 1 and finish updating the queue.",
+              "why": "The head advances to 1 and slot 0 is no longer live.",
+              "values": [
+                "—, 2, —, —",
+                "1",
+                "1",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Push 3.",
+              "why": "(1 + 1) % 4 gives slot 2.",
+              "values": [
+                "—, 2, 3, —",
+                "1",
+                "2",
+                "2, 3"
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Push 4.",
+              "why": "Slot 3 is the last physical index.",
+              "values": [
+                "—, 2, 3, 4",
+                "1",
+                "3",
+                "2, 3, 4"
+              ],
+              "output": ""
+            },
+            {
+              "line": 13,
+              "what": "Push 5.",
+              "why": "(1 + 3) % 4 gives slot 0; count becomes four.",
+              "values": [
+                "5, 2, 3, 4",
+                "1",
+                "4",
+                "2, 3, 4, 5"
+              ],
+              "output": ""
+            },
+            {
+              "line": 32,
+              "what": "Finish printing drained values.",
+              "why": "All four successful pops preserve FIFO order.",
+              "values": [
+                "—, —, —, —",
+                "1",
+                "0",
+                ""
+              ],
+              "output": "2 3 4 5"
+            }
+          ]
+        }
       },
       "3": {
-        "intro": "A failed bounded operation should report failure and preserve the container’s state. Resizing is a separate policy.",
-        "explanation": "The queue rejects a fifth item before modifying count or data. An empty pop leaves its output unchanged in this API. To resize a ring, copy values in logical order into a new allocation and reset head to zero only after success. A bounded queue can instead apply backpressure, a policy developed in the concurrency chapters.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { QCAP = 4 };\ntypedef struct {\n  int data[QCAP];\n  size_t head, count;\n} Queue;\nbool push(Queue *q, int x) {\n  if (q->count == QCAP)\n    return false;\n  q->data[(q->head + q->count) % QCAP] = x;\n  ++q->count;\n  return true;\n}\nbool pop(Queue *q, int *out) {\n  if (!q->count)\n    return false;\n  *out = q->data[q->head];\n  q->head = (q->head + 1) % QCAP;\n  --q->count;\n  return true;\n}\n\nint main(void) {\n  Queue q = {0};\n  int x = 99;\n  bool empty = pop(&q, &x);\n  for (int i = 0; i < 4; ++i)\n    push(&q, i);\n  bool full = push(&q, 8);\n  printf(\"empty_ok=%d output=%d full_ok=%d count=%zu\\n\", empty, x, full,\n         q.count);\n  return 0;\n}\n",
-        "expected": "empty_ok=0 output=99 full_ok=0 count=4",
-        "walkthrough": "Both rejected operations preserve their documented state. A false result is not a stored Boolean queue element.",
+        "intro": "A bounded queue can reject a push at capacity and a pop when empty. These failures preserve the operation’s promised state.",
+        "explanation": "Capacity is four. An extra push returns false before writing or changing any queue field. An empty pop returns false before writing to the caller’s output. A growable ring is a separate design: allocate more storage, copy live values in FIFO order, then change the owner, capacity and head only after success. The example uses a fixed array. A concurrent service may reject or delay producers when full as a form of backpressure.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nenum { QCAP = 4 };\ntypedef struct {\n  int data[QCAP];\n  size_t head, count;\n} Queue;\nbool push(Queue *q, int x) {\n  if (q->count == QCAP)\n    return false;\n  q->data[(q->head + q->count) % QCAP] = x;\n  ++q->count;\n  return true;\n}\nbool pop(Queue *q, int *out) {\n  if (!q->count)\n    return false;\n  *out = q->data[q->head];\n  q->head = (q->head + 1) % QCAP;\n  --q->count;\n  return true;\n}\n\nint main(void) {\n  Queue q = {0};\n  int x = 99;\n  bool empty = pop(&q, &x);\n  for (int i = 0; i < 4; ++i)\n    push(&q, i);\n  bool final_push_ok = push(&q, 8);\n  printf(\"empty_ok=%d output=%d final_push_ok=%d count=%zu\\n\", empty, x, final_push_ok,\n         q.count);\n  while (pop(&q, &x))\n    printf(\"%d%s\", x, q.count ? \" \" : \"\");\n  puts(\"\");\n  return 0;\n}\n",
+        "expected": "empty_ok=0 output=99 final_push_ok=0 count=4\n0 1 2 3",
+        "walkthrough": "x starts at 99. The empty pop leaves x unchanged. Four pushes fill the queue with 0 through 3. The final push of 8 is rejected. The program then drains the queue, proving the retained values and their order for this fixture.",
         "pitfall": "Silently overwriting the oldest item changes a reliable work queue into a lossy buffer.",
         "question": "What should a rejected push do to count?",
         "choices": [
@@ -480,16 +592,18 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "The capacity invariant must remain true when the operation returns.",
-        "tryit": "In main.c, change the fill loop from i < 4 to i < 3, leaving push(&q, 8) unchanged. Run code. Which of empty_ok=, output=, full_ok=, and count= changes when the final push has room?",
+        "tryit": "Change i < 4 to i < 3 in the fill loop. Predict all status fields and drained values, then run. Explain why the final push now succeeds.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which values will remain if the fifth push is rejected?",
+        "extension": "After draining, set x to 42 and print the empty-pop result and x in separate statements. Verify the output value remains unchanged."
       },
       "4": {
         "intro": "Bracket matching uses a stack because the most recent unmatched opening bracket must close first.",
-        "explanation": "Push opening brackets and compare each closing bracket with the top. Reject an unmatched close, the wrong bracket type, or leftover opens at the end. The fixed 32-entry stack rejects excess nesting rather than overflowing. This recognizer handles only bracket characters, not a complete C lexer with comments and string literals.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nbool balanced(const char *s) {\n  char stack[32];\n  size_t n = 0;\n  for (; *s; ++s) {\n    if (*s == '(' || *s == '[') {\n      if (n == sizeof stack)\n        return false;\n      stack[n++] = *s;\n    } else if (*s == ')' || *s == ']') {\n      if (!n)\n        return false;\n      char open = stack[--n];\n      if ((*s == ')' && open != '(') || (*s == ']' && open != '['))\n        return false;\n    }\n  }\n  return n == 0;\n}\n\nint main(void) {\n  printf(\"balanced=%d crossed=%d\\n\", balanced(\"([])\"), balanced(\"([)]\"));\n  return 0;\n}\n",
+        "explanation": "Push ( or [ when encountered in a valid terminated string. On ) or ], ensure the stack is nonempty before removing its most recent opener, then check the matching type. Reject unmatched closes, crossed types or leftover openers. Capacity is 32 simultaneously unmatched openers. Reject another opener when full. All other characters, including braces, are ignored; no C string or comment handling is performed.",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nbool balanced(const char *s) {\n  char stack[32];\n  size_t n = 0;\n  for (; *s; ++s) {\n    if (*s == '(' || *s == '[') {\n      if (n == sizeof stack)\n        return false;\n      stack[n++] = *s;\n    } else if (*s == ')' || *s == ']') {\n      if (!n)\n        return false;\n      char open = stack[--n];\n      if ((*s == ')' && open != '(') || (*s == ']' && open != '['))\n        return false;\n    }\n  }\n  return n == 0;\n}\n\nint main(void) {\n  printf(\"balanced=%d crossed=%d\\n\", balanced(\"([])\"), balanced(\"([)]\"));\n  return 0;\n}\n",
         "expected": "balanced=1 crossed=0",
-        "walkthrough": "The crossed example has matching counts but violates nesting order, which the top-of-stack comparison detects.",
+        "walkthrough": "For ([]), push ( then [, pop [ on ], and pop ( on ). The stack is empty at the end. For ([)], push ( and [, then the first ) fails because the top of the stack is [. Equal totals of each bracket type are insufficient.",
         "pitfall": "Counting opens and closes without their order cannot validate nesting.",
         "question": "Why does ([)] fail?",
         "choices": [
@@ -498,17 +612,91 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "The top is [ when ) arrives.",
-        "tryit": "In main.c, replace ([)] in the second balanced call with [()] and run. Compare crossed= with the starter. Which closing bracket matches the most recent unmatched opener in the new case?",
+        "tryit": "Replace the second argument string ([)] with [()]. Predict the stack after each byte and run. Rename crossed= to second= because the second example is now balanced.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "In ([)], which opening bracket is waiting when ) arrives?",
+        "extension": "Try the empty string, a lone ], a lone (, and two strings containing 32 or 33 nested pairs. The former nested sequence fits and the latter is rejected. Compare strings containing letters or braces to confirm which characters the function ignores.",
+        "sourceTrace": {
+          "title": "Follow the first mismatched close",
+          "scope": "The model follows the second original input ([)]. The stack reads bottom to top.",
+          "stateLabels": [
+            "Byte",
+            "Stack before next byte",
+            "Count",
+            "Status"
+          ],
+          "steps": [
+            {
+              "line": 6,
+              "what": "Start empty.",
+              "why": "No opener has been scanned.",
+              "values": [
+                "",
+                "",
+                "0",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 11,
+              "what": "Read ( and push it.",
+              "why": "One opener is waiting.",
+              "values": [
+                "(",
+                "(",
+                "1",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 11,
+              "what": "Read [ and push it.",
+              "why": "The newer opener is now on top.",
+              "values": [
+                "[",
+                "( [",
+                "2",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 15,
+              "what": "Read ) and pop [.",
+              "why": "The popped opener must match the current close.",
+              "values": [
+                ")",
+                "(",
+                "1",
+                "open=["
+              ],
+              "output": ""
+            },
+            {
+              "line": 16,
+              "what": "Reject the mismatched type.",
+              "why": "A closing parenthesis requires a matching opening parenthesis.",
+              "values": [
+                ")",
+                "(",
+                "1",
+                "false"
+              ],
+              "output": ""
+            }
+          ]
+        }
       },
       "5": {
-        "intro": "Postfix expression evaluation consumes operands before an operator. A stack preserves the required evaluation order.",
-        "explanation": "For a binary operator, pop the right operand and then the left. The example intentionally recognizes only single decimal digits and + or −, ignoring spaces. It rejects unknown characters, insufficient operands, excess stack depth, and extra final operands. It also checks signed arithmetic before each addition or subtraction; a bounded stack alone would not bound a long expression’s accumulated value.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nbool evaluate(const char *s, int *out) {\n  int stack[32];\n  size_t n = 0;\n  for (; *s; ++s) {\n    if (*s == ' ')\n      continue;\n    if (*s >= '0' && *s <= '9') {\n      if (n == 32)\n        return false;\n      stack[n++] = *s - '0';\n    } else {\n      if (n < 2 || (*s != '+' && *s != '-'))\n        return false;\n      int right = stack[--n], left = stack[--n];\n      if (*s == '+') {\n        if ((right > 0 && left > INT_MAX - right) ||\n            (right < 0 && left < INT_MIN - right)) return false;\n        stack[n++] = left + right;\n      } else {\n        if ((right > 0 && left < INT_MIN + right) ||\n            (right < 0 && left > INT_MAX + right)) return false;\n        stack[n++] = left - right;\n      }\n    }\n  }\n  if (n != 1)\n    return false;\n  *out = stack[0];\n  return true;\n}\n\nint main(void) {\n  int value;\n  bool ok = evaluate(\"8 3 - 2 +\", &value);\n  printf(\"ok=%d result=%d\\n\", ok, value);\n  return 0;\n}\n",
+        "intro": "Postfix notation places an operator after its operands: 8 3 - means eight minus three. A stack remembers values until their operator arrives.",
+        "explanation": "Scan a terminated string. Ignore literal spaces; each digit is a separate operand, so 12 represents 1 and 2, not twelve. For an operator, check that at least two operands are present, pop right first and left second, and call apply. The helper accepts + and - and checks signed arithmetic bounds before computing a result. A bounded stack can still encounter unrepresentable arithmetic. A successful expression ends with exactly one value, and only then writes to a valid output pointer. Rejected expressions preserve the output. The integer-range lessons explain the guard formulas in more detail.",
+        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stdio.h>\n\nbool apply(char op, int left, int right, int *out) {\n  if (op == '+') {\n    if ((right > 0 && left > INT_MAX - right) ||\n        (right < 0 && left < INT_MIN - right)) return false;\n    *out = left + right;\n  } else if (op == '-') {\n    if ((right > 0 && left < INT_MIN + right) ||\n        (right < 0 && left > INT_MAX + right)) return false;\n    *out = left - right;\n  } else return false;\n  return true;\n}\n\nbool evaluate(const char *s, int *out) {\n  int stack[32];\n  size_t n = 0;\n  for (; *s; ++s) {\n    if (*s == ' ') continue;\n    if (*s >= '0' && *s <= '9') {\n      if (n == 32) return false;\n      stack[n++] = *s - '0';\n    } else {\n      if (n < 2) return false;\n      int right = stack[--n];\n      int left = stack[--n];\n      int result;\n      if (!apply(*s, left, right, &result)) return false;\n      stack[n++] = result;\n    }\n  }\n  if (n != 1) return false;\n  *out = stack[0];\n  return true;\n}\n\nint main(void) {\n  int value = 99;\n  bool ok = evaluate(\"8 3 - 2 +\", &value);\n  if (ok) printf(\"ok=1 result=%d\\n\", value);\n  else printf(\"ok=0 output_unchanged=%d\\n\", value == 99);\n  return 0;\n}\n",
         "expected": "ok=1 result=7",
-        "walkthrough": "The subtraction computes 8−3, followed by adding two. Reversing the two popped operands would change the subtraction.",
-        "pitfall": "A parser for one-digit postfix tokens is not an infix or full numeric-expression parser.",
+        "walkthrough": "For 8 3 - 2 +, push 8 and 3. Pop right=3 and left=8, then push 5. Push 2, pop right=2 and left=5, then push 7. Exactly one value remains, so evaluate writes 7 and main prints the successful result.",
+        "pitfall": "This bounded recognizer accepts only single decimal digits, the explicit operators and literal spaces. Missing operands, excess operands, oversized intermediate results and unsupported bytes all cause rejection.",
         "question": "When evaluate applies a binary operator to postfix operands, which operand does it pop first?",
         "choices": [
           "The right operand",
@@ -516,21 +704,135 @@ window.PART_FOUR = {
         ],
         "answer": 0,
         "why": "The left operand was pushed earlier and lies below the right.",
-        "tryit": "In main.c, change the expression 8 3 - 2 + to 8 3 - 2 -. Run code. Which two values feed the last subtraction, and how does their order determine result=?",
+        "tryit": "Change the final + in the expression to -. Predict the stack at each operator and run. The final subtraction uses 5 as its left operand.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What number remains after the second operator if it is subtraction?",
+        "extension": "Try \"8 +\", \"2 3\", \"8 3 *\", the empty string and a string of 33 digits. Check that each rejects without changing value. The sentinel 99 is compared only to demonstrate output preservation; successful values are printed separately.",
+        "sourceTrace": {
+          "title": "Follow the postfix stack",
+          "scope": "The model follows the original expression. Operands and accumulated values are shown bottom to top.",
+          "stateLabels": [
+            "Token",
+            "Live stack",
+            "Operation"
+          ],
+          "steps": [
+            {
+              "line": 25,
+              "what": "Push 8.",
+              "why": "The first digit supplies a value.",
+              "values": [
+                "8",
+                "8",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 25,
+              "what": "Push 3.",
+              "why": "The values await an operator.",
+              "values": [
+                "3",
+                "8, 3",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 28,
+              "what": "Pop right=3.",
+              "why": "Subtraction must preserve operand order.",
+              "values": [
+                "-",
+                "8",
+                "right=3"
+              ],
+              "output": ""
+            },
+            {
+              "line": 29,
+              "what": "Pop left=8.",
+              "why": "The second pop supplies the left operand.",
+              "values": [
+                "-",
+                "",
+                "left=8"
+              ],
+              "output": ""
+            },
+            {
+              "line": 32,
+              "what": "Push 8 − 3 = 5.",
+              "why": "apply accepted the arithmetic.",
+              "values": [
+                "-",
+                "5",
+                "8 − 3 = 5"
+              ],
+              "output": ""
+            },
+            {
+              "line": 25,
+              "what": "Push 2.",
+              "why": "Two operands await the next operator.",
+              "values": [
+                "2",
+                "5, 2",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 32,
+              "what": "Pop right=2 and left=5, then push 7.",
+              "why": "The addition fits the integer range.",
+              "values": [
+                "+",
+                "7",
+                "5 + 2 = 7"
+              ],
+              "output": ""
+            },
+            {
+              "line": 36,
+              "what": "Write the single surviving result.",
+              "why": "The expression is valid.",
+              "values": [
+                "",
+                "7",
+                "result=7"
+              ],
+              "output": ""
+            },
+            {
+              "line": 43,
+              "what": "Print 7.",
+              "why": "Only a successful result is printed.",
+              "values": [
+                "",
+                "7",
+                "result=7"
+              ],
+              "output": "ok=1 result=7"
+            }
+          ]
+        }
       }
     },
     "practicePlan": {
-      "goal": "Build a circular queue and use a stack to evaluate expressions.",
+      "goal": "Verify a circular queue and a postfix evaluator.",
       "tasks": [
-        "Extend tokenization to multi-digit integers and add checked arithmetic and division-by-zero handling.",
-        "Test an empty pop, a full push, wrapped indices, missing operands, an unknown operator, and overflowing arithmetic."
+        "Use the supplied circular queue editor. Check each successful and rejected operation. Fill, reject one extra value, drain in FIFO order, then repeat after a pop and wraparound.",
+        "In the separate expression-evaluation lesson, use its checked evaluate and apply functions. Test invalid strings and a rejected arithmetic operation. Save a sentinel in the output and verify rejection preserves it.",
+        "For a successful expression, compare the result with a hand calculation. For a queue, compare the entire drained sequence and check head and count at each operation."
       ],
       "checks": [
-        "Check FIFO order for the ring and right-before-left popping for postfix subtraction; rejected operations must preserve state."
+        "Both full and empty rejections preserve documented state and output. Wrapped physical slots still drain in insertion order.",
+        "The expression 8 3 - 2 + evaluates to 7. Changing + to - yields 3. Rejected expressions preserve the caller’s sentinel."
       ],
-      "example": "queues-5"
+      "example": "queues-2"
     }
   },
   "hash-tables": {

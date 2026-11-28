@@ -641,7 +641,7 @@
   ],
   "queues-1": [
     {
-      "name": "Array-backed and linked implementations",
+      "name": "Array-backed stack operations",
       "input": "",
       "expected": "popped=20 remaining=1"
     }
@@ -655,9 +655,9 @@
   ],
   "queues-3": [
     {
-      "name": "Overflow, underflow, and resizing",
+      "name": "Bounded queue rejection",
       "input": "",
-      "expected": "empty_ok=0 output=99 full_ok=0 count=4"
+      "expected": "empty_ok=0 output=99 final_push_ok=0 count=4\n0 1 2 3"
     }
   ],
   "queues-4": [

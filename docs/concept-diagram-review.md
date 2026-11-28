@@ -130,7 +130,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 **Prose and limits:** Coin values are positive and reusable in this example. The numbers on the arrows’ endpoints count coins, not time or currency units.
 
-### 17.1 Array-backed and linked implementations — `queues/1`
+### 17.1 Array-backed stack operations — `queues/1`
 
 > An array-backed stack keeps its next free position in count. Push checks capacity before writing; pop checks count before decrementing and reading. A linked implementation avoids a fixed array limit but introduces allocation failure and node ownership. Both can implement constant-time push/pop when their required node locations are known.
 
@@ -395,11 +395,11 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [16.3 Insertion, removal, and traversal](https://snowch.github.io/c-foundry/#/chapter/lists/3) | Replace with source steps | Follow the four link assignments or the incoming pointer used for removal. |
 | [16.4 Ownership and iterator invalidation](https://snowch.github.io/c-foundry/#/chapter/lists/4) | Replace with a table | Compare saved-reference validity after edits and allocation changes. |
 | [16.5 Locality, memory overhead, and operation costs](https://snowch.github.io/c-foundry/#/chapter/lists/5) | Keep text/output | The storage/cost discussion explicitly separates operation counts from hardware timing; a locality cartoon would not measure a cache effect. |
-| [17.1 Array-backed and linked implementations](https://snowch.github.io/c-foundry/#/chapter/queues/1) | Revise | After adding 10 then 20, which item leaves first? |
-| [17.2 Circular buffers](https://snowch.github.io/c-foundry/#/chapter/queues/2) | Retain | With capacity 4, the next position after index 3 is index 0. |
-| [17.3 Overflow, underflow, and resizing](https://snowch.github.io/c-foundry/#/chapter/queues/3) | Keep text/output | The Boolean rejection and count values expose overflow/underflow directly; the ring positions are already pictured in lesson 2. |
-| [17.4 Bracket matching](https://snowch.github.io/c-foundry/#/chapter/queues/4) | Keep text/output | The input brackets and exact mismatch result are sufficient for the short case; the multi-step stack trace is reserved for postfix evaluation. |
-| [17.5 Expression evaluation](https://snowch.github.io/c-foundry/#/chapter/queues/5) | Add | Why does the minus token compute 8 − 3 rather than 3 − 8? |
+| [17.1 Array-backed stack operations](https://snowch.github.io/c-foundry/#/chapter/queues/1) | Revise | After adding 10 then 20, which item leaves first? |
+| [17.2 Circular buffers](https://snowch.github.io/c-foundry/#/chapter/queues/2) | Replace with source steps | Follow the actual occupied slots, head, count and logical order. |
+| [17.3 Bounded queue rejection](https://snowch.github.io/c-foundry/#/chapter/queues/3) | Keep text/output | The Boolean rejection and count values expose overflow/underflow directly; the ring positions are already pictured in lesson 2. |
+| [17.4 Bracket matching](https://snowch.github.io/c-foundry/#/chapter/queues/4) | Add source steps | Follow the first mismatch and the two unmatched openers. |
+| [17.5 Expression evaluation](https://snowch.github.io/c-foundry/#/chapter/queues/5) | Replace with source steps | Why does the minus token compute 8 − 3 rather than 3 − 8? |
 | [18.1 Hash functions for integers and strings](https://snowch.github.io/c-foundry/#/chapter/hash-tables/1) | Keep text/output | The code computes an actual hash value; a decorative bucket picture would not explain that arithmetic. |
 | [18.2 Separate chaining and open addressing](https://snowch.github.io/c-foundry/#/chapter/hash-tables/2) | Retain | A collision policy decides where the second key goes. |
 | [18.3 Collisions, load factor, and resizing](https://snowch.github.io/c-foundry/#/chapter/hash-tables/3) | Retain | A collision policy decides where the second key goes. |

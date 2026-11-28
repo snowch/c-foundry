@@ -745,13 +745,13 @@ window.COURSE = {
     },
     {
       "id": "queues",
-      "title": "Stacks, queues, and deques",
+      "title": "Stacks and queues",
       "part": 3,
       "number": 17,
       "topics": [
         {
           "id": "1",
-          "title": "Array-backed and linked implementations",
+          "title": "Array-backed stack operations",
           "status": "ready"
         },
         {
@@ -761,7 +761,7 @@ window.COURSE = {
         },
         {
           "id": "3",
-          "title": "Overflow, underflow, and resizing",
+          "title": "Bounded queue rejection",
           "status": "ready"
         },
         {

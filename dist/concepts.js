@@ -1701,44 +1701,6 @@ function learningFigure(model, id, cls='concept-diagram') {
     "placement": "after-example",
     "focus": true
   },
-  "ring-buffer": {
-    "title": "Logical queue order can wrap across array index zero",
-    "caption": "With capacity 4, the next position after index 3 is index 0.",
-    "description": "A four-slot ring buffer has head index 3, count 3, and next insertion index 2. Item A at index 3 is removed first, then B at index 0, then C at index 1. Slot 2 is the free position for the next accepted enqueue. The index update is modulo the capacity.",
-    "kind": "cells",
-    "data": {
-      "cells": [
-        {
-          "label": "[0]",
-          "value": "B",
-          "detail": "remove second",
-          "state": "normal"
-        },
-        {
-          "label": "[1]",
-          "value": "C",
-          "detail": "remove third",
-          "state": "normal"
-        },
-        {
-          "label": "[2]",
-          "value": "free",
-          "detail": "next enqueue",
-          "state": "boundary"
-        },
-        {
-          "label": "[3]",
-          "value": "A",
-          "detail": "remove first",
-          "state": "active"
-        }
-      ]
-    },
-    "routes": [
-      "queues/2"
-    ],
-    "note": "Logical order is 3 → 0 → 1. Here tail means the next insertion index; other APIs may choose different terminology."
-  },
   "file-header": {
     "title": "A header tells a decoder how to read the following bytes",
     "caption": "The course format uses an explicit eight-byte header before the rows.",
@@ -2581,57 +2543,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       "graphs/5"
     ],
     "note": "Weights are nonnegative costs, not measured time. A zero matrix entry means no edge in this fixture; these are selected relaxation steps, not every loop iteration.",
-    "placement": "after-example",
-    "focus": true
-  },
-  "postfix-stack": {
-    "title": "An operator takes the right operand first",
-    "caption": "Why does the minus token compute 8 − 3 rather than 3 − 8?",
-    "description": "Read tokens 8, 3, minus, 2, plus from left to right. Push 8, then 3. For minus, pop right operand 3, then left operand 8, and push 8 minus 3 equal to 5. Push 2. For plus, pop right 2 then left 5, and push 7. One value remains, so the evaluation succeeds with result 7.",
-    "kind": "stack-trace",
-    "data": [
-      {
-        "token": "8",
-        "action": "Push 8",
-        "stack": [
-          8
-        ]
-      },
-      {
-        "token": "3",
-        "action": "Push 3",
-        "stack": [
-          8,
-          3
-        ]
-      },
-      {
-        "token": "−",
-        "action": "Pop right=3, then left=8; compute 8−3",
-        "stack": [
-          5
-        ]
-      },
-      {
-        "token": "2",
-        "action": "Push 2",
-        "stack": [
-          5,
-          2
-        ]
-      },
-      {
-        "token": "+",
-        "action": "Pop right=2, then left=5; compute 5+2",
-        "stack": [
-          7
-        ]
-      }
-    ],
-    "routes": [
-      "queues/5"
-    ],
-    "note": "Only occupied stack entries are drawn, bottom to top from left to right. The rightmost value is the top. The starter checks arithmetic, capacity and the final one-value result.",
     "placement": "after-example",
     "focus": true
   },
