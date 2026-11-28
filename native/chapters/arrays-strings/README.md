@@ -274,7 +274,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 String functions have different contracts. Compare two terminated strings, write into a bounded destination, or convert numeric text. Read the result of each call before using it.
 
-`strcmp` compares terminated strings by their unsigned byte values. It returns zero for equal contents, a negative value if the first differs with a smaller byte, and a positive value if it differs with a larger byte. The example uses `snprintf` to write into copy and checks its result before reading the buffer. The numeric half is an advanced library example. Follow its checks now, then revisit the pointer notation in Part 2.
+`strcmp` compares terminated strings by their unsigned byte values. It returns zero for equal contents, a negative value if the first differs with a smaller byte, and a positive value if it differs with a larger byte. The example uses `snprintf` to write into copy and checks its result before reading the buffer. The next call uses `strtol` to convert text to a long. Follow its checks now, then revisit the pointer notation in Part 2.
 
 ### main.c
 
@@ -357,13 +357,12 @@ They have equal contents. strcmp compares the bytes in the strings. The two arra
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: arrays (included in the explanation above) — Check array bounds, element types, and array-to-pointer conversion.
+- [Read strtol(3)](../../manuals/strtol.3.txt) (included) — Check endptr, accepted syntax, range errors, and full-input validation.
 - [Read strcmp(3)](../../manuals/strcmp.3.txt) (included) — Check the meaning of negative, zero, and positive results.
-- [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
 
 **Optional further reading (internet required):**
 
 - [C reference: arrays](https://en.cppreference.com/w/c/language/array.html)
-- [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
 
 Native source: `native/examples/arrays-strings-4.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
