@@ -42,4 +42,4 @@ The [Chapter 5 ledger](chapter-05.json) covers 620 items across the overview, fi
 
 ## Chapter 6 · Pointers and memory
 
-The [Chapter 6 ledger](chapter-06.json) covers 393 items across the overview, five readings and swap practice. It records the pointer and target states, the one-past endpoint, and write-through and redirection restrictions. The browser walkthrough checks both const diagnostics, the target arrow’s removal on NULL, and the same-object grading case. [Chapter 6 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243015184)
+The [Chapter 6 ledger](chapter-06.json) covers 395 items across the overview, five readings and swap practice. It records the pointer and target states, the one-past endpoint, and write-through and redirection restrictions. The browser walkthrough checks both const diagnostics, the target arrow’s removal on NULL, and the same-object grading case. [Chapter 6 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243015184)

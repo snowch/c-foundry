@@ -2376,7 +2376,7 @@ function learningFigure(model, id, cls='concept-diagram') {
   "pointer-const": {
     "title": "Const can restrict two different objects",
     "caption": "May the pointer move, and may it change its target?",
-    "description": "For const int *read, read may be assigned another valid address, but the integer cannot be changed through read. For int *const fixed, fixed cannot be redirected after initialization, but it may change the modifiable integer it points to. These are restrictions on operations through each declared pointer, not ownership or synchronization guarantees.",
+    "description": "For const int *read, read may be assigned another valid address while writes through read are restricted. For int *const fixed, fixed keeps its initial address and can write to a modifiable integer. const int *const restricts both redirection and writes through the pointer. Ownership and synchronization require separate rules.",
     "kind": "comparison",
     "data": {
       "headings": [
@@ -2405,7 +2405,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "pointers/4"
     ],
-    "note": "Dereferencing either pointer requires a live int object at that address. A read-only pointer to a modifiable int does not prevent changes through another writable pointer.",
+    "note": "Dereference these pointers only when they designate a live int. A pointer to const int can still point to a modifiable int. Another pointer can update that int when it permits writing.",
     "placement": "after-example",
     "focus": true
   },
