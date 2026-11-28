@@ -208,11 +208,12 @@ function collect(revision, overrides = {}) {
     for (const [name, code, result, count, transferCount, host] of [
       ['original', original.code, original.expected, 4, '', 'help-run-evidence'],
       ['originalWithoutPrediction', original.code, original.expected, '', '', 'help-run-evidence'],
+      ['formattedStarter', original.code.replace('    int written', '  int written'), original.expected, 4, 3, 'help-run-evidence'],
       ['transfer', transfer, 'C%\ncount=3', 4, 3, 'help-transfer-feedback'],
       ['transferMismatch', transfer, 'C%\ncount=3', 4, 4, 'help-transfer-feedback'],
       ['differentEdit', transfer.replace('written);', 'written + 10);'), 'C%\ncount=13', 4, 3, 'help-transfer-feedback'],
       ['formattedTransfer', transfer.replace('    int written', '  int written'), 'C%\ncount=3', 4, 3, 'help-transfer-feedback'],
-      ['negativeCount', transfer.replace('written);', '-1);'), 'C%\ncount=-1', 4, '', 'help-transfer-feedback'],
+      ['negativeCount', transfer.replace('written);', 'written - 4);'), 'C%\ncount=-1', 4, '', 'help-transfer-feedback'],
       ['missingCount', transfer.replace('count=%d', 'other=%d'), 'C%\nother=3', 4, 3, 'help-transfer-feedback'],
       ['ambiguousCount', transfer.replace('return 0;', 'printf("count=4\\n"); return 0;'), 'C%\ncount=3\ncount=4', 4, 3, 'help-transfer-feedback']
     ]) {

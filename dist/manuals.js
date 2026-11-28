@@ -74,11 +74,13 @@
         return;
       }
       const observed = match[1];
-      const prediction = document.getElementById('help-transfer').value;
+      const showsStarterOutput = run.output === starter.expected;
+      const evidence = showsStarterOutput ? starterEvidence : transferEvidence;
+      const prediction = document.getElementById(showsStarterOutput ? 'help-prediction' : 'help-transfer').value;
       const comparison = prediction === '' ? '' : Number(prediction) === Number(observed)
         ? ' Your prediction matches this displayed number.'
         : ' You predicted ' + prediction + '.';
-      transferEvidence.textContent = 'Console shows count=' + observed + '.' + comparison +
+      evidence.textContent = 'Console shows count=' + observed + '.' + comparison +
         ' This edited program was not verified against the documented example; check what its count= line represents.';
       return;
     }

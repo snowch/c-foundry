@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 389,
+  "reviewedItems": 392,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -48,7 +48,7 @@
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 115
+      "reviewedItems": 118
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -4655,6 +4655,34 @@
           "rewrite",
           "The original call transmitted three visible characters and one newline.",
           "The original call wrote three visible characters and one newline."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "feedback.run.formattedStarter",
+      "severity": "major",
+      "rationale": "evidence",
+      "evidence": "printf",
+      "items": [
+        [
+          "s1",
+          "rewrite",
+          "Your prediction matches Console: count=4.",
+          "Console shows count=4."
+        ],
+        [
+          "s2",
+          "rewrite",
+          "The original call transmitted three visible characters and one newline.",
+          "Your prediction matches this displayed number."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "This edited program was not verified against the documented example; check what its count= line represents."
         ]
       ]
     },
