@@ -9,7 +9,10 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   for(const width of [320,768,1440])for(const theme of ['light','dark']){
    await page.setViewportSize({width,height:1000});
    for(const route of routes){
-    await page.goto(url+'#/chapter/'+route);const figure=page.locator('#preview-content .concept-diagram');await figure.waitFor();await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+    await page.goto(url+'#/chapter/'+route);const figure=page.locator('#preview-content .concept-diagram');await figure.waitFor({state:'attached'});
+    const buildDetails=page.locator('.lesson-after-run > summary');
+    if(await buildDetails.count())await buildDetails.click();
+    await figure.waitFor();await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
     assert.equal(await figure.count(),1,route);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${route}: ${width} ${theme} page overflow`);
     await figure.locator('.concept-text>summary').click();assert.equal(await figure.locator('.concept-text').getAttribute('open'),'');
     assert.ok(await figure.locator('.concept-text p').isVisible());

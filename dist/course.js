@@ -19,7 +19,7 @@ window.COURSE = {
       "topics": [
         {
           "id": "1",
-          "title": "Source code, compilation, linking, and execution",
+          "title": "Run your first C program",
           "status": "ready"
         },
         {
@@ -39,7 +39,7 @@ window.COURSE = {
         },
         {
           "id": "5",
-          "title": "C, WebAssembly, and standard input/output",
+          "title": "How the browser runs C",
           "status": "ready"
         },
         {
@@ -48,7 +48,7 @@ window.COURSE = {
           "status": "ready"
         }
       ],
-      "project": "Print a greeting and explain how it reaches the console.",
+      "project": "Print a greeting and explain how it reaches Console.",
       "labs": [
         "hello"
       ],

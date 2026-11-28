@@ -262,7 +262,7 @@
         $('output').textContent=(data.diagnostics?'Compiler diagnostics:\n'+data.diagnostics+'\n\n':'')+(results[0].actual||'(no output)');
         $('engine-status').textContent=mode==='check'?'Practice checks finished':'Run finished';
         hasOutput=true;outputContext();state.results[runLesson.id]={output:$('output').textContent};save();
-        if(mode==='run'&&runSnapshot)window.dispatchEvent(new CustomEvent('c-foundry:program-run',{detail:runSnapshot}));
+        if(mode==='run'&&runSnapshot)window.dispatchEvent(new CustomEvent('c-foundry:program-run',{detail:{...runSnapshot,output:results[0].actual}}));
         if(mode==='check') {
           const passed=results.filter(r=>r.pass).length;
           $('test-count').textContent=`${passed}/${results.length}`;

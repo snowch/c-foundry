@@ -1,0 +1,25 @@
+# Course audit
+
+Review one chapter at a time against its source revision. Chapter 1 follows the sentence-level maintainer review and the interaction guidance for full source, manual controls, and modeled state. [Issue #13](https://github.com/snowch/c-foundry/issues/13) · [Chapter 1 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242737266) · [Interaction guidance](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243735634)
+
+## Chapter 1 · Your first C program
+
+| Route | Current items |
+| --- | ---: |
+| Chapter overview | 9 |
+| Run your first C program | 65 |
+| main, statements, comments, and return values | 57 |
+| Printing with printf | 36 |
+| Reading compiler errors | 34 |
+| How the browser runs C | 53 |
+| Finding and reading C documentation | 106 |
+| Greeting practice | 17 |
+| **Total** | **377** |
+
+The inventory covers chapter-authored text, example and practice comments, expected outputs, navigation titles, relevant reference guidance, concept diagrams, source-model controls, and the inline manual and prediction states. It records the native lookup guide as well as the browser UI. Imported manual text remains under its original licence. Shared navigation and runner strings, standalone manuals and workspaces, and the remaining course routes are outside this batch. A browser session exercises the shared controls used by Chapter 1.
+
+Each field in [the Chapter 1 ledger](chapter-01.json) identifies its route, source, severity, rationale, and validation evidence. Route records list prerequisites. An item tuple records its local ID, disposition, original wording, and revised wording. An `s` ID refers to the baseline item and an `a` ID marks an addition. The route, source, field, and local ID identify an item. For HTML, the ledger stores the rendered text. The checker compares both text and counts with the source inventory and flags uncovered fields. `npm test` checks current text. Run `node tests/course-audit.cjs --baseline` with the recorded revision available to check the original text too. A reconciliation pass certifies coverage of the extracted fields. Editorial judgment and independent sign-off are separate.
+
+The browser walkthrough runs the original and edited C in Chromium using the course’s WebAssembly toolchain. The first missing-semicolon diagnostic points to `main.c:4:22` and reports `error: expected ';' after expression`. The run preserves the earlier successful `Hello` and labels it. The source model independently shows line 5 printing `First`, line 6 adding `Second`, and line 7 adding no output. The walkthrough checks these states, a single-call run, and the swapped calls. The manual exercise verifies `Hi!` with `count=4` and `C%` with `count=3`. A further edit produces `count=13` and directs the learner to its observed Console output.
+
+The browser suite checks phone, tablet, and desktop viewport sizes, light and dark themes, keyboard and touch controls, and a fresh offline browser tab. The Chapter 1 walkthrough writes build and source-model screenshots to `test-results/`. Independent review of the implemented batch, a novice walkthrough, and physical-device testing remain pending.

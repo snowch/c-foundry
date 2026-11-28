@@ -472,11 +472,17 @@
       return;
     const id = location.hash;
     const project = !!host.closest(".practice-content");
+    const { chapter, topic } = host.dataset;
+    const prompt = window.authoredLessons.content[chapter]?.topics[topic]?.prediction;
     host.insertAdjacentHTML(
       "beforebegin",
       `<label class="prediction-label" for="course-prediction">${project ? "Your next test prediction" : "Your prediction for Try a change"} (optional)</label><textarea id="course-prediction" rows="2" placeholder="${project ? "Name a test case and its expected result." : "Name the change above and the output you expect."}"></textarea>`,
     );
     const field = $("course-prediction");
+    if (prompt) {
+      field.labels[0].textContent = prompt + " (optional)";
+      field.placeholder = "";
+    }
     field.value = window.cFoundryApp.prediction(id);
     field.oninput = () => window.cFoundryApp.savePrediction(id, field.value);
   }
