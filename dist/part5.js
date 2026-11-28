@@ -315,7 +315,7 @@ window.PART_FIVE = {
         "input": "",
         "runtime": "browser",
         "prediction": "Will the copied row change when source.score changes?",
-        "extension": "After the name edit, add source.id = 9; source.score = 0; and print the stored ID and score with printf(\"stored_id=%\" PRIu32 \" stored_score=%\" PRIu32 \"\\n\", t.rows[0].id, t.rows[0].score);. Verify both stored numeric fields."
+        "extension": "After the name edit, add source.id = 9; source.score = 0; and print the stored ID and score with printf(\"stored_id=%\" PRIu32 \" stored_score=%\" PRIu32 \"\\n\", t.rows[0].id, t.rows[0].score); immediately before return 0. Expect the previous source=Eda output and stored_id=7 stored_score=95."
       },
       "2": {
         "intro": "Insertion adds a valid row when its ID is new and capacity remains. Selection reads the live rows.",
@@ -405,7 +405,7 @@ window.PART_FIVE = {
         "input": "",
         "runtime": "browser",
         "prediction": "Which key will remain if Grace is deleted first?",
-        "extension": "Try a missing update before the valid one, compare all current fields with a saved logical copy, then restore and test deleting the only remaining row.",
+        "extension": "Restore the starter. Immediately before the checked update of ID 2, add Status missing=update_score(&t,9,0); then printf(\"missing_update=%d\\n\",missing==MISSING); and display(&t);. Compare the printed rows with the initial logical table: ID 1 Ada score 90, ID 2 Grace score 80, count 2. Expect missing_update=1 and both original rows, followed by the usual updated Grace and missing=1 count=1. Restore again. After the final printf, add Status last=delete_row(&t,2); and printf(\"last_ok=%d count=%zu\\n\",last==OK,t.count);. Expect last_ok=1 count=0.",
         "sourceTrace": {
           "title": "Follow logical rows through update and removal",
           "scope": "The model follows the original checked calls. Spare storage beyond count is outside the logical table.",
@@ -509,7 +509,7 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "An independent model can detect errors that the implementation’s own assumptions would miss.",
-        "tryit": "Change only update_score(&t, 2, 88) to use 95. Run and observe the named failed state check. Restore the starter, then create a separate expected record for score 95 if intentionally changing the contract.",
+        "tryit": "Change only update_score(&t, 2, 88) to use 95. Run and observe the named failed state check. Restore the starter. To test a separate score-95 scenario, change the actual update from 88 to 95 again, change before.rows[1].score = 88 to 95, and change the final t.rows[i].score != 88 comparison to 95. Predict the successful output and explain why the actual operation and both independently expected comparisons must agree.",
         "input": "",
         "runtime": "browser",
         "prediction": "Will the existing test pass if the update changes to score 95 but the expected score stays 88?",

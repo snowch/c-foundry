@@ -1592,7 +1592,7 @@ const chapters = {
     variants: {
       1: [
         { edits: [["source.name[0] = 'X'","source.name[0] = 'E'"]], output:'count=1 stored=Ada source=Eda' },
-        { edits: [['  return 0;', '  source.id=9;source.score=0;\n  printf("stored_id=%" PRIu32 " stored_score=%" PRIu32 "\\n",t.rows[0].id,t.rows[0].score);\n  return 0;']], output:'count=1 stored=Ada source=Xda\nstored_id=7 stored_score=95' }
+        { edits: [["source.name[0] = 'X'","source.name[0] = 'E'"],['  return 0;', '  source.id=9;source.score=0;\n  printf("stored_id=%" PRIu32 " stored_score=%" PRIu32 "\\n",t.rows[0].id,t.rows[0].score);\n  return 0;']], output:'count=1 stored=Ada source=Eda\nstored_id=7 stored_score=95' }
       ],
       2: [
         { edits: [['find_row(&t, 99)','find_row(&t, 1)']], output:'2 | Grace | 80\n1 | Ada | 90\nmissing=0\nposition=1 id=1 name=Ada' },
@@ -1605,11 +1605,12 @@ const chapters = {
       ],
       4: [
         { edits: [['if (delete_row(&t, 1) != OK)','if (delete_row(&t, 2) != OK)']], output:'1 | Ada | 90\nmissing=0 count=0' },
-        { edits: [['  if (update_score(&t, 2, 99)', '  Status missing=update_score(&t,9,0);\n  printf("missing_update=%d\\n",missing==MISSING); display(&t);\n  if (update_score(&t, 2, 99)']], output:'missing_update=1\n1 | Ada | 90\n2 | Grace | 80\n2 | Grace | 99\nmissing=1 count=1' }
+        { restoreBefore:true, edits: [['  if (update_score(&t, 2, 99)', '  Status missing=update_score(&t,9,0);\n  printf("missing_update=%d\\n",missing==MISSING); display(&t);\n  if (update_score(&t, 2, 99)']], output:'missing_update=1\n1 | Ada | 90\n2 | Grace | 80\n2 | Grace | 99\nmissing=1 count=1' },
+        { restoreBefore:true, edits: [['  return 0;', '  Status last=delete_row(&t,2);\n  printf("last_ok=%d count=%zu\\n",last==OK,t.count);\n  return 0;']], output:'2 | Grace | 99\nmissing=1 count=1\nlast_ok=1 count=0' }
       ],
       5: [
         { edits: [['update_score(&t, 2, 88)','update_score(&t, 2, 95)']], error:/FAIL update state/ },
-        { edits: [['update_score(&t, 2, 88)','update_score(&t, 2, 95)'],['before.rows[1].score = 88','before.rows[1].score = 95'],['t.rows[i].score != 88','t.rows[i].score != 95']], output:'2 | Grace | 95\ntable contract passed' },
+        { restoreBefore:true, edits: [['update_score(&t, 2, 88)','update_score(&t, 2, 95)'],['before.rows[1].score = 88','before.rows[1].score = 95'],['t.rows[i].score != 88','t.rows[i].score != 95']], output:'2 | Grace | 95\ntable contract passed' },
         { edits: [['{2, "Other", 0}','{2, "Different", 7}']], output:'2 | Grace | 88\ntable contract passed' }
       ]
     },
