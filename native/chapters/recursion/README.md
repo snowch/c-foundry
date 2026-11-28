@@ -2,7 +2,7 @@
 
 Part 3: Learn to reason about algorithms. Teaching baseline: C17.
 
-Make recursive subproblems smaller, track each call’s state, and compare explicit and implicit stacks.
+Learn how a function calls itself on a smaller problem, how callers wait for the result, and how to reason about termination and extra storage. Traverse a small tree and compare recursive and explicit stacks.
 
 ## Outcomes
 
@@ -12,9 +12,9 @@ Make recursive subproblems smaller, track each call’s state, and compare expli
 
 ## 14.1 Base cases and recursive progress
 
-A recursive function needs both a terminating base case and progress toward it on every recursive path.
+A recursive function calls itself. A base case returns without another recursive call, and every recursive path must progress toward a base case.
 
-Factorial on the small domain 0..10 uses 0!=1 and n!=n·(n−1)!. The argument decreases until it is less than two. The domain restriction matters: machine integers are finite, so this is not an implementation for arbitrarily large mathematical factorials.
+For nonnegative n, factorial is n × (n − 1) × … × 1, with 0! = 1. For n at least two, multiply n by factorial(n − 1). At n below two, return 1. Each recursive call reduces n by one, so it reaches the base case. The supported input range is 0 through 8: even an unsigned int with the smallest range ISO C permits can represent 8! = 40320. Larger inputs may wrap to incorrect results or exhaust execution resources.
 
 ### Recursive calls keep unfinished work
 
@@ -27,20 +27,11 @@ This illustrates the course’s small checked factorial domain, not an arbitrary
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-unsigned factorial(unsigned n) { return n < 2 ? 1 : n * factorial(n - 1); }
-unsigned factorial_loop(unsigned n) {
-  unsigned result = 1;
-  for (unsigned i = 2; i <= n; ++i)
-    result *= i;
-  return result;
+unsigned factorial(unsigned n) {
+  if (n < 2) return 1;
+  return n * factorial(n - 1);
 }
 
 int main(void) {
@@ -49,28 +40,32 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What value returns from the deepest call during factorial(4)?
+
 Output:
 
 ```text
 zero=1 five=120
 ```
 
-Zero returns at the base case. Five multiplies 5·4·3·2·1 while calls return.
+factorial(0) immediately returns 1. factorial(5) descends through 4, 3, 2 and 1. The base case returns 1, and the unfinished multiplications produce 2, 6, 24 and 120 on return.
 
-**Watch for:** A base case that cannot be reached from a valid input does not guarantee termination.
+**Watch for:** A base case must be reachable. Mathematical termination and available execution resources are separate requirements.
 
 **Check:** In factorial, what decreases on each recursive call made when n is at least 2?
 
-1. The unsigned argument for n≥2
+1. n, the argument
 2. The size of the result
 
 <details><summary>Answer</summary>
 
-The unsigned argument for n≥2. Each recursive call receives n−1 only when n is at least two.
+n, the argument. Each recursive call receives n−1 only when n is at least two.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/1). In main.c, replace factorial(5) with factorial(4) and change the five= label to four=. Run code. How does the new result follow from the starter’s result, and which base-case value remains?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/1). In main.c, replace factorial(5) with factorial(4) and rename five= to four=. Predict the result, run and draw the calls and multiplications. Explain why zero= still reports 1.
+
+**Extend the example:** Change the second call to factorial(1) and rename its label. Predict and test the other input that reaches the base case immediately.
 
 ### References and help
 
@@ -102,26 +97,12 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Each recursive call has its own parameters and local state. Trace entry and return to distinguish the active call from its caller.
 
-The countdown prints before and after its recursive call. Its local n remains unchanged while the child runs. At the base case, the function returns without making another call. Stack depth grows linearly with the initial n; a huge input can exhaust implementation resources even when the recurrence terminates mathematically.
-
-### Recursive calls keep unfinished work
-
-Each call waits for the smaller subproblem to return.
-
-factorial(3) needs 3 times factorial(2). factorial(2) needs 2 times factorial(1). The base case factorial(1) returns 1. Unwinding returns 2 to the waiting outer call, which returns 6. Each active call has its own local state.
-
-This illustrates the course’s small checked factorial domain, not an arbitrary-precision calculation.
+visit(n) prints enter n, then calls visit(n − 1) if n is nonzero. Its own parameter n stays unchanged while the child invocation runs. At n=0, the function prints leave 0 and returns. Every suspended caller resumes after the recursive call and prints its own leave line. An active invocation has entered and has yet to return. At the deepest point there are n + 1 active visit invocations, excluding main and runtime calls. Logical depth and compiled machine stack bytes are separate measures.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void visit(unsigned n) {
   printf("enter %u\n", n);
@@ -136,6 +117,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** How many active visit invocations will there be when enter 0 appears?
+
 Output:
 
 ```text
@@ -147,7 +130,17 @@ leave 1
 leave 2
 ```
 
-Returns unwind in the reverse order of calls, because each caller resumes after its child completes.
+With visit(2), active invocations are successively [2], [2, 1] and [2, 1, 0]. The base invocation prints leave 0 and returns. The two suspended callers print leave 1 and leave 2, respectively.
+
+### Follow the active invocations
+
+- Line 4. Enter with n=2. The main function has called visit(2). (Active visit calls = 2, Depth = 1)
+- Line 4. Enter with n=1. visit(2) is suspended at the call. (Active visit calls = 2 → 1, Depth = 2)
+- Line 4. Enter with n=0. Both callers wait at the call. (Active visit calls = 2 → 1 → 0, Depth = 3)
+- Line 7. Print leave 0. The base invocation skips the call and is still active until return. (Active visit calls = 2 → 1 → 0, Depth = 3)
+- Line 7. Resume with n=1. The n=0 invocation has returned. (Active visit calls = 2 → 1, Depth = 2)
+- Line 7. Resume with n=2. The n=1 invocation has returned. (Active visit calls = 2, Depth = 1)
+- Line 12. Return to main. All visit invocations have returned. (Active visit calls = —, Depth = 0)
 
 **Watch for:** The trace describes logical call nesting, not a portable memory-address layout of the native stack.
 
@@ -158,11 +151,13 @@ Returns unwind in the reverse order of calls, because each caller resumes after 
 
 <details><summary>Answer</summary>
 
-The base-case call with n=0. The caller waits for the child’s result.
+The base-case call with n=0. A caller cannot continue past the recursive call until the invocation returns. visit returns no value.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/2). In main.c, change visit(2) to visit(3). Run code and compare the enter and leave lines. At which line are the most calls active? Draw one box for each call already entered and still waiting to leave.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/2). Change visit(2) to visit(3). Predict every enter and leave line, then run. Draw the active invocations, including the base case, just after enter 0.
+
+**Extend the example:** Restore the starter and change visit(2) to visit(0). Explain why there is only one enter and one leave.
 
 ### References and help
 
@@ -184,22 +179,19 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 14.3 Recursive versus iterative implementations
 
-An iterative formulation can remove recursive call overhead and stack growth when the problem permits a compact accumulator.
+A loop can sometimes replace recursion with a compact accumulator. Compare two factorial implementations on a small bounded domain.
 
-Both factorial implementations compute the same small-domain result. The loop keeps one accumulator and counter, using O(1) auxiliary space; the direct recursive version has O(n) active call depth. Tail-call optimization is not a C language guarantee, so do not use it as a correctness or space-safety assumption.
+The recursive version returns 1 for n less than two and otherwise multiplies n by factorial(n − 1). The loop starts result at 1 and multiplies by i from 2 through n. On the domain 0 through 8, all mathematical results fit in every ISO C unsigned int. The loop has constant modeled auxiliary storage and the direct recursive version has linear logical active call depth. The multiplication takes place after the recursive call returns. C does not guarantee that compilers remove recursive call frames, and actual compiled machine stack usage can differ from source-level nesting.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-unsigned factorial(unsigned n) { return n < 2 ? 1 : n * factorial(n - 1); }
+unsigned factorial(unsigned n) {
+  if (n < 2) return 1;
+  return n * factorial(n - 1);
+}
 unsigned factorial_loop(unsigned n) {
   unsigned result = 1;
   for (unsigned i = 2; i <= n; ++i)
@@ -213,15 +205,17 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What value must both functions return for input 0?
+
 Output:
 
 ```text
 recursive=720 iterative=720
 ```
 
-Equality of results is checked for one fixture; test the entire documented small domain before replacing the implementation.
+The two functions display 720 for n=6. This checks one input. Compare each function with an independently calculated table for all nine inputs to check the full supported domain.
 
-**Watch for:** Changing control structure does not remove overflow from an unchecked arithmetic formula.
+**Watch for:** Changing control flow does not change the arithmetic bounds. An unsigned wrap can yield an incorrect factorial.
 
 **Check:** Does C require tail-call elimination?
 
@@ -234,7 +228,9 @@ No. An implementation may preserve a call frame for each recursive call.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/3). In main.c, change 6 to 8 in both calls. Run code and compare recursive= and iterative=. What evidence shows the answers agree for 8, and what would you need to claim they agree over the full supported domain?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/3). Change both input arguments from 6 to 8. Predict the result and compare the output. Then use the provided table in the extension to check the entire small domain.
+
+**Extend the example:** Before return 0; in main, add unsigned expected[] = {1, 1, 2, 6, 24, 120, 720, 5040, 40320}; then for (unsigned i = 0; i <= 8; ++i) printf("%u %d %d\n", i, factorial(i) == expected[i], factorial_loop(i) == expected[i]);. Run and check both flags in every row.
 
 ### References and help
 
@@ -256,9 +252,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 14.4 Recursion trees and simple recurrences
 
-A recursion tree exposes how many subproblems exist at each depth and how much nonrecursive work each node performs.
+Draw each recursive call as a node in a tree. A recurrence describes its work using the children’s work and the work performed by the call itself.
 
-A balanced split into two half-sized problems with constant leaf cost and linear combine cost satisfies T(n)=2T(n/2)+Θ(n). Every level contributes Θ(n) work, and the tree has Θ(log n) levels. Count leaves separately from the total number of nodes; for the example’s power-of-two input, there are n leaves and 2n−1 nodes.
+For positive input n, count_tree splits n into n / 2 and n − n / 2 until each child has size 1. There are n leaves and n − 1 internal nodes, for 2n − 1 total nodes. The statement ++*nodes increments the pointed-to counter, so each call counts once. That is constant work per node and Θ(n) work in total. Merge sort instead performs linear combine work at each internal node. For powers of two, its recurrence is T(n)=2T(n/2)+Θ(n), with constant base cost. At each full internal level, the sizes sum to n, and there are Θ(log n) levels. The resulting work is Θ(n log n). Uneven splits differ by at most one and have the same asymptotic bound.
 
 ### Count calls at each split depth
 
@@ -271,13 +267,7 @@ This is the power-of-two split fixture. A merge-sort combine step adds work not 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void count_tree(unsigned n, unsigned *nodes, unsigned *leaves) {
   ++*nodes;
@@ -297,28 +287,41 @@ int main(void) {
 }
 ```
 
+**Predict before running:** For n=7, what are the sizes of the first two child problems?
+
 Output:
 
 ```text
 nodes=15 leaves=8
 ```
 
-This program counts the split tree only. A merge-sort combine step adds linear work at each internal node, producing the extra logarithmic factor.
+At n=8, there is one size-8 node, two size-4 nodes, four size-2 nodes and eight size-1 leaves. The program reports 15 nodes and 8 leaves. A model in which each internal node performs work proportional to its size would add eight units at each of the three internal levels.
+
+**Separate node count and modeled merge work for n=8**
+
+| Depth | Nodes | Size per node | Modeled combine units |
+| --- | --- | --- | --- |
+| 0 | 1 | 8 | 8 |
+| 1 | 2 | 4 | 8 |
+| 2 | 4 | 2 | 8 |
+| 3 | 8 | 1 | 0 |
 
 **Watch for:** Two recursive calls do not by themselves imply exponential work; their argument sizes matter.
 
-**Check:** What detail distinguishes merge sort from two calls on n−1?
+**Check:** Why does splitting into two roughly half-sized problems differ from two calls on n − 1?
 
-1. Both use two function calls
-2. The subproblem sizes shrink by about half
+1. The child problems shrink much faster
+2. Both have two calls so their growth must be the same
 
 <details><summary>Answer</summary>
 
-The subproblem sizes shrink by about half. A recurrence must describe sizes and nonrecursive work, not just call count.
+The child problems shrink much faster. A recurrence must describe sizes and nonrecursive work, not just call count.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/4). In main.c, change count_tree(8, &nodes, &leaves) to count_tree(7, &nodes, &leaves). Run code and compare nodes= and leaves=. Draw the uneven split and explain why a single work count leaves the asymptotic argument open.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/4). Change count_tree(8, &nodes, &leaves) to use 7. Predict both counts and draw the first split into 3 and 4. Run and explain why the size-1 leaf count remains equal to n.
+
+**Extend the example:** Run separately with the positive inputs 1, 4, 8 and 16. Compare the node count with the sum of subproblem sizes at internal levels. An input of 0 would also stop immediately, yielding one node and one leaf; the formulas apply to n at least 1.
 
 ### References and help
 
@@ -342,20 +345,14 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 14.5 Recursive directory-like tree traversal
 
-A tree traversal visits each node and recursively processes its children. Directory-like structure can be modeled without requiring filesystem access.
+A rooted tree connects each node to its children without cycles. A leaf has no children. The example models directory names in memory. The depth counts edges from the root.
 
-Nodes borrow immutable names and child arrays. Preorder visits the parent before its descendants. For a tree with V nodes, traversal takes Θ(V) visits and O(h) active stack depth, where h is its height. A general graph needs a visited policy to avoid revisiting nodes or following cycles forever.
+Each Node has a name, a pointer to an array of child Nodes and a child count. The traversal borrows names and arrays, so they must remain valid. walk prints the current node and then visits each child in array order: preorder. A leaf has count zero, so its child pointer is never dereferenced. For V nodes and height h measured in edges, there are Θ(V) visits and O(h + 1) logical active call depth. Indentation adds work according to each node’s depth, and name printing depends on its length. General graphs can contain cycles or shared nodes and need a visited policy.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct Node {
   const char *name;
@@ -378,6 +375,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** How many spaces will precede a file two edges below the root?
+
 Output:
 
 ```text
@@ -386,9 +385,9 @@ src
   db.c
 ```
 
-The root prints first and each leaf prints one indentation level deeper. No host directory is opened.
+The tree has root src and children main.c and db.c. walk(&root, 0) prints src without indentation. Each child has depth 1 and prints two spaces followed by its name, then returns. The program opens no filesystem directory.
 
-**Watch for:** Deep or cyclic external structures need depth limits and validation; a trusted small tree does not demonstrate those protections.
+**Watch for:** Use a valid finite tree with live borrowed arrays and names. External structures require validation and resource limits.
 
 **Check:** What controls the active recursion depth?
 
@@ -401,7 +400,9 @@ The tree’s height. Calls remain active along the current root-to-node path.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/5). In main.c, append {"util.c", NULL, 0} to files and change root’s child count from 2 to 3. Run code and inspect the indentation of all three files. Which value tracks the depth of each recursive call?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recursion/5). Append {"util.c", NULL, 0} in the files array and change root’s count from 2 to 3. Predict the output and run. Explain why the three files use identical indentation.
+
+**Extend the example:** Restore the starter. Above Node files[], add Node nested[] = {{"util.c", NULL, 0}};. Append {"include", nested, 1} to files and set root’s child count to 3. Predict and run. Check the indentation of include and util.c.
 
 ### References and help
 
@@ -423,14 +424,18 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Traverse a tree and account for the recursive call stack.
+Compare recursive and explicit-stack preorder traversal.
 
-1. Add a nested directory and then implement the traversal with an explicit bounded stack.
-2. Compare recursive and explicit-stack traversal on an empty tree, a leaf, and a nested directory; define a depth limit.
+1. Use the sample tree in the editor. The recursive walk requires a non-null node. Add a wrapper that skips traversal when its root is NULL. Then add the nested directory from the lesson.
+2. Write an explicit stack using an array of 16 entries, each holding a node pointer and its depth. Start with zero entries for an empty tree, or push the root at depth 0. Check capacity before each push and report a failed traversal if it would overflow.
+3. Pop the last entry, print its node and push its children in reverse array order so the first child is popped next. Track peak pending entries. In the recursive version track the greatest number of active invocations, counting the root as one.
+4. Use an empty tree, one leaf, and a root with three children, one of which has its own child. Do not traverse structures that contain cycles.
 
 ### Check your work
 
-- Check the same visit order and count the greatest number of unfinished calls or stack entries.
+- The empty tree has no visits and both peak counts equal zero. A leaf has one visit and both peaks equal one.
+- Both traversal methods must print the same preorder including indentation. Pending stack entries can exceed the recursive call depth on a wide tree; the counts measure different kinds of logical state.
+- Choose a tree that exceeds the pending-entry capacity and verify that the explicit implementation rejects the push without writing outside the array.
 
 Baseline command (checks original output, not every extension):
 

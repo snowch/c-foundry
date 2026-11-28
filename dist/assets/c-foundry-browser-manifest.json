@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1057327,
-  "sha256": "f6c4d1db47508d24d37d48bf9057015933ea1b6fb73696186a9b73789a2b8d77",
+  "bytes": 1058989,
+  "sha256": "b62c411d2bc470bec2d05eeab7d7186a1bdf22fff8b668cb2e730e13e9edd263",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 85953,
-      "sha256": "ee599c6fa8aa457e17244a8d3ce52b21f82ebc4771bc159afd7eb372c874dfc2"
+      "bytes": 86009,
+      "sha256": "1f1014fd1f9c12f78da262328a71b977486bd714f42c18a9eb9551266aa1421a"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -856,8 +856,8 @@
     },
     {
       "path": "native/chapters/recursion/README.md",
-      "bytes": 15888,
-      "sha256": "a274bb5f021ea72c5af0f78d0eddea1a41441dd3d65e54d37da5f12a2acd4a28"
+      "bytes": 20093,
+      "sha256": "8a06e576de77a9a33c9f1688fc6b1ceb4b86a92c4cde0e966fec6d24f5f96f26"
     },
     {
       "path": "native/chapters/reliability/README.md",
@@ -2186,28 +2186,28 @@
     },
     {
       "path": "native/examples/recursion-1.c",
-      "bytes": 441,
-      "sha256": "cf29943105a62e5e09a961f16df66b92bef79f6cf8b36d32faa7128470ff0c56"
+      "bytes": 200,
+      "sha256": "20be2a62a736b06e3cbc0f89faf5d5e12141bd3ee59174b4717534ef847542b0"
     },
     {
       "path": "native/examples/recursion-2.c",
-      "bytes": 293,
-      "sha256": "ab9e24280835df8706fe1dada4c7bfa6358f46caf9fd7f93c7284cda3baba27b"
+      "bytes": 172,
+      "sha256": "cda0bb1f8a2d481a04ab5bc8d44b634b4412847186b282adad171043f8f8444e"
     },
     {
       "path": "native/examples/recursion-3.c",
-      "bytes": 456,
-      "sha256": "026570463f2a33b5e94a39afb77bdb4fb4c2fdced80b3d2031f3f34ea8056138"
+      "bytes": 348,
+      "sha256": "1b95f1f01a98bbb9e7e089959df567d541cc7ab8d94fb51b9188fd3265b882b8"
     },
     {
       "path": "native/examples/recursion-4.c",
-      "bytes": 491,
-      "sha256": "6ab8ce5777605550a6f8bc715f8e60ab652b4d5912acd61684078ee068d558df"
+      "bytes": 370,
+      "sha256": "f4cc2b8ade107858e102e7170ddec868ec69c8ac5f99b1460da238f44d1a6f02"
     },
     {
       "path": "native/examples/recursion-5.c",
-      "bytes": 589,
-      "sha256": "7a10f3841644ca86865bd4e94d4bc509a41faf1c3ceee2fc1bb63d92d2ae7637"
+      "bytes": 468,
+      "sha256": "3483d40ff043f417d3b906b420bd7593b6dae5531341862d161546d1bbd25a99"
     },
     {
       "path": "native/examples/reliability-1/README.md",
