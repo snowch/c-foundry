@@ -132,6 +132,55 @@ const chapters = {
       3: ['static int count = 0', 'int count = 0']
     }
   },
+  'arrays-strings': {
+    practices: ['textstats'],
+    starters: ['15', 'length=3 capacity=4', 'Read: Ada Lovelace', 'same=1 copy=Ada\nnumber=42', 'words=3'],
+    variants: {
+      1: [
+        { edits: [['{1, 2, 3, 4, 5}', '{2, 4, 6}'], ['    printf', '    printf("count=%zu\\n", count);\n    printf']], output: 'count=3\n12' },
+        { edits: [['    for', '    count = 0;\n    for']], output: '0' }
+      ],
+      2: [
+        { edits: [['    printf', "    word[1] = '\\0';\n    printf"]], output: 'length=1 capacity=4' },
+        { edits: [['    printf', "    word[0] = '\\0';\n    printf"]], output: 'length=0 capacity=4' }
+      ],
+      3: [
+        { input: '', output: 'no line', buffer: { length: 0, terminator: null, unread: '' } },
+        { input: '012345678901234567890123456789012345', output: 'Read: 0123456789012345678901234567890', buffer: { length: 32, terminator: 31, unread: '12345' } },
+        { input: '012345678901234567890123456789\n', output: 'Read: 012345678901234567890123456789', buffer: { length: 32, terminator: 31, newline: 30, unread: '' } },
+        { input: '0123456789012345678901234567890\n', output: 'Read: 0123456789012345678901234567890', buffer: { length: 32, terminator: 31, unread: '\\n' } },
+        { input: '0123456789012345678901234567890', output: 'Read: 0123456789012345678901234567890', buffer: { length: 32, terminator: 31, unread: '' } }
+      ],
+      4: [
+        { edits: [['text[] = "42"', 'text[] = "42x"']], output: 'same=1 copy=Ada\ninvalid integer' },
+        { edits: [['text[] = "42"', 'text[] = ""']], output: 'same=1 copy=Ada\ninvalid integer' },
+        { edits: [['"%s", "Ada"', '"%s", "1234567"']], output: 'same=0 copy=1234567\nnumber=42' },
+        { edits: [['"%s", "Ada"', '"%s", "12345678"']], output: 'copy did not fit' }
+      ],
+      5: [
+        { input: 'one   two', output: 'words=2' },
+        { input: '   ', output: 'words=0' },
+        { input: '', output: 'words=0' },
+        { input: 'one\ttwo\n', output: 'words=2' },
+        { input: 'x'.repeat(127) + '\n', output: 'words=1' }
+      ]
+    },
+    models: {
+      1: [
+        [8, ['0', '1', '1'], ''], [8, ['1', '2', '3'], ''], [8, ['2', '3', '6'], ''],
+        [8, ['3', '4', '10'], ''], [8, ['4', '5', '15'], ''], [7, ['5', '', '15'], ''],
+        [10, ['', '', '15'], '15']
+      ],
+      5: [
+        [14, ['0', 'C', 'true', '1'], ''], [12, ['1', 'Space', 'false', '1'], ''],
+        [14, ['2', 'i', 'true', '2'], ''], [13, ['3', 's', 'true', '2'], ''],
+        [12, ['4', 'Space', 'false', '2'], ''], [14, ['5', 'f', 'true', '3'], ''],
+        [13, ['6', 'u', 'true', '3'], ''], [13, ['7', 'n', 'true', '3'], ''],
+        [10, ['8', 'Newline', 'true', '3'], ''], [19, ['', '', 'true', '3'], 'words=3']
+      ]
+    },
+    tables: { 2: ['0', '1', '2', '3'], 4: ['strcmp', 'snprintf', 'strtol'] }
+  }
 };
 
 function edited(source, edits = []) {
@@ -224,6 +273,19 @@ async function verifyChapter(browser, url, chapter, cases) {
         }
         await run(variant.output, variant.error);
         if (variant.repeat) await run(variant.output);
+        if (variant.buffer) {
+          const buffer = page.locator('[data-concept="fgets-buffer"]');
+          assert.equal(await buffer.locator('.memory-count').textContent(), variant.buffer.length + ' / 32 bytes written');
+          const terminators = buffer.locator('[data-kind="terminator"]');
+          assert.deepEqual(await terminators.evaluateAll(items => items.map(item => Number(item.dataset.byte))),
+            variant.buffer.terminator === null ? [] : [variant.buffer.terminator]);
+          const newlines = buffer.locator('[data-kind="newline"]');
+          assert.deepEqual(await newlines.evaluateAll(items => items.map(item => Number(item.dataset.byte))),
+            variant.buffer.newline === undefined ? [] : [variant.buffer.newline]);
+          const unread = buffer.locator('.memory-unread');
+          assert.equal(await unread.isVisible(), !!variant.buffer.unread);
+          if (variant.buffer.unread) assert.ok((await unread.textContent()).startsWith('Unread by this call: ' + variant.buffer.unread));
+        }
       }
       if (cases.variants[topic].length) {
         const tools = page.locator('#editor-tools');

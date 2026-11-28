@@ -2,27 +2,19 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Represent collections and text without losing track of bounds. Finish Part 1 by processing one line of input with an explicit buffer size and a clear definition of a word.
+Store values in arrays and represent text as a sequence of bytes ending in zero. Stay within the array bounds while you read and count bytes in one bounded ASCII line.
 
 ## Outcomes
 
 - Traverse an array using its element count without stepping outside it.
 - Distinguish string length, terminator, and destination capacity.
-- Read a bounded line and count ASCII characters and whitespace-delimited words.
+- Read a bounded ASCII line and count bytes and whitespace-delimited words.
 
 ## 5.1 Array indexing and bounds
 
 An array stores a fixed number of elements of one type in contiguous storage. Its valid indexes begin at zero and stop one before its element count.
 
-An array of five ints has valid indexes 0 through 4. Accessing element 5 is outside the array, even if the program appears to continue. C does not automatically check these bounds. When the actual array declaration is in scope, sizeof array divided by sizeof array[0] gives its element count. That technique does not recover a count from a function parameter that has adjusted to a pointer; pass lengths explicitly when Part 2 introduces those interfaces.
-
-### A four-element array has indices 0 through 3
-
-Index 4 is the boundary, not another element.
-
-A four-element array has values 3, 6, 9, and 12 at indices 0, 1, 2, and 3. Index 4 lies just past its end and cannot be read or written as an element. The dashed boundary box is a marker, not additional allocated array storage.
-
-A one-past pointer may be formed for allowed operations, but it must not be dereferenced.
+The five ints in values occupy indexes 0 through 4. Index 5 is outside the array. `sizeof values` gives the size of the array in C bytes, and `sizeof values[0]` gives the size of one element. Divide the two sizes to get the number of elements. [Part 2 explains why functions often receive the length separately](https://snowch.github.io/c-foundry/#/chapter/pointers/3).
 
 ### main.c
 
@@ -41,15 +33,35 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which indexes will the starter visit and what sum will it print?
+
 Output:
 
 ```text
 15
 ```
 
-The initializer determines a five-element array. sizeof reports sizes in bytes and produces size_t, a standard unsigned size type. The loop uses i < count, so it visits each element once without reaching the invalid index count. The total fits in int for these particular data values.
+The initializer determines a five-element array. sizeof gives a size in C bytes and returns size_t, an unsigned type for sizes. The loop uses i < count, so it visits each element once and stops when i reaches count. The values in this example sum to 15, which fits in int.
 
-**Watch for:** An out-of-bounds read is not a legitimate way to inspect what happens to be nearby. It has undefined behavior. When debugging, inspect both the index and the length that is supposed to constrain it.
+### The five starter values have indexes 0 through 4
+
+The loop stops when its index reaches the element count, 5.
+
+The starter stores 1, 2, 3, 4 and 5 at indexes 0 through 4. The dashed stop marker at index 5 is outside the array. The condition i < count stops the loop before an access at that index.
+
+The dashed marker indicates the boundary. Only the five indexed elements provide storage.
+
+### Follow the indexes and running total
+
+- Line 8. Read values[0] and add 1. Index 0 is inside the array because count is 5. (Index = 0, Value read = 1, Total after the step = 1)
+- Line 8. Read values[1] and add 2. The update advanced to the next element. (Index = 1, Value read = 2, Total after the step = 3)
+- Line 8. Read values[2] and add 3. The sum now includes three elements. (Index = 2, Value read = 3, Total after the step = 6)
+- Line 8. Read values[3] and add 4. The test still accepts this index. (Index = 3, Value read = 4, Total after the step = 10)
+- Line 8. Read values[4] and add 5. Index 4 is the last element. (Index = 4, Value read = 5, Total after the step = 15)
+- Line 7. Stop when i reaches 5. The condition is false, so the body makes no access at index 5. (Index = 5, Value read = —, Total after the step = 15)
+- Line 10. Print the total. All five original values contributed once. (Index = —, Value read = —, Total after the step = 15)
+
+**Watch for:** Reading outside the array has undefined behavior. C gives no guaranteed result for that access. When debugging, inspect the index and the element count without reading past the array.
 
 **Check:** What is the last valid index of an array with five elements?
 
@@ -63,7 +75,9 @@ The initializer determines a five-element array. sizeof reports sizes in bytes a
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/1). In main.c, replace {1, 2, 3, 4, 5} with {2, 4, 6}. Choose Run code and read the new sum in Console. Why does the loop visit just three indices without changing its bound?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/1). In main.c, replace {1, 2, 3, 4, 5} with {2, 4, 6}. Predict count, the visited indexes and total. Add printf("count=%zu\n", count); immediately before the existing printf. Choose Run code and compare the count and sum in Console. Explain why the loop condition needs no edit.
+
+**Extend the example:** Restore the starter. Before the loop, assign count = 0; and predict the printed total. Run it. Explain how a program can represent an empty collection while the backing array still has space.
 
 ### References and help
 
@@ -87,9 +101,18 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 5.2 Character arrays and zero termination
 
-A C string is a sequence of characters terminated by a zero byte. A character array can hold a string, but an arbitrary character array is not automatically terminated.
+A C string is a sequence of bytes ending with a zero byte called the null terminator. To use an array as a string, make sure it contains that terminator within its valid storage.
 
-The initializer `char word[] = "cat";` reserves four elements: c, a, t, and the terminating zero. `strlen` counts characters before the first zero; sizeof word reports the storage size of this declared array. strlen requires a valid terminated string and may otherwise read outside the object. String length and available buffer capacity are different quantities that must be tracked deliberately.
+`char word[] = "cat";` creates four char elements. The first three store c, a and t. The fourth stores zero. `strlen(word)` counts bytes before the first zero. `sizeof word` gives the size of the declared array in C bytes. Calling strlen requires a terminated string within valid storage.
+
+**Four bytes before and after word[1] becomes NUL**
+
+| Index | Original byte | After the write |
+| --- | --- | --- |
+| 0 | c | c |
+| 1 | a | NUL |
+| 2 | t | t |
+| 3 | NUL | NUL |
 
 ### Length is different from storage size
 
@@ -112,13 +135,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** After adapting the starter, which can change first, the string length or the array capacity?
+
 Output:
 
 ```text
 length=3 capacity=4
 ```
 
-strlen returns 3 because the terminator is not part of the text. sizeof reports 4 bytes because the char array includes it. %zu is the printf conversion for size_t. Replacing the first character with a zero would make the string empty while leaving the array’s capacity unchanged.
+strlen returns 3 because its count ends before the terminator. sizeof returns 4 because it measures the entire array. %zu prints a size_t result. Replacing one of the existing letters with a zero can shorten the string while the array still has the same capacity.
 
 **Watch for:** The literal '\0' is the zero character used as a terminator; '0' is the printable digit character. Confusing them changes the contents and can leave a buffer unterminated.
 
@@ -129,11 +154,13 @@ strlen returns 3 because the terminator is not part of the text. sizeof reports 
 
 <details><summary>Answer</summary>
 
-4 chars. Three text characters plus one zero terminator require four char elements.
+4 chars. The three ASCII letters occupy three char elements. The zero terminator needs a fourth.
 
 </details>
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/2). In main.c, insert word[1] = '\0'; before printf. Predict the length= and capacity= fields, then choose Run code. Which quantity describes bytes before the terminator, and which includes all array storage?
+
+**Extend the example:** Restore the starter and insert word[0] = '\0'; just before printf. Predict length= and capacity=, then run. Explain where the first zero occurs and why the array still has four elements.
 
 ### References and help
 
@@ -157,9 +184,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 5.3 Reading lines with fgets
 
-Reading a complete line is often more useful than reading a whitespace-delimited word. fgets accepts a destination buffer and its capacity, limiting how much it writes.
+Read text into an array without writing past its end. One fgets call reads a bounded portion of a line. A long line can require another call.
 
-With a positive capacity of at least two, fgets reads at most capacity minus one characters, keeps a newline if it fits, and appends a zero terminator on success. It returns NULL when it cannot return a string, such as end-of-input before any characters. It can also return a partial line when the buffer fills first. Check its result before using the buffer, and do not assume every successful call consumed a whole logical line.
+With line’s 32-byte capacity, `fgets` reads at most 31 input bytes. It keeps the newline if it reaches it before the limit and adds a zero terminator after the bytes read on success. It returns `NULL` when input ends before any bytes arrive, or if a read error occurs. Check that result before using the buffer. Part 2 explains the pointer result.
 
 ### main.c
 
@@ -177,6 +204,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Where does the terminator go when the first read fills the available space?
+
 Input: `Ada Lovelace`
 
 Output:
@@ -185,7 +214,7 @@ Output:
 Read: Ada Lovelace
 ```
 
-The sample input contains a space, which fgets retains. Because it also retains the trailing newline, printf does not add a second one. The result check avoids reading uninitialized line contents when no input exists. The capacity here is a small fixed array size, which fits the int parameter expected by fgets.
+Ada Lovelace and its newline occupy 13 input bytes. fgets copies them and appends a zero terminator at index 13. printf displays the string after Read: and relies on that input newline. If fgets returns NULL, the starter prints no line as a message and returns without using the buffer.
 
 ### How fgets fills a buffer
 
@@ -195,7 +224,7 @@ The model always shows all 32 indexed bytes of line in fixed positions. Before t
 
 SP = space. ? = uninitialized, not a stored character.
 
-**Watch for:** Truncation needs an explicit policy: reject a long line, collect its remaining pieces, or intentionally work on chunks. This example reads one chunk; it is not a complete line-reading library.
+**Watch for:** The absence of a newline does not settle whether more text remains. A 31-byte chunk can end just before a newline or at the end of the input. Decide whether to read more, process a chunk, or reject a long line.
 
 **Check:** Can a successful fgets call return only part of a long line?
 
@@ -208,7 +237,9 @@ Yes. The capacity bounds each read. A long logical line can need more than one r
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/3). Open Input and clear the supplied text. Choose Run code and look for no line in Console. Then put 012345678901234567890123456789012345 in Input and run again. Count the digits after Read: and explain where the remaining byte of the 32-byte array goes.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/3). Clear Input and choose Run code. Find the no line message in Console. Paste 012345678901234567890123456789012345 into Input. Predict the number of digits the 32-byte buffer can store, then run. Count the digits after Read:. In the model, find the zero terminator’s index and the digits left unread.
+
+**Extend the example:** Compare three Input values using the buffer model after each run. Enter 012345678901234567890123456789 followed by Enter, then add a 0 before the newline, then remove the newline. Check whether the newline was copied, left unread, or absent from Input. The text printed in Console can hide that distinction.
 
 ### References and help
 
@@ -241,9 +272,17 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 5.4 String comparison, copying, and parsing
 
-String operations need both a valid terminator and an understanding of destination capacity. Use library functions according to their contracts rather than assuming the names imply safety.
+String functions have different contracts. Compare two terminated strings, write into a bounded destination, or convert numeric text. Read the result of each call before using it.
 
-`strcmp` compares string contents and promises a negative, zero, or positive result. The == operator does not compare string contents. A copy also needs enough destination capacity, including the terminator. snprintf reports how many characters it would have written, so a result at least as large as the capacity signals truncation. For numeric text, strtol supplies both a long result and the location where conversion stopped. That location is stored in a pointer named end; Part 2 explains the address mechanics. Here, follow the library contract to detect empty conversions, unwanted suffixes, and range failures.
+`strcmp` compares terminated strings by their unsigned byte values. It returns zero for equal contents, a negative value if the first differs with a smaller byte, and a positive value if it differs with a larger byte. The example uses `snprintf` to write into copy and checks its result before reading the buffer. The numeric half is an advanced library example. Follow its checks now, then revisit the pointer notation in Part 2.
+
+**Read the result before using the output**
+
+| Call | Result to check |
+| --- | --- |
+| strcmp | Zero means equal contents. |
+| snprintf | A negative result reports a failure. Otherwise the result counts bytes the call would write, excluding NUL. A count at least as large as capacity signals truncation. |
+| strtol | The long result comes with an end position. Check conversion, range and trailing text before casting. |
 
 ### main.c
 
@@ -277,6 +316,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Should this parser accept a number with a trailing letter?
+
 Output:
 
 ```text
@@ -284,7 +325,7 @@ same=1 copy=Ada
 number=42
 ```
 
-Ada fits in eight chars including its terminator, so the copy and comparison succeed. For the numeric text, reset errno before calling strtol with base 10. ERANGE signals a long-range failure. end == text means no conversion occurred, while *end != '\0' rejects an unconsumed suffix. Finally, check the int range before casting. Leading whitespace is accepted by strtol; this example deliberately rejects trailing whitespace or any other suffix. The address notation is introduced here as library scaffolding and developed fully in Part 2.
+Ada uses four bytes including its terminator and fits in copy[8]. The first line reports same=1 and copy=Ada. The numeric conversion resets errno and calls strtol with base 10. ERANGE signals a long-range error. If end equals text, no conversion occurred. If the byte at end is nonzero, text remains. The last comparisons reject a value outside int’s range. This policy accepts leading whitespace and a sign, and rejects trailing text.
 
 ### A parsed number can stop before the field ends
 
@@ -294,7 +335,7 @@ Which position must end reach before accepting the complete integer field? Origi
 
 Accept only after checking conversion occurred, errno is not ERANGE, *end is zero and the value fits int. An edited input such as 42x must be rejected despite its numeric prefix. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** A successful prefix conversion is not necessarily a valid whole input: "42x" begins with a number but fails this parser’s policy. Do not replace these checks with atoi, which does not provide the same error information. Likewise, a bounded copy can still truncate meaningful text, and strcmp need not return exactly -1 or 1.
+**Watch for:** A numeric prefix is only part of the input. The parser rejects 42x because x remains. A bounded copy can still truncate the intended text. Check for a negative snprintf result before treating its return value as a byte count.
 
 **Check:** What does strcmp(a, b) == 0 mean for two valid strings?
 
@@ -303,23 +344,26 @@ Accept only after checking conversion occurred, errno is not ERANGE, *end is zer
 
 <details><summary>Answer</summary>
 
-They have equal contents. strcmp compares the characters, not whether both expressions designate the same array.
+They have equal contents. strcmp compares the bytes in the strings. The two arrays can have equal contents at different addresses.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/4). In main.c, change char text[] = "42"; to char text[] = "42x";. Choose Run code and find invalid integer after same= and copy=. What does the end pointer show about the conversion? Try an empty string next.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/4). In main.c, replace the text initializer "42" with "42x". Predict the line after same= and choose Run code. Find invalid integer. Repeat with "". Identify the guard that rejects each input.
+
+**Extend the example:** Restore the starter. In the snprintf call only, change "Ada" to "1234567". Predict whether the copy fits and run. Change the same string to "12345678" and run again. Explain which count reaches the buffer capacity and why the second version prints copy did not fit.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: arrays (included in the explanation above) — Check array bounds, element types, and array-to-pointer conversion.
-- [Read strtol(3)](../../manuals/strtol.3.txt) (included) — Check endptr, accepted syntax, range errors, and full-input validation.
 - [Read strcmp(3)](../../manuals/strcmp.3.txt) (included) — Check the meaning of negative, zero, and positive results.
+- [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
 
 **Optional further reading (internet required):**
 
 - [C reference: arrays](https://en.cppreference.com/w/c/language/array.html)
+- [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
 
 Native source: `native/examples/arrays-strings-4.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
@@ -331,9 +375,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 5.5 Text statistics and word counting
 
-The chapter project counts characters and words in the first line of input. Define those words precisely before writing the loop: otherwise output disagreements may come from an unclear specification rather than a faulty implementation.
+The starter counts words in the first input line. The chapter practice also counts bytes. Decide which bytes count and when a new word begins before changing either counter.
 
-For this exercise, input is ASCII and the first line contains at most 127 bytes. Count every byte before a newline as a character, including spaces and tabs. A word is a maximal run of non-whitespace characters. Keep a Boolean in_word flag: when a non-whitespace character arrives while the flag is false, a new word begins. A whitespace character clears the flag. Passing an unsigned-char value to isspace avoids invalid negative char arguments.
+The exercise accepts ASCII text without embedded zero bytes, with up to 127 bytes before the first newline. Count every byte before that newline, including spaces and tabs. A word is a consecutive run of non-whitespace bytes. The in_word flag starts false. Whitespace clears it. A non-whitespace byte starts a new word only when the flag is false. Cast each char to unsigned char before calling isspace so negative char values are not passed as arguments.
 
 ### main.c
 
@@ -361,6 +405,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What changes when spaces repeat between two words?
+
 Input: `C is fun`
 
 Output:
@@ -369,17 +415,22 @@ Output:
 words=3
 ```
 
-For C is fun, each first letter after a boundary increases the word count; letters later in the same word do not. Multiple adjacent spaces therefore do not create extra words. The example counts words only. Your exercise adds a character counter while keeping the newline excluded. Test an empty input, whitespace-only input, and repeated spaces.
+For C is fun, C begins a word and the following space clears in_word. The i begins another word. The s stays in that word. The next space clears the flag and f begins the third word. Repeated spaces while the flag is false leave the count unchanged. The starter prints words=3. The chapter practice also counts the bytes before the newline.
 
-### A new word starts only outside a word
+### Follow each byte in C is fun
 
-Which transition increments words?
+- Line 14. C starts the first word. in_word was false before the C. (Index = 0, Byte = C, in_word after the step = true, words = 1)
+- Line 12. The space clears in_word. Whitespace ends the current word. (Index = 1, Byte = Space, in_word after the step = false, words = 1)
+- Line 14. i starts the second word. The preceding space cleared in_word. (Index = 2, Byte = i, in_word after the step = true, words = 2)
+- Line 13. s continues the second word. in_word is already true, so the new-word branch does not run. (Index = 3, Byte = s, in_word after the step = true, words = 2)
+- Line 12. The second space clears in_word. The following non-whitespace byte can begin a word. (Index = 4, Byte = Space, in_word after the step = false, words = 2)
+- Line 14. f starts the third word. The flag was false at the start of the step. (Index = 5, Byte = f, in_word after the step = true, words = 3)
+- Line 13. u continues the third word. in_word is already true. (Index = 6, Byte = u, in_word after the step = true, words = 3)
+- Line 13. n continues the third word. The count stays the same until a new word starts. (Index = 7, Byte = n, in_word after the step = true, words = 3)
+- Line 10. The loop stops at the newline. Neither the newline nor the later zero is a word byte. (Index = 8, Byte = Newline, in_word after the step = true, words = 3)
+- Line 19. The program prints the total. Three transitions began a word. (Index = —, Byte = —, in_word after the step = true, words = 3)
 
-Which transition increments words? Nodes: Outside word (in_word=false), Inside word (in_word=true). Connections: Outside word leads to Inside word (non-space: +1); Inside word leads to Outside word (whitespace). Non-whitespace while inside keeps the same word; whitespace while outside stays outside. The loop stops at newline or \0.. Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is a state model of the loop rule, not a counter for arbitrary edited programs.
-
-Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is a state model of the loop rule, not a counter for arbitrary edited programs. Illustration of the supplied example; edits do not update this picture.
-
-**Watch for:** This is byte-oriented ASCII processing, not a Unicode word segmenter. A long line is read only up to the buffer limit; the exercise’s contract avoids that truncation case, while a later robust input library must handle it.
+**Watch for:** The counting rule applies to ASCII bytes. At exactly 127 bytes before a newline, the buffer can hold all 127 bytes plus the zero terminator while leaving the newline unread. Longer lines need a separate reading policy. [Part 7 covers encodings and byte classification](https://snowch.github.io/c-foundry/#/chapter/portable-c/7).
 
 **Check:** Counting each run of non-whitespace characters as one word, how many words are in "  C   lab  "?
 
@@ -393,7 +444,7 @@ Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/5). In Input, replace the supplied line with one   two and choose Run code. Compare words= with the starter. Why do adjacent spaces leave in_word false without adding a second word boundary?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/5). Replace Input with one   two, using three spaces. Predict words= and choose Run code. Try three spaces by themselves, then empty Input. Explain why both give zero words. In the practice, add a byte counter and check that one   two contains nine bytes and two words.
 
 ### References and help
 
@@ -416,6 +467,10 @@ make example EXAMPLE=arrays-strings-5 RUN_ONLY=1
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
+
+Count all bytes before the first newline, including spaces and tabs. Each consecutive run of non-whitespace bytes counts as one word.
+
+### Count characters and words
 
 Edit `native/exercises/textstats.c`, then run:
 

@@ -1883,40 +1883,46 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": ""
   },
   "array-bounds": {
-    "title": "A four-element array has indices 0 through 3",
-    "caption": "Index 4 is the boundary, not another element.",
-    "description": "A four-element array has values 3, 6, 9, and 12 at indices 0, 1, 2, and 3. Index 4 lies just past its end and cannot be read or written as an element. The dashed boundary box is a marker, not additional allocated array storage.",
+    "title": "The five starter values have indexes 0 through 4",
+    "caption": "The loop stops when its index reaches the element count, 5.",
+    "description": "The starter stores 1, 2, 3, 4 and 5 at indexes 0 through 4. The dashed stop marker at index 5 is outside the array. The condition i < count stops the loop before an access at that index.",
     "kind": "cells",
     "data": {
       "cells": [
         {
           "label": "[0]",
-          "value": "3",
+          "value": "1",
           "detail": "",
           "state": "normal"
         },
         {
           "label": "[1]",
-          "value": "6",
+          "value": "2",
           "detail": "",
           "state": "normal"
         },
         {
           "label": "[2]",
-          "value": "9",
+          "value": "3",
           "detail": "",
           "state": "normal"
         },
         {
           "label": "[3]",
-          "value": "12",
+          "value": "4",
           "detail": "",
           "state": "normal"
         },
         {
-          "label": "Index 4",
+          "label": "[4]",
+          "value": "5",
+          "detail": "",
+          "state": "normal"
+        },
+        {
+          "label": "Index 5",
           "value": "STOP",
-          "detail": "not an element",
+          "detail": "outside array",
           "state": "boundary"
         }
       ]
@@ -1924,7 +1930,8 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "arrays-strings/1"
     ],
-    "note": "A one-past pointer may be formed for allowed operations, but it must not be dereferenced."
+    "note": "The dashed marker indicates the boundary. Only the five indexed elements provide storage.",
+    "placement": "after-example"
   },
   "record-table": {
     "title": "Rejected inserts leave the full table unchanged",
@@ -3770,55 +3777,6 @@ function learningFigure(model, id, cls='concept-diagram') {
     },
     "routes": [
       "arrays-strings/4"
-    ],
-    "placement": "after-example",
-    "focus": true
-  },
-  "model-arrays-strings-5": {
-    "title": "A new word starts only outside a word",
-    "caption": "Which transition increments words?",
-    "description": "Which transition increments words? Nodes: Outside word (in_word=false), Inside word (in_word=true). Connections: Outside word leads to Inside word (non-space: +1); Inside word leads to Outside word (whitespace). Non-whitespace while inside keeps the same word; whitespace while outside stays outside. The loop stops at newline or \\0.. Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is a state model of the loop rule, not a counter for arbitrary edited programs.",
-    "note": "Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is a state model of the loop rule, not a counter for arbitrary edited programs. Illustration of the supplied example; edits do not update this picture.",
-    "kind": "learning-model",
-    "data": {
-      "title": "A new word starts only outside a word",
-      "question": "Which transition increments words?",
-      "kind": "graph",
-      "nodes": [
-        {
-          "id": "out",
-          "label": "Outside word",
-          "x": 22,
-          "y": 50,
-          "detail": "in_word=false"
-        },
-        {
-          "id": "in",
-          "label": "Inside word",
-          "x": 78,
-          "y": 50,
-          "detail": "in_word=true"
-        }
-      ],
-      "edges": [
-        {
-          "from": "out",
-          "to": "in",
-          "label": "non-space: +1"
-        },
-        {
-          "from": "in",
-          "to": "out",
-          "label": "whitespace"
-        }
-      ],
-      "legend": "Non-whitespace while inside keeps the same word; whitespace while outside stays outside. The loop stops at newline or \\0.",
-      "height": 160,
-      "note": "Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is a state model of the loop rule, not a counter for arbitrary edited programs.",
-      "description": "Which transition increments words? Nodes: Outside word (in_word=false), Inside word (in_word=true). Connections: Outside word leads to Inside word (non-space: +1); Inside word leads to Outside word (whitespace). Non-whitespace while inside keeps the same word; whitespace while outside stays outside. The loop stops at newline or \\0.. Input is ASCII in this exercise. Pass an unsigned-char value to isspace. This is a state model of the loop rule, not a counter for arbitrary edited programs."
-    },
-    "routes": [
-      "arrays-strings/5"
     ],
     "placement": "after-example",
     "focus": true
