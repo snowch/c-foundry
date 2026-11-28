@@ -251,7 +251,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 C converts values when types differ, but the point at which a conversion happens matters. Converting a completed integer result cannot recover a fraction that integer division already discarded.
 
-When arithmetic mixes an int and a double, C converts the int to double before the calculation. A cast explicitly requests a conversion. In (double)7 / 2, the conversion applies to the first operand. In (double)(7 / 2), it applies to the result of the integer division. [Part 7 covers integer promotions and mixed signedness](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/5).
+When arithmetic mixes an int and a double, C converts the int to double before the calculation. A cast explicitly requests a conversion. In (double)7 / 2, the conversion applies to the first operand. In (double)(7 / 2), it applies to the result of the integer division. [Part 7 covers integer promotions and mixed signedness](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/4).
 
 **When the quotient acquires its type**
 
