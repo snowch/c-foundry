@@ -2,29 +2,28 @@
 
 Part 5: Build TinyDB. Teaching baseline: C17.
 
-Recognize a deliberately small SQL grammar and keep syntax, schema validation, and execution separate.
+Turn a NUL-terminated SQL string into tokens, check whether they form one supported statement, then store its meaning in a C struct. This byte-oriented, ASCII-compatible, case-sensitive teaching subset supports INSERT INTO people VALUES and SELECT * FROM people with an optional WHERE id equality. It is not a general SQL implementation. Keep syntax checking, schema validation and table changes separate.
 
 ## Outcomes
 
-- Tokenize bounded identifiers, numbers, and quoted strings.
+- Tokenize bounded words, unsigned numbers, quoted byte strings and punctuation.
 - Construct a typed statement only after complete syntax validation.
-- Reject trailing input and distinguish syntax from value errors.
+- Distinguish lexical, grammar, schema and table-operation errors; preserve state on rejection.
 
 ## 23.1 Tokens, keywords, identifiers, and literals
 
-Tokenization converts characters into categories such as keywords, identifiers, literals, and punctuation. It does not execute commands.
+A lexer groups source characters into tokens: words, numbers, quoted strings or punctuation. It does not execute a query.
 
-The lexer recognizes bounded ASCII words, checked unsigned 32-bit integers, quoted strings, and the punctuation needed by this grammar. It returns BAD for invalid or oversized tokens. Keywords are case-sensitive in this teaching dialect; changing that policy requires deliberate normalization rather than silently accepting some mixed-case forms.
+next advances l->p through a valid NUL-terminated input. It skips spaces, tabs, LF and CR outside tokens. A word starts with an ASCII letter or underscore, then may contain letters, digits and underscores; at most 31 bytes fit before the terminator. Decimal digits become uint32_t values, with a checked multiplication and addition. The lexer returns WORD for both keywords and names; the parser decides which words are allowed. Quoted strings and ; ( ) , * = have their own kinds. BAD means invalid or oversized input: stop rather than attempting recovery. The cursor may be inside the bad token. Quoted payload bytes are not validated as Unicode.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 typedef enum {
@@ -44,10 +43,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -111,36 +112,50 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
 
 int main(void) {
-  Lexer l = {"SELECT * FROM people;", {0}, 0};
-  Token token;
-  unsigned words = 0, numbers = 0, punctuation = 0;
-  while ((token = next(&l)) != END) {
-    if (token == BAD)
-      return 1;
-    if (token == WORD)
-      ++words;
-    else if (token == NUMBER)
-      ++numbers;
-    else if (token != STRING)
-      ++punctuation;
+  const char *sql = "SELECT * FROM people;";
+  Lexer l = {.p = sql};
+  unsigned words = 0, numbers = 0, strings = 0, punctuation = 0;
+  for (;;) {
+    Token t = next(&l);
+    printf("[%zu,%zu) %s", (size_t)(l.start - sql),
+           (size_t)(l.p - sql), token_name(t));
+    if (t == WORD || t == STRING) printf("(%s)", l.text);
+    if (t == NUMBER) printf("(%" PRIu32 ")", l.number);
+    puts("");
+    if (t == END || t == BAD) break;
+    if (t == WORD) ++words;
+    else if (t == NUMBER) ++numbers;
+    else if (t == STRING) ++strings;
+    else ++punctuation;
   }
-  printf("words=%u numbers=%u punctuation=%u\n", words, numbers, punctuation);
+  printf("words=%u numbers=%u strings=%u punctuation=%u\n",
+         words, numbers, strings, punctuation);
   return 0;
 }
 ```
 
+**Predict before running:** Predict the numbers of words, numbers, strings and punctuation in the original starter.
+
 Output:
 
 ```text
-words=3 numbers=0 punctuation=2
+[0,6) WORD(SELECT)
+[7,8) STAR
+[9,13) WORD(FROM)
+[14,20) WORD(people)
+[20,21) SEMI
+[21,21) END
+words=3 numbers=0 strings=0 punctuation=2
 ```
 
-SELECT, FROM, and people count as words. The star and semicolon count as punctuation. The lexer recognises these tokens without accessing a table.
+The output shows each half-open byte span (start included, end excluded), token kind and value where meaningful. END consumes no byte and is not counted. Three words and two punctuation tokens were read; no table was accessed. For BAD, the displayed span is only the consumed prefix, not necessarily the entire invalid token.
 
 **Watch for:** Treating a keyword-looking substring inside a quoted string as syntax corrupts valid data.
 
@@ -155,7 +170,9 @@ No. Lexing identifies categories and values; execution is a later stage.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/1). In main.c, change SELECT * FROM people; in l’s initializer to SELECT * FROM people WHERE id = 7;. Run code. Compare words=, numbers=, and punctuation= with the starter. Which token is the literal, and which punctuation token separates the column from its value?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/1). Change sql to SELECT * FROM people WHERE id = 7;. Predict the token kinds and values and the four counts before running. Identify NUMBER(7) and EQUAL. The new counts are five words, one number, zero strings and three punctuation tokens.
+
+**Extend the example:** Restore the starter, then try a 31-byte word and a 32-byte word, 4294967295 and 4294967296, and an unsupported punctuation mark in separate runs. Check the kind and consumed span; do not interpret the text or number field after BAD.
 
 ### References and help
 
@@ -179,19 +196,18 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 23.2 Whitespace, quoted strings, and malformed input
 
-Quoted strings can contain whitespace and escaped quotes. A lexer must distinguish a closing quote from a quote represented as data.
+Single quotes enclose a string token. Two consecutive quotes inside the string represent one quote character in the decoded value; spaces inside the quotes belong to that value.
 
-Inside a single-quoted string, this lexer interprets two adjacent quotes as one data quote. It rejects an unterminated string or a decoded value exceeding 31 bytes. Whitespace outside tokens is ignored; whitespace inside a quoted string is preserved. These are ASCII byte-oriented rules, not Unicode normalization.
+next copies decoded bytes into its 32-byte text buffer after the opening quote. A single closing quote finishes the token; two consecutive quotes copy one quote and advance past both. A terminator before a closing quote returns BAD. Each decoded byte must leave room for the final zero, so at most 31 decoded bytes fit. Space, tab, LF and CR outside tokens are skipped; inside quotes nonzero bytes are preserved except for doubled quotes. The lexer is byte-oriented, not a Unicode validator. The input must already be a valid NUL-terminated string.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 typedef enum {
@@ -211,10 +227,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -278,33 +296,37 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
 
 int main(void) {
-  Lexer l = {"  'Ada Lovelace'  'O''Brien'", {0}, 0};
-  if (next(&l) != STRING)
-    return 1;
-  puts(l.text);
-  if (next(&l) != STRING)
-    return 1;
-  puts(l.text);
-  Lexer bad = {"'unfinished", {0}, 0};
+  Lexer l = {.p = "  'Ada Lovelace'  'O''Brien'"};
+  for (;;) {
+    Token t = next(&l);
+    if (t == END) break;
+    if (t != STRING) { puts(token_name(t)); break; }
+    printf("string=[%s] bytes=%zu\n", l.text, strlen(l.text));
+  }
+  Lexer bad = {.p = "'unfinished"};
   printf("unterminated=%d\n", next(&bad) == BAD);
   return 0;
 }
 ```
 
+**Predict before running:** Predict how many decoded bytes the doubled quote contributes to the second string.
+
 Output:
 
 ```text
-Ada Lovelace
-O'Brien
+string=[Ada Lovelace] bytes=12
+string=[O'Brien] bytes=7
 unterminated=1
 ```
 
-The doubled quote contributes one character to O'Brien. The malformed third fixture reaches the end before a closing quote.
+The first string retains its space. The second has eight encoded payload bytes, but only seven decoded bytes because the doubled quote becomes one. next returns BAD for the separate unfinished token.
 
 **Watch for:** A fixed-size token buffer needs a decoded-length check before every write, including escaped data.
 
@@ -319,7 +341,9 @@ No, it represents one quote character. The lexer’s string state handles double
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/2). In main.c, replace 'Ada Lovelace' with '' inside the first lexer input string. Run code and compare the first two lines and unterminated=. How does a successfully read empty value differ from the rejected third input?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/2). Replace 'Ada Lovelace' with '' in l's initializer, leaving the other fixtures unchanged. Predict the bracketed value and length, then run. string=[] bytes=0 is a valid empty token, distinct from BAD.
+
+**Extend the example:** Restore the starter. Try 31 and 32 decoded bytes, a string with 30 letters followed by an encoded quote, and a string with no closing quote. Count decoded bytes rather than source characters. An empty string can be a valid token even if a subsequent schema rejects it.
 
 ### References and help
 
@@ -343,9 +367,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 23.3 A small SQL grammar
 
-A grammar specifies complete legal sequences, not just recognizable prefixes. Start with two statements you can test thoroughly.
+A grammar defines the complete legal token sequence. This parser accepts two statement shapes, and a valid prefix alone is not enough.
 
-The subset is INSERT INTO people VALUES (number, string, number); and SELECT * FROM people optionally followed by WHERE id = number. Both require a semicolon and end of input. The parser builds a temporary statement and assigns it to the output only after success, preserving output state after rejection.
+INSERT requires INSERT INTO people VALUES ( number , string , number ) ; then END. SELECT requires SELECT * FROM people, optionally WHERE id = number, then ; and END. Uppercase keywords and lowercase names are matched exactly. The lexer skips trailing space, tab, LF and CR before END. Numeric tokens are unsigned; signs, expressions and multiple statements are not supported. parse builds a local Statement and assigns *out only after the whole grammar succeeds; rejection preserves the caller’s fields. Syntax does not check schema or table state.
 
 ### Both SELECT branches must reach the end
 
@@ -358,62 +382,18 @@ This shows only the supported SELECT subset, not general SQL. Both paths require
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
 typedef enum {
   END,
   WORD,
@@ -431,10 +411,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -498,6 +480,11 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
+}
 bool keyword(Lexer *l, const char *word) {
   return next(l) == WORD && strcmp(l->text, word) == 0;
 }
@@ -509,7 +496,7 @@ typedef struct {
   uint32_t key;
 } Statement;
 bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+  Lexer l = {.p = sql};
   Statement s = {0};
   if (next(&l) != WORD)
     return false;
@@ -521,7 +508,7 @@ bool parse(const char *sql, Statement *out) {
     s.row.id = l.number;
     if (next(&l) != COMMA || next(&l) != STRING)
       return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
     if (next(&l) != COMMA || next(&l) != NUMBER)
       return false;
     s.row.score = l.number;
@@ -546,42 +533,46 @@ bool parse(const char *sql, Statement *out) {
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
-}
 
 int main(void) {
   Statement s = {0};
   bool good = parse("INSERT INTO people VALUES (1, 'Ada', 90);", &s);
-  printf("valid=%d missing_semicolon=%d trailing=%d\n", good,
-         !parse("SELECT * FROM people", &s),
-         !parse("SELECT * FROM people; garbage", &s));
+  bool second = parse("SELECT * FROM people", &s);
+  bool trailing = parse("SELECT * FROM people; garbage", &s);
+  printf("valid=%d second_rejected=%d trailing=%d\n", good, !second, !trailing);
+  printf("retained_insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
+         s.kind == INSERT_STMT, s.row.id, s.row.name, s.row.score);
   return 0;
 }
 ```
 
+**Predict before running:** Which input changes the caller-owned statement?
+
 Output:
 
 ```text
-valid=1 missing_semicolon=1 trailing=1
+valid=1 second_rejected=1 trailing=1
+retained_insert=1 id=1 name=Ada score=90
 ```
 
-The valid insert matches the complete production. The other strings fail because the required terminator or end-of-input contract is violated.
+The INSERT matches every required token. The second statement lacks its semicolon; the third has a word following its semicolon. Both reject, so the stored INSERT remains unchanged. The calls are separate statements; their execution order is explicit.
 
 **Watch for:** Accepting a valid prefix while ignoring trailing tokens can hide malformed or unintended commands.
 
-**Check:** In the single-statement SQL grammar taught here, what must follow the semicolon?
+**Check:** After the required semicolon, what may remain?
 
-1. End of input
-2. Any ignored characters
+1. Only whitespace skipped by the lexer, then end of input
+2. Arbitrary additional tokens
 
 <details><summary>Answer</summary>
 
-End of input. A single-statement parser must consume the entire statement.
+Only whitespace skipped by the lexer, then end of input. The parser requires the next token to be END.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/3). In main.c, change the second SQL string from SELECT * FROM people to SELECT * FROM people; and rename missing_semicolon= to second_rejected=. Run code. Which two Console checks report acceptance and which still reports trailing text?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/3). Add a semicolon to the second SELECT string only. Predict all Boolean fields and the retained statement fields. The second parse now succeeds and overwrites s; the third still rejects. Explain why second_rejected=0 means acceptance.
+
+**Extend the example:** Restore the starter. Add space and a tab after the accepted INSERT semicolon, then a trailing word in a separate run. Verify full consumption and, for rejection, compare all logical fields of a sentinel Statement rather than comparing padding bytes.
 
 ### References and help
 
@@ -613,9 +604,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 23.4 Building a statement representation
 
-A statement representation should retain semantic values rather than pointers into a lexer’s reused token buffer.
+After checking syntax, copy the meaning into typed fields that outlive the local lexer.
 
-The parser copies the insert’s bounded name into the statement and stores numeric values in typed fields. A SELECT records whether it has a key predicate and the key itself. It does not store raw SQL fragments for execution to reinterpret. This tagged representation lets validation and execution dispatch on Kind.
+Statement has a kind and fields for both statement shapes; it is not a union. INSERT uses row.id, row.name and row.score. Copy the decoded name because l.text is reused for later tokens and has automatic lifetime ending when parse returns. SELECT uses filtered and, only if filtered is true, key. The parser zero-initializes unused fields. A filtered SELECT with key zero is syntactically valid; the positive-key rule applies to inserted rows.
 
 ### A query passes through distinct responsibilities
 
@@ -628,62 +619,18 @@ A conceptual pipeline, not evidence that every SQL feature or optimizer transfor
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
 typedef enum {
   END,
   WORD,
@@ -701,10 +648,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -768,6 +717,11 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
+}
 bool keyword(Lexer *l, const char *word) {
   return next(l) == WORD && strcmp(l->text, word) == 0;
 }
@@ -779,7 +733,7 @@ typedef struct {
   uint32_t key;
 } Statement;
 bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+  Lexer l = {.p = sql};
   Statement s = {0};
   if (next(&l) != WORD)
     return false;
@@ -791,7 +745,7 @@ bool parse(const char *sql, Statement *out) {
     s.row.id = l.number;
     if (next(&l) != COMMA || next(&l) != STRING)
       return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
     if (next(&l) != COMMA || next(&l) != NUMBER)
       return false;
     s.row.score = l.number;
@@ -816,16 +770,17 @@ bool parse(const char *sql, Statement *out) {
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
-}
 
 int main(void) {
   Statement s = {0};
-  if (!parse("SELECT * FROM people WHERE id = 7;", &s))
-    return 1;
-  printf("select=%d filtered=%d id=%u\n", s.kind == SELECT_STMT, s.filtered,
-         (unsigned)s.key);
+  if (!parse("SELECT * FROM people WHERE id = 7;", &s)) return 1;
+  printf("select=%d filtered=%d id=%" PRIu32 "\n",
+         s.kind == SELECT_STMT, s.filtered, s.key);
+  Statement insertion = {0};
+  if (!parse("INSERT INTO people VALUES (1, 'Ada', 90);", &insertion)) return 1;
+  printf("insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
+         insertion.kind == INSERT_STMT, insertion.row.id,
+         insertion.row.name, insertion.row.score);
   return 0;
 }
 ```
@@ -834,11 +789,20 @@ Output:
 
 ```text
 select=1 filtered=1 id=7
+insert=1 id=1 name=Ada score=90
 ```
 
-The filtered flag distinguishes an explicit key predicate from an unfiltered scan; zero-initialized spare fields are not used as a substitute for that flag.
+The first statement stores the SELECT tag, a true predicate flag and key 7. The second stores the INSERT tag and a copied Row, including Ada after all subsequent token reads and after the local lexer has ceased to exist. Neither statement executes a query.
 
-**Watch for:** Keeping l.text pointers in the statement would make earlier tokens change when the lexer reads the next token.
+**Which fields carry meaning?**
+
+| Statement kind | Meaningful values | Unused fields |
+| --- | --- | --- |
+| INSERT | row.id, row.name, row.score | filtered, key |
+| SELECT without WHERE | filtered=false | row, key |
+| SELECT with WHERE | filtered=true, key | row |
+
+**Watch for:** A pointer into l.text would refer to a reused token buffer that ceases to exist when parse returns. Copy the needed bytes into the caller-owned Statement.
 
 **Check:** Why must the statement copy a string value out of the lexer’s reusable token buffer?
 
@@ -847,11 +811,13 @@ The filtered flag distinguishes an explicit key predicate from an unfiltered sca
 
 <details><summary>Answer</summary>
 
-The lexer’s token buffer is reused. The statement needs stable data after subsequent token reads.
+The lexer’s token buffer is reused. The token buffer is reused and its lifetime ends when parse returns; the caller needs stable bytes.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/4). In main.c, change id = 7 to id = 3 in the SELECT string. Run code and compare select=, filtered=, and id=. Which field preserves the same meaning but carries a new value?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/4). Change id = 7 to id = 3 in the SELECT. Predict and run. Next remove the WHERE clause, keeping the semicolon. Explain why filtered=0 matters more than the unused key’s displayed zero.
+
+**Extend the example:** Restore the starter and use WHERE id = 0. Observe that filtered remains true. Change the INSERT name to a decoded doubled-quote string and observe the copied name after parsing.
 
 ### References and help
 
@@ -875,19 +841,18 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 23.5 Clear syntax and validation errors
 
-Syntax errors and invalid values are different failures. Report them before mutating the table.
+A grammatically valid statement can violate the schema. Report which stage fails before changing a table.
 
-A row ID of zero is syntactically a number but violates the schema. A missing closing parenthesis is a syntax error and should not reach validation. The example’s Boolean stages keep the distinction explicit; a user-facing parser can additionally retain the failing source offset and expected token to produce a precise diagnostic.
+For syntax, take reads the next token and match compares its kind and, for a word, spelling. Errors distinguish BAD (lexical) from a grammar mismatch, store the unexpected token’s zero-based byte offset in the original valid NUL-terminated source, and name the expected token or word. The parser commits the new Statement only after END. validate then rejects unknown kinds and INSERT rows with a zero ID or an empty or unterminated name. SELECT accepts key zero. Schema and execution diagnostics identify the rule, not a source position. Duplicate IDs and capacity are checked by the table operation after validation.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 enum { TABLE_CAP = 8 };
@@ -917,27 +882,6 @@ Status insert_row(Table *t, Row row) {
   t->rows[t->count++] = row;
   return OK;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
 typedef enum {
   END,
   WORD,
@@ -955,10 +899,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -1022,8 +968,10 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
@@ -1032,54 +980,101 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
-bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+
+typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
+typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage) {
+  const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
+  return names[stage];
+}
+bool match(Lexer *l, Token got, Token want, const char *word,
+           const char *sql, Error *error) {
+  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;
+  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,
+                   (size_t)(l->start - sql), word ? word : token_name(want)};
+  return false;
+}
+bool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {
+  return match(l, next(l), want, word, sql, error);
+}
+
+bool parse(const char *sql, Statement *out, Error *error) {
+  Lexer l = {.p = sql};
   Statement s = {0};
-  if (next(&l) != WORD)
-    return false;
-  if (strcmp(l.text, "INSERT") == 0) {
+  *error = (Error){ACCEPTED, 0, ""};
+  Token first = next(&l);
+  if (first == WORD && strcmp(l.text, "INSERT") == 0) {
     s.kind = INSERT_STMT;
-    if (!keyword(&l, "INTO") || !keyword(&l, "people") ||
-        !keyword(&l, "VALUES") || next(&l) != LP || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, WORD, "INTO", sql, error) ||
+        !take(&l, WORD, "people", sql, error) ||
+        !take(&l, WORD, "VALUES", sql, error) ||
+        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.id = l.number;
-    if (next(&l) != COMMA || next(&l) != STRING)
-      return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
-    if (next(&l) != COMMA || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.score = l.number;
-    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)
-      return false;
-  } else if (strcmp(l.text, "SELECT") == 0) {
+    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;
+  } else if (first == WORD && strcmp(l.text, "SELECT") == 0) {
     s.kind = SELECT_STMT;
-    if (next(&l) != STAR || !keyword(&l, "FROM") || !keyword(&l, "people"))
-      return false;
+    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, "FROM", sql, error) ||
+        !take(&l, WORD, "people", sql, error)) return false;
     Token t = next(&l);
     if (t == WORD && strcmp(l.text, "WHERE") == 0) {
-      if (!keyword(&l, "id") || next(&l) != EQUAL || next(&l) != NUMBER)
-        return false;
+      if (!take(&l, WORD, "id", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||
+          !take(&l, NUMBER, NULL, sql, error)) return false;
       s.filtered = true;
       s.key = l.number;
       t = next(&l);
     }
-    if (t != SEMI || next(&l) != END)
-      return false;
-  } else
+    if (!match(&l, t, SEMI, NULL, sql, error)) return false;
+  } else {
+    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,
+                     (size_t)(l.start - sql), "INSERT or SELECT"};
     return false;
+  }
+  if (!take(&l, END, NULL, sql, error)) return false;
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
+bool validate(const Statement *s, Error *error) {
+  *error = (Error){ACCEPTED, 0, ""};
+  if (s->kind == SELECT_STMT) return true;
+  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&
+      memchr(s->row.name, 0, sizeof s->row.name)) return true;
+  *error = (Error){SCHEMA, 0, "valid kind, positive inserted ID and terminated nonempty name"};
+  return false;
 }
 
-int main(void) {
+void report(const Error *error) {
+  printf("%s", stage_name(error->stage));
+  if (error->stage == LEXICAL || error->stage == GRAMMAR)
+    printf(" offset=%zu", error->offset);
+  if (error->stage != ACCEPTED) printf(" expected=%s", error->expected);
+  puts("");
+}
+Error check_or_insert(Table *t, const char *sql) {
   Statement s = {0};
-  bool syntax = parse("INSERT INTO people VALUES (0, 'Ada', 90);", &s);
-  printf("parsed=%d value_rejected=%d\n", syntax, syntax && !validate(&s));
-  printf("syntax_rejected=%d\n",
-         !parse("INSERT INTO people VALUES (1, 'Ada', 90;", &s));
+  Error error;
+  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;
+  if (s.kind == INSERT_STMT) {
+    Status status = insert_row(t, s.row);
+    if (status == DUPLICATE) error = (Error){EXECUTION, 0, "new key"};
+    else if (status == FULL) error = (Error){EXECUTION, 0, "available capacity"};
+    else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
+  }
+  return error;
+}
+int main(void) {
+  Table t = {0};
+  Error e = check_or_insert(&t, "INSERT INTO people VALUES (2, 'Grace', 80);");
+  report(&e);
+  e = check_or_insert(&t, "INSERT INTO people VALUES (0, 'Ada', 90);");
+  report(&e);
+  e = check_or_insert(&t, "INSERT INTO people VALUES (1, 'Ada', 90;");
+  report(&e);
+  printf("rows=%zu first=%" PRIu32 " | %s | %" PRIu32 "\n",
+         t.count, t.rows[0].id, t.rows[0].name, t.rows[0].score);
   return 0;
 }
 ```
@@ -1087,11 +1082,21 @@ int main(void) {
 Output:
 
 ```text
-parsed=1 value_rejected=1
-syntax_rejected=1
+accepted
+schema expected=valid kind, positive inserted ID and terminated nonempty name
+grammar offset=39 expected=RP
+rows=1 first=2 | Grace | 80
 ```
 
-The zero-ID statement reaches validation and is rejected there. The missing-parenthesis statement never produces a valid new statement.
+The first command inserts Grace. The zero-ID statement parses but fails schema validation, while the missing right parenthesis fails at the semicolon (byte offset 39). Neither rejected command changes the existing row. This demonstration reports accepted SELECT without running its scan; actual query execution is the next chapter.
+
+**Where the original commands stop**
+
+| Input | Last stage | Effect |
+| --- | --- | --- |
+| Grace, ID 2 | Accepted INSERT | Append Grace |
+| Ada, ID 0 | Schema | No table change |
+| Missing ) | Grammar (offset 39, RP) | No table change |
 
 **Watch for:** Do not partially insert a row while still parsing later fields; a later syntax failure must leave the table unchanged.
 
@@ -1106,7 +1111,9 @@ Schema validation. Zero is a valid numeric token but an invalid key under this s
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/5). In main.c, change only the first INSERT’s ID from 0 to 1. Run code and compare parsed=, value_rejected=, and syntax_rejected=. Which stage now accepts the first statement, and which still rejects the malformed second statement?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/parsing/5). Change only the second INSERT ID from 0 to 1, leaving the Grace starter and malformed third string unchanged. Predict the stages and row count, then run. The second insert now succeeds; the third still reports a grammar error. The original first row remains Grace.
+
+**Extend the example:** Restore the starter. Try an empty quoted name, an oversized number and a duplicate key in separate runs. Observe schema, lexical and execution errors (duplicate expects a new key), respectively; verify count and all logical fields of the original row remain unchanged.
 
 ### References and help
 
@@ -1130,14 +1137,16 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Parse a small SQL subset and explain malformed statements.
+Test structured diagnostics and unchanged state for rejected statements.
 
-1. Return structured errors containing stage, source offset, and expected token.
-2. Test a missing semicolon, trailing tokens, an unterminated string, ID zero, and an oversized number; check that rejected input preserves the output statement and table.
+1. Use the completed Error stage, byte offset and expected-token interface in parsing-5. Extend main to check actual error fields rather than only printed strings.
+2. Check a missing semicolon, trailing token, unterminated string, oversized unsigned number, ID zero, empty name and duplicate ID. Initialize a sentinel Statement before rejected syntax and a populated table before rejected operations.
+3. For a valid INSERT and SELECT, compare the typed fields to independent expected values. Check filtered SELECT with key zero; do not execute a SELECT scan yet.
 
 ### Check your work
 
-- Check the reported stage and source position; rejected syntax must not change the output statement or table.
+- Compare lexical and grammar offsets to the beginning of the unexpected token; schema and operation errors have no source offset.
+- Compare each logical Statement or Row field and count after rejection; do not compare struct padding.
 
 Baseline command (checks original output, not every extension):
 

@@ -1,59 +1,15 @@
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
 typedef enum {
   END,
   WORD,
@@ -71,10 +27,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -138,6 +96,11 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
+}
 bool keyword(Lexer *l, const char *word) {
   return next(l) == WORD && strcmp(l->text, word) == 0;
 }
@@ -149,7 +112,7 @@ typedef struct {
   uint32_t key;
 } Statement;
 bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+  Lexer l = {.p = sql};
   Statement s = {0};
   if (next(&l) != WORD)
     return false;
@@ -161,7 +124,7 @@ bool parse(const char *sql, Statement *out) {
     s.row.id = l.number;
     if (next(&l) != COMMA || next(&l) != STRING)
       return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
     if (next(&l) != COMMA || next(&l) != NUMBER)
       return false;
     s.row.score = l.number;
@@ -186,15 +149,16 @@ bool parse(const char *sql, Statement *out) {
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
-}
 
 int main(void) {
   Statement s = {0};
-  if (!parse("SELECT * FROM people WHERE id = 7;", &s))
-    return 1;
-  printf("select=%d filtered=%d id=%u\n", s.kind == SELECT_STMT, s.filtered,
-         (unsigned)s.key);
+  if (!parse("SELECT * FROM people WHERE id = 7;", &s)) return 1;
+  printf("select=%d filtered=%d id=%" PRIu32 "\n",
+         s.kind == SELECT_STMT, s.filtered, s.key);
+  Statement insertion = {0};
+  if (!parse("INSERT INTO people VALUES (1, 'Ada', 90);", &insertion)) return 1;
+  printf("insert=%d id=%" PRIu32 " name=%s score=%" PRIu32 "\n",
+         insertion.kind == INSERT_STMT, insertion.row.id,
+         insertion.row.name, insertion.row.score);
   return 0;
 }

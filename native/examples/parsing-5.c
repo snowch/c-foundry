@@ -1,9 +1,8 @@
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 enum { TABLE_CAP = 8 };
@@ -33,27 +32,6 @@ Status insert_row(Table *t, Row row) {
   t->rows[t->count++] = row;
   return OK;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
 typedef enum {
   END,
   WORD,
@@ -71,10 +49,12 @@ typedef struct {
   const char *p;
   char text[32];
   uint32_t number;
+  const char *start;
 } Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -138,8 +118,10 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
@@ -148,53 +130,100 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
-bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+
+typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
+typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage) {
+  const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
+  return names[stage];
+}
+bool match(Lexer *l, Token got, Token want, const char *word,
+           const char *sql, Error *error) {
+  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;
+  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,
+                   (size_t)(l->start - sql), word ? word : token_name(want)};
+  return false;
+}
+bool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {
+  return match(l, next(l), want, word, sql, error);
+}
+
+bool parse(const char *sql, Statement *out, Error *error) {
+  Lexer l = {.p = sql};
   Statement s = {0};
-  if (next(&l) != WORD)
-    return false;
-  if (strcmp(l.text, "INSERT") == 0) {
+  *error = (Error){ACCEPTED, 0, ""};
+  Token first = next(&l);
+  if (first == WORD && strcmp(l.text, "INSERT") == 0) {
     s.kind = INSERT_STMT;
-    if (!keyword(&l, "INTO") || !keyword(&l, "people") ||
-        !keyword(&l, "VALUES") || next(&l) != LP || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, WORD, "INTO", sql, error) ||
+        !take(&l, WORD, "people", sql, error) ||
+        !take(&l, WORD, "VALUES", sql, error) ||
+        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.id = l.number;
-    if (next(&l) != COMMA || next(&l) != STRING)
-      return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
-    if (next(&l) != COMMA || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.score = l.number;
-    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)
-      return false;
-  } else if (strcmp(l.text, "SELECT") == 0) {
+    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;
+  } else if (first == WORD && strcmp(l.text, "SELECT") == 0) {
     s.kind = SELECT_STMT;
-    if (next(&l) != STAR || !keyword(&l, "FROM") || !keyword(&l, "people"))
-      return false;
+    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, "FROM", sql, error) ||
+        !take(&l, WORD, "people", sql, error)) return false;
     Token t = next(&l);
     if (t == WORD && strcmp(l.text, "WHERE") == 0) {
-      if (!keyword(&l, "id") || next(&l) != EQUAL || next(&l) != NUMBER)
-        return false;
+      if (!take(&l, WORD, "id", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||
+          !take(&l, NUMBER, NULL, sql, error)) return false;
       s.filtered = true;
       s.key = l.number;
       t = next(&l);
     }
-    if (t != SEMI || next(&l) != END)
-      return false;
-  } else
+    if (!match(&l, t, SEMI, NULL, sql, error)) return false;
+  } else {
+    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,
+                     (size_t)(l.start - sql), "INSERT or SELECT"};
     return false;
+  }
+  if (!take(&l, END, NULL, sql, error)) return false;
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
+bool validate(const Statement *s, Error *error) {
+  *error = (Error){ACCEPTED, 0, ""};
+  if (s->kind == SELECT_STMT) return true;
+  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&
+      memchr(s->row.name, 0, sizeof s->row.name)) return true;
+  *error = (Error){SCHEMA, 0, "valid kind, positive inserted ID and terminated nonempty name"};
+  return false;
 }
 
-int main(void) {
+void report(const Error *error) {
+  printf("%s", stage_name(error->stage));
+  if (error->stage == LEXICAL || error->stage == GRAMMAR)
+    printf(" offset=%zu", error->offset);
+  if (error->stage != ACCEPTED) printf(" expected=%s", error->expected);
+  puts("");
+}
+Error check_or_insert(Table *t, const char *sql) {
   Statement s = {0};
-  bool syntax = parse("INSERT INTO people VALUES (0, 'Ada', 90);", &s);
-  printf("parsed=%d value_rejected=%d\n", syntax, syntax && !validate(&s));
-  printf("syntax_rejected=%d\n",
-         !parse("INSERT INTO people VALUES (1, 'Ada', 90;", &s));
+  Error error;
+  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;
+  if (s.kind == INSERT_STMT) {
+    Status status = insert_row(t, s.row);
+    if (status == DUPLICATE) error = (Error){EXECUTION, 0, "new key"};
+    else if (status == FULL) error = (Error){EXECUTION, 0, "available capacity"};
+    else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
+  }
+  return error;
+}
+int main(void) {
+  Table t = {0};
+  Error e = check_or_insert(&t, "INSERT INTO people VALUES (2, 'Grace', 80);");
+  report(&e);
+  e = check_or_insert(&t, "INSERT INTO people VALUES (0, 'Ada', 90);");
+  report(&e);
+  e = check_or_insert(&t, "INSERT INTO people VALUES (1, 'Ada', 90;");
+  report(&e);
+  printf("rows=%zu first=%" PRIu32 " | %s | %" PRIu32 "\n",
+         t.count, t.rows[0].id, t.rows[0].name, t.rows[0].score);
   return 0;
 }
