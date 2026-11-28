@@ -469,6 +469,74 @@ int main(void) {
 }
 `;
 
+
+const tablesWorkshopFixture = String.raw`enum { KEYS=12 };
+typedef struct {
+  Row by_id[KEYS];
+  int present[KEYS];
+  uint32_t order[TABLE_CAP];
+  size_t n;
+} Reference;
+
+static Status reference_step(Reference *r, int op, Row row) {
+  uint32_t id=row.id;
+  if(op==0) {
+    if(!id || !row.name[0])return INVALID;
+    if(r->present[id])return DUPLICATE;
+    if(r->n==TABLE_CAP)return FULL;
+    r->by_id[id]=row;
+    r->present[id]=1;
+    r->order[r->n++]=id;
+    return OK;
+  }
+  if(!r->present[id])return MISSING;
+  if(op==1)r->by_id[id].score=row.score;
+  else {
+    size_t at=0;
+    while(at<r->n && r->order[at]!=id)++at;
+    if(at==r->n)return MISSING;
+    for(size_t j=at+1;j<r->n;++j)r->order[j-1]=r->order[j];
+    --r->n;r->present[id]=0;
+  }
+  return OK;
+}
+
+static int agrees(const Table *t,const Reference *r) {
+  if(t->count!=r->n || t->count>TABLE_CAP)return 0;
+  for(size_t i=0;i<r->n;++i) {
+    uint32_t id=r->order[i];
+    const Row *actual=&t->rows[i],*expected=&r->by_id[id];
+    if(actual->id!=id || actual->score!=expected->score ||
+       !memchr(actual->name,0,sizeof actual->name) ||
+       strcmp(actual->name,expected->name)!=0 || find_row(t,id)!=(int)i)return 0;
+  }
+  for(uint32_t id=0;id<KEYS;++id)if(!r->present[id] && find_row(t,id)!=-1)return 0;
+  return 1;
+}
+
+int main(void) {
+  unsigned verified=0;
+  for(uint32_t seed=1;seed<=32;++seed) {
+    Table t={.count=0};Reference r={.n=0};uint32_t rng=seed;
+    for(unsigned step=0;step<256;++step) {
+      rng=rng*UINT32_C(1664525)+UINT32_C(1013904223);
+      int op=(int)((rng>>16)%3);uint32_t id=(rng>>20)%KEYS;
+      Row row={id,"",rng%1000};
+      strcpy(row.name,(rng&7)==0?"":(rng&1)?"Ada":"Grace");
+      Status expected=reference_step(&r,op,row);
+      Status actual=op==0?insert_row(&t,row):op==1?update_score(&t,id,row.score):delete_row(&t,id);
+      if(actual!=expected||!agrees(&t,&r)) {
+        printf("FAIL seed=%" PRIu32 " step=%u\n",seed,step);
+        return 1;
+      }
+      ++verified;
+    }
+  }
+  printf("verified=%u\n",verified);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -1512,6 +1580,48 @@ const chapters = {
       ]
     },
     tables: { 1: ['id','name','score'],4:['insert-demo','select','Other line'] }
+  },
+  tables: {
+    practices: ['query'],
+    tablesWorkshop: true,
+    starters: [
+      'count=1 stored=Ada source=Xda','2 | Grace | 80\n1 | Ada | 90\nmissing=1',
+      'duplicate=1 full=1 extra_ok=0 count=8 extra_present=0 reject_preserved=1',
+      '2 | Grace | 99\nmissing=1 count=1','2 | Grace | 88\ntable contract passed'
+    ],
+    variants: {
+      1: [
+        { edits: [["source.name[0] = 'X'","source.name[0] = 'E'"]], output:'count=1 stored=Ada source=Eda' },
+        { edits: [['  return 0;', '  source.id=9;source.score=0;\n  printf("stored_id=%" PRIu32 " stored_score=%" PRIu32 "\\n",t.rows[0].id,t.rows[0].score);\n  return 0;']], output:'count=1 stored=Ada source=Xda\nstored_id=7 stored_score=95' }
+      ],
+      2: [
+        { edits: [['find_row(&t, 99)','find_row(&t, 1)']], output:'2 | Grace | 80\n1 | Ada | 90\nmissing=0\nposition=1 id=1 name=Ada' },
+        { edits: [['find_row(&t, 99)','find_row(&t, 2)']], output:'2 | Grace | 80\n1 | Ada | 90\nmissing=0\nposition=0 id=2 name=Grace' },
+        { edits: [['  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;\n','']], output:'missing=1' }
+      ],
+      3: [
+        { edits: [['i <= TABLE_CAP','i <= TABLE_CAP - 1']], output:'duplicate=1 full=0 extra_ok=1 count=8 extra_present=1 reject_preserved=1' },
+        { edits: [['\n  return 0;\n}', '\n  before=t; Status invalid=insert_row(&t,(Row){1,"",0});\n  printf("invalid=%d unchanged=%d\\n",invalid==INVALID,same_rows(&t,&before));\n  return 0;\n}']], output:'duplicate=1 full=1 extra_ok=0 count=8 extra_present=0 reject_preserved=1\ninvalid=1 unchanged=1' }
+      ],
+      4: [
+        { edits: [['if (delete_row(&t, 1) != OK)','if (delete_row(&t, 2) != OK)']], output:'1 | Ada | 90\nmissing=0 count=0' },
+        { edits: [['  if (update_score(&t, 2, 99)', '  Status missing=update_score(&t,9,0);\n  printf("missing_update=%d\\n",missing==MISSING); display(&t);\n  if (update_score(&t, 2, 99)']], output:'missing_update=1\n1 | Ada | 90\n2 | Grace | 80\n2 | Grace | 99\nmissing=1 count=1' }
+      ],
+      5: [
+        { edits: [['update_score(&t, 2, 88)','update_score(&t, 2, 95)']], error:/FAIL update state/ },
+        { edits: [['update_score(&t, 2, 88)','update_score(&t, 2, 95)'],['before.rows[1].score = 88','before.rows[1].score = 95'],['t.rows[i].score != 88','t.rows[i].score != 95']], output:'2 | Grace | 95\ntable contract passed' },
+        { edits: [['{2, "Other", 0}','{2, "Different", 7}']], output:'2 | Grace | 88\ntable contract passed' }
+      ]
+    },
+    models: {
+      4: [
+        [57,['1 | Ada | 90','spare','1'],''],[58,['1 | Ada | 90','2 | Grace | 80','2'],''],
+        [37,['1 | Ada | 90','2 | Grace | 99','2'],''],[45,['2 | Grace | 99','2 | Grace | 99 (temporary)','2'],''],
+        [46,['2 | Grace | 99','spare','1'],''],[61,['2 | Grace | 99','spare','1'],'2 | Grace | 99'],
+        [63,['2 | Grace | 99','spare','1'],'2 | Grace | 99\nmissing=1 count=1']
+      ]
+    },
+    tables: { 3: ['Invalid row','Valid existing ID','Valid new ID, full table','Valid new ID, spare capacity'] }
   }
 };
 
@@ -1646,7 +1756,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1901,6 +2011,15 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.ok(main > 0);
       await editor.fill(source.slice(0, main) + databaseWorkshopFixture);
       await run('empty=1 invalid=1 copied=1 full=1 duplicate=1 invalid_full=1 preserved=1 count=8');
+    }
+    if (cases.tablesWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source = await editor.inputValue();
+      const main = source.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(source.slice(0, main) + tablesWorkshopFixture);
+      await run('verified=8192');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

@@ -290,7 +290,7 @@ window.PART_FIVE = {
     }
   },
   "tables": {
-    "intro": "Implement row lifecycle operations while keeping key uniqueness and initialized-count invariants true.",
+    "intro": "Implement insert, find, update and delete. Track the live part of a bounded array, enforce unique IDs, and verify that rejected operations preserve existing rows. find_row returns a position or −1; mutating operations return a Status.",
     "outcomes": [
       "Insert, find, update, and delete through an explicit status API.",
       "Preserve state after rejected operations.",
@@ -298,11 +298,11 @@ window.PART_FIVE = {
     ],
     "topics": {
       "1": {
-        "intro": "A table’s initialized count is not its reserved capacity. Only rows below count belong to the logical table.",
-        "explanation": "Table t = {.count = 0} initializes an empty table; its other members are zero-initialized too. Row assignment copies embedded arrays as part of the struct, while pointer fields would require a separate ownership policy. The fixed array avoids allocation during table operations but imposes a deliberate capacity limit. The name field must contain a terminator within its 32 bytes.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  Row source = {7, \"Ada\", 95};\n  insert_row(&t, source);\n  source.name[0] = 'X';\n  printf(\"count=%zu stored=%s source=%s\\n\", t.count, t.rows[0].name,\n         source.name);\n  return 0;\n}\n",
+        "intro": "Capacity is how many slots the table reserves. count is how many slots currently belong to its logical sequence.",
+        "explanation": "Table t = {.count = 0}; initializes the count and zero-initializes the other members. The fixed array reserves eight Row objects. Only indices below count belong to the table. A Row assignment copies every member, including the embedded 32-byte name array. Copying a pointer member would copy an address and require a separate ownership rule. A valid stored name is nonempty and terminated within its array. Fixed storage needs no dynamic allocation for these edits but sets a capacity limit.",
+        "code": "#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nint main(void) {\n  Table t = {.count = 0};\n  Row source = {7, \"Ada\", 95};\n  if (insert_row(&t, source) != OK) return 1;\n  source.name[0] = 'X';\n  printf(\"count=%zu stored=%s source=%s\\n\", t.count, t.rows[0].name,\n         source.name);\n  return 0;\n}\n",
         "expected": "count=1 stored=Ada source=Xda",
-        "walkthrough": "Changing the source name after insertion does not affect the stored row because the embedded bytes were copied.",
+        "walkthrough": "The original source row holds 7, Ada and score 95. The checked insertion copies it into position zero. Changing source.name[0] to X affects only the source object. The stored name remains Ada.",
         "pitfall": "Replacing the array with char * would make the same assignment share a target rather than clone it.",
         "question": "Does assigning a Row struct copy its embedded char name[32] array?",
         "choices": [
@@ -311,16 +311,18 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "A compatible struct assignment copies its array members as part of the struct value.",
-        "tryit": "In main.c, change source.name[0] = 'X'; to source.name[0] = 'E';. Run code and compare stored= and source=. Which value demonstrates that insert_row copied the name array into the table?",
+        "tryit": "Change source.name[0] from X to E. Predict count, stored and source, then run. Explain why only the source field changes.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Will the copied row change when source.score changes?",
+        "extension": "After the name edit, add source.id = 9; source.score = 0; and print the stored ID and score with printf(\"stored_id=%\" PRIu32 \" stored_score=%\" PRIu32 \"\\n\", t.rows[0].id, t.rows[0].score);. Verify both stored numeric fields."
       },
       "2": {
-        "intro": "Insertion and selection form the minimal useful table interface. Return an explicit missing result before accessing row storage.",
-        "explanation": "find_row performs a linear scan and returns −1 for absence. Its signed result is tested before conversion to an array index. Full-table selection preserves insertion order in this baseline. Both lookup and a full selection take O(n) worst-case time; selection necessarily visits every emitted row.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  display(&t);\n  printf(\"missing=%d\\n\", find_row(&t, 99) < 0);\n  return 0;\n}\n",
+        "intro": "Insertion adds a valid row when its ID is new and capacity remains. Selection reads the live rows.",
+        "explanation": "find_row scans positions from zero up to count exclusive, returning the matching position or −1 for absence. Check the returned position before using it as an array subscript. With eight possible stored rows, a successful index fits int. insert_row appends and display follows the stored order. A linear lookup takes O(n) worst-case key comparisons for n live rows; full selection visits n rows and also formats their fields.",
+        "code": "#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id, t->rows[i].name, t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  display(&t);\n  int i = find_row(&t, 99);\n  printf(\"missing=%d\\n\", i < 0);\n  if (i >= 0) printf(\"position=%d id=%\" PRIu32 \" name=%s\\n\",\n                     i, t.rows[i].id, t.rows[i].name);\n  return 0;\n}\n",
         "expected": "2 | Grace | 80\n1 | Ada | 90\nmissing=1",
-        "walkthrough": "Storage order is the order of successful insertion, not sorted ID order. Binary search would therefore be invalid on this array.",
+        "walkthrough": "Grace, ID 2, is stored first; Ada, ID 1, follows at position 1. The displayed order reflects insertion order. ID 99 is missing, so the caller reports missing=1 without accessing a row.",
         "pitfall": "Do not cast −1 to size_t and use it as an index.",
         "question": "Does the original insert_row implementation maintain ascending ID order?",
         "choices": [
@@ -329,16 +331,18 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "The insertion operation appends rather than maintaining sorted order.",
-        "tryit": "In main.c, change the key 99 in find_row(&t, 99) to 1. Run code and compare missing= with the starter. Which displayed record made that predicate false?",
+        "tryit": "Change find_row(&t, 99) to find_row(&t, 1). Predict missing and the checked matching row, then run.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which storage index identifies Ada?",
+        "extension": "Search for ID 2 and verify position zero. For a separate empty-table test, remove both successful insert statements and confirm the lookup reports missing."
       },
       "3": {
-        "intro": "A failed insertion must leave existing rows intact. Define which error wins when more than one condition applies.",
-        "explanation": "This API checks row validity, then duplicate identity, then capacity. Therefore a duplicate in a full table reports DUPLICATE. That priority is observable behavior and belongs in tests. Appending occurs only after every check has passed, so count and existing records stay unchanged on rejection.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  for (unsigned i = 1; i <= TABLE_CAP; ++i)\n    if (insert_row(&t, (Row){i, \"row\", 0}) != OK)\n      return 1;\n  Status duplicate = insert_row(&t, (Row){1, \"other\", 0});\n  Status extra = insert_row(&t, (Row){99, \"extra\", 0});\n  printf(\"duplicate=%d full=%d count=%zu\\n\",\n         duplicate == DUPLICATE, extra == FULL, t.count);\n  return 0;\n}\n",
-        "expected": "duplicate=1 full=1 count=8",
-        "walkthrough": "The duplicate and new ninth key produce distinct failures. Neither increases the initialized count.",
+        "intro": "Rejected insertion must preserve the table. The order of checks specifies the status when several rejection conditions apply.",
+        "explanation": "insert_row checks validity first, then searches for an equal ID, then checks remaining space. INVALID takes precedence over DUPLICATE, and DUPLICATE takes precedence over FULL. A valid new key in a full table returns FULL. Only after every check succeeds does insertion copy the row and increment count. same_rows compares logical count and field values, assuming both inputs satisfy the valid table contract.",
+        "code": "#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nint same_rows(const Table *a, const Table *b) {\n  if (a->count != b->count || a->count > TABLE_CAP) return 0;\n  for (size_t i = 0; i < a->count; ++i) {\n    const Row *x = &a->rows[i], *y = &b->rows[i];\n    if (x->id != y->id || x->score != y->score ||\n        !memchr(x->name, 0, sizeof x->name) || !memchr(y->name, 0, sizeof y->name) ||\n        strcmp(x->name, y->name) != 0)\n      return 0;\n  }\n  return 1;\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  for (uint32_t i = 1; i <= TABLE_CAP; ++i)\n    if (insert_row(&t, (Row){i, \"row\", i}) != OK) return 1;\n  Table before = t;\n  Status duplicate = insert_row(&t, (Row){1, \"other\", 0});\n  int kept = same_rows(&t, &before);\n  before = t;\n  Status extra = insert_row(&t, (Row){99, \"extra\", 0});\n  if (extra != OK) kept &= same_rows(&t, &before);\n  printf(\"duplicate=%d full=%d extra_ok=%d count=%zu extra_present=%d reject_preserved=%d\\n\",\n         duplicate == DUPLICATE, extra == FULL, extra == OK, t.count, find_row(&t, 99) >= 0, kept);\n  return 0;\n}\n",
+        "expected": "duplicate=1 full=1 extra_ok=0 count=8 extra_present=0 reject_preserved=1",
+        "walkthrough": "The loop inserts IDs 1 through 8. Repeating ID 1 returns DUPLICATE, while the valid new ID 99 returns FULL. Both rejected operations compare every live row with its previous state. The printed status flags, count and reject_preserved flag reflect those checks.",
         "pitfall": "An API can be inconsistent even if it never crashes: error priority and state preservation need tests too.",
         "question": "When insert_row checks duplicates before capacity, what does a duplicate ID return in a full table?",
         "choices": [
@@ -347,16 +351,48 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "Duplicate checking precedes the capacity check.",
-        "tryit": "In main.c, change TABLE_CAP to TABLE_CAP - 1 in the fill loop’s upper bound. Run code and compare duplicate=, full=, and count=. Which of the two following insertions can now claim the free slot?",
+        "tryit": "Change the initial loop bound to TABLE_CAP - 1 without changing either attempted insert. Predict all output fields and run. The extra_present field confirms whether ID 99 is in the table.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which status applies to a repeated valid ID when the table is full?",
+        "extension": "After filling the table, attempt insert_row(&t, (Row){1, \"\", 0}) and report whether it returns INVALID. Check that rejection leaves the complete table unchanged.",
+        "exampleTable": {
+          "caption": "Insertion decision order",
+          "headings": [
+            "Condition encountered first",
+            "Status",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Invalid row",
+              "INVALID",
+              "No change"
+            ],
+            [
+              "Valid existing ID",
+              "DUPLICATE",
+              "No change"
+            ],
+            [
+              "Valid new ID, full table",
+              "FULL",
+              "No change"
+            ],
+            [
+              "Valid new ID, spare capacity",
+              "OK",
+              "Append one row"
+            ]
+          ]
+        }
       },
       "4": {
-        "intro": "Update changes selected fields of an existing logical row; deletion removes membership and repairs the physical layout.",
-        "explanation": "The score update keeps the ID and name unchanged. Deletion shifts later rows left to preserve baseline selection order, taking O(n) time. Any borrowed row address at or after the deleted position may now refer to a different logical row. A missing update or delete returns MISSING without changing the table.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  insert_row(&t, (Row){1, \"Ada\", 90});\n  insert_row(&t, (Row){2, \"Grace\", 80});\n  update_score(&t, 2, 99);\n  delete_row(&t, 1);\n  display(&t);\n  printf(\"missing=%d\\n\", delete_row(&t, 1) == MISSING);\n  return 0;\n}\n",
-        "expected": "2 | Grace | 99\nmissing=1",
-        "walkthrough": "Grace moves to position zero after deleting Ada, but her ID remains two and her updated score remains 99.",
+        "intro": "An update changes selected fields of an existing row while preserving its key. Deletion removes a logical row and shifts later rows to preserve their relative order.",
+        "explanation": "update_score finds a matching ID and changes only its score. delete_row finds the matching position and copies each later row one slot left, then decrements count. Both return MISSING before changing anything if lookup fails. A deletion can take O(n) modeled work. A saved position at or after the removed row may now refer to a different logical record or a spare slot, even though the fixed array’s physical storage remains alive. Removed bytes are not guaranteed erased.",
+        "code": "#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id, t->rows[i].name, t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (update_score(&t, 2, 99) != OK) return 1;\n  if (delete_row(&t, 1) != OK) return 1;\n  display(&t);\n  Status again = delete_row(&t, 1);\n  printf(\"missing=%d count=%zu\\n\", again == MISSING, t.count);\n  return 0;\n}\n",
+        "expected": "2 | Grace | 99\nmissing=1 count=1",
+        "walkthrough": "Ada is at position 0 and Grace at 1. Updating Grace sets her score to 99. Deleting Ada copies Grace to position 0 and reduces count to one. The displayed row is Grace. A second attempt to delete Ada reports missing and leaves count one.",
         "pitfall": "Swap-with-last deletion can be faster but changes row order; it needs a different public ordering contract.",
         "question": "Does a saved array position remain a stable row identity after deletion?",
         "choices": [
@@ -365,16 +401,106 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "Shifting changes the position-to-row mapping.",
-        "tryit": "In main.c, change the first delete_row(&t, 1) to delete_row(&t, 2) and leave the second call unchanged. Run code and compare the displayed row and missing=. When does the later delete actually find ID 1?",
+        "tryit": "Change only the first checked delete_row(&t, 1) to delete_row(&t, 2). Predict the displayed record, missing and final count. Explain why the second deletion now succeeds.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which key will remain if Grace is deleted first?",
+        "extension": "Try a missing update before the valid one, compare all current fields with a saved logical copy, then restore and test deleting the only remaining row.",
+        "sourceTrace": {
+          "title": "Follow logical rows through update and removal",
+          "scope": "The model follows the original checked calls. Spare storage beyond count is outside the logical table.",
+          "stateLabels": [
+            "Position 0",
+            "Position 1",
+            "Count"
+          ],
+          "steps": [
+            {
+              "line": 57,
+              "what": "Insert Ada.",
+              "why": "The first live slot holds ID 1.",
+              "values": [
+                "1 | Ada | 90",
+                "spare",
+                "1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 58,
+              "what": "Insert Grace.",
+              "why": "The insertion appends rather than sorting.",
+              "values": [
+                "1 | Ada | 90",
+                "2 | Grace | 80",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 37,
+              "what": "Update only Grace’s score.",
+              "why": "Both IDs and names remain unchanged.",
+              "values": [
+                "1 | Ada | 90",
+                "2 | Grace | 99",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 45,
+              "what": "Shift Grace into Ada’s slot.",
+              "why": "The later record is copied before count decreases.",
+              "values": [
+                "2 | Grace | 99",
+                "2 | Grace | 99 (temporary)",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 46,
+              "what": "Decrease the logical count.",
+              "why": "Position 1 is now spare storage.",
+              "values": [
+                "2 | Grace | 99",
+                "spare",
+                "1"
+              ],
+              "output": ""
+            },
+            {
+              "line": 61,
+              "what": "Print the single remaining record.",
+              "why": "Only index 0 belongs to the sequence.",
+              "values": [
+                "2 | Grace | 99",
+                "spare",
+                "1"
+              ],
+              "output": "2 | Grace | 99"
+            },
+            {
+              "line": 63,
+              "what": "Report the second deletion attempt.",
+              "why": "ID 1 is absent and the count stays one.",
+              "values": [
+                "2 | Grace | 99",
+                "spare",
+                "1"
+              ],
+              "output": "2 | Grace | 99\nmissing=1 count=1"
+            }
+          ]
+        }
       },
       "5": {
-        "intro": "A working in-memory database needs consistent behavior across sequences, not just isolated successful calls.",
-        "explanation": "The fixture combines insertion, duplicate rejection, update, and deletion, then checks the surviving row by logical key. These checks are a starting point for state-machine testing: maintain an independent simple reference collection and compare results after generated operations. Persistence and concurrent access are still separate capabilities.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK ||\n      insert_row(&t, (Row){2, \"Grace\", 80}) != OK)\n    return 1;\n  if (update_score(&t, 2, 88) != OK || delete_row(&t, 1) != OK)\n    return 1;\n  int i = find_row(&t, 2);\n  if (t.count != 1 || i < 0 || t.rows[i].score != 88)\n    return 1;\n  display(&t);\n  puts(\"table contract passed\");\n  return 0;\n}\n",
+        "intro": "Test a sequence of database operations and check returned statuses and logical contents after each phase.",
+        "explanation": "The starter inserts two records and compares them with an independently specified expected table, attempts a duplicate, verifies full logical preservation, updates Grace, compares both rows with expected values, deletes Ada and checks the entire remaining record. The expected score is a separate explicit specification. More extensive state-machine tests compare operations and complete contents with an independent reference model. Persistence and simultaneous access have separate later contracts.",
+        "code": "#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nint same_rows(const Table *a, const Table *b) {\n  if (a->count != b->count || a->count > TABLE_CAP) return 0;\n  for (size_t i = 0; i < a->count; ++i) {\n    const Row *x = &a->rows[i], *y = &b->rows[i];\n    if (x->id != y->id || x->score != y->score ||\n        !memchr(x->name, 0, sizeof x->name) || !memchr(y->name, 0, sizeof y->name) ||\n        strcmp(x->name, y->name) != 0)\n      return 0;\n  }\n  return 1;\n}\n\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t->rows[i].id, t->rows[i].name, t->rows[i].score);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK ||\n      insert_row(&t, (Row){2, \"Grace\", 80}) != OK) {\n    puts(\"FAIL insertion\");\n    return 1;\n  }\n  Table before = {.rows = {{1, \"Ada\", 90}, {2, \"Grace\", 80}}, .count = 2};\n  if (!same_rows(&t, &before)) {\n    puts(\"FAIL insertion state\");\n    return 1;\n  }\n  if (insert_row(&t, (Row){2, \"Other\", 0}) != DUPLICATE ||\n      !same_rows(&t, &before)) {\n    puts(\"FAIL duplicate preservation\");\n    return 1;\n  }\n  if (update_score(&t, 2, 88) != OK) {\n    puts(\"FAIL update status\");\n    return 1;\n  }\n  before.rows[1].score = 88;\n  if (!same_rows(&t, &before)) {\n    puts(\"FAIL update state\");\n    return 1;\n  }\n  if (delete_row(&t, 1) != OK) {\n    puts(\"FAIL delete status\");\n    return 1;\n  }\n  int i = find_row(&t, 2);\n  if (t.count != 1 || i < 0 || (size_t)i >= t.count ||\n      t.rows[i].id != 2 || strcmp(t.rows[i].name, \"Grace\") != 0 ||\n      t.rows[i].score != 88) {\n    puts(\"FAIL final state\");\n    return 1;\n  }\n  display(&t);\n  puts(\"table contract passed\");\n  return 0;\n}\n",
         "expected": "2 | Grace | 88\ntable contract passed",
-        "walkthrough": "The final state contains exactly the updated surviving row. Checking by ID prevents the test from relying unnecessarily on an intermediate array position.",
+        "walkthrough": "Ada and Grace are inserted. Repeating Grace’s ID is rejected, preserving both rows. Grace’s score becomes 88. Removing Ada leaves one row with ID 2, name Grace and score 88, which the final check verifies before printing its success message.",
         "pitfall": "Passing this sequence does not establish every possible operation ordering or memory-safety property.",
         "question": "What should a generated operation test compare?",
         "choices": [
@@ -383,23 +509,28 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "An independent model can detect errors that the implementation’s own assumptions would miss.",
-        "tryit": "In main.c, change the update value 88 and the expected value in t.rows[i].score != 88 to 95. Run code and compare Grace’s printed score with the new expected value. Which check rejects a surviving row with the wrong score? Confirm that table contract passed appears only after the checks succeed.",
+        "tryit": "Change only update_score(&t, 2, 88) to use 95. Run and observe the named failed state check. Restore the starter, then create a separate expected record for score 95 if intentionally changing the contract.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Will the existing test pass if the update changes to score 95 but the expected score stays 88?",
+        "extension": "Add unit cases for update and delete of missing IDs and for removing the final row. Compare the complete table before and after each rejected call."
       }
     },
     "practice": "query",
     "practicePlan": {
-      "goal": "Insert records, reject duplicates, and find rows by ID.",
+      "goal": "Verify row operation sequences with an independent reference model.",
       "tasks": [
-        "Generate bounded insert/update/delete sequences and check invariants after every operation.",
-        "Run bounded insert, update, and delete sequences against a simple independent reference table."
+        "Use the supplied full table editor. Test the three insertion rejection statuses, missing updates and deletions, first/middle/last removal and an empty table.",
+        "Build a reference for a bounded key domain, storing each key’s expected name and score separately from an ordered list of present IDs. Apply the same operations to this reference and the table, comparing returned status and all logical fields after each operation.",
+        "Generate repeatable operations with a fixed integer seed, including repeated keys, invalid rows and full tables. On a disagreement print the seed and operation number; rerun only the prefix ending at that operation to inspect the first failure."
       ],
       "checks": [
-        "After each operation, check status, row count, unique IDs, and complete surviving row values."
+        "Every live row is valid and uniquely identified. Insert appends, update preserves identity and name, and delete preserves relative order. Every rejected operation leaves the logical state unchanged.",
+        "The reference must compute its own expected statuses and contents. Passing a bounded set of sequences provides regression evidence for those sequences."
       ],
       "example": "tables-5"
-    }
+    },
+    "practiceIntro": "The graded lookup practice uses a simpler two-field table with 32 rows. The chapter workshop uses the three-field table from the readings and checks the complete operation sequence."
   },
   "parsing": {
     "intro": "Recognize a deliberately small SQL grammar and keep syntax, schema validation, and execution separate.",

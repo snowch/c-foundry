@@ -143,6 +143,16 @@
       "name": "Find a later row",
       "input": "insert 1 Ada\ninsert 2 Grace\nselect 2",
       "expected": "inserted\ninserted\n2 | Grace"
+    },
+    {
+      "name": "Full table preserves rows and duplicate priority",
+      "input": "insert 1 Name1\ninsert 2 Name2\ninsert 3 Name3\ninsert 4 Name4\ninsert 5 Name5\ninsert 6 Name6\ninsert 7 Name7\ninsert 8 Name8\ninsert 9 Name9\ninsert 10 Name10\ninsert 11 Name11\ninsert 12 Name12\ninsert 13 Name13\ninsert 14 Name14\ninsert 15 Name15\ninsert 16 Name16\ninsert 17 Name17\ninsert 18 Name18\ninsert 19 Name19\ninsert 20 Name20\ninsert 21 Name21\ninsert 22 Name22\ninsert 23 Name23\ninsert 24 Name24\ninsert 25 Name25\ninsert 26 Name26\ninsert 27 Name27\ninsert 28 Name28\ninsert 29 Name29\ninsert 30 Name30\ninsert 31 Name31\ninsert 32 Name32\ninsert 33 Extra\ninsert 1 Different\nselect 1\nselect 32\nselect 33",
+      "expected": "inserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ntable full\nduplicate id\n1 | Name1\n32 | Name32\nnot found"
+    },
+    {
+      "name": "Signed integer key",
+      "input": "insert -3 Ada\nselect -3\nselect 3",
+      "expected": "inserted\n-3 | Ada\nnot found"
     }
   ],
   "numbers": [

@@ -1,9 +1,6 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 enum { TABLE_CAP = 8 };
@@ -51,17 +48,18 @@ Status delete_row(Table *t, uint32_t id) {
 }
 void display(const Table *t) {
   for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id, t->rows[i].name, t->rows[i].score);
 }
 
 int main(void) {
   Table t = {.count = 0};
-  insert_row(&t, (Row){1, "Ada", 90});
-  insert_row(&t, (Row){2, "Grace", 80});
-  update_score(&t, 2, 99);
-  delete_row(&t, 1);
+  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;
+  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;
+  if (update_score(&t, 2, 99) != OK) return 1;
+  if (delete_row(&t, 1) != OK) return 1;
   display(&t);
-  printf("missing=%d\n", delete_row(&t, 1) == MISSING);
+  Status again = delete_row(&t, 1);
+  printf("missing=%d count=%zu\n", again == MISSING, t.count);
   return 0;
 }

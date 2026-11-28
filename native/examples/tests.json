@@ -853,14 +853,14 @@
     {
       "name": "Duplicate IDs and capacity limits",
       "input": "",
-      "expected": "duplicate=1 full=1 count=8"
+      "expected": "duplicate=1 full=1 extra_ok=0 count=8 extra_present=0 reject_preserved=1"
     }
   ],
   "tables-4": [
     {
       "name": "Updating and deleting rows",
       "input": "",
-      "expected": "2 | Grace | 99\nmissing=1"
+      "expected": "2 | Grace | 99\nmissing=1 count=1"
     }
   ],
   "tables-5": [

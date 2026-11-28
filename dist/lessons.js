@@ -343,11 +343,11 @@ window.LESSONS = [
     "time": "30 min",
     "tag": "A database that answers",
     "concept": "Turn a collection of rows into a tiny database.",
-    "body": "This working command loop supports <code>insert ID NAME</code> and <code>select ID</code>. Rows live in a fixed-capacity table. Your job is to implement a linear scan to find a row by ID.",
-    "detail": "The program guards capacity and rejects duplicate IDs. A linear scan costs <code>O(n)</code> per lookup. Later, an index can reduce lookup work. The table is in memory and starts empty on every run; it is not a persistent SQL database yet.",
-    "task": "In main.c, complete find_row so it returns the matching array index or -1. Choose Run code with the supplied commands in Input. Compare the selected rows and not found message with Expected output, then choose Check output for the other command sequences.",
+    "body": "This practice uses a two-field table with space for 32 rows. Its commands are insert ID NAME and select ID. Implement only the linear ID lookup.",
+    "detail": "IDs are representable int values in this practice, and each NAME is one nonempty whitespace-delimited token of at most 31 bytes. The supplied token-based input loop expects correctly formed commands. Duplicate IDs are checked before capacity. Each run starts with an empty in-memory table.",
+    "task": "In main.c, complete find_row so it returns the matching zero-based index or -1. Use the supplied input and compare selected rows and missing keys. Choose Check output for duplicate, later-row, full and missing cases.",
     "hint": "Loop from 0 to count-1. If rows[i].id equals id, return i. After the loop, return -1.",
-    "code": "#include <stdio.h>\n#include <string.h>\n\ntypedef struct { int id; char name[32]; } Row;\nRow rows[32];\nint count = 0;\n\nint find_row(int id) {\n    // TODO: find the row index for this ID.\n    return -1;\n}\n\nint main(void) {\n    char command[16];\n    int id;\n    while (scanf(\"%15s %d\", command, &id) == 2) {\n        if (strcmp(command, \"insert\") == 0) {\n            char name[32];\n            if (scanf(\"%31s\", name) != 1) return 1;\n            if (find_row(id) >= 0) { puts(\"duplicate id\"); continue; }\n            if (count == 32) { puts(\"table full\"); continue; }\n            rows[count].id = id;\n            strcpy(rows[count++].name, name);\n            puts(\"inserted\");\n        } else if (strcmp(command, \"select\") == 0) {\n            int i = find_row(id);\n            if (i < 0) puts(\"not found\");\n            else printf(\"%d | %s\\n\", rows[i].id, rows[i].name);\n        } else puts(\"unknown command\");\n    }\n    return 0;\n}\n",
+    "code": "#include <stdio.h>\n#include <string.h>\n\ntypedef struct { int id; char name[32]; } Row;\nRow rows[32];\nint count = 0;\n\nint find_row(int id) {\n    (void)id;\n    // TODO: find the row index for this ID.\n    return -1;\n}\n\nint main(void) {\n    char command[16];\n    int id;\n    while (scanf(\"%15s %d\", command, &id) == 2) {\n        if (strcmp(command, \"insert\") == 0) {\n            char name[32];\n            if (scanf(\"%31s\", name) != 1) return 1;\n            if (find_row(id) >= 0) { puts(\"duplicate id\"); continue; }\n            if (count == 32) { puts(\"table full\"); continue; }\n            rows[count].id = id;\n            strcpy(rows[count++].name, name);\n            puts(\"inserted\");\n        } else if (strcmp(command, \"select\") == 0) {\n            int i = find_row(id);\n            if (i < 0) puts(\"not found\");\n            else printf(\"%d | %s\\n\", rows[i].id, rows[i].name);\n        } else puts(\"unknown command\");\n    }\n    return 0;\n}\n",
     "input": "insert 1 Ada\ninsert 2 Grace\nselect 2\nselect 99",
     "tests": [
       {
@@ -369,6 +369,16 @@ window.LESSONS = [
         "name": "Find a later row",
         "input": "insert 1 Ada\ninsert 2 Grace\nselect 2",
         "expected": "inserted\ninserted\n2 | Grace"
+      },
+      {
+        "name": "Full table preserves rows and duplicate priority",
+        "input": "insert 1 Name1\ninsert 2 Name2\ninsert 3 Name3\ninsert 4 Name4\ninsert 5 Name5\ninsert 6 Name6\ninsert 7 Name7\ninsert 8 Name8\ninsert 9 Name9\ninsert 10 Name10\ninsert 11 Name11\ninsert 12 Name12\ninsert 13 Name13\ninsert 14 Name14\ninsert 15 Name15\ninsert 16 Name16\ninsert 17 Name17\ninsert 18 Name18\ninsert 19 Name19\ninsert 20 Name20\ninsert 21 Name21\ninsert 22 Name22\ninsert 23 Name23\ninsert 24 Name24\ninsert 25 Name25\ninsert 26 Name26\ninsert 27 Name27\ninsert 28 Name28\ninsert 29 Name29\ninsert 30 Name30\ninsert 31 Name31\ninsert 32 Name32\ninsert 33 Extra\ninsert 1 Different\nselect 1\nselect 32\nselect 33",
+        "expected": "inserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ninserted\ntable full\nduplicate id\n1 | Name1\n32 | Name32\nnot found"
+      },
+      {
+        "name": "Signed integer key",
+        "input": "insert -3 Ada\nselect -3\nselect 3",
+        "expected": "inserted\n-3 | Ada\nnot found"
       }
     ],
     "solution": "#include <stdio.h>\n#include <string.h>\n\ntypedef struct { int id; char name[32]; } Row;\nRow rows[32];\nint count = 0;\n\nint find_row(int id) {\n    for (int i = 0; i < count; i++) {\n        if (rows[i].id == id) return i;\n    }\n    return -1;\n}\n\nint main(void) {\n    char command[16];\n    int id;\n    while (scanf(\"%15s %d\", command, &id) == 2) {\n        if (strcmp(command, \"insert\") == 0) {\n            char name[32];\n            if (scanf(\"%31s\", name) != 1) return 1;\n            if (find_row(id) >= 0) { puts(\"duplicate id\"); continue; }\n            if (count == 32) { puts(\"table full\"); continue; }\n            rows[count].id = id;\n            strcpy(rows[count++].name, name);\n            puts(\"inserted\");\n        } else if (strcmp(command, \"select\") == 0) {\n            int i = find_row(id);\n            if (i < 0) puts(\"not found\");\n            else printf(\"%d | %s\\n\", rows[i].id, rows[i].name);\n        } else puts(\"unknown command\");\n    }\n    return 0;\n}\n"

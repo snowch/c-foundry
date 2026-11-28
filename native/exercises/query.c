@@ -6,6 +6,7 @@ Row rows[32];
 int count = 0;
 
 int find_row(int id) {
+    (void)id;
     // TODO: find the row index for this ID.
     return -1;
 }
