@@ -117,28 +117,28 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": "This diagram describes the stages. Console shows the result of your actual run."
   },
   "by-value": {
-    "title": "A parameter is a separate object",
-    "caption": "Separate illustration: assigning 42 to parameter n leaves caller variable x at 10.",
-    "description": "Before the call, caller variable x contains 10. The function receives a copy, parameter n, also containing 10. Assigning 42 to n changes n alone; x remains 10.",
+    "title": "Changing the parameter leaves original at 10",
+    "caption": "Follow the value copied to add_one and the result returned to main.",
+    "description": "main stores 10 in original. The call copies 10 into the parameter value. add_one increments only that parameter, returns 11, and leaves main’s original at 10. main stores the returned 11 in result, then prints original and result as 10 11.",
     "kind": "link",
     "data": [
       {
         "label": "Caller object",
-        "value": "x = 10",
+        "value": "original = 10",
         "detail": "remains 10",
         "state": "normal"
       },
       {
         "label": "Parameter object",
-        "value": "n: 10 → 42",
-        "detail": "assignment changes the copy",
-        "state": "normal"
+        "value": "value: 10 → 11",
+        "detail": "returns 11",
+        "state": "active"
       }
     ],
     "routes": [
       "functions/2"
     ],
-    "note": "The arrow represents copying a value, not shared storage."
+    "note": "The arrow represents copying the argument. This diagram illustrates C objects and leaves registers and physical storage unspecified."
   },
   "string": {
     "title": "Length is different from storage size",

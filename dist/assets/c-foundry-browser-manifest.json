@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1041276,
-  "sha256": "cc2983e6f0dd6347c60f37e8548cd1c3961b2db980e3bc852e2650ebe5eb38c0",
+  "bytes": 1042328,
+  "sha256": "dddda4f24e35f5160de19b2c311af99e970f26fee73aa9f54362302a78e6e04b",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 50587,
-      "sha256": "9acdb685336632bc31c4a9faf14402f6697ff57ae3133621dcc40c252d312ca3"
+      "bytes": 50818,
+      "sha256": "b099c97f5b6a33f8090a9e705267ba01e2bbd05625d2c1da98d4c99d7a88662d"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 85528,
-      "sha256": "95d35d6289921bf8741b9b79a5f3b908afa01723c093250dc0f84ccace7c1614"
+      "bytes": 85673,
+      "sha256": "d5fb4e5b693aff4b0b95dc2a165f094147f920252710e5ed1ae1f58ab9d76d07"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -771,8 +771,8 @@
     },
     {
       "path": "native/chapters/functions/README.md",
-      "bytes": 17148,
-      "sha256": "e4f14e20fabdf684ced1ec50bf78a2ac5286c0d5fe6abcaa6b1f17f2c958165a"
+      "bytes": 21198,
+      "sha256": "8d3bdce78f90bcde6ba5451b8758d8f8e8a47a8ff99b54559ae81d9091de384e"
     },
     {
       "path": "native/chapters/graphs/README.md",

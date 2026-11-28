@@ -88,6 +88,50 @@ const chapters = {
     },
     tables: { 2: ['0', '2', '5'] }
   },
+  functions: {
+    practices: ['functions', 'loops'],
+    starters: ['42', '10 11', '1\n2', 'area=12 perimeter=14', 'checks passed'],
+    variants: {
+      1: [
+        { edits: [['int twice(int value) {\n    return value * 2;\n}', 'int twice(int value);'],
+          ['    return 0;\n}\n', '    return 0;\n}\n\nint twice(int value) {\n    return value * 2;\n}\n']], output: '42' },
+        { edits: [['int main(void)', 'int triple(int value) { return value * 3; }\n\nint main(void)'],
+          ['twice(21)', 'triple(21)']], output: '63' }
+      ],
+      2: [
+        { edits: [['    printf', '    original = result;\n    printf']], output: '11 11' },
+        { edits: [['add_one(original)', 'add_one(20)']], output: '10 21' },
+        { edits: [['add_one', 'add_two'], ['add_one(original)', 'add_two(original)'],
+          ['value++;', 'value += 2;']], output: '10 12' }
+      ],
+      3: [
+        { edits: [['static int count', 'int count']], output: '1\n1' },
+        { edits: [['    return 0;', '    printf("%d\\n", next_count());\n    return 0;']], output: '1\n2\n3', repeat: true }
+      ],
+      4: [{ edits: [['width = 3', 'width = 5']], output: 'area=20 perimeter=18' }],
+      5: [
+        { edits: [['a > b', 'a < b']], error: /assertion.*failed/i },
+        { edits: [['    puts', '    assert(maximum(-5, -2) == -2);\n    puts']], output: 'checks passed' },
+        { edits: [['    puts', '    assert(maximum(-5, -2) == -5);\n    puts']], error: /assertion.*failed/i },
+        { edits: [['#include <assert.h>', '#include <assert.h>\n#include <limits.h>'],
+          ['    puts', '    assert(maximum(INT_MIN, INT_MAX) == INT_MAX);\n    assert(maximum(INT_MAX, INT_MIN) == INT_MAX);\n    puts']], output: 'checks passed' }
+      ]
+    },
+    models: {
+      1: [[8, ['21', ''], ''], [3, ['21', ''], ''], [4, ['21', '42'], ''], [8, ['21', '42'], '42']],
+      3: [
+        [4, ['Before main', '0'], ''],
+        [5, ['First', '1'], ''],
+        [10, ['First', '1'], '1'],
+        [5, ['Second', '2'], '1'],
+        [11, ['Second', '2'], '1\n2']
+      ]
+    },
+    tables: {
+      1: ['Return type', 'Function name', 'Parameter', 'Argument at the call'],
+      3: ['static int count = 0', 'int count = 0']
+    }
+  },
 };
 
 function edited(source, edits = []) {
@@ -179,6 +223,7 @@ async function verifyChapter(browser, url, chapter, cases) {
           await page.locator('#stdin').fill(variant.input);
         }
         await run(variant.output, variant.error);
+        if (variant.repeat) await run(variant.output);
       }
       if (cases.variants[topic].length) {
         const tools = page.locator('#editor-tools');

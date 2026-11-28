@@ -6,7 +6,8 @@ const { JSDOM } = require('jsdom');
 const ledgers = [
   ['first-program', '01'],
   ['values', '02'],
-  ['control-flow', '03']
+  ['control-flow', '03'],
+  ['functions', '04']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'readings'];
