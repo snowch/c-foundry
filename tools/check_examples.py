@@ -31,4 +31,22 @@ for name, cases in tests.items():
         for case in cases:
             run = subprocess.run([str(binary)], input=case['input'], text=True, capture_output=True, timeout=5, check=True, cwd=work)
             assert run.stdout.strip() == case['expected'].strip(), (name, run.stdout, case['expected'])
+        if name == 'database-foundations-4':
+            prefix = b'insert-demo\n'
+            row = b'1 | Ada | 90\n'
+            boundary_cases = [
+                ('exact-fit LF', prefix + b'x' * 63 + b'\nselect\n', b'inserted\nunknown command\n' + row),
+                ('exact-fit CRLF', prefix + b'x' * 63 + b'\r\nselect\r\n', b'inserted\nunknown command\n' + row),
+                ('overlong and recovery', prefix + b'x' * 64 + b'select\nselect\n', b'inserted\nline too long\n' + row),
+                ('embedded CR', prefix + b'select\rjunk\nselect\n', b'inserted\ninvalid line\n' + row),
+                ('embedded NUL', prefix + b'select\x00junk\nselect\n', b'inserted\ninvalid line\n' + row),
+                ('EOF without LF', prefix + b'select', b'inserted\n' + row),
+                ('empty selection', b'select\n', b''),
+                ('exact-fit EOF', b'x' * 63, b'unknown command\n'),
+                ('overlong EOF', b'x' * 64, b'line too long\n'),
+            ]
+            for label, input_bytes, expected in boundary_cases:
+                run = subprocess.run([str(binary)], input=input_bytes, capture_output=True,
+                                     timeout=5, check=True, cwd=work)
+                assert run.stdout == expected, (name, label, run.stdout, expected)
     print('PASS native example', name)

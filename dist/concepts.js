@@ -718,7 +718,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "database-foundations/2",
       "parsing/4",
       "execution/6",
       "planning/4",

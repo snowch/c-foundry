@@ -424,7 +424,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
 | [21.1 Records, tables, schemas, and keys](https://snowch.github.io/c-foundry/#/chapter/database-foundations/1) | Retain | Capacity describes available slots; count describes rows actually stored. |
-| [21.2 Storage, indexes, and query execution](https://snowch.github.io/c-foundry/#/chapter/database-foundations/2) | Retain | Parsing syntax is different from validating and executing it. |
+| [21.2 Storage, indexes, and query execution](https://snowch.github.io/c-foundry/#/chapter/database-foundations/2) | Replace with source steps | Follow the actual ID scan and physical row positions. |
 | [21.3 Designing a deliberately small database](https://snowch.github.io/c-foundry/#/chapter/database-foundations/3) | Keep text/output | The feature boundary is a scope contract, not a data flow; a larger architecture picture could imply unsupported SQL behavior. |
 | [21.4 Building a command loop](https://snowch.github.io/c-foundry/#/chapter/database-foundations/4) | Keep text/output | The prompt, command and response are already an interaction trace; keep the executable command loop primary. |
 | [21.5 Defining behavior and writing acceptance tests](https://snowch.github.io/c-foundry/#/chapter/database-foundations/5) | Keep text/output | The acceptance checks explicitly define behavior; a success diagram would add no evidence of correctness. |
