@@ -101,8 +101,8 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 
 .lesson-after-run,.source-trace{margin-block:20px}
 .source-trace{min-inline-size:0}
-.source-trace-code{
-  margin-block:12px;padding:8px;padding-inline-start:3.4rem;border:1px solid var(--line);
+#preview-content .source-trace-code{
+  margin-block:12px;padding:8px;padding-inline-start:max(3.4rem,6ch);border:1px solid var(--line);
   border-radius:6px;background:var(--panel);font:16px/1.6 var(--mono)
 }
 .source-trace-code li{min-block-size:1.6em;padding-inline:6px}
