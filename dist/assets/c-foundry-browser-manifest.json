@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1049083,
-  "sha256": "eb72d7c24732c7425cce3c6ea9a522e681c3680154432592a6c73af630e5958a",
+  "bytes": 1050822,
+  "sha256": "85867e744ce09f35b698a39f462d1f46a1d786459c9ca5e50208a7e4ad5665ed",
   "files": [
     {
       "path": "LICENSE",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/chapters/big-o/README.md",
-      "bytes": 21533,
-      "sha256": "b4076a8e71e66b9de4ddc5e08d156ac7ca93170d1384a8129427f64e569ba854"
+      "bytes": 25654,
+      "sha256": "535fa3d9f7445fa889ce69b7d9642c6940d7a7b9380db1c756d2d8de002ad51b"
     },
     {
       "path": "native/chapters/bplus-trees/README.md",
@@ -1091,38 +1091,38 @@
     },
     {
       "path": "native/examples/big-o-1.c",
-      "bytes": 440,
-      "sha256": "bbc219c43ec82ccf4b2523237ff1a40074b976180fa819ececc4631f27e48fc6"
+      "bytes": 319,
+      "sha256": "3dd811c4466926d6ae4472a79fe43a3774b90e744dfd43a095bd3f20d3412a8e"
     },
     {
       "path": "native/examples/big-o-2.c",
-      "bytes": 273,
-      "sha256": "d6ead9307ba15627fa7f754e8178cb8c647415e9cdde481480e2802060235da5"
+      "bytes": 152,
+      "sha256": "1f6efec7fefbebc389c5250676063aca683a048df4a78a5ff145cac8472cb03a"
     },
     {
       "path": "native/examples/big-o-3.c",
-      "bytes": 409,
-      "sha256": "4e9068d221605b2527975beb5aefe10439c11e7c92a1d63df2d1e390aaa9343c"
+      "bytes": 288,
+      "sha256": "d7e3e59a8718b1f6974b4429f2b41840d74ad45702cb79ad7e1a1562074e0526"
     },
     {
       "path": "native/examples/big-o-4.c",
-      "bytes": 493,
-      "sha256": "b7eb73c31aecde7efa3e3b1aa9d5b97ed90be440c2b78db870b06610e2787e49"
+      "bytes": 372,
+      "sha256": "6587ecf1b607d714d9802df5a58de23ef83a049634b91d2252c0cfd8ab04b78e"
     },
     {
       "path": "native/examples/big-o-5.c",
-      "bytes": 401,
-      "sha256": "15d5409ebdf794a5720c5cceef4e1011f4299959fb39cccc1a3e8025626586ef"
+      "bytes": 325,
+      "sha256": "3019edd451090c170833453291646b87c687d15b744ab572912638dd4ee5181d"
     },
     {
       "path": "native/examples/big-o-6.c",
-      "bytes": 334,
-      "sha256": "b1794592722062f9fcfce7ee686a1e3a0d021eacdf103adbb5934085a696ed12"
+      "bytes": 250,
+      "sha256": "a07d1fdd084c646a738561d7265bed18af5b47616d73ac3c1cef68de119b87da"
     },
     {
       "path": "native/examples/big-o-7.c",
-      "bytes": 537,
-      "sha256": "9fe01c9dd402631f50e4f233c1f5b446914a9c222acc92a56b7c4bde49387d1d"
+      "bytes": 416,
+      "sha256": "450bd861b8cded6b4b1eee96e74e33244e6f8c1a89c3bc64ee12f9cc38afdae5"
     },
     {
       "path": "native/examples/bplus-trees-1.c",

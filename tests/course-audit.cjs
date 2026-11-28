@@ -13,7 +13,8 @@ const ledgers = [
   ['allocation', '07'],
   ['structured-data', '08'],
   ['larger-programs', '09'],
-  ['files-bytes', '10']
+  ['files-bytes', '10'],
+  ['big-o', '11']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -334,6 +335,42 @@ function collect(chapterId, revision, overrides = {}) {
           ...(!firstChapter && { assessment: lesson.assessment, example: lesson.example }) }, practice.id + '.');
     }
 
+    if (chapterId === 'big-o') {
+      const route = '#/big-o';
+      const page = 'dist/index.html';
+      const parsed = new window.DOMParser().parseFromString(sourceText(page), 'text/html');
+      window.document.body.innerHTML = parsed.body.innerHTML;
+      if (revision) {
+        // The historical English UI used the browser's default locale.
+        const format = window.Number.prototype.toLocaleString;
+        window.Number.prototype.toLocaleString = function (locale, options) {
+          return format.call(this, locale || 'en', options);
+        };
+      }
+      window.eval(sourceText('dist/visuals.js'));
+      const view = window.document.getElementById('complexity-view');
+      for (const [index, item] of [...view.querySelectorAll('h1,h2,p,label,a,th,td')].entries()) {
+        add(route, page, 'explorer.' + item.localName + '.' + index, item.textContent.trim());
+      }
+      const slider = view.querySelector('#complexity-size');
+      const accessible = view.querySelector('#complexity-slider') || slider;
+      for (const field of ['aria-valuemin', 'aria-valuemax']) {
+        add(route, 'dist/visuals.js', 'explorer.' + field, accessible.getAttribute(field), 'literal');
+      }
+      const step = Number(slider.step) || 1;
+      for (let power = Number(slider.min); power <= Number(slider.max); power += step) {
+        slider.value = String(power);
+        slider.dispatchEvent(new window.Event('input'));
+        for (const field of ['aria-valuenow', 'aria-valuetext']) {
+          add(route, 'dist/visuals.js', 'explorer.' + power + '.' + field, accessible.getAttribute(field), 'literal');
+        }
+        const data = [...view.querySelectorAll('#complexity-n,#search-comparison th,#search-comparison td,#doubling-note')];
+        for (const [index, item] of data.entries()) {
+          add(route, 'dist/visuals.js', 'explorer.' + power + '.' + index, item.textContent.trim(), 'literal');
+        }
+      }
+    }
+
     if (!firstChapter) return { routes: [...routes], rows, key };
 
     const manualTopic = chapter.topics.find(topic => topic.id === '6');
@@ -525,5 +562,16 @@ if (mode === '--diff') {
   const projectMutation = mutate(fs.readFileSync(projectTool, 'utf8'), 'Project checks failed.', 'Unreviewed project error.');
   assert.throws(() => reconcile(collect(projectChapter, undefined, { [projectTool]: projectMutation }),
     projectChapter, projectAudit), /tools\/project\.py exit\.line/);
+  const explorer = 'dist/visuals.js';
+  const explorerAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-11.json', 'utf8'));
+  const explorerSource = fs.readFileSync(explorer, 'utf8');
+  const changedEndpoint = mutate(explorerSource, 'binary adds ${doubledBinary-binary}.',
+    'binary adds ${doubledBinary-binary}.${n === 1024 ? " Unreviewed endpoint feedback." : ""}');
+  assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedEndpoint }),
+    'big-o', explorerAudit), /dist\/visuals\.js explorer\.10\./);
+  const changedValue = mutate(explorerSource, "sizeSlider.setAttribute('aria-valuetext',valueText);",
+    "sizeSlider.setAttribute('aria-valuetext',n === 2 ? 'Unreviewed value' : valueText);");
+  assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedValue }),
+    'big-o', explorerAudit), /dist\/visuals\.js explorer\.1\.aria-valuetext/);
   console.log('PASS chapter audit mutation checks');
 }

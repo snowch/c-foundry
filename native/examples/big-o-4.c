@@ -1,10 +1,4 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 size_t scan(const int *a, size_t n, int target) {
   size_t comparisons = 0;

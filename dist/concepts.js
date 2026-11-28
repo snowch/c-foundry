@@ -752,11 +752,10 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "big-o/1",
-      "big-o/3",
       "big-o/7"
     ],
-    "note": "Counts use the course’s inclusive-bound binary search for the last element; other inputs can take fewer comparisons."
+    "note": "The explorer uses an inclusive-bound binary search and probes for the last element. The C starter on this page counts an absent-key linear search.",
+    "placement": "after-example"
   },
   "merge": {
     "title": "Merge consumes the smaller next value",
