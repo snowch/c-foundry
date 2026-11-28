@@ -90,6 +90,57 @@ int main(void) {
 }
 `;
 
+
+const strategyFixture = String.raw`#include <stdio.h>
+
+static void compare(const int weight[3], const int value[3], int capacity) {
+  int table[4][6] = {{0}};
+  for (int i = 1; i <= 3; ++i)
+    for (int w = 0; w <= capacity; ++w) {
+      table[i][w] = table[i - 1][w];
+      if (weight[i - 1] <= w) {
+        int candidate = table[i - 1][w - weight[i - 1]] + value[i - 1];
+        if (candidate > table[i][w]) table[i][w] = candidate;
+      }
+    }
+  int w = capacity, total_weight = 0, total_value = 0;
+  printf("picked:");
+  for (int i = 3; i > 0; --i) {
+    if (table[i][w] > table[i - 1][w]) {
+      printf(" %d", i - 1);
+      w -= weight[i - 1];
+      total_weight += weight[i - 1];
+      total_value += value[i - 1];
+    }
+  }
+  int oracle = 0;
+  for (unsigned mask = 0; mask < 8; ++mask) {
+    int sum_weight = 0, sum_value = 0;
+    for (unsigned i = 0; i < 3; ++i) {
+      if (mask & (1u << i)) {
+        sum_weight += weight[i];
+        sum_value += value[i];
+      }
+    }
+    if (sum_weight <= capacity && sum_value > oracle) oracle = sum_value;
+  }
+  printf(" weight=%d value=%d oracle=%d\n", total_weight, total_value, oracle);
+}
+
+int main(void) {
+  int weight[] = {2, 3, 4}, value[] = {3, 4, 5};
+  compare(weight, value, 5);
+  compare(weight, value, 0);
+  value[2] = 9;
+  compare(weight, value, 5);
+  int equal_weights[] = {2, 2, 2}, equal_values[] = {3, 3, 3};
+  compare(equal_weights, equal_values, 4);
+  int heavy[] = {6, 7, 8};
+  compare(heavy, value, 5);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -744,6 +795,48 @@ const chapters = {
       ]
     },
     tables: { 4: ['0', '1', '2', '3'] }
+  },
+  strategies: {
+    practices: [],
+    strategyWorkshop: true,
+    starters: [
+      'target6=1 calls=3\ntarget5=0 calls=13',
+      'take 4\ntake 1\ntake 1\ngreedy=3 remaining=0 witness_count=2',
+      '0 0\n1 1\n2 2\n3 1\n4 1\n5 2\n6 2\noptimal=2',
+      '1 1 1\n1 2 3\n1 3 6', 'capacity5=7'
+    ],
+    variants: {
+      1: [
+        { edits: [['target6=', 'target11='], ['subset(a, 3, 0, 6, &calls6)', 'subset(a, 3, 0, 11, &calls6)']], output: 'target11=1 calls=11\ntarget5=0 calls=13' },
+        { edits: [['target6=', 'target1='], ['subset(a, 3, 0, 6, &calls6)', 'subset(a, 3, 0, 1, &calls6)']], output: 'target1=0 calls=7\ntarget5=0 calls=13' },
+        { edits: [['i == n || remaining < 0', 'i == n']], output: 'target6=1 calls=3\ntarget5=0 calls=15' }
+      ],
+      2: [
+        { edits: [['remaining = 6', 'remaining = 7']], output: 'take 4\ntake 3\ngreedy=2 remaining=0 witness_count=2' },
+        { edits: [['{4, 3, 1}', '{4, 3, 2}'], ['remaining = 6', 'remaining = 5']], output: 'take 4\ngreedy=1 remaining=1 witness_count=2' }
+      ],
+      3: [
+        { edits: [['{1, 3, 4}', '{2, 3, 4}'], ['target = 6', 'target = 5']], output: '0 0\n1 unreachable\n2 1\n3 1\n4 1\n5 2\n6 2\noptimal=2' },
+        { edits: [['{1, 3, 4}', '{2, 3, 4}'], ['target = 6', 'target = 1']], output: '0 0\n1 unreachable\n2 1\n3 1\n4 1\n5 2\n6 2\noptimal=unreachable' },
+        { edits: [['target = 6', 'target = 0']], output: '0 0\n1 1\n2 2\n3 1\n4 1\n5 2\n6 2\noptimal=0' }
+      ],
+      4: [
+        { edits: [['      ways[r][col] =', '      if (r == 1 && col == 1) { ways[r][col] = 0; continue; }\n      ways[r][col] =']], output: '1 1 1\n1 0 1\n1 1 2' },
+        { edits: [['  return 0;', '  unsigned row[3] = {1, 1, 1};\n  for (size_t r = 0; r < 3; ++r) {\n    if (r > 0) for (size_t c = 1; c < 3; ++c) row[c] += row[c - 1];\n    printf("%u %u %u\\n", row[0], row[1], row[2]);\n  }\n  return 0;']], output: '1 1 1\n1 2 3\n1 3 6\n1 1 1\n1 2 3\n1 3 6' }
+      ],
+      5: [
+        { edits: [['{3, 4, 5}', '{3, 4, 9}']], output: 'capacity5=9' },
+        { edits: [['i < 3', 'i < 1'], ['w = 5', 'w = 4'], ['capacity5=%d', 'capacity4=%d'], ['best[5]);', 'best[4]);']], output: 'capacity4=3' },
+        { edits: [['i < 3', 'i < 1'], ['w = 5; w >= weight[i]; --w', 'w = weight[i]; w <= 4; ++w'], ['capacity5=%d', 'capacity4=%d'], ['best[5]);', 'best[4]);']], output: 'capacity4=6' }
+      ]
+    },
+    models: {
+      1: [
+        [5, ['0', '6', ''], ''], [10, ['1', '4', '2'], ''], [10, ['2', '0', '2, 4'], ''],
+        [7, ['2', '0', '2, 4'], ''], [19, ['', '', '2, 4'], 'target6=1 calls=3']
+      ]
+    },
+    tables: { 5: ['None', 'Weight 2', 'Weight 3', 'Weight 4'] }
   }
 };
 
@@ -878,7 +971,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -1048,6 +1141,16 @@ async function verifyChapter(browser, url, chapter, cases) {
         'recursive:', 'src', '  main.c', '  db.c', '  include', '    util.c',
         'explicit:', 'src', '  main.c', '  db.c', '  include', '    util.c',
         'frames=3 pending=3 ok=1', 'wide', 'wide ok=0 pending=1'
+      ].join('\n'));
+    }
+    if (cases.strategyWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      await editor.fill(strategyFixture);
+      await run([
+        'picked: 1 0 weight=5 value=7 oracle=7', 'picked: weight=0 value=0 oracle=0',
+        'picked: 2 weight=4 value=9 oracle=9', 'picked: 1 0 weight=4 value=6 oracle=6',
+        'picked: weight=0 value=0 oracle=0'
       ].join('\n'));
     }
     for (const id of cases.practices) {

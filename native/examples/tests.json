@@ -573,21 +573,21 @@
     {
       "name": "Brute force and backtracking",
       "input": "",
-      "expected": "target6=1 target5=0"
+      "expected": "target6=1 calls=3\ntarget5=0 calls=13"
     }
   ],
   "strategies-2": [
     {
       "name": "Greedy choices and counterexamples",
       "input": "",
-      "expected": "greedy=3 better=2"
+      "expected": "take 4\ntake 1\ntake 1\ngreedy=3 remaining=0 witness_count=2"
     }
   ],
   "strategies-3": [
     {
-      "name": "Memoization and dynamic programming",
+      "name": "Bottom-up dynamic programming",
       "input": "",
-      "expected": "optimal=2"
+      "expected": "0 0\n1 1\n2 2\n3 1\n4 1\n5 2\n6 2\noptimal=2"
     }
   ],
   "strategies-4": [
@@ -599,7 +599,7 @@
   ],
   "strategies-5": [
     {
-      "name": "Coin change, grid paths, and knapsack",
+      "name": "0/1 knapsack and update order",
       "input": "",
       "expected": "capacity5=7"
     }

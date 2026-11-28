@@ -1398,20 +1398,21 @@ window.PART_THREE = {
     }
   },
   "strategies": {
-    "intro": "Choose between enumeration, greedy choices, and dynamic programming by examining state and counterexamples.",
+    "intro": "Compare three approaches: enumerate choices, make a greedy choice, or reuse solutions to smaller subproblems. A feasible solution satisfies the problem’s restrictions. An optimal solution also achieves the best possible objective, such as the fewest coins or greatest value.",
     "outcomes": [
       "Prune backtracking without discarding valid solutions.",
       "Disprove a greedy rule with a concrete input.",
-      "Choose states and evaluation order for dynamic programs."
+      "Define dynamic-programming states, their dependencies and an evaluation order.",
+      "Use independent bounded enumeration to verify an optimization result."
     ],
     "topics": {
       "1": {
-        "intro": "Brute force makes the candidate space explicit. Backtracking adds choices incrementally and abandons a branch when it cannot lead to a valid solution.",
-        "explanation": "For a small subset-sum instance, each position has include and exclude choices. The nonnegative-data contract permits pruning when a partial sum exceeds the target. Without memoization this explores up to 2ⁿ subsets. The base case decides whether the complete choice reaches the target, and every call advances the index.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nbool subset(const int *a, size_t n, size_t i, int remaining) {\n  if (remaining == 0)\n    return true;\n  if (i == n || remaining < 0)\n    return false;\n  return subset(a, n, i + 1, remaining - a[i]) ||\n         subset(a, n, i + 1, remaining);\n}\n\nint main(void) {\n  int a[] = {2, 4, 7};\n  printf(\"target6=%d target5=%d\\n\", subset(a, 3, 0, 6), subset(a, 3, 0, 5));\n  return 0;\n}\n",
-        "expected": "target6=1 target5=0",
-        "walkthrough": "Including 2 and 4 reaches six. No subset of these values reaches five. Both branches progress to the next input position.",
-        "pitfall": "Pruning on a negative remainder is invalid if later values may be negative.",
+        "intro": "Brute force considers possible solutions directly. Backtracking builds choices incrementally and stops exploring a branch if it cannot contain a solution.",
+        "explanation": "Subset sum asks whether some subset adds to a target. Each array element can be included once or excluded. In subset, i is the next index and remaining is the amount still needed. Zero remaining succeeds immediately. At i == n with nonzero remaining, no choices remain. With the stated nonnegative int values and target, a negative remaining also cannot succeed. Otherwise include a[i] or exclude it, advancing i in both calls. The subtraction is representable because both operands at that point are nonnegative int values. The || operator skips the exclude call if the include call succeeds. For a valid array, 0 ≤ i ≤ n; worst-case work grows as O(2ⁿ) and logical call depth as O(n).",
+        "code": "#include <stdbool.h>\n#include <stdio.h>\n\nbool subset(const int *a, size_t n, size_t i, int remaining, size_t *calls) {\n  ++*calls;\n  if (remaining == 0)\n    return true;\n  if (i == n || remaining < 0)\n    return false;\n  return subset(a, n, i + 1, remaining - a[i], calls) ||\n         subset(a, n, i + 1, remaining, calls);\n}\n\nint main(void) {\n  int a[] = {2, 4, 7};\n  size_t calls6 = 0, calls5 = 0;\n  bool found6 = subset(a, 3, 0, 6, &calls6);\n  bool found5 = subset(a, 3, 0, 5, &calls5);\n  printf(\"target6=%d calls=%zu\\n\", found6, calls6);\n  printf(\"target5=%d calls=%zu\\n\", found5, calls5);\n  return 0;\n}\n",
+        "expected": "target6=1 calls=3\ntarget5=0 calls=13",
+        "walkthrough": "For [2, 4, 7] and target 6, include 2 and then 4. Three invocations suffice because the remainder reaches zero. Neither alternative after a successful include is evaluated. Target 5 has no solution and this traversal visits thirteen invocations. The results report success and the entered-call count; the chosen subset is inferred from the trace.",
+        "pitfall": "Pruning a negative remainder depends on nonnegative values. With [7, −2] and target 5, the negative remainder after including 7 could be recovered by including −2. Use the supplied nonnegative input contract.",
         "question": "Why may subset reject a branch when remaining < 0 for the supplied nonnegative values?",
         "choices": [
           "All input values are nonnegative",
@@ -1419,17 +1420,85 @@ window.PART_THREE = {
         ],
         "answer": 0,
         "why": "The remaining sum cannot be increased by including another nonnegative value.",
-        "tryit": "In main.c, replace the first target 6 in the subset call with 11 and rename target6= to target11=. Run code. Which two elements make 11, and what does the unchanged target5= result tell you?",
+        "tryit": "Replace the first target 6 in the subset call with 11 and rename target6= to target11=. Predict the two success flags, then run and find a witness. Repeat with target 1 and the matching label.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Which two values reach target 6 before any exclude branch is taken?",
+        "extension": "Remove remaining < 0 from the rejection condition for these small bounded values. Compare the flags and calls for targets 5 and 6. Explain how pruning and short-circuit success can affect the count differently.",
+        "sourceTrace": {
+          "title": "Follow a successful choice path",
+          "scope": "The first subset call follows only the visited include choices. The exclude branch is skipped on successful return.",
+          "stateLabels": [
+            "Index i",
+            "Remaining",
+            "Included values"
+          ],
+          "steps": [
+            {
+              "line": 5,
+              "what": "Start at the first element.",
+              "why": "The target is 6.",
+              "values": [
+                "0",
+                "6",
+                ""
+              ],
+              "output": ""
+            },
+            {
+              "line": 10,
+              "what": "Include 2 and enter the next invocation.",
+              "why": "The remaining amount is now 4.",
+              "values": [
+                "1",
+                "4",
+                "2"
+              ],
+              "output": ""
+            },
+            {
+              "line": 10,
+              "what": "Include 4 and enter the next invocation.",
+              "why": "The remaining amount is now 0.",
+              "values": [
+                "2",
+                "0",
+                "2, 4"
+              ],
+              "output": ""
+            },
+            {
+              "line": 7,
+              "what": "Return success from the base case.",
+              "why": "The preceding || expressions skip their exclude alternatives.",
+              "values": [
+                "2",
+                "0",
+                "2, 4"
+              ],
+              "output": ""
+            },
+            {
+              "line": 19,
+              "what": "Report the successful result.",
+              "why": "Three invocations were entered.",
+              "values": [
+                "",
+                "",
+                "2, 4"
+              ],
+              "output": "target6=1 calls=3"
+            }
+          ]
+        }
       },
       "2": {
-        "intro": "A greedy rule makes a locally attractive choice without reconsidering it. A plausible rule needs a proof, not just several successful examples.",
-        "explanation": "For coins 1, 3, and 4, repeatedly taking the largest available coin uses 4+1+1 for amount six, while 3+3 uses only two coins. A single counterexample disproves optimality for this coin system. Some coin systems admit a correct greedy rule, but that is a separate theorem with explicit assumptions.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  int coins[] = {4, 3, 1}, remaining = 6, count = 0;\n  for (size_t i = 0; i < 3; ++i)\n    while (remaining >= coins[i]) {\n      remaining -= coins[i];\n      ++count;\n    }\n  printf(\"greedy=%d better=%d\\n\", count, 2);\n  return 0;\n}\n",
-        "expected": "greedy=3 better=2",
-        "walkthrough": "The program executes the greedy choice; the displayed better solution is the concrete witness 3+3 described in the text.",
-        "pitfall": "A fast local choice can produce a suboptimal global solution.",
+        "intro": "A greedy algorithm makes a locally attractive choice without reconsidering it. Its optimality depends on the problem.",
+        "explanation": "Suppose unlimited copies of coins worth 1, 3 and 4 are available. The objective is to make an exact nonnegative amount with as few coins as possible. Greedy takes the largest denomination that fits. For amount 6 it takes 4, 1 and 1. Two coins of denomination 3 provide a strictly better feasible solution. One counterexample refutes optimality of this rule for these denominations. Because all coins are positive and one has value 1, every nonnegative target is reachable in the fixture.",
+        "code": "#include <stdio.h>\n\nint main(void) {\n  int coins[] = {4, 3, 1}, remaining = 6, count = 0;\n  int witness_count = 2;\n  for (size_t i = 0; i < 3; ++i)\n    while (remaining >= coins[i]) {\n      printf(\"take %d\\n\", coins[i]);\n      remaining -= coins[i];\n      ++count;\n    }\n  printf(\"greedy=%d remaining=%d witness_count=%d\\n\", count, remaining, witness_count);\n  return 0;\n}\n",
+        "expected": "take 4\ntake 1\ntake 1\ngreedy=3 remaining=0 witness_count=2",
+        "walkthrough": "The outer loop visits the descending denominations, and the inner loop subtracts each while it fits. The starter prints 4, 1, 1, count 3 and remaining 0. The witness_count is the supplied length of the alternative 3 + 3. It is specific to this target and is independent of the greedy algorithm.",
+        "pitfall": "A feasible result can have a higher cost than another feasible result. With a denomination set lacking coin 1, remaining must also be checked.",
         "question": "What does one valid counterexample establish?",
         "choices": [
           "No greedy algorithm can ever work",
@@ -1437,17 +1506,19 @@ window.PART_THREE = {
         ],
         "answer": 1,
         "why": "It refutes this rule under the stated domain, not all greedy methods.",
-        "tryit": "In main.c, change remaining from 6 to 7 and keep the second printf argument 2. Run code and inspect greedy=. Construct a two-coin solution for 7. The example supplies the comparison count better=2 as a literal.",
+        "tryit": "Set remaining to 7. Predict the sequence and count before running. The alternative witness 4 + 3 also costs two coins, so witness_count stays 2. No denomination equals 7, which independently establishes that two is optimal for this specific target.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "For target 7, which two coins will greedy take?",
+        "extension": "Change the smallest coin from 1 to 2 and use amount 5. Greedy takes 4 and leaves remainder 1; 3 + 2 is a feasible two-coin witness. Read the remaining field before comparing counts."
       },
       "3": {
-        "intro": "Dynamic programming reuses solutions to overlapping subproblems. Memoization computes states on demand; bottom-up evaluation computes them in a dependency order.",
-        "explanation": "Let best[x] be the minimum number of coins needed for amount x, with best[0]=0. For each coin c≤x, try best[x−c]+1. The fixed bounded table and positive denominations make dependencies point to smaller states. With A amounts and C denominations, this version uses O(AC) time and O(A) space.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  int coins[] = {1, 3, 4}, best[7];\n  best[0] = 0;\n  for (int x = 1; x <= 6; ++x) {\n    best[x] = 99;\n    for (size_t j = 0; j < 3; ++j)\n      if (coins[j] <= x && best[x - coins[j]] + 1 < best[x])\n        best[x] = best[x - coins[j]] + 1;\n  }\n  printf(\"optimal=%d\\n\", best[6]);\n  return 0;\n}\n",
-        "expected": "optimal=2",
-        "walkthrough": "At amount six, the transition from best[3] through coin three produces two. Smaller states are initialized before use.",
-        "pitfall": "An unreachable sentinel must not overflow when incremented; use a checked sentinel or guard the transition.",
+        "intro": "Dynamic programming reuses results for overlapping smaller problems. This example fills a table from small amounts to large ones: bottom-up evaluation. Memoization instead computes a state on demand and caches its result.",
+        "explanation": "best[x] is the fewest coins needed to make exactly x with unlimited copies of the positive denominations. Zero coins make amount zero. Every nonzero feasible solution has a last coin c; removing it leaves a solution for x − c. Consider each fitting coin with a reachable predecessor, and minimize best[x − c] + 1. Since c is positive, that predecessor has already been computed. For the fixed amounts 0 through 6, at most six coins are needed in any feasible minimum. The marker 99 represents an unreachable amount. For a positive maximum A and C denominations, the table takes O(AC) work and O(A+1) storage.",
+        "code": "#include <stdio.h>\n\nenum { UNREACHABLE = 99 };\n\nint main(void) {\n  int coins[] = {1, 3, 4}, best[7];\n  int target = 6;\n  best[0] = 0;\n  for (int x = 1; x <= 6; ++x) {\n    best[x] = UNREACHABLE;\n    for (size_t j = 0; j < 3; ++j) {\n      int coin = coins[j];\n      if (coin <= x && best[x - coin] != UNREACHABLE) {\n        int candidate = best[x - coin] + 1;\n        if (candidate < best[x]) best[x] = candidate;\n      }\n    }\n  }\n  for (int x = 0; x <= 6; ++x) {\n    if (best[x] == UNREACHABLE) printf(\"%d unreachable\\n\", x);\n    else printf(\"%d %d\\n\", x, best[x]);\n  }\n  if (best[target] == UNREACHABLE) puts(\"optimal=unreachable\");\n  else printf(\"optimal=%d\\n\", best[target]);\n  return 0;\n}\n",
+        "expected": "0 0\n1 1\n2 2\n3 1\n4 1\n5 2\n6 2\noptimal=2",
+        "walkthrough": "For coins 1, 3 and 4 the table has entries 0, 1, 2, 1, 1, 2, 2. At amount 6, the candidates for coins 1, 3 and 4 are 3, 2 and 3. The minimum is 2, using two coins of denomination 3. The output lists every state and the selected target’s minimum count.",
+        "pitfall": "The marker 99 represents an unreachable predecessor, so the program skips it before arithmetic. A larger general table needs an appropriate sentinel, checked arithmetic and bounds.",
         "question": "Why may best[x] use best[x-c]?",
         "choices": [
           "x-c is an already solved smaller state",
@@ -1455,16 +1526,18 @@ window.PART_THREE = {
         ],
         "answer": 0,
         "why": "Positive coin values and increasing x establish the dependency order.",
-        "tryit": "In main.c, replace 1 with 2 in coins, then change best[6] to best[5] in printf. Run code. Why can 5 be represented with the new coins even without a coin of value 1?",
+        "tryit": "Replace denomination 1 with 2 and change target to 5. Predict the table and the target result. Run and inspect the unreachable state for amount 1. Then set target to 1 and confirm the explicit unreachable result.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What is the candidate count for amount 6 using coin 3?",
+        "extension": "Set target to 0 and check that selecting no coins costs zero. For additional practice, write a recursive solution that stores each computed result in a table using a separate uncomputed marker, and compare it with this table."
       },
       "4": {
-        "intro": "A state must retain every fact needed by future choices. Different questions can need different dimensions even when their input looks similar.",
-        "explanation": "For obstacle-free grid paths moving right or down, ways[r][c] depends on the cell above and the cell to the left. Boundary cells have one path. A full table uses O(RC) space; retaining just one row uses O(C) because the overwritten entry still represents the previous row until updated. Use bounded sizes or checked arithmetic to avoid path-count overflow.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  unsigned ways[3][3];\n  for (size_t r = 0; r < 3; ++r)\n    for (size_t col = 0; col < 3; ++col)\n      ways[r][col] =\n          (r == 0 || col == 0) ? 1 : ways[r - 1][col] + ways[r][col - 1];\n  for (size_t r = 0; r < 3; ++r)\n    printf(\"%u %u %u\\n\", ways[r][0], ways[r][1], ways[r][2]);\n  return 0;\n}\n",
+        "intro": "A dynamic-programming state describes the information needed for a subproblem. One amount index suffices for coin change; grid paths need both a row and a column.",
+        "explanation": "Count paths from (0,0) to (r,c) with only right or down moves. The start has one empty path. In an unobstructed grid every other top-row or left-column cell has one path. An interior cell adds its two predecessors, directly above and directly left. The loops visit rows top to bottom and columns left to right, so both counts are ready. The conditional expression selects the boundary value before evaluating an out-of-range predecessor index. For R rows and C columns, the full table uses O(RC) updates and storage. A one-row implementation can use O(C) storage: before updating column c, row[c] still holds the previous row and row[c−1] already holds this row. Bound the dimensions or check addition so counts remain representable.",
+        "code": "#include <stdio.h>\n\nint main(void) {\n  unsigned ways[3][3];\n  for (size_t r = 0; r < 3; ++r)\n    for (size_t col = 0; col < 3; ++col) {\n      ways[r][col] = (r == 0 || col == 0) ? 1 :\n        ways[r - 1][col] + ways[r][col - 1];\n    }\n  for (size_t r = 0; r < 3; ++r)\n    printf(\"%u %u %u\\n\", ways[r][0], ways[r][1], ways[r][2]);\n  return 0;\n}\n",
         "expected": "1 1 1\n1 2 3\n1 3 6",
-        "walkthrough": "The printed bottom-right 6 counts paths whose last move is either down from above or right from the left. The figure connects those two predecessor cells.",
+        "walkthrough": "For the 3×3 grid the top and left boundaries have value 1. The center has 1 + 1 = 2. The cells to its right and below each have 3; the final cell sums 3 + 3 = 6. The output lists path counts for every cell.",
         "pitfall": "Reducing space without preserving dependency order can accidentally reuse the current row instead of the previous row.",
         "question": "For obstacle-free paths that move only right or down, which earlier cells determine an interior ways cell?",
         "choices": [
@@ -1473,17 +1546,19 @@ window.PART_THREE = {
         ],
         "answer": 1,
         "why": "Every valid final move enters from one of those two predecessors.",
-        "tryit": "In main.c, place (r == 1 && col == 1) ? 0 : before the existing conditional expression assigned to ways[r][col]. Run code and compare its center and lower-right values. Which paths stop contributing when the center is blocked?",
+        "tryit": "Inside the inner loop, insert if (r == 1 && col == 1) { ways[r][col] = 0; continue; } before the assignment. Predict every row and run. This edit handles an interior obstacle; boundary obstacles need a recurrence that checks the start and each available predecessor.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "What will the bottom-right count become if the center is blocked?",
+        "extension": "For the unobstructed grid use unsigned row[3] = {1, 1, 1};. Print that row, then for each of the remaining two rows update column 1 and column 2 from left to right with row[col] += row[col - 1]. Print both updated rows and compare with the complete table."
       },
       "5": {
-        "intro": "For 0/1 knapsack, each item may be used at most once. Update order determines whether an item is accidentally reused.",
-        "explanation": "Let best[w] be the best value attainable within capacity w. For each item, visit capacities downward so best[w−weight] still refers to the solution before this item. Updating upward would solve an unbounded-use variant instead. With N items and integer capacity W, the table takes O(NW) time: this is pseudo-polynomial in numeric capacity, not polynomial in its bit length.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  int weight[] = {2, 3, 4}, value[] = {3, 4, 5}, best[6] = {0};\n  for (size_t i = 0; i < 3; ++i)\n    for (int w = 5; w >= weight[i]; --w)\n      if (best[w - weight[i]] + value[i] > best[w])\n        best[w] = best[w - weight[i]] + value[i];\n  printf(\"capacity5=%d\\n\", best[5]);\n  return 0;\n}\n",
+        "intro": "The 0/1 knapsack problem maximizes total value subject to a weight capacity. Each item may be chosen at most once. The update order matters.",
+        "explanation": "The weights are 2, 3 and 4 and the values are 3, 4 and 5. For a capacity w, best[w] stores the greatest attainable value using processed items with combined weight at most w. Initially all entries are zero because choosing no items is allowed. For an item of positive weight k and bounded nonnegative value v, choose the larger of keeping best[w] or adding v to the old best[w−k]. Visit w from capacity down to k so the smaller index has yet to be updated for this item. Ascending updates can repeatedly use the current item. For N items and positive numeric capacity W, work is O(NW) and storage O(W+1). The work bound is pseudo-polynomial because W may grow exponentially with its encoded binary length.",
+        "code": "#include <stdio.h>\n\nint main(void) {\n  int weight[] = {2, 3, 4}, value[] = {3, 4, 5}, best[6] = {0};\n  for (size_t i = 0; i < 3; ++i)\n    for (int w = 5; w >= weight[i]; --w)\n      if (best[w - weight[i]] + value[i] > best[w])\n        best[w] = best[w - weight[i]] + value[i];\n  printf(\"capacity5=%d\\n\", best[5]);\n  return 0;\n}\n",
         "expected": "capacity5=7",
-        "walkthrough": "Choosing weights two and three gives value seven. Each item contributes at most once because capacities descend.",
-        "pitfall": "A one-dimensional table can silently change the problem if its iteration order changes.",
+        "walkthrough": "Before processing the first item, the table is 0, 0, 0, 0, 0, 0. After weight 2 it is 0, 0, 3, 3, 3, 3. After weight 3 it is 0, 0, 3, 4, 4, 7. After weight 4 it is 0, 0, 3, 4, 5, 7. Capacity 5 has value 7 from the first two items. The program reports value only.",
+        "pitfall": "A single item of weight 2 and value 3 at capacity 4 gives value 3 in 0/1 knapsack. With ascending updates it can give 6 because the same item is counted twice.",
         "question": "Why does the 0/1 knapsack update visit capacities downward for each item?",
         "choices": [
           "To avoid reusing the current item",
@@ -1491,19 +1566,74 @@ window.PART_THREE = {
         ],
         "answer": 0,
         "why": "The source state must exclude the current item for 0/1 semantics.",
-        "tryit": "In main.c, replace the final item value 5 with 9. Run code and compare capacity5=. Which item can now beat the combination of weights 2 and 3, even though it leaves unused capacity?",
+        "tryit": "Change the third value from 5 to 9. Predict the best value and a feasible choice. Run. Explain how the weight-4 item can win at capacity 5.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "prediction": "Before updating capacity 5 for the first item, which earlier table index is read?",
+        "extension": "Restore the values. Set the outer loop bound from 3 to 1, the initial capacity from 5 to 4, and the printed best[5] and label to capacity4. Run, then change the inner loop to for (int w = weight[i]; w <= 4; ++w). Compare value 3 with value 6.",
+        "exampleTable": {
+          "caption": "Best values at each capacity after processing each item",
+          "headings": [
+            "Processed",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "None",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "Weight 2",
+              "0",
+              "0",
+              "3",
+              "3",
+              "3",
+              "3"
+            ],
+            [
+              "Weight 3",
+              "0",
+              "0",
+              "3",
+              "4",
+              "4",
+              "7"
+            ],
+            [
+              "Weight 4",
+              "0",
+              "0",
+              "3",
+              "4",
+              "5",
+              "7"
+            ]
+          ]
+        }
       }
     },
     "practicePlan": {
-      "goal": "Choose and justify a strategy for a small optimization problem.",
+      "goal": "Reconstruct and verify a feasible optimal item set.",
       "tasks": [
-        "Record predecessor choices to reconstruct the selected items, then verify the total weight and value.",
-        "Test capacity zero, an item too heavy to fit, and an item that would win only if reused."
+        "Use the knapsack editor and the original three items. Add an int table[4][6] = {{0}} and fill rows i = 1 through 3, capacities w = 0 through 5, from the previous row. Copy table[i - 1][w] first, then for a fitting item replace it if table[i - 1][w - weight[i - 1]] + value[i - 1] is greater.",
+        "Start at row 3 and capacity 5. Work backwards through rows; if table[i][w] exceeds table[i - 1][w], record item index i - 1 and subtract its weight from w. Otherwise skip that item. Decrease i on every iteration. Keep the full history so earlier states are still available.",
+        "Print the distinct chosen indexes, sum of weights and sum of values. Independently enumerate the eight subsets with masks 0 through 7, using the same weights and values. For each subset compute weight and value and retain the greatest feasible value.",
+        "Compare reconstruction and the enumeration maximum for the starter, capacity zero, and a case with two identical-valued items that remain distinct by index."
       ],
       "checks": [
-        "Check the selected item IDs, total weight, and total value against enumeration on small instances."
+        "The original fixture has indexes 1 and 0 when read backwards, total weight 5 and value 7. Each index appears at most once, total weight is at most capacity, and total value equals the independently enumerated maximum.",
+        "Capacity zero selects nothing. Changing the third value to 9 selects index 2 alone at capacity 5. Equal optimal sets may differ in chosen indexes while satisfying the same value and weight conditions."
       ],
       "example": "strategies-5"
     }
