@@ -1676,7 +1676,7 @@ window.PART_FOUR = {
         "input": "",
         "runtime": "browser",
         "prediction": "Why does one added undirected edge add two neighbor entries?",
-        "extension": "Remove both directions of the edge 2–3. Vertex 3 is now isolated. Predict its empty neighbor row before running.",
+        "extension": "Restore the original matrix before this experiment. Remove edge 2–3 by changing edges[2][3] and edges[3][2] to zero. Predict vertex 3’s empty neighbor row and run.",
         "exampleTable": {
           "caption": "One undirected edge corresponds to two entries",
           "headings": [
@@ -1980,11 +1980,11 @@ window.PART_FOUR = {
         "extension": "Restore the original and change the edge 0→1 to {true,0}; a zero-weight edge remains present. Then try {true,-1} and confirm that validation rejects it instead of silently skipping it.",
         "sourceTrace": {
           "title": "Settle and relax",
-          "scope": "The model uses the original graph. Tentative distances show unknown vertices as ∞.",
+          "scope": "The model uses the original graph. Tentative distances show unknown vertices as ∞. Current vertex identifies the vertex being settled or whose outgoing edges are being relaxed; it is empty before selection and after completion.",
           "stateLabels": [
             "Settled vertices",
             "Distances 0–3",
-            "Next choice"
+            "Current vertex"
           ],
           "steps": [
             {
@@ -1994,7 +1994,7 @@ window.PART_FOUR = {
               "values": [
                 "",
                 "0,∞,∞,∞",
-                "0"
+                ""
               ],
               "output": ""
             },
@@ -2016,7 +2016,7 @@ window.PART_FOUR = {
               "values": [
                 "0",
                 "0,1,5,∞",
-                "1"
+                "0"
               ],
               "output": ""
             },
@@ -2027,7 +2027,7 @@ window.PART_FOUR = {
               "values": [
                 "0,1",
                 "0,1,3,8",
-                "2"
+                "1"
               ],
               "output": ""
             },
@@ -2038,7 +2038,7 @@ window.PART_FOUR = {
               "values": [
                 "0,1,2",
                 "0,1,3,4",
-                "3"
+                "2"
               ],
               "output": ""
             },
@@ -2049,7 +2049,7 @@ window.PART_FOUR = {
               "values": [
                 "0,1,2,3",
                 "0,1,3,4",
-                ""
+                "3"
               ],
               "output": ""
             },
@@ -2081,10 +2081,10 @@ window.PART_FOUR = {
         ],
         "answer": 1,
         "why": "A newer relaxation established a better candidate for that vertex.",
-        "tryit": "Change the 0→1 edge from {true,1} to {true,6}. Predict the cost and reverse route to 3 and run. Compare all distances with the matrix-scan lesson.",
+        "tryit": "In row 0, change the present edge to vertex 1 from {true,1} to {true,6}. Predict the cost and reverse route to target 3, then run. Make the identical weight edit in the matrix-scan lesson and compare all four distances. Restore both original examples before the extension.",
         "input": "",
         "runtime": "browser",
-        "extension": "Remove both edges into vertex 3 and verify the unreachable result has no path. Restore them and set target=start for a zero-cost singleton route. Try a present zero-cost edge and a negative represented edge. Compare the full distance vector in each valid case against the matrix version.",
+        "extension": "Start each experiment from the original matrix (including {true,1} in row 0, column 1), start=0 and target=3, restoring these settings after each run. To disconnect vertex 3, replace row 1, column 3 ({true,7}) and row 2, column 3 ({true,1}) with {0}; verify no route appears, and make the same edits in the matrix-scan lesson. Restore both edges, then set target=0 to test the zero-cost singleton. Restore target=3 and change row 0, column 1 to {true,0} to test a present zero-cost edge; compare the same edit in the matrix-scan lesson. Restore the original again and change that edge to {true,-1}; confirm rejection in both lessons.",
         "prediction": "Which stale candidate will be skipped first in the original example?",
         "sourceTrace": {
           "title": "Follow pending distances and predecessors",

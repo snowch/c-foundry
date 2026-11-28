@@ -92,7 +92,7 @@ An adjacency list. It stores actual edges rather than every possible pair.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/graphs/1). Set edges[0][3] and edges[3][0] to 1. Predict and run the counts and all neighbor lists. The matrix still has sixteen cells.
 
-**Extend the example:** Remove both directions of the edge 2–3. Vertex 3 is now isolated. Predict its empty neighbor row before running.
+**Extend the example:** Restore the original matrix before this experiment. Remove edge 2–3 by changing edges[2][3] and edges[3][2] to zero. Predict vertex 3’s empty neighbor row and run.
 
 ### References and help
 
@@ -502,13 +502,13 @@ Weights are nonnegative costs, not measured time. A zero matrix entry means no e
 
 ### Settle and relax
 
-- Line 30. Initialize the start cost. Other vertices are unknown. (Settled vertices = —, Distances 0–3 = 0,∞,∞,∞, Next choice = 0)
-- Line 36. Settle vertex 0. It is the reachable minimum. (Settled vertices = 0, Distances 0–3 = 0,∞,∞,∞, Next choice = 0)
-- Line 42. Relax outgoing edges from 0. Costs to 1 and 2 become 1 and 5. (Settled vertices = 0, Distances 0–3 = 0,1,5,∞, Next choice = 1)
-- Line 42. Settle 1 and relax its outgoing edges. Cost 3 improves vertex 2 and cost 8 reaches vertex 3. (Settled vertices = 0,1, Distances 0–3 = 0,1,3,8, Next choice = 2)
-- Line 42. Settle 2 and improve vertex 3. The new candidate 3 + 1 is 4. (Settled vertices = 0,1,2, Distances 0–3 = 0,1,3,4, Next choice = 3)
-- Line 36. Settle vertex 3. Every vertex is now finalized. (Settled vertices = 0,1,2,3, Distances 0–3 = 0,1,3,4, Next choice = —)
-- Line 58. Print all final costs. No vertex is unreachable in this fixture. (Settled vertices = 0,1,2,3, Distances 0–3 = 0,1,3,4, Next choice = —)
+- Line 30. Initialize the start cost. Other vertices are unknown. (Settled vertices = —, Distances 0–3 = 0,∞,∞,∞, Current vertex = —)
+- Line 36. Settle vertex 0. It is the reachable minimum. (Settled vertices = 0, Distances 0–3 = 0,∞,∞,∞, Current vertex = 0)
+- Line 42. Relax outgoing edges from 0. Costs to 1 and 2 become 1 and 5. (Settled vertices = 0, Distances 0–3 = 0,1,5,∞, Current vertex = 0)
+- Line 42. Settle 1 and relax its outgoing edges. Cost 3 improves vertex 2 and cost 8 reaches vertex 3. (Settled vertices = 0,1, Distances 0–3 = 0,1,3,8, Current vertex = 1)
+- Line 42. Settle 2 and improve vertex 3. The new candidate 3 + 1 is 4. (Settled vertices = 0,1,2, Distances 0–3 = 0,1,3,4, Current vertex = 2)
+- Line 36. Settle vertex 3. Every vertex is now finalized. (Settled vertices = 0,1,2,3, Distances 0–3 = 0,1,3,4, Current vertex = 3)
+- Line 58. Print all final costs. No vertex is unreachable in this fixture. (Settled vertices = 0,1,2,3, Distances 0–3 = 0,1,3,4, Current vertex = —)
 
 **Watch for:** Negative represented edges violate Dijkstra’s assumptions and this implementation explicitly rejects them. Absent edges have present=false. Unreachable distances are displayed as unreachable.
 
@@ -732,9 +732,9 @@ Its distance differs from the current best distance. A newer relaxation establis
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/graphs/6). Change the 0→1 edge from {true,1} to {true,6}. Predict the cost and reverse route to 3 and run. Compare all distances with the matrix-scan lesson.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/graphs/6). In row 0, change the present edge to vertex 1 from {true,1} to {true,6}. Predict the cost and reverse route to target 3, then run. Make the identical weight edit in the matrix-scan lesson and compare all four distances. Restore both original examples before the extension.
 
-**Extend the example:** Remove both edges into vertex 3 and verify the unreachable result has no path. Restore them and set target=start for a zero-cost singleton route. Try a present zero-cost edge and a negative represented edge. Compare the full distance vector in each valid case against the matrix version.
+**Extend the example:** Start each experiment from the original matrix (including {true,1} in row 0, column 1), start=0 and target=3, restoring these settings after each run. To disconnect vertex 3, replace row 1, column 3 ({true,7}) and row 2, column 3 ({true,1}) with {0}; verify no route appears, and make the same edits in the matrix-scan lesson. Restore both edges, then set target=0 to test the zero-cost singleton. Restore target=3 and change row 0, column 1 to {true,0} to test a present zero-cost edge; compare the same edit in the matrix-scan lesson. Restore the original again and change that edge to {true,-1}; confirm rejection in both lessons.
 
 ### References and help
 
