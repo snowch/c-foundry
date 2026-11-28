@@ -349,6 +349,13 @@ async function verifyModel(page, chapter, topic, expected, starter) {
       await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
       assert.ok(await trace.evaluate(element => element.clientWidth >= element.scrollWidth));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.ok(await trace.locator('.source-trace-code').evaluate(list => {
+        const style = getComputedStyle(list);
+        const context = document.createElement('canvas').getContext('2d');
+        context.font = style.fontSize + ' ' + style.fontFamily;
+        const marker = list.childElementCount + '.  ';
+        return parseFloat(style.paddingInlineStart) + 1 >= context.measureText(marker).width;
+      }), 'Source lines need room for their full numbers');
       if (width === 320) {
         await trace.screenshot({ path: 'test-results/' + chapter + '-' + topic + '-' + theme + '.png' });
         if (pointerBoxes) {
