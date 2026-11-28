@@ -110,6 +110,7 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .source-trace-code code{white-space:pre-wrap;overflow-wrap:anywhere;background:none}
 .source-trace-code [aria-current=step]{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
 .source-trace-controls{display:flex;flex-wrap:wrap;gap:8px}
+.source-trace-controls [data-trace-move="1"]{margin-inline-start:auto}
 .source-trace-controls [aria-disabled=true]{color:var(--muted);background:var(--soft);cursor:default}
 .source-trace-state dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
 .source-trace-state dt,.source-step-output-label{font-weight:600}

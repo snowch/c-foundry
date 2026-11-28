@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1050822,
-  "sha256": "85867e744ce09f35b698a39f462d1f46a1d786459c9ca5e50208a7e4ad5665ed",
+  "bytes": 1051692,
+  "sha256": "09e6b66c70dcf927d1cf2635c2c75faf31bc32dd75408abe33dc6e89dacfe333",
   "files": [
     {
       "path": "LICENSE",
@@ -871,8 +871,8 @@
     },
     {
       "path": "native/chapters/searching/README.md",
-      "bytes": 17247,
-      "sha256": "cbc2b7c208a7ffde646b4c32baf6888c599695d820040b2e12c82637f8686e38"
+      "bytes": 19157,
+      "sha256": "38b8070c3e40c961431e1cb117eb88ef2c19044fe18839ab912be722df6c6317"
     },
     {
       "path": "native/chapters/ship/README.md",
@@ -2271,28 +2271,28 @@
     },
     {
       "path": "native/examples/searching-1.c",
-      "bytes": 337,
-      "sha256": "2423726cce9915bf56608cfd7f1fcd53088285ea2b2241756474364bc8a3b876"
+      "bytes": 282,
+      "sha256": "1525ff3367756146f3150d803830bbc013a22b5faa256ee63e3bc558e56f0dd3"
     },
     {
       "path": "native/examples/searching-2.c",
-      "bytes": 725,
-      "sha256": "f8a99f3d383d6387c64a0e2a8b669f5d589303cd3c5a628d2b0b1ab23e05bf30"
+      "bytes": 455,
+      "sha256": "1cf265f2342d2e50e2ecc994600fb1a155d7a3a62f326711ebe60626e9e0b08c"
     },
     {
       "path": "native/examples/searching-3.c",
-      "bytes": 735,
-      "sha256": "d3b4b8b2cb54aabc0690843df8611ac54b51a681f4620c489e1d789bee4d11eb"
+      "bytes": 493,
+      "sha256": "4c5a270ea20b2993437958d2e5dd3c0bb6b04ba986d79f14e2af742fb81bbfff"
     },
     {
       "path": "native/examples/searching-4.c",
-      "bytes": 744,
-      "sha256": "374cbcc35260a3e756b018334358f61fee95e2a805971c7e7d01db681b28af8c"
+      "bytes": 691,
+      "sha256": "eea187bedad16c13e394ebf4936b0964216b51179d6c738805c025cf06bbe153"
     },
     {
       "path": "native/examples/searching-5.c",
-      "bytes": 624,
-      "sha256": "233781f2cf2b804be5c1443afb0ab16ace86f6aa6dbfbf06bea48ba6e15ec557"
+      "bytes": 607,
+      "sha256": "e447fa07f4a051d1f4e35b08f0ffdae766fce6e153d906046f03c593da15ddb0"
     },
     {
       "path": "native/examples/ship-1/README.md",

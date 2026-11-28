@@ -2,7 +2,7 @@
 
 Part 3: Learn to reason about algorithms. Teaching baseline: C17.
 
-Maintain explicit search intervals, handle absence and duplicates, and apply ordered search to records.
+Find values in arrays and records. Start with a linear scan, then use sorted order to narrow an interval. Build on array bounds, pointer and length parameters, Boolean guards and growth notation. This chapter uses half-open intervals to find insertion positions.
 
 ## Outcomes
 
@@ -14,24 +14,20 @@ Maintain explicit search intervals, handle absence and duplicates, and apply ord
 
 A linear search is a good baseline: inspect each initialized element until a match is found or the collection ends.
 
-Return n to represent absence, avoiding an unsigned −1 convention. The caller must test the result before indexing. The first-match version works on unsorted input and uses O(1) extra space; its worst-case comparison count is Θ(n).
+The variable found starts at n. This sentinel is a value with a special meaning, here no matching index. The loop examines indexes below n and stores the first matching index before it stops. Check found against n before using it as an index. The method accepts unsorted data, uses constant extra space and takes Θ(n) comparisons in its worst case.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
   int a[] = {8, 3, 8};
-  size_t found = 3;
-  for (size_t i = 0; i < 3; ++i)
-    if (a[i] == 8) {
+  const size_t n = sizeof a / sizeof a[0];
+  const int key = 8;
+  size_t found = n;
+  for (size_t i = 0; i < n; ++i)
+    if (a[i] == key) {
       found = i;
       break;
     }
@@ -40,13 +36,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which index will the loop report for key 3? What will it report for a missing key?
+
 Output:
 
 ```text
 first=0
 ```
 
-Breaking after the first match preserves the API’s first-occurrence contract. The second 8 at index two is never inspected.
+The array holds 8, 3 and 8. The first comparison succeeds and sets found to 0. The loop stops before inspecting the second occurrence. Console reports first=0, the index of the first match.
 
 **Watch for:** Returning a plausible index without a distinct absence value can make an unsuccessful search look successful.
 
@@ -61,7 +59,7 @@ No. It checks each candidate directly rather than discarding an ordered interval
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/1). In main.c, change the loop test from a[i] == 8 to a[i] == 99. Run code. What does first=3 mean in a three-element array? Why does the program avoid reading a[3]?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/1). Set key to 99 in main.c. Predict first=, then choose Run code. Explain why the value reports absence. Repeat with key 3 and compare the result with the position of 3.
 
 ### References and help
 
@@ -83,20 +81,14 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 12.2 Binary search and its sorted-input requirement
 
-Binary search discards half of the remaining candidates using an ordering guarantee. Sorting is part of its contract.
+Binary search uses sorted order to rule out a portion of the remaining positions on each iteration. This version finds the lower bound, the earliest position where a key can be inserted in sorted order.
 
-Keep the candidates in [lo,hi), initially [0,n). The lower-bound helper returns the first position whose value is at least key, which may equal n. Convert that position to a membership result only after checking both the bound and equality. The interval shrinks on every iteration, with O(log n) worst-case comparisons and O(1) auxiliary space.
+The array is sorted in nondecreasing order. The half-open interval [lo, hi) holds elements still to classify. Values before lo are smaller than key, and values at or after hi are at least key. If a[mid] is smaller than key, move lo to mid + 1. Otherwise move hi to mid. The answer lies between the boundaries, including the endpoint hi, and can equal n. Each step reduces the interval roughly by half. To test membership, check the resulting index against n before reading the element.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 size_t lower(const int *a, size_t n, int key) {
   size_t lo = 0, hi = n;
@@ -109,25 +101,18 @@ size_t lower(const int *a, size_t n, int key) {
   }
   return lo;
 }
-size_t upper(const int *a, size_t n, int key) {
-  size_t lo = 0, hi = n;
-  while (lo < hi) {
-    size_t mid = lo + (hi - lo) / 2;
-    if (a[mid] <= key)
-      lo = mid + 1;
-    else
-      hi = mid;
-  }
-  return lo;
-}
 
 int main(void) {
   int a[] = {2, 4, 6, 8, 10};
-  size_t i = lower(a, 5, 8);
-  printf("position=%zu found=%d\n", i, i < 5 && a[i] == 8);
+  const size_t n = sizeof a / sizeof a[0];
+  const int key = 8;
+  size_t i = lower(a, n, key);
+  printf("position=%zu found=%d\n", i, i < n && a[i] == key);
   return 0;
 }
 ```
+
+**Predict before running:** Where would key 9 go, and will the equality check report a match?
 
 Output:
 
@@ -135,15 +120,19 @@ Output:
 position=3 found=1
 ```
 
-At position three the value equals eight. The left operand of && prevents indexing when the returned position is n.
+For key 8, the loop probes indexes 2, 4 and 3. It finishes with lo and hi both 3. The expression i < n succeeds, and a[3] is 8, so found is 1. When the answer is n, the first comparison makes the right operand of && unnecessary.
 
-### Keep the original array while bounds move
+### Follow the lower-bound interval
 
-Why does lower(a, 5, 8) return position 3?
-
-Why does lower(a, 5, 8) return position 3? [0,5): index 0 = 2, index 1 = 4, index 2 = 6, index 3 = 8, index 4 = 10. mid=2: 6 < 8, so lo=3.. [3,5): index 0 = 2, index 1 = 4, index 2 = 6, index 3 = 8, index 4 = 10. mid=4: 10 ≥ 8, so hi=4.. [3,4): index 0 = 2, index 1 = 4, index 2 = 6, index 3 = 8, index 4 = 10. mid=3: 8 ≥ 8, so hi=3.. [3,3) · stop: index 0 = 2, index 1 = 4, index 2 = 6, index 3 = 8, index 4 = 10. position=3; 3 < 5 and a[3] == 8, so found=1.. lo is inclusive; hi is exclusive. Shading marks the candidate interval, not allocated memory. An insertion position alone is not proof of membership.
-
-lo is inclusive; hi is exclusive. Shading marks the candidate interval, not allocated memory. An insertion position alone is not proof of membership. Illustration of the supplied example; edits do not update this picture.
+- Line 4. Start with boundaries 0 and 5. This includes all five unclassified elements. (lo = 0, hi = 5, Probe index = —, Element = —)
+- Line 6. Probe index 2 and read 6. 6 is smaller than the key. (lo = 0, hi = 5, Probe index = 2, Element = 6)
+- Line 8. Move lo to 3. Every position through index 2 contains a value smaller than 8. (lo = 3, hi = 5, Probe index = 2, Element = 6)
+- Line 6. Probe index 4 and read 10. 10 is at least the key, so the first such position can be here or earlier. (lo = 3, hi = 5, Probe index = 4, Element = 10)
+- Line 10. Move hi to 4. Index 4 is classified and remains a possible answer boundary. (lo = 3, hi = 4, Probe index = 4, Element = 10)
+- Line 6. Probe index 3 and read 8. Equality also qualifies for lower bound. (lo = 3, hi = 4, Probe index = 3, Element = 8)
+- Line 10. Move hi to 3. The two boundaries now meet at the first position whose value is at least 8. (lo = 3, hi = 3, Probe index = 3, Element = 8)
+- Line 12. Return the boundary. lo is the insertion position. (lo = 3, hi = 3, Probe index = —, Element = —)
+- Line 20. Print the position and match check. The position is in bounds and has the requested value. (lo = 3, hi = 3, Probe index = —, Element = —)
 
 **Watch for:** Applying the same code to an unsorted array removes the argument that discarded values cannot match.
 
@@ -154,11 +143,11 @@ lo is inclusive; hi is exclusive. Shading marks the candidate interval, not allo
 
 <details><summary>Answer</summary>
 
-The array is sorted under the same ordering. An ordering comparison constrains every element in the discarded region.
+The array is sorted under the same ordering. Sorted order lets the comparison rule out a portion of the remaining range while preserving the possible boundary.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/2). In main.c, replace 8 with 9 in lower(a, 5, 8) and in a[i] == 8. Run code and inspect position= and found=. Where could 9 be inserted while preserving sort order?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/2). Set key to 9 in main.c. Predict position= and found=, choose Run code and explain where 9 could be inserted. Repeat with key 11 and explain how the membership test handles the endpoint.
 
 ### References and help
 
@@ -188,28 +177,14 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 12.3 Inclusive versus half-open search intervals
 
-Choose one interval convention and make every update agree with it. Half-open intervals represent empty input without an invalid n−1 index.
+Choose what each interval endpoint means. The half-open convention includes lo and excludes hi. An inclusive exact-match search includes both endpoints while its interval has candidates.
 
-In [lo,hi), an empty interval has lo==hi. mid=lo+(hi−lo)/2 stays inside any nonempty interval and avoids adding two large endpoints. When a[mid] is too small, exclude it with lo=mid+1; otherwise keep mid as a possible lower bound with hi=mid. Never access a[hi] merely because hi is an endpoint.
-
-### A half-open range includes lo and excludes hi
-
-For [2, 5), the candidate indices are 2, 3, and 4.
-
-Six array positions are labelled 0 through 5. The half-open interval begins at lo equal to 2 and ends before hi equal to 5. Positions 2, 3, and 4 are candidates. Positions 0, 1, and 5 are outside this interval. The range contains hi minus lo, or three, elements.
-
-This marks a valid search interval within a six-element array; hi is not an index to dereference in this interval.
+When lo equals hi in a half-open search, every element has been classified. When lo < hi, lo + (hi - lo) / 2 picks an element inside the interval. Move lo past mid when its value is too small. Otherwise move hi to mid, preserving that position as a possible answer boundary. For an empty prefix, n is zero and the loop makes no reads, even if the pointer is NULL.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 size_t lower(const int *a, size_t n, int key) {
   size_t lo = 0, hi = n;
@@ -222,25 +197,19 @@ size_t lower(const int *a, size_t n, int key) {
   }
   return lo;
 }
-size_t upper(const int *a, size_t n, int key) {
-  size_t lo = 0, hi = n;
-  while (lo < hi) {
-    size_t mid = lo + (hi - lo) / 2;
-    if (a[mid] <= key)
-      lo = mid + 1;
-    else
-      hi = mid;
-  }
-  return lo;
-}
 
 int main(void) {
   printf("empty=%zu\n", lower(NULL, 0, 7));
   int a[] = {7};
-  printf("before=%zu after=%zu\n", lower(a, 1, 6), lower(a, 1, 8));
+  const size_t n = sizeof a / sizeof a[0];
+  const int key = 8;
+  size_t position = lower(a, n, key);
+  printf("before=%zu after=%zu\n", lower(a, n, 6), position);
   return 0;
 }
 ```
+
+**Predict before running:** What will the same position of 1 mean after adding a second element with value 9?
 
 Output:
 
@@ -249,7 +218,14 @@ empty=0
 before=0 after=1
 ```
 
-The empty call never enters the loop or reads NULL. A one-element array has insertion positions zero and one.
+The empty call returns 0 without reading anything. For the array containing 7, key 6 returns position 0 and key 8 returns position 1. Position 1 is the endpoint. It describes an insertion after 7.
+
+**Two interval conventions used in this chapter**
+
+| Search | Positions to inspect | Empty interval |
+| --- | --- | --- |
+| Lower bound | From lo through hi − 1 | lo equals hi |
+| Exact search practice | From lo through hi | lo exceeds hi |
 
 **Watch for:** Mixing hi=n with an inclusive lo≤hi condition can read one past the array.
 
@@ -264,7 +240,9 @@ lo == hi. The number of candidate positions is hi−lo.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/3). In main.c, replace a[] = {7} with a[] = {7, 9}, then change both lower(a, 1, ...) lengths to 2. Run code and compare before= and after=. Which index is the first value at least 8?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/3). Change the initializer to {7, 9}. After the final printf, add if (position < n) printf("at=%d\n", a[position]); else puts("at=end");. Predict both positions and the status of position for key 8, then choose Run code.
+
+**Extend the example:** Keep the two values and the added status line. Change key to 10. Predict the endpoint and run again. Explain why the guard keeps this endpoint out of the array access.
 
 ### References and help
 
@@ -288,26 +266,12 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Finding any matching element does not locate every duplicate. Use two boundary searches to describe the full matching range.
 
-lower returns the index of the first element whose value is at least key; upper returns the index of the first element whose value is greater than key. Either index may be n when no such element exists. The difference between these indices counts matches, and [lower,upper) is their half-open index range. Both searches use the same sorted input but differ in which equality case moves the left boundary. A missing key produces equal boundaries.
-
-### Bounds bracket every occurrence of an equal key
-
-Illustrative bounds: lower and upper return indices around the equal-key range.
-
-In the sorted values 2, 5, 5, 5, 9, the lower bound for 5 is index 1 and the upper bound is index 4. The equal values occupy the half-open interval [1, 4), with three elements. A matching midpoint alone does not establish the first or last occurrence.
-
-For an absent value, equal lower and upper bounds describe an empty matching interval.
+lower finds the first value at least key. upper finds the first value greater than key. If no such value exists the helper returns n. For lower, equality moves hi to mid. For upper, equality moves lo past mid. The matching indexes occupy [lower, upper), so subtract the two boundaries to count matches.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 size_t lower(const int *a, size_t n, int key) {
   size_t lo = 0, hi = n;
@@ -334,11 +298,15 @@ size_t upper(const int *a, size_t n, int key) {
 
 int main(void) {
   int a[] = {1, 3, 3, 3, 8};
-  size_t lo = lower(a, 5, 3), hi = upper(a, 5, 3);
+  const size_t n = sizeof a / sizeof a[0];
+  const int key = 3;
+  size_t lo = lower(a, n, key), hi = upper(a, n, key);
   printf("range=[%zu,%zu) count=%zu\n", lo, hi, hi - lo);
   return 0;
 }
 ```
+
+**Predict before running:** Where do the two boundaries meet for missing key 4?
 
 Output:
 
@@ -346,9 +314,19 @@ Output:
 range=[1,4) count=3
 ```
 
-The three matching elements occupy indices one, two, and three. The upper endpoint four is not another matching element.
+For key 3, lower returns 1 and upper returns 4. The matches occupy indexes 1, 2 and 3. The end boundary excludes index 4, which contains 8.
 
-**Watch for:** A binary search that stops at the first equality cannot promise the first duplicate.
+**The array positions and duplicate range for key 3**
+
+| Index | Value | Matching range |
+| --- | --- | --- |
+| 0 | 1 | Before |
+| 1 | 3 | Start |
+| 2 | 3 | Inside |
+| 3 | 3 | Inside |
+| 4 | 8 | End boundary |
+
+**Watch for:** An exact-match binary search can stop at any matching occurrence. Keep searching toward the appropriate boundary when you need the full duplicate range.
 
 **Check:** If lower and upper give the matching range [lo,hi) for one key, how many elements match?
 
@@ -361,7 +339,9 @@ hi - lo. The endpoint hi is excluded.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/4). In main.c, use 4 instead of 3 as the query key in both lower and upper. Run code and inspect both range endpoints and count=. What does an empty half-open range tell you about duplicates of the query key?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/4). Set key to 4 and predict the two boundaries and count. Run and explain the empty matching range. Repeat for keys 1, 8 and 9. Record the interval and count each time.
+
+**Extend the example:** Restore key 3 and use {3, 3, 3, 3, 3} as the initializer. Predict the full duplicate range and run. Then replace the initializer of n with 0. The backing array still exists, and both helpers search the empty prefix.
 
 ### References and help
 
@@ -383,20 +363,14 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 12.5 Searching a sorted record collection
 
-Searching records uses an ordering key while returning a record or an explicit missing result. Keep the key order consistent with updates.
+Search records by a field, such as ID. This example finds an insertion position in a sorted collection, then checks whether that position actually holds the requested ID.
 
-The table is sorted by ID, not by name. The search returns a position into caller-owned rows; its caller verifies equality before reading the record. Insertions must maintain the ID order or rebuild the index. A pointer into a growable table may be invalidated by relocation, so define how long a result may be retained.
+find_id searches rows arranged by nondecreasing ID. It returns the first index whose ID is at least the key, or n at the end. Check the index and the ID before reading the located row. Keep the IDs sorted when adding or moving records. Every name in this example points to a string literal that lives for the whole program.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
   int id;
@@ -416,12 +390,18 @@ size_t find_id(const Row *rows, size_t n, int id) {
 
 int main(void) {
   Row rows[] = {{2, "Ada"}, {5, "Grace"}, {9, "Linus"}};
-  size_t i = find_id(rows, 3, 5);
-  if (i < 3 && rows[i].id == 5)
+  const size_t n = sizeof rows / sizeof rows[0];
+  const int key = 5;
+  size_t i = find_id(rows, n, key);
+  if (i < n && rows[i].id == key)
     printf("%d %s\n", rows[i].id, rows[i].name);
+  else
+    puts("not found");
   return 0;
 }
 ```
+
+**Predict before running:** Which row is printed for key 9? What does the same program report for key 8?
 
 Output:
 
@@ -429,7 +409,7 @@ Output:
 5 Grace
 ```
 
-The key search selects index one and equality confirms the row before printing. The string is borrowed from a literal with static lifetime.
+The input IDs are 2, 5 and 9. Key 5 reaches index 1 and matches its ID, so the program prints 5 Grace. Other keys can reach a valid insertion position and still be missing.
 
 **Watch for:** Searching by one field in a table ordered by another field does not satisfy binary search’s precondition.
 
@@ -444,7 +424,9 @@ Ascending ID order. Every comparison is against rows[mid].id.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/5). In main.c, change the search key from 5 to 9 in both find_id and the following equality test. Run code and compare the returned record. Then use 8 in both places and explain why no row is printed.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/searching/5). Set key to 9 in main.c. Predict the row and choose Run code. Repeat with key 8. Explain why a valid insertion position can produce the missing message.
+
+**Extend the example:** Compare keys 1, 2 and 10 for the same array, then set n to 0 and search for 5. Predict whether each query prints a row. The bounds check must make the empty and past-end cases usable.
 
 ### References and help
 
@@ -466,6 +448,10 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
+The graded exact-match search keeps an inclusive interval and reports -1 for a miss. The later workshop uses a half-open search to insert a row at a checked position.
+
+### Binary search
+
 Edit `native/exercises/search.c`, then run:
 
 ```sh
@@ -474,14 +460,16 @@ make exercise EXERCISE=search
 
 ## Build it yourself
 
-Find records while maintaining a shrinking search interval.
+Insert one row at a lower-bound position and preserve sorted IDs.
 
-1. Insert an ID between 2 and 5 while preserving order, then implement find-or-missing cases.
-2. Check IDs before the first row, between rows, at both endpoints, and after the last row; test an empty table.
+1. In the workshop editor, give rows four slots with Row rows[4] = {{2, "Ada"}, {5, "Grace"}, {9, "Linus"}};. Set the number of initialized rows to three and keep it in a mutable variable.
+2. Use find_id to locate the position for {7, "Sam"}. Check for a duplicate and spare capacity. Shift the initialized suffix one position right, starting with its last row, then store the new row and increase the count.
+3. Print the initialized IDs in order. Try a duplicate ID and an insertion with all four slots filled. Check that a rejected insertion leaves the IDs and count unchanged.
 
 ### Check your work
 
-- Explain why each interval update preserves every possible match and why the missing result is checked before indexing.
+- Inserting ID 7 into the original three rows should produce 2 5 7 9.
+- Use a fresh three-row array to check a duplicate 5. The expected IDs stay 2 5 9. After the successful insert, a request for ID 10 must leave 2 5 7 9.
 
 Baseline command (checks original output, not every extension):
 

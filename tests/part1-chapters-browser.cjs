@@ -5,6 +5,34 @@ const { start } = require('./server.cjs');
 
 const reportRowLayout = ['    return 0;', '    printf("size=%zu offset=%zu alignment=%zu\\n", sizeof(Row), offsetof(Row, count), _Alignof(int));\n    return 0;'];
 const originalRow = 'typedef struct { char flag; int count; } Row;';
+const reportPosition = ['  return 0;', '  if (position < n) printf("at=%d\\n", a[position]); else puts("at=end");\n  return 0;'];
+const insertionFixture = String.raw`static int insert(Row *rows, size_t *count, size_t capacity, Row row) {
+  size_t position = find_id(rows, *count, row.id);
+  if (position < *count && rows[position].id == row.id) return 0;
+  if (*count == capacity) return 0;
+  for (size_t i = *count; i > position; --i) rows[i] = rows[i - 1];
+  rows[position] = row;
+  ++*count;
+  return 1;
+}
+
+static void print_ids(const Row *rows, size_t count) {
+  for (size_t i = 0; i < count; ++i) printf("%s%d", i ? " " : "", rows[i].id);
+  puts("");
+}
+
+int main(void) {
+  Row rows[4] = {{2, "Ada"}, {5, "Grace"}, {9, "Linus"}};
+  size_t count = 3;
+  printf("duplicate=%d\n", insert(rows, &count, 4, (Row){5, "Duplicate"}));
+  print_ids(rows, count);
+  printf("inserted=%d\n", insert(rows, &count, 4, (Row){7, "Sam"}));
+  print_ids(rows, count);
+  printf("full=%d\n", insert(rows, &count, 4, (Row){10, "Extra"}));
+  print_ids(rows, count);
+  return 0;
+}
+`;
 
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
@@ -513,6 +541,51 @@ const chapters = {
     },
     tables: { 2: ['1', '2', '4'], 3: ['1', 'log₂(n)', 'n', 'n log₂(n)', 'n²'], 5: ['1', '2', '3', '5'] },
     afterPredictionFigures: { 7: 'growth' }
+  },
+  searching: {
+    practices: ['search'],
+    insertionWorkshop: true,
+    starters: ['first=0', 'position=3 found=1', 'empty=0\nbefore=0 after=1', 'range=[1,4) count=3', '5 Grace'],
+    variants: {
+      1: [
+        { edits: [['key = 8', 'key = 99']], output: 'first=3' },
+        { edits: [['key = 8', 'key = 3']], output: 'first=1' }
+      ],
+      2: [
+        { edits: [['key = 8', 'key = 9']], output: 'position=4 found=0' },
+        { edits: [['key = 8', 'key = 11']], output: 'position=5 found=0' },
+        { edits: [['key = 8', 'key = 2']], output: 'position=0 found=1' }
+      ],
+      3: [
+        { edits: [reportPosition], output: 'empty=0\nbefore=0 after=1\nat=end' },
+        { edits: [['{7}', '{7, 9}'], reportPosition], output: 'empty=0\nbefore=0 after=1\nat=9' },
+        { edits: [['{7}', '{7, 9}'], ['key = 8', 'key = 10'], reportPosition], output: 'empty=0\nbefore=0 after=2\nat=end' }
+      ],
+      4: [
+        ...[[4, 4, 4], [1, 0, 1], [8, 4, 5], [9, 5, 5]].map(([key, lower, upper]) => ({
+          edits: [['key = 3', 'key = ' + key]],
+          output: 'range=[' + lower + ',' + upper + ') count=' + (upper - lower)
+        })),
+        { edits: [['{1, 3, 3, 3, 8}', '{3, 3, 3, 3, 3}']], output: 'range=[0,5) count=5' },
+        { edits: [['n = sizeof a / sizeof a[0]', 'n = 0']], output: 'range=[0,0) count=0' }
+      ],
+      5: [
+        ...[[9, '9 Linus'], [8, 'not found'], [1, 'not found'], [2, '2 Ada'], [10, 'not found']].map(([key, output]) => ({
+          edits: [['key = 5', 'key = ' + key]], output
+        })),
+        { edits: [['n = sizeof rows / sizeof rows[0]', 'n = 0']], output: 'not found' }
+      ]
+    },
+    models: {
+      2: [
+        [4, ['0', '5', '', ''], ''], [6, ['0', '5', '2', '6'], ''],
+        [8, ['3', '5', '2', '6'], ''], [6, ['3', '5', '4', '10'], ''],
+        [10, ['3', '4', '4', '10'], ''], [6, ['3', '4', '3', '8'], ''],
+        [10, ['3', '3', '3', '8'], ''], [12, ['3', '3', '', ''], ''],
+        [20, ['3', '3', '', ''], 'position=3 found=1']
+      ]
+    },
+    tables: { 3: ['Lower bound', 'Exact search practice'], 4: ['0', '1', '2', '3', '4'] }
   }
 };
 
@@ -582,6 +655,14 @@ async function verifyModel(page, chapter, topic, expected, starter) {
     for (const theme of ['light', 'dark']) {
       await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
       await next.evaluate(button => button.scrollIntoView({ block: 'center' }));
+      assert.ok(await trace.locator('.source-trace-controls').evaluate(controls => {
+        const bounds = controls.getBoundingClientRect();
+        const previous = controls.querySelector('[data-trace-move="-1"]').getBoundingClientRect();
+        const next = controls.querySelector('[data-trace-move="1"]').getBoundingClientRect();
+        return Math.abs(previous.left - bounds.left) < 1 && Math.abs(next.right - bounds.right) < 1 &&
+          previous.right <= next.left && Math.abs(previous.top - next.top) < 1 &&
+          previous.height >= 44 && next.height >= 44;
+      }), 'Previous and Next need separate touch targets at opposite edges');
       const before = await page.evaluate(() => scrollY);
       await next.tap();
       await checkVisibility(true);
@@ -638,7 +719,9 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer) practiceRoutes.push('#/chapter/' + chapter + '/practice');
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop) {
+      practiceRoutes.push('#/chapter/' + chapter + '/practice');
+    }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
     for (const [index, expected] of cases.starters.entries()) {
       const topic = index + 1;
@@ -773,6 +856,16 @@ async function verifyChapter(browser, url, chapter, cases) {
       await expectAccessibleSize(tappedSize);
       await cdp.detach();
       assert.match(await page.locator('#complexity-view').textContent(), /look for the final value/);
+    }
+    if (cases.insertionWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      assert.match(await page.locator('.practice-content').textContent(), /four slots/);
+      const starter = await editor.inputValue();
+      const main = starter.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(starter.slice(0, main) + insertionFixture);
+      await run('duplicate=0\n2 5 9\ninserted=1\n2 5 7 9\nfull=0\n2 5 7 9');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

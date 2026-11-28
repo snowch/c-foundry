@@ -1,10 +1,4 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
   int id;
@@ -24,8 +18,12 @@ size_t find_id(const Row *rows, size_t n, int id) {
 
 int main(void) {
   Row rows[] = {{2, "Ada"}, {5, "Grace"}, {9, "Linus"}};
-  size_t i = find_id(rows, 3, 5);
-  if (i < 3 && rows[i].id == 5)
+  const size_t n = sizeof rows / sizeof rows[0];
+  const int key = 5;
+  size_t i = find_id(rows, n, key);
+  if (i < n && rows[i].id == key)
     printf("%d %s\n", rows[i].id, rows[i].name);
+  else
+    puts("not found");
   return 0;
 }
