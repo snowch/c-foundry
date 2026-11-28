@@ -122,6 +122,10 @@ async function verifyChapter(browser, url, chapter, cases) {
       const starter = await editor.inputValue();
       if (cases.tables?.[topic]) {
         const table = page.locator('.lesson-table');
+        assert.ok(await table.evaluate(element => ['#course-prediction', '#inline-editor-host'].every(selector => {
+          const prior = document.querySelector(selector);
+          return prior && !!(prior.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+        })), 'The prediction and editor must precede the example table');
         assert.deepEqual(await table.locator('tbody th').allTextContents(), cases.tables[topic]);
         await page.setViewportSize({ width: 320, height: 900 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
