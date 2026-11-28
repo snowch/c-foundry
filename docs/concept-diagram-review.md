@@ -375,8 +375,8 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [13.4 Stability, in-place algorithms, and memory costs](https://snowch.github.io/c-foundry/#/chapter/sorting/4) | Replace | After sorting by key, does tag A still come before tag C? |
 | [13.5 Using qsort safely](https://snowch.github.io/c-foundry/#/chapter/sorting/5) | Keep text/output | The comparator signature and three-way result need exact C syntax, not another sorting picture. |
 | [13.6 Comparisons, moves, and input order](https://snowch.github.io/c-foundry/#/chapter/sorting/6) | Keep text/output | The counted comparisons and moves are already the comparison display; do not replace them with a timing-like graphic. |
-| [14.1 Base cases and recursive progress](https://snowch.github.io/c-foundry/#/chapter/recursion/1) | Retain | Each call waits for the smaller subproblem to return. |
-| [14.2 Drawing the call stack](https://snowch.github.io/c-foundry/#/chapter/recursion/2) | Retain | Each call waits for the smaller subproblem to return. |
+| [14.1 Base cases and recursive progress](https://snowch.github.io/c-foundry/#/chapter/recursion/1) | Replace with source steps | Follow the active visit invocations from entry through return. |
+| [14.2 Drawing the call stack](https://snowch.github.io/c-foundry/#/chapter/recursion/2) | Replace with source steps | Follow the active visit invocations from entry through return. |
 | [14.3 Recursive versus iterative implementations](https://snowch.github.io/c-foundry/#/chapter/recursion/3) | Keep text/output | The side-by-side implementations and equal results already support the comparison; call storage is pictured in lesson 1. |
 | [14.4 Recursion trees and simple recurrences](https://snowch.github.io/c-foundry/#/chapter/recursion/4) | Retain | For eight elements, four depths contain fifteen calls and eight leaves. |
 | [14.5 Recursive directory-like tree traversal](https://snowch.github.io/c-foundry/#/chapter/recursion/5) | Keep text/output | The indented directory-like output is already a tree visualization with names and depth. |

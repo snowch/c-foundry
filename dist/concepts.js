@@ -663,8 +663,7 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "recursion/1",
-      "recursion/2"
+      "recursion/1"
     ],
     "note": "This illustrates the course’s small checked factorial domain, not an arbitrary-precision calculation."
   },

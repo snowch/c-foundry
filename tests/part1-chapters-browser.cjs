@@ -34,6 +34,62 @@ int main(void) {
 }
 `;
 
+
+const recursionFixture = String.raw`static unsigned recursive_peak(const Node *node, unsigned depth) {
+  if (!node) return 0;
+  unsigned peak = depth + 1;
+  for (size_t i = 0; i < node->count; ++i) {
+    unsigned child_peak = recursive_peak(&node->children[i], depth + 1);
+    if (child_peak > peak) peak = child_peak;
+  }
+  return peak;
+}
+
+typedef struct { const Node *node; unsigned depth; } Entry;
+
+static int iterative(const Node *root, size_t *peak) {
+  Entry stack[16];
+  size_t count = 0;
+  *peak = 0;
+  if (root) stack[count++] = (Entry){root, 0};
+  while (count) {
+    if (count > *peak) *peak = count;
+    Entry e = stack[--count];
+    for (unsigned i = 0; i < e.depth; ++i) printf("  ");
+    puts(e.node->name);
+    if (e.node->count > 16 - count) return 0;
+    for (size_t i = e.node->count; i > 0; --i)
+      stack[count++] = (Entry){&e.node->children[i - 1], e.depth + 1};
+  }
+  return 1;
+}
+
+static void compare(const Node *root) {
+  size_t pending;
+  puts("recursive:");
+  if (root) walk(root, 0);
+  puts("explicit:");
+  int ok = iterative(root, &pending);
+  printf("frames=%u pending=%zu ok=%d\n", recursive_peak(root, 0), pending, ok);
+}
+
+int main(void) {
+  Node nested[] = {{"util.c", NULL, 0}};
+  Node children[] = {{"main.c", NULL, 0}, {"db.c", NULL, 0}, {"include", nested, 1}};
+  Node root = {"src", children, 3};
+  Node wide[17];
+  for (size_t i = 0; i < 17; ++i) wide[i] = (Node){"leaf", NULL, 0};
+  Node oversized = {"wide", wide, 17};
+  compare(NULL);
+  compare(&nested[0]);
+  compare(&root);
+  size_t pending;
+  int ok = iterative(&oversized, &pending);
+  printf("wide ok=%d pending=%zu\n", ok, pending);
+  return 0;
+}
+`;
+
 // Use independent expected results rather than the authored output fixtures.
 const chapters = {
   values: {
@@ -650,6 +706,44 @@ const chapters = {
       ]
     },
     tables: { 4: ['Insertion', 'Merge sort', 'Quicksort'] }
+  },
+  recursion: {
+    practices: [],
+    recursionWorkshop: true,
+    starters: ['zero=1 five=120', 'enter 2\nenter 1\nenter 0\nleave 0\nleave 1\nleave 2', 'recursive=720 iterative=720', 'nodes=15 leaves=8', 'src\n  main.c\n  db.c'],
+    variants: {
+      1: [
+        { edits: [['five=', 'four='], ['factorial(5)', 'factorial(4)']], output: 'zero=1 four=24' },
+        { edits: [['five=', 'one='], ['factorial(5)', 'factorial(1)']], output: 'zero=1 one=1' }
+      ],
+      2: [
+        { edits: [['visit(2)', 'visit(3)']], output: 'enter 3\nenter 2\nenter 1\nenter 0\nleave 0\nleave 1\nleave 2\nleave 3' },
+        { edits: [['visit(2)', 'visit(0)']], output: 'enter 0\nleave 0' }
+      ],
+      3: [
+        { edits: [['factorial(6)', 'factorial(8)'], ['factorial_loop(6)', 'factorial_loop(8)']], output: 'recursive=40320 iterative=40320' },
+        { edits: [['  return 0;', '  unsigned expected[] = {1, 1, 2, 6, 24, 120, 720, 5040, 40320};\n  for (unsigned i = 0; i <= 8; ++i) printf("%u %d %d\\n", i, factorial(i) == expected[i], factorial_loop(i) == expected[i]);\n  return 0;']], output: 'recursive=720 iterative=720\n0 1 1\n1 1 1\n2 1 1\n3 1 1\n4 1 1\n5 1 1\n6 1 1\n7 1 1\n8 1 1' }
+      ],
+      4: [[7,13,7],[1,1,1],[4,7,4],[16,31,16],[0,1,1]].map(([n,nodes,leaves]) => ({
+        edits: [['count_tree(8,', 'count_tree(' + n + ',']], output: 'nodes=' + nodes + ' leaves=' + leaves
+      })),
+      5: [
+        { edits: [['{"db.c", NULL, 0}}', '{"db.c", NULL, 0}, {"util.c", NULL, 0}}'], ['{"src", files, 2}', '{"src", files, 3}']], output: 'src\n  main.c\n  db.c\n  util.c' },
+        { edits: [['  Node files[]', '  Node nested[] = {{"util.c", NULL, 0}};\n  Node files[]'], ['{"db.c", NULL, 0}}', '{"db.c", NULL, 0}, {"include", nested, 1}}'], ['{"src", files, 2}', '{"src", files, 3}']], output: 'src\n  main.c\n  db.c\n  include\n    util.c' }
+      ]
+    },
+    models: {
+      2: [
+        [4, ['2', '1'], 'enter 2'],
+        [4, ['2 → 1', '2'], 'enter 2\nenter 1'],
+        [4, ['2 → 1 → 0', '3'], 'enter 2\nenter 1\nenter 0'],
+        [7, ['2 → 1 → 0', '3'], 'enter 2\nenter 1\nenter 0\nleave 0'],
+        [7, ['2 → 1', '2'], 'enter 2\nenter 1\nenter 0\nleave 0\nleave 1'],
+        [7, ['2', '1'], 'enter 2\nenter 1\nenter 0\nleave 0\nleave 1\nleave 2'],
+        [12, ['', '0'], 'enter 2\nenter 1\nenter 0\nleave 0\nleave 1\nleave 2']
+      ]
+    },
+    tables: { 4: ['0', '1', '2', '3'] }
   }
 };
 
@@ -784,7 +878,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -940,6 +1034,21 @@ async function verifyChapter(browser, url, chapter, cases) {
         await editor.fill(edited(starter, variant.edits));
         await run(variant.output);
       }
+    }
+    if (cases.recursionWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const starter = await editor.inputValue();
+      const main = starter.indexOf('int main(void)');
+      assert.ok(main > 0);
+      await editor.fill(starter.slice(0, main) + recursionFixture);
+      await run([
+        'recursive:', 'explicit:', 'frames=0 pending=0 ok=1',
+        'recursive:', 'util.c', 'explicit:', 'util.c', 'frames=1 pending=1 ok=1',
+        'recursive:', 'src', '  main.c', '  db.c', '  include', '    util.c',
+        'explicit:', 'src', '  main.c', '  db.c', '  include', '    util.c',
+        'frames=3 pending=3 ok=1', 'wide', 'wide ok=0 pending=1'
+      ].join('\n'));
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
