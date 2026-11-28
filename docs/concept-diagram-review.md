@@ -1,6 +1,6 @@
 # Concept-diagram review — complete course
 
-Reviewed all 227 reading lessons in 44 chapters and all 15 practice exercises against their explanations, starter source, supplied input, expected output, understanding check and existing illustration. The learner starts without C knowledge; later lessons may rely on earlier parts. This is an instructional review, not a learner study or a claim of measured learning gains.
+Reviewed all 227 reading lessons in 44 chapters and all 17 practice exercises against their explanations, starter source, supplied input, expected output, understanding check and existing illustration. The learner starts without C knowledge; later lessons may rely on earlier parts. This is an instructional review, not a learner study or a claim of measured learning gains.
 
 The decision is to add pictures for relationships that otherwise require mentally tracking objects, dependencies, boundaries or lifecycle order. Keep short arithmetic, exact syntax, actual diagnostics and existing visual output in their current forms. One figure per selected reading remains the limit; no automatic animations, extra navigation, new completion rules or automatic program execution are introduced.
 
@@ -369,8 +369,8 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [12.3 Inclusive versus half-open search intervals](https://snowch.github.io/c-foundry/#/chapter/searching/3) | Retain | For [2, 5), the candidate indices are 2, 3, and 4. |
 | [12.4 Lower bounds, upper bounds, and duplicate values](https://snowch.github.io/c-foundry/#/chapter/searching/4) | Retain | Lower bound is the first not-less value; upper bound is the first greater value. |
 | [12.5 Searching a sorted record collection](https://snowch.github.io/c-foundry/#/chapter/searching/5) | Keep text/output | Reuse the sorted-range concepts from lessons 2–4 while inspecting actual record IDs; another search diagram would repeat them. |
-| [13.1 Selection sort and insertion sort](https://snowch.github.io/c-foundry/#/chapter/sorting/1) | Keep text/output | The short loops and sorted array provide the starting algorithm; more complex partition and stability relationships now have figures. |
-| [13.2 Merge sort](https://snowch.github.io/c-foundry/#/chapter/sorting/2) | Retain | Two sorted inputs can be combined into one sorted output. |
+| [13.1 Selection sort and insertion sort](https://snowch.github.io/c-foundry/#/chapter/sorting/1) | Keep text/output | A shared source stepper follows the first minimum swap and the first insertion on separate copies. |
+| [13.2 Merge sort](https://snowch.github.io/c-foundry/#/chapter/sorting/2) | Retain | A small illustrative merge and a source stepper show how two sorted inputs form one sorted output. |
 | [13.3 Quicksort and pivot selection](https://snowch.github.io/c-foundry/#/chapter/sorting/3) | Add | Which regions still need sorting after the first partition? |
 | [13.4 Stability, in-place algorithms, and memory costs](https://snowch.github.io/c-foundry/#/chapter/sorting/4) | Replace | After sorting by key, does tag A still come before tag C? |
 | [13.5 Using qsort safely](https://snowch.github.io/c-foundry/#/chapter/sorting/5) | Keep text/output | The comparator signature and three-way result need exact C syntax, not another sorting picture. |
@@ -564,7 +564,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 ## Practice exercises
 
-The 15 practice pages already contain an example or an optional illustration. Keep those displays and the executable editor primary rather than duplicating reading figures. The decision below covers each exercise.
+The 17 practice pages already contain an example or an optional illustration. Keep those displays and the executable editor primary rather than duplicating reading figures. The decision below covers each exercise.
 
 | Practice | Decision |
 | --- | --- |
@@ -574,6 +574,8 @@ The 15 practice pages already contain an example or an optional illustration. Ke
 | `heap` — Allocate & release | Retain allocation/release ownership steps; the reading figures cover lifetime and reallocation failure. |
 | `search` — Binary search | Retain the shrinking candidate range; it already shows discarded halves and comparisons. |
 | `sort` — Insertion sort | Retain the step-through insertion example; separate readings now picture partitioning and tagged stability. |
+| `merge-runs` — Merge two sorted runs | Show the original sorted runs and complete merged output, including duplicates. |
+| `partition-values` — Partition around the last value | Show one valid partition and test the pivot boundary and preserved values. |
 | `rows` — Your first database row | Retain the struct-to-row illustration and actual fields; this is the concrete representation task. |
 | `query` — Insert & query rows | Retain the insert/scan illustration and actual table output; no larger database architecture is needed. |
 | `numbers` — Calculate a total and a share | Retain the concrete total/share calculation; the new values/2 snapshot explains assignment without duplicating it here. |

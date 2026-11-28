@@ -1,10 +1,4 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 void show(const int *a, size_t n) {
   for (size_t i = 0; i < n; ++i)
@@ -25,27 +19,32 @@ size_t insertion(int *a, size_t n) {
   }
   return moves;
 }
-void selection(int *a, size_t n) {
+typedef struct { size_t comparisons, swaps; } Work;
+
+Work selection(int *a, size_t n) {
+  Work work = {0, 0};
   for (size_t i = 0; i < n; ++i) {
     size_t least = i;
-    for (size_t j = i + 1; j < n; ++j)
-      if (a[j] < a[least])
-        least = j;
-    int t = a[i];
-    a[i] = a[least];
-    a[least] = t;
+    for (size_t j = i + 1; j < n; ++j) {
+      ++work.comparisons;
+      if (a[j] < a[least]) least = j;
+    }
+    if (least != i) {
+      int t = a[i];
+      a[i] = a[least];
+      a[least] = t;
+      ++work.swaps;
+    }
   }
-}
-int compare_int(const void *x, const void *y) {
-  int a = *(const int *)x, b = *(const int *)y;
-  return (a > b) - (a < b);
+  return work;
 }
 
 int main(void) {
   int a[] = {4, 1, 3, 2}, b[] = {4, 1, 3, 2};
-  selection(a, 4);
-  insertion(b, 4);
+  Work selection_work = selection(a, 4);
+  size_t shifts = insertion(b, 4);
   show(a, 4);
   show(b, 4);
+  printf("comparisons=%zu swaps=%zu shifts=%zu\n", selection_work.comparisons, selection_work.swaps, shifts);
   return 0;
 }

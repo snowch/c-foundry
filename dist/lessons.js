@@ -188,8 +188,126 @@ window.LESSONS = [
         "name": "One element",
         "input": "1 8",
         "expected": "8"
+      },
+      {
+        "name": "Already sorted",
+        "input": "4 1 2 3 4",
+        "expected": "1 2 3 4"
+      },
+      {
+        "name": "Reverse order",
+        "input": "4 4 3 2 1",
+        "expected": "1 2 3 4"
       }
     ]
+  },
+  {
+    "id": "merge-runs",
+    "section": 1,
+    "title": "Merge two sorted runs",
+    "time": "15 min",
+    "tag": "Combine two runs",
+    "concept": "Consume the next smallest unread value and preserve every occurrence.",
+    "body": "Two sorted input arrays can be merged by keeping one index per input and one output index.",
+    "detail": "The input supplies two lengths from 0 through 8 followed by their sorted values. The caller provides a separate output array with enough space. Use the left value first on equality and copy the rest of whichever input is still unread.",
+    "task": "Complete merge in main.c. Run the supplied input and check the merged row. Choose Check output for duplicates, empty and unequal runs.",
+    "hint": "Guard both indexes before comparing their elements. After one run ends, copy the remaining values of the other run.",
+    "code": "#include <stdio.h>\n\nvoid merge(const int *a, int m, const int *b, int n, int *out) {\n    (void)a; (void)m; (void)b; (void)n; (void)out;\n    // TODO: merge the two sorted runs into out.\n}\n\nint main(void) {\n    int m, n, a[8], b[8], out[16] = {0};\n    if (scanf(\"%d %d\", &m, &n) != 2 || m < 0 || m > 8 || n < 0 || n > 8) return 1;\n    for (int i = 0; i < m; ++i)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int j = 0; j < n; ++j)\n        if (scanf(\"%d\", &b[j]) != 1) return 1;\n    merge(a, m, b, n, out);\n    printf(\"merged:\");\n    for (int k = 0; k < m + n; ++k) printf(\" %d\", out[k]);\n    puts(\"\");\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nvoid merge(const int *a, int m, const int *b, int n, int *out) {\n    int i = 0, j = 0, k = 0;\n    while (i < m && j < n)\n        out[k++] = a[i] <= b[j] ? a[i++] : b[j++];\n    while (i < m) out[k++] = a[i++];\n    while (j < n) out[k++] = b[j++];\n}\n\nint main(void) {\n    int m, n, a[8], b[8], out[16] = {0};\n    if (scanf(\"%d %d\", &m, &n) != 2 || m < 0 || m > 8 || n < 0 || n > 8) return 1;\n    for (int i = 0; i < m; ++i)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int j = 0; j < n; ++j)\n        if (scanf(\"%d\", &b[j]) != 1) return 1;\n    merge(a, m, b, n, out);\n    printf(\"merged:\");\n    for (int k = 0; k < m + n; ++k) printf(\" %d\", out[k]);\n    puts(\"\");\n    return 0;\n}\n",
+    "input": "2 3\n1 5\n1 3 4",
+    "tests": [
+      {
+        "name": "Unequal lengths and duplicates",
+        "input": "2 3 1 5 1 3 4",
+        "expected": "merged: 1 1 3 4 5"
+      },
+      {
+        "name": "Empty left run",
+        "input": "0 3 -2 -2 4",
+        "expected": "merged: -2 -2 4"
+      },
+      {
+        "name": "Empty right run",
+        "input": "1 0 7",
+        "expected": "merged: 7"
+      },
+      {
+        "name": "Both empty",
+        "input": "0 0",
+        "expected": "merged:"
+      },
+      {
+        "name": "All equal",
+        "input": "2 2 3 3 3 3",
+        "expected": "merged: 3 3 3 3"
+      }
+    ],
+    "example": {
+      "code": "// Left run: 1, 5. Right run: 1, 3, 4.\n// Copy the left 1 on equality.",
+      "html": "<pre>Left: 1 5\nRight: 1 3 4\nOutput: 1 1 3 4 5</pre>",
+      "question": "When one run is exhausted, what should happen to the other run?",
+      "choices": [
+        "Discard it",
+        "Copy its remaining values",
+        "Read beyond the exhausted run"
+      ],
+      "answer": 1,
+      "why": "Its remaining values are already sorted and must all be preserved."
+    }
+  },
+  {
+    "id": "partition-values",
+    "section": 1,
+    "title": "Partition around the last value",
+    "time": "20 min",
+    "tag": "Separate by a pivot",
+    "concept": "Place the original last value after all smaller values and before values at least as large.",
+    "body": "Partition separates a nonempty array into two regions around the original last value.",
+    "detail": "The input supplies a length from 1 through 8 followed by that many values. Return the zero-based index of the chosen pivot. Values before that index must be smaller, values after it must be at least the pivot, and each value’s multiplicity must be preserved. The supplied main checks those conditions; it accepts different orders within the regions.",
+    "task": "Complete partition in main.c. Run the supplied input and check that position=2 and valid=1. Choose Check output for extreme pivots, duplicate values and a single element.",
+    "hint": "Save the last value. Scan the preceding values, moving smaller values into the prefix and advancing a boundary. Place the saved pivot at the boundary.",
+    "code": "#include <stdio.h>\n\nint partition(int *a, int n) {\n    (void)a; (void)n;\n    // TODO: partition around the original last value and return its index.\n    return -1;\n}\n\nint main(void) {\n    int n, a[8], original[8], matched[8] = {0};\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 8) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n        original[i] = a[i];\n    }\n    int pivot = a[n - 1];\n    int position = partition(a, n);\n    int valid = position >= 0 && position < n;\n    if (valid) valid = a[position] == pivot;\n    for (int i = 0; i < n; ++i) {\n        if (i < position && a[i] >= pivot) valid = 0;\n        if (i > position && a[i] < pivot) valid = 0;\n        int j = 0;\n        while (j < n && (matched[j] || original[j] != a[i])) ++j;\n        if (j == n) valid = 0;\n        else matched[j] = 1;\n    }\n    printf(\"position=%d valid=%d\\n\", position, valid);\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint partition(int *a, int n) {\n    int pivot = a[n - 1], boundary = 0;\n    for (int j = 0; j < n - 1; ++j) {\n        if (a[j] < pivot) {\n            int value = a[j];\n            a[j] = a[boundary];\n            a[boundary++] = value;\n        }\n    }\n    a[n - 1] = a[boundary];\n    a[boundary] = pivot;\n    return boundary;\n}\n\nint main(void) {\n    int n, a[8], original[8], matched[8] = {0};\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 8) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n        original[i] = a[i];\n    }\n    int pivot = a[n - 1];\n    int position = partition(a, n);\n    int valid = position >= 0 && position < n;\n    if (valid) valid = a[position] == pivot;\n    for (int i = 0; i < n; ++i) {\n        if (i < position && a[i] >= pivot) valid = 0;\n        if (i > position && a[i] < pivot) valid = 0;\n        int j = 0;\n        while (j < n && (matched[j] || original[j] != a[i])) ++j;\n        if (j == n) valid = 0;\n        else matched[j] = 1;\n    }\n    printf(\"position=%d valid=%d\\n\", position, valid);\n    return 0;\n}\n",
+    "input": "5\n5 2 4 1 3",
+    "tests": [
+      {
+        "name": "Mixed values",
+        "input": "5 5 2 4 1 3",
+        "expected": "position=2 valid=1"
+      },
+      {
+        "name": "Minimum pivot and duplicates",
+        "input": "5 5 5 5 1 1",
+        "expected": "position=0 valid=1"
+      },
+      {
+        "name": "Maximum pivot",
+        "input": "4 1 2 3 4",
+        "expected": "position=3 valid=1"
+      },
+      {
+        "name": "All equal",
+        "input": "4 -1 -1 -1 -1",
+        "expected": "position=0 valid=1"
+      },
+      {
+        "name": "One element",
+        "input": "1 8",
+        "expected": "position=0 valid=1"
+      }
+    ],
+    "example": {
+      "code": "// Values: 5, 2, 4, 1, 3.\n// Pivot: 3. Exactly two values are smaller.",
+      "html": "<pre>2 1 | 3 | 5 4</pre>",
+      "question": "Which index must contain the pivot for this input?",
+      "choices": [
+        "0",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Two values are strictly smaller than 3, so the pivot must follow them at index 2."
+    }
   },
   {
     "id": "rows",

@@ -15,7 +15,8 @@ const ledgers = [
   ['larger-programs', '09'],
   ['files-bytes', '10'],
   ['big-o', '11'],
-  ['searching', '12']
+  ['searching', '12'],
+  ['sorting', '13']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];

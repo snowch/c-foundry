@@ -605,7 +605,9 @@ window.COURSE = {
       ],
       "project": "Implement and compare sorting algorithms on different input orders.",
       "labs": [
-        "sort"
+        "sort",
+        "merge-runs",
+        "partition-values"
       ],
       "execution": {
         "mode": "browser",
