@@ -6,9 +6,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Combine tests with compiler diagnostics, sanitizers, and portability checks. Each tool detects a different set of mistakes; none is a proof that a program is correct.
 
-Also editable and runnable inline in the browser course. This program runs with the browser’s fixed C17 toolchain. Use Browser Linux for compiler warnings and GCC/Clang comparisons; optional sanitizer tooling is described separately.
+Also editable and runnable inline in the browser course. The inline runner uses C17. Sanitizers are optional native tools with their own setup. The source also runs with GCC in Browser Linux.
 
-The copy helper requires valid nonoverlapping source and destination objects and a terminated source. It rejects text that cannot fit including the terminator. Test both the boundary that fits and the first value that does not. AddressSanitizer helps detect many invalid memory accesses, and UndefinedBehaviorSanitizer detects selected invalid operations. These are optional tools on separately configured builds. Neither is required to complete this browser lab.
+copy_checked receives valid separate source and destination storage. The source must be terminated, and the destination must have the stated capacity. The helper rejects a source whose length reaches capacity because copying needs one extra byte for the terminator. Compiler diagnostics report selected issues when building. AddressSanitizer and UndefinedBehaviorSanitizer check selected operations while a supported build runs.
 
 ### main.c
 
@@ -32,6 +32,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What is the smallest capacity that lets both calls succeed?
+
 Output:
 
 ```text
@@ -39,7 +41,7 @@ short=ok
 too-long=rejected
 ```
 
-Ada needs four characters including its terminator and fits; Grace does not, so the helper returns without copying it. Add independent capacity-boundary checks and compare GCC and Clang in Browser Linux. Sanitizer scope is covered in the optional tooling reading.
+Ada needs four bytes including the terminator and fits in small[4]. Grace needs six bytes. The second call returns false before it copies. The printed fields show return values. Test the stored string after rejection to check that it still contains the earlier value.
 
 **Watch for:** Sanitizers have coverage and platform limits. They do not generally prove ownership, absence of logical errors, or race freedom; concurrency needs additional tools and reasoning.
 
@@ -50,11 +52,13 @@ Ada needs four characters including its terminator and fits; Grace does not, so 
 
 <details><summary>Answer</summary>
 
-No. It checks the executed behavior for the classes of problems that sanitizer can detect.
+No. A clean run reports the absence of a detected problem on the executed paths. Test additional paths and compare their results with the contract.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/5). In main.c, change small[4] to small[6]. Choose Run code and compare short= and too-long=. How many bytes does Grace need including its terminator? Use Browser Linux to repeat the same boundary check with GCC; sanitizer tooling is optional further reading.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/5). Change small[4] to small[6]. Predict both status fields and choose Run code. Repeat with small[5]. Explain how the terminator determines which capacity is sufficient, then restore small[4].
+
+**Extend the example:** With small[4], change the first printf to bool short_ok = copy_checked(small, sizeof small, "Ada"); followed by printf("short=%s\n", short_ok ? "ok" : "rejected");. Add if (short_ok) printf("stored=%s\n", small); after the second printf. Predict whether the rejected copy changed the destination and check Console.
 
 ### References and help
 

@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 10.4 Undefined behavior, assertions, and debugging
 
-Undefined behavior is a broken language contract, not a particular error message. A program can appear to work while reading a dead object or crossing an array boundary.
+Undefined behavior means the C standard places no requirements on what happens for an invalid operation. Validate an index before an array access.
 
-Also editable and runnable inline in the browser course. This program runs with the browser’s fixed C17 toolchain. Use Browser Linux for compiler warnings and GCC/Clang comparisons; optional sanitizer tooling is described separately.
+Also editable and runnable inline in the browser course. This program runs in the inline C17 toolchain. Use the optional GDB lesson for step-by-step inspection in Browser Linux.
 
-Validate external inputs before use, and use assertions to document internal invariants while developing. A debugger can show values, call stacks, and control flow, but an observed run cannot turn an invalid operation into a guarantee. Build with debug information and warnings. Keep required behavior outside assert, because NDEBUG can remove assertions. The example’s caller explicitly validates the index before calling the helper.
+The helper at assumes values points to a live array of at least count elements and index is below count. The assertions document part of that contract. Defining NDEBUG can disable assertions, so main also checks index before calling at. That check represents the boundary where a program rejects an invalid input.
 
 ### main.c
 
@@ -31,13 +31,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which part of the program decides whether index 3 reaches the helper?
+
 Output:
 
 ```text
 12
 ```
 
-The runtime guard protects the external boundary, while the assertions express assumptions inside at. The program accesses a live array element. To investigate in Browser Linux, build with -g, set a breakpoint in at using GDB, and inspect values, count, and index before continuing.
+The starter sets index to 2. The guard accepts it, so the program reads values[2] and prints 12. With index 3, main returns 1 before at receives the call.
 
 **Watch for:** A dangling pointer is not safe because its address is non-null. Likewise, changing optimization settings may expose a bug, but does not make undefined behavior valid at another setting.
 
@@ -52,7 +54,9 @@ No. Assertions can disappear; external input still needs a runtime error-handlin
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/4). In main.c, change index from 2 to 1 and choose Run code. Compare Console with 12. Both indices are valid; which element does each access?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/4). Change size_t index = 2; to size_t index = 1;. Predict the value and choose Run code. Next set index to 3 and predict which guard runs. Inspect the run status and diagnostics, then restore index 2. Explain why the invalid index never reaches the array access.
+
+**Extend the example:** With index set to 3, replace the guard with if (index >= 3) { puts("index rejected"); return 0; }. Run again. The explicit message shows the branch taken, while the successful exit lets Console display it.
 
 ### References and help
 

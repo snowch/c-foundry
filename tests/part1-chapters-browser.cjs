@@ -405,6 +405,48 @@ const chapters = {
     },
     tables: { 4: ['a < b', 'a == b', 'a > b'], 5: ['OK', 'BAD_INPUT', 'NO_MEMORY'] },
     afterPredictionFigures: { 1: 'module-build', 2: 'module-state' }
+  },
+  'files-bytes': {
+    practices: [],
+    nativeProject: 'binary-record',
+    starters: [null, 'hex=20 bit2=0 bit5=1', '78 56 34 12\nround trip=1', '12',
+      'short=ok\ntoo-long=rejected', 'id=513 score=90\nbad version=1', null],
+    variants: {
+      2: [
+        { edits: [['    flags &= ~(UINT32_C(1) << 2);\n', '']], output: 'hex=24 bit2=1 bit5=1' },
+        { edits: [['    printf', '    flags ^= UINT32_C(1) << 5;\n    printf']], output: 'hex=0 bit2=0 bit5=0' }
+      ],
+      3: [
+        { edits: [['0x12345678', '0x00000102']], output: '02 01 00 00\nround trip=1' },
+        { edits: [['0x12345678', '0x00001234'], ['unsigned char bytes[4];', 'unsigned char bytes[4] = {0x34, 0x12, 0, 0};'],
+          ['    for (unsigned i = 0; i < 4; i++) bytes[i] = (unsigned char)(value >> (8 * i));\n', ''],
+          ['round trip=', 'fixture=']], output: '34 12 00 00\nfixture=1' }
+      ],
+      4: [
+        { edits: [['index = 2', 'index = 1']], output: '8' },
+        { edits: [['index = 2', 'index = 3']], error: /exited with code 1/i },
+        { edits: [['index = 2', 'index = 3'],
+          ['if (index >= 3) return 1;', 'if (index >= 3) { puts("index rejected"); return 0; }']],
+          output: 'index rejected' }
+      ],
+      5: [
+        { edits: [['small[4]', 'small[6]']], output: 'short=ok\ntoo-long=ok' },
+        { edits: [['small[4]', 'small[5]']], output: 'short=ok\ntoo-long=rejected' },
+        { edits: [['printf("short=%s\\n", copy_checked(small, sizeof small, "Ada") ? "ok" : "rejected");',
+          'bool short_ok = copy_checked(small, sizeof small, "Ada");\n    printf("short=%s\\n", short_ok ? "ok" : "rejected");'],
+        ['    return 0;', '    if (short_ok) printf("stored=%s\\n", small);\n    return 0;']],
+        output: 'short=ok\ntoo-long=rejected\nstored=Ada' }
+      ],
+      6: [
+        { edits: [['{513, 90}', '{514, 95}']], output: 'id=514 score=95\nbad version=1' },
+        { edits: [['{513, 90}', '{514, 95}'],
+          ['    encode(bytes, original);',
+            '    encode(bytes, original);\n    for (size_t i = 0; i < sizeof bytes; i++) {\n        printf("%02x%s", (unsigned)bytes[i], i + 1 == sizeof bytes ? "\\n" : " ");\n    }'],
+          ['    return 0;', '    printf("id=%" PRIu32 " score=%" PRIu16 "\\n", restored.id, restored.score);\n    return 0;']],
+          output: '43 46 01 00 02 02 00 00 5f 00\nid=514 score=95\nbad version=1\nid=514 score=95' }
+      ]
+    },
+    afterPredictionFigures: { 2: 'flag-bits', 3: 'little-endian-array', 6: 'record-fields' }
   }
 };
 
@@ -535,6 +577,14 @@ async function verifyChapter(browser, url, chapter, cases) {
     for (const [index, expected] of cases.starters.entries()) {
       const topic = index + 1;
       await page.goto(url + '#/chapter/' + chapter + '/' + topic);
+      if (expected === null) {
+        const native = page.locator('.worked-example .native-example');
+        await native.waitFor();
+        assert.equal(await page.locator('#inline-editor-host').count(), 0);
+        assert.equal(await native.locator('.launch-command').textContent(),
+          'make example EXAMPLE=' + chapter + '-' + topic + ' RUN_ONLY=1');
+        continue;
+      }
       await page.locator('#inline-editor-host[data-topic="' + topic + '"] #editor').waitFor();
       const starter = await editor.inputValue();
       if (cases.tables?.[topic]) {

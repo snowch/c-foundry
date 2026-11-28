@@ -1160,12 +1160,28 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "files-bytes/3",
       "persistence/2",
       "portable-c/2",
       "hardening-tinydb/2"
     ],
     "note": "Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the complete row or file header."
+  },
+  "little-endian-array": {
+    "title": "Four ordered bytes encode one number",
+    "caption": "Array indexes increase as the significance of these bytes decreases.",
+    "description": "The starter stores 0x12345678 in little-endian order. Index 0 contains 78 in hexadecimal. Index 1 contains 56, index 2 contains 34 and index 3 contains 12. The encoder selects those bytes by shifting right by 0, 8, 16 and 24 bits in turn.",
+    "kind": "cells",
+    "data": {
+      "cells": [
+        {"label": "Index 0", "value": "78", "detail": "shift 0", "state": "active"},
+        {"label": "Index 1", "value": "56", "detail": "shift 8", "state": "normal"},
+        {"label": "Index 2", "value": "34", "detail": "shift 16", "state": "normal"},
+        {"label": "Index 3", "value": "12", "detail": "shift 24", "state": "normal"}
+      ]
+    },
+    "routes": ["files-bytes/3"],
+    "note": "Each cell shows one hexadecimal byte of the starter’s encoded array.",
+    "placement": "after-example"
   },
   "slots": {
     "title": "A slot is an indirection to record bytes",

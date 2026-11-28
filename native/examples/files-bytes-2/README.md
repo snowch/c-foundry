@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 10.2 Fixed-width integers, bitwise operations, and masks
 
-Bitwise operators manipulate the representation of unsigned values. Use them to define flags and packed fields deliberately, with shifts constrained to the type’s width.
+Use an unsigned integer to store several on/off flags. A mask selects the bits to change or test. Bit zero is the least significant bit.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-OR sets mask bits, AND selects them, XOR toggles them, and complement inverts them. Fixed-width uint32_t is available on our target platforms; its existence is a format requirement, not a promise for every imaginable C implementation. Use a suitably typed unsigned left operand for shifts and keep the shift count below the width. inttypes.h supplies portable printf format macros for fixed-width types.
+`UINT32_C(1) << 2` forms a mask with bit 2 set. flags |= mask sets that bit and flags & mask tests it. flags &= ~mask clears selected bits because ~ inverts the mask. flags ^= mask toggles selected bits. These edits use a 32-bit mask on the course targets. A shift count must be within the width of the promoted left operand. PRIx32 supplies the format for printing a uint32_t in hexadecimal.
 
 ### main.c
 
@@ -29,13 +29,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** What happens to each output field if you remove the clear operation?
+
 Output:
 
 ```text
 hex=20 bit2=0 bit5=1
 ```
 
-The program first sets bits 2 and 5, then clears only bit 2 with an inverted mask. The remaining value is hexadecimal 20, meaning bit 5 is set. The two comparisons turn selected bit fields into ordinary truth values for printing.
+flags begins at zero. Setting bits 2 and 5 gives 0x24, or decimal 36. Clearing bit 2 leaves 0x20, or decimal 32. The final comparisons print bit2=0 and bit5=1.
 
 ### Clearing one flag preserves the other
 
@@ -54,18 +56,19 @@ Bit 5 stays set; only bit 2 is cleared. The upper 24 bits stay zero. These are b
 
 <details><summary>Answer</summary>
 
-flags &= ~mask. The AND limits the change to bits selected by the inverted mask.
+flags &= ~mask. The inverted mask puts a zero at each selected bit. AND clears those bits and preserves each bit where the inverted mask has a one.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/2). In main.c, remove the line that clears bit 2 and choose Run code. Compare hex=, bit2=, and bit5=. Which field confirms that clearing one bit in the starter preserves the other?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/2). Remove only flags &= ~(UINT32_C(1) << 2);. Predict hex=, bit2= and bit5=, then choose Run code. Explain which mask operation would change the differing bit.
+
+**Extend the example:** Restore the starter. Immediately before printf, add flags ^= UINT32_C(1) << 5;. Predict the three fields, run, and explain what toggling does to a flag that is already set.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - [Read stdio(3)](../../manuals/stdio.3.txt) (included) — stdio - standard input/output library functions
-- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: fixed-width integers (included in the explanation above) — Check when exact-width types exist and which format macros match them.
 
 **Optional further reading (internet required):**

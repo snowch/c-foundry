@@ -35,6 +35,30 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   console.log('PASS '+kind+' real compiler/runtime checks; shell metacharacters in editor text did not execute');
   if(kind==='c'){
    const send=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);
+   await send('cd /root/work/c-foundry && make debug-gdb LAB=basics GDB_STATIC=1');
+   await frame.waitForFunction(()=>{
+    const terminal=foundryLinux.getTranscript().replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');
+    return /Breakpoint 1,\s+sum_values/.test(terminal)&&terminal.endsWith('(gdb) ');
+   },null,{timeout:120000});
+   const debuggerInput=frame.locator('.xterm-helper-textarea');
+   for(const command of ['print *values@count','backtrace','frame 1','frame 0','delete breakpoints',
+    'tbreak native/debugging/basics/main.c:10','run','print i','print total','print values[i]']){
+    const prompts=(await output()).match(/\(gdb\) /g).length;
+    await debuggerInput.focus();
+    await debuggerInput.pressSequentially(command,{delay:25});
+    await debuggerInput.press('Enter');
+    await frame.waitForFunction(count=>(foundryLinux.getTranscript().match(/\(gdb\) /g)||[]).length>count,prompts,{timeout:90000});
+   }
+   const debuggerOutput=(await output()).replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');
+   assert.match(debuggerOutput,/\$\d+ = \{4, 8, 12\}/);
+   assert.match(debuggerOutput,/Temporary breakpoint \d+,\s+sum_values/);
+   assert.match(debuggerOutput,/print i[\r\n]+\$\d+ = 1/);
+   assert.match(debuggerOutput,/print total[\r\n]+\$\d+ = 0/);
+   assert.match(debuggerOutput,/print values\[i\][\r\n]+\$\d+ = 8/);
+   await debuggerInput.pressSequentially('quit',{delay:25});
+   await debuggerInput.press('Enter');
+   await frame.waitForFunction(()=>/foundry:[^\r\n]*#\s*$/.test(foundryLinux.getTranscript().replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'')),null,{timeout:90000});
+   console.log('PASS real guest GDB breakpoints, caller frame and first loop contribution');
    await send('man 3 printf | grep -q "RETURN VALUE" && man 3 fgets | grep -q "RETURN VALUE" && man -k printf && echo __MAN_CONTRACT_CHECK_PASSED__');
    await frame.waitForFunction(()=>foundryLinux.getTranscript().includes('printf.3 -')&&/(?:^|[\r\n])__MAN_CONTRACT_CHECK_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000});
    console.log('PASS real guest manual contracts and keyword lookup');

@@ -4,9 +4,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 10.1 Text and binary file I/O
 
-A FILE stream combines an underlying resource with buffering and state. Opening a stream creates a cleanup obligation even when a later operation fails.
+A C stream is an interface for reading or writing a sequence of data. A buffer holds bytes temporarily. A FILE * identifies an open stream and lets the program use its buffer and position.
 
-Check open, read, write, positioning, and close results according to their contracts. Text and binary modes can differ across platforms; use rb and wb for a binary format. This temporary update stream demonstrates writing and then repositioning before reading. Reaching EOF and encountering an I/O error are different conditions; use feof and ferror to distinguish them when a read stops.
+`tmpfile` opens a temporary binary stream for writing and reading. Check the returned pointer before using it. fputs writes a string. fflush sends buffered output to the host environment. fseek moves the position to the start and fgets reads the line. After a read stops, feof and ferror tell you whether the end-of-file or error indicator is set.
 
 ### main.c
 
@@ -32,7 +32,7 @@ Output:
 Ada
 ```
 
-tmpfile creates a temporary binary update stream. The program checks the write, flushes buffered data, seeks back to the start, and reads the line. fclose releases the stream and removes its temporary file. Every path after a successful open attempts to close it.
+If tmpfile fails, main returns 1. After a successful open, the checks stop at the first failed write, flush or seek and try to close the stream before returning failure. On success, fgets reads Ada and the newline. printf displays the line. The final fclose releases the stream, and the program checks the close result.
 
 ### The stream position moves before the read
 
@@ -42,7 +42,7 @@ Why does fseek(file,0,SEEK_SET) come before fgets? Write Ada\n. The update strea
 
 This is the supplied temporary update stream. It does not assert that text-stream positions are portable byte counts or that every platform stores a newline as one byte. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** Successful fprintf or fwrite can mean bytes reached a library buffer, not that they are durable on storage. Durability needs platform-specific guarantees discussed with the database log.
+**Watch for:** Arrange a close on every path after a successful open. Output can reach the host without being durable after a crash. For a specified byte format, open named files in binary mode using rb or wb.
 
 **Check:** Does a buffered successful write alone prove crash durability?
 
@@ -55,7 +55,9 @@ No. Buffering and persistence are different stages; even flush is not a universa
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/files-bytes-1/main.c, add another fgets after printf and print whether it returned NULL alongside feof(file) and ferror(file). Repeat the terminal run. What separates an exhausted file from a read error?
+**Try:** Edit the example in Browser Linux.  In the Browser Linux source editor, select native/examples/files-bytes-1/main.c. After printf("%s", line); insert int no_more = fgets(line, sizeof line, file) == NULL; and printf("no_more=%d eof=%d error=%d\n", no_more, feof(file) != 0, ferror(file) != 0);. Predict the three fields, then choose Run edited source in Linux. Identify the clean end-of-file indicator in the terminal.
+
+**Extend the example:** Restore the original. Change FILE *file = tmpfile(); to FILE *file = NULL; and replace if (!file) return 1; with if (!file) { puts("open failed"); return 0; }. Run the edited program. The assigned NULL is a controlled test of the open-failure branch.
 
 ### References and help
 
@@ -63,7 +65,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 
 - [Read fread(3)](../../manuals/fread.3.txt) (included) — Check the difference between bytes and complete elements, and detect short reads.
 - [Read stdio(3)](../../manuals/stdio.3.txt) (included) — stdio - standard input/output library functions
-- [Read ferror(3)](../../manuals/ferror.3.txt) (included) — Distinguish a stream error from ordinary end-of-file.
+- [Read fgets(3)](../../manuals/fgets.3.txt) (included) — Check the buffer-size argument, newline retention, terminator, and failure result.
 
 **Optional further reading (internet required):**
 

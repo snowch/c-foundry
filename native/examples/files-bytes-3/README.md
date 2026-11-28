@@ -4,19 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 10.3 Endianness and explicit serialization
 
-Serialization defines a byte representation independently of an object’s in-memory layout. Pick a byte order and widths explicitly, and make the decoder validate the format before constructing values.
+Serialization converts values into a specified sequence of bytes. Define each field’s width and byte order so another program can reconstruct the values.
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-This format requires eight-bit bytes and a uint32_t. Encoding extracts the low-order byte first, defining little-endian order regardless of the host’s native order. Decoding casts each byte to uint32_t before shifting so the shift is performed in an appropriate unsigned type. A production decoder must also verify the available length before indexing its input.
-
-### A file format chooses its byte order
-
-The same unsigned value can be encoded independently of host layout.
-
-Encoding the value 513 as an unsigned four-byte little-endian field produces bytes 01, 02, 00, 00 in hexadecimal at offsets 0, 1, 2, and 3. The least significant byte is first. A decoder reconstructs 1 plus 2 times 256, giving 513; it does not copy a raw host struct.
-
-Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the complete row or file header.
+This program requires eight-bit bytes and uint32_t. Shifting by 0, 8, 16 and 24 bits brings each group of eight into the low positions. Converting to unsigned char keeps those low eight bits. The encoder stores the least significant byte first, giving little-endian order. The decoder shifts each byte back into place as uint32_t and combines the pieces with OR. With data from outside the program, first check that four input bytes are available.
 
 ### main.c
 
@@ -39,6 +31,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Which byte will be stored at index 0 after changing the number to 0x00000102?
+
 Output:
 
 ```text
@@ -46,11 +40,19 @@ Output:
 round trip=1
 ```
 
-The hexadecimal value becomes four specified bytes, then the decoder reconstructs the original value from them. A machine with another host byte order would use the same extraction rules. There is no unaligned cast from a byte buffer to a uint32_t pointer.
+The number 0x12345678 has byte groups 12, 34, 56 and 78 from highest to lowest significance. The array stores 78, 56, 34 and 12 at offsets 0 through 3. These byte positions follow the encoding on any supported host byte order. The decoder reconstructs the original value.
+
+### Four ordered bytes encode one number
+
+Array indexes increase as the significance of these bytes decreases.
+
+The starter stores 0x12345678 in little-endian order. Index 0 contains 78 in hexadecimal. Index 1 contains 56, index 2 contains 34 and index 3 contains 12. The encoder selects those bytes by shifting right by 0, 8, 16 and 24 bits in turn.
+
+Each cell shows one hexadecimal byte of the starter’s encoded array.
 
 **Watch for:** Writing a raw struct bakes in padding and representation assumptions. Casting the input buffer to an integer pointer can also violate alignment or aliasing rules.
 
-**Check:** What establishes the file’s byte order here?
+**Check:** What determines the byte order in this encoded array?
 
 1. The explicit extraction and reconstruction rules
 2. The host’s native layout
@@ -61,7 +63,9 @@ The explicit extraction and reconstruction rules. The representation is specifie
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/3). In main.c, replace 0x12345678 with 0x00000102. Choose Run code and compare the four printed bytes and round trip=. Which byte appears first, and what does the check say about decoding?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/files-bytes/3). Change 0x12345678 to 0x00000102. Predict the four hexadecimal bytes and round trip=. Choose Run code and explain how the shift and conversion determine the first byte.
+
+**Extend the example:** Set value to UINT32_C(0x00001234). Initialize the array as unsigned char bytes[4] = {0x34, 0x12, 0, 0}; and remove the encoding loop. Change the output label round trip to fixture. Run the decoder on these known bytes and check fixture=1.
 
 ### References and help
 
