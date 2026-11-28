@@ -677,7 +677,7 @@
         },
         {
           "id": "3",
-          "title": "Memoization and dynamic programming",
+          "title": "Bottom-up dynamic programming",
           "status": "ready"
         },
         {
@@ -687,7 +687,7 @@
         },
         {
           "id": "5",
-          "title": "Coin change, grid paths, and knapsack",
+          "title": "0/1 knapsack and update order",
           "status": "ready"
         }
       ],

@@ -1,22 +1,22 @@
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-bool subset(const int *a, size_t n, size_t i, int remaining) {
+bool subset(const int *a, size_t n, size_t i, int remaining, size_t *calls) {
+  ++*calls;
   if (remaining == 0)
     return true;
   if (i == n || remaining < 0)
     return false;
-  return subset(a, n, i + 1, remaining - a[i]) ||
-         subset(a, n, i + 1, remaining);
+  return subset(a, n, i + 1, remaining - a[i], calls) ||
+         subset(a, n, i + 1, remaining, calls);
 }
 
 int main(void) {
   int a[] = {2, 4, 7};
-  printf("target6=%d target5=%d\n", subset(a, 3, 0, 6), subset(a, 3, 0, 5));
+  size_t calls6 = 0, calls5 = 0;
+  bool found6 = subset(a, 3, 0, 6, &calls6);
+  bool found5 = subset(a, 3, 0, 5, &calls5);
+  printf("target6=%d calls=%zu\n", found6, calls6);
+  printf("target5=%d calls=%zu\n", found5, calls5);
   return 0;
 }

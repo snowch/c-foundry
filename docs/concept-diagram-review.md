@@ -118,7 +118,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 **Prose and limits:** Tags identify records; they are not an additional sort key. The supplied code demonstrates insertion sort with a strict > comparison.
 
-### 15.3 Memoization and dynamic programming — `strategies/3`
+### 15.3 Bottom-up dynamic programming — `strategies/3`
 
 > Let best[x] be the minimum number of coins needed for amount x, with best[0]=0. For each coin c≤x, try best[x−c]+1. The fixed bounded table and positive denominations make dependencies point to smaller states. With A amounts and C denominations, this version uses O(AC) time and O(A) space.
 
@@ -380,11 +380,11 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [14.3 Recursive versus iterative implementations](https://snowch.github.io/c-foundry/#/chapter/recursion/3) | Keep text/output | The side-by-side implementations and equal results already support the comparison; call storage is pictured in lesson 1. |
 | [14.4 Recursion trees and simple recurrences](https://snowch.github.io/c-foundry/#/chapter/recursion/4) | Retain | For eight elements, four depths contain fifteen calls and eight leaves. |
 | [14.5 Recursive directory-like tree traversal](https://snowch.github.io/c-foundry/#/chapter/recursion/5) | Keep text/output | The indented directory-like output is already a tree visualization with names and depth. |
-| [15.1 Brute force and backtracking](https://snowch.github.io/c-foundry/#/chapter/strategies/1) | Keep text/output | The returned candidates and small search space are directly inspectable; the lesson tests feasibility rather than needing another recursion picture. |
+| [15.1 Brute force and backtracking](https://snowch.github.io/c-foundry/#/chapter/strategies/1) | Keep text/output | Source steps show the three entered calls of the successful subset and the short-circuited alternatives. |
 | [15.2 Greedy choices and counterexamples](https://snowch.github.io/c-foundry/#/chapter/strategies/2) | Keep text/output | The greedy counterexample is a short numerical comparison; the dependency choice gets a diagram in the next lesson. |
-| [15.3 Memoization and dynamic programming](https://snowch.github.io/c-foundry/#/chapter/strategies/3) | Add | Which last coin gives the fewest coins for amount 6? |
+| [15.3 Bottom-up dynamic programming](https://snowch.github.io/c-foundry/#/chapter/strategies/3) | Add | Which last coin gives the fewest coins for amount 6? |
 | [15.4 One-dimensional and two-dimensional state](https://snowch.github.io/c-foundry/#/chapter/strategies/4) | Retain | For the unchanged 3×3 grid, the last cell receives three paths from each predecessor. |
-| [15.5 Coin change, grid paths, and knapsack](https://snowch.github.io/c-foundry/#/chapter/strategies/5) | Retain | One item of weight two and value three can contribute at most once in the 0/1 problem. |
+| [15.5 0/1 knapsack and update order](https://snowch.github.io/c-foundry/#/chapter/strategies/5) | Retain | One item of weight two and value three can contribute at most once in the 0/1 problem. |
 
 ### Part 4: Build data structures in C
 

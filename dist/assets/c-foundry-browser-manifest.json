@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1058989,
-  "sha256": "b62c411d2bc470bec2d05eeab7d7186a1bdf22fff8b668cb2e730e13e9edd263",
+  "bytes": 1061649,
+  "sha256": "ec226f8232659a8deba39420d0e4fc601577df16ba2f00434e6aa8e14eea4f45",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86009,
-      "sha256": "1f1014fd1f9c12f78da262328a71b977486bd714f42c18a9eb9551266aa1421a"
+      "bytes": 85945,
+      "sha256": "d7a44f82d293262c12f0bd249d6a854c2c190c84affb3ef845d10ffab190e3fe"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -896,8 +896,8 @@
     },
     {
       "path": "native/chapters/strategies/README.md",
-      "bytes": 16920,
-      "sha256": "c8b9a3d04ede3fe8da325f2f9388122d09afd80c6c559cf4d1c273b725ff74de"
+      "bytes": 23867,
+      "sha256": "348ce52f5ced497d3732160fdd906b8a05f61ce0f9eba10e63f945dde1abe748"
     },
     {
       "path": "native/chapters/structured-data/README.md",
@@ -931,8 +931,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 55182,
-      "sha256": "2ba34a5a8fffb1462f8db5abd0ad3e18b0785ffe513be7ad6d4182431d7f2a2d"
+      "bytes": 55168,
+      "sha256": "a3d47e65be64c711205e1d68d0d2027a8b3d719e0aefda9437194a476ca7bd91"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -2466,28 +2466,28 @@
     },
     {
       "path": "native/examples/strategies-1.c",
-      "bytes": 517,
-      "sha256": "35647ee8c8dfe0db707b887b2cc202247120fbaa0b9269abbba7ee80d40a0175"
+      "bytes": 608,
+      "sha256": "63c604e1729de2e46f786062ae3c7b6ff1ef9bf788437bc4a39e4251be68a112"
     },
     {
       "path": "native/examples/strategies-2.c",
-      "bytes": 389,
-      "sha256": "431c99ba1d8855a33e0dcdabe1db540c90f7cec3e921cd93f9140753456894a7"
+      "bytes": 373,
+      "sha256": "47692fc7f485b250936f9ca319ea364dae7e4bdd18034a58846cedb643d23bd7"
     },
     {
       "path": "native/examples/strategies-3.c",
-      "bytes": 451,
-      "sha256": "14721f166b6fddffdbbfcba3554a4e953a9cf5d9cdf6bce48cd07e257338c25b"
+      "bytes": 693,
+      "sha256": "01d7bf2f1ed3be9efbdc9cd539493d588fc0b2f4f70ed6142b6000115ae983aa"
     },
     {
       "path": "native/examples/strategies-4.c",
-      "bytes": 459,
-      "sha256": "8bec755a8150d05193e3026d2d2c895981086cd0cc8d2b6c1a43476fa5c91a1a"
+      "bytes": 344,
+      "sha256": "e2f328bf8d4f3d27278026fc110246e43378b3ada3b2ab68aac390bb719d44c0"
     },
     {
       "path": "native/examples/strategies-5.c",
-      "bytes": 449,
-      "sha256": "78ca3479b15df92ada8fad81312cf6f0e97c1a0f0d29739f2503611d883d8535"
+      "bytes": 328,
+      "sha256": "1d1248da0076fb278bc9a97ecf7f13d53572f2ce38fe2a52f64707df37b957e1"
     },
     {
       "path": "native/examples/structured-data-1.c",
@@ -2541,8 +2541,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 41978,
-      "sha256": "b81f2c7892a10923d6ca2b511172222ad2f004f116fd5dab4df4c719d55dc7d2"
+      "bytes": 42060,
+      "sha256": "baa38d610ed62537d7376051e0f54de07162ec275d4a9e6322350006f774f41e"
     },
     {
       "path": "native/examples/threads-1/README.md",

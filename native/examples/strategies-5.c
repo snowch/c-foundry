@@ -1,10 +1,4 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
   int weight[] = {2, 3, 4}, value[] = {3, 4, 5}, best[6] = {0};
