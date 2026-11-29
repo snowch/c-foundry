@@ -53,6 +53,11 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__LOCALITY_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    console.log('PASS actual guest GCC/Clang row/column traversal with original, edited and boundary C results; no physical cache timing');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && python3 tools/check_machine_pipeline.py --compiler ${cc} && echo __PIPELINE_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PIPELINE_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   }
+   console.log('PASS actual guest GCC/Clang equivalent one/two accumulator reductions, empty/one/even/odd/wrap and edited values; no physical timing');
    // Run lab in Linux uses RUN_ONLY=1 and prints stdout. The normal
    // check target instead prints only PASS after comparing stdout internally.
    await send('cd /root/work/c-foundry && make example EXAMPLE=threads-3 RUN_ONLY=1 CC=gcc && echo __TSAN_FIXTURE_ORIGINAL__');

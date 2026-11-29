@@ -131,3 +131,41 @@ element accesses only and no other memory traffic. Its counts are not
 hardware cache measurements; neither the compiler nor ISO C promises that
 the physical processor follows those source-level accesses. Guest
 execution is emulated. No timing or speedup is measured.
+
+## Instruction dependencies and a simplified addition pipeline
+
+`pipeline.h`, `pipeline.c` and `pipeline-driver.c` implement the same sum
+modulo 2^32 with one or two accumulators. Null is valid only for an empty
+input; odd input is handled by the tail. Run the actual C and inspect the
+compiler’s complete listings at two optimization levels:
+
+```sh
+python3 tools/check_machine_pipeline.py --compiler gcc
+python3 tools/check_machine_pipeline.py --compiler clang
+```
+
+The checker tests a literal edit in a scratch copy without changing your
+driver. The model input options for FIRST = 20 only select an illustrative
+state; the displayed original source is read-only. Predict the issue and
+ready cycles before stepping; the table reveals them only when they occur.
+
+In Browser Linux, enter `cd /root/work/c-foundry`, then
+`nano native/architecture/pipeline-driver.c`. Change the default FIRST from
+UINT32_C(1) to UINT32_C(20), save with Ctrl+O then Enter, and exit with
+Ctrl+X. Predict the result, then compile your actual edited driver without
+a command-line override:
+
+```sh
+cd /root/work/c-foundry
+mkdir -p .build/machine-pipeline
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/pipeline.c native/architecture/pipeline-driver.c -o .build/machine-pipeline/learner
+.build/machine-pipeline/learner
+```
+
+The five-element output changes from `odd: one=15 two=15` to
+`odd: one=34 two=34`. The
+course's `#/architecture/pipeline` model assumes inputs are already ready,
+one in-order issue per cycle, a pipelined add unit with two-cycle latency
+and result availability at issue+2. It excludes loads, addressing, branches,
+fetch/decode and retirement; it is neither the real recorded assembly nor
+physical native/guest timing.
