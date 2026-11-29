@@ -11,6 +11,7 @@ root=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--compiler',default='gcc')
 parser.add_argument('--sanitize',action='store_true')
+parser.add_argument('--repetitions',type=int,choices=range(1,51),default=50)
 args=parser.parse_args()
 flags=shlex.split(args.compiler)+['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-O1','-g','-pthread']
 if args.sanitize: flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
@@ -30,8 +31,8 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-admission-') as work:
                        str(build/'admission.c'),'-o',str(obj)],check=True)
         subprocess.run(flags+['-I',str(build),str(driver),str(build/'queue.c'),str(obj),
                        '-o',str(binary)],check=True)
-        result=subprocess.run([str(binary)],capture_output=True,text=True,timeout=45,check=True)
-        expected=f'PASS capacity {capacity}: 50 close and 50 available-space timed waits\n'
+        result=subprocess.run([str(binary),'--repetitions',str(args.repetitions)],capture_output=True,text=True,timeout=45,check=True)
+        expected=f'PASS capacity {capacity}: {args.repetitions} close and {args.repetitions} available-space timed waits\n'
         assert result.stdout==expected,result.stdout
         print(result.stdout,end='')
         injected=subprocess.run([str(binary),'--injected-error'],capture_output=True,text=True,timeout=10)

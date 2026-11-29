@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1240034,
-  "sha256": "e487354adb8cfc1c0a7eab636e6b81385bf37c17e83c6950455d13a1508197a9",
+  "bytes": 1248953,
+  "sha256": "8bc91b3621bb052cab4cd7dee83370ebbf9d55033f2ee483e6e2b88432bb1eed",
   "files": [
     {
       "path": "LICENSE",
@@ -595,6 +595,11 @@
       "sha256": "17d3636f3c4bdba37356b1d43e14bb0a828163d1cdff2965f4c6a18b2c73482d"
     },
     {
+      "path": "docs/architecture-coverage.md",
+      "bytes": 3306,
+      "sha256": "c5cdebe603a5d00bd3c02145c009fb13c16a319d048dfd4fe15919d828ed48fd"
+    },
+    {
       "path": "docs/browser-examples.md",
       "bytes": 3513,
       "sha256": "5b540a47ecd6a708befba665b2c3c76b58f5906da9324dab5a9a4505d9d25612"
@@ -706,13 +711,33 @@
     },
     {
       "path": "native/admission-checks/README.md",
-      "bytes": 1509,
-      "sha256": "2a60e381ddbf8021d7ac3ebc9113b9d3b77ceefe263a0df65fe9ff3049465556"
+      "bytes": 2180,
+      "sha256": "4fe2121e7d6d833a683ce8b29f2dae884f1ddeb6e99198e5ffa70955c705c62f"
     },
     {
       "path": "native/admission-checks/waits.c",
-      "bytes": 2432,
-      "sha256": "d5f5c44004e1dea174b2a6fcd91f59a17666ba2683203112c80a7a28eb63eb76"
+      "bytes": 2727,
+      "sha256": "a63f6260fb0dbf42462d0f6e3a05d5745ae20482624310944ed3275fa79b4c4e"
+    },
+    {
+      "path": "native/architecture/README.md",
+      "bytes": 1758,
+      "sha256": "29ace81be1cc305427c7699b510017638a9415556e7714466c09eae57dcb3217"
+    },
+    {
+      "path": "native/architecture/branch.c",
+      "bytes": 78,
+      "sha256": "c0ded9187881a764bd84e801487bcd1088cdc2840d81a844c8e10d5a08c5ca6f"
+    },
+    {
+      "path": "native/architecture/driver.c",
+      "bytes": 541,
+      "sha256": "3b42aa2fcb93929cda5a1c843dd5023e87c6d83c83b2476987683fb0caae05d8"
+    },
+    {
+      "path": "native/architecture/pointer.c",
+      "bytes": 170,
+      "sha256": "a081e9f7aa4f73b6fb153c4f4afc1b5830eadec1a362fed13533fe1920ef850b"
     },
     {
       "path": "native/chapters/allocation/README.md",
@@ -811,8 +836,8 @@
     },
     {
       "path": "native/chapters/isolation/README.md",
-      "bytes": 21442,
-      "sha256": "701c298a795eb17501045d6094721d9fb7e51a05c13fc7fe3cbd191cb6653144"
+      "bytes": 23973,
+      "sha256": "f5ed0ca490c3e4689f318567da11bb5bb93b38a4471114f259c3c7fef07bca42"
     },
     {
       "path": "native/chapters/larger-programs/README.md",
@@ -826,13 +851,13 @@
     },
     {
       "path": "native/chapters/maintenance/README.md",
-      "bytes": 28317,
-      "sha256": "c51356a4993fe1de094d9ed22facbfc71cb76a8437a5b5dd51fccdd7b3ae2671"
+      "bytes": 29436,
+      "sha256": "79dca09e54fc7c25a047b8c1f32dd1ec3acf42f8797b1cc6ad917b5a94c1c68c"
     },
     {
       "path": "native/chapters/multi-client/README.md",
-      "bytes": 30747,
-      "sha256": "01e86b15072cf319e86bb9b518a98a9c027ff37ba077b45a30b0f7162aad5307"
+      "bytes": 31261,
+      "sha256": "dfbd5ca3abc951abc4f635b6e333dea1009b3ebe24cf16a0e393e872ccf859f8"
     },
     {
       "path": "native/chapters/pages/README.md",
@@ -1003,6 +1028,21 @@
       "path": "native/chapters/values/README.md",
       "bytes": 19982,
       "sha256": "cad8dcc27d77375344dc1df770545037832accc7357fb394fe73774b2cba4f9e"
+    },
+    {
+      "path": "native/checkpoint-checks/README.md",
+      "bytes": 2029,
+      "sha256": "4d4078056ea04b081dd25addcb4707e88074e151e731a75e94ce0fcee81c8649"
+    },
+    {
+      "path": "native/checkpoint-checks/failures.c",
+      "bytes": 1156,
+      "sha256": "57dde6455adbd3f77d9449aa535827c0d27bbf3e865cf26fe4d5d87c7feaa014"
+    },
+    {
+      "path": "native/checkpoint-checks/replay.c",
+      "bytes": 2138,
+      "sha256": "12b6de975907ad4fdbb9dab06b0c96eb26829ba0e4bc036fe44afd848b545fec"
     },
     {
       "path": "native/cli/tinydb.c",
@@ -2106,18 +2146,18 @@
     },
     {
       "path": "native/examples/isolation-2/README.md",
-      "bytes": 5233,
-      "sha256": "bc38dbde9c69ea8f0a079bac016b87b391c7e556732929f83b185c377e828655"
+      "bytes": 7228,
+      "sha256": "608896faaccda130d6454897f72c37fe1c139cee85a7297e50ed643322b988d9"
     },
     {
       "path": "native/examples/isolation-2/main.c",
-      "bytes": 992,
-      "sha256": "8ccf4c0aa274a3cec737d11b717eb3dfe68edfd1bf0e0d635ca0ffc1930d8fae"
+      "bytes": 1705,
+      "sha256": "22f36c64ebdcd3b9cbafd7aac825a5482f499ff7149941a3c12b4a507ed10b8e"
     },
     {
       "path": "native/examples/isolation-3/README.md",
-      "bytes": 6475,
-      "sha256": "2067e4c3d8b7ccfbf1571a445290b24408a99e9c26bc9dde2dd9adc7a8ad891d"
+      "bytes": 6925,
+      "sha256": "ee60dcf68a9937ecdc85502ccdd13ffe35790cd3d45550cb9bd104495df5825a"
     },
     {
       "path": "native/examples/isolation-3/main.c",
@@ -2226,8 +2266,8 @@
     },
     {
       "path": "native/examples/maintenance-1/README.md",
-      "bytes": 6480,
-      "sha256": "f76cfc116b78a96d5ae143130756a1701e8592130a0869fe244ecb767e83e61a"
+      "bytes": 6796,
+      "sha256": "13208d122851398f0abf9cbac76faed992262ef1a4746b4dcac6600b65b85163"
     },
     {
       "path": "native/examples/maintenance-1/main.c",
@@ -2236,8 +2276,8 @@
     },
     {
       "path": "native/examples/maintenance-2/README.md",
-      "bytes": 7637,
-      "sha256": "db7f12634d1194f7fc0cc2c6002bcba18790f16e32cbbbc5cd382df3058eeef4"
+      "bytes": 8040,
+      "sha256": "72713df1c301893dad6f3a038dd140dbc1608ca4181598d9c540e5572c4f3c6e"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
@@ -2306,8 +2346,8 @@
     },
     {
       "path": "native/examples/multi-client-3/README.md",
-      "bytes": 12796,
-      "sha256": "317259729a19dbd5c17062751d13f6eea3aca4e78ea66eb375aef0ae4aef7cbb"
+      "bytes": 13103,
+      "sha256": "6453c05e5d501d52772733ce222fe9ba33b297665f13fc7cecd23a37d4f8bc85"
     },
     {
       "path": "native/examples/multi-client-3/admission.c",
@@ -3511,8 +3551,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 51385,
-      "sha256": "757391989433e657989337da2322507669787a76eb2cf9250296cdd97db747cf"
+      "bytes": 51436,
+      "sha256": "68fd8c33417eb4204771a6056e310b3eaa09637cadde7cd54f433dba796aba56"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4356,13 +4396,18 @@
     },
     {
       "path": "tools/check_admission.py",
-      "bytes": 2085,
-      "sha256": "d0b6ca4000a08376a97b2eeb987debd0e2217f34ba117ec6075c5f43e42c62c8"
+      "bytes": 2232,
+      "sha256": "600b1ac6cd9c65838933c5861369d2ec9b490a1a8b12eccddeb841a4ad881b3d"
     },
     {
       "path": "tools/check_checkpoint_fixture.py",
       "bytes": 899,
       "sha256": "cff3f2fc26962b0850b1126391b762866473d00456a8ae21a54165e17772e179"
+    },
+    {
+      "path": "tools/check_checkpoint_protocol.py",
+      "bytes": 2668,
+      "sha256": "77c92929ac174cc5fa69cec35563c7eb7fc75d16b58200ae2a48b54cf0ee389b"
     },
     {
       "path": "tools/check_cli.py",
@@ -4388,6 +4433,11 @@
       "path": "tools/check_help.py",
       "bytes": 929,
       "sha256": "1ca8b6c99b97acf5474dae6e6e2b6a4588061cb1f826cf17352e3422ad28d0bf"
+    },
+    {
+      "path": "tools/check_machine_pilot.py",
+      "bytes": 3809,
+      "sha256": "cb116c9f386454f0242511d38c140bfcabb954618d7a1acd43e36f7d8b11638a"
     },
     {
       "path": "tools/check_native.py",

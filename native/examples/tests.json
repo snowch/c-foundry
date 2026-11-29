@@ -1933,7 +1933,7 @@
     {
       "name": "Lost updates and inconsistent reads",
       "input": "",
-      "expected": "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1",
+      "expected": "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1\nrefreshed_stale=11@3 recomputed=12@3 accepted=1,1",
       "sources": [
         "isolation-2/main.c"
       ]
