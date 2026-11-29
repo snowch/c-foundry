@@ -1,13 +1,19 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-20261129T201309Z",
   "role": "review",
   "started_at": "2026-11-29T20:13:09Z",
-  "finished_at": null,
-  "outcome": "Independent review of current C Foundry queue and acceptance evidence",
+  "finished_at": "2026-11-29T20:14:38.364Z",
+  "outcome": "Verified #82/#83/#85 actual merges and 30 successful required CI jobs; no open PRs. Posted one bounded virtual-address translation handoff under #13, preserving #76–78 queue. No new PR or issue.",
   "handoffs": [
-    "https://github.com/snowch/c-foundry/pull/85"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7261920497",
+    "https://github.com/snowch/c-foundry/issues/76",
+    "https://github.com/snowch/c-foundry/issues/77",
+    "https://github.com/snowch/c-foundry/issues/78",
+    "https://github.com/snowch/c-foundry/actions/runs/46299587598",
+    "https://github.com/snowch/c-foundry/actions/runs/46299587256",
+    "https://github.com/snowch/c-foundry/actions/runs/46299588602"
   ]
 }
