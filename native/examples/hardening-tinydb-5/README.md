@@ -8,7 +8,7 @@ Finish with a concrete audit: publish the supported assumptions, compile a porta
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The native/portability target implements a bounded TDB1 codec with no FILE, path, locale, or operating-system calls in its core. Its separate ISO C adapter uses binary streams and exclusive creation of a new, restricted ASCII basename. The format requires uint32_t, eight-bit bytes, and UTF-8 row names; the target also explicitly requires an ASCII-compatible execution character set. The suite validates a known fixture, every truncated prefix, malformed headers, duplicate IDs, invalid names, and unchanged outputs on codec rejection. Each OS reads the same binary fixture and exports artifacts that all other matrix hosts must validate and copy byte-for-byte.
+The native/portability target implements a bounded TDB1 codec with no FILE, path, locale, or operating-system calls in its core. Its separate ISO C adapter uses binary streams and exclusive creation of a new, restricted ASCII basename. The format requires uint32_t, eight-bit bytes, and UTF-8 row names; the target also explicitly requires an ASCII-compatible execution character set. The suite validates a known fixture, every truncated prefix, malformed headers, duplicate IDs, invalid names, and unchanged outputs on codec rejection. Each OS reads the same binary fixture and exports artifacts that all other matrix hosts must validate and copy byte-for-byte. The worked example reads back the actual newly created file and compares all logical fields. The existing CLI's rename behavior remains a separate Windows/POSIX host contract; this slice does not implement replacement.
 
 ### Keep the portable rules behind an explicit host boundary
 
@@ -23,6 +23,7 @@ Adapters do not make every OS API portable; their contracts must be implemented 
 ```c
 #include "portable.h"
 #include <stdio.h>
+#include <inttypes.h>
 #include <string.h>
 
 int main(void) {
@@ -32,7 +33,16 @@ int main(void) {
     strcpy(table.rows[0].name, "Ada"); strcpy(table.rows[1].name, "Grace");
     unsigned char bytes[PORT_BYTES]; size_t size = 0;
     if (!port_encode(&table, bytes, sizeof bytes, &size) || !port_write_new("audit-output.tdb", bytes, size)) return 1;
-    printf("rows=%zu bytes=%zu\n", table.count, size);
+    unsigned char readback[PORT_BYTES]; size_t read_size = 0; PortTable restored; memset(&restored, 0, sizeof restored);
+    if (!port_read("audit-output.tdb", readback, sizeof readback, &read_size) ||
+        read_size != size || memcmp(readback, bytes, size) != 0 ||
+        !port_decode(readback, read_size, &restored)) return 1;
+    bool same = restored.count == table.count;
+    for (size_t i = 0; same && i < table.count; ++i)
+        same = restored.rows[i].id == table.rows[i].id &&
+            strcmp(restored.rows[i].name, table.rows[i].name) == 0 &&
+            restored.rows[i].score == table.rows[i].score;
+    printf("rows=%zu bytes=%zu score=%" PRIu32 " readback=%d\n", table.count, size, table.rows[0].score, same);
     return 0;
 }
 ```
@@ -190,10 +200,10 @@ bool port_write_new(const char *name, const unsigned char *bytes, size_t size) {
 Output:
 
 ```text
-rows=2 bytes=88
+rows=2 bytes=88 score=90 readback=1
 ```
 
-The worked example exports the two-row Ada/Grace fixture into a new file. Run make check-portability for the independent oracle and API checks, including control-valued bytes that would reveal text-mode translation. The complete audit guide lists concrete gaps in the larger CLI: rename replacement differs between POSIX and Windows, narrow fopen is not a universal Unicode path API, and neither fflush nor a successful rename alone is a cross-platform crash-durability contract.
+The example creates a new named file audit-output.tdb, reopens it, compares every read byte to the encoded output and decodes it to compare every logical row. The independent original-fixture checker verifies the actual retained file against separately specified bytes. A changed score keeps the size but changes content; only the original sample is expected to pass that checker.
 
 **Watch for:** This is an audited portability slice, not a claim that all course components or the complete database run unchanged on every host. The C17 exclusive-create adapter refuses existing destinations; it never implements replacement by deleting the old file first.
 
@@ -208,7 +218,7 @@ Every tested host validates and copies files from all producers against an indep
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/5). In main.c, change table.rows[0].score from 90 to 95 and choose Run code. Compare rows= and bytes=. What fixed-width format rule explains why a different score occupies the same file length? Run make check-portability at ~/work/c-foundry in Browser Linux to validate independent fixtures.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/5). Run code, then change table.rows[0].score from 90 to 95. Run again: rows=2 bytes=88 score=95 readback=1. Use Browser Linux with the original source: make example EXAMPLE=hardening-tinydb-5 KEEP_FILES=1 ; then python3 tools/check_release_fixture.py .build/files/hardening-tinydb-5/audit-output.tdb. The original should pass exact independent bytes; the edited score is a different valid file, not the original fixture.
 
 ### References and help
 

@@ -38,6 +38,17 @@ The Pages workflow has four producer entries: Linux GCC, Linux Clang, macOS Clan
 | Creation | New files only: an existing destination remains intact, including input/output aliasing. On an ordinary write failure the adapter attempts to remove its newly created partial file; cleanup can itself fail. |
 | Not provided | Replacement of an existing database, crash durability, fsync, file locks, concurrent writers, general Unicode paths, arbitrary large-file offsets, and every conceivable C implementation. Those require separately specified adapters and tests. |
 
+### Reproduce the learner's named artifact
+
+With the original Topic 34.5 source, run from the repository root:
+
+```sh
+make example EXAMPLE=hardening-tinydb-5 KEEP_FILES=1
+python3 tools/check_release_fixture.py .build/files/hardening-tinydb-5/audit-output.tdb
+```
+
+The example reopens its file, compares the complete byte sequence, decodes it, and checks every live field. The independent checker accepts only the original Ada90/Grace80 fixture. If you change Ada's score to 95, the fixed-width size is still 88 bytes, but the artifact is no longer the original fixture. Retain it separately if needed; a changed score is not a failed portability contract.
+
 ### Independent file fixtures
 
 The suite does not accept a round trip as its only oracle. Python independently constructs the exact TDB1 bytes, compares the emitted Ada/Grace file to the existing 88-byte course sample, checks every truncated prefix, and tries bad magic/version/length, reserved bytes, duplicate IDs, invalid UTF-8, and noncanonical padding. A second fixture contains multibyte UTF-8 and `0x0a`, `0x0d`, and `0x1a` in integer fields; it exposes text-mode translation or EOF-marker mistakes on Windows. Both are exported by each producer and consumed on every host.

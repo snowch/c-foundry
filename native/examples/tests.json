@@ -1640,7 +1640,7 @@
     {
       "name": "Auditing assumptions about types and memory",
       "input": "",
-      "expected": "oversize_rejected=1",
+      "expected": "oversize_rejected=1 output_preserved=1\nzero_rejected=1 output_preserved=1\nlast_fits=1 exact_product=1",
       "sources": [
         "hardening-tinydb-1/main.c"
       ]
@@ -1650,9 +1650,10 @@
     {
       "name": "Versioning the database format",
       "input": "",
-      "expected": "rejected=1 retained=9",
+      "expected": "accepted=0 preserved=1 count=1",
       "sources": [
-        "hardening-tinydb-2/main.c"
+        "hardening-tinydb-2/main.c",
+        "hardening-tinydb-2/codec.c"
       ]
     }
   ],
@@ -1660,9 +1661,10 @@
     {
       "name": "Multiple compilers and warning settings",
       "input": "",
-      "expected": "strict compiler fixture passed",
+      "expected": "bytes=48 exact_fixture=1 logical_roundtrip=1",
       "sources": [
-        "hardening-tinydb-3/main.c"
+        "hardening-tinydb-3/main.c",
+        "hardening-tinydb-3/codec.c"
       ]
     }
   ],
@@ -1672,7 +1674,8 @@
       "input": "",
       "expected": "short_rejected=1 output_preserved=1",
       "sources": [
-        "hardening-tinydb-4/main.c"
+        "hardening-tinydb-4/main.c",
+        "hardening-tinydb-4/codec.c"
       ]
     }
   ],
@@ -1680,7 +1683,7 @@
     {
       "name": "Audit and exchange TinyDB files across platforms",
       "input": "",
-      "expected": "rows=2 bytes=88",
+      "expected": "rows=2 bytes=88 score=90 readback=1",
       "sources": [
         "hardening-tinydb-5/main.c",
         "hardening-tinydb-5/codec.c",

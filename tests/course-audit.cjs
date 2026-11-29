@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -342,6 +342,22 @@ function collect(chapterId, revision, overrides = {}) {
           const tool = 'tools/standards.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
+        if (chapterId === 'hardening-tinydb') {
+          collectNativeWorkspace(route, 'native/portability');
+          const tool = 'tools/check_portability.py';
+          for (const [index, line] of sourceText(tool).split('\n').entries()) {
+            if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+          const checker = 'tools/check_release_fixture.py';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', checker], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, checker) || fs.existsSync(checker);
+          if (exists) {
+            for (const [index, line] of sourceText(checker).split('\n').entries()) {
+              if (line.trim()) add(route, checker, 'line' + (index + 1), line, 'literal');
+            }
           }
         }
         if (chapterId === 'portable-c') {
@@ -665,5 +681,10 @@ if (mode === '--diff') {
   const changedPortable = mutate(fs.readFileSync(portableTool, 'utf8'), 'PASS monotonic probe: compile/link succeeded; execution succeeded', 'unreviewed probe diagnostic');
   assert.throws(() => reconcile(collect('portable-c', undefined, { [portableTool]: changedPortable }),
     'portable-c', portableAudit), /tools\/check_portability\.py line/);
+  const hardeningAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-34.json', 'utf8'));
+  const portableReadme = 'native/portability/README.md';
+  const changedReadme = mutate(fs.readFileSync(portableReadme, 'utf8'), 'The independent checker accepts only the original Ada90/Grace80 fixture.', 'Unreviewed checker claim.');
+  assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [portableReadme]: changedReadme }),
+    'hardening-tinydb', hardeningAudit), /native\/portability\/README\.md line/);
   console.log('PASS chapter audit mutation checks');
 }

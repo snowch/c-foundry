@@ -6,170 +6,152 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Version checks are part of the decoder’s public contract. Unknown formats must not partially replace existing data.
 
-The fixture writes a header with an unsupported version and confirms rejection. A compatibility suite should include known valid older fixtures, unsupported future versions, reserved-bit violations, and size mismatches. A migration must preserve a verified old file until the new file is safely published under the target platform’s rules. The audit target also requires canonical zero padding and valid UTF-8 names. Its eight-row limit is explicit; the CLI supports 128, so files outside the shared subset are rejected rather than silently truncated. Exact fixture bytes catch a shared encoder/decoder mistake that a round trip alone misses.
-
-### A file format chooses its byte order
-
-The same unsigned value can be encoded independently of host layout.
-
-Encoding the value 513 as an unsigned four-byte little-endian field produces bytes 01, 02, 00, 00 in hexadecimal at offsets 0, 1, 2, and 3. The least significant byte is first. A decoder reconstructs 1 plus 2 times 256, giving 513; it does not copy a raw host struct.
-
-Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the complete row or file header.
+The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count.
 
 ### main.c
 
 ```c
+#include "portable.h"
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 99, 40, 0, 0};
+    PortTable live; memset(&live, 0, sizeof live);
+    live.count = 1;
+    live.rows[0].id = 9;
+    strcpy(live.rows[0].name, "Keep");
+    live.rows[0].score = 17;
+    bool accepted = port_decode(header, sizeof header, &live);
+    bool retained = live.count == 1 && live.rows[0].id == 9 &&
+                    strcmp(live.rows[0].name, "Keep") == 0 && live.rows[0].score == 17;
+    printf("accepted=%d preserved=%d count=%zu\n", accepted, retained, live.count);
+    return 0;
+}
+```
+
+### portable.h
+
+```c
+#ifndef CF_PORTABLE_H
+#define CF_PORTABLE_H
 #include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
+#if !defined(UINT32_MAX) || CHAR_BIT != 8
+#error "TDB1 requires uint32_t and eight-bit bytes"
+#endif
+
+_Static_assert('A' == 0x41 && 'a' == 0x61 && '0' == 0x30, "This target requires ASCII-compatible execution characters");
+
+enum { PORT_CAPACITY = 8, PORT_BYTES = 8 + PORT_CAPACITY * 40 };
+typedef struct { uint32_t id; char name[32]; uint32_t score; } PortRow;
+typedef struct { PortRow rows[PORT_CAPACITY]; size_t count; } PortTable;
+/* Decode commits only on success. Encode preserves output and length on failure.
+ * Pointers designate live, suitably sized, nonoverlapping objects. */
+bool port_decode(const unsigned char *bytes, size_t size, PortTable *out);
+bool port_encode(const PortTable *table, unsigned char *bytes, size_t capacity, size_t *size);
+/* Host boundary: restricted ASCII basename, binary streams, exclusive new file.
+ * No overwrite, replacement, locking, fsync, or crash-durability promise. */
+bool port_name(const char *name);
+bool port_read(const char *name, unsigned char *bytes, size_t capacity, size_t *size);
+bool port_write_new(const char *name, const unsigned char *bytes, size_t size);
+#endif
+```
+
+### codec.c
+
+```c
+/* Portable core: no filesystem, process, locale, or native-layout dependency. */
+#include "portable.h"
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+static uint32_t get32(const unsigned char *bytes) {
+    uint32_t value = 0;
+    for (unsigned i = 0; i < 4; ++i) value |= (uint32_t)bytes[i] << (8 * i);
+    return value;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+static void put32(unsigned char *bytes, uint32_t value) {
+    for (unsigned i = 0; i < 4; ++i) bytes[i] = (unsigned char)(value >> (8 * i));
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
+static bool name_ok(const char name[32]) {
+    const unsigned char *p = (const unsigned char *)name;
+    const char *end = memchr(name, 0, 32);
+    if (!end || end == name) return false;
+    size_t n = (size_t)(end - name);
+    for (size_t i = n; i < 32; ++i) if (p[i] != 0) return false;
+    for (size_t i = 0; i < n;) {
+        unsigned char ch = p[i];
+        if (ch < 32 || ch == 127) return false;
+        if (ch < 128) { ++i; continue; }
+        size_t width = ch >= 0xc2 && ch <= 0xdf ? 2 : ch >= 0xe0 && ch <= 0xef ? 3 : ch >= 0xf0 && ch <= 0xf4 ? 4 : 0;
+        if (!width || width > n - i) return false;
+        for (size_t j = 1; j < width; ++j) if ((p[i+j] & 0xc0) != 0x80) return false;
+        if ((ch == 0xe0 && p[i+1] < 0xa0) || (ch == 0xed && p[i+1] >= 0xa0) ||
+            (ch == 0xf0 && p[i+1] < 0x90) || (ch == 0xf4 && p[i+1] >= 0x90)) return false;
+        i += width;
+    }
+    return true;
 }
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
+static bool table_ok(const PortTable *table) {
+    if (table->count > PORT_CAPACITY) return false;
+    for (size_t i = 0; i < table->count; ++i) {
+        if (!table->rows[i].id || !name_ok(table->rows[i].name)) return false;
+        for (size_t j = 0; j < i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
+    }
+    return true;
 }
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
+bool port_encode(const PortTable *table, unsigned char *bytes, size_t capacity, size_t *size) {
+    if (!table_ok(table)) return false;
+    size_t n = 8 + table->count * 40;
+    if (capacity < n) return false;
+    unsigned char next[PORT_BYTES] = {0x54, 0x44, 0x42, 0x31, 1, 40, 0, 0};
+    next[6] = (unsigned char)table->count;
+    for (size_t i = 0; i < table->count; ++i) {
+        unsigned char *row = next + 8 + i * 40;
+        put32(row, table->rows[i].id);
+        memcpy(row + 4, table->rows[i].name, 32);
+        put32(row + 36, table->rows[i].score);
+    }
+    memcpy(bytes, next, n); *size = n;
+    return true;
 }
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-bool encode_row(unsigned char *out, const Row *row) {
-  if (!row->id || !memchr(row->name, 0, 32) || !row->name[0])
-    return false;
-  memset(out, 0, ROW_BYTES);
-  put32(out, row->id);
-  memcpy(out + 4, row->name, strlen(row->name));
-  put32(out + 36, row->score);
-  return true;
-}
-bool decode_row(const unsigned char *in, size_t n, Row *out) {
-  if (n != ROW_BYTES || get32(in) == 0 || !memchr(in + 4, 0, 32) || in[4] == 0)
-    return false;
-  Row row = {0};
-  row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
-  row.score = get32(in + 36);
-  *out = row;
-  return true;
-}
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
-
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 99, 40, 0, 0};
-  if (fwrite(header, 1, 8, f) != 8 || fseek(f, 0, SEEK_SET)) {
-    fclose(f);
-    return 1;
-  }
-  Table live = {.count = 0};
-  insert_row(&live, (Row){9, "Keep", 0});
-  bool rejected = !load(f, &live);
-  if (fclose(f) != 0)
-    return 1;
-  printf("rejected=%d retained=%u\n", rejected, (unsigned)live.rows[0].id);
-  return 0;
+bool port_decode(const unsigned char *bytes, size_t size, PortTable *out) {
+    static const unsigned char magic[] = {0x54, 0x44, 0x42, 0x31};
+    if (size < 8 || memcmp(bytes, magic, 4) != 0 || bytes[4] != 1 || bytes[5] != 40 ||
+        bytes[6] > PORT_CAPACITY || bytes[7] != 0 || size != 8 + (size_t)bytes[6] * 40) return false;
+    PortTable next; memset(&next, 0, sizeof next); next.count = bytes[6];
+    for (size_t i = 0; i < next.count; ++i) {
+        const unsigned char *row = bytes + 8 + i * 40;
+        next.rows[i].id = get32(row);
+        memcpy(next.rows[i].name, row + 4, 32);
+        next.rows[i].score = get32(row + 36);
+    }
+    if (!table_ok(&next)) return false;
+    *out = next; return true;
 }
 ```
 
 Output:
 
 ```text
-rejected=1 retained=9
+accepted=0 preserved=1 count=1
 ```
 
-The decoder leaves the existing key nine untouched. A version number is checked before row-count-driven reads.
+The eight bytes are otherwise a valid version-1 empty table. With version 99 the codec rejects. The caller checks every logical field of its original row. Version 1 instead accepts an empty table and publishes count zero; no old row is part of the live logical result.
 
-**Watch for:** A new writer should not overwrite the only old-format file before migration success is established.
+**Actual empty table header candidate**
+
+| Offset | Bytes | Meaning |
+| --- | --- | --- |
+| 0–3 | 54 44 42 31 | TDB1 magic |
+| 4 | 63 (99) | Unsupported version |
+| 5 | 28 (40) | Row width |
+| 6 | 00 | Row count zero |
+| 7 | 00 | Reserved |
+
+**Watch for:** Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration.
 
 **Check:** What is the live-state result after unknown-version rejection?
 
@@ -182,7 +164,7 @@ The previous state remains. The loader commits its temporary state only after fu
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/hardening-tinydb-2/main.c, change the version byte in header from 99 to 2. Repeat the terminal run. What do rejected= and retained= say about the previously live row after an unknown version?
+**Try:** Edit the example in Browser Linux.  Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result.
 
 ### References and help
 
