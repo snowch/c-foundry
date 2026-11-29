@@ -29,3 +29,5 @@
 .machine-concepts dd{margin:0 0 12px}
 .machine-build li,.machine-path-list li{margin-bottom:12px}
 .machine-route-nav{margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+
+.machine-flow{border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel);overflow-wrap:anywhere}

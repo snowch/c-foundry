@@ -68,6 +68,10 @@
   }
   const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value']};
   const steps=(id,input)=>id==='pointer'?pointerSteps(input):branchSteps(input);
+  const flow={
+    pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
+    branch:['EDI → comparison input','EDI and constant 3 → ZF','ZF → next instruction','Chosen constant → EAX','Return address → caller; EAX → result']
+  };
   const disclaimer='Instruction-by-instruction model of the recorded x86-64 listing, not a trace of an edited program, physical memory or measured execution.';
   const learnerCommand='python3 tools/check_machine_pilot.py --compiler gcc';
   const progressText=()=> (Number(checked.pointer)+Number(checked.branch))+' / 2 machine transfer checks passed (separate from C lesson completion)';
@@ -91,11 +95,11 @@
     const states=labels[id].map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
     return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How the machine executes this':esc(slice.title))+'</h2>'+
       (embedded?'<p><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/'+id+'">Follow this machine lesson</a></p>':'')+
-      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+'<p class="supporting">'+esc(disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
+      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+paragraph('Predict the resulting register and memory or branch state before stepping. For the transfer input, make your own prediction before selecting it.')+'<p class="supporting">'+esc(disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
       '<div class="machine-code-pair"><section><h3>Complete C function</h3>'+code(l.source)+'</section><section><h3>Recorded instructions · '+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="Complete recorded instruction sequence" tabindex="0">'+instructionList+'</ol>'+
       '<div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous instruction</button><button type="button" data-machine-move="1" aria-disabled="false">Next instruction</button></div></section></div>'+
       '<p class="machine-step" aria-live="polite">Before first instruction · step 0 of 4</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
-      '<h3>Architectural state at this step</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(flow[id][0])+'</span></p><h3>Architectural state at this step</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
   }
   function render(id){
     if(!id) return routeNav()+'<p class="eyebrow">C Foundry · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+
@@ -122,6 +126,7 @@
     host.querySelector('.machine-step').textContent=index===0?'Before first instruction · step 0 of 4':'Instruction step '+index+' of '+(all.length-1);
     host.querySelector('[data-machine-what]').textContent=s.what;
     host.querySelector('[data-machine-why]').textContent=s.why;
+    host.querySelector('[data-machine-flow]').textContent=flow[id][index];
     host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=s.state[i]);
     host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));
     host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
@@ -149,5 +154,5 @@
     }
     form.parentElement.querySelector('.machine-feedback').textContent=message;
   });
-  window.cMachine={render,embedded,steps,labels,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand};
+  window.cMachine={render,embedded,steps,labels,flow,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand};
 })();

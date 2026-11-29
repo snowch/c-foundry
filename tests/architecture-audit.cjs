@@ -27,6 +27,7 @@ for(const id of ['pointer','branch']){
  for(const [value] of s.inputs)for(const [index,step] of machine.steps(id,value).entries()){
   const field='input='+value+'/step='+index;
   add(route,'dist/architecture.js',field+'/highlight',String(step.active));
+  add(route,'dist/architecture.js',field+'/movement',machine.flow[id][index]);
   add(route,'dist/architecture.js',field+'/what',step.what);add(route,'dist/architecture.js',field+'/why',step.why);
   step.state.forEach((state,i)=>add(route,'dist/architecture.js',field+'/'+machine.labels[id][i],String(state)));
   add(route,'dist/architecture.js',field+'/progress',index===0?'Before first instruction · step 0 of 4':'Instruction step '+index+' of 4');

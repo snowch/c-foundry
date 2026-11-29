@@ -37,6 +37,7 @@ for(const [id,cases] of Object.entries(fixtures)){
    assert.equal(host.querySelector('[aria-current=step]')?.textContent,active[i]<0?undefined:expectedInstructions[id][active[i]]);
    assert.equal(prev.getAttribute('aria-disabled'),String(i===0));assert.equal(next.getAttribute('aria-disabled'),String(i===4));
    assert.equal(host.querySelector('[data-machine-what]').textContent,s.what);assert.equal(host.querySelector('[data-machine-why]').textContent,s.why);
+   assert.equal(host.querySelector('[data-machine-flow]').textContent,m.flow[id][i]);
    next.click();
   }
   assert.equal(host.dataset.step,'4');for(let i=0;i<6;i++)prev.click();assert.equal(host.dataset.step,'0');
