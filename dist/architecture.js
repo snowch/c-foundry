@@ -3,11 +3,19 @@
   const evidence = window.MACHINE_EVIDENCE;
   const esc = value => String(value).replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const storageKey = 'c-foundry:machine-transfers:v1';
-  const checked = (() => {
-    try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');return {pointer:saved?.pointer===true,branch:saved?.branch===true}; }
-    catch (_) { return {pointer:false,branch:false}; }
-  })();
+  const storageKey='c-foundry:machine-transfers:v1';
+  const key=id=>storageKey+':'+id;
+  const checked={pointer:false,branch:false};
+  function mergeSavedChecks(){
+    try{
+      let legacy={};
+      try{legacy=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch(_){/* Ignore an invalid legacy record. */}
+      for(const id of Object.keys(checked)){
+        checked[id]=checked[id]||localStorage.getItem(key(id))==='true'||legacy?.[id]===true;
+      }
+    }catch(_){ /* In-memory checks remain usable for this visit. */ }
+  }
+  mergeSavedChecks();
   const introduction = {
     title:'C and the machine that executes it',
     deck:'C describes operations in its abstract machine. A compiler can choose different instructions that preserve the required behavior. Learn the architectural state those instructions change, then connect it to the C source.',
@@ -74,7 +82,18 @@
   };
   const disclaimer='Instruction-by-instruction model of the recorded x86-64 listing, not a trace of an edited program, physical memory or measured execution.';
   const learnerCommand='python3 tools/check_machine_pilot.py --compiler gcc';
-  const progressText=()=> (Number(checked.pointer)+Number(checked.branch))+' / 2 machine transfer checks passed (separate from C lesson completion)';
+  const progressText=()=>{mergeSavedChecks();return (Number(checked.pointer)+Number(checked.branch))+' / 2 machine transfer checks passed (separate from C lesson completion)';};
+  function refreshProgress(){
+    document.querySelectorAll('[data-machine-progress]').forEach(el=>el.textContent=progressText());
+  }
+  window.addEventListener('storage',event=>{
+    if(event.key!==storageKey&&!Object.keys(checked).some(id=>event.key===key(id)))return;
+    mergeSavedChecks();refreshProgress();
+    document.querySelectorAll('[data-machine-model]').forEach(model=>{
+      const id=model.dataset.machineModel,feedback=model.querySelector('.machine-feedback');
+      if(checked[id]&&feedback.textContent==='Predict both fields, then check.')feedback.textContent='Transfer previously checked.';
+    });
+  });
   const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
@@ -84,6 +103,7 @@
       '<details class="machine-evidence"><summary>Complete native C driver and verified output</summary>'+paragraph(evidence.driverPath)+code(evidence.driver)+code(evidence.output)+paragraph('In Browser Linux, from the repository root run:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('Inspect the actual -O0 and -O2 assembly and object files under .build/machine-pilot; the guest target may differ from the recorded listing. Integer register values are shown as signed interpretations, not raw bit patterns. No performance result is implied.')+'</details>';
   }
   function transferMarkup(id){
+    mergeSavedChecks();
     const t=slices[id].transfer;
     const fields=t.fields.map(([name,label,options])=>'<label>'+esc(label)+(options?'<select name="'+name+'"><option value="">Choose</option>'+options.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select>':'<input name="'+name+'" type="number" step="1" inputmode="numeric">')+'</label>').join('');
     return '<section class="machine-transfer"><h3>Independent transfer check</h3>'+paragraph(t.question)+code(t.snippet)+'<form data-machine-transfer="'+id+'">'+fields+'<button type="submit">Check transfer</button></form><p class="machine-feedback" role="status">'+(checked[id]?'Transfer previously checked.':'Predict both fields, then check.')+'</p></section>';
@@ -148,9 +168,9 @@
     let message=same?t.correct:t.incorrect;
     if(same){
       checked[id]=true;
-      try{localStorage.setItem(storageKey,JSON.stringify(checked));}
+      try{localStorage.setItem(key(id),'true');}
       catch(_){message+=' The check passed in this session; progress could not be saved.';}
-      document.querySelectorAll('[data-machine-progress]').forEach(el=>el.textContent=progressText());
+      refreshProgress();
     }
     form.parentElement.querySelector('.machine-feedback').textContent=message;
   });
