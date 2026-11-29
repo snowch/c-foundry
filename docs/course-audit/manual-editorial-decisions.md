@@ -73,3 +73,26 @@ ERRORS text, offline local write(2) destination, saved answer/draft state and
 actual guest GCC/Clang checks. Part 2/7 cleanup/propagation and stream/parse
 error contracts, recovery policy and database transfer remain follow-on
 work under #76; this is not full issue acceptance.
+
+### Manual ATTRIBUTES introduction (#77, Part 1)
+
+The course keeps all 96 licensed imported manual pages byte-identical and
+adds a clearly labelled authored explanation, not a fabricated attributes(7)
+manual entry. It is available from the manual index, the standalone printf(3)
+reader, and the contextual link shown only when the lesson's ATTRIBUTES
+section is selected. The note paraphrases the actual Linux attributes(7)
+source checked on 29 November 2026 and links to the original as explicitly
+online; the local note is available offline, including its native Markdown
+mirror in the source-only guest archive.
+
+The beginner lookup uses the actual Thread safety / MT-Safe locale row and
+checks the learner's marking and conditional interpretation. It does not
+promise universal ISO C safety, concurrent global locale changes, caller
+buffer safety, multi-call atomicity, output ordering, async-signal safety or
+transaction isolation. The separate note states these distinctions and links
+precise existing Part 8 anchors. The Chapter 1 ledger reconciles the actual
+labels/links, contextual visibility and four feedback states, while the
+shared manual/reference and navigation ledgers include the new route and
+native note. Learner drafts, existing error/return choices and explicit
+reading completion are unchanged. The runnable synchronized Part 8 and
+TinyDB transfer remain a follow-up under #77, not claimed complete here.

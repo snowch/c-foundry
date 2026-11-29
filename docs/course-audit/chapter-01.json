@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 535,
+  "reviewedItems": 594,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -48,7 +48,7 @@
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 261
+      "reviewedItems": 320
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -71,7 +71,8 @@
     "evidence": "Report observed counts for successful edits without claiming unverified program semantics; reserve the documented causal explanation for verified source and output. Clear previous feedback at the start of another run.",
     "contract": "Focus on the reason to look up the return value and verify it using the two actual calls.",
     "practice": "Separate baseline, edited run and practice check while preserving the exercise and its grading case.",
-    "manual-errors": "Teach documented failure indicators first, conditional errno meaning, precise POSIX EBADF/EOVERFLOW, safe bounded reasoning and actual separate native/guest example."
+    "manual-errors": "Teach documented failure indicators first, conditional errno meaning, precise POSIX EBADF/EOVERFLOW, safe bounded reasoning and actual separate native/guest example.",
+    "manual-attributes": "Teach the actual ATTRIBUTES marking, conditional implementation-specific meaning and distinction from shared buffers, atomic multi-call operations and concurrent locale changes; reconcile moved labels and contextual link/feedback."
   },
   "evidence": {
     "navigation": "Course index and route walkthrough. The overview links to all six readings and the existing greeting practice. Native index parity is checked by tests/execution.cjs.",
@@ -83,7 +84,8 @@
     "printf": "Chapter 1 browser regressions cover the verified starter/transfer, formatting-only changes, other successful outputs, missing/negative counts and failed-run reset. The audit collector also exercises ambiguous counts.",
     "practice": "tests/first-program-browser.cjs runs the unedited and edited greetings and the failing and passing output checks.",
     "references": "Compared the authored notes with the linked course notes or bundled manual sections. tests/references.cjs and tests/manuals.cjs check catalogue and link integrity.",
-    "posix-errors": "Included printf(3) ERRORS/RETURN VALUE/STANDARDS, write(2), native/demos/manual-errors.c, actual original and edited checker, browser controls and feedback."
+    "posix-errors": "Included printf(3) ERRORS/RETURN VALUE/STANDARDS, write(2), native/demos/manual-errors.c, actual original and edited checker, browser controls and feedback.",
+    "attributes-guide": "Actual bundled printf(3) row, separately authored offline attributes(7) explanation from verified upstream source, native chapter guide, actual lookup/feedback/storage navigation."
   },
   "fields": [
     {
@@ -4151,20 +4153,20 @@
       "source": "dist/manuals.js",
       "field": "lookup.p.27",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Linux/glibc manual; check STANDARDS for ISO C and extensions.",
-          "Linux/glibc manual; check STANDARDS for ISO C and extensions."
+          null
         ],
         [
           "s2",
-          "pass",
+          "remove",
           "You can ignore unfamiliar pointer annotations for now.",
-          "You can ignore unfamiliar pointer annotations for now."
+          null
         ]
       ]
     },
@@ -4173,14 +4175,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.p.28",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Source: Linux man-pages 6.16 · Original source · Sources and licences",
-          "Source: Linux man-pages 6.16 · Original source · Sources and licences"
+          null
         ]
       ]
     },
@@ -4189,14 +4191,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.h2.31",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "2. Predict before running",
-          "2. Predict before running"
+          null
         ]
       ]
     },
@@ -4204,33 +4206,27 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "lookup.p.32",
-      "severity": "minor",
-      "rationale": "lookup",
-      "evidence": "printf",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "The first call prints Hi! followed by a newline.",
-          "The first call prints Hi! followed by a newline."
+          null
         ],
         [
           "s2",
-          "pass",
+          "remove",
           "What value will that call return?",
-          "What value will that call return?"
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Write the number returned by printf."
+          null
         ],
         [
           "s3",
-          "pass",
+          "remove",
           "Include the newline in your reasoning.",
-          "Include the newline in your reasoning."
+          null
         ]
       ]
     },
@@ -4239,14 +4235,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.label.33",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Predicted character count",
-          "Predicted character count"
+          null
         ]
       ]
     },
@@ -4255,14 +4251,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.label.34",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "On output or encoding failure",
-          "On output or encoding failure"
+          null
         ]
       ]
     },
@@ -4271,14 +4267,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.option.35",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Choose from the manual",
-          "Choose from the manual"
+          null
         ]
       ]
     },
@@ -4287,14 +4283,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.option.36",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Always zero",
-          "Always zero"
+          null
         ]
       ]
     },
@@ -4303,14 +4299,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.option.37",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "A negative value",
-          "A negative value"
+          "Choose from the manual"
         ]
       ]
     },
@@ -4319,14 +4315,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.option.38",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "The requested character count",
-          "The requested character count"
+          "Always zero"
         ]
       ]
     },
@@ -4367,14 +4363,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.h2.42",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "4. Apply the rule to a new string",
-          "4. Apply the rule to a new string"
+          null
         ]
       ]
     },
@@ -4382,15 +4378,15 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "lookup.label.44",
-      "severity": "minor",
-      "rationale": "lookup",
-      "evidence": "printf",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "rewrite",
+          "remove",
           "Predicted count for C, a percent sign and a newline",
-          "Predicted return value for the changed first call"
+          null
         ]
       ]
     },
@@ -4421,14 +4417,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.summary.46",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Use man in the Linux terminal",
-          "Use man in the Linux terminal"
+          null
         ]
       ]
     },
@@ -4437,32 +4433,32 @@
       "source": "dist/manuals.js",
       "field": "lookup.p.47",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Practise the same lookup with man 3 printf.",
-          "Practise the same lookup with man 3 printf."
+          null
         ],
         [
           "s2",
-          "pass",
+          "remove",
           "The terminal has visible page buttons, a search field and Close manual · q.",
-          "The terminal has visible page buttons, a search field and Close manual · q."
+          null
         ],
         [
           "s3",
-          "pass",
+          "remove",
           "After closing the manual, run man -k printf to search the available names and descriptions.",
-          "After closing the manual, run man -k printf to search the available names and descriptions."
+          null
         ],
         [
           "s4",
-          "pass",
+          "remove",
           "Return here to use the contract in your code.",
-          "Return here to use the contract in your code."
+          null
         ]
       ]
     },
@@ -4471,14 +4467,14 @@
       "source": "dist/manuals.js",
       "field": "lookup.a.48",
       "severity": "none",
-      "rationale": "accurate",
-      "evidence": "printf",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
       "items": [
         [
           "s1",
-          "pass",
+          "remove",
           "Practise man in Linux →",
-          "Practise man in Linux →"
+          null
         ]
       ]
     },
@@ -7029,6 +7025,1060 @@
           "add",
           null,
           "."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.5.title",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Look up ATTRIBUTES"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.5.body",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "In printf(3), find ATTRIBUTES and the row containing printf."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read the Attribute (Thread safety) and Value (MT-Safe locale)."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "A thread is a flow of execution inside a program; the table describes documented Linux/glibc library interface conditions, not universal ISO C17 guarantees."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Read the included authored explanation in docs/manual-attributes.md (original attributes(7) is not bundled)."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Do not change the shared global locale during concurrent locale-dependent calls, or assume that a safe call protects a shared formatting buffer or makes a sequence of calls indivisible."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Return to this when you study Threads, Mutexes and Atomic operations in Part 8."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.5.command",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "cat docs/manual-attributes.md"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.help-attributes-note",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "For the meaning of this table, read attributes(7) — offline course explanation."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.29",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Linux/glibc manual; check STANDARDS for ISO C and extensions."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "You can ignore unfamiliar pointer annotations for now."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.30",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Source: Linux man-pages 6.16 · Original source · Sources and licences"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.h2.33",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "2. Predict before running"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.34",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The first call prints Hi! followed by a newline."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "What value will that call return?"
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Write the number returned by printf."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Include the newline in your reasoning."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.35",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predicted character count"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.36",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "On output or encoding failure"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.option.39",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A negative value"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.option.40",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The requested character count"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.h2.44",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4. Apply the rule to a new string"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.46",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predicted return value for the changed first call"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.summary.48",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use man in the Linux terminal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.49",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Practise the same lookup with man 3 printf."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The terminal has visible page buttons, a search field and Close manual · q."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "After closing the manual, run man -k printf to search the available names and descriptions."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Return here to use the contract in your code."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.a.50",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Practise man in Linux →"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root@aria-labelledby",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-attributes-goal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/h2[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "6."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read ATTRIBUTES"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Open printf(3) above and choose ATTRIBUTES in Manual section."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Find the row that includes printf."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Read the Attribute and Value columns: the table describes documented library safety properties, not the C17 language rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A thread is a flow of execution inside a program."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "For now, identify the value in the table;"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/a[1]@href",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/reference/manual-attributes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/a[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "attributes(7) — offline course explanation"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/#text[2]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "explains the marking and its locale condition."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "We return to thread safety in"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/a[3]@href",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/chapter/threads/3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/a[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Part 8"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[2]/#text[4]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]@for",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-attribute-value"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Which value does printf have in this table?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose a value"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[1]@value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "safe"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "MT-Safe locale"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[2]@value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "unsafe"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "MT-Unsafe"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[3]@value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "signal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[0]/select[1]/option[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "AS-Safe"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]@for",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-attribute-claim"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Which conclusion is justified by MT-Safe locale?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose a claim"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[1]@value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "call"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Conditional safe call"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[2]@value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "atomic"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Two calls are atomic"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[3]@value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "all"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/div[3]/label[1]/select[1]/option[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Every C library"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/button[4]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check attributes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[5]@role",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "status"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.root/p[6]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Do not change the shared global locale during concurrent locale-dependent calls, or assume that an MT-Safe call protects a shared caller buffer or makes a sequence of calls indivisible."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Learn the synchronization rules before writing threaded code."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.contextual-link/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "For the meaning of this table, read"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.contextual-link/a[1]@href",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/reference/manual-attributes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.contextual-link/a[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "attributes(7) — offline course explanation"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.contextual-link/#text[2]",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.contextual-link.ATTRIBUTES",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "visible"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.contextual-link.RETURN_VALUE",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "hidden"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.feedback.empty",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose both answers using ATTRIBUTES and the offline explanation."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.feedback.wrong-value",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not yet."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Find the printf row under Thread safety and read the entire Value, including locale."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.feedback.wrong-claim",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not yet."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "This is the documented library call contract with its conditions, not a universal C guarantee or a promise that multiple calls execute atomically."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "attributes.feedback.correct",
+      "severity": "none",
+      "rationale": "manual-attributes",
+      "evidence": "attributes-guide",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "MT-Safe locale is the documented conditional thread-safety marking; it is not a guarantee of atomic multi-call operations or concurrent locale changes."
         ]
       ]
     }

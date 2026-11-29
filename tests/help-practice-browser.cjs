@@ -66,6 +66,12 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());assert.match(transcript,/success=4[\s\S]+failure=EBADF/);assert.match(transcript,/success=3[\s\S]+failure=EBADF/);
  }
  console.log('PASS actual guest GCC/Clang POSIX dprintf original/edited success, EBADF and result-first contract');
+ // The authored attributes note is present in the real offline guest archive,
+ // distinct from the imported manual inventory.
+ await frame.locator('#terminal-command').fill('cd /root/work/c-foundry && cat docs/manual-attributes.md && echo __ATTRIBUTES_NOTE_PRESENT__');await frame.locator('#send-command').tap();
+ await frame.waitForFunction(()=>/(?:^|[\r\n])__ATTRIBUTES_NOTE_PRESENT__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000});
+ const attributesText=await frame.evaluate(()=>foundryLinux.getTranscript());assert.match(attributesText,/MT-Safe locale/);assert.match(attributesText,/not a copy of the original/);assert.match(attributesText,/async-signal safety/);
+ console.log('PASS real guest source archive contains the authored offline attributes explanation');
  await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');
  }catch(error){if(page){console.error(await page.frames().find(f=>f.url().includes('/linux/index.html'))?.evaluate(()=>foundryLinux.getTranscript()).catch(()=>''));await page.screenshot({path:'test-results/help-practice-failure.png'}).catch(()=>{});}throw error;}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

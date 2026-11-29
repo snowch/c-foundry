@@ -562,6 +562,27 @@ function collect(chapterId, revision, overrides = {}) {
         get('help-check-errors').click();readManual('errors.feedback.'+name,get('help-errors-feedback').textContent);
       }
     }
+    const attributeSection=window.document.querySelector('.help-attributes');
+    if(attributeSection){
+      function walkAttributes(node,path){
+        if(node.nodeType===window.Node.TEXT_NODE){readManual('attributes.'+path,node.textContent);return;}
+        if(node.nodeType!==window.Node.ELEMENT_NODE)return;
+        for(const attr of ['aria-labelledby','aria-label','role','for','href','value'])if(node.hasAttribute(attr))
+          add(manualRoute,'dist/manuals.js','attributes.'+path+'@'+attr,node.getAttribute(attr),'literal');
+        [...node.childNodes].forEach((child,i)=>walkAttributes(child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
+      }
+      walkAttributes(attributeSection,'root');
+      const note=get('help-attributes-note');walkAttributes(note,'contextual-link');
+      get('help-open-manual').click();
+      for(const id of ['ATTRIBUTES','RETURN_VALUE']){
+        get('help-manual-section').value=id;get('help-manual-section').dispatchEvent(new window.Event('change',{bubbles:true}));
+        add(manualRoute,'dist/manuals.js','attributes.contextual-link.'+id,note.hidden?'hidden':'visible','literal');
+      }
+      get('help-close-manual').click();
+      for(const [name,value,claim] of [['empty','',''],['wrong-value','unsafe','call'],['wrong-claim','safe','atomic'],['correct','safe','call']]){
+        get('help-attribute-value').value=value;get('help-attribute-claim').value=claim;get('help-check-attributes').click();readManual('attributes.feedback.'+name,get('help-attributes-feedback').textContent);
+      }
+    }
     for (const [name, count, failure] of [
       ['empty', '', ''], ['nullByte', 5, 'negative'], ['zero', 0, 'zero'],
       ['chooseFailure', 4, 'zero'], ['correct', 4, 'negative']
@@ -682,6 +703,7 @@ if (mode === '--diff') {
   const part = fs.readFileSync('dist/part1.js', 'utf8');
   const manualErrorsSource=fs.readFileSync('dist/manuals.js','utf8');
   assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('The invalid descriptor is EBADF','Unreviewed error feedback')}),/errors.feedback.correct/);
+  assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('MT-Safe locale is the documented conditional thread-safety marking','Unreviewed attribute feedback')}),/attributes.feedback.correct/);
   const mutate = (source, from, to) => {
     assert.ok(source.includes(from), 'Mutation anchor missing: ' + from);
     return source.replace(from, () => to);
