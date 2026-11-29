@@ -1,6 +1,6 @@
 window.PART_SEVEN = {
   "standards-evolution": {
-    "intro": "Choose a language baseline and verify features with the actual compiler instead of assuming that a modern compiler name implies complete conformance.",
+    "intro": "Choose the C revision required by a project, then check actual facilities provided by the selected compiler and libraries. A mode flag selects language rules; an extension is outside the selected standard; some facilities are optional or not yet implemented. A compile/link/run probe checks a specific program, not blanket conformance. The course defaults to C17; newer-mode experiments are separate.",
     "outcomes": [
       "Identify major standard revisions and their practical additions.",
       "Separate standard facilities from extensions.",
@@ -8,11 +8,11 @@ window.PART_SEVEN = {
     ],
     "topics": {
       "1": {
-        "intro": "C revisions add facilities while retaining compatibility rules and implementation choices. A course baseline should be explicit.",
-        "explanation": "C89/C90 standardized the early language; C99 added facilities such as declarations in for loops and standard fixed-width integer interfaces; C11 added atomics and alignment facilities; C17 primarily corrected defects; C23 adds facilities including nullptr, typeof/typeof_unqual, constexpr objects, and inferred auto declarations; probe the exact facility before depending on it. __STDC_VERSION__ identifies the selected language revision when provided, but does not prove every optional library facility is available. This course uses C17 unless a feature probe says otherwise.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  printf(\"C17_or_later=%d C11_or_later=%d\\n\", __STDC_VERSION__ >= 201710L,\n         __STDC_VERSION__ >= 201112L);\n  return 0;\n}\n",
-        "expected": "C17_or_later=1 C11_or_later=1",
-        "walkthrough": "The example command explicitly requests C17. Use make standards-matrix to test the repository’s separate mode-specific probes under GCC and Clang.",
+        "intro": "C revisions define language and library rules; implementations may also provide extensions. C17 is this course’s default baseline.",
+        "explanation": "C89/C90 established standardized C. C99 added for-loop declarations and fixed-width integer interfaces (exact-width typedefs exist only when supported). C11 introduced alignment and atomic facilities, some optional. C17 primarily corrected defects. C23 adds nullptr, typeof, constexpr objects and inferred auto declarations. A revision label does not prove all facilities work. __STDC_VERSION__, if defined, is the claimed revision macro for the selected mode; actual implementation requires a specific probe.",
+        "code": "#include <stdio.h>\n#ifdef __STDC_VERSION__\n#define REVISION __STDC_VERSION__\n#else\n#define REVISION 0L\n#endif\nint main(void) {\n  printf(\"revision=%ld C17_or_later=%d C11_or_later=%d\\n\",\n         (long)REVISION,REVISION>=201710L,REVISION>=201112L);\n  return 0;\n}\n",
+        "expected": "revision=201710 C17_or_later=1 C11_or_later=1",
+        "walkthrough": "The default inline runner selects C17 and reports revision 201710. Both threshold comparisons are true. These are macro comparisons, not tests of named facilities. The independent standards matrix shows actual compile, link and run outcomes.",
         "pitfall": "Compiler release dates and language-mode macros are not a complete conformance certificate.",
         "question": "What determines the selected language mode?",
         "choices": [
@@ -21,19 +21,50 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "A .c file can be compiled under several revisions and extension policies.",
-        "tryit": "After the browser run, open Browser Linux from the footer, choose Start Linux if needed, and wait for Linux is ready. Run cd ~/work/c-foundry && make standards-matrix in the terminal. Compare the reported GCC and Clang modes and feature-probe diagnostics. Which modes were accepted, and which named facilities were actually compiled and linked?",
+        "tryit": "Run the starter. In Browser Linux, start it and wait for Linux is ready; from ~/work/c-foundry run make standards-matrix. For each compiler actually present, record its version, requested standard, actual flag, baseline compile/link/run and reported revision, then named facility results. Compare one facility in two modes; an accepted baseline flag is not proof of that facility.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
+        },
+        "extension": "Compare the actual matrix’s C90, C99, C11, C17 and available C23/C2x modes. Keep the diagnostics and distinguish a failed compile from failed link or execution; do not claim support from a version alone.",
+        "prediction": "Which macro threshold comparisons should be true in the C17 runner?",
+        "exampleTable": {
+          "caption": "Examples of revision additions, not compiler guarantees",
+          "headings": [
+            "Revision",
+            "Example facility"
+          ],
+          "rows": [
+            [
+              "C90",
+              "Standardized baseline"
+            ],
+            [
+              "C99",
+              "for (int i=0; ...)"
+            ],
+            [
+              "C11",
+              "_Alignas and atomic_int"
+            ],
+            [
+              "C17",
+              "Defect corrections"
+            ],
+            [
+              "C23",
+              "nullptr, typeof_unqual, constexpr, auto inference"
+            ]
+          ]
         }
       },
       "2": {
         "intro": "Compiler extensions can be useful when isolated behind a checked interface, but they are not portable language guarantees.",
-        "explanation": "The example guards a GNU-compatible extended integer type and supplies a standard fallback. __extension__ is itself a compiler-specific escape used only within that guard. The output checks a capability property rather than promising that every C target has a 128-bit integer. Prefer a standard baseline path unless the extended representation is part of a documented platform requirement.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n#if defined(__GNUC__) && defined(__SIZEOF_INT128__)\n  __extension__ typedef unsigned __int128 Wide;\n  printf(\"wide_at_least64=%d\\n\", sizeof(Wide) * CHAR_BIT >= 64);\n#else\n  printf(\"wide_at_least64=%d\\n\", sizeof(uint64_t) * CHAR_BIT >= 64);\n#endif\n  return 0;\n}\n",
-        "expected": "wide_at_least64=1",
-        "walkthrough": "Both paths satisfy the property needed by this fixture, but the types and supported ranges differ. The fallback’s existence does not make extension-only code elsewhere portable.",
+        "explanation": "The source defaults FORCE_PORTABLE=1 to select uint64_t, an exact-width type available on the course targets. With FORCE_PORTABLE=0, the preprocessor checks GNU-compatible and __SIZEOF_INT128__ macros before the guarded __int128 and __extension__ declarations; these macros do not establish compiler identity or every extension operation. Storage bits are sizeof(Wide)×CHAR_BIT. The separate range check confirms the needed UINT64_MAX conversion, not all arithmetic. A real extension-dependent project needs an actual facility probe or explicit target requirement and a checked fallback.",
+        "code": "#include <limits.h>\n#include <stdint.h>\n#include <stdio.h>\n\n#define FORCE_PORTABLE 1\n#if !FORCE_PORTABLE && defined(__GNUC__) && defined(__SIZEOF_INT128__)\n__extension__ typedef unsigned __int128 Wide;\n#define BRANCH \"extension\"\n#else\ntypedef uint64_t Wide;\n#define BRANCH \"uint64_fallback\"\n#endif\n\nint main(void) {\n  size_t threshold=64,storage_bits=sizeof(Wide)*CHAR_BIT;\n  Wide maximum=UINT64_MAX;\n  printf(\"branch=%s storage_bits=%zu threshold=%zu pass=%d preserves_uint64=%d\\n\",\n         BRANCH,storage_bits,threshold,storage_bits>=threshold,maximum==UINT64_MAX);\n  return 0;\n}\n",
+        "expected": "branch=uint64_fallback storage_bits=64 threshold=64 pass=1 preserves_uint64=1",
+        "walkthrough": "The conservative default forces the 64-bit uint64_t fallback. The named branch and storage width are observable, not inferred from compiler identity. Enabling the optional extension branch may select a different width on the chosen host.",
         "pitfall": "Defining a compiler-family macro does not guarantee every extension or target-specific type.",
         "question": "Where should extension assumptions be isolated?",
         "choices": [
@@ -42,19 +73,21 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "Centralizing the dependency makes supported targets and failures reviewable.",
-        "tryit": "In main.c, change >= 64 to >= 128 in both branches and rename wide_at_least64= to wide_at_least128=. Run code. For the GCC comparison, expand Browser Linux and source files below the editor and choose Open Browser Linux there. In Edit a course file in this browser, select native/examples/standards-evolution-2/main.c. Make the same edits there, then choose Run edited source in Linux. Compare the two wide_at_least128= flags and identify which conditional branch each compiler selected. Inline edits are not copied to Linux automatically.",
+        "tryit": "Change threshold=64 to threshold=128. Predict fallback pass=0. Restore the threshold; change FORCE_PORTABLE from 1 to 0 and observe actual branch and width. Then set threshold=128 in that configuration: only a width at least128 reports pass=1. Expand Browser Linux and source files below the example, choose Open Browser Linux, start it and wait for Linux is ready. In the source editor select native/examples/standards-evolution-2/main.c, repeat the edits and choose Run edited source in Linux. Compare the actual branch and width; do not assume every host selects extension.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
-        }
+        },
+        "extension": "Reset to FORCE_PORTABLE=1. The fallback preserves UINT64_MAX but cannot supply an unstated wider arithmetic contract. Use an exact compile/link/run probe for any additional required extension facility before making it a target requirement.",
+        "prediction": "Which named branch does the default forced-portable configuration select?"
       },
       "3": {
         "intro": "Feature detection should test the facility you need. A standard-version test alone cannot account for partial implementations or optional APIs.",
-        "explanation": "The example selects a conservative C17 fallback at the course’s default language mode. A separate compile probe can attempt a C23-only facility under -std=c23 and report whether that compiler/library combination accepts it. Treat a failed probe as a result to handle, not permission to silently change the project’s semantics.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L\n  puts(\"mode=C23 feature_probe_required\");\n#else\n  puts(\"mode=C17 fallback_selected\");\n#endif\n  return 0;\n}\n",
-        "expected": "mode=C17 fallback_selected",
-        "walkthrough": "The checked example is intentionally compiled as C17. The standards-matrix command performs newer-mode experiments without making this page depend on full C23 support.",
+        "explanation": "This checks whether the claimed macro is at least 202311L; a provisional older C2x macro can coexist with implemented C23 features. Neither branch uses a C23 feature. An actual probe compiles a small source using the exact facility, then links and runs it where relevant. The standards-matrix command reports these stages and diagnostics separately; unsupported optional features do not imply the entire compiler is unusable. A fallback must preserve the actual needed contract.",
+        "code": "#include <stdio.h>\n#ifdef __STDC_VERSION__\n#define REVISION __STDC_VERSION__\n#else\n#define REVISION 0L\n#endif\nint main(void) {\n  printf(\"revision=%ld branch=%s\\n\",(long)REVISION,\n         REVISION>=202311L?\"revision_at_least_202311\":\"revision_below_202311\");\n  return 0;\n}\n",
+        "expected": "revision=201710 branch=revision_below_202311",
+        "walkthrough": "The C17 runner prints revision 201710 and below-202311 branch. This does not compile a newer facility. The separate standards-matrix uses actual source probes such as typeof_unqual and uint64_t and distinguishes compile, link, run and diagnostics.",
         "pitfall": "Do not use an unchecked newer feature merely because a compiler accepts the language-mode flag.",
         "question": "What is stronger evidence of a needed facility?",
         "choices": [
@@ -63,24 +96,30 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "Language and library support can vary independently.",
-        "tryit": "In main.c, change the fallback message from mode=C17 fallback_selected to mode=pre-C23 fallback_selected. Run code. Which condition selects the fallback? Use make standards-matrix at ~/work/c-foundry in Browser Linux to see accepted modes separately from feature support.",
+        "tryit": "Run the starter, then run make standards-matrix in Browser Linux. Choose typeof_unqual under C17 and the available C23/C2x mode. Compare the actual compile/link/run stages and diagnostic from an unsupported configuration; do not infer support from a flag or macro alone.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
-        }
+        },
+        "extension": "Use the explicit PROBES dictionary in tools/standards.py as positive and negative source templates. Record one working facility and one rejected mode/facility combination; preserve the diagnostic. A build may define a capability macro only after the relevant probe succeeds, with a separately tested fallback.",
+        "prediction": "Does the macro branch itself compile or link any C23 facility?"
       }
     },
     "practicePlan": {
-      "goal": "Compile a feature probe under different language standards.",
+      "goal": "Record actual compiler mode and facility probe evidence separately.",
       "tasks": [
-        "Add a positive and negative feature probe to your build and keep its diagnostics in the setup documentation.",
-        "Run make standards-matrix in Browser Linux and record the compiler versions, accepted modes, and exact facilities probed."
+        "Choose Open Browser Linux below and run make standards-matrix from the course root. Record compiler version, requested mode, selected flag, baseline revision macro, and facility compile/link/run statuses for each compiler present. A rejected optional feature is a valid observation.",
+        "Read the source templates using cat tools/standards.py in the terminal. Compare uint64_t or for-init and typeof_unqual under C17 and the available C23/C2x mode; preserve actual diagnostics.",
+        "Keep a capability configuration only for a facility that passed the applicable compile/link/run probe; separately test the forced fallback in lesson 2. Do not imply overall conformance from mode acceptance."
       ],
       "checks": [
-        "Separate accepting -std=c23 from compiling and linking the C23 facility; retain diagnostics from a deliberately unsupported probe."
+        "Separate compiler identity, flag, macro, specific facility, compile, link and runtime result.",
+        "Report unavailable optional modes/features and actual diagnostics rather than inventing support."
       ],
-      "example": "standards-evolution-3"
+      "example": "standards-evolution-3",
+      "command": "make standards-matrix",
+      "workspace": "native/chapters/standards-evolution"
     }
   },
   "c-guarantees": {

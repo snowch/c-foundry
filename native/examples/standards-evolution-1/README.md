@@ -4,37 +4,47 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 31.1 C89/C90, C99, C11, C17, and C23
 
-C revisions add facilities while retaining compatibility rules and implementation choices. A course baseline should be explicit.
+C revisions define language and library rules; implementations may also provide extensions. C17 is this course’s default baseline.
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-C89/C90 standardized the early language; C99 added facilities such as declarations in for loops and standard fixed-width integer interfaces; C11 added atomics and alignment facilities; C17 primarily corrected defects; C23 adds facilities including nullptr, typeof/typeof_unqual, constexpr objects, and inferred auto declarations; probe the exact facility before depending on it. __STDC_VERSION__ identifies the selected language revision when provided, but does not prove every optional library facility is available. This course uses C17 unless a feature probe says otherwise.
+C89/C90 established standardized C. C99 added for-loop declarations and fixed-width integer interfaces (exact-width typedefs exist only when supported). C11 introduced alignment and atomic facilities, some optional. C17 primarily corrected defects. C23 adds nullptr, typeof, constexpr objects and inferred auto declarations. A revision label does not prove all facilities work. __STDC_VERSION__, if defined, is the claimed revision macro for the selected mode; actual implementation requires a specific probe.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
+#ifdef __STDC_VERSION__
+#define REVISION __STDC_VERSION__
+#else
+#define REVISION 0L
+#endif
 int main(void) {
-  printf("C17_or_later=%d C11_or_later=%d\n", __STDC_VERSION__ >= 201710L,
-         __STDC_VERSION__ >= 201112L);
+  printf("revision=%ld C17_or_later=%d C11_or_later=%d\n",
+         (long)REVISION,REVISION>=201710L,REVISION>=201112L);
   return 0;
 }
 ```
 
+**Predict before running:** Which macro threshold comparisons should be true in the C17 runner?
+
 Output:
 
 ```text
-C17_or_later=1 C11_or_later=1
+revision=201710 C17_or_later=1 C11_or_later=1
 ```
 
-The example command explicitly requests C17. Use make standards-matrix to test the repository’s separate mode-specific probes under GCC and Clang.
+The default inline runner selects C17 and reports revision 201710. Both threshold comparisons are true. These are macro comparisons, not tests of named facilities. The independent standards matrix shows actual compile, link and run outcomes.
+
+**Examples of revision additions, not compiler guarantees**
+
+| Revision | Example facility |
+| --- | --- |
+| C90 | Standardized baseline |
+| C99 | for (int i=0; ...) |
+| C11 | _Alignas and atomic_int |
+| C17 | Defect corrections |
+| C23 | nullptr, typeof_unqual, constexpr, auto inference |
 
 **Watch for:** Compiler release dates and language-mode macros are not a complete conformance certificate.
 
@@ -49,7 +59,9 @@ The compiler invocation and supported mode. A .c file can be compiled under seve
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/1). After the browser run, open Browser Linux from the footer, choose Start Linux if needed, and wait for Linux is ready. Run cd ~/work/c-foundry && make standards-matrix in the terminal. Compare the reported GCC and Clang modes and feature-probe diagnostics. Which modes were accepted, and which named facilities were actually compiled and linked?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/1). Run the starter. In Browser Linux, start it and wait for Linux is ready; from ~/work/c-foundry run make standards-matrix. For each compiler actually present, record its version, requested standard, actual flag, baseline compile/link/run and reported revision, then named facility results. Compare one facility in two modes; an accepted baseline flag is not proof of that facility.
+
+**Extend the example:** Compare the actual matrix’s C90, C99, C11, C17 and available C23/C2x modes. Keep the diagnostics and distinguish a failed compile from failed link or execution; do not claim support from a version alone.
 
 ### References and help
 

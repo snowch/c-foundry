@@ -1,16 +1,11 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-int main(void) {
-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
-  puts("mode=C23 feature_probe_required");
+#ifdef __STDC_VERSION__
+#define REVISION __STDC_VERSION__
 #else
-  puts("mode=C17 fallback_selected");
+#define REVISION 0L
 #endif
+int main(void) {
+  printf("revision=%ld branch=%s\n",(long)REVISION,
+         REVISION>=202311L?"revision_at_least_202311":"revision_below_202311");
   return 0;
 }
