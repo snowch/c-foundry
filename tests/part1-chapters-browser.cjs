@@ -1917,6 +1917,15 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'isolation': {
+    practices:[],
+    isolationWorkshop:true,
+    starters:[null,'first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1\nrefreshed_stale=11@3 recomputed=12@3 accepted=1,1','statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1'],
+    variants:{
+      2:[{edits:[['bool refresh=false','bool refresh=true']],output:'first=1 second_accepted=1 second_preserved=0 value=12 version=3\nsaturation_rejected=1 preserved=1\nrefreshed_stale=11@3 recomputed=12@3 accepted=1,1'}],
+      3:[{edits:[['compare_commit(&db,db.version,20)','compare_commit(&db,db.version,10)']],output:'statement_reads=10@1,10@2 same_value=1 same_version=0\nsnapshot_reads=10@1,10@1'}]
+    }
+  },
   'multi-client': {
     practices:[],
     multiClientWorkshop:true,
@@ -2149,7 +2158,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2625,6 +2634,52 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.isolationWorkshop) {
+      await page.goto(url+'#/chapter/isolation/2');
+      const stale=page.locator('[data-concept="lost-update"]');
+      assert.match(await stale.textContent(),/11 \/ 2 \(preserved\)/);
+      assert.match(await stale.textContent(),/Edited refresh variant/);
+      const retry=page.locator('.lesson-table');
+      assert.match(await retry.textContent(),/11@3 \(lost increment\)/);
+      assert.match(await retry.textContent(),/12@3/);
+
+      await page.goto(url+'#/chapter/isolation/3');
+      const snapshot=page.locator('[data-concept="snapshot"]');
+      assert.match(await snapshot.textContent(),/10@1,20@2/);
+      assert.match(await snapshot.textContent(),/10@1,10@1/);
+      const anomalies=page.locator('.lesson-table');
+      assert.deepEqual(await anomalies.locator('tbody th').allTextContents(),[
+        'Dirty read; committed X=10','Nonrepeatable read; X=10@1',
+        'Phantom; only ID1 Ada90 matches score>=80','Write conflict; X=10@1','Write skew; (a,b)=(1,1), at least one must be1'
+      ]);
+      assert.match(await anomalies.textContent(),/Final\(0,0\) violates invariant/);
+      assert.equal(await page.getByRole('link',{name:'Chapter 22 table API workshop'}).getAttribute('href'),'#/chapter/tables/practice');
+
+      await page.goto(url+'#/chapter/isolation/1');
+      const transfer=page.locator('[data-concept="locked-transfer"]');
+      assert.match(await transfer.textContent(),/a=99, b=0/);
+      assert.match(await transfer.textContent(),/a=99, b=1/);
+      const mixed=page.locator('.lesson-table');
+      assert.match(await mixed.textContent(),/mixed total101/);
+      assert.match(await mixed.textContent(),/paired total100/);
+
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=isolation-1 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/examples/isolation-1/main.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      await page.goto(url+'#/chapter/isolation/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/saturation rejection/);
+      assert.match(await practice.textContent(),/make example EXAMPLE=tables-5/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
     }
     if (cases.multiClientWorkshop) {
       await page.goto(url+'#/chapter/multi-client/2');

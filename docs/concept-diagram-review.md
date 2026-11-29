@@ -547,7 +547,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [39.2 Transaction boundaries](https://snowch.github.io/c-foundry/#/chapter/multi-client/2) | Replace with exact session state table | Show all four fields and wrong-session preservation, owner commit and next-session rollback. |
 | [39.3 Contention and backpressure](https://snowch.github.io/c-foundry/#/chapter/multi-client/3) | Replace with actual admission policy table | Distinguish immediate full, deadline, closed rejection and immediate space; preserve existing IDs. |
 | [40.1 Reader/writer locking](https://snowch.github.io/c-foundry/#/chapter/isolation/1) | Add | Can a reader observe the state between the two field updates? |
-| [40.2 Lost updates and inconsistent reads](https://snowch.github.io/c-foundry/#/chapter/isolation/2) | Retain | The full read–modify–write operation needs a suitable isolation contract. |
+| [40.2 Lost updates and inconsistent reads](https://snowch.github.io/c-foundry/#/chapter/isolation/2) | Replace with exact version table | Show first commit, stale rejection/preservation, and separately labeled refresh edit. |
 | [40.3 Defining and testing an isolation contract](https://snowch.github.io/c-foundry/#/chapter/isolation/3) | Retain | Creation is inclusive; deletion is exclusive in this model. |
 | [41.1 Snapshot reads](https://snowch.github.io/c-foundry/#/chapter/snapshots/1) | Retain | Creation is inclusive; deletion is exclusive in this model. |
 | [41.2 An introduction to MVCC](https://snowch.github.io/c-foundry/#/chapter/snapshots/2) | Retain | Creation is inclusive; deletion is exclusive in this model. |

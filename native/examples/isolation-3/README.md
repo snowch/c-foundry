@@ -8,72 +8,79 @@ An isolation contract states which anomalies are allowed across a transaction’
 
 Also editable and runnable inline in the browser course.
 
-The fixture models a reader observing a committed value, another session committing a change, and the first reader observing the newer value on its next statement. That is compatible with a per-statement committed-read policy but not a repeatable snapshot. A complete implementation must specify multi-row reads, phantoms, write conflicts, and transaction boundaries rather than borrowing a label without its tests.
+This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance. The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit. A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it. The following fixed histories are reasoning models, not an implementation of SQL isolation levels. Revisit the [Chapter 22 table API workshop](https://snowch.github.io/c-foundry/#/chapter/tables/practice) for the independent full-row oracle. A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 40.2; a consistency invariant is a required property of the committed state. A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions).
 
 ### main.c
 
 ```c
 #include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-typedef struct {
-  int value;
-  unsigned version;
-} Versioned;
+typedef struct { int value; unsigned version; } Versioned;
+
 bool compare_commit(Versioned *db, unsigned observed, int value) {
-  if (db->version != observed)
-    return false;
-  db->value = value;
-  ++db->version;
-  return true;
+    if(db->version!=observed || db->version==UINT_MAX) return false;
+    db->value=value; ++db->version;
+    return true;
 }
 
 int main(void) {
-  Versioned db = {10, 1};
-  int first = db.value;
-  compare_commit(&db, 1, 20);
-  int second = db.value;
-  printf("statement_reads=%d,%d repeatable=%d\n", first, second,
-         first == second);
-  return 0;
+    Versioned db={10,1};
+    Versioned saved=db;
+    Versioned first=db;
+    if(!compare_commit(&db,db.version,20)) return 1;
+    Versioned second=db;
+    printf("statement_reads=%d@%u,%d@%u same_value=%d same_version=%d\n",
+           first.value,first.version,second.value,second.version,
+           first.value==second.value,first.version==second.version);
+    printf("snapshot_reads=%d@%u,%d@%u\n",
+           saved.value,saved.version,saved.value,saved.version);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-statement_reads=10,20 repeatable=0
+statement_reads=10@1,20@2 same_value=0 same_version=0
+snapshot_reads=10@1,10@1
 ```
 
-Both reads observe committed state, but they do not belong to one frozen snapshot. The example makes the nonrepeatable read explicit without using a C data race.
+The actual statement version changes from 1 to 2, while the saved value and version remain unchanged. In the edited same-value case, equal values do not prove a repeated snapshot because the versions still differ.
 
-### Two statements can observe different committed values
+**Separate deterministic anomaly histories to reason about (not executed by the one-key starter)**
 
-Which commit happens between the two reads?
+| Anomaly / initial state | Exact history | Observed and final state / forbidden by |
+| --- | --- | --- |
+| Dirty read; committed X=10 | Writer sets uncommitted working20; reader observes20; writer rolls back | Observed20, final10. Committed-read policy forbids20 before commit. |
+| Nonrepeatable read; X=10@1 | A reads10@1; B commits20@2; A rereads | Observed10,20; final20. Per-statement committed reads allow; stable saved copy would return10,10. |
+| Phantom; only ID1 Ada90 matches score>=80 | A reads IDs{1}; B inserts ID2 Grace85 and commits; A repeats predicate | Observed{1} then{1,2}; final both rows. A stable snapshot of that predicate must exclude the later row. |
+| Write conflict; X=10@1 | A and B observe1; A commits11@2; B attempts12 with stale1 | B rejects; final11@2. Version check forbids stale write. |
+| Write skew; (a,b)=(1,1), at least one must be1 | A and B each read both1; A writes a=0; B writes b=0; both commit without cross-check | Final(0,0) violates invariant. A serializing check must reject or recompute at least one write. |
 
-Which commit happens between the two reads? Step; Reader session; Other session. 1; first = 10; —; 2; —; commit value 20; version 1 → 2; 3; second = 20; —; Result; statement_reads=10,20; repeatable=0; —. . . The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation.
+### A copied snapshot differs from a new statement read
 
-The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation. Illustration of the supplied example; edits do not update this picture.
+Which value and version does each policy see?
 
-**Watch for:** Race-free field access is necessary but does not define all database isolation semantics.
+The reader copies 10/version1, reads the live first statement, another session commits 20/version2, and the second statement sees 20/version2. Both saved-copy reads remain 10/version1. The exact output distinguishes both value and version.
 
-**Check:** Does per-statement locking guarantee repeatable reads for a longer transaction?
+This is one copied object, not full multi-row database isolation. The separate same-value edit still changes the live version.
 
-1. No
-2. Yes
+**Watch for:** A private copy of one row is not a database snapshot of all rows, predicates or ranges. A full isolation contract must define multi-row membership, phantoms and write conflicts; test those schedules before assigning a standard isolation name.
+
+**Check:** If both statement reads show value 10, what still might have changed?
+
+1. The committed version; equal values do not prove repeatable snapshot
+2. Nothing; equal values prove all isolation properties
 
 <details><summary>Answer</summary>
 
-No. Another transaction may commit between statements after each lock is released.
+The committed version; equal values do not prove repeatable snapshot. The independently advancing version reveals a new commit even if the numeric value is unchanged.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/isolation/3). In main.c, change compare_commit(&db, 1, 20) to compare_commit(&db, 1, 10). Run code and compare statement_reads= and repeatable=. What does equal output in this one schedule tell you about the fixture? What remains to demonstrate about repeated reads?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/isolation/3). Change the value argument in compare_commit(&db,db.version,20) to 10. Run code: statement_reads=10@1,10@2 same_value=1 same_version=0; snapshot_reads=10@1,10@1. Explain what each policy read and why equal values do not establish snapshot isolation.
 
 ### References and help
 
