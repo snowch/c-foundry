@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "height": 900,
+    "gridTop": 1216.25,
+    "coverHeight": 701.3125,
+    "copyHeight": 677.3125,
+    "offlineHeight": 84.140625
+  },
+  {
+    "width": 820,
+    "height": 1000,
+    "gridTop": 975.953125,
+    "coverHeight": 562.78125,
+    "copyHeight": 514.78125,
+    "offlineHeight": 56.09375
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "gridTop": 1011.859375,
+    "coverHeight": 594.6875,
+    "copyHeight": 546.6875,
+    "offlineHeight": 56.09375
+  }
+]

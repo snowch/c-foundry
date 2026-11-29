@@ -44,3 +44,27 @@ checks six viewport widths and both themes, accessible names/descriptions,
 keyboard/touch, body/title navigation, CSS zoom, exact destinations and
 progress/aliases/retained drafts/offline shell. Prerequisites remain on each
 part detail route; no course content or runtime changes.
+
+## Overview follow-up (#84)
+
+The nine core parts, actual reading counts, resume destination and saved-work links remain unchanged. The repeated hierarchy explanation is removed; the distinction between reading marks and practice/machine transfer checks remains in the Start/Continue accessible description (and the core cards' accessible reading-mark context). The shorter offline note retains the exact App status ready message and links to setup. The built-in Command workspace and Browser Linux retain their distinct existing footer navigation; another duplicate tools block is unnecessary.
+
+The five optional companion tiles are separate from the core grid. They use one native link per tile, identify online/new-tab behavior in both visible text and accessible descriptions, and do not claim completion or offline availability. The URLs below returned HTTP 200 and were checked against the actual course title and introductory prerequisites on 2026-11-29. Preparation is a suggestion, not a progression gate.
+
+| Live course | Verified scope and recommended preparation |
+| --- | --- |
+| [Systems From Scratch](https://snowch.github.io/computer-systems/) | C and machine execution/performance; basic programming control flow and functions, local setup for running. Suggested after Part 1. |
+| [C Linux Systems Lab](https://snowch.github.io/c-linux-systems-lab/) | Linux files, processes, memory, threads; basic C including pointers and arrays. Suggested after Part 2. |
+| [C Network Programming Lab](https://snowch.github.io/c-network-programming-lab/) | Sockets, TCP, UDP and framing; basic C including pointers, arrays and return values. Suggested after Part 2. |
+| [xv6 Lab](https://snowch.github.io/xv6-lab/) | A teaching operating system in C; ability to read basic C functions, variables and loops. Suggested after Part 1. |
+| [Introduction to Linux Device Drivers in C](https://snowch.github.io/c-linux-device-driver-lab/) | Kernel interfaces using synthetic devices; basic C, file descriptors and processes. Suggested after C Linux Systems Lab. |
+
+Matched Chromium full-page screenshots and raw geometry are in [evidence/overview-companions](evidence/overview-companions/). Static site, fresh isolated zero-mark contexts, fonts ready, light theme, same viewport and initial scroll position; no physical tablet is claimed. Grid top is measured in CSS pixels from the document top.
+
+| Viewport | Before | After | Earlier |
+| --- | ---: | ---: | ---: |
+| 390 × 900 | 1435.4 | 1216.3 | 219.2 px |
+| 820 × 1000 | 1064.5 | 976.0 | 88.5 px |
+| 1440 × 1000 | 1179.8 | 1011.9 | 167.9 px |
+
+The responsive browser regression additionally exercises both themes, 320–1440 CSS pixels, native link accessible names/descriptions, new-tab navigation with an intercepted HTTP response, core routes and aliases, cross-tab marks, retained draft and offline shell reload. The five real destinations were checked separately, not replaced by network dependencies in CI.

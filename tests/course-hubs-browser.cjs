@@ -17,7 +17,16 @@ async function layout(page){
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   await page.goto(url+'#/course');
   await expect(page.locator('.course-offline-note')).toContainText('Downloaded and ready to use offline');
-  await expect(page.locator('.course-offline-note')).toContainText('Browser Linux');
+  await expect(page.locator('.course-offline-note')).toContainText('App status');
+  await expect(page.locator('.course-offline-note a')).toHaveAttribute('href','#/setup');
+  await expect(page.locator('#course-start-link')).toHaveAccessibleDescription('Reading marks track progress; practice and machine transfer checks are separate.');
+  const companions=[
+   ['Systems From Scratch','https://snowch.github.io/computer-systems/'],
+   ['C Linux Systems Lab','https://snowch.github.io/c-linux-systems-lab/'],
+   ['C Network Programming Lab','https://snowch.github.io/c-network-programming-lab/'],
+   ['xv6 Lab','https://snowch.github.io/xv6-lab/'],
+   ['Introduction to Linux Device Drivers in C','https://snowch.github.io/c-linux-device-driver-lab/'],
+  ];
   await expect(page.locator('#hub-count')).toHaveText('0 / 9 parts complete (all readings marked, not mastery)');
   await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-outline-title')).toBeFocused();
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
@@ -26,6 +35,18 @@ async function layout(page){
    await page.setViewportSize({width,height:width>=820?1000:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(9);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'landing '+width+' '+theme);
+   await expect(page.locator('.companion-link')).toHaveCount(companions.length);
+   await expect(page.locator('.course-companions')).toContainText('not included in C Foundry’s offline copy or progress');
+   for(const [title,href] of companions){
+    const link=page.getByRole('link',{name:title,exact:true});
+    await expect(link).toHaveAttribute('href',href);
+    await expect(link).toHaveAttribute('target','_blank');
+    await expect(link).toHaveAttribute('rel','noopener noreferrer');
+    await expect(link).toHaveAccessibleDescription(/Suggested after .*Online · new tab/);
+   }
+   assert.ok(await page.locator('.companion-link').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44&&link.scrollWidth<=link.clientWidth+1&&link.scrollHeight<=link.clientHeight+1)));
+   assert.ok(await page.evaluate(()=>document.querySelector('.course-companions').getBoundingClientRect().top>=document.querySelector('#course-cards').getBoundingClientRect().bottom));
+   if([390,820,1440].includes(width))await page.locator('.course-companions').screenshot({path:`test-results/overview-companions-${theme}-${width}.png`});
    const measured=await layout(page);metrics.push({theme,...measured});
    assert.equal(measured.overflow,false,JSON.stringify(measured));assert.equal(measured.touch,true);
    assert.equal(measured.columns,width<600?1:width<1000?2:3,JSON.stringify(measured));
@@ -43,6 +64,7 @@ async function layout(page){
     else await link.locator(i%2?'h3':'.part-scope').tap();
     await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[i].title);
     await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
+    await expect(page.locator('.course-companions')).toBeHidden();
     await expect(page.locator('.foundry-lab-intro')).toContainText(i?'Assumes the material in Part '+i:'No previous programming experience required.');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'part '+(i+1)+' '+width+' '+theme);
     assert.deepEqual(await page.locator('.foundry-lab-outline li a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),parts[i].ids.map(id=>'#/chapter/'+id));
@@ -54,6 +76,16 @@ async function layout(page){
    }
   }
   fs.writeFileSync('test-results/compact-tiles-layout.json',JSON.stringify(metrics,null,2)+'\n');
+  // Intercept the external navigation: verify the native new-tab behavior without requiring internet in CI.
+  await context.route(companions[0][1],route=>route.fulfill({contentType:'text/html',body:'<title>Companion destination</title>'}));
+  const link=page.getByRole('link',{name:companions[0][0],exact:true});
+  await link.focus();
+  const popupPromise=context.waitForEvent('page');
+  await page.keyboard.press('Enter');
+  const popup=await popupPromise;await popup.waitForURL(companions[0][1]);
+  assert.equal(await popup.evaluate(()=>window.opener),null);
+  await popup.close();await context.unroute(companions[0][1]);
+  await expect(page.locator('#hub-count')).toHaveText('0 / 9 parts complete (all readings marked, not mastery)');
   // Reflow at 200% CSS zoom (not a physical device/browser setting).
   await page.setViewportSize({width:1440,height:1000});await page.goto(url+'#/course');
   await page.evaluate(()=>document.documentElement.style.zoom='2');
@@ -94,6 +126,7 @@ async function layout(page){
   // compiler/guest download was tested by this specific test.
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await expect(page.locator('.compact-part-link')).toHaveCount(9);
+  await expect(page.locator('.companion-link')).toHaveCount(5);await expect(page.locator('.course-companions')).toContainText('Online links');
   await page.locator('.compact-part-link').last().tap();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[8].title);
   await page.reload();await expect(page.locator('.foundry-lab-outline li a')).toHaveCount(parts[8].ids.length);
   assert.deepEqual(errors,[]);await context.close();
