@@ -1839,12 +1839,13 @@
     {
       "name": "A bounded work queue",
       "input": "",
-      "expected": "accepted_and_drained=8 total=36",
+      "expected": "capacity=4 caller=9 closed_rejected=1\ncopied=7 original_admitted=1\nremaining_ids=1,2,3\ndrained=4 closed_empty_preserved=1",
       "flags": [
         "-pthread"
       ],
       "sources": [
-        "concurrent-storage-2/main.c"
+        "concurrent-storage-2/main.c",
+        "concurrent-storage-2/queue.c"
       ]
     }
   ],
@@ -1852,12 +1853,13 @@
     {
       "name": "A single writer processing requests",
       "input": "",
-      "expected": "writer_state=36 processed=8",
+      "expected": "acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21,7:ok:28,8:ok:36\nreject_id=0 writer_state=36 processed=8 applied=8 ack_ok=1\nacks=1:ok:1,2:ok:3,3:reject:3,4:ok:7,5:ok:12,6:ok:18,7:ok:25,8:ok:33\nreject_id=3 writer_state=33 processed=8 applied=7 ack_ok=1",
       "flags": [
         "-pthread"
       ],
       "sources": [
-        "concurrent-storage-3/main.c"
+        "concurrent-storage-3/main.c",
+        "concurrent-storage-3/queue.c"
       ]
     }
   ],
@@ -1870,7 +1872,8 @@
         "-pthread"
       ],
       "sources": [
-        "concurrent-storage-4/main.c"
+        "concurrent-storage-4/main.c",
+        "concurrent-storage-4/queue.c"
       ]
     }
   ],

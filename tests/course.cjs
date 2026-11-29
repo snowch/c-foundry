@@ -27,6 +27,11 @@ for(const chapter of w.COURSE.chapters.filter(c=>c.part>=2)){
   if(topic.id===chapter.topics[0].id||topic.id===chapter.topics.at(-1).id){$('[data-lesson-complete]').click();marked++;assert.equal($('#drawer-nav .drawer-topics a[href="#/chapter/'+chapter.id+'/'+topic.id+'"]').dataset.completed,'true');}
  }
 }
+for(const topic of [2,3,4])for(const file of ['queue.h','queue.c']){
+ const canonical=fs.readFileSync('native/examples/coordination-2/'+file,'utf8');
+ assert.equal(w.authoredLessons.content['concurrent-storage'].topics[String(topic)].files[file],canonical);
+ assert.equal(fs.readFileSync('native/examples/concurrent-storage-'+topic+'/'+file,'utf8'),canonical);
+}
 assert.equal(newTopics,174);assert.equal(browser+native,174);assert.equal(w.lessonCompletion.total().done,marked+1);
 go('/chapter/persistence/5');const artifact=$('a[download]');assert.equal(artifact.getAttribute('href'),'assets/tinydb-sample.tdb');const sample=fs.readFileSync('dist/'+artifact.getAttribute('href'));assert.equal(sample.length,88);assert.equal(sample.subarray(0,4).toString(),'TDB1');assert.equal(sample[6],2);assert.equal(sample.readUInt32LE(8),1);assert.equal(sample.readUInt32LE(48),2);
 go('/chapter/reliability/3');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/reliability/practice');go('/chapter/reliability/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/course');assert.ok($('.practice-content'));

@@ -6,36 +6,28 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 C11 threads and POSIX threads are separate APIs with different names and availability rules. Choose an adapter boundary rather than mixing their handles.
 
-This fixture uses the standard threads.h interface on the Browser Linux toolchain. thrd_create and thrd_join report thrd_success, and a worker returns an int result. Implementations may lack the optional threading facility; the feature guard makes that requirement explicit. The rest of this course’s Linux queue examples use pthreads and do not claim their types are interchangeable.
+The ISO C threads.h facility is not guaranteed on every C17 implementation. The feature guard checks the declared absence; successful compilation, linking and execution of this exact native example establish actual support on the tested target. thrd_create/thrd_join use thrd_t and thrd_success; the standard worker returns int. POSIX uses pthread_t, zero success and a void * worker return. These handle types and entry-point signatures are not interchangeable.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #if defined(__STDC_NO_THREADS__)
 #error "C11 threads required for this example"
 #endif
 #include <threads.h>
 
 int standard_worker(void *unused) {
-  (void)unused;
-  return 42;
+    (void)unused;
+    return 42;
 }
-
 int main(void) {
-  thrd_t thread;
-  int result = 0;
-  if (thrd_create(&thread, standard_worker, NULL) != thrd_success ||
-      thrd_join(thread, &result) != thrd_success)
-    return 1;
-  printf("joined_result=%d\n", result);
-  return 0;
+    thrd_t thread;
+    int result = 0;
+    if (thrd_create(&thread, standard_worker, NULL) != thrd_success) return 1;
+    if (thrd_join(thread, &result) != thrd_success) return 1;
+    printf("joined_result=%d\n", result);
+    return 0;
 }
 ```
 
@@ -45,7 +37,17 @@ Output:
 joined_result=42
 ```
 
-The worker’s return value arrives through the C11 join API. This checks the actual selected compiler and native library combination.
+thrd_create starts the standard_worker, thrd_join waits for completion and stores its int return in result; the actual program prints 42. Both operations are checked independently.
+
+**Separate interfaces, not interchangeable handles**
+
+| Operation | ISO C threads | POSIX threads |
+| --- | --- | --- |
+| Handle | thrd_t | pthread_t |
+| Create | thrd_create | pthread_create |
+| Join | thrd_join | pthread_join |
+| Worker return | int | void * |
+| Success | thrd_success | 0 |
 
 **Watch for:** A language-version macro alone does not guarantee that an optional threading library is present.
 
@@ -60,7 +62,7 @@ No. They belong to distinct APIs and contracts.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/concurrent-storage-1/main.c, change return 42; in standard_worker to return 17;. Repeat the terminal run. Which join argument lets main observe the new joined_result=?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/concurrent-storage-1/main.c. Change return 42 to 17 in standard_worker. Run edited source: joined_result=17. Point to the result output parameter. Repeat the original native example with CC=gcc and CC=clang; report each actual result, not blanket API availability.
 
 ### References and help
 
