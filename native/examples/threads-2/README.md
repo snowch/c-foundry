@@ -6,47 +6,37 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Worker arguments and result storage must outlive every access. Returning from a scope can invalidate pointers even when the thread still runs.
 
-main keeps the Job object alive while the worker accesses it and joins before reading its result. Passing the address of a loop variable reused by all workers can let workers read changed inputs. Concurrently modifying that variable also needs synchronization, and leaving its scope too early ends its lifetime. Thread-local variables and separate per-worker objects simplify ownership but do not automatically protect genuinely shared objects.
+job has automatic storage in main and remains alive during creation, worker access and join. pthread_create receives &job, not a copy of the object. The worker borrows that pointer, reads stable input and writes result; successful pthread_join synchronizes its completed writes with main's subsequent read. No heap allocation or transfer occurs. Passing an address to a thread never extends the object's lifetime.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-typedef struct {
-  int input, result;
-} Job;
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+typedef struct { int input, result; } Job;
+
 void *twice_job(void *arg) {
-  Job *job = arg;
-  job->result = job->input * 2;
-  return NULL;
+    Job *job = arg;
+    job->result = job->input * 2;
+    return NULL;
 }
 
 int main(void) {
-  Job job = {21, 0};
-  pthread_t thread;
-  CHECK(pthread_create(&thread, NULL, twice_job, &job));
-  CHECK(pthread_join(thread, NULL));
-  printf("input=%d result=%d\n", job.input, job.result);
-  return 0;
+    Job job = {21, 0};
+    pthread_t thread;
+    CHECK(pthread_create(&thread, NULL, twice_job, &job));
+    CHECK(pthread_join(thread, NULL));
+    printf("input=%d result=%d\n", job.input, job.result);
+    return 0;
 }
 ```
 
@@ -56,7 +46,7 @@ Output:
 input=21 result=42
 ```
 
-The worker borrows a live Job and writes a result that main reads only after join. No heap ownership transfer is needed.
+main initializes {21,0}, creates one worker, joins it, then reads the completed result 42. The dependency diagram is an ordering model, not a recording of time spent waiting.
 
 ### Join keeps the shared Job use ordered
 
@@ -66,7 +56,7 @@ When may main read result and let job leave scope? Dependency; main; Worker. 1; 
 
 The one Job object remains alive throughout worker access. Thread scheduling and simultaneous execution are not demonstrated by these rows. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** Detaching a worker removes the ability to use join as its argument-lifetime boundary.
+**Watch for:** Detaching a worker does not extend the lifetime of its borrowed argument. If a worker can outlive main's scope, design a longer-lived owner and a completion or ownership-transfer protocol. Never use a pointer after its object lifetime ends.
 
 **Check:** When may the Job object passed to the worker leave main’s scope?
 
@@ -79,7 +69,7 @@ After its worker has finished and been joined. Creation does not imply the worke
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/threads-2/main.c, change the Job initializer’s input from 21 to 12. Repeat the terminal run. Find input= and result=. Which operation lets the owner read the worker’s completed result?
+**Try:** Edit the example in Browser Linux.  Select native/examples/threads-2/main.c in Browser Linux. Change Job job = {21, 0} to {12, 0}; run edited source. Expect input=12 result=24. Point to the statement that establishes completed worker access before main reads result.
 
 ### References and help
 

@@ -4,94 +4,104 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 35.3 Data races and reproducible interleavings
 
-A C data race is conflicting unsynchronized access to a memory location with at least one write. A logical lost update can also occur even when each individual access is protected.
+Conflicting accesses target the same memory location and at least one modifies it. A C data race occurs when conflicting accesses are in different threads, at least one is non-atomic, and neither happens before the other. A logical lost update can occur even when every access is synchronized.
 
-The fixture uses a barrier to ensure both workers read zero before either publishes one. Each read and write is mutex-protected, so the program avoids a C data race, yet the compound read-modify-write operation is not atomic. The final value is one rather than two. Removing the locks would introduce undefined behavior, not a reliable demonstration of a particular final result.
-
-### Mutual exclusion protects a complete critical section
-
-Every participating access must follow the same locking contract.
-
-Thread A locks mutex m, reads and updates shared state, then unlocks m. Thread B must acquire that same mutex before accessing the protected state. If A holds m, B waits to acquire it. The mutex must cover the complete invariant-changing operation, not just one convenient line.
-
-Mutual exclusion requires all relevant accesses to use the protocol. Unsynchronized ordinary C data races have undefined behavior.
+Happens-before is an ordering guarantee: the initialization before a successful pthread_create is visible to the worker, its completed accesses precede a successful join return, and an unlock synchronizes protected work with a later acquisition of the same mutex. The mutex permits one holder of the protected region at a time. The two-party barrier waits for both workers; it is a rendezvous, not mutual exclusion. Both runs begin with independently initialized Experiment objects. In the split run each worker reads value under gate, unlocks and reaches the barrier. Both therefore hold the local copy zero before either writes. The first locked write stores the increment using the still-current zero; the second stores the same increment using a stale zero, losing the first update. In the whole run both reach the barrier before the protected read-modify-write; the lock serializes complete increments. Every worker access to the shared value uses the same mutex. main reads only after both joins, then destroys the synchronization objects. The immutable policy and increment are initialized before creation.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-pthread_mutex_t gate = PTHREAD_MUTEX_INITIALIZER;
-pthread_barrier_t read_barrier;
-int shared_value;
-void *stale_update(void *unused) {
-  (void)unused;
-  CHECK(pthread_mutex_lock(&gate));
-  int copy = shared_value;
-  CHECK(pthread_mutex_unlock(&gate));
-  int result = pthread_barrier_wait(&read_barrier);
-  if (result != 0 && result != PTHREAD_BARRIER_SERIAL_THREAD)
-    exit(1);
-  CHECK(pthread_mutex_lock(&gate));
-  shared_value = copy + 1;
-  CHECK(pthread_mutex_unlock(&gate));
-  return NULL;
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+typedef struct {
+    pthread_mutex_t gate;
+    pthread_barrier_t barrier;
+    int value, increment;
+    bool whole;
+} Experiment;
+
+void *update(void *arg) {
+    Experiment *e = arg;
+    int copy = 0;
+    if (!e->whole) {
+        CHECK(pthread_mutex_lock(&e->gate));
+        copy = e->value;
+        CHECK(pthread_mutex_unlock(&e->gate));
+    }
+    int result = pthread_barrier_wait(&e->barrier);
+    if (result != 0 && result != PTHREAD_BARRIER_SERIAL_THREAD) exit(1);
+    CHECK(pthread_mutex_lock(&e->gate));
+    if (e->whole) e->value += e->increment;
+    else e->value = copy + e->increment;
+    CHECK(pthread_mutex_unlock(&e->gate));
+    return NULL;
+}
+
+int run_updates(bool whole, int increment) {
+    Experiment e;
+    e.value = 0; e.increment = increment; e.whole = whole;
+    CHECK(pthread_mutex_init(&e.gate, NULL));
+    CHECK(pthread_barrier_init(&e.barrier, NULL, 2));
+    pthread_t a, b;
+    CHECK(pthread_create(&a, NULL, update, &e));
+    CHECK(pthread_create(&b, NULL, update, &e));
+    CHECK(pthread_join(a, NULL));
+    CHECK(pthread_join(b, NULL));
+    int final = e.value;
+    CHECK(pthread_barrier_destroy(&e.barrier));
+    CHECK(pthread_mutex_destroy(&e.gate));
+    return final;
 }
 
 int main(void) {
-  CHECK(pthread_barrier_init(&read_barrier, NULL, 2));
-  pthread_t a, b;
-  CHECK(pthread_create(&a, NULL, stale_update, NULL));
-  CHECK(pthread_create(&b, NULL, stale_update, NULL));
-  CHECK(pthread_join(a, NULL));
-  CHECK(pthread_join(b, NULL));
-  printf("final=%d expected_atomic_increment=2\n", shared_value);
-  CHECK(pthread_barrier_destroy(&read_barrier));
-  CHECK(pthread_mutex_destroy(&gate));
-  return 0;
+    int increment = 1;
+    int split = run_updates(false, increment);
+    int whole = run_updates(true, increment);
+    printf("separate=%d whole=%d expected=%d\n", split, whole, 2 * increment);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-final=1 expected_atomic_increment=2
+separate=1 whole=2 expected=2
 ```
 
-Both protected writes store their stale local zero plus one. Protecting the whole increment with one lock acquisition fixes the lost update.
+The split run prints 1 for two attempts of +1; whole prints 2. The barrier schedules the dependency (both initial snapshots complete) but not the order in which the workers later acquire the lock. The displayed table is one permitted ordering with equivalent final value if A and B are interchanged.
 
-**Watch for:** A race-free program can still violate an application’s transaction semantics.
+**One valid ordering in the split run, not a runtime trace**
 
-**Check:** Which steps must one lock acquisition protect to prevent the lost update in stale_update?
+| Stage | Worker A | Worker B | Shared value |
+| --- | --- | --- | --- |
+| Before barrier | reads 0 under gate | reads 0 under gate | 0 |
+| After both snapshots | writes 1 under gate | waiting for gate / not yet written | 1 |
+| Final | done | writes stale 1 under gate | 1 |
+| Whole increment run | increments under gate | increments under gate (either order) | 2 |
 
-1. The complete read-modify-write operation
-2. Only each separate load and store
+**Watch for:** Race-free individual reads and writes do not guarantee the application operation is indivisible. Do not remove locks: ordinary C conflicting unsynchronized non-atomic access can have undefined behavior.
+
+**Check:** Why does separate=1 show a logical lost update rather than an ordinary C data race?
+
+1. Each worker access to value holds gate, but the second write uses the old snapshot
+2. Any result smaller than the expected total proves an unsynchronized memory access
 
 <details><summary>Answer</summary>
 
-The complete read-modify-write operation. The lock must cover the read, increment, and write together. Locking each read and write separately still allows both workers to base their update on the same stale value.
+Each worker access to value holds gate, but the second write uses the old snapshot. Both snapshots and both writes are mutex-protected, so the shared accesses are ordered. The second write uses the stale zero after the first write; the application operation is not indivisible. Whole-increment locking keeps the read, addition and write under one acquisition.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/threads-3/main.c, find stale_update. Remove the three lines that lock gate, read copy, and unlock gate before pthread_barrier_wait. In the remaining lock/unlock pair after the barrier, replace shared_value = copy + 1; with ++shared_value;. Repeat the terminal run. What changed in final= when both increments each hold the lock from read through write?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/threads-3/main.c. Change increment from 1 to 2 (keep all locks and the barrier). Run edited source: separate=2 whole=4 expected=4. Then restore 1. Explain why both runs are synchronized, yet only whole reaches the expected sum.
 
 ### References and help
 

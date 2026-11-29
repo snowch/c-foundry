@@ -1,6 +1,6 @@
 window.PART_EIGHT = {
   "threads": {
-    "intro": "Create and join threads with explicit argument lifetimes and shared-memory ownership. Distinguish concurrency bugs from safe interleavings.",
+    "intro": "Start POSIX workers using live argument objects, join before reading results, and distinguish concurrency, parallelism and a logical lost update. Threads in one process share its address space; this chapter exercises threads, not process creation or interprocess communication. These native Linux examples verify completed work without claiming simultaneous scheduling or deliberately executing an ordinary C data race.",
     "outcomes": [
       "Keep worker arguments alive until joined.",
       "Use synchronization for shared mutable state.",
@@ -9,11 +9,11 @@ window.PART_EIGHT = {
     "topics": {
       "1": {
         "intro": "Concurrency means multiple activities may be in progress. Parallelism means work actually executes simultaneously; a concurrent program may run on one CPU.",
-        "explanation": "The fixture starts four POSIX threads, each writing a separate Job result, then joins them before reading those results. The output depends on completion, not scheduling order. It does not prove that the OS ran the workers at the same instant or that threads made this tiny workload faster.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\ntypedef struct {\n  int input, result;\n} Job;\nvoid *twice_job(void *arg) {\n  Job *job = arg;\n  job->result = job->input * 2;\n  return NULL;\n}\n\nint main(void) {\n  pthread_t threads[4];\n  Job jobs[4];\n  for (int i = 0; i < 4; ++i) {\n    jobs[i] = (Job){i + 1, 0};\n    CHECK(pthread_create(&threads[i], NULL, twice_job, &jobs[i]));\n  }\n  int sum = 0;\n  for (int i = 0; i < 4; ++i) {\n    CHECK(pthread_join(threads[i], NULL));\n    sum += jobs[i].result;\n  }\n  printf(\"joined=4 sum=%d\\n\", sum);\n  return 0;\n}\n",
-        "expected": "joined=4 sum=20",
-        "walkthrough": "The worker results are two, four, six, and eight. Joining establishes completion before their sum is read.",
-        "pitfall": "Thread creation overhead can exceed useful work for very small jobs; speedup requires measurement.",
+        "explanation": "Each worker receives the address of a different initialized Job, with input 1, 2, 3 or 4. Workers write only their own result; main does not read it until pthread_join for that worker succeeds. The order in which main prints rows is the loop order, not worker scheduling order. These bounded products and the total fit int. The CHECK macro reports a nonzero pthread return code and terminates this small demonstration process; production code needs a partial-start cleanup policy.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct { int input, result; } Job;\n\nvoid *twice_job(void *arg) {\n    Job *job = arg;\n    job->result = job->input * 2;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t threads[4];\n    Job jobs[4];\n    for (int i = 0; i < 4; ++i) {\n        jobs[i] = (Job){i + 1, 0};\n        CHECK(pthread_create(&threads[i], NULL, twice_job, &jobs[i]));\n    }\n    int joined = 0, sum = 0;\n    for (int i = 0; i < 4; ++i) {\n        CHECK(pthread_join(threads[i], NULL));\n        ++joined;\n        sum += jobs[i].result;\n        printf(\"job=%d input=%d result=%d\\n\", i, jobs[i].input, jobs[i].result);\n    }\n    printf(\"joined=%d sum=%d\\n\", joined, sum);\n    return 0;\n}\n",
+        "expected": "job=0 input=1 result=2\njob=1 input=2 result=4\njob=2 input=3 result=6\njob=3 input=4 result=8\njoined=4 sum=20",
+        "walkthrough": "Create the four Job objects and start their workers, then join in array index order. The actual printed job rows show inputs and results 1→2, 2→4, 3→6 and 4→8. The running sum reaches 20 regardless of worker scheduling.",
+        "pitfall": "The creation and join operations have overhead. Four completed worker results do not establish four CPUs, simultaneous execution, worker completion order or speedup. Benchmark a stated workload separately.",
         "question": "Do joined= and sum= establish that the worker threads executed simultaneously?",
         "choices": [
           "No",
@@ -21,20 +21,55 @@ window.PART_EIGHT = {
         ],
         "answer": 0,
         "why": "Joined results establish completed work, not simultaneous scheduling.",
-        "tryit": "In native/examples/threads-1/main.c, replace jobs[i] = (Job){i + 1, 0}; with jobs[i] = (Job){i + 2, 0};. Repeat the terminal run. Which of joined= and sum= changes when each of four jobs gets a larger input?",
+        "tryit": "In Browser Linux select native/examples/threads-1/main.c. Change (Job){i + 1, 0} to (Job){i + 2, 0}. Run edited source in Linux; the four inputs become 2,3,4,5, results 4,6,8,10 and sum=28. joined stays 4. Explain why print order stays the same even if scheduling differs.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "exampleTable": {
+          "caption": "Starter rows printed after each corresponding join; running sum derived from the source, not printed per row",
+          "headings": [
+            "Job index",
+            "Input",
+            "Result",
+            "Running sum"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "2",
+              "3",
+              "6",
+              "12"
+            ],
+            [
+              "3",
+              "4",
+              "8",
+              "20"
+            ]
+          ]
+        }
       },
       "2": {
         "intro": "Worker arguments and result storage must outlive every access. Returning from a scope can invalidate pointers even when the thread still runs.",
-        "explanation": "main keeps the Job object alive while the worker accesses it and joins before reading its result. Passing the address of a loop variable reused by all workers can let workers read changed inputs. Concurrently modifying that variable also needs synchronization, and leaving its scope too early ends its lifetime. Thread-local variables and separate per-worker objects simplify ownership but do not automatically protect genuinely shared objects.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\ntypedef struct {\n  int input, result;\n} Job;\nvoid *twice_job(void *arg) {\n  Job *job = arg;\n  job->result = job->input * 2;\n  return NULL;\n}\n\nint main(void) {\n  Job job = {21, 0};\n  pthread_t thread;\n  CHECK(pthread_create(&thread, NULL, twice_job, &job));\n  CHECK(pthread_join(thread, NULL));\n  printf(\"input=%d result=%d\\n\", job.input, job.result);\n  return 0;\n}\n",
+        "explanation": "job has automatic storage in main and remains alive during creation, worker access and join. pthread_create receives &job, not a copy of the object. The worker borrows that pointer, reads stable input and writes result; successful pthread_join synchronizes its completed writes with main's subsequent read. No heap allocation or transfer occurs. Passing an address to a thread never extends the object's lifetime.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct { int input, result; } Job;\n\nvoid *twice_job(void *arg) {\n    Job *job = arg;\n    job->result = job->input * 2;\n    return NULL;\n}\n\nint main(void) {\n    Job job = {21, 0};\n    pthread_t thread;\n    CHECK(pthread_create(&thread, NULL, twice_job, &job));\n    CHECK(pthread_join(thread, NULL));\n    printf(\"input=%d result=%d\\n\", job.input, job.result);\n    return 0;\n}\n",
         "expected": "input=21 result=42",
-        "walkthrough": "The worker borrows a live Job and writes a result that main reads only after join. No heap ownership transfer is needed.",
-        "pitfall": "Detaching a worker removes the ability to use join as its argument-lifetime boundary.",
+        "walkthrough": "main initializes {21,0}, creates one worker, joins it, then reads the completed result 42. The dependency diagram is an ordering model, not a recording of time spent waiting.",
+        "pitfall": "Detaching a worker does not extend the lifetime of its borrowed argument. If a worker can outlive main's scope, design a longer-lived owner and a completion or ownership-transfer protocol. Never use a pointer after its object lifetime ends.",
         "question": "When may the Job object passed to the worker leave main’s scope?",
         "choices": [
           "Immediately after pthread_create returns",
@@ -42,7 +77,7 @@ window.PART_EIGHT = {
         ],
         "answer": 1,
         "why": "Creation does not imply the worker has completed its accesses.",
-        "tryit": "In native/examples/threads-2/main.c, change the Job initializer’s input from 21 to 12. Repeat the terminal run. Find input= and result=. Which operation lets the owner read the worker’s completed result?",
+        "tryit": "Select native/examples/threads-2/main.c in Browser Linux. Change Job job = {21, 0} to {12, 0}; run edited source. Expect input=12 result=24. Point to the statement that establishes completed worker access before main reads result.",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -50,38 +85,77 @@ window.PART_EIGHT = {
         ]
       },
       "3": {
-        "intro": "A C data race is conflicting unsynchronized access to a memory location with at least one write. A logical lost update can also occur even when each individual access is protected.",
-        "explanation": "The fixture uses a barrier to ensure both workers read zero before either publishes one. Each read and write is mutex-protected, so the program avoids a C data race, yet the compound read-modify-write operation is not atomic. The final value is one rather than two. Removing the locks would introduce undefined behavior, not a reliable demonstration of a particular final result.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\npthread_mutex_t gate = PTHREAD_MUTEX_INITIALIZER;\npthread_barrier_t read_barrier;\nint shared_value;\nvoid *stale_update(void *unused) {\n  (void)unused;\n  CHECK(pthread_mutex_lock(&gate));\n  int copy = shared_value;\n  CHECK(pthread_mutex_unlock(&gate));\n  int result = pthread_barrier_wait(&read_barrier);\n  if (result != 0 && result != PTHREAD_BARRIER_SERIAL_THREAD)\n    exit(1);\n  CHECK(pthread_mutex_lock(&gate));\n  shared_value = copy + 1;\n  CHECK(pthread_mutex_unlock(&gate));\n  return NULL;\n}\n\nint main(void) {\n  CHECK(pthread_barrier_init(&read_barrier, NULL, 2));\n  pthread_t a, b;\n  CHECK(pthread_create(&a, NULL, stale_update, NULL));\n  CHECK(pthread_create(&b, NULL, stale_update, NULL));\n  CHECK(pthread_join(a, NULL));\n  CHECK(pthread_join(b, NULL));\n  printf(\"final=%d expected_atomic_increment=2\\n\", shared_value);\n  CHECK(pthread_barrier_destroy(&read_barrier));\n  CHECK(pthread_mutex_destroy(&gate));\n  return 0;\n}\n",
-        "expected": "final=1 expected_atomic_increment=2",
-        "walkthrough": "Both protected writes store their stale local zero plus one. Protecting the whole increment with one lock acquisition fixes the lost update.",
-        "pitfall": "A race-free program can still violate an application’s transaction semantics.",
-        "question": "Which steps must one lock acquisition protect to prevent the lost update in stale_update?",
+        "intro": "Conflicting accesses target the same memory location and at least one modifies it. A C data race occurs when conflicting accesses are in different threads, at least one is non-atomic, and neither happens before the other. A logical lost update can occur even when every access is synchronized.",
+        "explanation": "Happens-before is an ordering guarantee: the initialization before a successful pthread_create is visible to the worker, its completed accesses precede a successful join return, and an unlock synchronizes protected work with a later acquisition of the same mutex. The mutex permits one holder of the protected region at a time. The two-party barrier waits for both workers; it is a rendezvous, not mutual exclusion. Both runs begin with independently initialized Experiment objects. In the split run each worker reads value under gate, unlocks and reaches the barrier. Both therefore hold the local copy zero before either writes. The first locked write stores the increment using the still-current zero; the second stores the same increment using a stale zero, losing the first update. In the whole run both reach the barrier before the protected read-modify-write; the lock serializes complete increments. Every worker access to the shared value uses the same mutex. main reads only after both joins, then destroys the synchronization objects. The immutable policy and increment are initialized before creation.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct {\n    pthread_mutex_t gate;\n    pthread_barrier_t barrier;\n    int value, increment;\n    bool whole;\n} Experiment;\n\nvoid *update(void *arg) {\n    Experiment *e = arg;\n    int copy = 0;\n    if (!e->whole) {\n        CHECK(pthread_mutex_lock(&e->gate));\n        copy = e->value;\n        CHECK(pthread_mutex_unlock(&e->gate));\n    }\n    int result = pthread_barrier_wait(&e->barrier);\n    if (result != 0 && result != PTHREAD_BARRIER_SERIAL_THREAD) exit(1);\n    CHECK(pthread_mutex_lock(&e->gate));\n    if (e->whole) e->value += e->increment;\n    else e->value = copy + e->increment;\n    CHECK(pthread_mutex_unlock(&e->gate));\n    return NULL;\n}\n\nint run_updates(bool whole, int increment) {\n    Experiment e;\n    e.value = 0; e.increment = increment; e.whole = whole;\n    CHECK(pthread_mutex_init(&e.gate, NULL));\n    CHECK(pthread_barrier_init(&e.barrier, NULL, 2));\n    pthread_t a, b;\n    CHECK(pthread_create(&a, NULL, update, &e));\n    CHECK(pthread_create(&b, NULL, update, &e));\n    CHECK(pthread_join(a, NULL));\n    CHECK(pthread_join(b, NULL));\n    int final = e.value;\n    CHECK(pthread_barrier_destroy(&e.barrier));\n    CHECK(pthread_mutex_destroy(&e.gate));\n    return final;\n}\n\nint main(void) {\n    int increment = 1;\n    int split = run_updates(false, increment);\n    int whole = run_updates(true, increment);\n    printf(\"separate=%d whole=%d expected=%d\\n\", split, whole, 2 * increment);\n    return 0;\n}\n",
+        "expected": "separate=1 whole=2 expected=2",
+        "walkthrough": "The split run prints 1 for two attempts of +1; whole prints 2. The barrier schedules the dependency (both initial snapshots complete) but not the order in which the workers later acquire the lock. The displayed table is one permitted ordering with equivalent final value if A and B are interchanged.",
+        "pitfall": "Race-free individual reads and writes do not guarantee the application operation is indivisible. Do not remove locks: ordinary C conflicting unsynchronized non-atomic access can have undefined behavior.",
+        "question": "Why does separate=1 show a logical lost update rather than an ordinary C data race?",
         "choices": [
-          "The complete read-modify-write operation",
-          "Only each separate load and store"
+          "Each worker access to value holds gate, but the second write uses the old snapshot",
+          "Any result smaller than the expected total proves an unsynchronized memory access"
         ],
         "answer": 0,
-        "why": "The lock must cover the read, increment, and write together. Locking each read and write separately still allows both workers to base their update on the same stale value.",
-        "tryit": "In native/examples/threads-3/main.c, find stale_update. Remove the three lines that lock gate, read copy, and unlock gate before pthread_barrier_wait. In the remaining lock/unlock pair after the barrier, replace shared_value = copy + 1; with ++shared_value;. Repeat the terminal run. What changed in final= when both increments each hold the lock from read through write?",
+        "why": "Both snapshots and both writes are mutex-protected, so the shared accesses are ordered. The second write uses the stale zero after the first write; the application operation is not indivisible. Whole-increment locking keeps the read, addition and write under one acquisition.",
+        "tryit": "In Browser Linux select native/examples/threads-3/main.c. Change increment from 1 to 2 (keep all locks and the barrier). Run edited source: separate=2 whole=4 expected=4. Then restore 1. Explain why both runs are synchronized, yet only whole reaches the expected sum.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "exampleTable": {
+          "caption": "One valid ordering in the split run, not a runtime trace",
+          "headings": [
+            "Stage",
+            "Worker A",
+            "Worker B",
+            "Shared value"
+          ],
+          "rows": [
+            [
+              "Before barrier",
+              "reads 0 under gate",
+              "reads 0 under gate",
+              "0"
+            ],
+            [
+              "After both snapshots",
+              "writes 1 under gate",
+              "waiting for gate / not yet written",
+              "1"
+            ],
+            [
+              "Final",
+              "done",
+              "writes stale 1 under gate",
+              "1"
+            ],
+            [
+              "Whole increment run",
+              "increments under gate",
+              "increments under gate (either order)",
+              "2"
+            ]
+          ]
+        }
       }
     },
     "practicePlan": {
-      "goal": "Run joined threads and distinguish safe shared state from a data race.",
+      "goal": "Compare joined results with a deterministic synchronized lost-update demonstration.",
       "tasks": [
-        "Apply the stale_update repair described in the final lesson: keep each complete increment under one mutex acquisition.",
-        "Repeat the run and find final=2. Explain why the barrier still lets both workers reach the increment."
+        "Run the supplied threads-1 and threads-2 examples in Browser Linux and explain which argument objects remain alive until the corresponding successful joins.",
+        "Run make example EXAMPLE=threads-3 CC=gcc. The same program executes both split and whole increment paths; repeat with CC=clang. Explain the output, not the scheduler order.",
+        "Edit increment from 1 to 2 using Run edited source in Linux; expect separate=2 whole=4 expected=4. Restore the starter.",
+        "Run make check-examples PART=8 in Browser Linux. Keep all synchronization; the logical lost-update model must never rely on an ordinary data race."
       ],
       "checks": [
-        "Keep both accesses protected; do not remove synchronization to manufacture a data race.",
-        "Identify which Job objects stay alive until their corresponding joins."
+        "Every worker uses its live argument; main reads result only after successful join.",
+        "Both barrier and mutex objects are initialized before thread creation and destroyed only after both joins.",
+        "Compare the split and whole results and distinguish a possible displayed ordering, actual joined output, and unmeasured parallel speedup."
       ],
-      "example": "threads-3"
+      "example": "threads-3",
+      "command": "make check-examples PART=8"
     }
   },
   "coordination": {

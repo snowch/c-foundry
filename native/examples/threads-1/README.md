@@ -6,66 +6,71 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Concurrency means multiple activities may be in progress. Parallelism means work actually executes simultaneously; a concurrent program may run on one CPU.
 
-The fixture starts four POSIX threads, each writing a separate Job result, then joins them before reading those results. The output depends on completion, not scheduling order. It does not prove that the OS ran the workers at the same instant or that threads made this tiny workload faster.
+Each worker receives the address of a different initialized Job, with input 1, 2, 3 or 4. Workers write only their own result; main does not read it until pthread_join for that worker succeeds. The order in which main prints rows is the loop order, not worker scheduling order. These bounded products and the total fit int. The CHECK macro reports a nonzero pthread return code and terminates this small demonstration process; production code needs a partial-start cleanup policy.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-typedef struct {
-  int input, result;
-} Job;
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+typedef struct { int input, result; } Job;
+
 void *twice_job(void *arg) {
-  Job *job = arg;
-  job->result = job->input * 2;
-  return NULL;
+    Job *job = arg;
+    job->result = job->input * 2;
+    return NULL;
 }
 
 int main(void) {
-  pthread_t threads[4];
-  Job jobs[4];
-  for (int i = 0; i < 4; ++i) {
-    jobs[i] = (Job){i + 1, 0};
-    CHECK(pthread_create(&threads[i], NULL, twice_job, &jobs[i]));
-  }
-  int sum = 0;
-  for (int i = 0; i < 4; ++i) {
-    CHECK(pthread_join(threads[i], NULL));
-    sum += jobs[i].result;
-  }
-  printf("joined=4 sum=%d\n", sum);
-  return 0;
+    pthread_t threads[4];
+    Job jobs[4];
+    for (int i = 0; i < 4; ++i) {
+        jobs[i] = (Job){i + 1, 0};
+        CHECK(pthread_create(&threads[i], NULL, twice_job, &jobs[i]));
+    }
+    int joined = 0, sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        CHECK(pthread_join(threads[i], NULL));
+        ++joined;
+        sum += jobs[i].result;
+        printf("job=%d input=%d result=%d\n", i, jobs[i].input, jobs[i].result);
+    }
+    printf("joined=%d sum=%d\n", joined, sum);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
+job=0 input=1 result=2
+job=1 input=2 result=4
+job=2 input=3 result=6
+job=3 input=4 result=8
 joined=4 sum=20
 ```
 
-The worker results are two, four, six, and eight. Joining establishes completion before their sum is read.
+Create the four Job objects and start their workers, then join in array index order. The actual printed job rows show inputs and results 1→2, 2→4, 3→6 and 4→8. The running sum reaches 20 regardless of worker scheduling.
 
-**Watch for:** Thread creation overhead can exceed useful work for very small jobs; speedup requires measurement.
+**Starter rows printed after each corresponding join; running sum derived from the source, not printed per row**
+
+| Job index | Input | Result | Running sum |
+| --- | --- | --- | --- |
+| 0 | 1 | 2 | 2 |
+| 1 | 2 | 4 | 6 |
+| 2 | 3 | 6 | 12 |
+| 3 | 4 | 8 | 20 |
+
+**Watch for:** The creation and join operations have overhead. Four completed worker results do not establish four CPUs, simultaneous execution, worker completion order or speedup. Benchmark a stated workload separately.
 
 **Check:** Do joined= and sum= establish that the worker threads executed simultaneously?
 
@@ -78,7 +83,7 @@ No. Joined results establish completed work, not simultaneous scheduling.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/threads-1/main.c, replace jobs[i] = (Job){i + 1, 0}; with jobs[i] = (Job){i + 2, 0};. Repeat the terminal run. Which of joined= and sum= changes when each of four jobs gets a larger input?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/threads-1/main.c. Change (Job){i + 1, 0} to (Job){i + 2, 0}. Run edited source in Linux; the four inputs become 2,3,4,5, results 4,6,8,10 and sum=28. joined stays 4. Explain why print order stays the same even if scheduling differs.
 
 ### References and help
 

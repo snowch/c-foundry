@@ -1695,7 +1695,7 @@
     {
       "name": "Concurrency versus parallelism",
       "input": "",
-      "expected": "joined=4 sum=20",
+      "expected": "job=0 input=1 result=2\njob=1 input=2 result=4\njob=2 input=3 result=6\njob=3 input=4 result=8\njoined=4 sum=20",
       "flags": [
         "-pthread"
       ],
@@ -1721,7 +1721,7 @@
     {
       "name": "Data races and reproducible interleavings",
       "input": "",
-      "expected": "final=1 expected_atomic_increment=2",
+      "expected": "separate=1 whole=2 expected=2",
       "flags": [
         "-pthread"
       ],
