@@ -73,6 +73,7 @@ for name, cases in tests.items():
             run = subprocess.run([str(contract)], capture_output=True, text=True,
                                  timeout=5, check=True, cwd=work)
             assert run.stdout == 'execution contract passed; order checks=720\n', run.stdout
+            print('PASS execution contract; order checks=720')
         if name == 'persistence-5':
             expected = bytes.fromhex('54 44 42 31 01 28 02 00') + bytes.fromhex('01 00 00 00 41 64 61') + bytes(29) + bytes.fromhex('5a 00 00 00 02 00 00 00 47 72 61 63 65') + bytes(27) + bytes.fromhex('50 00 00 00')
             assert (Path(work) / 'people.tdb').read_bytes() == expected

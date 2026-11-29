@@ -2144,6 +2144,14 @@ async function verifyChapter(browser, url, chapter, cases) {
     }
     if (cases.executionWorkshop) {
       await page.goto(url + '#/chapter/' + chapter + '/practice');
+      const practice = page.locator('.practice-content');
+      assert.match(await practice.textContent(), /native\/chapters\/execution\/contract\.c/);
+      assert.match(await practice.textContent(), /replace only the main\.c tab/);
+      assert.match(await practice.textContent(), /execution contract passed; order checks=720/);
+      assert.equal(await practice.locator('.launch-command').textContent(), 'make check-examples PART=5');
+      await practice.getByRole('link', {name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=5');
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
       await page.locator('#inline-editor-host #editor').waitFor();
       await page.getByRole('button', { name: 'executor.c', exact: true }).click();
       assert.match(await editor.inputValue(), /Error execute/);
