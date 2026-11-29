@@ -21,9 +21,14 @@ bool nearly_equal(double a,double b,double absolute,double relative){
 int main(void) {
     int previous=fegetround();if(previous<0||fesetround(FE_TONEAREST)!=0)return 1;
     volatile double a=0.1,b=0.2,big=0x1p53,one=1.0;
-    double sum=a+b;double lost=(big+one)-big;
+    volatile double midpoint=big+1.0, next=big+2.0;
+    if(fegetround()!=FE_TONEAREST||midpoint!=big||next-big!=2.0){fesetround(previous);return 1;}
+    volatile double sum=a+b;
+    volatile double rounded_big=big+one;
+    volatile double lost=rounded_big-big;
+    double spacing=nextafter(big,INFINITY)-big;
     printf("sum=%.17g exact=%d close=%d\n",sum,sum==0.3,nearly_equal(sum,0.3,1e-15,1e-12));
-    printf("small_increment_lost=%d\n",lost==0.0);
+    printf("rounded_big=%.0f small_increment_lost=%d lost=%.0f spacing=%.0f\n",rounded_big,lost==0.0,lost,spacing);
     if(fesetround(previous)!=0)return 1;
     return 0;
 }

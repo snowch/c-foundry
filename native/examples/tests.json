@@ -1488,7 +1488,7 @@
     {
       "name": "Narrowing conversions and range-checked casts",
       "input": "",
-      "expected": "unsigned_narrow=4 signed_rejected=1 output=7\nendpoints_accepted=1"
+      "expected": "unsigned_narrow=4 signed_rejected=1 output=7\nlow_accepted=1 low=-128 high_accepted=1 high=127\nbelow_rejected=1 below_preserved=1 above_rejected=1 above_preserved=1 negative_unsigned=255"
     }
   ],
   "c-guarantees-6": [
@@ -1502,14 +1502,14 @@
     {
       "name": "Division, remainder, and negating INT_MIN",
       "input": "",
-      "expected": "zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nquotient=-2 remainder=-1"
+      "expected": "zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nzero_preserved=1 min_div_preserved=1 min_negate_preserved=1\nquotient=-2 remainder=-1"
     }
   ],
   "c-guarantees-8": [
     {
       "name": "Floating-point rounding, cancellation, and tolerances",
       "input": "",
-      "expected": "sum=0.30000000000000004 exact=0 close=1\nsmall_increment_lost=1",
+      "expected": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2",
       "flags": [
         "-lm"
       ],
@@ -1535,7 +1535,7 @@
     {
       "name": "Floating-point underflow, subnormals, and range errors",
       "input": "",
-      "expected": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1",
+      "expected": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1 lost_is_subnormal=0",
       "flags": [
         "-lm"
       ],

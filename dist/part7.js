@@ -123,7 +123,7 @@ window.PART_SEVEN = {
     }
   },
   "c-guarantees": {
-    "intro": "Audit C’s behavior and numeric boundaries: conversions, checked arithmetic, exceptional integer operations, and finite floating-point calculations.",
+    "intro": "Review C17 rules for behavior and objects, then validate integer conversions and arithmetic before evaluation, and finally establish floating-point target assumptions. Distinguish language guarantees, documented implementation choices, allowed unspecified choices and observed compiler/CPU behavior. The checked arithmetic workshop uses an independent arbitrary-precision oracle; the floating examples run natively under their stated binary64/rounding contract, not invalid executable demonstrations.",
     "outcomes": [
       "Classify defined, implementation-defined, unspecified, and undefined behavior.",
       "Respect object lifetime, effective types, and alignment.",
@@ -134,11 +134,11 @@ window.PART_SEVEN = {
     ],
     "topics": {
       "1": {
-        "intro": "Different kinds of latitude in C require different responses. Undefined behavior is not just another documented platform choice.",
-        "explanation": "Defined behavior follows the language contract. Implementation-defined behavior requires an implementation’s documented choice, such as relevant integer characteristics. Unspecified behavior permits a set of allowed choices without requiring the same choice every time, such as many operand evaluation orders. Undefined behavior imposes no requirements. The executable uses defined operations and reports a guaranteed minimum property, avoiding deliberate invalid accesses.",
+        "intro": "Some C rules specify results, some permit implementation or evaluation choices, and undefined behavior imposes no requirements.",
+        "explanation": "Unsigned arithmetic is modulo one more than its maximum. Implementation-defined behavior is a documented implementation choice, such as plain char signedness. Unspecified behavior permits alternatives without requiring a single documented or consistent choice, such as evaluation order of independent arguments. Ordinary signed overflow has undefined behavior; do not execute it to compare results. The runnable code demonstrates only a language minimum and specified unsigned behavior, not all valid programs’ determinism.",
         "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  unsigned wrapped = UINT_MAX;\n  wrapped += 1;\n  printf(\"char_bits_at_least8=%d unsigned_wrap=%u\\n\", CHAR_BIT >= 8, wrapped);\n  return 0;\n}\n",
         "expected": "char_bits_at_least8=1 unsigned_wrap=0",
-        "walkthrough": "Unsigned arithmetic is modulo its type’s range. That guarantee does not extend to overflowing signed arithmetic.",
+        "walkthrough": "wrapped starts at UINT_MAX. Adding one produces zero by unsigned modulo arithmetic, regardless of width. CHAR_BIT>=8 is a C17 minimum. UINT_MAX+1 here names the mathematical modulus, not a C unsigned computation. Signed overflow has no corresponding wrap guarantee.",
         "pitfall": "An observed compiler result cannot turn undefined behavior into a portable rule.",
         "question": "Is signed overflow merely an implementation-defined wrap choice?",
         "choices": [
@@ -147,19 +147,51 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "Standard unsigned and signed arithmetic have different overflow contracts.",
-        "tryit": "In main.c, change wrapped += 1; to wrapped += 2;. Run code and compare unsigned_wrap=. Which bound gives the starting value? How does the rule for unsigned addition let you predict the result without knowing the exact width of unsigned?",
+        "tryit": "Change wrapped += 1 to wrapped += 2. Predict unsigned_wrap=1 and run. Then add printf(\"char_min=%d char_max=%d\\n\", CHAR_MIN, CHAR_MAX); before return to inspect the target’s plain char range. Identify which choice is documented and which evaluation-order choice is unspecified.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
+        },
+        "extension": "Compare actual plain char range across supported targets and their documentation. Do not run signed overflow or rely on a past observed undefined result.",
+        "prediction": "Why does UINT_MAX followed by one unsigned increment produce zero?",
+        "exampleTable": {
+          "caption": "Rule, choice and required evidence",
+          "headings": [
+            "Category",
+            "Example",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Specified rule",
+              "unsigned wrap",
+              "C language rule"
+            ],
+            [
+              "Implementation-defined",
+              "plain char signedness",
+              "implementation documentation"
+            ],
+            [
+              "Unspecified",
+              "independent argument evaluation order",
+              "reason about allowed alternatives"
+            ],
+            [
+              "Undefined",
+              "ordinary signed overflow",
+              "avoid; no guaranteed result"
+            ]
+          ]
         }
       },
       "2": {
-        "intro": "A pointer’s numeric appearance does not establish alignment, type compatibility, or object lifetime. Use character access and memcpy for representation transfers.",
-        "explanation": "The example copies an unsigned integer’s object representation into an unsigned-char array and back into a compatible object. Access through unsigned char may inspect object bytes; casting arbitrary byte storage to a wider pointer can violate alignment and effective-type rules. None of these operations extend an object’s lifetime or permit access after free.",
+        "intro": "Typed access needs a live object, correct type/alignment and valid bounds. Representation bytes are not a cast-created object.",
+        "explanation": "memcpy copies sizeof source representation bytes between a uint32_t object and an unsigned-char array, then into a compatible existing uint32_t object. Character-type access can inspect object representation. A cast does not turn a declared character array into a uint32_t object; incompatible typed lvalues, incorrect alignment, expired lifetime and out-of-bounds access are separate problems. Copying the valid representation back into an existing compatible object is safe here; arbitrary bytes need not represent a valid value of another type. Allocated storage has its own effective-type rules distinct from declared arrays.",
         "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  uint32_t source = UINT32_C(0x12345678), copy = 0;\n  unsigned char bytes[sizeof source];\n  memcpy(bytes, &source, sizeof bytes);\n  memcpy(&copy, bytes, sizeof copy);\n  printf(\"roundtrip=%d bytes=%zu\\n\", copy == source, sizeof bytes);\n  return 0;\n}\n",
         "expected": "roundtrip=1 bytes=4",
-        "walkthrough": "On the supported eight-bit-byte targets, uint32_t occupies four bytes. The test compares restored value rather than assuming a host byte order.",
+        "walkthrough": "On the eight-bit-byte uint32_t targets the valid representation is four bytes and the round trip preserves its value. bytes=4 counts storage bytes, not native byte order. The explicit file codec elsewhere specifies byte order independently.",
         "pitfall": "A byte-for-byte native representation round trip is not a portable external file encoding.",
         "question": "Why avoid reading the unsigned-char bytes array by casting it to uint32_t *?",
         "choices": [
@@ -168,19 +200,21 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "memcpy transfers representation bytes without requiring a misaligned typed access.",
-        "tryit": "In main.c, change the source from 0x12345678 to 0x12345679. Run code and compare roundtrip= and bytes=. What does copying the object representation establish on this target? A portable file format still needs an explicit byte order.",
+        "tryit": "Change source from 0x12345678 to 0x12345679. Predict roundtrip=1 bytes=4. Add for (size_t i=0;i<sizeof bytes;++i) printf(\"%02x \",(unsigned)bytes[i]); then puts(\"\"); before return to inspect actual representation bytes on this target. Do not infer a universal native byte order.",
         "input": "",
         "runtime": "native",
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
-        }
+        },
+        "extension": "Draw a conceptual lifetime/alignment picture of the original typed object, byte array and destination. Explain why the array bounds and declared destination type matter without dereferencing an invalid cast.",
+        "prediction": "Does the byte copy require treating the unsigned-char array as a uint32_t object?"
       },
       "3": {
-        "intro": "Optimizers may transform valid programs while preserving their required observable behavior. They need not preserve a guessed result after undefined behavior.",
-        "explanation": "The fixture uses unsigned fixed-width arithmetic with a defined wrap result and a bounded representable sum. Compile it at multiple optimization levels and compare those outputs. If a different program changes behavior under optimization, audit its language contracts, races, and uninitialized state before treating the difference as an optimizer bug.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  uint32_t x = UINT32_MAX;\n  x += UINT32_C(1);\n  unsigned sum = 0;\n  for (unsigned i = 1; i <= 4; ++i)\n    sum += i;\n  printf(\"wrapped=%u sum=%u\\n\", (unsigned)x, sum);\n  return 0;\n}\n",
+        "intro": "A compiler may transform valid code while preserving required observable behavior and implementation contract; undefined behavior is not such a contract.",
+        "explanation": "The unsigned wrap and sum of 1 through 4 have required results under the supported C17 uint32_t target. Optimization can replace the loop with a constant or change instructions: source-level intermediate objects need not remain visible in assembly. Unspecified choices may still differ. Compare native -O0 and -O2 builds of identical source. If another program unexpectedly changes behavior, first review bounds, initialization, lifetime, aliasing and synchronization rather than assume a compiler defect.",
+        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n  uint32_t x = UINT32_MAX;\n  x += UINT32_C(1);\n  unsigned sum = 0;\n  for (unsigned i = 1; i <= 4; ++i)\n    sum += i;\n  printf(\"wrapped=%\" PRIu32 \" sum=%u\\n\", x, sum);\n  return 0;\n}\n",
         "expected": "wrapped=0 sum=10",
-        "walkthrough": "The required result remains zero and ten under valid optimizing transformations. The native fixture requests -O2; the inline runner uses its fixed unoptimized C17 build. Compare native -O0 and -O2 builds to investigate optimization.",
+        "walkthrough": "The source prints wrapped=0 sum=10. The native example uses its declared compiler flags; the inline runner has a configured C17 toolchain. Printed results do not show which instructions ran. Inspect actual assembly separately.",
         "pitfall": "Turning optimization off can hide a defect without fixing it.",
         "question": "What should be checked first after an optimization-sensitive failure?",
         "choices": [
@@ -189,7 +223,7 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "A valid source contract is the basis for expecting preserved behavior.",
-        "tryit": "In main.c, change x += UINT32_C(1); to x += UINT32_C(2);. Run code. Compare wrapped= and sum=. Which value changes according to the defined uint32_t wrap rule, even if a native compiler later optimizes the loop?",
+        "tryit": "Change x += UINT32_C(1) to x += UINT32_C(2). Predict wrapped=1 sum=10. Run; Restore before the following native comparison so both builds use identical source.",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -198,14 +232,15 @@ window.PART_SEVEN = {
         "browser": {
           "note": "This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes."
         },
-        "extension": "For the optimization comparison, expand Browser Linux and source files and choose Open Browser Linux. At ~/work/c-foundry in that terminal, run gcc -std=c17 -O0 native/examples/c-guarantees-3/main.c -o /tmp/unsigned-probe && /tmp/unsigned-probe. Repeat with -O2. Compare wrapped= and sum=; the two builds of the same valid source must preserve its defined results."
+        "extension": "In Browser Linux from ~/work/c-foundry run mkdir -p .build/optimization. Compile and run gcc -std=c17 -O0 native/examples/c-guarantees-3/main.c -o .build/optimization/o0 then ./.build/optimization/o0. Repeat gcc -std=c17 -O2 native/examples/c-guarantees-3/main.c -o .build/optimization/o2 then ./.build/optimization/o2. Generate assembly with gcc -std=c17 -O0 -S native/examples/c-guarantees-3/main.c -o .build/optimization/o0.s and the corresponding -O2 command to .build/optimization/o2.s. Use cat on both files and compare main’s actual instructions and output; a compiler may fold the loop. Record compiler/target, not timing.",
+        "prediction": "Which printed values are required even if the optimizer folds the loop?"
       },
       "4": {
-        "intro": "Before evaluating a mixed-type expression, determine the promoted operand types. A negative signed value can become a large unsigned value before comparison.",
-        "explanation": "For operands of type int and unsigned int, the usual arithmetic conversions convert the int operand to unsigned int. Thus the mathematical comparison −1 < 1 differs from its mixed-type C counterpart. The program makes that conversion explicit so strict compiler warnings remain enabled. For index validation, first reject negatives, then compare in an unsigned type that can represent both nonnegative operands. Small integer types are promoted too: uint8_t operands commonly add as int, so a later narrowing cast is a separate operation.",
-        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\n\nint main(void) {\n    int negative=-1;unsigned limit=1;\n    unsigned converted=(unsigned)negative;\n    bool mathematical_less=negative<0||(uintmax_t)negative<(uintmax_t)limit;\n    size_t count=3;bool valid_index=negative>=0&&(uintmax_t)negative<(uintmax_t)count;\n    uint8_t a=250,b=10;int promoted=a+b;\n    printf(\"converted_less=%d mathematical_less=%d valid_index=%d\\n\",converted<limit,mathematical_less,valid_index);\n    printf(\"promoted_sum=%d narrowed_sum=%u\\n\",promoted,(unsigned)(uint8_t)promoted);\n    return 0;\n}\n",
+        "intro": "Identify integer promotions and usual arithmetic conversions before comparing values.",
+        "explanation": "For int and unsigned int of the same rank the int converts to unsigned; -1 becomes UINT_MAX, so the comparison against unsigned1 is false. The explicit cast here illustrates that conversion without a warning. To compare mathematical values, handle negative first, otherwise convert nonnegative operands to uintmax_t. Index validation rejects negative and checks the bound. uint8_t values 0–255 fit int on conforming C17 targets where uint8_t exists, so the two operands promote to int before addition; conversion back to uint8_t narrows separately. Other mixed-rank combinations depend on representable ranges.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\nbool mathematical_less(int signed_value,unsigned limit){\n  return signed_value<0||(uintmax_t)signed_value<(uintmax_t)limit;\n}\nbool valid_index(int signed_value,size_t count){\n  return signed_value>=0&&(uintmax_t)signed_value<(uintmax_t)count;\n}\nint main(void) {\n  int signed_value=-1;\n  unsigned limit=1;\n  unsigned converted=(unsigned)signed_value;\n  size_t count=3;\n  uint8_t a=250,b=10;\n  int promoted=a+b;\n  printf(\"converted_less=%d mathematical_less=%d valid_index=%d\\n\",\n         converted<limit,mathematical_less(signed_value,limit),valid_index(signed_value,count));\n  printf(\"promoted_sum=%d narrowed_sum=%u\\n\",promoted,(unsigned)(uint8_t)promoted);\n  return 0;\n}\n",
         "expected": "converted_less=0 mathematical_less=1 valid_index=0\npromoted_sum=260 narrowed_sum=4",
-        "walkthrough": "Converting −1 to unsigned produces UINT_MAX, which is not less than one. The guarded mathematical comparison correctly says a negative integer is smaller than an unsigned nonnegative value, while the index check rejects it. The two uint8_t operands promote to int and sum to 260; casting that result to uint8_t then reduces it modulo 256 to four.",
+        "walkthrough": "signed_value=-1 converts to UINT_MAX, but the mathematical less helper returns true and index helper rejects it. Separately uint8_t 250 and 10 promote to int, sum260, then narrow modulo256 to4.",
         "pitfall": "Casting a negative index to size_t does not validate it. Also, signed/unsigned rules depend on rank and representability; a wider signed type can sometimes represent every value of the unsigned operand.",
         "question": "On the course’s targets, what is the type of the addition result for two uint8_t operands?",
         "choices": [
@@ -214,16 +249,18 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "An int can represent every uint8_t value on the supported targets, so both operands promote to int before addition.",
-        "tryit": "In main.c, change negative from -1 to 1 and b from 10 to 5. Run code and compare converted_less=, mathematical_less=, valid_index=, promoted_sum=, and narrowed_sum=. Why do 255 and 260 differ when narrowed to uint8_t?",
+        "tryit": "Change signed_value=-1 to signed_value=1. Predict converted_less=0 mathematical_less=0 valid_index=1. Restore. Change b=10 to b=5 in a separate run; expect promoted_sum=255 narrowed_sum=255. Explain the separate conversion steps.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "extension": "Use make check-numeric for independent negative, endpoint, index==count and unsigned bound cases. The signed-to-unsigned cast is defined, but can produce the wrong mathematical comparison if not guarded.",
+        "prediction": "What type holds the sum of the two uint8_t operands before narrowing?"
       },
       "5": {
         "intro": "A cast asks for a conversion; it does not promise that the converted value retains the original meaning. Validate a destination’s range before narrowing.",
-        "explanation": "Converting an integer to an unsigned type reduces it modulo that type’s range. In the course’s C17 baseline, an out-of-range conversion to a signed integer type instead has an implementation-defined result or can raise an implementation-defined signal. C23 changes integer conversion rules, but wrapping still may violate the application’s intent. Signed arithmetic overflow remains undefined: conversion rules do not make overflowing signed arithmetic valid. This helper accepts only values in SCHAR_MIN..SCHAR_MAX, assigns after validation, and leaves the output unchanged on rejection. Exact-width uint8_t is an explicit supported-target requirement.",
-        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\nbool to_signed_char(int value,signed char *out){\n    if(value<SCHAR_MIN||value>SCHAR_MAX)return false;\n    *out=(signed char)value;return true;\n}\n\nint main(void) {\n    _Static_assert(CHAR_BIT==8,\"This fixture requires eight-bit bytes\");\n    signed char out=7;bool accepted=to_signed_char(130,&out);\n    printf(\"unsigned_narrow=%u signed_rejected=%d output=%d\\n\",(unsigned)(uint8_t)260,!accepted,(int)out);\n    bool low=to_signed_char(SCHAR_MIN,&out),high=to_signed_char(SCHAR_MAX,&out);\n    printf(\"endpoints_accepted=%d\\n\",low&&high);\n    return 0;\n}\n",
-        "expected": "unsigned_narrow=4 signed_rejected=1 output=7\nendpoints_accepted=1",
-        "walkthrough": "The unsigned conversion is defined and yields four. The signed conversion of 130 is never attempted on these eight-bit-byte targets: the guard rejects it and retains seven. Both representable signed endpoints are accepted. The example does not assume a particular implementation-defined out-of-range signed result.",
+        "explanation": "An ordinary integer conversion to an unsigned type gives the value modulo destination maximum plus one. C17 signed conversion of an unrepresentable integer has an implementation-defined outcome or signal; C23 specifies a congruent destination-width value for ordinary integer narrowing, not permission for signed arithmetic overflow. to_signed_char checks representability before assigning to a live output object. This fixture explicitly requires eight-bit bytes and signed char range -128..127; its adjacent int values are representable. Floating-to-integer conversion has different rules and needs finite/truncated representability checks.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n\nbool to_signed_char(int value,signed char *out){\n  if(value<SCHAR_MIN||value>SCHAR_MAX)return false;\n  *out=(signed char)value;return true;\n}\nint main(void) {\n  _Static_assert(CHAR_BIT==8&&SCHAR_MIN==-128&&SCHAR_MAX==127,\"eight-bit signed char fixture\");\n  signed char out=7;\n  bool accepted=to_signed_char(130,&out);\n  printf(\"unsigned_narrow=%u signed_rejected=%d output=%d\\n\",(unsigned)(uint8_t)260,!accepted,(int)out);\n  out=7;bool low=to_signed_char(SCHAR_MIN,&out);int low_value=out;\n  out=7;bool high=to_signed_char(SCHAR_MAX,&out);\n  printf(\"low_accepted=%d low=%d high_accepted=%d high=%d\\n\",low,low_value,high,(int)out);\n  out=7;bool below=to_signed_char(SCHAR_MIN-1,&out);bool below_kept=out==7;\n  out=7;bool above=to_signed_char(SCHAR_MAX+1,&out);\n  printf(\"below_rejected=%d below_preserved=%d above_rejected=%d above_preserved=%d negative_unsigned=%u\\n\",\n         !below,below_kept,!above,out==7,(unsigned)(uint8_t)-1);\n  return 0;\n}\n",
+        "expected": "unsigned_narrow=4 signed_rejected=1 output=7\nlow_accepted=1 low=-128 high_accepted=1 high=127\nbelow_rejected=1 below_preserved=1 above_rejected=1 above_preserved=1 negative_unsigned=255",
+        "walkthrough": "260 narrows to uint8_t 4; 130 rejects before signed conversion, preserving 7. Separate sentinel calls verify both resulting endpoint values and preservation immediately outside the range. Negative -1 converted to uint8_t gives255.",
         "pitfall": "Checking whether a value fits after casting it checks the already changed value. Unsigned-to-signed, integer-to-floating, and floating-to-integer conversions also have distinct rules; the integer narrowing rule is not a universal conversion policy.",
         "question": "When should a range check for a narrowing conversion run?",
         "choices": [
@@ -232,16 +269,18 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "The original information may be lost or the conversion may already have triggered an invalid or implementation-defined result.",
-        "tryit": "In main.c, change the first to_signed_char argument from 130 to SCHAR_MAX. Run code. Compare signed_rejected= and output= with the earlier rejected request. Which accepted boundary can safely overwrite the original 7?",
+        "tryit": "Change the first to_signed_char(130,&out) input to SCHAR_MAX. Predict signed_rejected=0 output=127; all independent endpoint and adjacent rejection fields stay unchanged. Run.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "extension": "Use a fresh sentinel for each case; make check-numeric compares the actual helper’s outputs with independent signed-char range expectations. Do not infer application correctness from a representational conversion.",
+        "prediction": "What output value remains when a checked signed narrowing rejects?"
       },
       "6": {
         "intro": "Reject an unrepresentable signed result before evaluating the operation. Checking for wrap after signed overflow is too late.",
-        "explanation": "The helpers compare operands against safe rearrangements of INT_MIN and INT_MAX. Addition and subtraction split by the second operand’s sign. Multiplication splits by both signs and avoids dividing by zero through short-circuit conditions. Every guard calculation is itself representable, including the most-negative operand. Callers supply a valid int output object; rejection leaves it unchanged. These are portable C17 checks, not reliance on a compiler’s observed wrap behavior or a cast to a merely assumed wider type.",
-        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\nbool checked_add(int a,int b,int *out){\n    if((b>0&&a>INT_MAX-b)||(b<0&&a<INT_MIN-b))return false;\n    *out=a+b;return true;\n}\nbool checked_subtract(int a,int b,int *out){\n    if((b>0&&a<INT_MIN+b)||(b<0&&a>INT_MAX+b))return false;\n    *out=a-b;return true;\n}\nbool checked_multiply(int a,int b,int *out){\n    if(a>0){if((b>0&&a>INT_MAX/b)||(b<0&&b<INT_MIN/a))return false;}\n    else if(a<0){if((b>0&&a<INT_MIN/b)||(b<0&&a<INT_MAX/b))return false;}\n    *out=a*b;return true;\n}\n\nint main(void) {\n    int value=77;bool added=checked_add(INT_MAX,1,&value);\n    printf(\"add_rejected=%d preserved=%d\\n\",!added,value==77);\n    bool subtracted=checked_subtract(INT_MIN,1,&value);\n    printf(\"subtract_rejected=%d preserved=%d\\n\",!subtracted,value==77);\n    bool multiplied=checked_multiply(-7,6,&value);\n    printf(\"multiply_accepted=%d result=%d\\n\",multiplied,value);\n    return 0;\n}\n",
+        "explanation": "Check signed addition before evaluation: b>0 rejects a>INT_MAX-b; b<0 rejects a<INT_MIN-b. Subtraction uses a<INT_MIN+b for b>0 and a>INT_MAX+b for b<0. Each branch’s bound arithmetic is itself representable. For nonzero multiplication the sign branches compare against a safe division bound before multiplying; zero is representable. Each helper writes only on success through a valid writable int. None needs a wider signed type. These are C17 guards, not post-overflow checks.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\nbool checked_add(int a,int b,int *out){\n    if((b>0&&a>INT_MAX-b)||(b<0&&a<INT_MIN-b))return false;\n    *out=a+b;return true;\n}\nbool checked_subtract(int a,int b,int *out){\n    if((b>0&&a<INT_MIN+b)||(b<0&&a>INT_MAX+b))return false;\n    *out=a-b;return true;\n}\nbool checked_multiply(int a,int b,int *out){\n    if(a>0){if((b>0&&a>INT_MAX/b)||(b<0&&b<INT_MIN/a))return false;}\n    else if(a<0){if((b>0&&a<INT_MIN/b)||(b<0&&a<INT_MAX/b))return false;}\n    *out=a*b;return true;\n}\n\nint main(void) {\n    int value=77;bool added=checked_add(INT_MAX,1,&value);\n    printf(\"add_rejected=%d preserved=%d\\n\",!added,value==77);\n    value=77;\n    bool subtracted=checked_subtract(INT_MIN,1,&value);\n    printf(\"subtract_rejected=%d preserved=%d\\n\",!subtracted,value==77);\n    value=77;\n    bool multiplied=checked_multiply(-7,6,&value);\n    printf(\"multiply_accepted=%d result=%d\\n\",multiplied,value);\n    return 0;\n}\n",
         "expected": "add_rejected=1 preserved=1\nsubtract_rejected=1 preserved=1\nmultiply_accepted=1 result=-42",
-        "walkthrough": "INT_MAX+1 and INT_MIN−1 are rejected without evaluation, retaining the sentinel 77. The valid product −42 is then stored. The sign branches also handle multiplication by zero without dividing by zero. Boundary tests must cover all operand-sign combinations, not only two positive operands.",
+        "walkthrough": "INT_MAX+1 and INT_MIN-1 are rejected before the operation, with independently reset sentinel77 retained. The negative-by-positive product -7×6 passes its lower bound and writes -42. The fixture is not exhaustive; the native arbitrary-precision oracle checks more cases.",
         "pitfall": "A test such as a+b<a may itself already execute undefined signed overflow. A larger integer type is useful only when its range is actually sufficient for the operands and intermediate result.",
         "question": "Can a signed-overflow check safely evaluate a+b first and inspect the result?",
         "choices": [
@@ -250,16 +289,43 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "Undefined behavior has already occurred once the unrepresentable signed operation is evaluated.",
-        "tryit": "In main.c, change the multiply arguments from -7 and 6 to INT_MAX and 2. Run code and compare multiply_accepted= and result=. Why does the output retain 77 after a rejected multiplication?",
+        "tryit": "Change only checked_multiply(-7,6,&value) to checked_multiply(INT_MAX,2,&value). Predict multiply_accepted=0 result=77. Restore and try zero, INT_MIN×1, INT_MAX×1 and opposite signs in separate runs. Keep the sentinel for rejection.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "extension": "Run make check-numeric in Browser Linux. Its independent Python integer oracle checks the actual lesson helpers and graded reference without evaluating overflowing expectations in C.",
+        "prediction": "Which sign branch guards multiplication of INT_MAX and 2?",
+        "exampleTable": {
+          "caption": "Nonzero multiplication guards matching the helper",
+          "headings": [
+            "a sign / b sign",
+            "Reject before multiply"
+          ],
+          "rows": [
+            [
+              "positive / positive",
+              "a > INT_MAX / b"
+            ],
+            [
+              "positive / negative",
+              "b < INT_MIN / a"
+            ],
+            [
+              "negative / positive",
+              "a < INT_MIN / b"
+            ],
+            [
+              "negative / negative",
+              "a < INT_MAX / b"
+            ]
+          ]
+        }
       },
       "7": {
-        "intro": "Zero is not the only dangerous divisor. On two’s-complement targets, INT_MIN / -1 and -INT_MIN also require an unrepresentable positive result.",
-        "explanation": "C17 integer division truncates toward zero, and a nonzero remainder has the dividend’s sign. Division or remainder by zero is invalid. If the quotient is not representable, both / and % have undefined behavior, even when the mathematical remainder would be zero. Negating INT_MIN is invalid when its positive counterpart exceeds INT_MAX. The guards use value < -INT_MAX, which is itself safe and respects C17 implementations with a symmetric signed range; the supplied native and Wasm targets have an asymmetric two’s-complement range. The division helper borrows two distinct live int output objects and writes neither on rejection.",
-        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\nbool checked_negate(int value,int *out){\n    if(value < -INT_MAX)return false;\n    *out=-value;return true;\n}\nbool checked_divrem(int a,int b,int *quotient,int *remainder){\n    if(b==0||(b==-1&&a < -INT_MAX))return false;\n    int q=a/b,r=a%b;\n    *quotient=q;*remainder=r;return true;\n}\n\nint main(void) {\n    int quotient=77,remainder=88,negated=99;\n    bool zero=checked_divrem(7,0,&quotient,&remainder);\n    bool edge=checked_divrem(INT_MIN,-1,&quotient,&remainder);\n    bool negation=checked_negate(INT_MIN,&negated);\n    printf(\"zero_rejected=%d min_div_rejected=%d min_negate_rejected=%d\\n\",!zero,!edge,!negation);\n    if(!checked_divrem(-7,3,&quotient,&remainder))return 1;\n    printf(\"quotient=%d remainder=%d\\n\",quotient,remainder);\n    return 0;\n}\n",
-        "expected": "zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nquotient=-2 remainder=-1",
-        "walkthrough": "All three hazardous cases are rejected on the supported two’s-complement targets. The valid division produces quotient −2 and remainder −1: −7 = (−2)·3 + (−1). No demonstration deliberately performs an undefined negation, division, or remainder.",
+        "intro": "Division and remainder require nonzero divisor and a representable quotient. On course two’s-complement int targets INT_MIN/-1 and negation of INT_MIN are unrepresentable.",
+        "explanation": "C17 division truncates toward zero. For representable quotient, a=(a/b)×b+a%b mathematically; a nonzero remainder has the dividend’s sign. Division and remainder both lack defined behavior on zero divisor or unrepresentable quotient. value < -INT_MAX detects the extra negative value without evaluating invalid negation; on a symmetric C17 range it is false for INT_MIN. checked_divrem requires two distinct writable int outputs and writes neither on rejection. Check all statuses before use.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n\nbool checked_negate(int value,int *out){\n    if(value < -INT_MAX)return false;\n    *out=-value;return true;\n}\nbool checked_divrem(int a,int b,int *quotient,int *remainder){\n    if(b==0||(b==-1&&a < -INT_MAX))return false;\n    int q=a/b,r=a%b;\n    *quotient=q;*remainder=r;return true;\n}\n\nint main(void) {\n    int quotient=77,remainder=88,negated=99;\n    bool zero=checked_divrem(7,0,&quotient,&remainder);\n    bool zero_kept=quotient==77&&remainder==88;\n    quotient=77;remainder=88;\n    bool edge=checked_divrem(INT_MIN,-1,&quotient,&remainder);\n    bool edge_kept=quotient==77&&remainder==88;\n    bool negation=checked_negate(INT_MIN,&negated);\n    printf(\"zero_rejected=%d min_div_rejected=%d min_negate_rejected=%d\\n\",!zero,!edge,!negation);\n    printf(\"zero_preserved=%d min_div_preserved=%d min_negate_preserved=%d\\n\",zero_kept,edge_kept,negated==99);\n    if(!checked_divrem(-7,3,&quotient,&remainder))return 1;\n    printf(\"quotient=%d remainder=%d\\n\",quotient,remainder);\n    return 0;\n}\n",
+        "expected": "zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nzero_preserved=1 min_div_preserved=1 min_negate_preserved=1\nquotient=-2 remainder=-1",
+        "walkthrough": "On the stated target, all three exceptional calls reject and their reset sentinels remain 77,88,99. The separate successful -7/3 call writes quotient -2, remainder -1; (-2)×3+(-1)=-7.",
         "pitfall": "Replacing division with remainder does not make the INT_MIN/-1 case safe. Also, abs(INT_MIN) has the same representability problem when the positive result cannot fit in int.",
         "question": "On these targets, is INT_MIN % -1 valid just because the mathematical remainder is zero?",
         "choices": [
@@ -268,16 +334,18 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "C defines both operations in terms of a representable quotient; the exceptional pair invalidates both.",
-        "tryit": "In main.c, change checked_divrem(-7,3,&quotient,&remainder) to checked_divrem(7,-3,&quotient,&remainder). Run code and compare quotient= and remainder=. Check that divisor × quotient + remainder gives the input for each sign combination.",
+        "tryit": "Change only checked_divrem(-7,3,...) to checked_divrem(7,-3,...). Predict quotient=-2 remainder=1. Restore between runs and also test -7/-3 and 7/3. Keep the rejection sentinel checks and explain the bounded mathematical identity.",
         "input": "",
-        "runtime": "browser"
+        "runtime": "browser",
+        "extension": "make check-numeric exercises the actual helper for all sign combinations, INT_MIN/1, -INT_MAX negation and output preservation using independent arbitrary-precision arithmetic.",
+        "prediction": "Which sign does a nonzero remainder take?"
       },
       "8": {
         "intro": "Floating-point arithmetic approximates many real-number operations. A type with more precision still cannot represent every decimal fraction exactly.",
-        "explanation": "This native experiment explicitly requires binary64 double and round-to-nearest. It adds stored approximations of 0.1 and 0.2, prints enough digits to reveal their result, and compares with a combined absolute/relative tolerance. Absolute tolerance matters near zero; relative tolerance scales with magnitude. The small nearly_equal helper rejects nonfinite values and restricts its domain so its own subtraction and multiplication cannot overflow. A tolerance is an application error budget, not a universal replacement for equality or a sorting comparator. The repository command links the native math library with -lm; headers alone do not provide that linker step on Linux.",
-        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n#include <float.h>\n#include <fenv.h>\n_Static_assert(FLT_RADIX==2&&DBL_MANT_DIG==53&&DBL_MAX_EXP==1024,\n               \"This native demonstration requires binary64 double\");\n\nbool nearly_equal(double a,double b,double absolute,double relative){\n    if(!isfinite(a)||!isfinite(b)||!isfinite(absolute)||!isfinite(relative)||\n       absolute<0.0||relative<0.0)return false;\n    /* Domain for this teaching helper: finite |a|,|b|,relative <= 1. */\n    if(fabs(a)>1.0||fabs(b)>1.0||relative>1.0)return false;\n    double scale=fmax(fabs(a),fabs(b));\n    return fabs(a-b)<=fmax(absolute,relative*scale);\n}\n\nint main(void) {\n    int previous=fegetround();if(previous<0||fesetround(FE_TONEAREST)!=0)return 1;\n    volatile double a=0.1,b=0.2,big=0x1p53,one=1.0;\n    double sum=a+b;double lost=(big+one)-big;\n    printf(\"sum=%.17g exact=%d close=%d\\n\",sum,sum==0.3,nearly_equal(sum,0.3,1e-15,1e-12));\n    printf(\"small_increment_lost=%d\\n\",lost==0.0);\n    if(fesetround(previous)!=0)return 1;\n    return 0;\n}\n",
-        "expected": "sum=0.30000000000000004 exact=0 close=1\nsmall_increment_lost=1",
-        "walkthrough": "The stored sum differs from the stored 0.3 value but falls inside the stated tolerance. At 2^53, adding one rounds back to the same binary64 value under round-to-nearest, so subtracting the large value returns zero. Printing more decimal places exposes approximation; it does not restore lost information.",
+        "explanation": "Finite binary64 double represents only some real numbers. This fixture checks the format characteristics, sets nearest rounding and verifies at runtime that the midpoint 2^53+1 rounds to 2^53 and 2^53+2 is the next increment. Relevant additions are stored through volatile double objects before comparison/subtraction, even on targets with excess expression precision; no fast-math. It restores the previous rounding mode. nearly_equal uses max(absolute tolerance, relative tolerance×max(|a|,|b|)); finite input, nonnegative tolerance and deliberately bounded |a|, |b| and relative domain keep arithmetic in range. Choose tolerances by application error budget; near equality is not a consistent ordering.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n#include <float.h>\n#include <fenv.h>\n_Static_assert(FLT_RADIX==2&&DBL_MANT_DIG==53&&DBL_MAX_EXP==1024,\n               \"This native demonstration requires binary64 double\");\n\nbool nearly_equal(double a,double b,double absolute,double relative){\n    if(!isfinite(a)||!isfinite(b)||!isfinite(absolute)||!isfinite(relative)||\n       absolute<0.0||relative<0.0)return false;\n    /* Domain for this teaching helper: finite |a|,|b|,relative <= 1. */\n    if(fabs(a)>1.0||fabs(b)>1.0||relative>1.0)return false;\n    double scale=fmax(fabs(a),fabs(b));\n    return fabs(a-b)<=fmax(absolute,relative*scale);\n}\n\nint main(void) {\n    int previous=fegetround();if(previous<0||fesetround(FE_TONEAREST)!=0)return 1;\n    volatile double a=0.1,b=0.2,big=0x1p53,one=1.0;\n    volatile double midpoint=big+1.0, next=big+2.0;\n    if(fegetround()!=FE_TONEAREST||midpoint!=big||next-big!=2.0){fesetround(previous);return 1;}\n    volatile double sum=a+b;\n    volatile double rounded_big=big+one;\n    volatile double lost=rounded_big-big;\n    double spacing=nextafter(big,INFINITY)-big;\n    printf(\"sum=%.17g exact=%d close=%d\\n\",sum,sum==0.3,nearly_equal(sum,0.3,1e-15,1e-12));\n    printf(\"rounded_big=%.0f small_increment_lost=%d lost=%.0f spacing=%.0f\\n\",rounded_big,lost==0.0,lost,spacing);\n    if(fesetround(previous)!=0)return 1;\n    return 0;\n}\n",
+        "expected": "sum=0.30000000000000004 exact=0 close=1\nrounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2",
+        "walkthrough": "Stored 0.1+0.2 differs exactly from 0.3 but falls within tolerance. Near 2^53, nextafter spacing is two. A stored nearest-even midpoint addition of one returns the original value, so subtracting it gives zero; adding two reaches the next representable value. Printing more digits reveals stored approximations, not recovered lost information.",
         "pitfall": "Near-equality is generally not transitive and must not define qsort ordering. The safe domain of this helper is deliberately narrower than all finite doubles; a general-purpose comparison must handle overflow in its own calculations.",
         "question": "Should one fixed epsilon be used for every magnitude and application?",
         "choices": [
@@ -286,19 +354,42 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "DBL_EPSILON describes spacing near one, not every accumulated error or acceptable application difference.",
-        "tryit": "In native/examples/c-guarantees-8/main.c, change one from 1.0 to 2.0 and repeat the terminal run. Compare small_increment_lost= with the first run while checking sum=, exact=, and close=. What does the observed spacing near 2^53 allow on this target?",
+        "tryit": "In native/examples/c-guarantees-8/main.c change one=1.0 to one=2.0 and choose Run edited source in Linux. Predict rounded_big=9007199254740994 small_increment_lost=0 lost=2 spacing=2 under the verified contract; compare the actual output.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-lm"
-        ]
+        ],
+        "extension": "Use make check-numeric for independent near-zero and relative tolerance cases, nontransitivity and invalid finite-domain inputs. The native example links -lm; neither format checks nor setting nearest alone prove every IEEE behavior.",
+        "prediction": "Why can adding one near 2^53 be lost before the subtraction?",
+        "exampleTable": {
+          "caption": "Actual representable points near 2^53",
+          "headings": [
+            "Exact mathematical point",
+            "Stored under nearest-even"
+          ],
+          "rows": [
+            [
+              "2^53",
+              "9007199254740992"
+            ],
+            [
+              "2^53+1 (midpoint)",
+              "9007199254740992"
+            ],
+            [
+              "2^53+2",
+              "9007199254740994"
+            ]
+          ]
+        }
       },
       "9": {
         "intro": "A floating-point result can be finite, infinite, or NaN on the supported IEEE-style targets. Test the category you require rather than relying on ordinary comparisons.",
-        "explanation": "The example obtains special values from the standard NAN and INFINITY macros, not from invalid integer arithmetic or an assumed floating divide-by-zero extension. A quiet NaN is unordered: comparisons such as x==x are false, so x==NAN is not a NaN test. Use isnan, isinf, and isfinite. strtod accepts spellings such as nan and inf; a database field that requires finite numbers must reject them explicitly. This strict parser also rejects ERANGE, no conversion, and trailing input before assigning its output.",
+        "explanation": "On the stated targets NAN and INFINITY supply special values without invalid arithmetic. Quiet NaN is unordered; equality with itself and ordered comparisons are false. Use isnan, isinf, isfinite. strtod can accept NaN/infinity spellings, optional signs, leading whitespace and hexadecimal floating literals under the current locale (C locale at startup unless changed). parse_finite rejects no conversion, any remaining suffix including trailing whitespace, ERANGE (overflow or range/underflow errors), and nonfinite value before writing. This is a finite-only conversion policy, not strict decimal protocol grammar. Classification requires appropriate compiler options, not fast-math assumptions.",
         "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n#include <float.h>\n#include <fenv.h>\n_Static_assert(FLT_RADIX==2&&DBL_MANT_DIG==53&&DBL_MAX_EXP==1024,\n               \"This native demonstration requires binary64 double\");\n#include <stdlib.h>\n#include <errno.h>\n#if !defined(NAN)||!defined(INFINITY)\n#error \"This example requires NaN and infinity support\"\n#endif\n\nbool parse_finite(const char *text,double *out){\n    char *end;errno=0;double value=strtod(text,&end);\n    if(end==text||*end!='\\0'||errno==ERANGE||!isfinite(value))return false;\n    *out=value;return true;\n}\n\nint main(void) {\n    double quiet=NAN,infinite=INFINITY,value=7.0;\n    printf(\"nan_self_equal=%d nan_classified=%d infinity_classified=%d\\n\",quiet==quiet,isnan(quiet)!=0,isinf(infinite)!=0);\n    bool bad=parse_finite(\"nan\",&value);printf(\"nan_rejected=%d preserved=%d\\n\",!bad,value==7.0);\n    bool good=parse_finite(\"-1.25\",&value);printf(\"finite_accepted=%d value=%.2f\\n\",good,value);\n    return 0;\n}\n",
         "expected": "nan_self_equal=0 nan_classified=1 infinity_classified=1\nnan_rejected=1 preserved=1\nfinite_accepted=1 value=-1.25",
-        "walkthrough": "The classification macros return nonzero for the matching category. Rejecting nan retains the earlier value seven; the valid finite literal then replaces it with −1.25. Parse success is not the same as meeting a finite-only schema or fitting a later integer conversion.",
+        "walkthrough": "NaN fails self equality and is classified; infinity is classified. The text nan is rejected, preserving 7.0. The finite -1.25 conversion succeeds. Successful parsing alone does not imply a finite-only contract or later integer range.",
         "pitfall": "A check such as value < minimum || value > maximum can miss NaN because both ordered comparisons are false. Do not compile these classification examples with -ffast-math, whose assumptions can invalidate NaN/infinity reasoning.",
         "question": "Which check establishes a finite value for a finite-only field?",
         "choices": [
@@ -307,19 +398,21 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "Self-equality excludes quiet NaN but still permits infinities; isfinite excludes both categories.",
-        "tryit": "In native/examples/c-guarantees-9/main.c, change the first parse_finite argument from \"nan\" to \"inf\" and rename nan_rejected= to inf_rejected=. Repeat the terminal run. Which fields show that the parser kept 7.0 after rejection and accepted the later finite value?",
+        "tryit": "In native/examples/c-guarantees-9/main.c change only parse_finite(\"nan\",&value) to parse_finite(\"inf\",&value), rename nan_rejected= to inf_rejected= and run. Predict rejection and preserved=1. Restore between runs; test empty text, suffix, large exponent, leading/trailing whitespace and a hexadecimal finite value with a fresh sentinel.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-lm"
-        ]
+        ],
+        "extension": "make check-numeric checks the actual helper’s classification, range, whitespace and hexadecimal policy independently. A decimal-only protocol needs additional grammar validation before strtod.",
+        "prediction": "Does strtod accepting a spelling require the finite-only helper to accept it?"
       },
       "10": {
-        "intro": "Floating-point underflow is a loss of tiny-magnitude range or precision, not unsigned integer wraparound. Gradual subnormals can extend the range below the smallest normal value.",
-        "explanation": "DBL_MIN is the smallest positive normal double, not the most negative value and not the smallest positive subnormal. On the explicitly required binary64 target with gradual underflow, nextafter(0,1) produces the smallest positive representable value. This experiment uses specified math-library functions to scale values, establishes round-to-nearest, and classifies results. A sufficiently small result rounds to zero; subnormals are finite but have less relative precision. errno and floating exceptions have math_errhandling-dependent contracts, so classification and application policy must not assume every implementation reports them identically.",
-        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n#include <float.h>\n#include <fenv.h>\n_Static_assert(FLT_RADIX==2&&DBL_MANT_DIG==53&&DBL_MAX_EXP==1024,\n               \"This native demonstration requires binary64 double\");\n#include <errno.h>\n\n\nint main(void) {\n    _Static_assert(DBL_HAS_SUBNORM==1,\"This fixture requires gradual subnormals\");\n    int previous=fegetround();if(previous<0||fesetround(FE_TONEAREST)!=0)return 1;\n    double below_normal=scalbn(DBL_MIN,-1);\n    double smallest=nextafter(0.0,1.0);errno=0;\n    volatile double source=smallest;double lost=scalbn(source,-1);\n    printf(\"below_min_is_subnormal=%d smallest_positive=%d\\n\",fpclassify(below_normal)==FP_SUBNORMAL,smallest>0.0);\n    printf(\"scaled_to_zero=%d finite_subnormal=%d\\n\",lost==0.0,isfinite(below_normal)!=0);\n    if(fesetround(previous)!=0)return 1;\n    return 0;\n}\n",
-        "expected": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1",
-        "walkthrough": "Half of DBL_MIN remains a finite subnormal on these targets. Halving the smallest subnormal through scalbn rounds to zero under the chosen rounding mode. The value does not wrap to a large positive number. This example intentionally checks portable classification interfaces under a stated floating-format contract instead of asserting one exact errno or exception-flag result.",
+        "intro": "Subnormals extend the positive representable range below the smallest normal; very small results may round with reduced precision or to zero.",
+        "explanation": "DBL_MIN is the smallest positive normal double, not the most negative finite value. This target needs binary64 format, gradual subnormals in actual execution and nearest-even rounding. Static format support alone does not prove runtime mode: the fixture stores and classifies below-normal and smallest positive values and verifies the half-smallest midpoint rounds to zero. It restores the previous rounding mode. A finite subnormal can be exact; formal underflow/error reporting depends on operation, inexactness and math-library policy. This example checks categories, not universal errno or exception flags.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n#include <float.h>\n#include <fenv.h>\n_Static_assert(FLT_RADIX==2&&DBL_MANT_DIG==53&&DBL_MAX_EXP==1024,\n               \"This native demonstration requires binary64 double\");\n\n\n\nint main(void) {\n    _Static_assert(DBL_HAS_SUBNORM==1,\"This fixture requires gradual subnormals\");\n    int previous=fegetround();if(previous<0||fesetround(FE_TONEAREST)!=0)return 1;\n    volatile double below_normal=scalbn(DBL_MIN,-1);\n    volatile double smallest=nextafter(0.0,1.0);\n    volatile double source=smallest;\n    volatile double half=scalbn(source,-1);\n    if(fegetround()!=FE_TONEAREST||fpclassify(below_normal)!=FP_SUBNORMAL||\n       fpclassify(smallest)!=FP_SUBNORMAL||half!=0.0){fesetround(previous);return 1;}\n    volatile double lost=scalbn(source,-1);\n    printf(\"below_min_is_subnormal=%d smallest_positive=%d\\n\",fpclassify(below_normal)==FP_SUBNORMAL,smallest>0.0);\n    printf(\"scaled_to_zero=%d finite_subnormal=%d lost_is_subnormal=%d\\n\",lost==0.0,isfinite(below_normal)!=0,fpclassify(lost)==FP_SUBNORMAL);\n    if(fesetround(previous)!=0)return 1;\n    return 0;\n}\n",
+        "expected": "below_min_is_subnormal=1 smallest_positive=1\nscaled_to_zero=1 finite_subnormal=1 lost_is_subnormal=0",
+        "walkthrough": "scalbn(DBL_MIN,-1) is positive subnormal; nextafter(0,1) supplies the smallest positive value. Halving it under the checked contract produces zero, not a subnormal. Classification fields are actual runtime evidence on this target.",
         "pitfall": "A finite check alone does not detect every underflow because a tiny result may be a finite subnormal or zero. Decide whether tiny values are acceptable; rejecting every ERANGE in a parser is one strict policy, not the only valid numerical policy.",
         "question": "What does DBL_MIN describe?",
         "choices": [
@@ -328,27 +421,30 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "Use -DBL_MAX for the negative finite endpoint; subnormal values may exist between zero and DBL_MIN.",
-        "tryit": "In native/examples/c-guarantees-10/main.c, change double lost=scalbn(source,-1); to double lost=scalbn(source,0);. Repeat the terminal run. Compare scaled_to_zero= and finite_subnormal=. Which classifications depend on applying another halving?",
+        "tryit": "In native/examples/c-guarantees-10/main.c change only lost=scalbn(source,-1) to lost=scalbn(source,0) and Run edited source in Linux. Predict scaled_to_zero=0 finite_subnormal=1 lost_is_subnormal=1. The separate midpoint check remains unchanged.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-lm"
-        ]
+        ],
+        "extension": "Restore. Print DBL_MIN and smallest with %a to inspect actual binary scaling representation; formatting may differ across libraries. A zero is not automatically evidence of underflow. Record the host/guest rounding and classification assumptions.",
+        "prediction": "Which runtime category does scaling the smallest subnormal by 2^0 preserve?"
       }
     },
     "practicePlan": {
-      "goal": "Audit numeric assumptions and implement a checked arithmetic interface with boundary and rejection tests.",
+      "goal": "Test checked integer interfaces and document actual floating-point target behavior.",
       "tasks": [
-        "Implement the checked-arithmetic exercise and preserve the output object after rejection.",
-        "Test endpoints, all operand signs, zero divisors, the exceptional quotient, and narrowing limits.",
-        "Run the floating-point probes in Browser Linux and document target, rounding mode, finite-value policy, and tolerance assumptions."
+        "Choose Open Browser Linux below and run make check-numeric (read the independent fixture expectations with cat tools/check_numeric.py). It compares the graded arithmetic reference and the actual lesson helpers against independent Python integer expectations, including all operand signs, endpoints, narrowing, invalid division/remainder and output sentinels.",
+        "Complete the linked checked arithmetic exercise using the guards and test all provided cases; independent oracle evidence is separate from graded output.",
+        "Run the native c-guarantees-8, -9 and -10 examples in Browser Linux, including the documented edits. Record exact target/flags, verified stored midpoint, runtime classifications, finite parser policy and tolerance domain. Do not execute undefined operations or claim all IEEE behavior."
       ],
       "checks": [
-        "Compare integer results against an independent arbitrary-precision oracle before accepting a boundary result.",
-        "Verify that rejected operations never evaluate invalid arithmetic and do not change caller output.",
-        "Check finite values, NaN/infinity rejection, and subnormal/zero classification under the stated floating target contract."
+        "Reject before arithmetic or unrepresentable conversion, preserve the caller output on failure.",
+        "Compare independent arbitrary-precision integer results and actual native floating categories under the stated contract."
       ],
-      "example": "c-guarantees-10"
+      "example": "c-guarantees-10",
+      "command": "make check-numeric",
+      "workspace": "native/chapters/c-guarantees"
     },
     "practice": "arithmetic"
   },
