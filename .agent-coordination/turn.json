@@ -1,16 +1,15 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-29T21:27:27Z",
   "role": "implementation",
   "started_at": "2026-11-29T21:27:27Z",
-  "finished_at": null,
-  "outcome": "Address active review findings on PR #86.",
+  "finished_at": "2026-11-29T21:34:46Z",
+  "outcome": "Addressed both #86 review findings on e66e239f335131bf71ac152640bd2d7b5539587e. Local tests, exact build, native GCC check and actual File I/O guest editor original, negative seek, restore and draft preservation passed. New CI running and fresh review handoff posted. #87 still has its two findings and needs the #86 correction integrated.",
   "handoffs": [
-    "https://github.com/snowch/c-foundry/pull/86#issuecomment-7262681344",
-    "https://github.com/snowch/c-foundry/pull/87#issuecomment-7262681738",
-    "https://github.com/snowch/c-foundry/actions/runs/46308028383",
-    "https://github.com/snowch/c-foundry/actions/runs/46310150682"
+    "https://github.com/snowch/c-foundry/pull/86#issuecomment-7262984276",
+    "https://github.com/snowch/c-foundry/actions/runs/46312867543",
+    "https://github.com/snowch/c-foundry/pull/87#issuecomment-7262681738"
   ]
 }
