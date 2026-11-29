@@ -1,16 +1,14 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-29T20:58:56Z",
-  "role": "implementation",
-  "started_at": "2026-11-29T20:58:56Z",
-  "finished_at": "2026-11-29T21:10:24Z",
-  "outcome": "PR #87 Part 8 MT-Safe contracts exact 7a16bac64411f68a46b75f28170c29c6fa00d855 READY_FOR_REVIEW, real host GCC and guest GCC/Clang variants, local suite/build/offline browser passed; exact CI 9/10 passed, package running. #86 exact 65ba7f3 still 9/10 and dependency required. No self-merge. Next unblocked #78 or reviewer architecture handoff after checking feedback and slots.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-29T21:10:27Z",
+  "role": "review",
+  "started_at": "2026-11-29T21:10:27Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review of #86 and #87; verify CI and dependency gates.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/87#issuecomment-7262660082",
-    "https://github.com/snowch/c-foundry/actions/runs/46310150682",
-    "https://github.com/snowch/c-foundry/pull/86#issuecomment-7262366387",
-    "https://github.com/snowch/c-foundry/issues/77"
+    "https://github.com/snowch/c-foundry/pull/86#issuecomment-7262366387"
   ]
 }
