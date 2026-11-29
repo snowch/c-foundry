@@ -8,7 +8,7 @@ An optimistic update can reject a stale read instead of silently overwriting a n
 
 Also editable and runnable inline in the browser course.
 
-Two logical sessions observe version 1 before either writes. The first compare_commit succeeds and changes value to 11 and version to 2. The second still observes 1, so it rejects before writing; verify both fields against the saved post-first-commit state. A matching version at UINT_MAX also rejects before writing, rather than reusing an older unsigned version after wrap. This is a deterministic sequential model. A threaded implementation would have to serialize the comparison and both writes together under a mutex or equivalent state protocol, and define how to retire or replace saturated versions.
+Two logical sessions observe version 1 before either writes. The first compare_commit succeeds and changes value to 11 and version to 2. The second still observes 1, so it rejects before writing; verify both fields against the saved post-first-commit state. A matching version at UINT_MAX also rejects before writing, rather than reusing an older unsigned version after wrap. This is a deterministic sequential model. A threaded implementation would have to serialize the comparison and both writes together under a mutex or equivalent state protocol, and define how to retire or replace saturated versions. Refreshing only the observed version in the edit demonstrates an intentional fresh write of a chosen value. If the proposed result was computed from stale data, a correct retry must reread the current value and recompute under the chosen conflict protocol. Making only version atomic would not make the compound value/version comparison and publication atomic.
 
 ### main.c
 
@@ -74,7 +74,7 @@ When its observed version matches the current nonsaturated version. The comparis
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/isolation/2). Change bool refresh=false to true. Run code: first=1 second_accepted=1 second_preserved=0 value=12 version=3; saturation_rejected=1 preserved=1. The second call now reads the current version after the first commits. Restore false to observe stale rejection.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/isolation/2). Change bool refresh=false to true. Run code: first=1 second_accepted=1 second_preserved=0 value=12 version=3; saturation_rejected=1 preserved=1. The second call now reads the current version after the first commits. Restore false to observe stale rejection. This is a fresh intentional value12, not a retry of a computation based on stale10. Explain what must be reread and recomputed for such a retry.
 
 ### References and help
 

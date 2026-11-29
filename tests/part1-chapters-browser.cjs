@@ -2644,10 +2644,22 @@ async function verifyChapter(browser, url, chapter, cases) {
       const snapshot=page.locator('[data-concept="snapshot"]');
       assert.match(await snapshot.textContent(),/10@1,20@2/);
       assert.match(await snapshot.textContent(),/10@1,10@1/);
+      const anomalies=page.locator('.lesson-table');
+      assert.deepEqual(await anomalies.locator('tbody th').allTextContents(),[
+        'Dirty read; committed X=10','Nonrepeatable read; X=10@1',
+        'Phantom; only ID1 Ada90 matches score>=80','Write skew; (a,b)=(1,1), at least one must be1'
+      ]);
+      assert.match(await anomalies.textContent(),/Final\(0,0\) violates invariant/);
+      assert.equal(await page.getByRole('link',{name:'Chapter 22 table API workshop'}).getAttribute('href'),'#/chapter/tables/practice');
+
       await page.goto(url+'#/chapter/isolation/1');
       const transfer=page.locator('[data-concept="locked-transfer"]');
       assert.match(await transfer.textContent(),/a=99, b=0/);
       assert.match(await transfer.textContent(),/a=99, b=1/);
+      const mixed=page.locator('.lesson-table');
+      assert.match(await mixed.textContent(),/mixed total101/);
+      assert.match(await mixed.textContent(),/paired total100/);
+
       await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=isolation-1 RUN_ONLY=1');
       const tools=page.locator('#linux-source-tools');
@@ -2660,6 +2672,7 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/isolation/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/saturation rejection/);
+      assert.match(await practice.textContent(),/make example EXAMPLE=tables-5/);
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');

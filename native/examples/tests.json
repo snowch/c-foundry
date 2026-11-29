@@ -1920,7 +1920,7 @@
     {
       "name": "Reader/writer locking",
       "input": "",
-      "expected": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100",
+      "expected": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100",
       "flags": [
         "-pthread"
       ],
