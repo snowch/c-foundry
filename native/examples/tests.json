@@ -1774,7 +1774,7 @@
     {
       "name": "Atomic operations and happens-before relationships",
       "input": "",
-      "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000",
+      "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1",
       "flags": [
         "-pthread"
       ],

@@ -2617,7 +2617,14 @@ async function verifyChapter(browser, url, chapter, cases) {
     if (cases.atomicsWorkshop) {
       for (const topic of [1,2,3,4]) {
         await page.goto(url+'#/chapter/atomics/'+topic);
-        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['Relaxed','Sequentially consistent']);
+        if(topic===1){
+          assert.deepEqual(await page.locator('.lesson-table tbody tr').evaluateAll(rows=>rows.map(row=>Array.from(row.cells).map(cell=>cell.textContent))),[
+            ['Relaxed fetch-add (4 workers)','4000','Not recorded','0 … 4000'],
+            ['Sequentially consistent fetch-add (4 workers)','4000','Not recorded','0 … 4000'],
+            ['Separate atomic load/store (2 workers)','1','Both loaded 0','0 → 1 → 1'],
+            ['Relaxed fetch-add (2 workers)','2','Returned 0 and 1','0 → 1 → 2']
+          ]);
+        }
         if(topic===2){
           const table=page.locator('.lesson-table');
           assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells).map(c=>c.textContent))),[
@@ -2636,6 +2643,8 @@ async function verifyChapter(browser, url, chapter, cases) {
           assert.match(await publication.textContent(),/payload\.value = 42/);
           assert.match(await publication.textContent(),/payload\.twice = 84/);
           assert.match(await publication.textContent(),/sees 42 and 84 before join/);
+          assert.match(await publication.textContent(),/Sequenced-before release/);
+          assert.match(await publication.textContent(),/synchronizes-with/);
         }
         await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
         assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=atomics-'+topic+' RUN_ONLY=1');

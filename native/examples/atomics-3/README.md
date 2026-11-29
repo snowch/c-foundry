@@ -6,15 +6,15 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Release and acquire can publish initialized ordinary data when the acquiring load reads the released flag value.
 
-The worker fills both ordinary payload fields, then performs a release store of true to the atomic ready flag. main uses an acquire load until it observes the value true from that release. That synchronizes with the release: the earlier ordinary writes happen before main's subsequent ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store.
+Both ordinary payload writes are sequenced-before the release store of true to atomic ready. main uses an acquire load until it observes the value true from that release. The acquire reads-from that release, so the release synchronizes-with the acquire; the acquire is sequenced-before both ordinary reads. The transitive chain establishes happens-before from each ordinary write to the ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store.
 
 ### Release/acquire can publish earlier writes
 
 The acquiring load must observe the value from the releasing store.
 
-The writer stores payload.value=42 and payload.twice=84, then stores true to ready with release ordering. The reader loads ready with acquire ordering until it reads the released true value. That synchronizes with the release; the earlier ordinary writes happen before the reader's later ordinary reads. The reader copies both fields before joining. This establishes one-shot publication, not scheduling time.
+Writer ordinary stores payload.value=42 and payload.twice=84 are sequenced-before release store ready=true. The reader acquire reads-from that release, so release synchronizes-with acquire. Acquire is sequenced-before both ordinary reads; therefore both writes happen-before those reads. The reader copies both fields before joining. This is an example ordering, not measured scheduling time.
 
-The ordering arrow depends on that read-from relationship. This is a one-shot protocol; reusing the flag requires a new protocol.
+The ordinary writes happen-before the ordinary reads via the named sequenced-before and synchronizes-with edges. Reusing this one-shot flag needs a new protocol; the alternate join-first variant does not poll.
 
 ### main.c
 
@@ -64,7 +64,7 @@ published=42 twice=84
 
 The release publishes value=42 and twice=84; acquire observes true, then main reads those fields. The model is an ordering dependency, not a measured scheduler trace.
 
-**Watch for:** A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee.
+**Watch for:** A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee. A successful join before the reads is a separate valid protocol; it cannot order reads that already happened before join.
 
 **Check:** To publish payload safely, which load must read the true value written by ready’s release store?
 
@@ -77,7 +77,7 @@ The acquire load of ready. The acquire load of ready must observe the true writt
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux change payload.value = 42 to 17 and keep release/acquire. Run edited source: published=17 twice=34. Point to both ordinary writes and the acquire observation that must precede the reader's ordinary reads.
+**Try:** Edit the example in Browser Linux.  In Browser Linux change payload.value = 42 to 17 and keep release/acquire. Run edited source: published=17 twice=34. Point to both ordinary writes and the acquire observation that must precede the reader's ordinary reads. For a separate valid join-completion variant, restore 42. In main.c replace the while (!atomic_load_explicit(&ready, memory_order_acquire)) loop (including sched_yield()), the following int value/twice declaration, and the following CHECK(pthread_join(writer, NULL)); with exactly two statements in this order: CHECK(pthread_join(writer, NULL)); then int value = payload.value, twice = payload.twice;. Run edited source. Expected published=42 twice=84. In this variant the successful join establishes completion before both reads; no polling occurs. Do not weaken the flag synchronization when using the original read-before-join path.
 
 ### References and help
 

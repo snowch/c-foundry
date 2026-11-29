@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1193690,
-  "sha256": "ef31fcac4d030ddd70c5c71dfd924aa8cad565755d49eda41b4c1cc0552991cf",
+  "bytes": 1196077,
+  "sha256": "6c2da3f9bdea62750ba1d7c68d906dd483b43edc03144e58d96f611b1424a88d",
   "files": [
     {
       "path": "LICENSE",
@@ -716,8 +716,8 @@
     },
     {
       "path": "native/chapters/atomics/README.md",
-      "bytes": 20852,
-      "sha256": "6771089deb44fcd752072317de634070fbcc1494e99daefbfead655079f8201d"
+      "bytes": 24869,
+      "sha256": "905a25bb32cb2174b351934feeeb9ff8b7abcc68087306ae7104d2271e8a9a04"
     },
     {
       "path": "native/chapters/big-o/README.md",
@@ -1131,13 +1131,13 @@
     },
     {
       "path": "native/examples/atomics-1/README.md",
-      "bytes": 4860,
-      "sha256": "fd2d4bd5c28be6234b1196a4e5baf6ab3ca9cb73836aa6525fb7a89475a9124b"
+      "bytes": 7828,
+      "sha256": "a6e85263230342b603e3249898ec9976d4e31847f6ad35feeafd08a45fa7d538"
     },
     {
       "path": "native/examples/atomics-1/main.c",
-      "bytes": 1337,
-      "sha256": "38da6dcdac09617b825d2a9e64b52241c73b999d35847080f7591397046cfc93"
+      "bytes": 2748,
+      "sha256": "d22080e58a789b7904197bb7bd0de1dac1a9c974f382e131c709561115f21f5b"
     },
     {
       "path": "native/examples/atomics-2/README.md",
@@ -1151,8 +1151,8 @@
     },
     {
       "path": "native/examples/atomics-3/README.md",
-      "bytes": 4790,
-      "sha256": "46cbe26ab710c748b73bb23569174dff4896f00e374d9465f99c5f9d67c0cab9"
+      "bytes": 5713,
+      "sha256": "82052a5c27601620c0d287e5c0c777c2243e3c8406058ecf53820e906add5e2e"
     },
     {
       "path": "native/examples/atomics-3/main.c",
@@ -3381,8 +3381,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 48662,
-      "sha256": "2ae6068b6ce0abe12beabb36aa561cd296b30b6085e5fed26c83fad0b496e2d3"
+      "bytes": 48730,
+      "sha256": "a6dcbdf4be0f6e58046cca0b07d0f8014bd35857039275eee5017eade9d7f182"
     },
     {
       "path": "native/examples/threads-1/README.md",
