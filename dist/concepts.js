@@ -864,35 +864,35 @@ function learningFigure(model, id, cls='concept-diagram') {
   "bplus-split": {
     "title": "A leaf split creates two searchable key ranges",
     "caption": "Five entries become two in the left leaf and three in the right leaf.",
-    "description": "An illustrative overflowing leaf contains keys 4, 9, 15, 22, 31. Split it into left leaf 4, 9 and right leaf 15, 22, 31. A routing boundary at 15 sends keys below 15 left and keys at or above 15 right. The left leaf’s next link points to the right leaf for ordered scans.",
+    "description": "The full original leaf [1,2,3,4] combines with new key 5 in sorted temporary arrays [1,2,3,4,5]. Split into left [1,2] and right [3,4,5], and derive the new inclusive separator 3 from the right minimum. Repair next links and root directory pointers.",
     "kind": "branch",
     "data": {
       "root": {
-        "label": "Routing boundary",
-        "value": "15",
-        "detail": "left < 15; right ≥ 15",
+        "label": "Sorted temporary entries",
+        "value": "1, 2, 3, 4, 5",
+        "detail": "right minimum 3 becomes the separator",
         "state": "normal"
       },
       "children": [
         {
           "label": "Left leaf",
-          "value": "4, 9",
+          "value": "1, 2",
           "detail": "next → right leaf",
           "state": "normal"
         },
         {
           "label": "Right leaf",
-          "value": "15, 22, 31",
-          "detail": "continues ordered leaf chain",
+          "value": "3, 4, 5",
+          "detail": "right minimum 3; next leaf",
           "state": "normal"
         }
       ]
     },
     "routes": [
-      "bplus-trees/4",
-      "bplus-trees/5"
+      "bplus-trees/4"
     ],
-    "note": "This illustrates one leaf split, not every internal split, root-growth, or deletion case."
+    "note": "Exact original fifth insertion. The model is bounded to one root directory level.",
+    "placement": "after-example"
   },
   "transaction": {
     "title": "A private working copy can commit or roll back",
@@ -2567,7 +2567,7 @@ function learningFigure(model, id, cls='concept-diagram') {
       },
       "children": [
         {
-          "label": "Child 0 · minimum 1",
+          "label": "Child 0 · below separator 3",
           "value": "[1, 2]",
           "detail": "not selected",
           "state": "normal"
@@ -2656,7 +2656,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "bplus-trees/6"
     ],
-    "note": "Leaf positions stay aligned across the three states. The released pool slot is reusable, not zeroed or freed. This bounded model keeps at least two keys per non-root leaf.",
+    "note": "Leaf positions stay aligned across the three states. The released pool slot is reusable, not zeroed or freed. When multiple leaves exist, each must have at least two keys; the sole leaf may be empty.",
     "placement": "after-example",
     "focus": true
   },

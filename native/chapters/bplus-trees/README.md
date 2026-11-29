@@ -2,7 +2,7 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Build and test a bounded B+ index before encoding its pages. Preserve routing, occupancy, and leaf-link invariants.
+Build a bounded in-memory B+ tree model: one root directory routes keys through at most eight leaf pointers into a fixed pool. Leaves hold at most four unique key/value pairs, copying values; multiple leaves require at least two entries each. Ordered leaf links support ranges. There is no disk I/O, recursive internal split or encoded page representation. The root remains a directory even with one leaf. A BTree contains pointers into its own pool: initialize it in its final location and never copy or move an initialized tree by struct assignment.
 
 ## Outcomes
 
@@ -12,21 +12,36 @@ Build and test a bounded B+ index before encoding its pages. Preserve routing, o
 
 ## 27.1 Why databases use page-oriented trees
 
-Page-oriented trees reduce the number of storage pages visited per lookup by giving each internal page many children.
+Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed.
 
-A B+ tree stores record references in leaves and routing separators in internal pages. Its height is logarithmic in key count under occupancy assumptions, with branching tied to page size. The executable model uses four-entry leaves and one routing root; it intentionally rejects growth beyond eight leaves rather than pretending to implement arbitrary-height page storage.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
+
+In a general balanced B+ tree, normal occupancy and branching bounds make height logarithmic in entry count. A storage page can hold many routing separators; comparisons still happen within nodes. Here child is a single root directory over up to eight in-memory leaves, each holding four entries. It never creates another internal level and rejects splits when the directory or pool is full. Insertion order may exhaust leaves before all 32 entry slots are occupied; these objects are not disk pages or measured page reads.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "btree.h"
+#include <stdio.h>
+
+int main(void) {
+  BTree t; tree_init(&t);
+  for (int key=1; key<=7; ++key)
+    if (!tree_put(&t,key,key*10)) return 1;
+  if (!tree_valid(&t)) return 1;
+  printf("root_children=%zu leaf_capacity=%d splits=%zu\n",t.n,LEAF_MAX,t.n-1);
+  print_leaves(&t);
+  return 0;
+}
+```
+
+### btree.h
+
+```c
+#ifndef BTREE_H
+#define BTREE_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 enum { LEAF_MAX = 4, LEAF_POOL = 8 };
 typedef struct Leaf {
   int key[LEAF_MAX], value[LEAF_MAX];
@@ -39,26 +54,30 @@ typedef struct {
   Leaf *child[LEAF_POOL];
   size_t n;
 } BTree;
+
+typedef struct { int key,value; } Pair;
+typedef struct { Pair pairs[LEAF_POOL*LEAF_MAX]; size_t count; } TreeResult;
+void tree_init(BTree *t);
+size_t route(const BTree *t,int key);
+bool tree_find(const BTree *t,int key,int *out);
+bool tree_put(BTree *t,int key,int value);
+bool tree_erase(BTree *t,int key);
+TreeResult tree_range(const BTree *t,int lo,int hi);
+bool tree_valid(const BTree *t);
+void print_leaves(const BTree *t);
+void print_keys(const BTree *t);
+#endif
+```
+
+### insert.c
+
+```c
+#include "btree.h"
+
 void tree_init(BTree *t) {
-  memset(t, 0, sizeof *t);
-  t->n = 1;
+  *t = (BTree){.n = 1};
   t->pages[0].used = true;
   t->child[0] = &t->pages[0];
-}
-size_t route(const BTree *t, int key) {
-  size_t i = 0;
-  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
-    ++i;
-  return i;
-}
-bool tree_find(const BTree *t, int key, int *out) {
-  const Leaf *p = t->child[route(t, key)];
-  for (size_t i = 0; i < p->n; ++i)
-    if (p->key[i] == key) {
-      *out = p->value[i];
-      return true;
-    }
-  return false;
 }
 bool tree_put(BTree *t, int key, int value) {
   size_t at = route(t, key);
@@ -120,6 +139,13 @@ bool tree_put(BTree *t, int key, int value) {
   ++t->n;
   return true;
 }
+```
+
+### erase.c
+
+```c
+#include "btree.h"
+
 bool tree_erase(BTree *t, int key) {
   size_t at = route(t, key);
   Leaf *p = t->child[at];
@@ -179,38 +205,110 @@ bool tree_erase(BTree *t, int key) {
   for (size_t i = removed + 1; i < t->n; ++i)
     t->child[i - 1] = t->child[i];
   --t->n;
+  t->child[t->n] = NULL;
   return true;
 }
-void range(const BTree *t, int lo, int hi) {
-  const Leaf *p = t->child[route(t, lo)];
-  for (; p; p = p->next)
-    for (size_t i = 0; i < p->n; ++i) {
-      if (p->key[i] >= hi)
-        return;
-      if (p->key[i] >= lo)
-        printf("%d ", p->key[i]);
+```
+
+### lookup.c
+
+```c
+#include "btree.h"
+
+size_t route(const BTree *t, int key) {
+  size_t i = 0;
+  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
+    ++i;
+  return i;
+}
+bool tree_find(const BTree *t, int key, int *out) {
+  const Leaf *p = t->child[route(t, key)];
+  for (size_t i = 0; i < p->n; ++i)
+    if (p->key[i] == key) {
+      *out = p->value[i];
+      return true;
+    }
+  return false;
+}
+
+TreeResult tree_range(const BTree *t,int lo,int hi) {
+  TreeResult result={.count=0};
+  if (lo>=hi) return result;
+  const Leaf *p=t->child[route(t,lo)];
+  for (;p;p=p->next)
+    for (size_t i=0;i<p->n;++i) {
+      if (p->key[i]>=hi) return result;
+      if (p->key[i]>=lo)
+        result.pairs[result.count++]=(Pair){p->key[i],p->value[i]};
+    }
+  return result;
+}
+```
+
+### inspect.c
+
+```c
+#include "btree.h"
+#include <stdio.h>
+
+/* Validate an initialized object; never dereference a child before membership check. */
+bool tree_valid(const BTree *t) {
+  if (!t->n || t->n>LEAF_POOL) return false;
+  bool seen[LEAF_POOL]={false};
+  for (size_t i=0;i<t->n;++i) {
+    size_t id=LEAF_POOL;
+    for (size_t j=0;j<LEAF_POOL;++j)
+      if (t->child[i]==&t->pages[j]) {id=j;break;}
+    if (id==LEAF_POOL || seen[id]) return false;
+    seen[id]=true;
+    const Leaf *p=&t->pages[id];
+    if (!p->used || p->n>LEAF_MAX || (t->n>1 && p->n<2)) return false;
+    for (size_t j=1;j<p->n;++j)
+      if (p->key[j-1]>=p->key[j]) return false;
+    if (i && t->child[i-1]->key[t->child[i-1]->n-1]>=p->key[0]) return false;
+    if (p->next!=(i+1<t->n?t->child[i+1]:NULL)) return false;
+  }
+  for (size_t i=0;i<LEAF_POOL;++i) if(t->pages[i].used!=seen[i]) return false;
+  return true;
+}
+void print_leaves(const BTree *t) {
+  for (size_t i=0;i<t->n;++i) {
+    printf("leaf%zu:",i);
+    for (size_t j=0;j<t->child[i]->n;++j) printf(" %d",t->child[i]->key[j]);
+    puts("");
+  }
+}
+void print_keys(const BTree *t) {
+  bool first=true;
+  for (size_t i=0;i<t->n;++i)
+    for (size_t j=0;j<t->child[i]->n;++j) {
+      printf("%s%d",first?"":" ",t->child[i]->key[j]);
+      first=false;
     }
   puts("");
 }
-
-int main(void) {
-  BTree t;
-  tree_init(&t);
-  for (int key = 1; key <= 7; ++key)
-    if (!tree_put(&t, key, key * 10))
-      return 1;
-  printf("root_children=%zu leaf_capacity=%d\n", t.n, LEAF_MAX);
-  return 0;
-}
 ```
+
+**Predict before running:** How many children and splits are present after the seven ascending inserts?
 
 Output:
 
 ```text
-root_children=3 leaf_capacity=4
+root_children=3 leaf_capacity=4 splits=2
+leaf0: 1 2
+leaf1: 3 4
+leaf2: 5 6 7
 ```
 
-Seven ascending inserts trigger two splits and leave three root children. Small capacities make structure changes visible.
+Keys 1–4 fill the first leaf; key 5 splits it into [1,2] and [3,4,5]. Key 6 fits in the right leaf. Key 7 splits that leaf into [3,4] and [5,6,7]. The root now has three children. For this insertion-only run there were two splits; leaf capacity stays four.
+
+**Original directory order and linked leaves**
+
+| Directory entry | Live keys | Next leaf |
+| --- | --- | --- |
+| 0 | 1, 2 | 1 |
+| 1 | 3, 4 | 2 |
+| 2 | 5, 6, 7 | none |
 
 **Watch for:** This in-memory pointer model is not a serialized index; disk pages need stable page IDs and checked encoding.
 
@@ -225,7 +323,9 @@ It reduces the number of page levels visited. Many routing choices fit within ea
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/1). In main.c, change the insertion loop’s key <= 7 bound to key <= 5. Run code and compare root_children= and leaf_capacity=. Which count depends on inserted keys and which is a fixed model parameter?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/1). Change key<=7 to key<=5. Predict root_children=2 leaf_capacity=4 splits=1 and the two leaves. Run and draw their ordered contents; the capacity is a fixed parameter.
+
+**Extend the example:** Restore the starter; key<=18 fills all eight directory entries with this ascending sequence. The next split is rejected even though not all leaf entry arrays are full. Use the independent fixture to verify unchanged state on rejection rather than assuming capacity 32.
 
 ### References and help
 
@@ -239,7 +339,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: database file format](https://www.sqlite.org/fileformat.html)
 - [NIST DADS: binary search trees](https://xlinux.nist.gov/dads/HTML/binarySearchTree.html)
 
-Native source: `native/examples/bplus-trees-1.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/bplus-trees-1/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=bplus-trees-1 RUN_ONLY=1
@@ -249,21 +349,40 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.2 Leaf pages and internal pages
 
-Internal separators guide searches while leaf records carry the indexed data. Keep the equality routing convention consistent.
+A separator identifies the next child’s inclusive lower routing boundary.
 
-This root chooses the rightmost child whose first key is no greater than the search key. Separators are derived from child minima after updates rather than stored separately. That makes separator maintenance observable without an extra cached array, but reading empty nonroot leaves would be invalid; deletion repairs underflow before returning.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
+
+route starts at directory index zero. While the next child exists and its first key is <= the search key, advance. The result is the rightmost eligible child; if the key is below every stored key, child 0 is the candidate. Separators are derived from minima of children after the first. With multiple leaves each is sorted/nonempty and ranges increase without overlap. The sole leaf may be empty; route never reads its first entry to find another child. inspect.c has an independent membership/occupancy/link validator; lookup.c has the routing code.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "btree.h"
+#include <stdio.h>
+
+int main(void) {
+  BTree t; tree_init(&t);
+  for (int key=1; key<=7; ++key)
+    if (!tree_put(&t,key,key*10)) return 1;
+  if (!tree_valid(&t)) return 1;
+  for (size_t i=0;i<t.n;++i) {
+    const Leaf *p=t.child[i];
+    if (p->n) printf("leaf%zu min=%d count=%zu\n",i,p->key[0],p->n);
+    else printf("leaf%zu empty\n",i);
+  }
+  printf("route5=%zu route4=%zu route0=%zu\n",route(&t,5),route(&t,4),route(&t,0));
+  return 0;
+}
+```
+
+### btree.h
+
+```c
+#ifndef BTREE_H
+#define BTREE_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 enum { LEAF_MAX = 4, LEAF_POOL = 8 };
 typedef struct Leaf {
   int key[LEAF_MAX], value[LEAF_MAX];
@@ -276,26 +395,30 @@ typedef struct {
   Leaf *child[LEAF_POOL];
   size_t n;
 } BTree;
+
+typedef struct { int key,value; } Pair;
+typedef struct { Pair pairs[LEAF_POOL*LEAF_MAX]; size_t count; } TreeResult;
+void tree_init(BTree *t);
+size_t route(const BTree *t,int key);
+bool tree_find(const BTree *t,int key,int *out);
+bool tree_put(BTree *t,int key,int value);
+bool tree_erase(BTree *t,int key);
+TreeResult tree_range(const BTree *t,int lo,int hi);
+bool tree_valid(const BTree *t);
+void print_leaves(const BTree *t);
+void print_keys(const BTree *t);
+#endif
+```
+
+### insert.c
+
+```c
+#include "btree.h"
+
 void tree_init(BTree *t) {
-  memset(t, 0, sizeof *t);
-  t->n = 1;
+  *t = (BTree){.n = 1};
   t->pages[0].used = true;
   t->child[0] = &t->pages[0];
-}
-size_t route(const BTree *t, int key) {
-  size_t i = 0;
-  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
-    ++i;
-  return i;
-}
-bool tree_find(const BTree *t, int key, int *out) {
-  const Leaf *p = t->child[route(t, key)];
-  for (size_t i = 0; i < p->n; ++i)
-    if (p->key[i] == key) {
-      *out = p->value[i];
-      return true;
-    }
-  return false;
 }
 bool tree_put(BTree *t, int key, int value) {
   size_t at = route(t, key);
@@ -357,6 +480,13 @@ bool tree_put(BTree *t, int key, int value) {
   ++t->n;
   return true;
 }
+```
+
+### erase.c
+
+```c
+#include "btree.h"
+
 bool tree_erase(BTree *t, int key) {
   size_t at = route(t, key);
   Leaf *p = t->child[at];
@@ -416,31 +546,91 @@ bool tree_erase(BTree *t, int key) {
   for (size_t i = removed + 1; i < t->n; ++i)
     t->child[i - 1] = t->child[i];
   --t->n;
+  t->child[t->n] = NULL;
   return true;
 }
-void range(const BTree *t, int lo, int hi) {
-  const Leaf *p = t->child[route(t, lo)];
-  for (; p; p = p->next)
-    for (size_t i = 0; i < p->n; ++i) {
-      if (p->key[i] >= hi)
-        return;
-      if (p->key[i] >= lo)
-        printf("%d ", p->key[i]);
+```
+
+### lookup.c
+
+```c
+#include "btree.h"
+
+size_t route(const BTree *t, int key) {
+  size_t i = 0;
+  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
+    ++i;
+  return i;
+}
+bool tree_find(const BTree *t, int key, int *out) {
+  const Leaf *p = t->child[route(t, key)];
+  for (size_t i = 0; i < p->n; ++i)
+    if (p->key[i] == key) {
+      *out = p->value[i];
+      return true;
+    }
+  return false;
+}
+
+TreeResult tree_range(const BTree *t,int lo,int hi) {
+  TreeResult result={.count=0};
+  if (lo>=hi) return result;
+  const Leaf *p=t->child[route(t,lo)];
+  for (;p;p=p->next)
+    for (size_t i=0;i<p->n;++i) {
+      if (p->key[i]>=hi) return result;
+      if (p->key[i]>=lo)
+        result.pairs[result.count++]=(Pair){p->key[i],p->value[i]};
+    }
+  return result;
+}
+```
+
+### inspect.c
+
+```c
+#include "btree.h"
+#include <stdio.h>
+
+/* Validate an initialized object; never dereference a child before membership check. */
+bool tree_valid(const BTree *t) {
+  if (!t->n || t->n>LEAF_POOL) return false;
+  bool seen[LEAF_POOL]={false};
+  for (size_t i=0;i<t->n;++i) {
+    size_t id=LEAF_POOL;
+    for (size_t j=0;j<LEAF_POOL;++j)
+      if (t->child[i]==&t->pages[j]) {id=j;break;}
+    if (id==LEAF_POOL || seen[id]) return false;
+    seen[id]=true;
+    const Leaf *p=&t->pages[id];
+    if (!p->used || p->n>LEAF_MAX || (t->n>1 && p->n<2)) return false;
+    for (size_t j=1;j<p->n;++j)
+      if (p->key[j-1]>=p->key[j]) return false;
+    if (i && t->child[i-1]->key[t->child[i-1]->n-1]>=p->key[0]) return false;
+    if (p->next!=(i+1<t->n?t->child[i+1]:NULL)) return false;
+  }
+  for (size_t i=0;i<LEAF_POOL;++i) if(t->pages[i].used!=seen[i]) return false;
+  return true;
+}
+void print_leaves(const BTree *t) {
+  for (size_t i=0;i<t->n;++i) {
+    printf("leaf%zu:",i);
+    for (size_t j=0;j<t->child[i]->n;++j) printf(" %d",t->child[i]->key[j]);
+    puts("");
+  }
+}
+void print_keys(const BTree *t) {
+  bool first=true;
+  for (size_t i=0;i<t->n;++i)
+    for (size_t j=0;j<t->child[i]->n;++j) {
+      printf("%s%d",first?"":" ",t->child[i]->key[j]);
+      first=false;
     }
   puts("");
 }
-
-int main(void) {
-  BTree t;
-  tree_init(&t);
-  for (int key = 1; key <= 7; ++key)
-    if (!tree_put(&t, key, key * 10))
-      return 1;
-  for (size_t i = 0; i < t.n; ++i)
-    printf("leaf%zu min=%d count=%zu\n", i, t.child[i]->key[0], t.child[i]->n);
-  return 0;
-}
 ```
+
+**Predict before running:** At key 5, which comparisons advance the route and which child wins?
 
 Output:
 
@@ -448,9 +638,10 @@ Output:
 leaf0 min=1 count=2
 leaf1 min=3 count=2
 leaf2 min=5 count=3
+route5=2 route4=1 route0=0
 ```
 
-The leaf minima one, three, and five act as root boundaries. Equality with five routes to the third leaf.
+Children contain [1,2], [3,4], [5,6,7]. Minima are 1,3,5; only 3 and 5 divide the directory ranges. Equality at 5 moves to child 2; 4 stops at child 1; 0 falls back to child 0 but is absent.
 
 ### A boundary key belongs to the right-hand leaf
 
@@ -473,7 +664,9 @@ To that next child. This model uses the child’s minimum as an inclusive lower 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/2). In main.c, change the insertion loop’s key <= 7 bound to key <= 6. Run code and compare leaf min= and count= fields. Which third-leaf split no longer occurs with six keys? Why does the remaining right child still have minimum key 3?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/2). Change key<=7 to key<=6. Predict both minima/counts and route fields. The second leaf is full [3,4,5,6]; no third child is allocated. route5 and route4 are both 1, route0 stays 0.
+
+**Extend the example:** Restore; change route5= and route(&t,5) to route3= and route(&t,3). It routes to child 1. Then change the loop to key<=0 in a separate run; leaf0 is explicitly empty and every key routes to candidate child 0 without a meaningful minimum.
 
 ### References and help
 
@@ -495,7 +688,7 @@ No. Use it to compare interior/leaf pages, keys, and page references. The course
 
 </details>
 
-Native source: `native/examples/bplus-trees-2.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/bplus-trees-2/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=bplus-trees-2 RUN_ONLY=1
@@ -505,21 +698,39 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.3 Searching and ordered traversal
 
-Point lookup follows separators to one leaf, then searches its bounded key area. Ordered traversal follows leaf links.
+A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate.
 
-The root routing cost in this small model is a linear scan over at most eight children; leaf search is also bounded. A full tree could binary-search larger routing pages. A successful result copies the value to the caller. Missing keys return false without exposing an invalid row pointer.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
+
+route checks at most eight ordered children in this fixed model; tree_find scans up to four live entries. A match copies the int value through a valid writable output pointer and returns true. A miss returns false without writing. The tree must be initialized and valid. A general B+ tree may traverse multiple internal levels and use searches within large nodes; this bounded model does not measure logarithmic height or actual page reads.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "btree.h"
+#include <stdio.h>
+
+int main(void) {
+  BTree t; tree_init(&t);
+  for (int key=1; key<=7; ++key)
+    if (!tree_put(&t,key,key*10)) return 1;
+  if (!tree_valid(&t)) return 1;
+  int value=-1;
+  bool found=tree_find(&t,6,&value);
+  int before=value;
+  bool missing=!tree_find(&t,99,&value);
+  printf("found=%d value=%d missing=%d retained=%d\n",found,before,missing,value==before);
+  return 0;
+}
+```
+
+### btree.h
+
+```c
+#ifndef BTREE_H
+#define BTREE_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 enum { LEAF_MAX = 4, LEAF_POOL = 8 };
 typedef struct Leaf {
   int key[LEAF_MAX], value[LEAF_MAX];
@@ -532,26 +743,30 @@ typedef struct {
   Leaf *child[LEAF_POOL];
   size_t n;
 } BTree;
+
+typedef struct { int key,value; } Pair;
+typedef struct { Pair pairs[LEAF_POOL*LEAF_MAX]; size_t count; } TreeResult;
+void tree_init(BTree *t);
+size_t route(const BTree *t,int key);
+bool tree_find(const BTree *t,int key,int *out);
+bool tree_put(BTree *t,int key,int value);
+bool tree_erase(BTree *t,int key);
+TreeResult tree_range(const BTree *t,int lo,int hi);
+bool tree_valid(const BTree *t);
+void print_leaves(const BTree *t);
+void print_keys(const BTree *t);
+#endif
+```
+
+### insert.c
+
+```c
+#include "btree.h"
+
 void tree_init(BTree *t) {
-  memset(t, 0, sizeof *t);
-  t->n = 1;
+  *t = (BTree){.n = 1};
   t->pages[0].used = true;
   t->child[0] = &t->pages[0];
-}
-size_t route(const BTree *t, int key) {
-  size_t i = 0;
-  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
-    ++i;
-  return i;
-}
-bool tree_find(const BTree *t, int key, int *out) {
-  const Leaf *p = t->child[route(t, key)];
-  for (size_t i = 0; i < p->n; ++i)
-    if (p->key[i] == key) {
-      *out = p->value[i];
-      return true;
-    }
-  return false;
 }
 bool tree_put(BTree *t, int key, int value) {
   size_t at = route(t, key);
@@ -613,6 +828,13 @@ bool tree_put(BTree *t, int key, int value) {
   ++t->n;
   return true;
 }
+```
+
+### erase.c
+
+```c
+#include "btree.h"
+
 bool tree_erase(BTree *t, int key) {
   size_t at = route(t, key);
   Leaf *p = t->child[at];
@@ -672,41 +894,99 @@ bool tree_erase(BTree *t, int key) {
   for (size_t i = removed + 1; i < t->n; ++i)
     t->child[i - 1] = t->child[i];
   --t->n;
+  t->child[t->n] = NULL;
   return true;
 }
-void range(const BTree *t, int lo, int hi) {
-  const Leaf *p = t->child[route(t, lo)];
-  for (; p; p = p->next)
-    for (size_t i = 0; i < p->n; ++i) {
-      if (p->key[i] >= hi)
-        return;
-      if (p->key[i] >= lo)
-        printf("%d ", p->key[i]);
+```
+
+### lookup.c
+
+```c
+#include "btree.h"
+
+size_t route(const BTree *t, int key) {
+  size_t i = 0;
+  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
+    ++i;
+  return i;
+}
+bool tree_find(const BTree *t, int key, int *out) {
+  const Leaf *p = t->child[route(t, key)];
+  for (size_t i = 0; i < p->n; ++i)
+    if (p->key[i] == key) {
+      *out = p->value[i];
+      return true;
+    }
+  return false;
+}
+
+TreeResult tree_range(const BTree *t,int lo,int hi) {
+  TreeResult result={.count=0};
+  if (lo>=hi) return result;
+  const Leaf *p=t->child[route(t,lo)];
+  for (;p;p=p->next)
+    for (size_t i=0;i<p->n;++i) {
+      if (p->key[i]>=hi) return result;
+      if (p->key[i]>=lo)
+        result.pairs[result.count++]=(Pair){p->key[i],p->value[i]};
+    }
+  return result;
+}
+```
+
+### inspect.c
+
+```c
+#include "btree.h"
+#include <stdio.h>
+
+/* Validate an initialized object; never dereference a child before membership check. */
+bool tree_valid(const BTree *t) {
+  if (!t->n || t->n>LEAF_POOL) return false;
+  bool seen[LEAF_POOL]={false};
+  for (size_t i=0;i<t->n;++i) {
+    size_t id=LEAF_POOL;
+    for (size_t j=0;j<LEAF_POOL;++j)
+      if (t->child[i]==&t->pages[j]) {id=j;break;}
+    if (id==LEAF_POOL || seen[id]) return false;
+    seen[id]=true;
+    const Leaf *p=&t->pages[id];
+    if (!p->used || p->n>LEAF_MAX || (t->n>1 && p->n<2)) return false;
+    for (size_t j=1;j<p->n;++j)
+      if (p->key[j-1]>=p->key[j]) return false;
+    if (i && t->child[i-1]->key[t->child[i-1]->n-1]>=p->key[0]) return false;
+    if (p->next!=(i+1<t->n?t->child[i+1]:NULL)) return false;
+  }
+  for (size_t i=0;i<LEAF_POOL;++i) if(t->pages[i].used!=seen[i]) return false;
+  return true;
+}
+void print_leaves(const BTree *t) {
+  for (size_t i=0;i<t->n;++i) {
+    printf("leaf%zu:",i);
+    for (size_t j=0;j<t->child[i]->n;++j) printf(" %d",t->child[i]->key[j]);
+    puts("");
+  }
+}
+void print_keys(const BTree *t) {
+  bool first=true;
+  for (size_t i=0;i<t->n;++i)
+    for (size_t j=0;j<t->child[i]->n;++j) {
+      printf("%s%d",first?"":" ",t->child[i]->key[j]);
+      first=false;
     }
   puts("");
 }
-
-int main(void) {
-  BTree t;
-  tree_init(&t);
-  for (int key = 1; key <= 7; ++key)
-    if (!tree_put(&t, key, key * 10))
-      return 1;
-  int value = 0;
-  bool present = tree_find(&t, 6, &value);
-  printf("found=%d value=%d missing=%d\n", present, value,
-         !tree_find(&t, 99, &value));
-  return 0;
-}
 ```
+
+**Predict before running:** Which output value must remain unchanged after the missing second query?
 
 Output:
 
 ```text
-found=1 value=60 missing=1
+found=1 value=60 missing=1 retained=1
 ```
 
-Key six is found in the final leaf with value sixty. The missing-key call leaves the output value unchanged under this implementation.
+Key 6 routes to leaf 2, which stores value 60. The separate lookup of 99 routes to the last leaf and fails; the saved value remains 60. The two operations and output are separate statements, making preservation explicit.
 
 **Watch for:** A pointer to a leaf entry may be invalidated by a split, merge, or compaction; copied results simplify the caller’s lifetime contract.
 
@@ -721,7 +1001,9 @@ No. A false return reports no match. Check that Boolean before interpreting the 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/3). In main.c, change tree_find(&t, 6, &value) to tree_find(&t, 3, &value). Run code and compare found=, value=, and missing=. Why does an equal separator route to the leaf that begins with 3?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/3). Change tree_find(&t,6,&value) to tree_find(&t,3,&value). Predict found=1 value=30 missing=1 retained=1. Equality at separator 3 routes to the second leaf.
+
+**Extend the example:** Restore; test first query keys 0, 1, 7 and 99 in separate runs. Value starts at -1 and stays there on a miss. Change key<=7 to key<=0 in a separate run and check the empty sole leaf. The independent fixture compares every key/value after mutations.
 
 ### References and help
 
@@ -735,7 +1017,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: database file format](https://www.sqlite.org/fileformat.html)
 - [NIST DADS: binary search trees](https://xlinux.nist.gov/dads/HTML/binarySearchTree.html)
 
-Native source: `native/examples/bplus-trees-3.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/bplus-trees-3/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=bplus-trees-3 RUN_ONLY=1
@@ -745,29 +1027,38 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.4 Inserting keys and splitting pages
 
-A leaf split redistributes an overflow set into two valid pages and adds a routing child. Perform capacity checks before mutation.
+A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links.
 
-This model combines four existing entries with the new key in a five-entry temporary array, then keeps two in the left leaf and three in a fresh leaf. It repairs next links and inserts the right child into the root’s ordered array. Root capacity and free-leaf availability are checked first, so a rejected split does not destroy existing entries.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-### A leaf split creates two searchable key ranges
-
-Five entries become two in the left leaf and three in the right leaf.
-
-An illustrative overflowing leaf contains keys 4, 9, 15, 22, 31. Split it into left leaf 4, 9 and right leaf 15, 22, 31. A routing boundary at 15 sends keys below 15 left and keys at or above 15 right. The left leaf’s next link points to the right leaf for ordered scans.
-
-This illustrates one leaf split, not every internal split, root-growth, or deletion case.
+tree_put first rejects duplicate keys. If the target leaf has room, insert in order. Otherwise check directory capacity and an unused pool leaf before changing entries. Merge old four and new pair into temporary arrays of five; first two stay left, last three go right. Link right to the old successor, left to right, and shift later directory entries before inserting right. The new right minimum is the inclusive separator. Both leaves meet occupancy; capacity/duplicate rejection preserves the valid tree. Inspect insert.c for the split implementation.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "btree.h"
+#include <stdio.h>
+
+int main(void) {
+  BTree t; tree_init(&t);
+  for (int key=1; key<=5; ++key)
+    if (!tree_put(&t,key,key*10)) return 1;
+  if (!tree_valid(&t)) return 1;
+  if (t.n<2) { puts("no split"); return 0; }
+  printf("leaves=%zu left=%zu right=%zu boundary=%d\n",
+         t.n,t.child[0]->n,t.child[1]->n,t.child[1]->key[0]);
+  print_leaves(&t);
+  return 0;
+}
+```
+
+### btree.h
+
+```c
+#ifndef BTREE_H
+#define BTREE_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 enum { LEAF_MAX = 4, LEAF_POOL = 8 };
 typedef struct Leaf {
   int key[LEAF_MAX], value[LEAF_MAX];
@@ -780,26 +1071,30 @@ typedef struct {
   Leaf *child[LEAF_POOL];
   size_t n;
 } BTree;
+
+typedef struct { int key,value; } Pair;
+typedef struct { Pair pairs[LEAF_POOL*LEAF_MAX]; size_t count; } TreeResult;
+void tree_init(BTree *t);
+size_t route(const BTree *t,int key);
+bool tree_find(const BTree *t,int key,int *out);
+bool tree_put(BTree *t,int key,int value);
+bool tree_erase(BTree *t,int key);
+TreeResult tree_range(const BTree *t,int lo,int hi);
+bool tree_valid(const BTree *t);
+void print_leaves(const BTree *t);
+void print_keys(const BTree *t);
+#endif
+```
+
+### insert.c
+
+```c
+#include "btree.h"
+
 void tree_init(BTree *t) {
-  memset(t, 0, sizeof *t);
-  t->n = 1;
+  *t = (BTree){.n = 1};
   t->pages[0].used = true;
   t->child[0] = &t->pages[0];
-}
-size_t route(const BTree *t, int key) {
-  size_t i = 0;
-  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
-    ++i;
-  return i;
-}
-bool tree_find(const BTree *t, int key, int *out) {
-  const Leaf *p = t->child[route(t, key)];
-  for (size_t i = 0; i < p->n; ++i)
-    if (p->key[i] == key) {
-      *out = p->value[i];
-      return true;
-    }
-  return false;
 }
 bool tree_put(BTree *t, int key, int value) {
   size_t at = route(t, key);
@@ -861,6 +1156,13 @@ bool tree_put(BTree *t, int key, int value) {
   ++t->n;
   return true;
 }
+```
+
+### erase.c
+
+```c
+#include "btree.h"
+
 bool tree_erase(BTree *t, int key) {
   size_t at = route(t, key);
   Leaf *p = t->child[at];
@@ -920,39 +1222,109 @@ bool tree_erase(BTree *t, int key) {
   for (size_t i = removed + 1; i < t->n; ++i)
     t->child[i - 1] = t->child[i];
   --t->n;
+  t->child[t->n] = NULL;
   return true;
 }
-void range(const BTree *t, int lo, int hi) {
-  const Leaf *p = t->child[route(t, lo)];
-  for (; p; p = p->next)
-    for (size_t i = 0; i < p->n; ++i) {
-      if (p->key[i] >= hi)
-        return;
-      if (p->key[i] >= lo)
-        printf("%d ", p->key[i]);
+```
+
+### lookup.c
+
+```c
+#include "btree.h"
+
+size_t route(const BTree *t, int key) {
+  size_t i = 0;
+  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
+    ++i;
+  return i;
+}
+bool tree_find(const BTree *t, int key, int *out) {
+  const Leaf *p = t->child[route(t, key)];
+  for (size_t i = 0; i < p->n; ++i)
+    if (p->key[i] == key) {
+      *out = p->value[i];
+      return true;
+    }
+  return false;
+}
+
+TreeResult tree_range(const BTree *t,int lo,int hi) {
+  TreeResult result={.count=0};
+  if (lo>=hi) return result;
+  const Leaf *p=t->child[route(t,lo)];
+  for (;p;p=p->next)
+    for (size_t i=0;i<p->n;++i) {
+      if (p->key[i]>=hi) return result;
+      if (p->key[i]>=lo)
+        result.pairs[result.count++]=(Pair){p->key[i],p->value[i]};
+    }
+  return result;
+}
+```
+
+### inspect.c
+
+```c
+#include "btree.h"
+#include <stdio.h>
+
+/* Validate an initialized object; never dereference a child before membership check. */
+bool tree_valid(const BTree *t) {
+  if (!t->n || t->n>LEAF_POOL) return false;
+  bool seen[LEAF_POOL]={false};
+  for (size_t i=0;i<t->n;++i) {
+    size_t id=LEAF_POOL;
+    for (size_t j=0;j<LEAF_POOL;++j)
+      if (t->child[i]==&t->pages[j]) {id=j;break;}
+    if (id==LEAF_POOL || seen[id]) return false;
+    seen[id]=true;
+    const Leaf *p=&t->pages[id];
+    if (!p->used || p->n>LEAF_MAX || (t->n>1 && p->n<2)) return false;
+    for (size_t j=1;j<p->n;++j)
+      if (p->key[j-1]>=p->key[j]) return false;
+    if (i && t->child[i-1]->key[t->child[i-1]->n-1]>=p->key[0]) return false;
+    if (p->next!=(i+1<t->n?t->child[i+1]:NULL)) return false;
+  }
+  for (size_t i=0;i<LEAF_POOL;++i) if(t->pages[i].used!=seen[i]) return false;
+  return true;
+}
+void print_leaves(const BTree *t) {
+  for (size_t i=0;i<t->n;++i) {
+    printf("leaf%zu:",i);
+    for (size_t j=0;j<t->child[i]->n;++j) printf(" %d",t->child[i]->key[j]);
+    puts("");
+  }
+}
+void print_keys(const BTree *t) {
+  bool first=true;
+  for (size_t i=0;i<t->n;++i)
+    for (size_t j=0;j<t->child[i]->n;++j) {
+      printf("%s%d",first?"":" ",t->child[i]->key[j]);
+      first=false;
     }
   puts("");
 }
-
-int main(void) {
-  BTree t;
-  tree_init(&t);
-  for (int key = 1; key <= 5; ++key)
-    if (!tree_put(&t, key, key * 10))
-      return 1;
-  printf("leaves=%zu left=%zu right=%zu boundary=%d\n", t.n, t.child[0]->n,
-         t.child[1]->n, t.child[1]->key[0]);
-  return 0;
-}
 ```
+
+**Predict before running:** After the fifth insert, which two keys stay in the original leaf?
 
 Output:
 
 ```text
 leaves=2 left=2 right=3 boundary=3
+leaf0: 1 2
+leaf1: 3 4 5
 ```
 
-The fifth insertion triggers the first split. The right leaf starts at key three and the left leaf links to it.
+The full original leaf [1,2,3,4] plus key 5 creates sorted temporary [1,2,3,4,5]. Left becomes [1,2], right [3,4,5] and boundary 3; left.next names right. Directory order follows leaf links.
+
+### A leaf split creates two searchable key ranges
+
+Five entries become two in the left leaf and three in the right leaf.
+
+The full original leaf [1,2,3,4] combines with new key 5 in sorted temporary arrays [1,2,3,4,5]. Split into left [1,2] and right [3,4,5], and derive the new inclusive separator 3 from the right minimum. Repair next links and root directory pointers.
+
+Exact original fifth insertion. The model is bounded to one root directory level.
 
 **Watch for:** A real multi-level implementation must propagate an internal-page overflow upward, including root growth.
 
@@ -967,14 +1339,15 @@ Root-child capacity and a free leaf page. A split needs both a new leaf and a ne
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/4). In main.c, change the insertion loop’s key <= 5 bound to key <= 6. Run code and compare leaves=, left=, right=, and boundary=. Does appending one more key also change the boundary created during the first split?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/4). Change key<=5 to key<=6. Predict leaves=2 left=2 right=4 boundary=3 and both key sequences; the extra key fits the right leaf.
+
+**Extend the example:** Restore. Replace the for loop with int keys[]={1,3,4,5,2}; then for (size_t i=0;i<5;++i) if (!tree_put(&t,keys[i],keys[i]*10)) return 1;. The overflowing key belongs in the middle; predict the same sorted leaves. Try key<=4 in a separate restored run to see no split. The independent fixture verifies duplicate and exhausted split preservation.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: database file format (included in the explanation above) — Compare explicit headers, page layouts, and encoding rules with the teaching format.
-- [Read free(3)](../../manuals/free.3.txt) (included) — Check valid pointer arguments and access after deallocation.
 - Course notes: binary search trees (included in the explanation above) — Identify the ordering invariant and how tree shape affects height.
 
 **Optional further reading (internet required):**
@@ -982,7 +1355,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: database file format](https://www.sqlite.org/fileformat.html)
 - [NIST DADS: binary search trees](https://xlinux.nist.gov/dads/HTML/binarySearchTree.html)
 
-Native source: `native/examples/bplus-trees-4.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/bplus-trees-4/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=bplus-trees-4 RUN_ONLY=1
@@ -992,29 +1365,40 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.5 Range queries and linked leaves
 
-Range lookup combines one routed start with sequential leaf traversal. Keep inclusive and exclusive endpoints explicit.
+A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links.
 
-The example prints keys in [2,8). After routing to the first relevant leaf, it follows next pointers until a key reaches the upper boundary. A balanced full B+ tree gives O(log n+k) logical work for k returned keys, with page costs depending on density and cache state. Linked-leaf order is an invariant worth checking independently of point lookups.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-### A leaf split creates two searchable key ranges
-
-Five entries become two in the left leaf and three in the right leaf.
-
-An illustrative overflowing leaf contains keys 4, 9, 15, 22, 31. Split it into left leaf 4, 9 and right leaf 15, 22, 31. A routing boundary at 15 sends keys below 15 left and keys at or above 15 right. The left leaf’s next link points to the right leaf for ordered scans.
-
-This illustrates one leaf split, not every internal split, root-growth, or deletion case.
+tree_range uses [lo,hi); empty or inverted bounds return an empty result. From the candidate leaf for lo, skip smaller keys, copy matching key/value pairs into a bounded result, and stop at the first key >= hi. Ordered nonoverlapping leaves make later keys too large. The typed result is separate from output and always prints complete lines. A general balanced tree with node search and links can provide logical O(log n+k) work for k entries; physical I/O depends on storage/cache and is not modeled here.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "btree.h"
+#include <stdio.h>
+
+int main(void) {
+  BTree t; tree_init(&t);
+  for (int key=1; key<=7; ++key)
+    if (!tree_put(&t,key,key*10)) return 1;
+  if (!tree_valid(&t)) return 1;
+  TreeResult result=tree_range(&t,2,8);
+  printf("keys=");
+  for (size_t i=0;i<result.count;++i) printf("%s%d",i?" ":"",result.pairs[i].key);
+  printf("\nvalues=");
+  for (size_t i=0;i<result.count;++i) printf("%s%d",i?" ":"",result.pairs[i].value);
+  printf("\ncount=%zu\n",result.count);
+  return 0;
+}
+```
+
+### btree.h
+
+```c
+#ifndef BTREE_H
+#define BTREE_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 enum { LEAF_MAX = 4, LEAF_POOL = 8 };
 typedef struct Leaf {
   int key[LEAF_MAX], value[LEAF_MAX];
@@ -1027,26 +1411,30 @@ typedef struct {
   Leaf *child[LEAF_POOL];
   size_t n;
 } BTree;
+
+typedef struct { int key,value; } Pair;
+typedef struct { Pair pairs[LEAF_POOL*LEAF_MAX]; size_t count; } TreeResult;
+void tree_init(BTree *t);
+size_t route(const BTree *t,int key);
+bool tree_find(const BTree *t,int key,int *out);
+bool tree_put(BTree *t,int key,int value);
+bool tree_erase(BTree *t,int key);
+TreeResult tree_range(const BTree *t,int lo,int hi);
+bool tree_valid(const BTree *t);
+void print_leaves(const BTree *t);
+void print_keys(const BTree *t);
+#endif
+```
+
+### insert.c
+
+```c
+#include "btree.h"
+
 void tree_init(BTree *t) {
-  memset(t, 0, sizeof *t);
-  t->n = 1;
+  *t = (BTree){.n = 1};
   t->pages[0].used = true;
   t->child[0] = &t->pages[0];
-}
-size_t route(const BTree *t, int key) {
-  size_t i = 0;
-  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
-    ++i;
-  return i;
-}
-bool tree_find(const BTree *t, int key, int *out) {
-  const Leaf *p = t->child[route(t, key)];
-  for (size_t i = 0; i < p->n; ++i)
-    if (p->key[i] == key) {
-      *out = p->value[i];
-      return true;
-    }
-  return false;
 }
 bool tree_put(BTree *t, int key, int value) {
   size_t at = route(t, key);
@@ -1108,6 +1496,13 @@ bool tree_put(BTree *t, int key, int value) {
   ++t->n;
   return true;
 }
+```
+
+### erase.c
+
+```c
+#include "btree.h"
+
 bool tree_erase(BTree *t, int key) {
   size_t at = route(t, key);
   Leaf *p = t->child[at];
@@ -1167,38 +1562,109 @@ bool tree_erase(BTree *t, int key) {
   for (size_t i = removed + 1; i < t->n; ++i)
     t->child[i - 1] = t->child[i];
   --t->n;
+  t->child[t->n] = NULL;
   return true;
 }
-void range(const BTree *t, int lo, int hi) {
-  const Leaf *p = t->child[route(t, lo)];
-  for (; p; p = p->next)
-    for (size_t i = 0; i < p->n; ++i) {
-      if (p->key[i] >= hi)
-        return;
-      if (p->key[i] >= lo)
-        printf("%d ", p->key[i]);
+```
+
+### lookup.c
+
+```c
+#include "btree.h"
+
+size_t route(const BTree *t, int key) {
+  size_t i = 0;
+  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
+    ++i;
+  return i;
+}
+bool tree_find(const BTree *t, int key, int *out) {
+  const Leaf *p = t->child[route(t, key)];
+  for (size_t i = 0; i < p->n; ++i)
+    if (p->key[i] == key) {
+      *out = p->value[i];
+      return true;
+    }
+  return false;
+}
+
+TreeResult tree_range(const BTree *t,int lo,int hi) {
+  TreeResult result={.count=0};
+  if (lo>=hi) return result;
+  const Leaf *p=t->child[route(t,lo)];
+  for (;p;p=p->next)
+    for (size_t i=0;i<p->n;++i) {
+      if (p->key[i]>=hi) return result;
+      if (p->key[i]>=lo)
+        result.pairs[result.count++]=(Pair){p->key[i],p->value[i]};
+    }
+  return result;
+}
+```
+
+### inspect.c
+
+```c
+#include "btree.h"
+#include <stdio.h>
+
+/* Validate an initialized object; never dereference a child before membership check. */
+bool tree_valid(const BTree *t) {
+  if (!t->n || t->n>LEAF_POOL) return false;
+  bool seen[LEAF_POOL]={false};
+  for (size_t i=0;i<t->n;++i) {
+    size_t id=LEAF_POOL;
+    for (size_t j=0;j<LEAF_POOL;++j)
+      if (t->child[i]==&t->pages[j]) {id=j;break;}
+    if (id==LEAF_POOL || seen[id]) return false;
+    seen[id]=true;
+    const Leaf *p=&t->pages[id];
+    if (!p->used || p->n>LEAF_MAX || (t->n>1 && p->n<2)) return false;
+    for (size_t j=1;j<p->n;++j)
+      if (p->key[j-1]>=p->key[j]) return false;
+    if (i && t->child[i-1]->key[t->child[i-1]->n-1]>=p->key[0]) return false;
+    if (p->next!=(i+1<t->n?t->child[i+1]:NULL)) return false;
+  }
+  for (size_t i=0;i<LEAF_POOL;++i) if(t->pages[i].used!=seen[i]) return false;
+  return true;
+}
+void print_leaves(const BTree *t) {
+  for (size_t i=0;i<t->n;++i) {
+    printf("leaf%zu:",i);
+    for (size_t j=0;j<t->child[i]->n;++j) printf(" %d",t->child[i]->key[j]);
+    puts("");
+  }
+}
+void print_keys(const BTree *t) {
+  bool first=true;
+  for (size_t i=0;i<t->n;++i)
+    for (size_t j=0;j<t->child[i]->n;++j) {
+      printf("%s%d",first?"":" ",t->child[i]->key[j]);
+      first=false;
     }
   puts("");
 }
-
-int main(void) {
-  BTree t;
-  tree_init(&t);
-  for (int key = 1; key <= 7; ++key)
-    if (!tree_put(&t, key, key * 10))
-      return 1;
-  range(&t, 2, 8);
-  return 0;
-}
 ```
+
+**Predict before running:** How many key/value pairs are returned by [2,8)?
 
 Output:
 
 ```text
-2 3 4 5 6 7
+keys=2 3 4 5 6 7
+values=20 30 40 50 60 70
+count=6
 ```
 
-The executed fixture uses [2,8), returning six keys across all three leaves. The general contract excludes the upper bound.
+Route 2 to leaf 0 and skip 1; copy 2, then 3,4 and 5,6,7 across links. Upper bound 8 is excluded. The output includes the copied values and exact count, not just keys.
+
+**Original range traversal across the leaf chain**
+
+| Leaf | Live keys | Returned pairs (key:value) |
+| --- | --- | --- |
+| 0 | 1 2 | 2:20; skip 1 |
+| 1 | 3 4 | 3:30, 4:40 |
+| 2 | 5 6 7 | 5:50, 6:60, 7:70 |
 
 **Watch for:** A range ending exactly at a separator must not duplicate or skip boundary keys.
 
@@ -1213,7 +1679,9 @@ No. The API uses a half-open [lo,hi) range.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/5). In main.c, replace range(&t, 2, 8) with range(&t, 3, 6). Run code and inspect the first and last returned keys. Which endpoint does this implementation include?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/5). Change tree_range(&t,2,8) to tree_range(&t,3,6). Predict keys 3 4 5, corresponding values 30 40 50, count 3. Explain why 6 is excluded.
+
+**Extend the example:** Restore between runs and try [5,5), [8,2), [−2,0) by using -2 in C, and [8,10). Expect empty keys/values lines and count=0. The independent fixture compares complete ordered pairs, not merely displayed endpoints.
 
 ### References and help
 
@@ -1227,7 +1695,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: database file format](https://www.sqlite.org/fileformat.html)
 - [NIST DADS: binary search trees](https://xlinux.nist.gov/dads/HTML/binarySearchTree.html)
 
-Native source: `native/examples/bplus-trees-5.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/bplus-trees-5/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=bplus-trees-5 RUN_ONLY=1
@@ -1237,21 +1705,41 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.6 Deletion, redistribution, and merging
 
-After deletion, a nonroot leaf below minimum occupancy must borrow from a sibling or merge. Routing and next links must remain valid.
+A deletion may underfill a leaf. With multiple leaves each needs at least two entries; borrow or merge adjacent leaves to restore occupancy.
 
-The implementation first tries a sibling with more than two entries, transferring one entry and preserving order. Otherwise it merges adjacent leaves, releases a pool slot, shifts root children, and repairs the forward link. The sole root leaf may be empty. This two-level model has no internal underflow beyond shrinking its root child array.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
+
+tree_erase routes and locates the key, then shifts later entries. Missing keys reject unchanged. If the only leaf remains or occupancy is at least two, stop. Otherwise prefer a left sibling with more than two pairs (move its largest pair to the front), else a right sibling with more than two (move its smallest pair to the end). If neither lends, merge with left if present, otherwise merge right into current. The underfilled one plus minimum two pairs fits four. Repair next links, mark the released pool leaf unused, shift root directory pointers and clear the unused last entry. Minima derive separators; reuse initializes released leaves. The sole leaf may be empty, but the root directory remains separate.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "btree.h"
+#include <stdio.h>
+
+int main(void) {
+  BTree t; tree_init(&t);
+  for (int key=1; key<=5; ++key)
+    if (!tree_put(&t,key,key*10)) return 1;
+  if (!tree_valid(&t)) return 1;
+  puts("start:"); print_leaves(&t);
+  if (!tree_erase(&t,1) || !tree_valid(&t)) return 1;
+  puts("after delete 1:"); print_leaves(&t);
+  if (!tree_erase(&t,2) || !tree_valid(&t)) return 1;
+  puts("after delete 2:"); print_leaves(&t);
+  printf("leaves=%zu remaining=",t.n);
+  print_keys(&t);
+  return 0;
+}
+```
+
+### btree.h
+
+```c
+#ifndef BTREE_H
+#define BTREE_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 enum { LEAF_MAX = 4, LEAF_POOL = 8 };
 typedef struct Leaf {
   int key[LEAF_MAX], value[LEAF_MAX];
@@ -1264,26 +1752,30 @@ typedef struct {
   Leaf *child[LEAF_POOL];
   size_t n;
 } BTree;
+
+typedef struct { int key,value; } Pair;
+typedef struct { Pair pairs[LEAF_POOL*LEAF_MAX]; size_t count; } TreeResult;
+void tree_init(BTree *t);
+size_t route(const BTree *t,int key);
+bool tree_find(const BTree *t,int key,int *out);
+bool tree_put(BTree *t,int key,int value);
+bool tree_erase(BTree *t,int key);
+TreeResult tree_range(const BTree *t,int lo,int hi);
+bool tree_valid(const BTree *t);
+void print_leaves(const BTree *t);
+void print_keys(const BTree *t);
+#endif
+```
+
+### insert.c
+
+```c
+#include "btree.h"
+
 void tree_init(BTree *t) {
-  memset(t, 0, sizeof *t);
-  t->n = 1;
+  *t = (BTree){.n = 1};
   t->pages[0].used = true;
   t->child[0] = &t->pages[0];
-}
-size_t route(const BTree *t, int key) {
-  size_t i = 0;
-  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
-    ++i;
-  return i;
-}
-bool tree_find(const BTree *t, int key, int *out) {
-  const Leaf *p = t->child[route(t, key)];
-  for (size_t i = 0; i < p->n; ++i)
-    if (p->key[i] == key) {
-      *out = p->value[i];
-      return true;
-    }
-  return false;
 }
 bool tree_put(BTree *t, int key, int value) {
   size_t at = route(t, key);
@@ -1345,6 +1837,13 @@ bool tree_put(BTree *t, int key, int value) {
   ++t->n;
   return true;
 }
+```
+
+### erase.c
+
+```c
+#include "btree.h"
+
 bool tree_erase(BTree *t, int key) {
   size_t at = route(t, key);
   Leaf *p = t->child[at];
@@ -1404,40 +1903,107 @@ bool tree_erase(BTree *t, int key) {
   for (size_t i = removed + 1; i < t->n; ++i)
     t->child[i - 1] = t->child[i];
   --t->n;
+  t->child[t->n] = NULL;
   return true;
 }
-void range(const BTree *t, int lo, int hi) {
-  const Leaf *p = t->child[route(t, lo)];
-  for (; p; p = p->next)
-    for (size_t i = 0; i < p->n; ++i) {
-      if (p->key[i] >= hi)
-        return;
-      if (p->key[i] >= lo)
-        printf("%d ", p->key[i]);
+```
+
+### lookup.c
+
+```c
+#include "btree.h"
+
+size_t route(const BTree *t, int key) {
+  size_t i = 0;
+  while (i + 1 < t->n && t->child[i + 1]->key[0] <= key)
+    ++i;
+  return i;
+}
+bool tree_find(const BTree *t, int key, int *out) {
+  const Leaf *p = t->child[route(t, key)];
+  for (size_t i = 0; i < p->n; ++i)
+    if (p->key[i] == key) {
+      *out = p->value[i];
+      return true;
+    }
+  return false;
+}
+
+TreeResult tree_range(const BTree *t,int lo,int hi) {
+  TreeResult result={.count=0};
+  if (lo>=hi) return result;
+  const Leaf *p=t->child[route(t,lo)];
+  for (;p;p=p->next)
+    for (size_t i=0;i<p->n;++i) {
+      if (p->key[i]>=hi) return result;
+      if (p->key[i]>=lo)
+        result.pairs[result.count++]=(Pair){p->key[i],p->value[i]};
+    }
+  return result;
+}
+```
+
+### inspect.c
+
+```c
+#include "btree.h"
+#include <stdio.h>
+
+/* Validate an initialized object; never dereference a child before membership check. */
+bool tree_valid(const BTree *t) {
+  if (!t->n || t->n>LEAF_POOL) return false;
+  bool seen[LEAF_POOL]={false};
+  for (size_t i=0;i<t->n;++i) {
+    size_t id=LEAF_POOL;
+    for (size_t j=0;j<LEAF_POOL;++j)
+      if (t->child[i]==&t->pages[j]) {id=j;break;}
+    if (id==LEAF_POOL || seen[id]) return false;
+    seen[id]=true;
+    const Leaf *p=&t->pages[id];
+    if (!p->used || p->n>LEAF_MAX || (t->n>1 && p->n<2)) return false;
+    for (size_t j=1;j<p->n;++j)
+      if (p->key[j-1]>=p->key[j]) return false;
+    if (i && t->child[i-1]->key[t->child[i-1]->n-1]>=p->key[0]) return false;
+    if (p->next!=(i+1<t->n?t->child[i+1]:NULL)) return false;
+  }
+  for (size_t i=0;i<LEAF_POOL;++i) if(t->pages[i].used!=seen[i]) return false;
+  return true;
+}
+void print_leaves(const BTree *t) {
+  for (size_t i=0;i<t->n;++i) {
+    printf("leaf%zu:",i);
+    for (size_t j=0;j<t->child[i]->n;++j) printf(" %d",t->child[i]->key[j]);
+    puts("");
+  }
+}
+void print_keys(const BTree *t) {
+  bool first=true;
+  for (size_t i=0;i<t->n;++i)
+    for (size_t j=0;j<t->child[i]->n;++j) {
+      printf("%s%d",first?"":" ",t->child[i]->key[j]);
+      first=false;
     }
   puts("");
 }
-
-int main(void) {
-  BTree t;
-  tree_init(&t);
-  for (int key = 1; key <= 5; ++key)
-    tree_put(&t, key, key * 10);
-  tree_erase(&t, 1);
-  tree_erase(&t, 2);
-  printf("leaves=%zu remaining=", t.n);
-  range(&t, 0, 99);
-  return 0;
-}
 ```
+
+**Predict before running:** After deleting 1, what pair is borrowed and what is the new separator?
 
 Output:
 
 ```text
+start:
+leaf0: 1 2
+leaf1: 3 4 5
+after delete 1:
+leaf0: 2 3
+leaf1: 4 5
+after delete 2:
+leaf0: 3 4 5
 leaves=1 remaining=3 4 5
 ```
 
-The first removal borrows from the right sibling; the second forces a merge into one leaf. Ordered keys and leaf-chain traversal still agree.
+Delete 1 from [1,2] makes [2]. Right [3,4,5] can lend 3, leaving [2,3] and [4,5], separator 4. Delete 2 makes [3]; right has only two, so merge right into left [3,4,5]. Root still contains one directory entry and next is NULL. This fixture exercises right borrowing and merging; the independent contract also covers left cases.
 
 ### Deletion can borrow first, then merge
 
@@ -1445,24 +2011,24 @@ Why do these two deletions leave one leaf?
 
 After inserting keys 1 through 5, the leaves contain 1,2 and 3,4,5. Deleting 1 leaves the first leaf below the two-key minimum, so it borrows 3 from the right leaf: 2,3 and 4,5. Deleting 2 leaves the first leaf short again; the right leaf cannot lend while retaining two keys. The leaves merge into 3,4,5, the right pool slot is released, and the root has one child.
 
-Leaf positions stay aligned across the three states. The released pool slot is reusable, not zeroed or freed. This bounded model keeps at least two keys per non-root leaf.
+Leaf positions stay aligned across the three states. The released pool slot is reusable, not zeroed or freed. When multiple leaves exist, each must have at least two keys; the sole leaf may be empty.
 
 **Watch for:** Deleting a key without repairing separators or sibling links can leave point queries passing while ranges fail.
 
-**Check:** Under this tree model’s occupancy rule, when may an empty leaf remain in the tree?
+**Check:** When may this model retain an empty leaf?
 
-1. For every nonroot leaf after deletion
-2. When it is the sole root leaf
+1. Any leaf after deletion
+2. Only when it is the sole leaf in the root directory
 
 <details><summary>Answer</summary>
 
-When it is the sole root leaf. The root has a special occupancy exception.
+Only when it is the sole leaf in the root directory. The two-entry minimum is waived for the only remaining leaf.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/6). In main.c, remove tree_erase(&t, 2); and run. Compare leaves= and remaining=. How does keeping key 2 affect whether entries need to move between leaves?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/6). Remove both the checked tree_erase(&t,2) line and the following puts("after delete 2:"); print_leaves(&t); line. Predict the retained two leaves and remaining 2 3 4 5. Run, then Reset to observe the later merge again.
 
-**Extend the example:** In a separate test, replay alternating insertions and deletions against a sorted-array reference. Record ordering, uniqueness, page occupancy, reachability, and ownership after each operation.
+**Extend the example:** Use the independent fixture to check left borrow/merge, non-underfull deletion, missing keys, final deletion and pool reuse. After every operation compare all key/value pairs, occupancy, reachability, next links and used flags. A pointer to a released pool leaf is no longer a valid logical locator.
 
 ### References and help
 
@@ -1476,7 +2042,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: database file format](https://www.sqlite.org/fileformat.html)
 - [NIST DADS: binary search trees](https://xlinux.nist.gov/dads/HTML/binarySearchTree.html)
 
-Native source: `native/examples/bplus-trees-6.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/bplus-trees-6/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=bplus-trees-6 RUN_ONLY=1
@@ -1486,19 +2052,21 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Implement an ordered index that remains valid when pages split.
+Test the bounded ordered index against a separate key/value reference and structural oracle.
 
-1. Generate insert/delete sequences and check ordering, uniqueness, occupancy, reachability, and pool ownership after each step.
-2. Alternate insertions and deletions against a sorted-array reference, including duplicates, missing keys, and exhausted page capacity.
+1. Choose Open Browser Linux below and run make check-examples PART=6. Inspect native/chapters/bplus-trees/contract.c in the source editor: it independently compares child membership, occupancy, ordering, leaf links, pool ownership and actual key/value pairs. Look for PASS B+ tree contract; operations=10240.
+2. To run the same fixture inline below, replace main.c with the contents of that file, leave all helper tabs intact, Run code and expect B+ tree contract passed; operations=10240, then Reset. The fixture tests both borrow/merge directions, duplicates, missing keys, capacity and pool reuse plus deterministic generated sequences.
+3. Extend the sequence tests or change the leaf capacities deliberately; maintain the documented root directory and occupancy contract. Do not copy an initialized BTree by ordinary struct assignment.
 
 ### Check your work
 
-- After each step, check key order, unique keys, leaf occupancy, next links, reachable pages, and ownership of free pool slots.
+- Compare complete pairs and all directory/pool states, not just successful lookups. Rejected duplicate, capacity and missing-key operations preserve the original logical state.
+- Compare typed ordered ranges against an independent sorted reference; test empty/inverted bounds.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=bplus-trees-6
+make check-examples PART=6
 ```
 
 Chapter workspace command: `make chapter CHAPTER=bplus-trees`.

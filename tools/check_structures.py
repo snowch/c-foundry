@@ -15,11 +15,14 @@ checks={
 'bplus-trees-6':r'''
 bool valid_tree(const BTree *t,const bool *present){
     if(t->n<1||t->n>LEAF_POOL)return false;
-    bool found[12]={0};size_t live_pages=0;int previous=0;bool have_previous=false;
+    bool found[12]={0},seen_pages[LEAF_POOL]={0};size_t live_pages=0;int previous=0;bool have_previous=false;
     for(size_t i=0;i<LEAF_POOL;++i)if(t->pages[i].used)++live_pages;
     if(live_pages!=t->n)return false;
     for(size_t page=0;page<t->n;++page){
         const Leaf *leaf=t->child[page];
+        size_t id=0;while(id<LEAF_POOL&&leaf!=&t->pages[id])++id;
+        if(id==LEAF_POOL||seen_pages[id])return false;
+        seen_pages[id]=true;
         if(!leaf->used||leaf->n>LEAF_MAX||(t->n>1&&leaf->n<2))return false;
         if(leaf->next!=(page+1<t->n?t->child[page+1]:NULL))return false;
         for(size_t j=0;j<leaf->n;++j){int key=leaf->key[j];
@@ -73,10 +76,18 @@ int main(void){
 '''
 }
 for example,main in checks.items():
-    original=(root/'native/examples'/(example+'.c')).read_text()
-    source=build/(example+'.c');source.write_text(original.split('int main(void)',1)[0]+main)
+    source=build/(example+'.c')
+    if example=='bplus-trees-6':
+        directory=root/'native/examples'/example
+        source.write_text('#include "btree.h"\n#include <stdint.h>\n#include <stdio.h>\n'+main)
+        sources=['-I',str(directory),str(source)]+[str(directory/name) for name in
+                 ('insert.c','erase.c','lookup.c','inspect.c')]
+    else:
+        original=(root/'native/examples'/(example+'.c')).read_text()
+        source.write_text(original.split('int main(void)',1)[0]+main)
+        sources=[str(source)]
     binary=build/example
     flags=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1']
     if args.sanitize:flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
-    subprocess.run(shlex.split(args.compiler)+flags+[str(source),'-o',str(binary)],check=True)
+    subprocess.run(shlex.split(args.compiler)+flags+sources+['-o',str(binary)],check=True)
     subprocess.run([str(binary)],check=True,timeout=20)

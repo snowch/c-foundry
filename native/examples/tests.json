@@ -1129,42 +1129,84 @@
     {
       "name": "Why databases use page-oriented trees",
       "input": "",
-      "expected": "root_children=3 leaf_capacity=4"
+      "expected": "root_children=3 leaf_capacity=4 splits=2\nleaf0: 1 2\nleaf1: 3 4\nleaf2: 5 6 7",
+      "sources": [
+        "bplus-trees-1/main.c",
+        "bplus-trees-1/insert.c",
+        "bplus-trees-1/erase.c",
+        "bplus-trees-1/lookup.c",
+        "bplus-trees-1/inspect.c"
+      ]
     }
   ],
   "bplus-trees-2": [
     {
       "name": "Leaf pages and internal pages",
       "input": "",
-      "expected": "leaf0 min=1 count=2\nleaf1 min=3 count=2\nleaf2 min=5 count=3"
+      "expected": "leaf0 min=1 count=2\nleaf1 min=3 count=2\nleaf2 min=5 count=3\nroute5=2 route4=1 route0=0",
+      "sources": [
+        "bplus-trees-2/main.c",
+        "bplus-trees-2/insert.c",
+        "bplus-trees-2/erase.c",
+        "bplus-trees-2/lookup.c",
+        "bplus-trees-2/inspect.c"
+      ]
     }
   ],
   "bplus-trees-3": [
     {
       "name": "Searching and ordered traversal",
       "input": "",
-      "expected": "found=1 value=60 missing=1"
+      "expected": "found=1 value=60 missing=1 retained=1",
+      "sources": [
+        "bplus-trees-3/main.c",
+        "bplus-trees-3/insert.c",
+        "bplus-trees-3/erase.c",
+        "bplus-trees-3/lookup.c",
+        "bplus-trees-3/inspect.c"
+      ]
     }
   ],
   "bplus-trees-4": [
     {
       "name": "Inserting keys and splitting pages",
       "input": "",
-      "expected": "leaves=2 left=2 right=3 boundary=3"
+      "expected": "leaves=2 left=2 right=3 boundary=3\nleaf0: 1 2\nleaf1: 3 4 5",
+      "sources": [
+        "bplus-trees-4/main.c",
+        "bplus-trees-4/insert.c",
+        "bplus-trees-4/erase.c",
+        "bplus-trees-4/lookup.c",
+        "bplus-trees-4/inspect.c"
+      ]
     }
   ],
   "bplus-trees-5": [
     {
       "name": "Range queries and linked leaves",
       "input": "",
-      "expected": "2 3 4 5 6 7"
+      "expected": "keys=2 3 4 5 6 7\nvalues=20 30 40 50 60 70\ncount=6",
+      "sources": [
+        "bplus-trees-5/main.c",
+        "bplus-trees-5/insert.c",
+        "bplus-trees-5/erase.c",
+        "bplus-trees-5/lookup.c",
+        "bplus-trees-5/inspect.c"
+      ]
     }
   ],
   "bplus-trees-6": [
     {
       "name": "Deletion, redistribution, and merging",
       "input": "",
-      "expected": "leaves=1 remaining=3 4 5"
+      "expected": "start:\nleaf0: 1 2\nleaf1: 3 4 5\nafter delete 1:\nleaf0: 2 3\nleaf1: 4 5\nafter delete 2:\nleaf0: 3 4 5\nleaves=1 remaining=3 4 5",
+      "sources": [
+        "bplus-trees-6/main.c",
+        "bplus-trees-6/insert.c",
+        "bplus-trees-6/erase.c",
+        "bplus-trees-6/lookup.c",
+        "bplus-trees-6/inspect.c"
+      ]
     }
   ],
   "planning-1": [
