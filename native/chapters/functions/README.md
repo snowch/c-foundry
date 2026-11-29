@@ -2,19 +2,20 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Give computations names so you can call them from other parts of a program. Follow arguments and return values, compare how long local objects exist, and test results independently of input and output.
+Give computations names so you can call them from other parts of a program. Follow arguments and return values, compare how long local objects exist, and test results independently of input and output. Return to the manual reading map to distinguish fixed parameters from a variable number of arguments.
 
 ## Outcomes
 
 - Write a prototype, definition, and call with a clear return value.
 - Explain parameter copies, local scope, and persistent static storage.
 - Decompose and test small computations using representative boundaries.
+- Read an ellipsis in a prototype, identify promoted argument types and test a bounded variadic contract.
 
 ## 4.1 Parameters, return values, and prototypes
 
 A function is a named piece of code that can receive values and return a result. A call supplies arguments, runs the function body and returns control to the caller.
 
-A function definition includes its body. A declaration tells the compiler the function’s name and type. A prototype is a declaration that specifies parameter types. In `int twice(int value)`, value is the parameter, and int is both its type and the return type. The call `twice(21)` supplies the argument 21. In C17, use `void` in the parameter list to declare a function that takes no arguments.
+A function definition includes its body. A declaration tells the compiler the function’s name and type. A prototype is a declaration that specifies parameter types. In `int twice(int value)`, value is the parameter, and int is both its type and the return type. The call `twice(21)` supplies the argument 21. In C17, use `void` in the parameter list to declare a function that takes no arguments. Return to [the manual reading map](https://snowch.github.io/c-foundry/#/chapter/first-program/6) and open [printf(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/printf.3/SYNOPSIS). Its ellipsis (...) follows the fixed format parameter and allows additional arguments. The header `<stdio.h>` supplies the declaration. The [LIBRARY](https://snowch.github.io/c-foundry/#/manual/printf.3/LIBRARY) section names the standard C library (libc); the usual C compiler driver links it for this kind of program. Read the documented declaration rather than pasting Linux-specific annotations into a C17 program.
 
 ### main.c
 
@@ -80,6 +81,7 @@ The argument 21 initializes the parameter value. The body computes 42 and return
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: functions (included in the explanation above) — Read declarations, parameter types, and the rules for calling functions.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: object lifetime (included in the explanation above) — Check when an object exists and when access through a pointer becomes invalid.
 
 **Optional further reading (internet required):**
@@ -107,7 +109,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 C passes arguments by value: a parameter receives a value of its own. Assigning to that parameter does not replace the caller’s variable.
 
-A function parameter is a separate object initialized from the argument value. Changing the parameter leaves the caller’s object unchanged. Return a result and assign it in the caller when the caller needs an update. Part 2 passes addresses so a function can access existing objects. Those addresses are also passed by value.
+A function parameter is a separate object initialized from the argument value. Changing the parameter leaves the caller’s object unchanged. Return a result and assign it in the caller when the caller needs an update. Part 2 passes addresses so a function can access existing objects. Those addresses are also passed by value. For arguments corresponding to the ellipsis, C applies default argument promotions. A signed char or signed short becomes int; a float becomes double. Other small integer types follow the integer promotion rules, which can yield unsigned int if int cannot represent all their values. The receiving function needs a contract specifying which promoted types to retrieve. These rules describe C values; the machine-call model below illustrates a particular calling convention.
 
 ### main.c
 
@@ -186,7 +188,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Where can you use the name count? When does its object exist? Scope answers the first question. Lifetime answers the second.
 
-Scope is the region of source where a name is visible. Storage duration describes how long an object has storage. An ordinary local int has automatic storage duration. Each call creates a new instance for its block. A local static int has static storage duration and exists for the whole program run. Its name is still visible only within its scope. [Chapter 9 covers names and linkage across files](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2).
+Scope is the region of source where a name is visible. Storage duration describes how long an object has storage. An ordinary local int has automatic storage duration. Each call creates a new instance for its block. A local static int has static storage duration and exists for the whole program run. Its name is still visible only within its scope. [Chapter 9 covers names and linkage across files](https://snowch.github.io/c-foundry/#/chapter/larger-programs/2). A variadic function uses a local `va_list` from `<stdarg.h>` to track additional arguments. Start it with `va_start` and finish with `va_end` before the function returns. Each independent copy initialized with `va_copy` also needs its own `va_end`. The representation of a va_list is implementation-defined; use these operations rather than trying to inspect or assign its internals.
 
 ### Scope entry and object lifetime
 
@@ -282,7 +284,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Split a program into functions when each can do a clear job. Start with a calculation that accepts values and returns a result. Let the caller handle reading and printing.
 
-A rectangle calculator needs two results. Give area and perimeter separate functions that receive width and height. The example supplies fixed dimensions. In the practice, main reads and validates dimensions between 1 and 100, then calls both helpers and formats their results.
+A rectangle calculator needs two results. Give area and perimeter separate functions that receive width and height. The example supplies fixed dimensions. In the practice, main reads and validates dimensions between 1 and 100, then calls both helpers and formats their results. The format argument to printf tells it which additional arguments to retrieve. Here the two %d conversions require two int values; the callee has no general way to infer arbitrary argument types or their count. Read [DESCRIPTION in printf(3)](https://snowch.github.io/c-foundry/#/manual/printf.3/DESCRIPTION) to confirm the contract. Keep the fixed-signature calculation helpers and leave formatting in main. Later, the strings and pointers lessons explain format strings and the vprintf family in more detail.
 
 ### main.c
 
@@ -336,6 +338,7 @@ Formatting the returned area and perimeter. Keeping I/O at the boundary leaves t
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: functions (included in the explanation above) — Read declarations, parameter types, and the rules for calling functions.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: object lifetime (included in the explanation above) — Check when an object exists and when access through a pointer becomes invalid.
 
 **Optional further reading (internet required):**
@@ -355,17 +358,41 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A function’s contract describes the result it should return for valid inputs. Test ordinary inputs and values near boundaries where its behavior changes.
 
-For maximum(a, b), test a larger first argument, a larger second argument and equal arguments. Include negative values and zero. The `assert` macro from `<assert.h>` checks a condition when assertions are enabled. When the condition is false, the program reports a failure and terminates. Defining `NDEBUG` before including the header disables the checks. Keep input validation and required operations outside assertions.
+For maximum(a, b), test a larger first argument, a larger second argument and equal arguments. Include negative values and zero. The `assert` macro from `<assert.h>` checks a condition when assertions are enabled. When the condition is false, the program reports a failure and terminates. Defining `NDEBUG` before including the header disables the checks. Keep input validation and required operations outside assertions. The next helper accepts a count followed by that many int arguments, each between 0 and 100. Counts from 0 through 4 are allowed. It returns -1 for an out-of-range count or value; callers must still supply the stated number and promoted type of arguments. The helper uses a copied va_list to validate all values, then reads the original list to compute the total. A bounded count alone cannot detect missing arguments.
 
 ### main.c
 
 ```c
 #include <stdio.h>
 #include <assert.h>
+#include <stdarg.h>
 
 int maximum(int a, int b) {
     if (a > b) return a;
     return b;
+}
+
+int bounded_total(int count, ...) {
+    if (count < 0 || count > 4) return -1;
+    va_list values, check;
+    va_start(values, count);
+    va_copy(check, values);
+
+    int valid = 1;
+    for (int i = 0; i < count; i++) {
+        int value = va_arg(check, int);
+        if (value < 0 || value > 100) valid = 0;
+    }
+    va_end(check);
+
+    int total = 0;
+    if (valid) {
+        for (int i = 0; i < count; i++) {
+            total += va_arg(values, int);
+        }
+    }
+    va_end(values);
+    return valid ? total : -1;
 }
 
 int main(void) {
@@ -373,21 +400,33 @@ int main(void) {
     assert(maximum(-3, 0) == 0);
     assert(maximum(4, 4) == 4);
     puts("checks passed");
+    signed char small = 3;
+    short medium = 7;
+    printf("total=%d\n", bounded_total(2, small, medium));
+    printf("zero=%d\n", bounded_total(0));
+    printf("limit=%d\n", bounded_total(4, 100, 100, 100, 100));
+    printf("rejected=%d\n", bounded_total(5, 1, 2, 3, 4, 5));
+    printf("bad value=%d\n", bounded_total(2, 3, 101));
     return 0;
 }
 ```
 
-**Predict before running:** Which of the original assertions exercises each return path?
+**Predict before running:** Which of the original assertions exercises each return path? Predict the total, zero, limit, rejected and bad value lines before running. Which traversal reads each argument and which calls return an error?
 
 Output:
 
 ```text
 checks passed
+total=10
+zero=0
+limit=400
+rejected=-1
+bad value=-1
 ```
 
-The assertions check (5, 2), (-3, 0) and (4, 4). With assertions enabled, the final puts runs only after all three pass. These cases give evidence for specific inputs. Inspect both return paths to explain why they work.
+The assertions check (5, 2), (-3, 0) and (4, 4). With assertions enabled, the puts call runs only after all three pass. These cases give evidence for specific inputs. Inspect both return paths to explain why they work. In bounded_total, va_start initializes values after the fixed count parameter. va_copy initializes check at that same position. Each va_arg retrieves the next argument as the specified promoted type and advances only its own list. The check traversal accepts 3 and 7, and the second traversal retrieves them again. The signed char and short arguments have been promoted to int. The sum cannot exceed 400. The zero case reads no arguments, the invalid count returns before reading any, and the invalid value prevents the sum traversal. Both initialized lists are ended on every path. The two traversals are a teaching example; one pass would suffice for this sum.
 
-**Watch for:** An output check can pass even if a program uses the wrong method. Explain the control flow and input constraints along with the tests you run.
+**Watch for:** An output check can pass even if a program uses the wrong method. Explain the control flow and input constraints along with the tests you run. Never request a variadic argument of the wrong promoted type or read beyond supplied arguments. The count is a caller contract. Do not try mismatched calls to see what happens; their behavior can be undefined. The vprintf signature accepts a va_list instead of an ellipsis; forwarding format strings and their required types is revisited with pointers and strings.
 
 **Check:** Why should a required increment not be written inside assert?
 
@@ -401,7 +440,7 @@ An assertion can be disabled, so the required increment would be skipped. Removi
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/5). In main.c, add assert(maximum(-5, -2) == -2); immediately before puts. Predict whether the check passes, then choose Run code. Confirm checks passed in Console. Change the expected result to -5 and run again. Find the failed assertion in Compiler and execution messages. Console may keep the earlier successful output and label it as previous. Restore the expected result to -2 and run again.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/functions/5). In main.c, add assert(maximum(-5, -2) == -2); immediately before puts. Predict whether the check passes, then choose Run code. Confirm checks passed in Console. Change the expected result to -5 and run again. Find the failed assertion in Compiler and execution messages. Console may keep the earlier successful output and label it as previous. Restore the expected result to -2 and run again. Then change small from 3 to 8 and medium from 7 to 4. Predict all five numeric output lines before running. For a different transfer, change the first bounded_total call to bounded_total(4, small, 0, medium, 9). Predict the total and run. Restore the starter to recover the original.
 
 **Extend the example:** Restore the starter. Reverse a > b in maximum to a < b, run, and identify the first failed assertion. Repair the comparison. Include limits.h and add assert(maximum(INT_MIN, INT_MAX) == INT_MAX); before puts. Run it. Then add a test with the arguments reversed. For each test, name the return path it covers.
 
@@ -427,7 +466,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
-The rectangle practice separates calculation from input and output. The loops practice applies the same idea to a running sum.
+The rectangle practice separates calculation from input and output. The loops practice applies the same idea to a running sum. Keep their fixed parameter types: neither task needs an ellipsis. Use the boundary cases to check each helper independently.
 
 ### Build a rectangle calculator
 

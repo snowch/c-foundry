@@ -143,7 +143,7 @@
     {
       "name": "Testing functions independently",
       "input": "",
-      "expected": "checks passed"
+      "expected": "checks passed\ntotal=10\nzero=0\nlimit=400\nrejected=-1\nbad value=-1"
     }
   ],
   "arrays-strings-1": [

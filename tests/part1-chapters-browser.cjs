@@ -625,7 +625,7 @@ const chapters = {
   },
   functions: {
     practices: ['functions', 'loops'],
-    starters: ['42', '10 11', '1\n2', 'area=12 perimeter=14', 'checks passed'],
+    starters: ['42', '10 11', '1\n2', 'area=12 perimeter=14', 'checks passed\ntotal=10\nzero=0\nlimit=400\nrejected=-1\nbad value=-1'],
     variants: {
       1: [
         { edits: [['int twice(int value) {\n    return value * 2;\n}', 'int twice(int value);'],
@@ -645,11 +645,13 @@ const chapters = {
       ],
       4: [{ edits: [['width = 3', 'width = 5']], output: 'area=20 perimeter=18' }],
       5: [
+        { edits: [['small = 3', 'small = 8'], ['medium = 7', 'medium = 4']], output: 'checks passed\ntotal=12\nzero=0\nlimit=400\nrejected=-1\nbad value=-1' },
+        { edits: [['small = 3', 'small = 8'], ['medium = 7', 'medium = 4'], ['bounded_total(2, small, medium)', 'bounded_total(4, small, 0, medium, 9)']], output: 'checks passed\ntotal=21\nzero=0\nlimit=400\nrejected=-1\nbad value=-1' },
         { edits: [['a > b', 'a < b']], error: /assertion.*failed/i },
-        { edits: [['    puts', '    assert(maximum(-5, -2) == -2);\n    puts']], output: 'checks passed' },
+        { edits: [['    puts', '    assert(maximum(-5, -2) == -2);\n    puts']], output: 'checks passed\ntotal=10\nzero=0\nlimit=400\nrejected=-1\nbad value=-1' },
         { edits: [['    puts', '    assert(maximum(-5, -2) == -5);\n    puts']], error: /assertion.*failed/i },
         { edits: [['#include <assert.h>', '#include <assert.h>\n#include <limits.h>'],
-          ['    puts', '    assert(maximum(INT_MIN, INT_MAX) == INT_MAX);\n    assert(maximum(INT_MAX, INT_MIN) == INT_MAX);\n    puts']], output: 'checks passed' }
+          ['    puts', '    assert(maximum(INT_MIN, INT_MAX) == INT_MAX);\n    assert(maximum(INT_MAX, INT_MIN) == INT_MAX);\n    puts']], output: 'checks passed\ntotal=10\nzero=0\nlimit=400\nrejected=-1\nbad value=-1' }
       ]
     },
     models: {
@@ -2306,6 +2308,51 @@ async function verifyChapter(browser, url, chapter, cases) {
         assert.equal(await editor.inputValue(), starter);
         await run(expected);
       }
+    }
+    if (chapter === 'functions') {
+      await page.goto(url + '#/chapter/functions/5');
+      const original = await editor.inputValue();
+      const draft = edited(original, [['small = 3', 'small = 8'], ['medium = 7', 'medium = 4']]);
+      await editor.fill(draft);
+      await page.goto(url + '#/chapter/functions/1');
+      const unrelated = (await editor.inputValue()) + '\n// retained prototype draft';
+      await editor.fill(unrelated);
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 120000 });
+      await context.setOffline(true);
+      try {
+        await page.locator('a[href="#/manual/printf.3/SYNOPSIS"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(), /printf\(3\)/);
+        assert.match(await page.locator('#SYNOPSIS').locator('..').textContent(), /printf[\s\S]*\.\.\./);
+        await page.goBack();
+        assert.equal(await editor.inputValue(), unrelated);
+        await page.locator('a[href="#/manual/printf.3/LIBRARY"]').click();
+        assert.match(await page.locator('#LIBRARY').locator('..').textContent(), /Standard C library/);
+        await page.goBack();
+        assert.equal(await editor.inputValue(), unrelated);
+        await page.goto(url + '#/chapter/functions/4');
+        await page.locator('a[href="#/manual/printf.3/DESCRIPTION"]').click();
+        assert.match(await page.locator('#DESCRIPTION').locator('..').textContent(), /format/);
+        await page.goBack();
+        await page.goto(url + '#/chapter/functions/5');
+        await page.reload();
+        assert.equal(await editor.inputValue(), draft);
+        for (const width of [320, 390, 768]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+        await page.screenshot({ path: 'test-results/functions-variadic-768.png', fullPage: true });
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({ width: 390, height: 900 });
+      }
+      const tools = page.locator('#editor-tools');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#reset-button').click();
+      assert.equal(await editor.inputValue(), original);
+      await run(cases.starters[4]);
+      await page.goto(url + '#/chapter/functions/1');
+      assert.equal(await editor.inputValue(), unrelated);
     }
     if (cases.nativeProject) {
       const command = 'make project PROJECT=' + cases.nativeProject;

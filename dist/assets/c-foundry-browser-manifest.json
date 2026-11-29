@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1298167,
-  "sha256": "58e2bf475df3a5ee44debf61d7f2f3e4cd4ac8364ec88669fe1663b1eb5befb2",
+  "bytes": 1300656,
+  "sha256": "6249a464a33a84577eb5b28e9a9e89de7b84fbc4d654617bd778b439c7b76f11",
   "files": [
     {
       "path": "LICENSE",
@@ -921,8 +921,8 @@
     },
     {
       "path": "native/chapters/functions/README.md",
-      "bytes": 21198,
-      "sha256": "d324933739d09da7ae779b1d96a50c8278a939a6b77472a965413e2f31b70f17"
+      "bytes": 26591,
+      "sha256": "43f1b317b33c6443b92a906d1b17e8d5ec54ab6dc864cf8a0c014a565e8c0328"
     },
     {
       "path": "native/chapters/graphs/README.md",
@@ -2106,8 +2106,8 @@
     },
     {
       "path": "native/examples/functions-5.c",
-      "bytes": 267,
-      "sha256": "3beefa153b80ec9b850c1ab9a9c88c70307dde2b2b66dd292cf41d17a90d0107"
+      "bytes": 1146,
+      "sha256": "a9156d7608374d05225eb7898767500de70fc6bb4c6eb530a726b72d574791bc"
     },
     {
       "path": "native/examples/graphs-1.c",
@@ -3721,8 +3721,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 51991,
-      "sha256": "7948af11a505ad7029736cd9709c2f135826fa493ab5a38956dbe0e979cc1ec3"
+      "bytes": 52047,
+      "sha256": "34ea071d1b16d0f50bf1be8a35429a7530b3df335d653f5be75f0731f5adcbe5"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4763,6 +4763,11 @@
       "path": "tools/check_tinydb_query.py",
       "bytes": 3398,
       "sha256": "7b70f19e9beab660c38812931246b99bb0a2f480fb1d3436c94d0b5561d9c620"
+    },
+    {
+      "path": "tools/check_variadic_contract.py",
+      "bytes": 2699,
+      "sha256": "65dbd57ef2e9d3cc37db4734a12272431a6628da997eee2bdc6f98bcbebe9b67"
     },
     {
       "path": "tools/debug_lab.py",
