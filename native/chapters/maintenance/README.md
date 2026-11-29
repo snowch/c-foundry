@@ -16,7 +16,7 @@ A log sequence number (LSN) identifies a position in a stable ordered log. Recov
 
 Also editable and runnable inline in the browser course. This typed, single-owner model runs in the inline C17 toolchain. Use Browser Linux for the separate actual POSIX checkpoint fixture. The model is not a disk or power-failure test.
 
-The trusted checkpoint publishes value10 at committed log position3. This model uses typed in-memory records and a caller-supplied valid checkpoint, not encoded bytes. Skip only the retained leading prefix at or below that initial applied LSN. Once suffix replay begins, every record must have the next LSN and matching transaction rules. BEGIN creates one pending value; SET changes pending; only matching COMMIT publishes value and applied LSN together. An open tail or invalid suffix keeps the last complete commit; distinguish status and accepted suffix count. A duplicate after publication is invalid rather than silently skipped as an old prefix. UINT64_MAX prevents increment wrap.
+The trusted checkpoint publishes value10 at committed log position3. This model uses typed in-memory records and a caller-supplied valid checkpoint, not encoded bytes. Skip only the retained leading prefix at or below that initial applied LSN. Once suffix replay begins, every record must have the next LSN and matching transaction rules. BEGIN creates one pending value; SET changes pending; only matching COMMIT publishes value and applied LSN together. An open tail or invalid suffix keeps the last complete commit; distinguish status and accepted suffix count. A duplicate after publication is invalid rather than silently skipped as an old prefix. UINT64_MAX prevents increment wrap. Native host CI additionally tests zero transaction ID, a nested BEGIN, a mismatched transaction, a supplied checkpoint inside a retained transaction, the last representable commit and a wrapped suffix. That test can reject a visible unmatched COMMIT but cannot authenticate the trusted checkpoint or skipped prefix.
 
 ### main.c
 
@@ -215,7 +215,7 @@ Output:
 checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1
 ```
 
-The result prints decoded checkpoint10/LSN3 and actual WAL size zero. The original named files are retained by the runner when KEEP_FILES=1. A separate retained-log run leaves the same checkpoint but seven old-log bytes. No fixture simulates a power failure or proves a filesystem's durability under every crash.
+The result prints decoded checkpoint10/LSN3 and actual WAL size zero. The original named files are retained by the runner when KEEP_FILES=1. A separate retained-log run leaves the same checkpoint but seven old-log bytes. No fixture simulates a power failure or proves a filesystem's durability under every crash. The native-host test tools/check_checkpoint_protocol.py injects known syscall failure returns and checks actual isolated files: old WAL remains seven bytes for temp sync, rename, directory sync and truncate failures. After successful truncation followed by final-sync failure the WAL is already zero bytes. A visible renamed snapshot after directory-sync failure is not evidence of durable publication.
 
 **Watch for:** The isolated path check is not a general replacement/locking protocol. Never retire the only old log before a valid checkpoint is safely published under the real storage contract.
 
@@ -506,7 +506,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Verify typed replay, actual isolated checkpoint publication, and bounded generation-tagged reclamation.
 
-1. Run maintenance-1 with changed SET; compare complete/repeat/open/gap/duplicate status and applied positions.
+1. Run maintenance-1 with changed SET; compare complete/repeat/open/gap/duplicate status and applied positions. On native Linux host or CI run python3 tools/check_checkpoint_protocol.py --compiler gcc, and repeat with clang. Read native/checkpoint-checks/README.md for independent typed replay cases and seven actual file checks, including controlled syscall failure returns. Browser Linux uses the regular fixture below.
 2. Run make example EXAMPLE=maintenance-2 KEEP_FILES=1 in Browser Linux. Verify .build/files/maintenance-2 with python3 tools/check_checkpoint_fixture.py .build/files/maintenance-2. Compare decoded fields and independent bytes. Use separate edits for value17 and retained-log stop; no learner files.
 3. Run maintenance-3 and its valid-copy edit; check exact page preservation, retained byte identity, root/snapshot/WAL reuse guards and stale generation.
 4. Choose Open Browser Linux and run make check-examples PART=9. Extend your own pager and log only after defining complete reachability, publication and retention contracts.
@@ -514,7 +514,7 @@ Verify typed replay, actual isolated checkpoint publication, and bounded generat
 ### Check your work
 
 - Only complete matching commits advance applied LSN; explicit open/invalid status preserves the last commit.
-- Check the actual checkpoint bytes and old-log retirement after publication; a retained-log variant is a controlled stop, not a crash test.
+- Check the actual checkpoint bytes and old-log retirement after publication; a retained-log variant is a controlled stop, not a crash test. Failure-return tests distinguish file bytes after each stage from durable crash recovery.
 - Reject reuse while any modeled dependency remains, and reject old-generation handles after actual reuse. Check valid page ranges before touching bytes.
 
 Audit command (checks the documented portable target, not every extension):

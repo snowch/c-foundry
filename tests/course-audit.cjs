@@ -345,12 +345,16 @@ function collect(chapterId, revision, overrides = {}) {
           }
         }
         if (chapterId === 'maintenance') {
-          const tool='tools/check_checkpoint_fixture.py';
+          for(const tool of ['tools/check_checkpoint_fixture.py','tools/check_checkpoint_protocol.py']) {
           const exists=revision
             ? !!execFileSync('git',['ls-tree','--name-only',revision,'--',tool],{encoding:'utf8'}).trim()
             : Object.hasOwn(overrides,tool)||fs.existsSync(tool);
-          if(exists)for(const [index,line] of sourceText(tool).split('\n').entries())
-            if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
+          if(exists){
+            if(tool.endsWith('protocol.py'))collectNativeWorkspace(route,'native/checkpoint-checks');
+            for(const [index,line] of sourceText(tool).split('\n').entries())
+              if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
+          }
+          }
         }
         if (chapterId === 'multi-client') {
           const tool = 'tools/check_admission.py';
@@ -766,5 +770,8 @@ if (mode === '--diff') {
   const changedCheckpoint=mutate(fs.readFileSync(checkpointTool,'utf8'),'PASS independent checkpoint bytes','unreviewed checkpoint diagnostic');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[checkpointTool]:changedCheckpoint}),
     'maintenance',checkpointAudit),/tools\/check_checkpoint_fixture\.py line/);
+  const protocolTool='tools/check_checkpoint_protocol.py';
+  const changedProtocol=mutate(fs.readFileSync(protocolTool,'utf8'),'PASS controlled syscall-return boundaries','unreviewed test message');
+  assert.throws(()=>reconcile(collect('maintenance',undefined,{[protocolTool]:changedProtocol}), 'maintenance',checkpointAudit),/tools\/check_checkpoint_protocol\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1235462,
-  "sha256": "22776d664ad55d2536320b7afeb3b12db90eb380c61d87dfcb8fdb1207c82067",
+  "bytes": 1238641,
+  "sha256": "37b75d6728ba71ec0b772ec326071a0ce376b34e2d3f854652abc74322301017",
   "files": [
     {
       "path": "LICENSE",
@@ -826,8 +826,8 @@
     },
     {
       "path": "native/chapters/maintenance/README.md",
-      "bytes": 28317,
-      "sha256": "c51356a4993fe1de094d9ed22facbfc71cb76a8437a5b5dd51fccdd7b3ae2671"
+      "bytes": 29436,
+      "sha256": "79dca09e54fc7c25a047b8c1f32dd1ec3acf42f8797b1cc6ad917b5a94c1c68c"
     },
     {
       "path": "native/chapters/multi-client/README.md",
@@ -1003,6 +1003,21 @@
       "path": "native/chapters/values/README.md",
       "bytes": 19982,
       "sha256": "cad8dcc27d77375344dc1df770545037832accc7357fb394fe73774b2cba4f9e"
+    },
+    {
+      "path": "native/checkpoint-checks/README.md",
+      "bytes": 2029,
+      "sha256": "4d4078056ea04b081dd25addcb4707e88074e151e731a75e94ce0fcee81c8649"
+    },
+    {
+      "path": "native/checkpoint-checks/failures.c",
+      "bytes": 1156,
+      "sha256": "57dde6455adbd3f77d9449aa535827c0d27bbf3e865cf26fe4d5d87c7feaa014"
+    },
+    {
+      "path": "native/checkpoint-checks/replay.c",
+      "bytes": 2138,
+      "sha256": "12b6de975907ad4fdbb9dab06b0c96eb26829ba0e4bc036fe44afd848b545fec"
     },
     {
       "path": "native/cli/tinydb.c",
@@ -2226,8 +2241,8 @@
     },
     {
       "path": "native/examples/maintenance-1/README.md",
-      "bytes": 6480,
-      "sha256": "f76cfc116b78a96d5ae143130756a1701e8592130a0869fe244ecb767e83e61a"
+      "bytes": 6796,
+      "sha256": "13208d122851398f0abf9cbac76faed992262ef1a4746b4dcac6600b65b85163"
     },
     {
       "path": "native/examples/maintenance-1/main.c",
@@ -2236,8 +2251,8 @@
     },
     {
       "path": "native/examples/maintenance-2/README.md",
-      "bytes": 7637,
-      "sha256": "db7f12634d1194f7fc0cc2c6002bcba18790f16e32cbbbc5cd382df3058eeef4"
+      "bytes": 8040,
+      "sha256": "72713df1c301893dad6f3a038dd140dbc1608ca4181598d9c540e5572c4f3c6e"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
@@ -4363,6 +4378,11 @@
       "path": "tools/check_checkpoint_fixture.py",
       "bytes": 899,
       "sha256": "cff3f2fc26962b0850b1126391b762866473d00456a8ae21a54165e17772e179"
+    },
+    {
+      "path": "tools/check_checkpoint_protocol.py",
+      "bytes": 2668,
+      "sha256": "77c92929ac174cc5fa69cec35563c7eb7fc75d16b58200ae2a48b54cf0ee389b"
     },
     {
       "path": "tools/check_cli.py",
