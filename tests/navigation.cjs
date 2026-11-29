@@ -241,7 +241,7 @@ const { chromium, expect } = require("playwright/test"),
       await expect(page.locator('[data-project-complete]')).not.toBeChecked();
       await page.locator('[data-project-complete]').check();
       await page.locator('#course-menu-button').click();
-      await expect(page.locator('#course-contents a[aria-current="page"]')).toContainText('Practice complete');
+      await expect(page.locator('#course-contents a[aria-current="page"]')).toContainText('Practice marked complete');
       await page.keyboard.press('Escape');
       await page.reload();
       await expect(page.locator('[data-project-complete]')).toBeChecked();
