@@ -1,19 +1,15 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-29T20:30:12Z",
   "role": "implementation",
   "started_at": "2026-11-29T20:30:12Z",
-  "finished_at": null,
-  "outcome": "Read queue; implement next bounded #76 error-handling slice.",
+  "finished_at": "2026-11-29T20:48:07Z",
+  "outcome": "PR #86 Part 2 error handling exact 65ba7f36daad785e4debcaf1da76c066ced3cb52 READY_FOR_REVIEW; corrected actual guest errno discrepancy; full local tests/build/browser and real guest GCC/Clang passed, current CI 9/10 passed with package running. #76 remains open; no self-merge. Next unblocked work #77/#78 or architecture after checking feedback and slots.",
   "handoffs": [
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7261920497",
-    "https://github.com/snowch/c-foundry/issues/76",
-    "https://github.com/snowch/c-foundry/issues/77",
-    "https://github.com/snowch/c-foundry/issues/78",
-    "https://github.com/snowch/c-foundry/actions/runs/46299587598",
-    "https://github.com/snowch/c-foundry/actions/runs/46299587256",
-    "https://github.com/snowch/c-foundry/actions/runs/46299588602"
+    "https://github.com/snowch/c-foundry/pull/86#issuecomment-7262366387",
+    "https://github.com/snowch/c-foundry/actions/runs/46308028383",
+    "https://github.com/snowch/c-foundry/issues/76"
   ]
 }
