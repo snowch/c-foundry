@@ -2663,7 +2663,7 @@
       "field": "line 51",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_update(&db, 4, NULL, 13) == DB_INVALID);",
+      "replacement": "expect_same(&db, &before);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2672,7 +2672,7 @@
       "field": "line 52",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_update(&db, 4, \"valid\", 101) == DB_INVALID);",
+      "replacement": "/* Validation must precede lookup, including when the ID is absent.",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2681,7 +2681,7 @@
       "field": "line 53",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_update(&db, 8, \"absent\", 20) == DB_NOT_FOUND);",
+      "replacement": "* Check the entire logical table immediately after each failed update. */",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2690,7 +2690,7 @@
       "field": "line 54",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_delete(&db, -1) == DB_INVALID);",
+      "replacement": "CHECK(db_update(&db, 0, \"valid\", 13) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2699,7 +2699,7 @@
       "field": "line 55",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_delete(&db, 8) == DB_NOT_FOUND);",
+      "replacement": "expect_same(&db, &before);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2708,7 +2708,7 @@
       "field": "line 56",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_find(&db, -1, &out) == DB_INVALID);",
+      "replacement": "CHECK(db_update(&db, -1, \"valid\", 13) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2717,7 +2717,7 @@
       "field": "line 57",
       "kind": "C source",
       "original": null,
-      "replacement": "expect_row(&out, 7, \"Grace\", 100);",
+      "replacement": "expect_same(&db, &before);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2726,7 +2726,7 @@
       "field": "line 58",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_find(&db, 4, NULL) == DB_INVALID);",
+      "replacement": "CHECK(db_update(&db, 4, NULL, 13) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2741,106 +2741,16 @@
     },
     {
       "source": "native/projects/tinydb/tests.c",
+      "field": "line 60",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 4, \"valid\", 101) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
       "field": "line 61",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_update(&db, 4, \"1234567890123456789012345678901\", 42) == DB_OK);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 62",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_find(&db, 4, &out) == DB_OK);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 63",
-      "kind": "C source",
-      "original": null,
-      "replacement": "expect_row(&out, 4, \"1234567890123456789012345678901\", 42);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 64",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db.rows[0].id == 4 && db.rows[1].id == 7);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 65",
-      "kind": "C source",
-      "original": null,
-      "replacement": "for (int id = 10; id < 10 + DB_CAPACITY - 2; ++id)",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 66",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_insert(&db, id, \"fill\", id) == DB_OK);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 67",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db.count == DB_CAPACITY);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 68",
-      "kind": "C source",
-      "original": null,
-      "replacement": "before = db;",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 69",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_insert(&db, 99, \"overflow\", 70) == DB_FULL);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 70",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_insert(&db, 4, \"dupe while full\", 70) == DB_DUPLICATE);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 71",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_insert(&db, 99, \"\", 70) == DB_INVALID);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 72",
       "kind": "C source",
       "original": null,
       "replacement": "expect_same(&db, &before);",
@@ -2849,10 +2759,109 @@
     },
     {
       "source": "native/projects/tinydb/tests.c",
+      "field": "line 62",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 8, \"\", 20) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 63",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 64",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 8, \"absent\", -1) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 65",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 66",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 8, \"absent\", 20) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 67",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 68",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* The nonempty table must also preserve a prior successful output row. */",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 69",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 17, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 70",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 7, \"Grace\", 100);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 71",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 72",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, -1) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
       "field": "line 73",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_delete(&db, 11) == DB_OK);",
+      "replacement": "CHECK(db_delete(&db, 8) == DB_NOT_FOUND);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2861,7 +2870,7 @@
       "field": "line 74",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db.count == DB_CAPACITY - 1);",
+      "replacement": "CHECK(db_find(&db, -1, &out) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2870,7 +2879,7 @@
       "field": "line 75",
       "kind": "C source",
       "original": null,
-      "replacement": "for (size_t i = 0; i < db.count; ++i) {",
+      "replacement": "expect_row(&out, 7, \"Grace\", 100);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2879,7 +2888,7 @@
       "field": "line 76",
       "kind": "C source",
       "original": null,
-      "replacement": "size_t original = i < 3 ? i : i + 1;",
+      "replacement": "CHECK(db_find(&db, 4, NULL) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2888,16 +2897,7 @@
       "field": "line 77",
       "kind": "C source",
       "original": null,
-      "replacement": "expect_row(&db.rows[i], before.rows[original].id, before.rows[original].name, before.rows[original].score);",
-      "disposition": "add",
-      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
-    },
-    {
-      "source": "native/projects/tinydb/tests.c",
-      "field": "line 78",
-      "kind": "C source",
-      "original": null,
-      "replacement": "}",
+      "replacement": "expect_same(&db, &before);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2906,7 +2906,7 @@
       "field": "line 79",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_find(&db, 11, &out) == DB_NOT_FOUND);",
+      "replacement": "CHECK(db_update(&db, 4, \"1234567890123456789012345678901\", 42) == DB_OK);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2915,7 +2915,7 @@
       "field": "line 80",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&db, 99, \"reused slot\", 70) == DB_OK);",
+      "replacement": "CHECK(db_find(&db, 4, &out) == DB_OK);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2924,7 +2924,7 @@
       "field": "line 81",
       "kind": "C source",
       "original": null,
-      "replacement": "expect_row(&db.rows[DB_CAPACITY - 1], 99, \"reused slot\", 70);",
+      "replacement": "expect_row(&out, 4, \"1234567890123456789012345678901\", 42);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2933,7 +2933,7 @@
       "field": "line 82",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_delete(&db, 4) == DB_OK);",
+      "replacement": "CHECK(db.rows[0].id == 4 && db.rows[1].id == 7);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2942,7 +2942,7 @@
       "field": "line 83",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db.rows[0].id == 7);",
+      "replacement": "for (int id = 10; id < 10 + DB_CAPACITY - 2; ++id)",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2951,7 +2951,7 @@
       "field": "line 84",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_delete(&db, 99) == DB_OK);",
+      "replacement": "CHECK(db_insert(&db, id, \"fill\", id) == DB_OK);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2960,7 +2960,7 @@
       "field": "line 85",
       "kind": "C source",
       "original": null,
-      "replacement": "while (db.count) CHECK(db_delete(&db, db.rows[0].id) == DB_OK);",
+      "replacement": "CHECK(db.count == DB_CAPACITY);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2969,7 +2969,7 @@
       "field": "line 86",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_find(&db, 7, &out) == DB_NOT_FOUND);",
+      "replacement": "before = db;",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2978,7 +2978,7 @@
       "field": "line 87",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&db, 12, \"new\", 33) == DB_OK);",
+      "replacement": "CHECK(db_insert(&db, 99, \"overflow\", 70) == DB_FULL);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2987,7 +2987,7 @@
       "field": "line 88",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_find(&db, 12, &out) == DB_OK);",
+      "replacement": "CHECK(db_insert(&db, 4, \"dupe while full\", 70) == DB_DUPLICATE);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -2996,7 +2996,7 @@
       "field": "line 89",
       "kind": "C source",
       "original": null,
-      "replacement": "expect_row(&out, 12, \"new\", 33);",
+      "replacement": "CHECK(db_insert(&db, 99, \"\", 70) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -3005,7 +3005,7 @@
       "field": "line 90",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 1: copy ownership, validation, insert/find/update/delete, order, capacity, failure invariants and reuse\");",
+      "replacement": "expect_same(&db, &before);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
@@ -3014,13 +3014,175 @@
       "field": "line 91",
       "kind": "C source",
       "original": null,
-      "replacement": "return 0;",
+      "replacement": "CHECK(db_delete(&db, 11) == DB_OK);",
       "disposition": "add",
       "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
     },
     {
       "source": "native/projects/tinydb/tests.c",
       "field": "line 92",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.count == DB_CAPACITY - 1);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 93",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < db.count; ++i) {",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 94",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t original = i < 3 ? i : i + 1;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 95",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&db.rows[i], before.rows[original].id, before.rows[original].name, before.rows[original].score);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 96",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 97",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 11, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 98",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 99, \"reused slot\", 70) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 99",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&db.rows[DB_CAPACITY - 1], 99, \"reused slot\", 70);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 100",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 4) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 101",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.rows[0].id == 7);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 102",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 99) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 103",
+      "kind": "C source",
+      "original": null,
+      "replacement": "while (db.count) CHECK(db_delete(&db, db.rows[0].id) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 104",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 7, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 105",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 12, \"new\", 33) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 106",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 12, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 107",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 12, \"new\", 33);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 108",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 1: copy ownership, validation, insert/find/update/delete, order, capacity, failure invariants and reuse\");",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 109",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 110",
       "kind": "C source",
       "original": null,
       "replacement": "}",

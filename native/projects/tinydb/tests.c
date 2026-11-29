@@ -48,9 +48,27 @@ int main(void) {
     CHECK(db_insert(&db, 5, "12345678901234567890123456789012", 13) == DB_INVALID);
     CHECK(db_insert(&db, 5, "valid", -1) == DB_INVALID);
     CHECK(db_insert(&db, 5, "valid", 101) == DB_INVALID);
+    expect_same(&db, &before);
+    /* Validation must precede lookup, including when the ID is absent.
+     * Check the entire logical table immediately after each failed update. */
+    CHECK(db_update(&db, 0, "valid", 13) == DB_INVALID);
+    expect_same(&db, &before);
+    CHECK(db_update(&db, -1, "valid", 13) == DB_INVALID);
+    expect_same(&db, &before);
     CHECK(db_update(&db, 4, NULL, 13) == DB_INVALID);
+    expect_same(&db, &before);
     CHECK(db_update(&db, 4, "valid", 101) == DB_INVALID);
+    expect_same(&db, &before);
+    CHECK(db_update(&db, 8, "", 20) == DB_INVALID);
+    expect_same(&db, &before);
+    CHECK(db_update(&db, 8, "absent", -1) == DB_INVALID);
+    expect_same(&db, &before);
     CHECK(db_update(&db, 8, "absent", 20) == DB_NOT_FOUND);
+    expect_same(&db, &before);
+    /* The nonempty table must also preserve a prior successful output row. */
+    CHECK(db_find(&db, 17, &out) == DB_NOT_FOUND);
+    expect_row(&out, 7, "Grace", 100);
+    expect_same(&db, &before);
     CHECK(db_delete(&db, -1) == DB_INVALID);
     CHECK(db_delete(&db, 8) == DB_NOT_FOUND);
     CHECK(db_find(&db, -1, &out) == DB_INVALID);

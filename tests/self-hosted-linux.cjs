@@ -47,7 +47,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    await send('cd /root/work/c-foundry && python3 tools/check_machine_layout.py --compiler gcc && python3 tools/check_machine_layout.py --compiler clang && echo __LAYOUT_ARTIFACTS_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__LAYOUT_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    console.log('PASS actual guest GCC/Clang member layout and six field loads at two optimization levels');
-   // The full five-variant mutation suite runs in required native CI. In the
+   // The full seven-variant mutation suite runs in required native CI. In the
    // slower guest, verify the actual untouched starter and separate reference
    // for each compiler, with separate time budgets and diagnostic output.
    for(const cc of ['gcc','clang']){

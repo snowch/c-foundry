@@ -48,10 +48,19 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-tinydb-checkpoint-') as temp:
         ('memcpy(row.name, name, strlen(name) + 1);', 'memcpy(row.name, "X", 2); (void)name;'),
         ('*out = table->rows[i];', '(void)i;'),
         ('table->rows[i] = table->rows[i + 1];', 'table->rows[i] = table->rows[table->count - 1];'),
+        ('DbStatus db_update(DbTable *table, int id, const char *name, int score) {\n    if (!valid_fields(id, name, score))',
+         'DbStatus db_update(DbTable *table, int id, const char *name, int score) {\n    if (!valid_fields(1, name, score))'),
+        ('if (i == table->count) return DB_NOT_FOUND;\n    *out = table->rows[i];',
+         'if (i == table->count) { if (table->count) *out = (DbRow){0}; return DB_NOT_FOUND; }\n    *out = table->rows[i];'),
+
     ]:
         assert reference.count(old) == 1, old
         starter.write_text(reference.replace(old, new))
         failed = run()
         assert failed.returncode and 'FAIL line ' in failed.stdout, (old, failed.stdout)
+        if old.startswith('DbStatus db_update'):
+            assert 'db_update(&db, 0, "valid", 13) == DB_INVALID' in failed.stdout, failed.stdout
+        if old.startswith('if (i == table->count)'):
+            assert 'row->id == id' in failed.stdout, failed.stdout
     assert (source / 'table.c').read_bytes() == original, 'Original starter changed'
-print('PASS TinyDB project runner: intentional starter failure, separate reference, scratch edited student path, unchanged source and five contract mutations')
+print('PASS TinyDB project runner: intentional starter failure, separate reference, scratch edited student path, unchanged source and seven contract mutations')

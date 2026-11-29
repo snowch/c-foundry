@@ -20,7 +20,7 @@ outstanding. Existing readings and workshop routes are preserved.
   `.reference/table.c` passes the same checks. The runner uses a separate
   build destination for reference and student code and runs in a temporary
   working directory. The regression uses a known-correct edit in a scratch
-  copy and five deliberately wrong contract variants; it does not claim
+  copy and seven deliberately wrong contract variants, including update-specific ID validation and nonempty failed-find output; it does not claim
   to evaluate actual novice solutions. Native sanitizer results cover
   executed paths only.
 - The capstone prediction uses novel IDs, names and operation order compared
