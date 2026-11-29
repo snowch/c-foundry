@@ -165,5 +165,5 @@ for name, cases in tests.items():
                            [str(example/file) for file in modules]+['-o',str(contract)]+flags,check=True)
             run=subprocess.run([str(contract)],capture_output=True,text=True,timeout=5,check=True,cwd=work)
             assert run.stdout==expected+'\n',run.stdout
-            print('PASS '+expected)
+            print('PASS '+expected.replace(' passed','',1))
     print('PASS native example', name)

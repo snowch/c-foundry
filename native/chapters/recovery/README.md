@@ -967,7 +967,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Validate in-memory transaction lifecycle and committed redo prefixes; design host persistence separately.
 
-1. Choose Open Browser Linux below and run make check-examples PART=6. Inspect native/chapters/recovery/tx-contract.c, wal-contract.c and sync-contract.c in the source editor. These check exclusive sequential writer admission, full row fields, independent log bytes and every prefix, POSIX call failure order and controlled named-file readback. Look for PASS transaction contract passed, PASS sync contract passed; failures=3 readback=1 and PASS WAL contract passed; prefixes=73.
+1. Choose Open Browser Linux below and run make check-examples PART=6. Inspect native/chapters/recovery/tx-contract.c, native/chapters/recovery/wal-contract.c and native/chapters/recovery/sync-contract.c in the source editor. These check exclusive sequential writer admission, full row fields, independent log bytes and every prefix, POSIX call failure order and controlled named-file readback. Look for PASS transaction contract, PASS sync contract; failures=3 readback=1 and PASS WAL contract; prefixes=73.
 2. To run the WAL fixture inline below, replace only main.c with native/chapters/recovery/wal-contract.c, leaving wal.h/wal.c intact. Run code and expect WAL contract passed; prefixes=73, then Reset. Compare independently expected values/statuses at each byte boundary including two commits and partial third.
 3. Specify a proposed browser host adapter with storage owner, acknowledgement, quota/error handling, restart, crash and export limits; do not infer any of those guarantees from the portable in-memory test.
 

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1156106,
-  "sha256": "2d8e3770f0a8933e5ce7a5097765fabef9ff85b9a4eb0608421b96badf2ac8e4",
+  "bytes": 1156124,
+  "sha256": "2d12cc7354259cf25ccc0c79a16ecf27f567d19837efd02019f5c9c9b6fbae34",
   "files": [
     {
       "path": "LICENSE",
@@ -896,8 +896,8 @@
     },
     {
       "path": "native/chapters/recovery/README.md",
-      "bytes": 42118,
-      "sha256": "5809785a03766b16790c3aea6d719aca497a9f102064327be475bc1360bc05aa"
+      "bytes": 42147,
+      "sha256": "996f671a52236f0ae16b076cb48506cc50961942f6825f3c55fe710c05b2c22e"
     },
     {
       "path": "native/chapters/recovery/sync-contract.c",
@@ -4081,8 +4081,8 @@
     },
     {
       "path": "tools/check_examples.py",
-      "bytes": 11301,
-      "sha256": "1be86d9a178a6bd0bdd3f15b79689008cae36d6a14a2ecd1929655ece409d3a4"
+      "bytes": 11325,
+      "sha256": "9483bbde6701cff771208bd10072a2acc250c68f58438b626a5034c5f5f113b4"
     },
     {
       "path": "tools/check_help.py",
