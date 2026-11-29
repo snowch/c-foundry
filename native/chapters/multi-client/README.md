@@ -350,7 +350,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Backpressure makes overload behavior explicit. A system must decide whether a full queue blocks, rejects, or sheds work under a documented policy.
 
-The original offer_work waits while open and full. The new local admission.c variants use the same queue mutex/ring invariant: try_admit checks once; admit_until waits with an absolute deadline on the queue's default CLOCK_REALTIME condition, and after each return rechecks closed/full. If a timeout returns while still open and full, report TIMED_OUT without inserting. If space exists at recheck, admission can succeed; the deadline limits waiting, not work already admitted. The actual fixture fills the queue, tests immediate full and an already-expired epoch deadline (not an elapsed-time measurement), closes, tests closed rejection, then drains all original IDs. An independent single-writer ledger tests request deduplication for a bounded one-session ID space: records store original delta and reply, same-ID/same-delta returns the old reply without applying again, conflicting same-ID/different-delta rejects without changing state or output. Only IDs and deltas 1–8 are supported; each ID is applied at most once, so the total fits int. A separate actual controlled future-deadline test, python3 tools/check_admission.py --compiler gcc, observes the timed-wait entry then has the coordinator close or free one slot. It checks actual CLOSED or ADMITTED and FIFO contents at capacities 4, 2 and 1 (fifty of each outcome per capacity), without treating timing as a hardware measurement.
+The original offer_work waits while open and full. The new local admission.c variants use the same queue mutex/ring invariant: try_admit checks once; admit_until waits with an absolute deadline on the queue's default CLOCK_REALTIME condition, and after each return rechecks closed/full. If a timeout returns while still open and full, report TIMED_OUT without inserting. If space exists at recheck, admission can succeed; the deadline limits waiting, not work already admitted. The actual fixture fills the queue, tests immediate full and an already-expired epoch deadline (not an elapsed-time measurement), closes, tests closed rejection, then drains all original IDs. An independent single-writer ledger tests request deduplication for a bounded one-session ID space: records store original delta and reply, same-ID/same-delta returns the old reply without applying again, conflicting same-ID/different-delta rejects without changing state or output. Only IDs and deltas 1–8 are supported; each ID is applied at most once, so the total fits int. A separate actual controlled future-deadline test, python3 tools/check_admission.py --compiler gcc, observes the timed-wait entry then has the coordinator close or free one slot. It checks actual CLOSED or ADMITTED and FIFO contents at capacities 4, 2 and 1 (fifty of each outcome per capacity), without treating timing as a hardware measurement. A successful timed wait returns zero; a non-timeout nonzero return is reported by the CHECK policy, terminating this demonstration. The controlled runner injects a known non-timeout return in the test-only wrapper without calling POSIX with invalid objects.
 
 ### main.c
 
@@ -528,8 +528,8 @@ Admission admit_until(WorkQueue *q, int value, const struct timespec *deadline);
 #include <stdio.h>
 #include <stdlib.h>
 #define CHECK(call) do { \
-    int error = (call); \
-    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+    int checked_status = (call); \
+    if (checked_status) { fprintf(stderr, "thread error %d\n", checked_status); exit(1); } \
 } while (0)
 
 /* Both policies share the same queue mutex and ring contract. */
@@ -550,13 +550,13 @@ Admission try_admit(WorkQueue *q, int value) {
 Admission admit_until(WorkQueue *q, int value, const struct timespec *deadline) {
     CHECK(pthread_mutex_lock(&q->lock));
     while (q->count == WORK_CAP && !q->closed) {
-        int error = pthread_cond_timedwait(&q->space,&q->lock,deadline);
-        if (error == ETIMEDOUT) {
+        int wait_status = pthread_cond_timedwait(&q->space,&q->lock,deadline);
+        if (wait_status == ETIMEDOUT) {
             if (!q->closed && q->count == WORK_CAP) {
                 CHECK(pthread_mutex_unlock(&q->lock));
                 return TIMED_OUT;
             }
-        } else CHECK(error);
+        } else CHECK(wait_status);
     }
     Admission status = admit_locked(q,value);
     CHECK(pthread_mutex_unlock(&q->lock));
@@ -597,7 +597,7 @@ Execution may be unknown; consult the same request identity and recorded result 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select queue.h and change WORK_CAP = 4 to 2. Run edited source: queue_bound=2 with all five status flags still 1; the open-space and ledger output lines remain unchanged. Explain why capacity is a simultaneous pending limit, whereas retry identity controls effects after admission. Then run python3 tools/check_admission.py --compiler gcc in Browser Linux; expect PASS capacity 4, 2 and 1, each with 50 close and 50 available-space timed waits. Read native/admission-checks/README.md for the observer and deadline limits.
+**Try:** Edit the example in Browser Linux.  In Browser Linux select queue.h and change WORK_CAP = 4 to 2. Run edited source: queue_bound=2 with all five status flags still 1; the open-space and ledger output lines remain unchanged. Explain why capacity is a simultaneous pending limit, whereas retry identity controls effects after admission. Then run python3 tools/check_admission.py --compiler gcc in Browser Linux; expect PASS capacity 4, 2 and 1, each with 50 close and 50 available-space timed waits. Read native/admission-checks/README.md for the observer and deadline limits. For each capacity the runner also prints PASS injected non-timeout error after checking that the actual fail-fast path reports the injected status.
 
 ### References and help
 
