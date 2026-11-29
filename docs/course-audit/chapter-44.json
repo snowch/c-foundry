@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 44,
   "part": 9,
-  "reviewedItems": 253,
+  "reviewedItems": 257,
   "routes": {
     "#/chapter/reliability": {
       "prerequisites": [],
@@ -18,7 +18,7 @@
       "prerequisites": [
         "Understand allocation ownership, slot lifetimes and modeled buffer cache"
       ],
-      "reviewedItems": 75
+      "reviewedItems": 79
     },
     "#/chapter/reliability/3": {
       "prerequisites": [
@@ -132,6 +132,10 @@
     {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.4.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Dirty page eviction and reload"]]},
     {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.4.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "1 write, value99"]]},
     {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.4.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "In-memory backing, not disk"]]},
+    {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.code.output.line8", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "individual_allocations=%u pooled_allocations=%u row_sum=%u\\n"]]},
+    {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.code.output.line17", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "allocation_failure_cases=%u all_released=1\\n"]]},
+    {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.code.output.line22", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "modeled_page_reads=%u\\n"]]},
+    {"route": "#/chapter/reliability/2", "source": "dist/part9.js", "field": "topics.2.code.output.line28", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "dirty_evictions=%u backing1=%u reload=%u\\n"]]},
     {"route": "#/chapter/reliability/2", "source": "dist/concepts.js", "field": "cache.title", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "A cache lookup has a hit path and a miss path", "A cache lookup has a hit path and a miss path"]]},
     {"route": "#/chapter/reliability/2", "source": "dist/concepts.js", "field": "cache.caption", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "The cache is a bounded copy of selected backing pages.", "The database buffer-cache model is a bounded copy of selected in-memory backing pages."]]},
     {"route": "#/chapter/reliability/2", "source": "dist/concepts.js", "field": "cache.description", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "pass", "Look up a page ID in the cache.", "Look up a page ID in the cache."], ["s2", "pass", "A hit uses the resident copy.", "A hit uses the resident copy."], ["s3", "rewrite", "A miss must obtain the page from backing storage and install it in a cache slot, potentially evicting another page.", "A miss must copy a page from the modeled backing array and install it in a cache slot, potentially evicting another page."], ["s4", "rewrite", "Dirty pages need a writeback and error-handling policy before their storage is reused.", "In the fixture, dirty eviction copies the modified value back to the array."], ["a5", "add", null, "Real dirty pages need a writeback and error-handling policy before their storage is reused."]]},
