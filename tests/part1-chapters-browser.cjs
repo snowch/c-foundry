@@ -1917,6 +1917,12 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'multi-client': {
+    practices:[],
+    multiClientWorkshop:true,
+    starters:[null,'zero_rejected=1 other_begin=1 other_set=1 other_commit=1 other_rollback=1\nowner_committed=1 value=42 active=0 owner=0\nnext_rollback=1 committed=42 working=42 active=0 owner=0',null],
+    variants:{2:[{edits:[['tx_set(&db,1,42)','tx_set(&db,1,17)']],output:'zero_rejected=1 other_begin=1 other_set=1 other_commit=1 other_rollback=1\nowner_committed=1 value=17 active=0 owner=0\nnext_rollback=1 committed=17 working=17 active=0 owner=0'}]}
+  },
   'concurrent-storage': {
     practices:[],
     concurrentStorageWorkshop:true,
@@ -2143,7 +2149,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2619,6 +2625,44 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.multiClientWorkshop) {
+      await page.goto(url+'#/chapter/multi-client/2');
+      const session=page.locator('[data-concept="transaction"]');
+      assert.match(await session.textContent(),/Session 2 calls begin\/set\/commit\/rollback/);
+      assert.match(await session.textContent(),/not a runtime trace/);
+      for(const topic of [1,3]){
+        await page.goto(url+'#/chapter/multi-client/'+topic);
+        if(topic===3){
+          const table=page.locator('.lesson-table');
+          assert.deepEqual(await table.locator('tbody th').allTextContents(),[
+            'Open full; try_admit','Open full; expired deadline','Closed full; try_admit','Drain after close','Open with space; already expired deadline']);
+          await page.setViewportSize({width:320,height:900});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+          await page.setViewportSize({width:390,height:900});
+        }
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=multi-client-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        for(const file of topic===1?['main.c','queue.h','queue.c']:['main.c','queue.h','queue.c','admission.h','admission.c']){
+          const path='native/examples/multi-client-'+topic+'/'+file;
+          await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+          await page.locator('#linux-source-file').selectOption(path);
+          assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        }
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/multi-client/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/wrong-session SET\/COMMIT\/ROLLBACK/);
+      assert.match(await practice.textContent(),/make example EXAMPLE=multi-client-3 CC=gcc/);
+      assert.match(await practice.textContent(),/controlled future-deadline runner is host-only/);
+      assert.match(await practice.textContent(),/distinct copied reply pairs/);
+
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
     }
     if (cases.concurrentStorageWorkshop) {
       for (const topic of [1,2,3,4]) {

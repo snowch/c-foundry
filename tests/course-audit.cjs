@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -342,6 +342,18 @@ function collect(chapterId, revision, overrides = {}) {
           const tool = 'tools/standards.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
+        if (chapterId === 'multi-client') {
+          const tool = 'tools/check_admission.py';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', tool], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, tool) || fs.existsSync(tool);
+          if (exists) {
+            collectNativeWorkspace(route, 'native/admission-checks');
+            for (const [index, line] of sourceText(tool).split('\n').entries()) {
+              if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+            }
           }
         }
         if (chapterId === 'concurrent-storage') {
@@ -736,5 +748,10 @@ if (mode === '--diff') {
   const changedOwned=mutate(fs.readFileSync(ownedTool,'utf8'),'exactly_once=1','unreviewed release result');
   assert.throws(() => reconcile(collect('concurrent-storage',undefined,{[ownedTool]:changedOwned}),
     'concurrent-storage',storageAudit),/tools\/check_owned_requests\.py line/);
+  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-39.json','utf8'));
+  const admissionTool='tools/check_admission.py';
+  const changedAdmission=mutate(fs.readFileSync(admissionTool,'utf8'),'available-space timed waits','unreviewed wait result');
+  assert.throws(() => reconcile(collect('multi-client',undefined,{[admissionTool]:changedAdmission}),
+    'multi-client',admissionAudit),/tools\/check_admission\.py line/);
   console.log('PASS chapter audit mutation checks');
 }
