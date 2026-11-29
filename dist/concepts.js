@@ -719,8 +719,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     ],
     "routes": [
       "parsing/4",
-      "execution/6",
-      "richer-queries/3"
+      "execution/6"
     ],
     "note": "A conceptual pipeline, not evidence that every SQL feature or optimizer transformation is implemented."
   },
@@ -1855,34 +1854,40 @@ function learningFigure(model, id, cls='concept-diagram') {
   "skew-estimates": {
     "title": "Data frequency changes the match estimate",
     "caption": "The same eight rows support very different estimates under uniform and observed frequencies.",
-    "description": "There are eight score rows: seven have score one and one has score nine. A uniform model over ten possible score values predicts eight divided by ten, or zero point eight matches for either queried value. A histogram counted from the same rows predicts seven matches for score one and one match for score nine, equal to the actual counts in this fixture. The row total is eight in both cases.",
+    "description": "Eight rows give uniform estimate0.8 for score1. Before mutation seven ones: actual and histogram7. After changing score at index6 to9, the old histogram remains7 but actual is6; rebuilding gives6. Independent counters describe this data, not hardware timings.",
     "kind": "comparison",
     "data": {
       "headings": [
-        "Queried score",
-        "Uniform estimate",
-        "Histogram estimate",
+        "State",
+        "Uniform model",
+        "Stored histogram for 1",
         "Actual matches"
       ],
       "rows": [
         [
-          "1",
+          "Before update",
           "0.8 rows",
           "7 rows",
           "7 rows"
         ],
         [
-          "9",
+          "After update, old statistics",
           "0.8 rows",
-          "1 row",
-          "1 row"
+          "7 rows (stale)",
+          "6 rows"
+        ],
+        [
+          "After refresh",
+          "0.8 rows",
+          "6 rows",
+          "6 rows"
         ]
       ]
     },
     "routes": [
       "richer-queries/2"
     ],
-    "note": "The histogram is built from this fixed data. Later updates can make it stale, and single-column counts do not capture correlations between fields."
+    "note": "Actual counts for the original fixture; stale statistics and correlations need separate policies. Out-of-domain values reject before bin indexing."
   },
   "float-range": {
     "title": "Tiny positive results can become subnormal or zero",

@@ -1917,6 +1917,21 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'richer-queries': {
+    practices:[],
+    richerQueriesWorkshop:true,
+    starters:[
+      'unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1',
+      'uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1',
+      'pairs=11:102,11:103,12:202,12:203,13:102,13:103,14:208\nnested=40 indexed=28 index_build=18 results=7 pairs_equal=1'
+    ],
+    variants:{
+      1:[{edits:[['bind(&p,1,2)','bind(&p,2,1)']],output:'unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Ken\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1'}],
+      2:[{edits:[['{1,1,1,1,1,1,1,9}','{9,9,1,1,1,1,1,9}']],output:'uniform=0.80 histogram=5 actual=5\nstale=5 actual_after=4 refreshed=4\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1'}],
+      3:[{edits:[['{2,8,14}','{2,9,14}']],output:'pairs=11:102,11:103,12:202,12:203,13:102,13:103\nnested=40 indexed=27 index_build=18 results=6 pairs_equal=1'}]
+    },
+    tables:{1:['100','101','102','103'],3:['11','12','13','14','15']}
+  },
   'maintenance': {
     practices:[],
     maintenanceWorkshop:true,
@@ -2187,7 +2202,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop || cases.maintenanceWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop || cases.maintenanceWorkshop || cases.richerQueriesWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2663,6 +2678,28 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.richerQueriesWorkshop) {
+      await page.goto(url+'#/chapter/richer-queries/2');
+      const model=page.locator('[data-concept="skew-estimates"]');
+      assert.match(await model.textContent(),/7 rows \(stale\)/);
+      assert.match(await model.textContent(),/6 rows/);
+      await page.goto(url+'#/chapter/richer-queries/3');
+      await page.locator('.native-alternative > summary').click();
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=richer-queries-3 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/examples/richer-queries-3/main.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      await page.goto(url+'#/chapter/richer-queries/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/compare every canonical pair/i);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
     }
     if (cases.maintenanceWorkshop) {
       await page.goto(url+'#/chapter/maintenance/1');

@@ -2,7 +2,7 @@
 
 Part 9: Advanced TinyDB. Teaching baseline: C17.
 
-Add query capabilities with explicit key ordering, typed parameters, and evidence that optimized execution preserves results.
+Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar.
 
 ## Outcomes
 
@@ -14,101 +14,103 @@ Add query capabilities with explicit key ordering, typed parameters, and evidenc
 
 Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The fixture supports one exact prepared query shape, deliberately not a general SQL preparer. It binds tenant and ID as unsigned values and executes a composite-key binary search. The same lookup serves an indexed join from orders to customers, preserving one output per matching order. Adding these capabilities to the earlier SQL grammar is an assembly exercise with new parser and validation tests.
+The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 43.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-  unsigned tenant, id;
-  const char *name;
-} Customer;
-int compare_key(const Customer *a, unsigned tenant, unsigned id) {
-  if (a->tenant != tenant)
-    return (a->tenant > tenant) - (a->tenant < tenant);
-  return (a->id > id) - (a->id < id);
+typedef struct { unsigned tenant,id; const char *name; } Customer;
+int compare_key(const Customer *a,unsigned tenant,unsigned id){
+    if(a->tenant!=tenant)return(a->tenant>tenant)-(a->tenant<tenant);
+    return(a->id>id)-(a->id<id);
 }
-const Customer *lookup_customer(const Customer *rows, size_t n, unsigned tenant,
-                                unsigned id) {
-  size_t lo = 0, hi = n;
-  while (lo < hi) {
-    size_t mid = lo + (hi - lo) / 2;
-    if (compare_key(&rows[mid], tenant, id) < 0)
-      lo = mid + 1;
-    else
-      hi = mid;
-  }
-  return lo < n && compare_key(&rows[lo], tenant, id) == 0 ? &rows[lo] : NULL;
+const Customer *lookup_customer(const Customer *rows,size_t n,unsigned tenant,unsigned id){
+    size_t lo=0,hi=n;
+    while(lo<hi){
+        size_t mid=lo+(hi-lo)/2;
+        if(compare_key(&rows[mid],tenant,id)<0)lo=mid+1;else hi=mid;
+    }
+    return lo<n&&compare_key(&rows[lo],tenant,id)==0?&rows[lo]:NULL;
 }
-typedef struct {
-  bool prepared, bound;
-  unsigned tenant, id;
-} Prepared;
-bool prepare(Prepared *p, const char *sql) {
-  *p = (Prepared){0};
-  if (strcmp(sql, "SELECT name FROM people WHERE tenant = ? AND id = ?;") != 0)
-    return false;
-  p->prepared = true;
-  return true;
+typedef struct { bool prepared,bound; unsigned tenant,id; } Prepared;
+bool prepare(Prepared *p,const char *sql){
+    *p=(Prepared){0};
+    if(strcmp(sql,"SELECT name FROM people WHERE tenant = ? AND id = ?;")!=0)return false;
+    p->prepared=true;return true;
 }
-bool bind(Prepared *p, unsigned tenant, unsigned id) {
-  if (!p->prepared || !tenant || !id)
-    return false;
-  p->tenant = tenant;
-  p->id = id;
-  p->bound = true;
-  return true;
+bool bind(Prepared *p,unsigned tenant,unsigned id){
+    if(!p->prepared||!tenant||!id)return false;
+    p->tenant=tenant;p->id=id;p->bound=true;return true;
 }
-const Customer *execute_prepared(const Prepared *p, const Customer *rows,
-                                 size_t n) {
-  return p->prepared && p->bound ? lookup_customer(rows, n, p->tenant, p->id)
-                                 : NULL;
+const Customer *execute_prepared(const Prepared *p,const Customer *rows,size_t n){
+    return p->prepared&&p->bound?lookup_customer(rows,n,p->tenant,p->id):NULL;
 }
-
-int main(void) {
-  Customer customers[] = {{1, 1, "Ada"}, {1, 2, "Grace"}, {2, 1, "Ken"}};
-  Prepared p;
-  if (!prepare(&p, "SELECT name FROM people WHERE tenant = ? AND id = ?;") ||
-      !bind(&p, 1, 2))
-    return 1;
-  const Customer *row = execute_prepared(&p, customers, 3);
-  if (!row)
-    return 1;
-  printf("prepared=%s\n", row->name);
-  struct Order {
-    unsigned tenant, person, total;
-  } orders[] = {{1, 1, 20}, {1, 1, 30}, {2, 1, 40}};
-  for (size_t i = 0; i < 3; ++i) {
-    row = lookup_customer(customers, 3, orders[i].tenant, orders[i].person);
-    if (row)
-      printf("join=%s:%u\n", row->name, orders[i].total);
-  }
-  return 0;
+int main(void){
+    const Customer customers[]={{1,1,"Ada"},{1,2,"Grace"},{2,1,"Ken"}};
+    Prepared p;
+    if(!prepare(&p,"SELECT name FROM people WHERE tenant = ? AND id = ?;"))return 1;
+    bool unbound=!execute_prepared(&p,customers,3);
+    if(!bind(&p,1,2))return 1;
+    Prepared before=p;
+    bool invalid=!bind(&p,0,1)&&p.prepared==before.prepared&&p.bound==before.bound&&
+        p.tenant==before.tenant&&p.id==before.id;
+    Prepared wrong=p;
+    bool shape=!prepare(&wrong,"SELECT name FROM people;")&&!wrong.prepared&&!wrong.bound&&wrong.tenant==0&&wrong.id==0;
+    const Customer *row=execute_prepared(&p,customers,3);
+    if(!row)return 1;
+    printf("unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\n",unbound,invalid,shape);
+    printf("prepared=%s\n",row->name);
+    Prepared absent=p;
+    bool missing=bind(&absent,2,2)&&!execute_prepared(&absent,customers,3);
+    bool original_preserved=p.prepared==before.prepared&&p.bound==before.bound&&
+        p.tenant==before.tenant&&p.id==before.id&&execute_prepared(&p,customers,3)==row;
+    printf("missing_bound=%d original_preserved=%d\n",missing,original_preserved);
+    if(!unbound||!invalid||!shape||!missing||!original_preserved)return 1;
+    struct Order{unsigned order,tenant,person,total;} orders[]={{100,1,1,20},{101,1,1,30},{102,2,1,40},{103,2,2,50}};
+    size_t matches=0;
+    for(size_t i=0;i<4;++i){
+        row=lookup_customer(customers,3,orders[i].tenant,orders[i].person);
+        if(row){
+            ++matches;
+            printf("join=%u:%u:%u:%s:%u\n",orders[i].order,row->tenant,row->id,row->name,orders[i].total);
+        }
+    }
+    printf("matches=%zu missing=%zu\n",matches,4-matches);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
+unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1
 prepared=Grace
-join=Ada:20
-join=Ada:30
-join=Ken:40
+missing_bound=1 original_preserved=1
+join=100:1:1:Ada:20
+join=101:1:1:Ada:30
+join=102:2:1:Ken:40
+matches=3 missing=1
 ```
 
-The original bind(&p, 1, 2) selects Grace using tenant 1 and ID 2. The join uses its own order keys, so two orders for Ada produce two join rows independently of the prepared lookup.
+The first flags check unbound execution and failed preparation/binding policies. The prepared result is Grace; the separate missing-bound and original-preserved flags are both1. Each join line prints order:tenant:customer-id:name:total. Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2.
 
-**Watch for:** A composite index on (tenant,id) does not directly provide global ordering by id alone.
+**Actual inner join results and missing order**
+
+| Order ID | Composite lookup key | Result |
+| --- | --- | --- |
+| 100 | (1,1) | Ada / 20 |
+| 101 | (1,1) | Ada / 30 |
+| 102 | (2,1) | Ken / 40 |
+| 103 | (2,2) | No matched row |
+
+**Watch for:** A composite key lookup is not an authorization or general SQL parser. An invalid bind leaves the old valid binding in this model, so always check the returned status; don't execute as if a rejected new parameter was bound.
 
 **Check:** Why bind values instead of appending them into SQL text?
 
@@ -121,7 +123,7 @@ To keep data separate from the prepared syntax. Typed binding retains the query 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1). In main.c, change bind(&p, 1, 2) to bind(&p, 2, 1). Run code and compare prepared= with all join= lines. Which row changes when the known query’s two bound values change?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1). Change bind(&p,1,2) to bind(&p,2,1). Run code: prepared=Ken, with all flags, including the independent missing-key and original-binding checks and all three join lines unchanged. Then restore the starter. Explain why the binding change affects only the prepared lookup and why tenant is part of the key.
 
 ### References and help
 
@@ -155,17 +157,17 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Better statistics model the distribution that predicates actually encounter. Histograms can represent skew that a uniform estimate misses.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The histogram counts each stored score instead of assuming ten possible score values are equally frequent. The figure compares both estimates with the actual row counts. These statistics describe this snapshot of data; updates can make them stale, and independent single-column histograms still miss correlations between columns.
+A uniform estimate assumes eight rows spread equally across ten possible score values, so predicts 0.8 rows for 1. The bounded histogram instead validates each score 0–9 and counts actual occurrences into a temporary array, then copies all ten bins on success. The independent scan counts ones. Mutate score at index6 from1 to9; the old histogram is now stale (7), actual count is6, rebuilt count is6. Score10 is outside the represented domain; reject before indexing and leave all previous bins unchanged. The histogram rejects a row count above UINT_MAX before counting, so each bin fits unsigned. The independent scan is used only for this eight-row fixture. These statistics describe a snapshot, not correlations between columns or future data. A separate independent fixture {0,9,0,9} verifies both accepted domain endpoints and every interior bin is zero.
 
 ### Data frequency changes the match estimate
 
 The same eight rows support very different estimates under uniform and observed frequencies.
 
-There are eight score rows: seven have score one and one has score nine. A uniform model over ten possible score values predicts eight divided by ten, or zero point eight matches for either queried value. A histogram counted from the same rows predicts seven matches for score one and one match for score nine, equal to the actual counts in this fixture. The row total is eight in both cases.
+Eight rows give uniform estimate0.8 for score1. Before mutation seven ones: actual and histogram7. After changing score at index6 to9, the old histogram remains7 but actual is6; rebuilding gives6. Independent counters describe this data, not hardware timings.
 
-The histogram is built from this fixed data. Later updates can make it stale, and single-column counts do not capture correlations between fields.
+Actual counts for the original fixture; stale statistics and correlations need separate policies. Out-of-domain values reject before bin indexing.
 
 ### main.c
 
@@ -175,19 +177,44 @@ The histogram is built from this fixed data. Later updates can make it stale, an
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-int main(void) {
-  unsigned scores[] = {1, 1, 1, 1, 1, 1, 1, 9}, histogram[10] = {0}, actual = 0;
-  for (size_t i = 0; i < 8; ++i)
-    ++histogram[scores[i]];
-  for (size_t i = 0; i < 8; ++i)
-    if (scores[i] == 1)
-      ++actual;
-  printf("uniform=%.2f histogram=%u actual=%u\n", 8.0 / 10.0, histogram[1],
-         actual);
-  return 0;
+bool histogram(const unsigned *scores,size_t n,unsigned out[10]){
+    #if SIZE_MAX > UINT_MAX
+    if(n>UINT_MAX)return false;
+    #endif
+    unsigned next[10]={0};
+    for(size_t i=0;i<n;++i){
+        if(scores[i]>=10)return false;
+        ++next[scores[i]];
+    }
+    memcpy(out,next,sizeof next);return true;
+}
+unsigned count_ones(const unsigned *scores,size_t n){
+    unsigned count=0;
+    for(size_t i=0;i<n;++i)if(scores[i]==1)++count;
+    return count;
+}
+int main(void){
+    unsigned scores[]={1,1,1,1,1,1,1,9},bins[10],refreshed[10];
+    if(!histogram(scores,8,bins))return 1;
+    printf("uniform=%.2f histogram=%u actual=%u\n",8.0/10.0,bins[1],count_ones(scores,8));
+    scores[6]=9;
+    if(!histogram(scores,8,refreshed))return 1;
+    printf("stale=%u actual_after=%u refreshed=%u\n",bins[1],count_ones(scores,8),refreshed[1]);
+    unsigned before[10];memcpy(before,refreshed,sizeof before);
+    unsigned invalid[]={10};
+    bool rejected=!histogram(invalid,1,refreshed);
+    bool preserved=true;
+    for(size_t i=0;i<10;++i)if(before[i]!=refreshed[i])preserved=false;
+    printf("out_of_domain_rejected=%d preserved=%d\n",rejected,preserved);
+    unsigned edges[]={0,9,0,9},edge_bins[10];
+    if(!histogram(edges,4,edge_bins))return 1;
+    bool edge_ok=edge_bins[0]==2&&edge_bins[9]==2;
+    for(size_t i=1;i<9;++i)if(edge_bins[i]!=0)edge_ok=false;
+    printf("score0=%u score9=%u middle_zero=%d\n",edge_bins[0],edge_bins[9],edge_ok);
+    if(!rejected||!preserved||!edge_ok)return 1;
+    return 0;
 }
 ```
 
@@ -195,11 +222,14 @@ Output:
 
 ```text
 uniform=0.80 histogram=7 actual=7
+stale=7 actual_after=6 refreshed=6
+out_of_domain_rejected=1 preserved=1
+score0=2 score9=2 middle_zero=1
 ```
 
-The histogram matches this known dataset’s count. Its accuracy does not eliminate the need to measure execution or refresh after changes.
+The first frequency7 matches actual. Changing one known score leaves the old estimate7; refreshed histogram reports6. The invalid score is rejected without changing the valid histogram. The endpoint fixture prints score0=2 score9=2 middle_zero=1.
 
-**Watch for:** Collecting statistics may have its own cost and locking or snapshot requirements.
+**Watch for:** An out-of-domain score must not be used as an array index. An accurate single-column histogram may still miss correlated predicates; stale counts cannot be assumed current after mutations.
 
 **Check:** Why is the uniform estimate poor here?
 
@@ -212,7 +242,7 @@ The values are heavily skewed. The distribution assumption disagrees with the st
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2). In main.c, replace two of the seven 1s in scores with 9s and run. Compare uniform=, histogram=, and actual=. Which estimate can reflect the changed frequency of 1?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2). In main.c change the first two initial 1s in scores[] to 9, leaving index6 unchanged initially. Run code: uniform=0.80 histogram=5 actual=5; stale=5 actual_after=4 refreshed=4; rejection and preservation stay1; the separate endpoint check stays 2,2,1. Explain which estimate uses actual observed distribution.
 
 ### References and help
 
@@ -238,69 +268,102 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 An optimized plan must first return the same logical result. Instrument matching units when comparing its work with a baseline.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The fixture joins three lookup keys against eight ordered IDs. The nested baseline compares every pair; the indexed path counts ordering comparisons plus its final equality checks. Its result count agrees with the baseline. Equal counts alone do not establish equal result rows; the chapter project checks those rows including duplicates. These are comparison counts, not page reads or elapsed time; the index’s construction and maintenance costs are separate.
-
-### A query passes through distinct responsibilities
-
-Parsing syntax is different from validating and executing it.
-
-A SQL source string is tokenized and parsed into a statement representation. Validation checks supported operations and schema rules. Planning chooses a strategy such as a scan or index lookup. Execution performs that strategy and produces rows or an error. These boxes name responsibilities; small implementations can combine some stages.
-
-A conceptual pipeline, not evidence that every SQL feature or optimizer transformation is implemented.
+The baseline enumerates every one of five query keys against eight rows. The index is actually built by insertion-sorting a separate row copy on composite (tenant,key), counting key comparisons during construction. Query lower-bound finds the start of a matching run, then checks every equal row and the first nonmatch if present. Both paths append complete (query ID,row ID) pairs; duplicate keys on either side produce distinct pairs, cross-tenant keys remain separate and missing keys produce none. Sort both pair arrays into canonical ID order for verification, compare count and every field, and print all pairs. The bounded arrays fit at most ROWS×QUERIES pairs. Query comparisons count composite comparator invocations, not individual field comparisons, page I/O, final verification sort or elapsed time. Build comparisons are counted separately.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-int main(void) {
-  int ids[] = {1, 2, 3, 4, 5, 6, 7, 8}, keys[] = {2, 4, 8};
-  unsigned nested = 0, indexed = 0, a = 0, b = 0;
-  for (size_t k = 0; k < 3; ++k) {
-    for (size_t i = 0; i < 8; ++i) {
-      ++nested;
-      if (ids[i] == keys[k])
-        ++a;
+enum { ROWS=8, QUERIES=5, MAX_PAIRS=ROWS*QUERIES };
+typedef struct { unsigned tenant,key,id; } Row;
+typedef struct { unsigned query,row; } Pair;
+int key_cmp(Row a,Row b){
+    if(a.tenant!=b.tenant)return(a.tenant>b.tenant)-(a.tenant<b.tenant);
+    return(a.key>b.key)-(a.key<b.key);
+}
+size_t build_index(Row index[ROWS],const Row rows[ROWS]){
+    memcpy(index,rows,ROWS*sizeof *index);
+    size_t comparisons=0;
+    for(size_t i=1;i<ROWS;++i){
+        Row item=index[i];size_t j=i;
+        while(j){
+            ++comparisons;
+            if(key_cmp(index[j-1],item)<=0)break;
+            index[j]=index[j-1];--j;
+        }
+        index[j]=item;
     }
-    size_t lo = 0, hi = 8;
-    while (lo < hi) {
-      ++indexed;
-      size_t mid = lo + (hi - lo) / 2;
-      if (ids[mid] < keys[k])
-        lo = mid + 1;
-      else
-        hi = mid;
+    return comparisons;
+}
+void sort_pairs(Pair *p,size_t n){
+    for(size_t i=1;i<n;++i){
+        Pair item=p[i];size_t j=i;
+        while(j&&(p[j-1].query>item.query||
+              (p[j-1].query==item.query&&p[j-1].row>item.row))){
+            p[j]=p[j-1];--j;
+        }
+        p[j]=item;
     }
-    if (lo < 8) {
-      ++indexed;
-      if (ids[lo] == keys[k])
-        ++b;
+}
+int main(void){
+    const Row rows[ROWS]={{2,2,203},{1,4,104},{1,2,103},{2,8,208},
+                          {1,1,101},{2,1,201},{1,2,102},{2,2,202}};
+    const Row queries[QUERIES]={{1,2,11},{2,2,12},{1,2,13},{2,8,14},{1,8,15}};
+    Row index[ROWS];size_t built=build_index(index,rows),nested=0,indexed=0;
+    Pair a[MAX_PAIRS],b[MAX_PAIRS];size_t na=0,nb=0;
+    for(size_t k=0;k<QUERIES;++k){
+        for(size_t i=0;i<ROWS;++i){
+            ++nested;
+            if(key_cmp(rows[i],queries[k])==0)a[na++]=(Pair){queries[k].id,rows[i].id};
+        }
+        size_t lo=0,hi=ROWS;
+        while(lo<hi){
+            ++indexed;size_t mid=lo+(hi-lo)/2;
+            if(key_cmp(index[mid],queries[k])<0)lo=mid+1;else hi=mid;
+        }
+        for(size_t i=lo;i<ROWS;++i){
+            ++indexed;
+            if(key_cmp(index[i],queries[k])!=0)break;
+            b[nb++]=(Pair){queries[k].id,index[i].id};
+        }
     }
-  }
-  if (a != b)
-    return 1;
-  printf("nested=%u indexed=%u results=%u\n", nested, indexed, b);
-  return 0;
+    sort_pairs(a,na);sort_pairs(b,nb);
+    bool same=na==nb;
+    for(size_t i=0;same&&i<na;++i)
+        same=a[i].query==b[i].query&&a[i].row==b[i].row;
+    printf("pairs=");
+    for(size_t i=0;i<nb;++i)printf("%s%u:%u",i?",":"",b[i].query,b[i].row);
+    printf("\nnested=%zu indexed=%zu index_build=%zu results=%zu pairs_equal=%d\n",nested,indexed,built,nb,same);
+    return same?0:1;
 }
 ```
 
 Output:
 
 ```text
-nested=24 indexed=13 results=3
+pairs=11:102,11:103,12:202,12:203,13:102,13:103,14:208
+nested=40 indexed=28 index_build=18 results=7 pairs_equal=1
 ```
 
-Thirteen counted comparisons replace twenty-four in this fixture. Smaller or differently ordered workloads may have different tradeoffs.
+Query11 and13 each match rows102 and103; tenant2 query12 matches202 and203; query14 matches208; query15 has no tenant1 key8. Full pair sets agree, nested uses40, indexed28 and building the index18. On this tiny one-shot fixture 28+18 exceeds40; repeated queries or different datasets change costs.
 
-**Watch for:** Mixing comparator calls in one plan with only successful matches in another produces an invalid comparison.
+**Actual original canonical result pairs grouped by query ID**
+
+| Query ID | Composite key | Matching row IDs |
+| --- | --- | --- |
+| 11 | (1,2) | 102, 103 |
+| 12 | (2,2) | 202, 203 |
+| 13 | (1,2) | 102, 103 |
+| 14 | (2,8) | 208 |
+| 15 | (1,8) | none |
+
+**Watch for:** Equal counts can hide missing and duplicated identities. Compare all pairs first, and include index build and maintenance costs when judging a real workload. These counters are not hardware timings or page reads.
 
 **Check:** What must match before comparing performance?
 
@@ -313,7 +376,7 @@ The query’s logical results. A faster plan that drops or duplicates rows is in
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/3). In main.c, replace the last query key 8 with 9 and run. Compare nested=, indexed=, and results=. What correctness evidence comes before interpreting the modeled comparison counts?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/3). Change query {2,8,14} to {2,9,14}. Run code: omit pair14:208, results=6, pairs_equal=1, nested=40 indexed=27 index_build=18. Explain why both absent and duplicate matches must be tested before interpreting counts.
 
 **Extend the example:** An index also has a build cost. A larger experiment can separately count comparisons to build the index and answer queries on the same dataset.
 
@@ -339,19 +402,22 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Compare richer query plans using correctness tests and measured work.
+Verify richer queries with complete result identities and separately counted build/query work.
 
-1. Compare complete result multisets including duplicates, then add index-build cost and page-cache counters.
-2. Run baseline and indexed joins on duplicate keys, missing keys, and keys from different tenants.
+1. Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser. Verify the separate absent-key bound copy preserves the original successful binding and result.
+2. Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score. Verify the independent 0/9 fixture and all interior bins.
+3. Run the nested/indexed edit with missing target; compare every canonical pair before counts. Add a separate duplicate request and tenant case and independently list expected pairs.
+4. Choose Open Browser Linux and run make check-examples PART=9. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.
 
 ### Check your work
 
-- Compare complete result pairs including duplicates before comparing query work; count index construction separately.
+- Check complete order and query/row pair identities, not only counts. Independent lookup and comparison rules must preserve tenant distinctions.
+- Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=richer-queries-3
+make check-examples PART=9
 ```
 
 Chapter workspace command: `make chapter CHAPTER=richer-queries`.
