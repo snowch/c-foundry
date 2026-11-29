@@ -2165,7 +2165,7 @@ async function verifyChapter(browser, url, chapter, cases) {
         await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
         assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=persistence-'+topic+' RUN_ONLY=1');
         const tools=page.locator('#linux-source-tools');
-        if (!await tools.evaluate(element=>element.open)) await tools.locator('summary').click();
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
         const path='native/examples/persistence-'+topic+'/main.c';
         await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
         await page.locator('#linux-source-file').selectOption(path);

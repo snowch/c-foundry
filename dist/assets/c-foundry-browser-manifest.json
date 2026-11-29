@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1114922,
-  "sha256": "8137bc48c81ea1f2d38218604fbde4e23372d27ae062fef7e3e540b5f438a3ec",
+  "bytes": 1114953,
+  "sha256": "50c4a45f723d44d0d84093376ed43b60a4fb2c92196d3a4ee038a6cf0c119266",
   "files": [
     {
       "path": "LICENSE",
@@ -836,8 +836,8 @@
     },
     {
       "path": "native/chapters/persistence/README.md",
-      "bytes": 40961,
-      "sha256": "37bbae4dde4684f84567325f60adc037f9265c25970387207ccdb6adb8505081"
+      "bytes": 40996,
+      "sha256": "8990979ca640c0657295063aeb2e3f9c817c231cbad3a216461a6d18dc0d2cb7"
     },
     {
       "path": "native/chapters/persistence/contract.c",
@@ -2166,8 +2166,8 @@
     },
     {
       "path": "native/examples/persistence-3/README.md",
-      "bytes": 5175,
-      "sha256": "687273dc402e7671c070d8ca3acb28100ee5d19e3f04328791d2e12e3a8ceafc"
+      "bytes": 5210,
+      "sha256": "e8dd52957e542bece46c401faa5d9136bc857f42137ff2507acc0a7503d3bb1c"
     },
     {
       "path": "native/examples/persistence-3/main.c",

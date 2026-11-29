@@ -244,7 +244,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A database page is a fixed-size block addressed by number. It is not an OS virtual-memory page or CPU cache line. This separate page-file model is not the flat row format.
 
-Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks that the full page extent fits size_t and long before multiplication/conversion to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee.
+Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks whether the multiplication fits size_t, then checks the full page extent in both size_t and long before converting to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee.
 
 ### main.c
 

@@ -1151,7 +1151,7 @@ window.PART_FIVE = {
       },
       "3": {
         "intro": "A database page is a fixed-size block addressed by number. It is not an OS virtual-memory page or CPU cache line. This separate page-file model is not the flat row format.",
-        "explanation": "Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks that the full page extent fits size_t and long before multiplication/conversion to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee.",
+        "explanation": "Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks whether the multiplication fits size_t, then checks the full page extent in both size_t and long before converting to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee.",
         "code": "#include \"pager.h\"\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  FILE *f=tmpfile();\n  if (!f) return 1;\n  Pager p={f,0};\n  unsigned char page[PAGE_BYTES]={0},copy[PAGE_BYTES];\n  page[7]=42;\n  if (!write_page(&p,0,page) || !read_page(&p,0,copy)) { fclose(f); return 1; }\n  unsigned marker=copy[7];\n  bool missing=!read_page(&p,1,copy);\n  printf(\"pages=%zu byte7=%u missing=%d\\n\",p.pages,marker,missing);\n  return fclose(f)!=0;\n}\n",
         "expected": "pages=1 byte7=42 missing=1",
         "walkthrough": "tmpfile opens an empty binary update stream. Write page 0 with marker 42 at byte 7, then read it. The attempt to read page 1 is rejected before I/O. The marker is captured and the rejection evaluated in separate statements before printing.",
@@ -1219,7 +1219,7 @@ window.PART_FIVE = {
         "command": "make example EXAMPLE=persistence-5 KEEP_FILES=1",
         "artifact": {
           "href": "assets/tinydb-sample.tdb",
-          "label": "Download the two-row TinyDB sample"
+          "label": "Download original two-row TDB1 fixture (not your edited export)"
         },
         "browser": {
           "note": "Inline files are temporary. Transfer the source to the command workspace and run the program there to retain files between commands. Download a separate copy before clearing browser data."
