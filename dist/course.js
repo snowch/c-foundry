@@ -1186,7 +1186,7 @@ window.COURSE = {
         },
         {
           "id": "6",
-          "title": "Inspecting a database file visually",
+          "title": "Inspecting a validated in-memory page",
           "status": "ready"
         }
       ],

@@ -1728,6 +1728,38 @@ const chapters = {
       ],
       5: [{ edits:[['{1,"Ada",90}','{1,"Ada",95}']],output:'exported=1 imported=1 rows=2 equal=1' }]
     }
+  },
+  pages: {
+    practices: [],
+    pageWorkshop: true,
+    starters: [
+      'slot=0 offset=61 length=3 text=Ada',
+      'lengths=1,5 used=6 free_end=58',
+      'slot=1 before=58 offset=58 text=Ken',
+      'before allocated=8 live=5 free=56\nlive_bytes=5 surviving_slot=1 offset=59 free=59 text=Grace slots=2',
+      'modeled_reads=3 modeled_writes=0 cached1=1',
+      'slot0 deleted [61,61)\nslot1 live [58,61)\nfree=[0,58) allocated=6 live=3\nallocated bytes: 4b 65 6e 41 64 61'
+    ],
+    variants: {
+      1: [{ edits:[['name[]="Ada"','name[]="Grace"']], output:'slot=0 offset=59 length=5 text=Grace' }],
+      2: [{ edits:[['second[]="Grace"','second[]="Go"']], output:'lengths=1,2 used=3 free_end=61' }],
+      3: [
+        { edits:[['  size_t before=p.offset[b];','  size_t before=p.offset[b];\n  if (!page_delete(&p,a) || !compact(&p)) return 1;']],output:'slot=1 before=58 offset=61 text=Ken' },
+        { edits:[['  size_t before=p.offset[b];','  size_t before=p.offset[b];\n  if (!page_delete(&p,a) || !compact(&p)) return 1;'],['  return 0;','  const unsigned char *kept=second; size_t kept_n=99;\n  bool rejected=!page_read(&p,a,&kept,&kept_n);\n  printf("deleted_rejected=%d preserved=%d\\n",rejected,kept==second&&kept_n==99);\n  return 0;']],output:'slot=1 before=58 offset=61 text=Ken\ndeleted_rejected=1 preserved=1' }
+      ],
+      4: [{ edits:[['second[]="Grace"','second[]="Ken"']], output:'before allocated=6 live=3 free=58\nlive_bytes=3 surviving_slot=1 offset=61 free=61 text=Ken slots=2' }],
+      5: [
+        { edits:[['fetch(&c,3)','fetch(&c,2)']],output:'modeled_reads=2 modeled_writes=0 cached1=1' },
+        { restoreBefore:true, edits:[['  if (!fetch(&c,2)) return 1;','  if (!fetch(&c,2)) return 1;\n  if (!cache_write(&c,2,77)) return 1;']],output:'modeled_reads=3 modeled_writes=1 cached1=1' },
+        { edits:[['  if (!fetch(&c,2)) return 1;','  if (!fetch(&c,2)) return 1;\n  if (!cache_write(&c,2,77)) return 1;'],['  return 0;','  Frame *reload=fetch(&c,2); if (!reload) return 1;\n  printf("reloaded=%d\\n",reload->value);\n  return 0;']],output:'modeled_reads=3 modeled_writes=1 cached1=1\nreloaded=77' }
+      ],
+      6: [
+        { edits:[[' || !page_delete(&p,a)','']],output:'slot0 live [61,64)\nslot1 live [58,61)\nfree=[0,58) allocated=6 live=6\nallocated bytes: 4b 65 6e 41 64 61' },
+        { restoreBefore:true, edits:[['  return !inspect(&p);','  p.count=MAX_SLOTS+1;\n  (void)inspect(&p);\n  return 0;']],output:'invalid page' }
+      ]
+    },
+    tables:{1:['[0,61)','[61,64)','slot 0'],2:['Fixed width of 5 bytes','Variable width'],4:['After both inserts','After deleting Ada','After compaction'],5:['1','2','1','3']},
+    afterPredictionFigures:{3:'slots'}
   }
 };
 
@@ -1862,7 +1894,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2211,6 +2243,25 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.reload();await page.locator('#ws-files button').filter({hasText:'people.tdb · 88 B'}).waitFor();
       await commandRun('./program import people.tdb','Exited with status 0');
       assert.match(await page.locator('#ws-output').textContent(),/1 \| Ada \| 95\n2 \| Grace \| 80/);
+    }
+    if (cases.pageWorkshop) {
+      await page.goto(url+'#/chapter/pages/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/native\/chapters\/pages\/contract\.c/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/chapters/pages/contract.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      const fixture=await page.locator('#linux-source-code').inputValue();
+      assert.equal(fixture,fs.readFileSync(path,'utf8'));
+      await page.goto(url+'#/chapter/pages/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      await editor.fill(fixture);
+      await run('page contract passed; operations=4096');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

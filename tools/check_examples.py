@@ -101,4 +101,29 @@ for name, cases in tests.items():
                                      timeout=5, check=True, cwd=work)
                 assert run.stdout == expected, run.stdout
                 print('PASS ' + ('storage contract; 88 truncations' if number == 6 else 'pager contract'))
+        if name == 'pages-5':
+            source = (root / 'native/examples/pages-5.c').read_text()
+            fixture = (root / 'native/chapters/pages/cache-contract.c').read_text()
+            harness = Path(work) / 'cache.c'
+            harness.write_text(source[:source.index('int main(void)')] + fixture)
+            contract = Path(work) / 'contract'
+            subprocess.run(shlex.split(args.compiler) + ['-std=c17', '-Wall', '-Wextra',
+                           '-Wpedantic', '-Werror', '-g', '-O1', str(harness),
+                           '-o', str(contract)] + flags, check=True)
+            run = subprocess.run([str(contract)], capture_output=True, text=True,
+                                 timeout=5, check=True, cwd=work)
+            assert run.stdout == 'cache contract passed; sequences=4096\n', run.stdout
+            print('PASS cache contract; sequences=4096')
+        if name == 'pages-6':
+            example = root / 'native/examples/pages-6'
+            fixture = root / 'native/chapters/pages/contract.c'
+            contract = Path(work) / 'contract'
+            subprocess.run(shlex.split(args.compiler) + ['-std=c17', '-Wall', '-Wextra',
+                           '-Wpedantic', '-Werror', '-g', '-O1', '-I', str(example),
+                           str(fixture), str(example / 'page.c'), '-o', str(contract)] +
+                           flags, check=True)
+            run = subprocess.run([str(contract)], capture_output=True, text=True,
+                                 timeout=5, check=True, cwd=work)
+            assert run.stdout == 'page contract passed; operations=4096\n', run.stdout
+            print('PASS page contract; operations=4096')
     print('PASS native example', name)

@@ -447,7 +447,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [25.1 Encoding a file header and schema](https://snowch.github.io/c-foundry/#/chapter/persistence/1) | Retain | The course format uses an explicit eight-byte header before the rows. |
 | [25.2 Serializing rows without dumping raw structs](https://snowch.github.io/c-foundry/#/chapter/persistence/2) | Retain | The same unsigned value can be encoded independently of host layout. |
 | [25.3 Reading and writing fixed-size pages](https://snowch.github.io/c-foundry/#/chapter/persistence/3) | Keep text/output | The file offset calculation and page-sized read are the concrete evidence; page structure is pictured in the next chapter. |
-| [25.4 Building a pager abstraction](https://snowch.github.io/c-foundry/#/chapter/persistence/4) | Keep text/output | The pager API and calls expose the abstraction; cache hit/miss gets its own existing figure in pages/5. |
+| [25.4 Building a pager abstraction](https://snowch.github.io/c-foundry/#/chapter/persistence/4) | Keep text/output | The pager API and calls expose the abstraction; cache hit/miss gets its own exact request-state table in pages/5. |
 | [25.5 Browser-backed files, import, and export](https://snowch.github.io/c-foundry/#/chapter/persistence/5) | Keep text/output | Import/export controls and actual files are the task; a host-storage chart could overstate durability. |
 | [25.6 Testing truncated and corrupt input](https://snowch.github.io/c-foundry/#/chapter/persistence/6) | Add | What happens to the existing Keep row when the load fails? |
 
@@ -455,12 +455,12 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
-| [26.1 Page IDs, headers, and record offsets](https://snowch.github.io/c-foundry/#/chapter/pages/1) | Retain | Moving a live record changes its offset, not necessarily its slot number. |
-| [26.2 Fixed-length and variable-length records](https://snowch.github.io/c-foundry/#/chapter/pages/2) | Keep text/output | The sizes and capacity calculation are explicit; the existing slot/record figure is reused in neighboring lessons. |
-| [26.3 Slotted pages](https://snowch.github.io/c-foundry/#/chapter/pages/3) | Retain | Moving a live record changes its offset, not necessarily its slot number. |
-| [26.4 Free space and deleted records](https://snowch.github.io/c-foundry/#/chapter/pages/4) | Retain | Moving a live record changes its offset, not necessarily its slot number. |
-| [26.5 A bounded page cache](https://snowch.github.io/c-foundry/#/chapter/pages/5) | Retain | The cache is a bounded copy of selected backing pages. |
-| [26.6 Inspecting a database file visually](https://snowch.github.io/c-foundry/#/chapter/pages/6) | Keep text/output | The worked program already prints a visual slot/offset map; a static duplicate would hide the actual inspector output. |
+| [26.1 Page IDs, headers, and record offsets](https://snowch.github.io/c-foundry/#/chapter/pages/1) | Replace with fitted example | Exact starter offsets and directory state rather than unrelated illustrative ranges. |
+| [26.2 Fixed-length and variable-length records](https://snowch.github.io/c-foundry/#/chapter/pages/2) | Fitted comparison table | Compare fixed and variable payload sizes with metadata explicitly excluded. |
+| [26.3 Slotted pages](https://snowch.github.io/c-foundry/#/chapter/pages/3) | Replace with fitted example | Exact starter offsets and directory state rather than unrelated illustrative ranges. |
+| [26.4 Free space and deleted records](https://snowch.github.io/c-foundry/#/chapter/pages/4) | Replace with fitted example | Exact starter offsets and directory state rather than unrelated illustrative ranges. |
+| [26.5 A bounded page cache](https://snowch.github.io/c-foundry/#/chapter/pages/5) | Replace with fitted example | Exact requests, resident frames, and modeled backing reads/writes. |
+| [26.6 Inspecting a validated in-memory page](https://snowch.github.io/c-foundry/#/chapter/pages/6) | Keep text/output | The worked program already prints a visual slot/offset map; a static duplicate would hide the actual inspector output. |
 | [27.1 Why databases use page-oriented trees](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/1) | Keep text/output | The fanout calculation states the page/key assumptions; existing root and split figures explain shape in the next lessons. |
 | [27.2 Leaf pages and internal pages](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/2) | Add | Which leaf does the routing rule choose for key 5? |
 | [27.3 Searching and ordered traversal](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/3) | Keep text/output | The actual range output plus root-routing figure in lesson 2 establish traversal; no second generic ordered-tree view. |
@@ -559,7 +559,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [43.2 Better statistics and query planning](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2) | Retain | The same eight rows support very different estimates under uniform and observed frequencies. |
 | [43.3 Explaining and measuring execution choices](https://snowch.github.io/c-foundry/#/chapter/richer-queries/3) | Retain | Parsing syntax is different from validating and executing it. |
 | [44.1 Concurrent workloads and contention measurements](https://snowch.github.io/c-foundry/#/chapter/reliability/1) | Keep text/output | Measured counters and stated scheduling limits are the evidence; do not draw illustrative timing as multicore performance. |
-| [44.2 Cache behavior and allocation costs](https://snowch.github.io/c-foundry/#/chapter/reliability/2) | Retain | The cache is a bounded copy of selected backing pages. |
+| [44.2 Cache behavior and allocation costs](https://snowch.github.io/c-foundry/#/chapter/reliability/2) | Replace with fitted example | Exact requests, resident frames, and modeled backing reads/writes. |
 | [44.3 Fault injection, fuzzing, and recovery testing](https://snowch.github.io/c-foundry/#/chapter/reliability/3) | Keep text/output | Named fault cases and recovery checks are concrete; existing recovery figures already distinguish committed work from incomplete tails. |
 
 ## Practice exercises
