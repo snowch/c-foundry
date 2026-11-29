@@ -49,10 +49,21 @@ elif args.exercise or args.example:
         print('Build failed. The program did not run.')
         raise SystemExit(build_result.returncode)
     failed = False
+    retained_paths = []
     for test in exercises[selected]:
         if args.keep_files:
-            work = ROOT / '.build/files' / selected
-            work.mkdir(parents=True, exist_ok=True)
+            parent = ROOT / '.build/files'
+            work = parent / selected
+            if test.get('isolated_files'):
+                # Exclusive-create fixtures must never reuse an existing directory.
+                parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    work.mkdir()
+                except FileExistsError:
+                    work = Path(tempfile.mkdtemp(prefix=selected + '-', dir=parent))
+            else:
+                work.mkdir(parents=True, exist_ok=True)
+            retained_paths.append(work)
             run = subprocess.run([str(binary)], input=test['input'], capture_output=True, text=True, timeout=15, cwd=work)
         else:
             with tempfile.TemporaryDirectory() as work:
@@ -71,7 +82,8 @@ elif args.exercise or args.example:
                 print('Expected:', repr(test['expected']), 'received:', repr(run.stdout), 'exit:', run.returncode)
                 failed = True
     if args.keep_files:
-        print('Retained program files:', ROOT / '.build/files' / selected)
+        for work in dict.fromkeys(retained_paths):
+            print('Retained program files:', work)
     raise SystemExit(int(failed))
 else:
     print('C Foundry Browser Linux workspace\n')

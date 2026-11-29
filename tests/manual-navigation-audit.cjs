@@ -4,7 +4,7 @@ const sources=['lessons','course','completion','part1','part2','part3','part4','
 const currentSource=fs.readFileSync('dist/manuals.js','utf8'),currentHtml=fs.readFileSync('dist/index.html','utf8');
 function inventory(manualSource,html,isBaseline=false){
  const dom=new JSDOM(html,{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
- for(const name of sources)w.eval(fs.readFileSync('dist/'+name+'.js','utf8'));
+ for(const name of sources)w.eval(isBaseline?execFileSync('git',['show',baseline+':dist/'+name+'.js'],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync('dist/'+name+'.js','utf8'));
  w.eval(manualSource);
  function add(route,source,field,text,kind='authored'){
   if(!String(text).trim())return;
@@ -66,12 +66,13 @@ if(process.argv.includes('--write')){
   const disposition=!before?'add':!after?'remove':before.value===after.value?'pass':'rewrite';
   return {route:row.route,source:row.source,field:row.field,kind:row.kind,prerequisites:'Know the distinction between section numbers, C library functions and host-specific interfaces; links explain the included scope.',disposition,original:before?.value??null,replacement:after?.value??null,rationale:row.kind.startsWith('imported')?'Licensed source retained; verify provenance and surrounding scope, not rewrite the manual.':disposition==='pass'?'Retained: guidance supports manual lookup, stable routes and source attribution.':'Expose section-3 entry, clarify scope, make exact notation and no-results feedback actionable.'};
  });
- fs.writeFileSync(path,JSON.stringify({baseline,scope:'Shared header manual link, manual indexes and runtime search states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.',items},null,2)+'\n');
+ const metadata=JSON.stringify({baseline,scope:'Shared header manual link, manual indexes and runtime search states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.'},null,2);
+ fs.writeFileSync(path,metadata.slice(0,-2)+',\n  "items": [\n'+items.map(row=>'    '+JSON.stringify(row)).join(',\n')+'\n  ]\n}\n');
 }else{
  const ledger=JSON.parse(fs.readFileSync(path,'utf8'));
  const actual=Object.fromEntries(ledger.items.filter(row=>row.replacement!==null).map(row=>[JSON.stringify([row.route,row.source,row.field]),{route:row.route,source:row.source,field:row.field,kind:row.kind,value:row.replacement}]));
  assert.deepEqual(now,actual,'Unreviewed shared manual/reference field');
  const mutated=inventory(currentSource.replace('No included entries match.','Unreviewed no-results state.'),currentHtml);
- assert.notDeepEqual(mutated,actual,'Mutation must change the real dynamic inventory');
+ assert.throws(()=>assert.deepEqual(mutated,actual),'Mutation must fail real dynamic reconciliation');
 }
 console.log('PASS shared manual/reference audit: '+Object.keys(now).length+' current fields across '+new Set(Object.values(now).map(row=>row.route)).size+' routes/states');

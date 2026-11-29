@@ -34,5 +34,11 @@ int main(void){
     bool preserved=true;
     for(size_t i=0;i<10;++i)if(before[i]!=refreshed[i])preserved=false;
     printf("out_of_domain_rejected=%d preserved=%d\n",rejected,preserved);
+    unsigned edges[]={0,9,0,9},edge_bins[10];
+    if(!histogram(edges,4,edge_bins))return 1;
+    bool edge_ok=edge_bins[0]==2&&edge_bins[9]==2;
+    for(size_t i=1;i<9;++i)if(edge_bins[i]!=0)edge_ok=false;
+    printf("score0=%u score9=%u middle_zero=%d\n",edge_bins[0],edge_bins[9],edge_ok);
+    if(!rejected||!preserved||!edge_ok)return 1;
     return 0;
 }

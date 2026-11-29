@@ -1998,6 +1998,7 @@
       "name": "Checkpoints and log truncation",
       "input": "",
       "expected": "checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1",
+      "isolated_files": true,
       "sources": [
         "maintenance-2/main.c"
       ]
@@ -2019,7 +2020,7 @@
     {
       "name": "Joins, composite indexes, and prepared statements",
       "input": "",
-      "expected": "unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1",
+      "expected": "unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1",
       "sources": [
         "richer-queries-1/main.c"
       ]
@@ -2029,7 +2030,7 @@
     {
       "name": "Better statistics and query planning",
       "input": "",
-      "expected": "uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1",
+      "expected": "uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1",
       "sources": [
         "richer-queries-2/main.c"
       ]

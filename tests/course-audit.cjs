@@ -345,7 +345,7 @@ function collect(chapterId, revision, overrides = {}) {
           }
         }
         if (chapterId === 'maintenance') {
-          for(const tool of ['tools/check_checkpoint_fixture.py','tools/check_checkpoint_protocol.py']) {
+          for(const tool of ['tools/check_checkpoint_fixture.py','tools/check_checkpoint_protocol.py','tools/lab.py','tools/sync_readings.cjs']) {
           const exists=revision
             ? !!execFileSync('git',['ls-tree','--name-only',revision,'--',tool],{encoding:'utf8'}).trim()
             : Object.hasOwn(overrides,tool)||fs.existsSync(tool);
