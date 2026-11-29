@@ -121,7 +121,7 @@ Four workers each add one 1,000 times. The relaxed and seq_cst runs independentl
 | Separate atomic load/store (2 workers) | 1 | Both loaded 0 | 0 → 1 → 1 |
 | Relaxed fetch-add (2 workers) | 2 | Returned 0 and 1 | 0 → 1 → 2 |
 
-**Watch for:** An atomic counter does not automatically protect a surrounding mutable table or pointer graph.
+**Watch for:** An atomic counter does not automatically protect a surrounding mutable table or pointer graph. A count updated atomically is not a lock for a caller-owned formatting buffer or multi-call log record. Compare the mutex in [the Part 8 logging exercise](https://snowch.github.io/c-foundry/#/reference/manual-attributes); a completed log line is not a database transaction or a crash-durability guarantee.
 
 **Check:** Why can the separate atomic load/store pair lose an increment?
 

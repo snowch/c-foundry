@@ -95,6 +95,14 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  await frame.waitForFunction(()=>/(?:^|[\r\n])__ATTRIBUTES_NOTE_PRESENT__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000});
  const attributesText=await frame.evaluate(()=>foundryLinux.getTranscript());assert.match(attributesText,/MT-Safe locale/);assert.match(attributesText,/not a copy of the original/);assert.match(attributesText,/async-signal safety/);
  console.log('PASS real guest source archive contains the authored offline attributes explanation');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_thread_attributes.py --compiler ${cc} && echo __THREAD_ATTRIBUTES_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__THREAD_ATTRIBUTES_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/original: accepted=2 records=2 exit=0/);assert.match(transcript,/edited: accepted=2 records=2 exit=0/);assert.match(transcript,/too-small: accepted=0 records=0 exit=1/);
+ }
+ console.log('PASS real guest GCC/Clang independently owned formatting buffers, complete log records and truncation rejection');
+
  await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');
  }catch(error){if(page){console.error(await page.frames().find(f=>f.url().includes('/linux/index.html'))?.evaluate(()=>foundryLinux.getTranscript()).catch(()=>''));await page.screenshot({path:'test-results/help-practice-failure.png'}).catch(()=>{});}throw error;}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
