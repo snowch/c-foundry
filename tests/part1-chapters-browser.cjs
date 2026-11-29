@@ -1917,6 +1917,20 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'snapshots': {
+    practices:[],
+    snapshotsWorkshop:true,
+    starters:[
+      'snapshot0_missing=1 preserved=1\nsnapshot2=10 snapshot3=20',
+      'snapshot=0 old=0 new=0 found=0 value=77\nsnapshot=1 old=1 new=0 found=1 value=10\nsnapshot=2 old=1 new=0 found=1 value=10\nsnapshot=3 old=0 new=1 found=1 value=20\nsnapshot=4 old=0 new=1 found=1 value=20',
+      'old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1'
+    ],
+    variants:{
+      1:[{edits:[['{20,3,0}','{25,3,0}']],output:'snapshot0_missing=1 preserved=1\nsnapshot2=10 snapshot3=25'}],
+      2:[{edits:[['{20,3,0}','{20,4,0}']],output:'snapshot=0 old=0 new=0 found=0 value=77\nsnapshot=1 old=1 new=0 found=1 value=10\nsnapshot=2 old=1 new=0 found=1 value=10\nsnapshot=3 old=0 new=0 found=0 value=77\nsnapshot=4 old=0 new=1 found=1 value=20'}],
+      3:[{edits:[['publish(&store,20)','publish(&store,25)']],output:'old=10 fresh=25 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=25\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1'}]
+    }
+  },
   'isolation': {
     practices:[],
     isolationWorkshop:true,
@@ -2158,7 +2172,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2634,6 +2648,38 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.snapshotsWorkshop) {
+      for(const topic of [1,2,3]){
+        await page.goto(url+'#/chapter/snapshots/'+topic);
+        const model=page.locator('[data-concept="model-snapshots-'+topic+'"]');
+        if(topic===1)assert.match(await model.textContent(),/false; sentinel 77/);
+        if(topic===2)assert.match(await model.textContent(),/0 \/ 77/);
+        if(topic===3){
+          assert.match(await model.textContent(),/old handle cannot end new reader/);
+          assert.match(await model.textContent(),/2 \/ 10 and 20/);
+          await page.setViewportSize({width:320,height:900});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+          await page.setViewportSize({width:390,height:900});
+        }
+      }
+      await page.locator('.native-alternative > summary').click();
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=snapshots-3 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      for(const file of ['main.c','registry.h','registry.c','version.h','version.c']){
+        const path='native/examples/snapshots-3/'+file;
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      }
+      await page.goto(url+'#/chapter/snapshots/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/stale handle rejection and slot reuse/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
     }
     if (cases.isolationWorkshop) {
       await page.goto(url+'#/chapter/isolation/2');
