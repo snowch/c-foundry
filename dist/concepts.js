@@ -2879,36 +2879,41 @@ function learningFigure(model, id, cls='concept-diagram') {
     "focus": true
   },
   "model-snapshots-1": {
-    "title": "Which version can this snapshot see?",
-    "caption": "Why does snapshot 2 see 10 while snapshot 3 sees 20?",
-    "description": "Why does snapshot 2 see 10 while snapshot 3 sees 20? Version value; Visible snapshots; Example reader. 10; 1 ≤ snapshot < 3; snapshot 2 → 10; 20; 3 ≤ snapshot; snapshot 3 → 20. Committed version intervals. . Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed.",
-    "note": "Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed. Illustration of the supplied example; edits do not update this picture.",
+    "title": "Choose a committed version interval",
+    "caption": "Why does the boundary at sequence 3 change the result?",
+    "description": "At sequence0 neither interval covers the read, so false preserves 77. At2 the 10 interval covers the read; at3 the open 20 interval begins.",
+    "note": "Creation is inclusive; deletion is exclusive. These are committed sequence numbers, not wall-clock time. Values come from the original supplied model.",
     "kind": "learning-model",
     "data": {
-      "title": "Which version can this snapshot see?",
-      "question": "Why does snapshot 2 see 10 while snapshot 3 sees 20?",
+      "title": "Choose a committed version interval",
+      "question": "Why does the boundary at sequence 3 change the result?",
       "kind": "table",
       "headings": [
-        "Version value",
-        "Visible snapshots",
-        "Example reader"
+        "Snapshot",
+        "Visible version",
+        "Lookup result"
       ],
       "rows": [
         [
-          "10",
-          "1 ≤ snapshot < 3",
-          "snapshot 2 → 10"
+          "0",
+          "None (before creation 1)",
+          "false; sentinel 77"
         ],
         [
-          "20",
-          "3 ≤ snapshot",
-          "snapshot 3 → 20"
+          "2",
+          "10: 1 ≤ s < 3",
+          "10"
+        ],
+        [
+          "3",
+          "20: 3 ≤ s",
+          "20"
         ]
       ],
-      "label": "Committed version intervals",
+      "label": "Original bounded fixture",
       "links": [],
-      "note": "Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed.",
-      "description": "Why does snapshot 2 see 10 while snapshot 3 sees 20? Version value; Visible snapshots; Example reader. 10; 1 ≤ snapshot < 3; snapshot 2 → 10; 20; 3 ≤ snapshot; snapshot 3 → 20. Committed version intervals. . Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed."
+      "note": "Creation is inclusive; deletion is exclusive. These are committed sequence numbers, not wall-clock time. Values come from the original supplied model.",
+      "description": "At sequence0 neither interval covers the read, so false preserves 77. At2 the 10 interval covers the read; at3 the open 20 interval begins."
     },
     "routes": [
       "snapshots/1"
@@ -2917,36 +2922,57 @@ function learningFigure(model, id, cls='concept-diagram') {
     "focus": true
   },
   "model-snapshots-2": {
-    "title": "Which version can this snapshot see?",
-    "caption": "Why does snapshot 2 see 10 while snapshot 3 sees 20?",
-    "description": "Why does snapshot 2 see 10 while snapshot 3 sees 20? Version value; Visible snapshots; Example reader. 10; 1 ≤ snapshot < 3; snapshot 2 → 10; 20; 3 ≤ snapshot; snapshot 3 → 20. Committed version intervals. . Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed.",
-    "note": "Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed. Illustration of the supplied example; edits do not update this picture.",
+    "title": "Visibility flags at every tested boundary",
+    "caption": "Which exact row has no visible version?",
+    "description": "Snapshot0 neither visible; false with value77. Snapshot1 and2 old visible, found value10. Snapshot3 and4 new visible, found value20. The edited gap at3 would find neither.",
+    "note": "These are the five actual starter rows. A separate edit delays the new creation to4, creating a gap at3 where the output is preserved.",
     "kind": "learning-model",
     "data": {
-      "title": "Which version can this snapshot see?",
-      "question": "Why does snapshot 2 see 10 while snapshot 3 sees 20?",
+      "title": "Visibility flags at every tested boundary",
+      "question": "Which exact row has no visible version?",
       "kind": "table",
       "headings": [
-        "Version value",
-        "Visible snapshots",
-        "Example reader"
+        "Snapshot",
+        "Old visible",
+        "New visible",
+        "Found / output"
       ],
       "rows": [
         [
-          "10",
-          "1 ≤ snapshot < 3",
-          "snapshot 2 → 10"
+          "0",
+          "0",
+          "0",
+          "0 / 77"
         ],
         [
-          "20",
-          "3 ≤ snapshot",
-          "snapshot 3 → 20"
+          "1",
+          "1",
+          "0",
+          "1 / 10"
+        ],
+        [
+          "2",
+          "1",
+          "0",
+          "1 / 10"
+        ],
+        [
+          "3",
+          "0",
+          "1",
+          "1 / 20"
+        ],
+        [
+          "4",
+          "0",
+          "1",
+          "1 / 20"
         ]
       ],
-      "label": "Committed version intervals",
+      "label": "Original bounded fixture",
       "links": [],
-      "note": "Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed.",
-      "description": "Why does snapshot 2 see 10 while snapshot 3 sees 20? Version value; Visible snapshots; Example reader. 10; 1 ≤ snapshot < 3; snapshot 2 → 10; 20; 3 ≤ snapshot; snapshot 3 → 20. Committed version intervals. . Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed."
+      "note": "These are the five actual starter rows. A separate edit delays the new creation to4, creating a gap at3 where the output is preserved.",
+      "description": "Snapshot0 neither visible; false with value77. Snapshot1 and2 old visible, found value10. Snapshot3 and4 new visible, found value20. The edited gap at3 would find neither."
     },
     "routes": [
       "snapshots/2"
@@ -2955,36 +2981,51 @@ function learningFigure(model, id, cls='concept-diagram') {
     "focus": true
   },
   "model-snapshots-3": {
-    "title": "Which version can this snapshot see?",
-    "caption": "Why does snapshot 2 see 10 while snapshot 3 sees 20?",
-    "description": "Why does snapshot 2 see 10 while snapshot 3 sees 20? Version value; Visible snapshots; Example reader. 10; 1 ≤ snapshot < 3; snapshot 2 → 10; 20; 3 ≤ snapshot; snapshot 3 → 20. Committed version intervals. . Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed.",
-    "note": "Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed. Illustration of the supplied example; edits do not update this picture.",
+    "title": "Active reader slots determine reclamation",
+    "caption": "When can the old version be removed?",
+    "description": "The actual old snapshot2 and fresh3 remain active; minimum2 keeps both. End old and reject stale handle; minimum3 removes closed old record. Reuse the old slot with a new generation, so stale end rejects.",
+    "note": "This is the original serialized registry fixture, not a concurrent execution trace. A handle stores slot and generation, never a raw pointer to a compactable record.",
     "kind": "learning-model",
     "data": {
-      "title": "Which version can this snapshot see?",
-      "question": "Why does snapshot 2 see 10 while snapshot 3 sees 20?",
+      "title": "Active reader slots determine reclamation",
+      "question": "When can the old version be removed?",
       "kind": "table",
       "headings": [
-        "Version value",
-        "Visible snapshots",
-        "Example reader"
+        "Stage",
+        "Active snapshot sequences",
+        "Horizon / retained versions"
       ],
       "rows": [
         [
-          "10",
-          "1 ≤ snapshot < 3",
-          "snapshot 2 → 10"
+          "Begin old, publish, begin fresh",
+          "2, 3",
+          "two records"
         ],
         [
-          "20",
-          "3 ≤ snapshot",
-          "snapshot 3 → 20"
+          "Reclaim with both live",
+          "2, 3",
+          "2 / 10 and 20"
+        ],
+        [
+          "End old; stale read rejects",
+          "3",
+          "old output preserved"
+        ],
+        [
+          "Reclaim with fresh live",
+          "3",
+          "3 / 20 only"
+        ],
+        [
+          "Reuse old slot",
+          "3, 3 (new generation)",
+          "old handle cannot end new reader"
         ]
       ],
-      "label": "Committed version intervals",
+      "label": "Original bounded fixture",
       "links": [],
-      "note": "Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed.",
-      "description": "Why does snapshot 2 see 10 while snapshot 3 sees 20? Version value; Visible snapshots; Example reader. 10; 1 ≤ snapshot < 3; snapshot 2 → 10; 20; 3 ≤ snapshot; snapshot 3 → 20. Committed version intervals. . Creation is inclusive and deletion is exclusive. These are committed sequence numbers, not wall-clock time. At oldest snapshot 2 keep both versions; at oldest snapshot 3 the old version may be reclaimed."
+      "note": "This is the original serialized registry fixture, not a concurrent execution trace. A handle stores slot and generation, never a raw pointer to a compactable record.",
+      "description": "The actual old snapshot2 and fresh3 remain active; minimum2 keeps both. End old and reject stale handle; minimum3 removes closed old record. Reuse the old slot with a new generation, so stale end rejects."
     },
     "routes": [
       "snapshots/3"

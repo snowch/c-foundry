@@ -549,9 +549,9 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [40.1 Reader/writer locking](https://snowch.github.io/c-foundry/#/chapter/isolation/1) | Add | Can a reader observe the state between the two field updates? |
 | [40.2 Lost updates and inconsistent reads](https://snowch.github.io/c-foundry/#/chapter/isolation/2) | Replace with exact version table | Show first commit, stale rejection/preservation, and separately labeled refresh edit. |
 | [40.3 Defining and testing an isolation contract](https://snowch.github.io/c-foundry/#/chapter/isolation/3) | Retain | Creation is inclusive; deletion is exclusive in this model. |
-| [41.1 Snapshot reads](https://snowch.github.io/c-foundry/#/chapter/snapshots/1) | Retain | Creation is inclusive; deletion is exclusive in this model. |
-| [41.2 An introduction to MVCC](https://snowch.github.io/c-foundry/#/chapter/snapshots/2) | Retain | Creation is inclusive; deletion is exclusive in this model. |
-| [41.3 Visibility rules and reclaiming old versions](https://snowch.github.io/c-foundry/#/chapter/snapshots/3) | Retain | Creation is inclusive; deletion is exclusive in this model. |
+| [41.1 Snapshot reads](https://snowch.github.io/c-foundry/#/chapter/snapshots/1) | Revise | Exact interval lookup at 0, 2 and 3; missing output preserved. |
+| [41.2 An introduction to MVCC](https://snowch.github.io/c-foundry/#/chapter/snapshots/2) | Revise | Show all five actual visibility, lookup and output rows; separate the gap edit. |
+| [41.3 Visibility rules and reclaiming old versions](https://snowch.github.io/c-foundry/#/chapter/snapshots/3) | Revise | Derive the horizon from actual active readers and demonstrate stale handle rejection after reuse. |
 | [42.1 Extending the write-ahead log](https://snowch.github.io/c-foundry/#/chapter/maintenance/1) | Retain | A complete commit record separates published work from tentative work. |
 | [42.2 Checkpoints and log truncation](https://snowch.github.io/c-foundry/#/chapter/maintenance/2) | Retain | Log retirement depends on persisted state and the readers that still need it. |
 | [42.3 Free-page reuse, compaction, and integrity checking](https://snowch.github.io/c-foundry/#/chapter/maintenance/3) | Keep text/output | The checker’s valid/invalid counts and reuse result are the evidence; page-slot and checkpoint relationships already have figures. |

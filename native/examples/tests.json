@@ -1953,9 +1953,10 @@
     {
       "name": "Snapshot reads",
       "input": "",
-      "expected": "snapshot2=10 snapshot3=20",
+      "expected": "snapshot0_missing=1 preserved=1\nsnapshot2=10 snapshot3=20",
       "sources": [
-        "snapshots-1/main.c"
+        "snapshots-1/main.c",
+        "snapshots-1/version.c"
       ]
     }
   ],
@@ -1963,9 +1964,10 @@
     {
       "name": "An introduction to MVCC",
       "input": "",
-      "expected": "snapshot=2 old=1 new=0\nsnapshot=3 old=0 new=1",
+      "expected": "snapshot=0 old=0 new=0 found=0 value=77\nsnapshot=1 old=1 new=0 found=1 value=10\nsnapshot=2 old=1 new=0 found=1 value=10\nsnapshot=3 old=0 new=1 found=1 value=20\nsnapshot=4 old=0 new=1 found=1 value=20",
       "sources": [
-        "snapshots-2/main.c"
+        "snapshots-2/main.c",
+        "snapshots-2/version.c"
       ]
     }
   ],
@@ -1973,9 +1975,11 @@
     {
       "name": "Visibility rules and reclaiming old versions",
       "input": "",
-      "expected": "old_reader_keeps=2 horizon3_keeps=1",
+      "expected": "old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1\nduplicate_before=10,10 duplicate_after=10,10\none_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20",
       "sources": [
-        "snapshots-3/main.c"
+        "snapshots-3/main.c",
+        "snapshots-3/version.c",
+        "snapshots-3/registry.c"
       ]
     }
   ],
