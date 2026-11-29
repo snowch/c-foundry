@@ -1368,7 +1368,7 @@ window.COURSE = {
         },
         {
           "id": "4",
-          "title": "Benchmarks across growing datasets",
+          "title": "Counting scan work before benchmarking",
           "status": "ready"
         },
         {
@@ -1393,7 +1393,7 @@ window.COURSE = {
           "optional": true
         }
       ],
-      "project": "Ship a documented TinyDB build with tests, benchmarks, and exportable files.",
+      "project": "Package and verify the bounded flat-file release checkpoint; list unsupported integration features.",
       "labs": [],
       "execution": {
         "mode": "both",

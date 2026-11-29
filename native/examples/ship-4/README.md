@@ -1,45 +1,54 @@
-# Benchmarks across growing datasets
+# Counting scan work before benchmarking
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 30.4 Benchmarks across growing datasets
+## 30.4 Counting scan work before benchmarking
 
-Benchmark across growing data while retaining correctness checks and separating setup from the measured operation.
+Count actual search comparisons on growing datasets before measuring time. A benchmark needs a valid workload, correctness, a defined measured region and repeats.
 
 Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
 
-The deterministic fixture counts absent-key scan comparisons for two sizes. A native timing harness should create data before timing, use a monotonic clock where available, repeat sufficiently, and report distributions with compiler and machine details. The current eight-row table is a teaching bound, so larger benchmark datasets require an intentionally expanded storage implementation.
+The fixture initializes arrays of eight and 32 distinct positive IDs, then performs an actual absent-key scan. find increments comparisons immediately before each equality test and returns false only after all entries. The independent expectation is not found and comparisons==n. These are algorithm-level observed comparisons, not hardware instruction counts, cache reads or timings; compilers may optimize the implementation. The 128-row local dataset is separate from the eight-row teaching database.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
+enum { MAX_ROWS=128 };
+bool find(const int *rows,size_t n,int key,size_t *comparisons) {
+  *comparisons=0;
+  for(size_t i=0;i<n;++i){
+    ++*comparisons;
+    if(rows[i]==key)return true;
+  }
+  return false;
+}
 int main(void) {
-  for (size_t n = 8; n <= 32; n *= 4) {
-    size_t comparisons = 0;
-    for (size_t i = 0; i < n; ++i)
-      ++comparisons;
-    printf("rows=%zu absent_scan_comparisons=%zu\n", n, comparisons);
+  size_t limit=32;
+  int ids[MAX_ROWS];
+  for(size_t n=8;n<=limit&&n<=MAX_ROWS;n*=4){
+    for(size_t i=0;i<n;++i)ids[i]=(int)i+1;
+    size_t comparisons;
+    bool found=find(ids,n,-1,&comparisons);
+    if(found||comparisons!=n)return 1;
+    printf("rows=%zu absent_scan_comparisons=%zu found=%d\n",n,comparisons,found);
   }
   return 0;
 }
 ```
 
+**Predict before running:** How many comparisons does an absent search of 128 initialized IDs need?
+
 Output:
 
 ```text
-rows=8 absent_scan_comparisons=8
-rows=32 absent_scan_comparisons=32
+rows=8 absent_scan_comparisons=8 found=0
+rows=32 absent_scan_comparisons=32 found=0
 ```
 
-The count grows by the same factor as the input. This is an abstract scan loop, not a timing claim about disk or cache performance.
+The absent key -1 requires eight and then 32 comparisons; the larger array has four times the elements and comparisons. Dataset construction and printing are outside the counted search. No wall-clock time is measured.
 
 **Watch for:** Printing from the measured inner loop can dominate the operation you intended to measure.
 
@@ -54,7 +63,9 @@ Dataset construction and result formatting. Preparation and reporting answer dif
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/4). In main.c, change n <= 32 to n <= 128. Run code. Compare rows= against absent_scan_comparisons= on every line and explain the pattern. The program counts loop iterations.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/4). Change limit=32 to limit=128. Predict the additional rows=128 absent_scan_comparisons=128 found=0 line. Run and explain why the result remains absent.
+
+**Extend the example:** For a separate native timing experiment, first validate results on an appropriately larger workload, use a monotonic timer around only the search operations, repeat and warm up, prevent elimination through consumed results, and report compiler flags, machine/environment and distribution. Do not present browser/guest timing as native cache performance.
 
 ### References and help
 

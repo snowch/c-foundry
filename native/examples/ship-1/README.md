@@ -4,92 +4,59 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.1 End-to-end SQL tests
 
-End-to-end tests cross parser, validation, executor, and storage boundaries. Keep earlier unit tests to localize failures.
+An end-to-end test starts with supported SQL text and checks its logical table or result effects, while smaller component tests locate failures.
 
-Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
+Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-The fixture inserts through the implemented SQL grammar, selects by key, and rejects an invalid statement before execution. A useful suite checks output rows, status, and persistent logical state after rejected operations. Operators not yet added to the parser grammar remain separate extension exercises rather than silently supported SQL syntax.
+query passes text through parse and execute; execute checks schema and collects typed results before formatting. The fixture inserts ID7, reads it with SELECT, and independently compares the complete expected Row against both stored and returned values. Four rejected inputs exercise unsupported grammar, schema, duplicate execution and incomplete syntax; every rejection must leave table and prior result fields unchanged. A missing SELECT returns an empty result without changing storage. This is retained in-memory state, not disk persistence or general SQL support. The prior helpers are in named tabs.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "executor.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool same(Row a,Row b){
+  return a.id==b.id&&a.score==b.score&&!strcmp(a.name,b.name);
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+int main(void) {
+  Table t={.count=0};Result result={.count=0};
+  const Row expected={7,"Ada",90};
+  Error e=query(&t,"INSERT INTO people VALUES (7, 'Ada', 90);",&result);
+  if(e.stage!=ACCEPTED||t.count!=1||result.count!=0){puts("FAIL insert");return 1;}
+  e=query(&t,"SELECT * FROM people WHERE id = 7;",&result);
+  if(e.stage!=ACCEPTED||result.count!=1){puts("FAIL select count");return 1;}
+  printf("%" PRIu32 " | %s | %" PRIu32 "\n",result.rows[0].id,result.rows[0].name,result.rows[0].score);
+  if(!same(result.rows[0],expected)||!same(t.rows[0],expected)){puts("FAIL selected row");return 1;}
+  const char *bad[]={"DELETE nonsense","INSERT INTO people VALUES (0, 'Ada', 90);",
+                     "INSERT INTO people VALUES (7, 'Other', 0);","INSERT INTO people VALUES (8, 'Ada', 90;"};
+  Stage stages[]={GRAMMAR,SCHEMA,EXECUTION,GRAMMAR};
+  for(size_t i=0;i<sizeof bad/sizeof bad[0];++i){
+    e=query(&t,bad[i],&result);
+    if(e.stage!=stages[i]||t.count!=1||result.count!=1||
+       !same(t.rows[0],expected)||!same(result.rows[0],expected)){
+      printf("FAIL rejection %zu\n",i);return 1;
+    }
+  }
+  e=query(&t,"SELECT * FROM people WHERE id = 99;",&result);
+  if(e.stage!=ACCEPTED||result.count!=0||t.count!=1||!same(t.rows[0],expected))return 1;
+  puts("SQL contract passed");
+  return 0;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-typedef enum {
-  END,
-  WORD,
-  NUMBER,
-  STRING,
-  SEMI,
-  LP,
-  RP,
-  COMMA,
-  STAR,
-  EQUAL,
-  BAD
-} Token;
-typedef struct {
-  const char *p;
-  char text[32];
-  uint32_t number;
-} Lexer;
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -153,9 +120,22 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "table.h"
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -163,73 +143,247 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
-bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+
+typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
+typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage);
+bool parse(const char *sql, Statement *out, Error *error);
+bool validate(const Statement *s, Error *error);
+Error check_or_insert(Table *t, const char *sql);
+
+#endif
+```
+
+### executor.h
+
+```c
+#ifndef EXECUTOR_H
+#define EXECUTOR_H
+#include "parser.h"
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Result;
+Error execute(Table *t, const Statement *s, Result *out);
+Error query(Table *t, const char *sql, Result *out);
+void order_limit(Result *result, size_t limit);
+#endif
+```
+
+### executor.c
+
+```c
+#include "executor.h"
+#include <stdlib.h>
+
+Error execute(Table *t, const Statement *s, Result *out) {
+  Error error;
+  if (!validate(s, &error)) return error;
+  Result result = {.count = 0};
+  if (s->kind == INSERT_STMT) {
+    Status status = insert_row(t, s->row);
+    if (status == DUPLICATE) return (Error){EXECUTION, 0, "new key"};
+    if (status == FULL) return (Error){EXECUTION, 0, "available capacity"};
+    if (status != OK) return (Error){EXECUTION, 0, "valid row"};
+  } else {
+    for (size_t i=0; i<t->count; ++i)
+      if (!s->filtered || t->rows[i].id == s->key)
+        result.rows[result.count++] = t->rows[i];
+  }
+  *out = result;
+  return error;
+}
+
+Error query(Table *t, const char *sql, Result *out) {
+  Statement s;
+  Error error;
+  if (!parse(sql, &s, &error)) return error;
+  return execute(t, &s, out);
+}
+
+int by_score(const void *pa, const void *pb) {
+  const Row *a = pa, *b = pb;
+  if (a->score != b->score)
+    return (a->score > b->score) - (a->score < b->score);
+  return (a->id > b->id) - (a->id < b->id);
+}
+
+/* Workshop helper: the supported SQL parser does not call this yet. */
+void order_limit(Result *result, size_t limit) {
+  qsort(result->rows, result->count, sizeof result->rows[0], by_score);
+  if (limit < result->count) result->count = limit;
+}
+```
+
+### table.h
+
+```c
+#ifndef TABLE_H
+#define TABLE_H
+#include <stdint.h>
+#include <stddef.h>
+enum { TABLE_CAP = 8 };
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
+typedef struct {
+  Row rows[TABLE_CAP];
+  size_t count;
+} Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
+Status insert_row(Table *t, Row row);
+
+void display(const Table *t);
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
+const char *stage_name(Stage stage) {
+  const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
+  return names[stage];
+}
+bool match(Lexer *l, Token got, Token want, const char *word,
+           const char *sql, Error *error) {
+  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;
+  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,
+                   (size_t)(l->start - sql), word ? word : token_name(want)};
+  return false;
+}
+bool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {
+  return match(l, next(l), want, word, sql, error);
+}
+
+bool parse(const char *sql, Statement *out, Error *error) {
+  Lexer l = {.p = sql};
   Statement s = {0};
-  if (next(&l) != WORD)
-    return false;
-  if (strcmp(l.text, "INSERT") == 0) {
+  *error = (Error){ACCEPTED, 0, ""};
+  Token first = next(&l);
+  if (first == WORD && strcmp(l.text, "INSERT") == 0) {
     s.kind = INSERT_STMT;
-    if (!keyword(&l, "INTO") || !keyword(&l, "people") ||
-        !keyword(&l, "VALUES") || next(&l) != LP || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, WORD, "INTO", sql, error) ||
+        !take(&l, WORD, "people", sql, error) ||
+        !take(&l, WORD, "VALUES", sql, error) ||
+        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.id = l.number;
-    if (next(&l) != COMMA || next(&l) != STRING)
-      return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
-    if (next(&l) != COMMA || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.score = l.number;
-    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)
-      return false;
-  } else if (strcmp(l.text, "SELECT") == 0) {
+    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;
+  } else if (first == WORD && strcmp(l.text, "SELECT") == 0) {
     s.kind = SELECT_STMT;
-    if (next(&l) != STAR || !keyword(&l, "FROM") || !keyword(&l, "people"))
-      return false;
+    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, "FROM", sql, error) ||
+        !take(&l, WORD, "people", sql, error)) return false;
     Token t = next(&l);
     if (t == WORD && strcmp(l.text, "WHERE") == 0) {
-      if (!keyword(&l, "id") || next(&l) != EQUAL || next(&l) != NUMBER)
-        return false;
+      if (!take(&l, WORD, "id", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||
+          !take(&l, NUMBER, NULL, sql, error)) return false;
       s.filtered = true;
       s.key = l.number;
       t = next(&l);
     }
-    if (t != SEMI || next(&l) != END)
-      return false;
-  } else
+    if (!match(&l, t, SEMI, NULL, sql, error)) return false;
+  } else {
+    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,
+                     (size_t)(l.start - sql), "INSERT or SELECT"};
     return false;
+  }
+  if (!take(&l, END, NULL, sql, error)) return false;
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
-}
-bool execute(Table *t, const Statement *s) {
-  if (!validate(s))
-    return false;
-  if (s->kind == INSERT_STMT)
-    return insert_row(t, s->row) == OK;
-  for (size_t i = 0; i < t->count; ++i)
-    if (!s->filtered || t->rows[i].id == s->key)
-      printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-             (unsigned)t->rows[i].score);
-  return true;
+bool validate(const Statement *s, Error *error) {
+  *error = (Error){ACCEPTED, 0, ""};
+  if (s->kind == SELECT_STMT) return true;
+  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&
+      memchr(s->row.name, 0, sizeof s->row.name)) return true;
+  *error = (Error){SCHEMA, 0, "valid kind, positive inserted ID and terminated nonempty name"};
+  return false;
 }
 
-int main(void) {
-  Table t = {.count = 0};
+Error check_or_insert(Table *t, const char *sql) {
   Statement s = {0};
-  if (!parse("INSERT INTO people VALUES (7, 'Ada', 90);", &s) ||
-      !execute(&t, &s))
-    return 1;
-  if (!parse("SELECT * FROM people WHERE id = 7;", &s) || !execute(&t, &s))
-    return 1;
-  if (parse("DELETE nonsense", &s) || t.count != 1)
-    return 1;
-  puts("SQL contract passed");
-  return 0;
+  Error error;
+  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;
+  if (s.kind == INSERT_STMT) {
+    Status status = insert_row(t, s.row);
+    if (status == DUPLICATE) error = (Error){EXECUTION, 0, "new key"};
+    else if (status == FULL) error = (Error){EXECUTION, 0, "available capacity"};
+    else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
+  }
+  return error;
 }
 ```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
+typedef enum {
+  END,
+  WORD,
+  NUMBER,
+  STRING,
+  SEMI,
+  LP,
+  RP,
+  COMMA,
+  STAR,
+  EQUAL,
+  BAD
+} Token;
+typedef struct {
+  const char *p;
+  char text[32];
+  uint32_t number;
+  const char *start;
+} Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### table.c
+
+```c
+#include "table.h"
+#include <string.h>
+#include <inttypes.h>
+#include <stdio.h>
+
+int find_row(const Table *t, uint32_t id) {
+  for (size_t i = 0; i < t->count; ++i)
+    if (t->rows[i].id == id)
+      return (int)i;
+  return -1;
+}
+Status insert_row(Table *t, Row row) {
+  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
+    return INVALID;
+  if (find_row(t, row.id) >= 0)
+    return DUPLICATE;
+  if (t->count == TABLE_CAP)
+    return FULL;
+  t->rows[t->count++] = row;
+  return OK;
+}
+
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+```
+
+**Predict before running:** What must remain unchanged after each of the four rejected input strings?
 
 Output:
 
@@ -238,7 +392,7 @@ Output:
 SQL contract passed
 ```
 
-The selected row confirms execution of the INSERT and SELECT. The final SQL contract passed line appears only after the code checks that the rejected statement left one stored row.
+INSERT accepts, SELECT returns one copied Row 7/Ada/90. The independent expected record is compared before checking four rejected stages and a valid no-match SELECT. The pass line requires the exact statuses and full logical fields, not merely count one.
 
 **Watch for:** A parser-only test cannot establish that the executor interprets the statement correctly.
 
@@ -253,7 +407,9 @@ Parsing, validation, and execution/storage. The observed result depends on the c
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/1). In main.c, change Ada’s score from 90 to 95 in the INSERT text. Run code and compare the selected row and SQL contract passed. Which unsupported command continues to be rejected?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/1). Change only the score in the INSERT SQL string from 90 to 95; leave const Row expected unchanged. Predict the actual selected row and named FAIL selected row. Run. Then independently specify the new expected Row score 95, change its initializer and rerun for the pass line. Unsupported syntax and rejected operations must still preserve the specified row.
+
+**Extend the example:** Use the earlier execution contract fixture for a full table and duplicate/invalid rejection, including complete logical result preservation. Distinguish in-memory query testing from the later file fixture.
 
 ### References and help
 
