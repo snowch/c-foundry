@@ -46,13 +46,26 @@ cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundr
 
 This downloads the working directory, including edited sources, generated files, and retained database artifacts. Keep it in your browser’s Downloads or chosen file location. It is a file backup, not a running-machine snapshot or a crash-durability guarantee.
 
-In a fresh session, open **Restore a downloaded work backup**. Use the guest upload control to upload the downloaded file, then choose **Restore uploaded archive**. The equivalent restore command is:
+Before ending the old guest, check the downloaded archive's name and size. The
+upload control accepts at most 32 MiB (33,554,432 bytes) per file. An archive
+larger than that cannot be restored by this control; export critical source
+and data files separately. Keep the intended archive and all backup copies
+until the recovered files have been checked.
+
+In a fresh session, open **Restore a downloaded work backup**. The restore
+command expects the exact filename `c-foundry-work.tar.gz`. If the browser
+renamed another download, for example to `c-foundry-work (1).tar.gz`, make a
+copy of the desired archive with the exact required name in a separate folder
+so you do not replace an earlier backup. In the guest, open **Upload and save
+files**, choose **Upload files to Linux**, select only that copy, and wait for
+“File uploaded to /root.”. Then choose **Restore uploaded archive**. The
+equivalent restore command is:
 
 ```sh
 mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry
 ```
 
-Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.
+Inspect the terminal for errors and check that the intended edited files and data are present; the upload message alone does not verify restoration. If your device can run two guests, keep the original running until the fresh guest is verified. Otherwise keep the archive and independent critical-file exports before stopping. Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.
 
 ## Projects and debugging
 

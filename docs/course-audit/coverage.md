@@ -71,7 +71,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Landing and part hubs](shared-course-hubs.json): 2166 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
-- [Setup and Linux guide](shared-setup.json): 107 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
+- [Setup and Linux guide](shared-setup.json): 151 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
 These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.
 

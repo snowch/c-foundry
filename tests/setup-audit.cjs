@@ -14,15 +14,25 @@ function inventory({baseline=false,mutation=null}={}){
   const key=JSON.stringify([source,field]);assert.ok(!rows[key],key);rows[key]={source,field,section,value};
  }
  let section='Introduction';
- function walk(node,path){
-  if(node.nodeType===w.Node.TEXT_NODE){add('dist/index.html',path,node.textContent,section);return;}
+ function walk(node,path,source='dist/index.html'){
+  if(node.nodeType===w.Node.TEXT_NODE){add(source,path,node.textContent,section);return;}
   if(node.nodeType!==w.Node.ELEMENT_NODE)return;
   if(node.tagName==='H2')section=node.textContent;
-  for(const attr of ['aria-label','title','href','alt','for'])if(node.hasAttribute(attr))add('dist/index.html',path+'@'+attr,node.getAttribute(attr),section);
-  [...node.childNodes].forEach((child,i)=>walk(child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
+  for(const attr of ['aria-label','title','href','alt','for'])if(node.hasAttribute(attr))add(source,path+'@'+attr,node.getAttribute(attr),section);
+  [...node.childNodes].forEach((child,i)=>walk(child,path+'/'+child.nodeName.toLowerCase()+'['+i+']',source));
  }
  walk(d.querySelector('#setup-view'),'#/setup');
  add('dist/index.html','#/setup/document-title',d.title,'Introduction');
+ section='Save and resume (Linux backup panel)';
+ walk(d.querySelector('.linux-backup'),'#/linux/backup');
+ const terminal=new JSDOM(read('dist/linux/index.html')),upload=terminal.window.document.querySelector('#upload');
+ assert.ok(upload);
+ walk(upload.closest('details'),'guest upload','dist/linux/index.html');
+ terminal.window.close();
+ const handler=read('dist/linux/terminal.mjs');
+ const capacity=handler.match(/file\.size>([^)]+)\)throw Error\('([^']+)'\)/);
+ assert.ok(capacity);add('dist/linux/terminal.mjs','upload limit expression',capacity[1],section);add('dist/linux/terminal.mjs','upload over-limit feedback',capacity[2],section);
+
  // Exact authored source guide: paragraphs, headings, each command line.
  const guide=read('docs/browser-linux.md');let current='Introduction',index=0;
  for(const block of guide.split(/\n\s*\n/)){
@@ -44,7 +54,7 @@ function rationale(row){
  if(row.source==='dist/browser-linux.js')return 'Keep the actual prepared guest command and archive export/restore operations aligned with the guide.';
  if(row.section.includes('Offline')||row.section.includes('offline')||row.source==='README.md')return 'Distinguish an online first download, verified offline runtime, browser storage limits, external references and separate learner backups.';
  if(row.section.includes('documentation')||row.section.includes('tooling'))return 'Use actual included manuals/pager, precise optional tooling limits and no physical timing or durability claims.';
- if(row.section.includes('Linux')||row.section.includes('Save and resume'))return 'Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery.';
+ if(row.section.includes('Linux')||row.section.includes('Save and resume')||row.section.includes('Save before closing'))return 'Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery.';
  if(row.section.includes('workspace'))return 'Separate local Wasm compilation, run-local files, learner drafts and explicit persistent workspace file transfer.';
  if(row.section.includes('project')||row.section.includes('Projects'))return 'State bounded model and starter failure scope; no already-complete production database claim.';
  if(row.section.includes('provenance'))return 'Distinguish self-hosted runtime binaries/licences, reproducible source archive and hosted developer validation.';
@@ -71,7 +81,7 @@ if(process.argv.includes('--write')){
   const row=current[key]||old[key],original=old[key]?.value??null,replacement=current[key]?.value??null;
   items.push({...row,value:undefined,original,replacement,originalSection:old[key]?.section??null,replacementSection:current[key]?.section??null,disposition:disposition(original,replacement),rationale:rationale(row)});
  }
- fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual setup route, Browser Linux setup/provenance guide, README offline guidance, exact runtime backup commands. Shared runtime dialogs and individual Linux route states remain separate.',items},null,2)+'\n');
+ fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual setup route, Browser Linux setup/provenance guide, README offline guidance, exact runtime backup commands. Narrow actual Linux backup panel and guest upload labels/capacity included; other runtime dialogs and individual Linux route states remain separate.',items},null,2)+'\n');
 }else{
  const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
  if(process.argv.includes('--baseline')){
@@ -82,6 +92,8 @@ if(process.argv.includes('--write')){
   ['dist/index.html','The complete download is large','Unreviewed download claim'],
   ['dist/index.html','Restore a downloaded work backup','Unreviewed restore label'],
   ['docs/browser-linux.md','The self-hosted image includes the selected course manual pages.','Unreviewed manual availability'],
+  ['dist/linux/terminal.mjs','32*1024*1024','33*1024*1024'],
+  ['dist/index.html','Check the downloaded archive before ending the old guest.','Unreviewed backup instructions'],
  ])assert.notDeepEqual(inventory({mutation}),current,mutation[1]);
  const changed=ledger.items.findIndex(r=>r.disposition==='revise');assert.ok(changed>=0);
  for(const [key,value,regex] of [['disposition','unreviewed',/decision/],['rationale','placeholder',/rationale/]]){

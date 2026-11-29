@@ -86,9 +86,24 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   const fresh=await page.locator(kind==='go'?'#terminal iframe':'#linux-terminal iframe').elementHandle().then(e=>e.contentFrame());
   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='Linux is ready.',null,{timeout:300000});
   const uploadName=kind==='go'?'go-foundry-work.tar.gz':'c-foundry-work.tar.gz';
-  const bytes=await fs.readFile(backup);await fresh.locator('#upload').setInputFiles({name:uploadName,mimeType:'application/gzip',buffer:bytes});
+  const bytes=await fs.readFile(backup);
+  if(kind==='c'){
+   await page.locator('.linux-backup details > summary').click();
+   // The actual UI upload rejects an oversized file before copying it to the guest.
+   await fresh.locator('#upload').setInputFiles({name:'oversized-work.tar.gz',mimeType:'application/gzip',buffer:Buffer.alloc(32*1024*1024+1)});
+   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='Choose a file no larger than 32 MB.');
+   // Browser-renamed downloads upload successfully but cannot satisfy the fixed restore path.
+   await fresh.locator('#upload').setInputFiles({name:'c-foundry-work (1).tar.gz',mimeType:'application/gzip',buffer:bytes});
+   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='File uploaded to /root.');
+   page.once('dialog',d=>d.accept());await page.locator('[data-linux-copy="linux-restore"]').click();
+   await fresh.waitForFunction(()=>/No such file or directory|Cannot open.*c-foundry-work/.test(foundryLinux.getTranscript()),null,{timeout:90000});
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"test -f '/root/c-foundry-work (1).tar.gz' && test ! -e /root/c-foundry-work.tar.gz && echo __RENAMED_ARCHIVE_NOT_RESTORABLE__"},location.origin));
+   await fresh.waitForFunction(()=>/(?:^|[\r\n])__RENAMED_ARCHIVE_NOT_RESTORABLE__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000});
+   console.log('PASS actual guest upload limit rejects >32 MiB; renamed archive uploads but fixed-name restore fails');
+  }
+  // Follow the documented recovery: upload the intended archive under the exact name.
+  await fresh.locator('#upload').setInputFiles({name:uploadName,mimeType:'application/gzip',buffer:bytes});
   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='File uploaded to /root.');
-  if(kind==='c')await page.locator('.linux-backup details > summary').click();
   page.once('dialog',d=>d.accept());await page.locator(kind==='go'?'#copy-restore':'[data-linux-copy="linux-restore"]').click();
   if(kind==='c')await page.locator('[data-linux-copy="linux-command"]').click();
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000});

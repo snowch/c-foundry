@@ -1,7 +1,7 @@
 {
   "issue": 13,
   "baseline": "88964e850be6bf096f764e3b430441177efa9aed",
-  "scope": "Actual setup route, Browser Linux setup/provenance guide, README offline guidance, exact runtime backup commands. Shared runtime dialogs and individual Linux route states remain separate.",
+  "scope": "Actual setup route, Browser Linux setup/provenance guide, README offline guidance, exact runtime backup commands. Narrow actual Linux backup panel and guest upload labels/capacity included; other runtime dialogs and individual Linux route states remain separate.",
   "items": [
     {
       "source": "dist/index.html",
@@ -358,24 +358,24 @@
     {
       "source": "dist/index.html",
       "field": "#/setup/h2[13]/#text[0]",
-      "section": "Reading documentation",
-      "original": "What the projects provide",
-      "replacement": "Reading documentation",
-      "originalSection": "What the projects provide",
-      "replacementSection": "Reading documentation",
-      "disposition": "revise",
-      "rationale": "Use actual included manuals/pager, precise optional tooling limits and no physical timing or durability claims."
-    },
-    {
-      "source": "dist/index.html",
-      "field": "#/setup/p[14]/#text[0]",
       "section": "What the projects provide",
-      "original": "The bundle contains the complete worked examples, two editable Part 2 projects, and the broken GDB programs with separate references. Later chapter workshops extend and assemble bounded database models; they do not imply a production database is already complete.",
+      "original": "What the projects provide",
       "replacement": null,
       "originalSection": "What the projects provide",
       "replacementSection": null,
       "disposition": "remove",
       "rationale": "State bounded model and starter failure scope; no already-complete production database claim."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/p[14]/#text[0]",
+      "section": "Browser Linux",
+      "original": "The bundle contains the complete worked examples, two editable Part 2 projects, and the broken GDB programs with separate references. Later chapter workshops extend and assemble bounded database models; they do not imply a production database is already complete.",
+      "replacement": "Browser editor drafts are separate from guest files. If you changed a file inside Linux, export it from the guest and import it into the browser editor before applying further edits.",
+      "originalSection": "What the projects provide",
+      "replacementSection": "Browser Linux",
+      "disposition": "revise",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     },
     {
       "source": "dist/index.html",
@@ -387,6 +387,248 @@
       "replacementSection": "Introduction",
       "disposition": "retain",
       "rationale": "Retain a novice browser-only introduction with accurate runtime choice and stable navigation."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/h2[0]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "3. Save before closing",
+      "replacement": "3. Save before closing",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/p[1]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "The terminal filesystem is temporary. The course has already created",
+      "replacement": "The terminal filesystem is temporary. The course has already created",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/p[1]/code[1]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "~/work/c-foundry",
+      "replacement": "~/work/c-foundry",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/p[1]/#text[2]",
+      "section": "3. Save before closing",
+      "original": ". Choose",
+      "replacement": ". Choose",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/p[1]/strong[3]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Export work archive",
+      "replacement": "Export work archive",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/p[1]/#text[4]",
+      "section": "3. Save before closing",
+      "original": "to download its sources, generated files, and edits:",
+      "replacement": "to download its sources, generated files, and edits:",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/pre[2]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundry-work.tar.gz",
+      "replacement": "cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundry-work.tar.gz",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/button[3]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Export work archive",
+      "replacement": "Export work archive",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/summary[0]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Restore a downloaded work backup",
+      "replacement": "Restore a downloaded work backup",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "In a fresh Linux session, use its upload control to import",
+      "replacement": "Check the downloaded archive before ending the old guest. The upload limit is 32 MiB (33,554,432 bytes) per file. If a download has a suffix such as “(1)”, make a copy of the intended backup named exactly",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "revise",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/code[1]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "c-foundry-work.tar.gz",
+      "replacement": "c-foundry-work.tar.gz",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/#text[2]",
+      "section": "3. Save before closing",
+      "original": ". Choose Restore uploaded archive to send the restore command to the terminal:",
+      "replacement": "in a separate folder. In a fresh guest, open",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "revise",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/pre[2]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry",
+      "replacement": "mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/button[3]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Restore uploaded archive",
+      "replacement": "Restore uploaded archive",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[4]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Restore into a fresh session. Unpacking the original course bundle over edited files can replace those edits. Files exported from this terminal can also be imported into the browser command workspace where their format is supported.",
+      "replacement": "Check the terminal for errors and verify that your edited files and data are present; uploading alone is not restoration. A larger archive cannot be restored through this upload control. Export important source/data files separately before ending the original, and keep your backups until verified; if your device can run two guests, verify in a fresh guest before stopping the original. Restore into a fresh session. Unpacking the original course bundle over edited files can replace those edits. Files exported from this terminal can also be imported into the browser command workspace where their format is supported.",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "revise",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/index.html",
+      "field": "guest upload/summary[0]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Upload and save files",
+      "replacement": "Upload and save files",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/index.html",
+      "field": "guest upload/label[1]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Upload files to Linux",
+      "replacement": "Upload files to Linux",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/index.html",
+      "field": "guest upload/p[2]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "Use",
+      "replacement": "Use",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/index.html",
+      "field": "guest upload/p[2]/code[1]/#text[0]",
+      "section": "3. Save before closing",
+      "original": "export_file /path/to/file",
+      "replacement": "export_file /path/to/file",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/index.html",
+      "field": "guest upload/p[2]/#text[2]",
+      "section": "3. Save before closing",
+      "original": "to download a file. Export a work archive before stopping or reloading Linux.",
+      "replacement": "to download a file. Export a work archive before stopping or reloading Linux.",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/terminal.mjs",
+      "field": "upload limit expression",
+      "section": "3. Save before closing",
+      "original": "32*1024*1024",
+      "replacement": "32*1024*1024",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/terminal.mjs",
+      "field": "upload over-limit feedback",
+      "section": "3. Save before closing",
+      "original": "Choose a file no larger than 32 MB.",
+      "replacement": "Choose a file no larger than 32 MB.",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     },
     {
       "source": "docs/browser-linux.md",
@@ -580,7 +822,7 @@
       "field": "## Save and resume/block-3",
       "section": "## Save and resume",
       "original": "In a fresh session, upload that backup and restore it:",
-      "replacement": "In a fresh session, open **Restore a downloaded work backup**. Use the guest upload control to upload the downloaded file, then choose **Restore uploaded archive**. The equivalent restore command is:",
+      "replacement": "Before ending the old guest, check the downloaded archive's name and size. The upload control accepts at most 32 MiB (33,554,432 bytes) per file. An archive larger than that cannot be restored by this control; export critical source and data files separately. Keep the intended archive and all backup copies until the recovered files have been checked.",
       "originalSection": "## Save and resume",
       "replacementSection": "## Save and resume",
       "disposition": "revise",
@@ -591,10 +833,10 @@
       "field": "## Save and resume/block-4/code-1",
       "section": "## Save and resume",
       "original": "mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry",
-      "replacement": "mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry",
+      "replacement": null,
       "originalSection": "## Save and resume",
-      "replacementSection": "## Save and resume",
-      "disposition": "retain",
+      "replacementSection": null,
+      "disposition": "remove",
       "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     },
     {
@@ -602,10 +844,10 @@
       "field": "## Save and resume/block-5",
       "section": "## Save and resume",
       "original": "Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.",
-      "replacement": "Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.",
+      "replacement": null,
       "originalSection": "## Save and resume",
-      "replacementSection": "## Save and resume",
-      "disposition": "retain",
+      "replacementSection": null,
+      "disposition": "remove",
       "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     },
     {
@@ -1185,7 +1427,7 @@
       "field": "#/setup/ol[8]/li[3]/#text[2]",
       "section": "Browser Linux",
       "original": null,
-      "replacement": "and keep the downloaded file. To continue later, start a fresh guest and use",
+      "replacement": "and check the downloaded file. To continue later, start a fresh guest and follow",
       "originalSection": null,
       "replacementSection": "Browser Linux",
       "disposition": "add",
@@ -1218,7 +1460,7 @@
       "field": "#/setup/p[9]/#text[0]",
       "section": "Browser Linux",
       "original": null,
-      "replacement": "The guest filesystem is temporary. Navigating between course pages keeps the current terminal alive, but Stop Linux, closing or reloading the site ends the session. Browser editor drafts are separate from guest files. If you changed a file inside Linux, export it from the guest and import it into the browser editor before applying further edits.",
+      "replacement": "The guest filesystem is temporary. Navigating between course pages keeps the current terminal alive, but Stop Linux, closing or reloading the site ends the session.",
       "originalSection": null,
       "replacementSection": "Browser Linux",
       "disposition": "add",
@@ -1226,7 +1468,161 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/h2[10]/#text[0]",
+      "field": "#/setup/h3[10]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "Restore a work archive",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/p[11]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "The upload control accepts at most 32 MiB (33,554,432 bytes) per file. Check the downloaded archive before stopping the original guest.",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[0]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "Make a copy of the intended backup named exactly",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[0]/code[1]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "c-foundry-work.tar.gz",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[0]/#text[2]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "in a separate folder if needed. A browser may have added “(1)” to a second download.",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "In the fresh guest, open",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/strong[1]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "Upload and save files",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/#text[2]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": ", choose",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/strong[3]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "Upload files to Linux",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/#text[4]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": ", upload that one copy, wait for “File uploaded to /root.”, then choose",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/strong[5]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "Restore uploaded archive",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[1]/#text[6]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": ".",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/ol[12]/li[2]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "Inspect the terminal for errors and check that your edited files and data are present. The upload message alone does not verify restoration.",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/p[13]/#text[0]",
+      "section": "Browser Linux",
+      "original": null,
+      "replacement": "If the archive exceeds the limit, this upload control cannot restore it. Download separate critical source and data files before stopping. If your device can run two guests, keep the original until the fresh guest is verified. Keep all backups until you verify recovery.",
+      "originalSection": null,
+      "replacementSection": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/h2[15]/#text[0]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": "Save an offline copy before disconnecting",
@@ -1237,7 +1633,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[11]/#text[0]",
+      "field": "#/setup/p[16]/#text[0]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": "While online, open",
@@ -1248,7 +1644,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[11]/strong[1]/#text[0]",
+      "field": "#/setup/p[16]/strong[1]/#text[0]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": "App status",
@@ -1259,7 +1655,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[11]/#text[2]",
+      "field": "#/setup/p[16]/#text[2]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": "and choose",
@@ -1270,7 +1666,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[11]/strong[3]/#text[0]",
+      "field": "#/setup/p[16]/strong[3]/#text[0]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": "Save offline copy",
@@ -1281,7 +1677,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[11]/#text[4]",
+      "field": "#/setup/p[16]/#text[4]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": ". Wait for “Downloaded and ready to use offline” before relying on it. A complete verified copy includes the readings, included manuals, inline compiler and the self-hosted Browser Linux runtime. External references labelled online still require a connection.",
@@ -1292,7 +1688,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[12]/#text[0]",
+      "field": "#/setup/p[17]/#text[0]",
       "section": "Save an offline copy before disconnecting",
       "original": null,
       "replacement": "The complete download is large and needs enough browser storage. If saving fails or files are evicted, check App status while online and use the offered repair or save action. Saving the course is not a backup of your work: separately download important editor and workspace files and export the guest work archive. The optional course source archive is not a complete offline runtime.",
@@ -1303,7 +1699,18 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/a[0]@href",
+      "field": "#/setup/h2[18]/#text[0]",
+      "section": "Reading documentation",
+      "original": null,
+      "replacement": "Reading documentation",
+      "originalSection": null,
+      "replacementSection": "Reading documentation",
+      "disposition": "add",
+      "rationale": "Use actual included manuals/pager, precise optional tooling limits and no physical timing or durability claims."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/setup/p[19]/a[0]@href",
       "section": "Reading documentation",
       "original": null,
       "replacement": "#/chapter/first-program/6",
@@ -1314,7 +1721,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/a[0]/span[0]/#text[0]",
+      "field": "#/setup/p[19]/a[0]/span[0]/#text[0]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "Finding and reading C documentation",
@@ -1325,7 +1732,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/#text[1]",
+      "field": "#/setup/p[19]/#text[1]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "teaches reference contracts. Use",
@@ -1336,7 +1743,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/a[2]@href",
+      "field": "#/setup/p[19]/a[2]@href",
       "section": "Reading documentation",
       "original": null,
       "replacement": "#/manual/3",
@@ -1347,7 +1754,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/a[2]/#text[0]",
+      "field": "#/setup/p[19]/a[2]/#text[0]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "Man (3)",
@@ -1358,7 +1765,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/#text[3]",
+      "field": "#/setup/p[19]/#text[3]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "for included C library function manuals, offline with a saved copy. In Browser Linux,",
@@ -1369,7 +1776,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/code[4]/#text[0]",
+      "field": "#/setup/p[19]/code[4]/#text[0]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "man 3 printf",
@@ -1380,7 +1787,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/#text[5]",
+      "field": "#/setup/p[19]/#text[5]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "opens the equivalent terminal manual; press",
@@ -1391,7 +1798,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/code[6]/#text[0]",
+      "field": "#/setup/p[19]/code[6]/#text[0]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "q",
@@ -1402,7 +1809,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[14]/#text[7]",
+      "field": "#/setup/p[19]/#text[7]",
       "section": "Reading documentation",
       "original": null,
       "replacement": "to return to the shell. The help lesson includes a lookup exercise. These are selected included manuals, not every Linux manual.",
@@ -1413,7 +1820,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/h2[15]/#text[0]",
+      "field": "#/setup/h2[20]/#text[0]",
       "section": "Optional tooling notes",
       "original": null,
       "replacement": "Optional tooling notes",
@@ -1424,7 +1831,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[16]/a[0]@href",
+      "field": "#/setup/p[21]/a[0]@href",
       "section": "Optional tooling notes",
       "original": null,
       "replacement": "#/tools/threadsanitizer",
@@ -1435,7 +1842,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[16]/a[0]/#text[0]",
+      "field": "#/setup/p[21]/a[0]/#text[0]",
       "section": "Optional tooling notes",
       "original": null,
       "replacement": "ThreadSanitizer is optional reading",
@@ -1446,7 +1853,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[16]/#text[1]",
+      "field": "#/setup/p[21]/#text[1]",
       "section": "Optional tooling notes",
       "original": null,
       "replacement": ", with no extra lab or installation required. The browser course teaches concurrency with working Linux threads, synchronization and invariant checks. Emulator timings do not establish physical multicore performance or real-device durability.",
@@ -1457,7 +1864,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/h2[17]/#text[0]",
+      "field": "#/setup/h2[22]/#text[0]",
       "section": "What the projects provide",
       "original": null,
       "replacement": "What the projects provide",
@@ -1468,7 +1875,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/setup/p[18]/#text[0]",
+      "field": "#/setup/p[23]/#text[0]",
       "section": "What the projects provide",
       "original": null,
       "replacement": "The bundle contains the complete worked examples, two editable Part 2 projects and the broken GDB programs with separate reference repairs. Initial starter checks can fail by design. Later chapter workshops extend and assemble bounded database models; they do not imply a production database is already complete.",
@@ -1476,6 +1883,105 @@
       "replacementSection": "What the projects provide",
       "disposition": "add",
       "rationale": "State bounded model and starter failure scope; no already-complete production database claim."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/strong[3]/#text[0]",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "Upload and save files",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/#text[4]",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": ", choose",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/strong[5]/#text[0]",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "Upload files to Linux",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/#text[6]",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": ", select only that copy, and wait for “File uploaded to /root.”. Choose",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/strong[7]/#text[0]",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "Restore uploaded archive",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/linux/backup/details[4]/p[1]/#text[8]",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "to send this fixed-name command to the terminal:",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "docs/browser-linux.md",
+      "field": "## Save and resume/block-4",
+      "section": "## Save and resume",
+      "original": null,
+      "replacement": "In a fresh session, open **Restore a downloaded work backup**. The restore command expects the exact filename `c-foundry-work.tar.gz`. If the browser renamed another download, for example to `c-foundry-work (1).tar.gz`, make a copy of the desired archive with the exact required name in a separate folder so you do not replace an earlier backup. In the guest, open **Upload and save files**, choose **Upload files to Linux**, select only that copy, and wait for “File uploaded to /root.”. Then choose **Restore uploaded archive**. The equivalent restore command is:",
+      "originalSection": null,
+      "replacementSection": "## Save and resume",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "docs/browser-linux.md",
+      "field": "## Save and resume/block-5/code-1",
+      "section": "## Save and resume",
+      "original": null,
+      "replacement": "mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry",
+      "originalSection": null,
+      "replacementSection": "## Save and resume",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "docs/browser-linux.md",
+      "field": "## Save and resume/block-6",
+      "section": "## Save and resume",
+      "original": null,
+      "replacement": "Inspect the terminal for errors and check that the intended edited files and data are present; the upload message alone does not verify restoration. If your device can run two guests, keep the original running until the fresh guest is verified. Otherwise keep the archive and independent critical-file exports before stopping. Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.",
+      "originalSection": null,
+      "replacementSection": "## Save and resume",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     }
   ]
 }
