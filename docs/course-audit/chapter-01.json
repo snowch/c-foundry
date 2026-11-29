@@ -5652,7 +5652,7 @@
           "a1",
           "add",
           null,
-          "Choose from ERRORS"
+          "Choose an error"
         ]
       ]
     },
@@ -5716,7 +5716,7 @@
           "a1",
           "add",
           null,
-          "Negative; EOVERFLOW"
+          "Negative, EOVERFLOW"
         ]
       ]
     },
@@ -5802,7 +5802,7 @@
           "a1",
           "add",
           null,
-          "Choose from ERRORS"
+          "Choose an error"
         ]
       ]
     },
@@ -6048,7 +6048,7 @@
           "a1",
           "add",
           null,
-          "Retry until errno is zero"
+          "Retry until zero"
         ]
       ]
     },
