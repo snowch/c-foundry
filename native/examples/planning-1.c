@@ -1,22 +1,28 @@
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
-  unsigned table_pages, index_levels, matches;
+  size_t table_pages,index_levels,matches,data_pages;
 } Estimate;
-unsigned index_cost(Estimate e) { return e.index_levels + e.matches; }
-const char *choose(Estimate e) {
-  return index_cost(e) < e.table_pages ? "index" : "scan";
+bool index_cost(Estimate e,size_t *out) {
+  if (e.data_pages>e.table_pages || e.data_pages>e.matches ||
+      e.data_pages>SIZE_MAX-e.index_levels) return false;
+  *out=e.index_levels+e.data_pages;
+  return true;
+}
+const char *choose(Estimate e,size_t cost) {
+  return cost<e.table_pages?"index":"scan";
 }
 
 int main(void) {
-  Estimate narrow = {100, 3, 1}, wide = {100, 3, 98};
-  printf("narrow=%s narrow_index_pages=%u wide=%s wide_index_pages=%u scan_pages=%u\n", choose(narrow),
-         index_cost(narrow), choose(wide), index_cost(wide), wide.table_pages);
+  size_t wide_matches=98;
+  Estimate narrow={.table_pages=100,.index_levels=3,.matches=1,.data_pages=1};
+  Estimate wide={.table_pages=100,.index_levels=3,.matches=wide_matches,.data_pages=wide_matches};
+  size_t a,b;
+  if (!index_cost(narrow,&a)||!index_cost(wide,&b)) { puts("invalid estimate"); return 0; }
+  printf("narrow=%s narrow_index_pages=%zu wide=%s wide_index_pages=%zu scan_pages=%zu\n",
+         choose(narrow,a),a,choose(wide,b),b,wide.table_pages);
   return 0;
 }

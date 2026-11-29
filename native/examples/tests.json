@@ -1220,35 +1220,43 @@
     {
       "name": "Simple cost estimates and selectivity",
       "input": "",
-      "expected": "selectivity=0.01 expected_rows=10"
+      "expected": "selectivity=0.01 percentage=1.00 expected_rows=10\nuniform_estimate=1.60 observed=4\njoint_independent=0.3125 joint_actual=0.5000"
     }
   ],
   "planning-3": [
     {
       "name": "Index-assisted filtering and ordering",
       "input": "",
-      "expected": "4 6"
+      "expected": "keys=4 6\nstart=2 search_comparisons=3 inspected=2 emitted=2"
     }
   ],
   "planning-4": [
     {
       "name": "Implementing EXPLAIN",
       "input": "",
-      "expected": "PLAN index estimated_matches=2 estimated_pages=5"
+      "expected": "PLAN index estimated_matches=2 estimated_pages=5 scan_estimate=100 index_estimate=5"
     }
   ],
   "planning-5": [
     {
       "name": "Measuring page reads and comparisons",
       "input": "",
-      "expected": "comparisons=8 emitted=2"
+      "expected": "scan keys=7 8\nrows=8 predicate_tests=8 index_comparisons=0 emitted=2 requests=8 hits=6 modeled_reads=2\nindex keys=7 8\nrows=2 predicate_tests=0 index_comparisons=3 emitted=2 requests=2 hits=1 modeled_reads=1\nsame=1",
+      "sources": [
+        "planning-5/main.c",
+        "planning-5/access.c"
+      ]
     }
   ],
   "planning-6": [
     {
       "name": "Optional: nested-loop joins",
       "input": "",
-      "expected": "Ada 20\nAda 30\nGrace 50\npairs=6"
+      "expected": "Ada 20\nAda 30\nGrace 50\npairs=6 matches=3 index_probes=8 build_comparisons=3 equal=1",
+      "sources": [
+        "planning-6/main.c",
+        "planning-6/join.c"
+      ]
     }
   ],
   "recovery-1": [

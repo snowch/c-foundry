@@ -467,12 +467,12 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [27.4 Inserting keys and splitting pages](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/4) | Retain fitted split | Exact first split: five entries become two in the left leaf and three in the right leaf. |
 | [27.5 Range queries and linked leaves](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/5) | Replace with range table | Follow actual ordered key/value pairs across three linked leaves. |
 | [27.6 Deletion, redistribution, and merging](https://snowch.github.io/c-foundry/#/chapter/bplus-trees/6) | Add | Why do these two deletions leave one leaf? |
-| [28.1 Table scans versus index lookups](https://snowch.github.io/c-foundry/#/chapter/planning/1) | Retain | A cheaper access path depends on how many data pages the matches require. |
-| [28.2 Simple cost estimates and selectivity](https://snowch.github.io/c-foundry/#/chapter/planning/2) | Keep text/output | The numeric estimate and selectivity are already concrete quantities; the scan/index comparison is pictured in lesson 1. |
+| [28.1 Table scans versus index lookups](https://snowch.github.io/c-foundry/#/chapter/planning/1) | Fitted estimate table | Exact crossover and tie using distinct matched data pages. |
+| [28.2 Simple cost estimates and selectivity](https://snowch.github.io/c-foundry/#/chapter/planning/2) | Keep text/output | Separate numeric estimate and actual correlated-score table. |
 | [28.3 Index-assisted filtering and ordering](https://snowch.github.io/c-foundry/#/chapter/planning/3) | Keep text/output | Inspect the indexed results against the scan result; the chapter already has access-path and pipeline figures. |
-| [28.4 Implementing EXPLAIN](https://snowch.github.io/c-foundry/#/chapter/planning/4) | Retain | Parsing syntax is different from validating and executing it. |
-| [28.5 Measuring page reads and comparisons](https://snowch.github.io/c-foundry/#/chapter/planning/5) | Keep text/output | Counters for reads/comparisons are the evidence; an illustrative performance graphic could be mistaken for measured time. |
-| [28.6 Optional: nested-loop joins](https://snowch.github.io/c-foundry/#/chapter/planning/6) | Keep text/output | The paired-row output and nested loops show the small join directly; a full join-planner graphic would imply broader support. |
+| [28.4 Implementing EXPLAIN](https://snowch.github.io/c-foundry/#/chapter/planning/4) | Keep fitted output | Both candidate estimates and the chosen pure plan are explicit; no query executes. |
+| [28.5 Measuring page reads and comparisons](https://snowch.github.io/c-foundry/#/chapter/planning/5) | Keep text/output | Actual logical row/index/cache counters in an explicitly modeled page table. |
+| [28.6 Optional: nested-loop joins](https://snowch.github.io/c-foundry/#/chapter/planning/6) | Keep text/output | Actual candidate-pair matrix plus one-to-many index equality and separate costs. |
 | [29.1 Atomicity, consistency, isolation, and durability](https://snowch.github.io/c-foundry/#/chapter/recovery/1) | Retain | Uncommitted edits do not replace the live table in this model. |
 | [29.2 A single-writer transaction model](https://snowch.github.io/c-foundry/#/chapter/recovery/2) | Retain | Uncommitted edits do not replace the live table in this model. |
 | [29.3 BEGIN, COMMIT, and ROLLBACK](https://snowch.github.io/c-foundry/#/chapter/recovery/3) | Retain | Uncommitted edits do not replace the live table in this model. |

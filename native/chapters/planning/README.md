@@ -2,7 +2,7 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Choose a correct access path first, then compare plans with an explicit cost model and measured logical work.
+Choose a valid access path using a simple stated cost estimate, then distinguish that estimate from actual logical execution counters. Compare equivalent ordered results and matching join pairs. This chapter contains toy models and standalone C operators, not an integrated SQL planner or measured physical disk I/O.
 
 ## Outcomes
 
@@ -12,44 +12,44 @@ Choose a correct access path first, then compare plans with an explicit cost mod
 
 ## 28.1 Table scans versus index lookups
 
-A scan reads the table’s pages; an index lookup navigates the index and then obtains matching rows. Neither access path is always cheaper.
+A scan visits table pages. An index can narrow candidates, but matching rows may still require data-page fetches.
 
-The teaching estimate charges one unit per page, assumes a cold cache and one distinct data-page fetch per match, and adds three index levels. These assumptions intentionally simplify clustering and caching. Both paths must return identical logical rows under the same visibility rules; cost never permits an incorrect result.
-
-### Compare the estimated work of both paths
-
-A cheaper access path depends on how many data pages the matches require.
-
-The model has one hundred table pages and an index with three levels. It charges one page unit for each index level and one distinct data-page fetch per matching row. For one match, the index costs three plus one, or four units, versus one hundred for a scan, so choose the index. For ninety-eight matches, the index costs one hundred and one units, versus one hundred for a scan, so choose the scan.
-
-Cold cache; each match needs a different data page. These are estimated page units, not measured disk reads or timings; both paths must return the same rows.
+The toy estimate counts one unit per page fetch: scan costs table_pages, index costs index_levels + data_pages. The original assumes a cold cache, one descent, a distinct data page per matched row, and no extra index-leaf traversal. The separate data_pages field allows a clustered alternative. Real caches, repeated access, random/sequential cost and CPU work are omitted. The code checks range and unsigned addition, chooses index only when strictly less than scan, and chooses scan on a tie. Both paths must produce the same query result; this example does not execute them.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
-  unsigned table_pages, index_levels, matches;
+  size_t table_pages,index_levels,matches,data_pages;
 } Estimate;
-unsigned index_cost(Estimate e) { return e.index_levels + e.matches; }
-const char *choose(Estimate e) {
-  return index_cost(e) < e.table_pages ? "index" : "scan";
+bool index_cost(Estimate e,size_t *out) {
+  if (e.data_pages>e.table_pages || e.data_pages>e.matches ||
+      e.data_pages>SIZE_MAX-e.index_levels) return false;
+  *out=e.index_levels+e.data_pages;
+  return true;
+}
+const char *choose(Estimate e,size_t cost) {
+  return cost<e.table_pages?"index":"scan";
 }
 
 int main(void) {
-  Estimate narrow = {100, 3, 1}, wide = {100, 3, 98};
-  printf("narrow=%s narrow_index_pages=%u wide=%s wide_index_pages=%u scan_pages=%u\n", choose(narrow),
-         index_cost(narrow), choose(wide), index_cost(wide), wide.table_pages);
+  size_t wide_matches=98;
+  Estimate narrow={.table_pages=100,.index_levels=3,.matches=1,.data_pages=1};
+  Estimate wide={.table_pages=100,.index_levels=3,.matches=wide_matches,.data_pages=wide_matches};
+  size_t a,b;
+  if (!index_cost(narrow,&a)||!index_cost(wide,&b)) { puts("invalid estimate"); return 0; }
+  printf("narrow=%s narrow_index_pages=%zu wide=%s wide_index_pages=%zu scan_pages=%zu\n",
+         choose(narrow,a),a,choose(wide,b),b,wide.table_pages);
   return 0;
 }
 ```
+
+**Predict before running:** Which path wins at exactly 97 distinct matched data pages?
 
 Output:
 
@@ -57,7 +57,16 @@ Output:
 narrow=index narrow_index_pages=4 wide=scan wide_index_pages=101 scan_pages=100
 ```
 
-The output labels narrow= and wide= come from comparing the two estimated paths in the figure. They report plan choices; this fixture does not execute either query.
+For 100 scan pages, three index levels and one distinct data page, the index estimate is 4. For 98 data pages it is 101, so the scan estimate 100 wins. These are estimated units, not observed reads or time.
+
+**Crossover for 100 scan pages and three index levels**
+
+| Distinct data pages | Index estimate | Choice |
+| --- | --- | --- |
+| 1 | 4 | index |
+| 96 | 99 | index |
+| 97 | 100 | scan (tie) |
+| 98 | 101 | scan |
 
 **Watch for:** Treating index lookup as free after O(log n) navigation ignores row fetches.
 
@@ -72,7 +81,9 @@ Yes, especially for many scattered matches. Lookup and row-fetch costs can excee
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/1). In main.c, change the wide estimate’s last value from 98 to 20. Run code and compare wide=, wide_index_pages=, and scan_pages= with the starter. Which model input makes the estimated index work fall below the scan estimate?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/1). Change wide_matches from 98 to 20. Predict index cost 23 and wide=index. Repeat for 96, 97 and 98 to find the tie at 97 where cost 100 chooses scan.
+
+**Extend the example:** Restore. Keep wide_matches=98 but replace .data_pages=wide_matches with .data_pages=10. Predict cost 13 and index. Clustering can change the page estimate without changing matching row count. In real indexes leaf traversal and repeated pages may also matter.
 
 ### References and help
 
@@ -96,51 +107,75 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.2 Simple cost estimates and selectivity
 
-Selectivity is the fraction of input rows expected to satisfy a predicate. Estimates need statistics and a workload model.
+Cardinality means a row count; selectivity is the fraction of input rows satisfying a predicate. A planner may estimate before running.
 
-For 1,000 rows and ten expected matches, selectivity is one percent. Real data may be skewed or correlated, so a uniform estimate can be wrong. A planner should retain estimated counts and compare them with actual execution counters; statistics refresh and histograms improve estimates without changing query semantics.
+For 1,000 input rows and an estimated ten matches, the selectivity is 10/1000=0.01 (1%) and expected cardinality is ten. This count is supplied, not observed. The separate eight-score fixture has five distinct values and four occurrences of 90: a uniform estimate of 8/5 differs from the actual count. Uneven frequencies (skew) and dependent conditions (correlation) can make estimates wrong. The first calculation rejects matches greater than rows and chooses fraction zero for empty input with zero matches; that is a model convention, not a mathematical ratio 0/0.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
-  unsigned rows = 1000, matches = 10;
-  printf("selectivity=%.2f expected_rows=%u\n", (double)matches / rows,
-         matches);
+  size_t rows=1000,matches=10;
+  if (matches>rows) { puts("invalid estimate"); return 0; }
+  double fraction=rows?(double)matches/(double)rows:0.0;
+  printf("selectivity=%.2f percentage=%.2f expected_rows=%zu\n",fraction,100*fraction,matches);
+  int scores[]={90,90,90,90,80,70,60,50};
+  size_t n=sizeof scores/sizeof scores[0],observed=0,high=0,tagged=0,joint=0,distinct=0;
+  for (size_t i=0;i<n;++i) {
+    bool a=scores[i]>=80,b=i<4,new_value=true;
+    for (size_t j=0;j<i;++j) if (scores[j]==scores[i]) new_value=false;
+    if (new_value) ++distinct;
+    if (scores[i]==90) ++observed;
+    if (a) ++high;
+    if (b) ++tagged;
+    if (a&&b) ++joint;
+  }
+  printf("uniform_estimate=%.2f observed=%zu\n",(double)n/(double)distinct,observed);
+  printf("joint_independent=%.4f joint_actual=%.4f\n",
+         (double)high/n*((double)tagged/n),(double)joint/n);
   return 0;
 }
 ```
 
+**Predict before running:** What fraction and percentage correspond to the estimated ten of 1,000 rows?
+
 Output:
 
 ```text
-selectivity=0.01 expected_rows=10
+selectivity=0.01 percentage=1.00 expected_rows=10
+uniform_estimate=1.60 observed=4
+joint_independent=0.3125 joint_actual=0.5000
 ```
 
-The fraction is 0.01, not ten percent. This fixture provides the expected match count rather than deriving it from collected statistics.
+Casting before division keeps fractions. The estimated count ten was not measured. In the actual score fixture four of eight scores are 90, not 1.6. The conditions score>=80 (five rows) and tagged (first four rows) jointly match four rows: the independence product 5/8×4/8=0.3125 underestimates actual 4/8=0.5.
 
-**Watch for:** Multiplying selectivities as if predicates were independent can badly underestimate correlated conditions.
+**Actual joint-condition counts in the eight-score fixture**
+
+| Condition | Tagged | Not tagged |
+| --- | --- | --- |
+| Score ≥ 80 | 4 | 1 |
+| Score < 80 | 0 | 3 |
+
+**Watch for:** Do not multiply predicate selectivities without a justified independence assumption. Correlation can make the product too high or too low.
 
 **Check:** What does selectivity describe?
 
-1. The number of CPU cores
-2. The fraction of rows passing a predicate
+1. Fraction of input rows matching a predicate
+2. Absolute number of matching rows
 
 <details><summary>Answer</summary>
 
-The fraction of rows passing a predicate. It is a cardinality estimate relative to the input size.
+Fraction of input rows matching a predicate. It is a fraction relative to input cardinality; a planner can estimate it before execution.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/2). In main.c, change matches from 10 to 100. Run code and compare selectivity= and expected_rows=. Which quantity is a fraction and which counts rows?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/2). Change matches=10 to matches=100. Predict selectivity=0.10 percentage=10.00 expected_rows=100; the separate observed fixture remains unchanged. Explain why 0.10 is 10%.
+
+**Extend the example:** Restore. Set rows=0 and matches=0 to test the explicit empty policy; then try matches greater than rows and observe invalid estimate. Inspect the eight-score fixture and the exact correlated-condition table.
 
 ### References and help
 
@@ -164,46 +199,52 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.3 Index-assisted filtering and ordering
 
-An ordered index may satisfy filtering and ORDER BY together. Correctness still depends on matching the index’s key order and checking residual predicates.
+An access order matching the requested order can return a range without sorting and stop after enough qualifying rows.
 
-The sorted key fixture uses a lower-bound search to start at the first key at least four, then emits ascending keys until the range’s exclusive upper bound. A limit permits stopping after enough qualifying results. A different sort direction, collation, or composite-key prefix may require a different path.
+The sorted array models index keys, not parsed SQL or a complete index. Lower-bound search counts key comparisons to find the first key >= lower. The output loop checks limit before reading a candidate key, counts inspected keys (including a boundary check when encountered), stops at upper, then applies a residual predicate reject_key. Increment emitted only for passing keys. Matching index direction, collation and all requested sort fields is necessary; a different order may require another path.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
-  int keys[] = {1, 2, 4, 6, 8, 10};
-  size_t lo = 0, hi = 6;
-  while (lo < hi) {
-    size_t mid = lo + (hi - lo) / 2;
-    if (keys[mid] < 4)
-      lo = mid + 1;
-    else
-      hi = mid;
+  int keys[]={1,2,4,6,8,10};
+  size_t n=sizeof keys/sizeof keys[0],limit=2,probes=0,inspected=0,emitted=0;
+  int lower=4,upper=9,reject_key=-1;
+  size_t lo=0,hi=n;
+  while (lo<hi) {
+    size_t mid=lo+(hi-lo)/2;
+    ++probes;
+    if (keys[mid]<lower) lo=mid+1; else hi=mid;
   }
-  size_t emitted = 0;
-  for (size_t i = lo; i < 6 && keys[i] < 9 && emitted < 2; ++i, ++emitted)
-    printf("%d ", keys[i]);
-  puts("");
+  size_t start=lo;
+  printf("keys=");
+  for (size_t i=start;lower<upper&&emitted<limit&&i<n;++i) {
+    ++inspected;
+    int key=keys[i];
+    if (key>=upper) break;
+    if (key==reject_key) continue;
+    printf("%s%d",emitted?" ":"",key);
+    ++emitted;
+  }
+  printf("\nstart=%zu search_comparisons=%zu inspected=%zu emitted=%zu\n",
+         start,probes,inspected,emitted);
   return 0;
 }
 ```
 
+**Predict before running:** Which two keys are emitted and which original candidate is not inspected?
+
 Output:
 
 ```text
-4 6
+keys=4 6
+start=2 search_comparisons=3 inspected=2 emitted=2
 ```
 
-The lower bound starts at four and the limit stops after six, before scanning the remaining range.
+Lower bound for 4 is index 2. The loop reads 4 and 6, both pass, and stops once two results are emitted without inspecting 8. The three search comparisons belong to index navigation, separate from the two candidate inspections.
 
 **Watch for:** An index ordered by ID cannot automatically satisfy ORDER BY name.
 
@@ -218,7 +259,9 @@ After enough qualifying rows are emitted in the requested order. Residual predic
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/3). In main.c, change keys[mid] < 4 to keys[mid] < 5. Run code and compare the two returned keys. How does the lower bound change where the ordered scan starts?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/3). Change lower=4 to lower=5. Predict keys=6 8, start=3, and counts. Then set limit=1 and limit=0 in separate runs after restoring the original. No extra candidate is inspected after reaching the result limit.
+
+**Extend the example:** Restore. Change reject_key=-1 to reject_key=4. The residual predicate rejects the first candidate; the two results become 6 and 8, inspected=3. Then set upper=lower in a separate restored run and observe no candidate inspections or emitted keys.
 
 ### References and help
 
@@ -242,53 +285,53 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.4 Implementing EXPLAIN
 
-EXPLAIN makes a planner’s assumptions and chosen operators visible. It should distinguish estimated work from actual execution statistics.
+EXPLAIN describes an access path and the estimates behind it. Execution statistics are separate and may require actually running a query.
 
-The fixture prints a chosen access path, estimated matches, and its simplified page cost. It does not run a query. An EXPLAIN ANALYZE-like mode would execute and attach measured counters; an analyze mode can therefore change data for a mutating statement, whereas plain EXPLAIN must leave data untouched. Keep plan output stable enough for tests while avoiding promises about exact real-world runtime.
-
-### A query passes through distinct responsibilities
-
-Parsing syntax is different from validating and executing it.
-
-A SQL source string is tokenized and parsed into a statement representation. Validation checks supported operations and schema rules. Planning chooses a strategy such as a scan or index lookup. Execution performs that strategy and produces rows or an error. These boxes name responsibilities; small implementations can combine some stages.
-
-A conceptual pipeline, not evidence that every SQL feature or optimizer transformation is implemented.
+The toy planner compares index_levels + data_pages with table_pages and prints the chosen plan, supplied matches, selected estimate and both alternatives. It assumes a cold cache and distinct data page per match in this fixture. It never accesses rows or measures time. Real EXPLAIN and EXPLAIN ANALYZE behavior depends on the product; an executing mode for mutating statements can change data unless an explicit policy prevents it. A plain plan inspection should not execute the change. This code implements no SQL EXPLAIN grammar.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
-  unsigned table_pages, index_levels, matches;
+  size_t table_pages,index_levels,matches,data_pages;
 } Estimate;
-unsigned index_cost(Estimate e) { return e.index_levels + e.matches; }
-const char *choose(Estimate e) {
-  return index_cost(e) < e.table_pages ? "index" : "scan";
+bool index_cost(Estimate e,size_t *out) {
+  if (e.data_pages>e.table_pages || e.data_pages>e.matches ||
+      e.data_pages>SIZE_MAX-e.index_levels) return false;
+  *out=e.index_levels+e.data_pages;
+  return true;
+}
+const char *choose(Estimate e,size_t cost) {
+  return cost<e.table_pages?"index":"scan";
 }
 
 int main(void) {
-  Estimate e = {100, 3, 2};
-  printf("PLAN %s estimated_matches=%u estimated_pages=%u\n", choose(e),
-         e.matches,
-         strcmp(choose(e), "index") == 0 ? index_cost(e) : e.table_pages);
+  size_t matches=2;
+  Estimate e={.table_pages=100,.index_levels=3,.matches=matches,.data_pages=matches};
+  size_t cost;
+  if (!index_cost(e,&cost)) { puts("invalid estimate"); return 0; }
+  const char *plan=choose(e,cost);
+  size_t selected=cost<e.table_pages?cost:e.table_pages;
+  printf("PLAN %s estimated_matches=%zu estimated_pages=%zu scan_estimate=%zu index_estimate=%zu\n",
+         plan,e.matches,selected,e.table_pages,cost);
   return 0;
 }
 ```
 
+**Predict before running:** Which of the two displayed estimates is selected for two distinct matches?
+
 Output:
 
 ```text
-PLAN index estimated_matches=2 estimated_pages=5
+PLAN index estimated_matches=2 estimated_pages=5 scan_estimate=100 index_estimate=5
 ```
 
-The text exposes the two-match assumption and five-page cost calculation. No timing is inferred.
+Two distinct matched data pages and three levels estimate five units versus scan 100. The chosen index cost is five. The actual match count is unknown because no query has executed.
 
 **Watch for:** A plan label without its important assumptions makes unexpected choices difficult to diagnose.
 
@@ -303,7 +346,9 @@ No. It reports the selected model; actual execution needs a separate explicit pa
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/4). In main.c, change the last field in Estimate e from 2 to 99. Run code and inspect PLAN, estimated_matches=, and estimated_pages=. What causes the model to choose a scan for the widened estimate?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/4). Change matches=2 to matches=99. Predict PLAN scan estimated_matches=99 estimated_pages=100 scan_estimate=100 index_estimate=102. Explain why selected cost is 100, not 102.
+
+**Extend the example:** Restore and try matches=97: both alternatives equal 100 and the strict comparison chooses scan. Use lesson 5 for a separate actual counter model; estimate values are not measured costs.
 
 ### References and help
 
@@ -335,43 +380,118 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.5 Measuring page reads and comparisons
 
-Measured counters should describe actual work at clearly defined boundaries. Separate cache hits, backing reads, comparisons, and emitted rows.
+Count row visits, predicate tests, index navigation, emitted rows and cache-layer events separately.
 
-The small scan counts every candidate comparison and each match separately. A page-aware executor can increment a backing-read counter only when the pager performs I/O, rather than on every fetch call. Use these deterministic counters to compare plans before adding noisy wall-clock timing.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
+
+Both methods produce identical ordered keys from this sorted table, with at most eight rows. The scan touches all rows and tests each threshold. The index models sorted key metadata at the same positions as table rows, counts lower-bound comparisons separately, then fetches only matching data rows. Each row visit requests its logical page (four rows per page); a one-frame model counts a hit if that page is resident, else a modeled backing read. Index metadata access is not charged as data-page fetches. This is an executed deterministic C model, not actual file I/O or physical disk timing. The helpers require n<=MAX_ROWS, sorted keys for indexed access and valid input storage.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "access.h"
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
+void report(const char *name,Access a) {
+  printf("%s keys=",name);
+  for(size_t i=0;i<a.count;++i)printf("%s%d",i?" ":"",a.keys[i]);
+  printf("\nrows=%zu predicate_tests=%zu index_comparisons=%zu emitted=%zu requests=%zu hits=%zu modeled_reads=%zu\n",
+         a.row_visits,a.predicate_tests,a.index_comparisons,a.count,
+         a.pages.requests,a.pages.hits,a.pages.reads);
+}
 int main(void) {
-  int ids[] = {1, 2, 3, 4, 5, 6, 7, 8};
-  unsigned comparisons = 0, emitted = 0;
-  for (size_t i = 0; i < 8; ++i) {
-    ++comparisons;
-    if (ids[i] >= 7)
-      ++emitted;
-  }
-  printf("comparisons=%u emitted=%u\n", comparisons, emitted);
-  return 0;
+  int ids[]={1,2,3,4,5,6,7,8},threshold=7;
+  size_t n=sizeof ids/sizeof ids[0];
+  if (n>MAX_ROWS) { puts("too many rows"); return 1; }
+  Access a=scan(ids,n,threshold),b=indexed(ids,n,threshold);
+  report("scan",a);report("index",b);
+  printf("same=%d\n",same_access(&a,&b));
+  return !same_access(&a,&b);
 }
 ```
+
+### access.h
+
+```c
+#ifndef ACCESS_H
+#define ACCESS_H
+#include <stdbool.h>
+#include <stddef.h>
+enum { MAX_ROWS=8, ROWS_PER_PAGE=4 };
+typedef struct { size_t requests,hits,reads,last; bool valid; } PageModel;
+typedef struct {
+  int keys[MAX_ROWS];size_t count,row_visits,predicate_tests,index_comparisons;
+  PageModel pages;
+} Access;
+Access scan(const int *rows,size_t n,int threshold);
+Access indexed(const int *rows,size_t n,int threshold);
+bool same_access(const Access *a,const Access *b);
+#endif
+```
+
+### access.c
+
+```c
+#include "access.h"
+
+static void touch(PageModel *p,size_t row) {
+  size_t page=row/ROWS_PER_PAGE;
+  ++p->requests;
+  if (p->valid && p->last==page) ++p->hits;
+  else {++p->reads;p->last=page;p->valid=true;}
+}
+Access scan(const int *rows,size_t n,int threshold) {
+  Access a={.count=0};
+  for(size_t i=0;i<n;++i){
+    ++a.row_visits;touch(&a.pages,i);
+    ++a.predicate_tests;
+    if(rows[i]>=threshold)a.keys[a.count++]=rows[i];
+  }
+  return a;
+}
+Access indexed(const int *rows,size_t n,int threshold) {
+  Access a={.count=0};
+  // Sorted index metadata models keys with the same positions as sorted table rows.
+  size_t lo=0,hi=n;
+  while(lo<hi){
+    size_t mid=lo+(hi-lo)/2;++a.index_comparisons;
+    if(rows[mid]<threshold)lo=mid+1;else hi=mid;
+  }
+  for(size_t i=lo;i<n;++i){
+    ++a.row_visits;touch(&a.pages,i);
+    a.keys[a.count++]=rows[i];
+  }
+  return a;
+}
+bool same_access(const Access *a,const Access *b){
+  if(a->count!=b->count)return false;
+  for(size_t i=0;i<a->count;++i)if(a->keys[i]!=b->keys[i])return false;
+  return true;
+}
+```
+
+**Predict before running:** How many rows does each path visit, and do their actual returned keys agree?
 
 Output:
 
 ```text
-comparisons=8 emitted=2
+scan keys=7 8
+rows=8 predicate_tests=8 index_comparisons=0 emitted=2 requests=8 hits=6 modeled_reads=2
+index keys=7 8
+rows=2 predicate_tests=0 index_comparisons=3 emitted=2 requests=2 hits=1 modeled_reads=1
+same=1
 ```
 
-The scan compares eight rows to emit two. An index can reduce comparisons while still incurring extra page navigation.
+The scan tests all eight IDs and emits 7,8; its row requests hit six times and read two modeled pages. The index performs three metadata comparisons and visits only rows 7,8 in the second logical page: two requests, one hit, one backing read. Both complete ordered result arrays match.
 
-**Watch for:** Counting every cache fetch as a disk read obscures cache effectiveness.
+**Original compared logical work; reads are modeled**
+
+| Path | Row visits | Metadata comparisons | Modeled reads |
+| --- | --- | --- | --- |
+| Scan | 8 | 0 | 2 |
+| Index | 2 | 3 | 1 |
+
+**Watch for:** Do not count every cache lookup as a backing read or every backing read as a physical disk operation. Name the layer and event being counted.
 
 **Check:** Should emitted rows and inspected rows share one counter?
 
@@ -384,7 +504,9 @@ No. They measure different work and may differ greatly under selective filters.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/5). In main.c, change ids[i] >= 7 to ids[i] >= 5. Run code and compare comparisons= and emitted=. Which field confirms that this scan examines each record regardless of the filter?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/5). Change threshold=7 to threshold=5. Predict both complete results and counters, then run. The scan still performs eight predicate tests; index accesses four rows in one page. Restore and try threshold 9 and 1 in separate runs, observing none and all matches.
+
+**Extend the example:** Use the independent access fixture to compare every sorted row result and independently predicted scan/index counters for many thresholds and arrays. Real index navigation, page layout and cache behavior need explicit additional accounting.
 
 ### References and help
 
@@ -398,7 +520,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: query planning](https://www.sqlite.org/queryplanner.html)
 - [SQLite documentation: EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)
 
-Native source: `native/examples/planning-5.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/planning-5/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=planning-5 RUN_ONLY=1
@@ -408,40 +530,103 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.6 Optional: nested-loop joins
 
-A nested-loop join pairs each outer row with candidate inner rows and emits pairs that satisfy the join predicate.
+An inner join emits every pair satisfying a relationship, excluding unmatched input rows. A nested loop tests all outer/inner combinations.
 
-The fixture joins two people with three orders by person ID, producing one row per matching order. A plain nested loop examines O(NM) candidate pairs. An index on the inner join key can reduce search work, while duplicate matches still need to be emitted. Define whether unmatched rows are dropped or retained; this example is an inner join.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
+
+For each person and order, nested tests equal person ID and records matching input pair indexes. Outer and inner describe loop roles, not outer-join semantics. The full nested loop compares N×M pairs plus output. indexed_join builds a stable one-to-many index of order row indexes sorted by person ID, then lower-bounds each outer ID and scans all equal inner keys. Ties preserve original input order for identical output ordering in this fixture. Build comparisons are separate from probe comparisons. Duplicate matching pairs are legitimate without DISTINCT; this model has no nullable keys, SQL parsing or page I/O. Bounds require at most eight people and sixteen orders with valid arrays.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "join.h"
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 int main(void) {
-  struct Person {
-    int id;
-    const char *name;
-  } people[] = {{1, "Ada"}, {2, "Grace"}};
-  struct Order {
-    int person, total;
-  } orders[] = {{2, 50}, {1, 20}, {1, 30}};
-  unsigned pairs = 0;
-  for (size_t i = 0; i < 2; ++i)
-    for (size_t j = 0; j < 3; ++j) {
-      ++pairs;
-      if (people[i].id == orders[j].person)
-        printf("%s %d\n", people[i].name, orders[j].total);
-    }
-  printf("pairs=%u\n", pairs);
-  return 0;
+  Person people[]={{1,"Ada"},{2,"Grace"}};
+  Order orders[]={{2,50},{1,20},{1,30}};
+  size_t n=sizeof people/sizeof people[0],m=sizeof orders/sizeof orders[0];
+  Join a,b;
+  if(!nested(people,n,orders,m,&a)||!indexed_join(people,n,orders,m,&b))return 1;
+  for(size_t i=0;i<a.count;++i){
+    Match q=a.rows[i];
+    printf("%s %d\n",people[q.person].name,orders[q.order].total);
+  }
+  printf("pairs=%zu matches=%zu index_probes=%zu build_comparisons=%zu equal=%d\n",
+         a.probes,a.count,b.probes,b.build_comparisons,same_join(&a,&b));
+  return !same_join(&a,&b);
 }
 ```
+
+### join.h
+
+```c
+#ifndef JOIN_H
+#define JOIN_H
+#include <stdbool.h>
+#include <stddef.h>
+enum { PEOPLE_MAX=8,ORDERS_MAX=16,JOIN_MAX=PEOPLE_MAX*ORDERS_MAX };
+typedef struct { int id; const char *name; } Person;
+typedef struct { int person,total; } Order;
+typedef struct { size_t person,order; } Match;
+typedef struct { Match rows[JOIN_MAX];size_t count,probes,build_comparisons; } Join;
+bool nested(const Person *people,size_t n,const Order *orders,size_t m,Join *out);
+bool indexed_join(const Person *people,size_t n,const Order *orders,size_t m,Join *out);
+bool same_join(const Join *a,const Join *b);
+#endif
+```
+
+### join.c
+
+```c
+#include "join.h"
+
+bool nested(const Person *people,size_t n,const Order *orders,size_t m,Join *out){
+  if(n>PEOPLE_MAX||m>ORDERS_MAX)return false;
+  Join r={.count=0};
+  for(size_t i=0;i<n;++i)for(size_t j=0;j<m;++j){
+    ++r.probes;
+    if(people[i].id==orders[j].person)r.rows[r.count++]=(Match){i,j};
+  }
+  *out=r;return true;
+}
+bool indexed_join(const Person *people,size_t n,const Order *orders,size_t m,Join *out){
+  if(n>PEOPLE_MAX||m>ORDERS_MAX)return false;
+  Join r={.count=0};
+  size_t idx[ORDERS_MAX];
+  // Stable insertion sort by inner key, preserving original row order for ties.
+  for(size_t i=0;i<m;++i){
+    size_t j=i;
+    while(j){
+      ++r.build_comparisons;
+      if(orders[idx[j-1]].person<=orders[i].person)break;
+      idx[j]=idx[j-1];--j;
+    }
+    idx[j]=i;
+  }
+  for(size_t i=0;i<n;++i){
+    size_t lo=0,hi=m;
+    while(lo<hi){
+      size_t mid=lo+(hi-lo)/2;++r.probes;
+      if(orders[idx[mid]].person<people[i].id)lo=mid+1;else hi=mid;
+    }
+    for(size_t j=lo;j<m;++j){
+      ++r.probes;
+      if(orders[idx[j]].person!=people[i].id)break;
+      r.rows[r.count++]=(Match){i,idx[j]};
+    }
+  }
+  *out=r;return true;
+}
+bool same_join(const Join *a,const Join *b){
+  if(a->count!=b->count)return false;
+  for(size_t i=0;i<a->count;++i)
+    if(a->rows[i].person!=b->rows[i].person||a->rows[i].order!=b->rows[i].order)return false;
+  return true;
+}
+```
+
+**Predict before running:** How many of the six possible pairs qualify?
 
 Output:
 
@@ -449,10 +634,17 @@ Output:
 Ada 20
 Ada 30
 Grace 50
-pairs=6
+pairs=6 matches=3 index_probes=8 build_comparisons=3 equal=1
 ```
 
-Ada matches two orders and Grace matches one. Six comparisons are performed regardless of the three output pairs.
+Ada ID1 matches order totals 20 and 30; Grace ID2 matches 50. Six candidate pairs produce three matches. The tiny index model needs eight probe comparisons and three build comparisons, not automatically a benefit. Both ordered pair-index results are exactly equal.
+
+**Original candidate-pair predicate matrix**
+
+| Person | Order 2:50 | Order 1:20 | Order 1:30 |
+| --- | --- | --- | --- |
+| Ada (ID1) | false | true | true |
+| Grace (ID2) | true | false | false |
 
 **Watch for:** Returning only the first matching inner row changes a join into a lookup and loses duplicate matches.
 
@@ -467,9 +659,9 @@ N times M. Every outer row scans all inner rows.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/6). In main.c, change the last order’s person from 1 to 2, leaving its total 30. Run code and compare joined names and pairs=. Which output row changes partner while the candidate pair count stays fixed?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/6). Change the last order from {1,30} to {2,30}. Predict Ada20, Grace50, Grace30 and six nested pairs. Run; compare both result sets, separate index probes and build comparisons.
 
-**Extend the example:** For an independent join exercise, build an index on the inner key and compare the complete multiset of output rows, including duplicate keys, with this baseline.
+**Extend the example:** Restore. Add {99,40} to orders and a person {3,"Ken"} to people in separate runs; lengths derive from arrays. Unmatched records do not emit pairs. Add a duplicate order {1,20} and observe both identical projected values remain because they have distinct pair indexes. Test complete pairs against the independent join oracle.
 
 ### References and help
 
@@ -483,7 +675,7 @@ Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, o
 - [SQLite documentation: query planning](https://www.sqlite.org/queryplanner.html)
 - [SQLite documentation: EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)
 
-Native source: `native/examples/planning-6.c`. The command below builds that source and prints its output in the terminal. Run from the repository root:
+Native source: `native/examples/planning-6/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
 ```sh
 make example EXAMPLE=planning-6 RUN_ONLY=1
@@ -493,19 +685,21 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Compare query plans using page reads and a simple cost model.
+Compare equivalent access results and complete join pairs, separating estimated and observed logical work.
 
-1. Add an inner-key index and verify the same multiset of join rows, including duplicate keys.
-2. Join inputs containing duplicate inner keys and a missing key using both a nested loop and your new inner-key index.
+1. Choose Open Browser Linux below and run make check-examples PART=6. Read native/chapters/planning/access-contract.c and native/chapters/planning/join-contract.c in the source editor. The first compares scan/index result keys and modeled page events, the second independently enumerates all matching input pairs including duplicates. Expect PASS access contract; cases=21504 and PASS join contract; cases=4096.
+2. To run the join fixture inline, replace only main.c on this workshop with native/chapters/planning/join-contract.c contents, leave join helpers unchanged, Run code and expect join contract passed; cases=4096, then Reset. Add duplicate inner rows, missing keys, and empty inputs; compare every output pair and keep construction and probe comparisons separate.
+3. Explain how a cold page estimate differs from the modeled access counts; build a separate access-path scenario and compare complete results before comparing work.
 
 ### Check your work
 
-- Compare every result pair including duplicates; count comparisons separately from modeled or measured page reads.
+- Compare ordered key arrays and all pair identities, not just counts. Separate actual logical comparisons, modeled backing reads and toy estimates.
+- An indexed one-to-many lookup must return every matching inner row, not just the first.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=planning-6
+make check-examples PART=6
 ```
 
 Chapter workspace command: `make chapter CHAPTER=planning`.
