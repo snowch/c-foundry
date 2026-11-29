@@ -25,6 +25,10 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   await context.setOffline(true);await page.reload();assert.equal(await page.locator('#manual-count').textContent(),'81 entries');
   await page.locator('#manual-search').fill('fgets(3)');await page.locator('#manual-index li:not([hidden]) a').click();assert.match(await page.locator('.manual-reader').innerText(),/RETURN VALUE/);
   await page.goto(url+'#/chapter/first-program/1');assert.equal(await page.locator('#editor').inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+  await page.locator('[data-lesson-complete]').check();
+  await manual.tap();await page.locator('#manual-search').fill('printf(3)');await page.locator('#manual-index li:not([hidden]) a').click();
+  await page.goto(url+'#/chapter/first-program/1');assert.equal(await page.locator('#editor').inputValue(),draft);
+  assert.equal(await page.locator('[data-lesson-complete]').isChecked(),true);
   assert.deepEqual(errors,[]);await context.close();console.log('PASS header manual lookup via keyboard/touch, mobile/desktop both themes, offline service-worker lookup and preserved editor draft/completion');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -118,5 +118,5 @@
     evidence.textContent = result + ' ' + explanation;
   });
 
-  window.cManuals={entry,href,render,reference,practice,transfer};
+  window.cManuals={entry,href,render,reference,practice,transfer,refreshIndex:filterIndex};
 })();

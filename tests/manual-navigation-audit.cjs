@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{JSDOM}=require('jsdom');
 const baseline='4186d11b842713696c7d167b53a0a554022db33c';
 const sources=['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','manual-pages','references','concepts','readings'];
-const currentSource=fs.readFileSync('dist/manuals.js','utf8'),currentHtml=fs.readFileSync('dist/index.html','utf8');
-function inventory(manualSource,html,isBaseline=false){
+const currentSource=fs.readFileSync('dist/manuals.js','utf8'),currentHtml=fs.readFileSync('dist/index.html','utf8'),restoreSource=fs.readFileSync('dist/reading-state.js','utf8');
+function inventory(manualSource,html,isBaseline=false,readingSource=restoreSource){
  const dom=new JSDOM(html,{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
  for(const name of sources)w.eval(isBaseline?execFileSync('git',['show',baseline+':dist/'+name+'.js'],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync('dist/'+name+'.js','utf8'));
  w.eval(manualSource);
@@ -38,20 +38,48 @@ function inventory(manualSource,html,isBaseline=false){
  }
  render('#/manual/<missing>',w.cManuals.render('missing'));
  render('#/reference/<missing>',w.cManuals.reference('missing'));
- // Actual event handling: use the real generated index and DOM controls.
- holder.innerHTML=w.cManuals.render();d.body.append(holder);
- const search=holder.querySelector('#manual-search');
- const count=()=>holder.querySelector('#manual-count').textContent;
- for(const [label,value] of [['empty',''],['one','printf(3)'],['none','not-included'],['keyword','malloc']]){
-  search.value=value;search.dispatchEvent(new w.Event('input',{bubbles:true}));
-  add('#/manual','dist/manuals.js','search/'+label,count());
- }
+ // Exercise the real event handlers and derived result state on both index
+ // routes. The original baseline had only the unfiltered index route.
+ d.body.append(holder);
  if(!isBaseline){
-  search.value='';search.dispatchEvent(new w.Event('input',{bubbles:true}));
-  const select=holder.querySelector('#manual-section-filter');
-  for(const section of ['3','2','7','all']){
-   select.value=section;select.dispatchEvent(new w.Event('change',{bubbles:true}));
-   add('#/manual','dist/manuals.js','section/'+section,count());
+  w.scrollTo=()=>{};w.requestAnimationFrame=callback=>{callback();return 0;};
+  w.eval(readingSource);
+ }
+ for(const [route,key] of isBaseline?[['#/manual',undefined]]:[['#/manual',undefined],['#/manual/3','3']]){
+  holder.innerHTML=w.cManuals.render(key);
+  const search=holder.querySelector('#manual-search');
+  const count=()=>holder.querySelector('#manual-count').textContent;
+  const record=(field,source='dist/manuals.js')=>{
+   add(route,source,field,count());
+   if(!isBaseline){
+    const visible=[...holder.querySelectorAll('#manual-index li:not([hidden]) a')].map(el=>el.textContent).join(', ');
+    add(route,source,field+'/visible',visible||'(no visible entries)');
+   }
+  };
+  const queries=[['empty',''],['one','printf(3)'],['none','not-included'],['keyword','malloc']];
+  if(!isBaseline)queries.push(['dot','printf.3'],['command','man 3 printf'],['case','  PRINTF (3) ']);
+  for(const [label,value] of queries){
+   search.value=value;search.dispatchEvent(new w.Event('input',{bubbles:true}));
+   record('search/'+label);
+  }
+  if(!isBaseline){
+   search.value='';search.dispatchEvent(new w.Event('input',{bubbles:true}));
+   const select=holder.querySelector('#manual-section-filter');
+   for(const section of ['3','2','7','all']){
+    select.value=section;select.dispatchEvent(new w.Event('change',{bubbles:true}));
+    record('section/'+section);
+   }
+   // Render fresh defaults, then exercise the actual restart restore handler
+   // with a snapshot representing controls saved by another release.
+   holder.innerHTML=w.cManuals.render(key);
+   w.history.replaceState(null,'',route);
+   w.sessionStorage.setItem('c-foundry:reading-snapshot',JSON.stringify({
+    hash:route,scroll:[0,0],controls:[['manual-section-filter','2',false],['manual-search','man 2 open',false]]
+   }));
+   w.cFoundryReadingState.restore();
+   add(route,'dist/reading-state.js','restored/section',holder.querySelector('#manual-section-filter').value);
+   add(route,'dist/reading-state.js','restored/search',holder.querySelector('#manual-search').value);
+   record('restored/results','dist/reading-state.js');
   }
  }
  dom.window.close();
@@ -59,6 +87,14 @@ function inventory(manualSource,html,isBaseline=false){
 }
 const path='docs/course-audit/shared-manual-navigation.json';
 const now=inventory(currentSource,currentHtml);
+for(const route of ['#/manual','#/manual/3']){
+ const value=field=>Object.values(now).find(row=>row.route===route&&row.field===field)?.value;
+ assert.equal(value('restored/section'),'2');
+ assert.equal(value('restored/search'),'man 2 open');
+ assert.equal(value('restored/results'),'1 entry');
+ assert.equal(value('restored/results/visible'),'open(2)');
+}
+
 if(process.argv.includes('--write')){
  const old=inventory(execFileSync('git',['show',baseline+':dist/manuals.js'],{encoding:'utf8'}),execFileSync('git',['show',baseline+':dist/index.html'],{encoding:'utf8'}),true);
  const items=Object.keys({...old,...now}).map(id=>{
@@ -66,7 +102,7 @@ if(process.argv.includes('--write')){
   const disposition=!before?'add':!after?'remove':before.value===after.value?'pass':'rewrite';
   return {route:row.route,source:row.source,field:row.field,kind:row.kind,prerequisites:'Know the distinction between section numbers, C library functions and host-specific interfaces; links explain the included scope.',disposition,original:before?.value??null,replacement:after?.value??null,rationale:row.kind.startsWith('imported')?'Licensed source retained; verify provenance and surrounding scope, not rewrite the manual.':disposition==='pass'?'Retained: guidance supports manual lookup, stable routes and source attribution.':'Expose section-3 entry, clarify scope, make exact notation and no-results feedback actionable.'};
  });
- const metadata=JSON.stringify({baseline,scope:'Shared header manual link, manual indexes and runtime search states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.'},null,2);
+ const metadata=JSON.stringify({baseline,scope:'Shared header manual link, both manual indexes and runtime search, section and restored-snapshot result states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.'},null,2);
  fs.writeFileSync(path,metadata.slice(0,-2)+',\n  "items": [\n'+items.map(row=>'    '+JSON.stringify(row)).join(',\n')+'\n  ]\n}\n');
 }else{
  const ledger=JSON.parse(fs.readFileSync(path,'utf8'));
@@ -74,5 +110,9 @@ if(process.argv.includes('--write')){
  assert.deepEqual(now,actual,'Unreviewed shared manual/reference field');
  const mutated=inventory(currentSource.replace('No included entries match.','Unreviewed no-results state.'),currentHtml);
  assert.throws(()=>assert.deepEqual(mutated,actual),'Mutation must fail real dynamic reconciliation');
+ for(const route of ['#/manual','#/manual/3'])assert.ok(Object.values(mutated).some(row=>row.route===route&&row.field==='search/none'&&row.value.includes('Unreviewed no-results state.')),route+' dynamic state missing');
+ const noRefresh=inventory(currentSource,currentHtml,false,restoreSource.replace('window.cManuals?.refreshIndex?.();',''));
+ assert.throws(()=>assert.deepEqual(noRefresh,actual),'Removing restore reconciliation must fail');
+ for(const route of ['#/manual','#/manual/3'])assert.ok(Object.values(noRefresh).some(row=>row.route===route&&row.field==='restored/results'&&row.value!=='1 entry'),route+' restore mutation missing');
 }
 console.log('PASS shared manual/reference audit: '+Object.keys(now).length+' current fields across '+new Set(Object.values(now).map(row=>row.route)).size+' routes/states');

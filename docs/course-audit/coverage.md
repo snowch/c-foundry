@@ -67,7 +67,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 ## Other audited surfaces
 
 - [Architecture pilot](architecture-pilot.json): 1188 current items across 6 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 5028 current items across 184 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten.
+- [Manual and reference navigation](shared-manual-navigation.json): 5072 current items across 184 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten.
 
 These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.
 
