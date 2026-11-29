@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-29T22:49:06Z",
-  "role": "implementation",
-  "started_at": "2026-11-29T22:49:06Z",
-  "finished_at": "2026-11-29T22:49:34Z",
-  "outcome": "All ten required checks passed on current heads #86 e66e239f335131bf71ac152640bd2d7b5539587e, #87 8a1fbae6a0277670083853325fccc9777f6605a8, and #88 367f6c8cb3e7cd6fd331b612523cc0e6f2e80668. All three PRs open with no new findings after their current handoffs. Independent review and dependency merges pending. Issues #76, #77, and #78 remain open.",
+  "status": "RUNNING",
+  "run_id": "review-manual-2026-11-29T22:56:49Z",
+  "role": "review",
+  "started_at": "2026-11-29T22:56:49Z",
+  "finished_at": null,
+  "outcome": "Owner-requested immediate independent review of PRs #86–88",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/88#issuecomment-7263461213",
     "https://github.com/snowch/c-foundry/actions/runs/46315805532",
