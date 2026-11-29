@@ -2,7 +2,7 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Turn the small database into a reproducible learning release with contract tests, failure experiments, and an explicit compatibility document.
+Test the supported in-memory SQL path, generated grammar properties, committed log prefixes, actual operation counts, resource ownership and a flat-file release fixture. Package reproducible source, feature limits, test commands and independently specified artifact bytes. These separate bounded teaching components do not automatically form an integrated SQL server, disk B+ tree or durable concurrent transaction engine. Prior parser, execution, persistence and recovery lessons are prerequisites; the GDB repair is optional.
 
 ## Outcomes
 
@@ -12,92 +12,59 @@ Turn the small database into a reproducible learning release with contract tests
 
 ## 30.1 End-to-end SQL tests
 
-End-to-end tests cross parser, validation, executor, and storage boundaries. Keep earlier unit tests to localize failures.
+An end-to-end test starts with supported SQL text and checks its logical table or result effects, while smaller component tests locate failures.
 
-Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
+Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-The fixture inserts through the implemented SQL grammar, selects by key, and rejects an invalid statement before execution. A useful suite checks output rows, status, and persistent logical state after rejected operations. Operators not yet added to the parser grammar remain separate extension exercises rather than silently supported SQL syntax.
+query passes text through parse and execute; execute checks schema and collects typed results before formatting. The fixture inserts ID7, reads it with SELECT, and independently compares the complete expected Row against both stored and returned values. Four rejected inputs exercise unsupported grammar, schema, duplicate execution and incomplete syntax; every rejection must leave table and prior result fields unchanged. A missing SELECT returns an empty result without changing storage. This is retained in-memory state, not disk persistence or general SQL support. The prior helpers are in named tabs.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "executor.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool same(Row a,Row b){
+  return a.id==b.id&&a.score==b.score&&!strcmp(a.name,b.name);
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+int main(void) {
+  Table t={.count=0};Result result={.count=0};
+  const Row expected={7,"Ada",90};
+  Error e=query(&t,"INSERT INTO people VALUES (7, 'Ada', 90);",&result);
+  if(e.stage!=ACCEPTED||t.count!=1||result.count!=0){puts("FAIL insert");return 1;}
+  e=query(&t,"SELECT * FROM people WHERE id = 7;",&result);
+  if(e.stage!=ACCEPTED||result.count!=1){puts("FAIL select count");return 1;}
+  printf("%" PRIu32 " | %s | %" PRIu32 "\n",result.rows[0].id,result.rows[0].name,result.rows[0].score);
+  if(!same(result.rows[0],expected)||!same(t.rows[0],expected)){puts("FAIL selected row");return 1;}
+  const char *bad[]={"DELETE nonsense","INSERT INTO people VALUES (0, 'Ada', 90);",
+                     "INSERT INTO people VALUES (7, 'Other', 0);","INSERT INTO people VALUES (8, 'Ada', 90;"};
+  Stage stages[]={GRAMMAR,SCHEMA,EXECUTION,GRAMMAR};
+  for(size_t i=0;i<sizeof bad/sizeof bad[0];++i){
+    e=query(&t,bad[i],&result);
+    if(e.stage!=stages[i]||t.count!=1||result.count!=1||
+       !same(t.rows[0],expected)||!same(result.rows[0],expected)){
+      printf("FAIL rejection %zu\n",i);return 1;
+    }
+  }
+  e=query(&t,"SELECT * FROM people WHERE id = 99;",&result);
+  if(e.stage!=ACCEPTED||result.count!=0||t.count!=1||!same(t.rows[0],expected))return 1;
+  puts("SQL contract passed");
+  return 0;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-typedef enum {
-  END,
-  WORD,
-  NUMBER,
-  STRING,
-  SEMI,
-  LP,
-  RP,
-  COMMA,
-  STAR,
-  EQUAL,
-  BAD
-} Token;
-typedef struct {
-  const char *p;
-  char text[32];
-  uint32_t number;
-} Lexer;
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -161,9 +128,22 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "table.h"
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -171,73 +151,247 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
-bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+
+typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
+typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage);
+bool parse(const char *sql, Statement *out, Error *error);
+bool validate(const Statement *s, Error *error);
+Error check_or_insert(Table *t, const char *sql);
+
+#endif
+```
+
+### executor.h
+
+```c
+#ifndef EXECUTOR_H
+#define EXECUTOR_H
+#include "parser.h"
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Result;
+Error execute(Table *t, const Statement *s, Result *out);
+Error query(Table *t, const char *sql, Result *out);
+void order_limit(Result *result, size_t limit);
+#endif
+```
+
+### executor.c
+
+```c
+#include "executor.h"
+#include <stdlib.h>
+
+Error execute(Table *t, const Statement *s, Result *out) {
+  Error error;
+  if (!validate(s, &error)) return error;
+  Result result = {.count = 0};
+  if (s->kind == INSERT_STMT) {
+    Status status = insert_row(t, s->row);
+    if (status == DUPLICATE) return (Error){EXECUTION, 0, "new key"};
+    if (status == FULL) return (Error){EXECUTION, 0, "available capacity"};
+    if (status != OK) return (Error){EXECUTION, 0, "valid row"};
+  } else {
+    for (size_t i=0; i<t->count; ++i)
+      if (!s->filtered || t->rows[i].id == s->key)
+        result.rows[result.count++] = t->rows[i];
+  }
+  *out = result;
+  return error;
+}
+
+Error query(Table *t, const char *sql, Result *out) {
+  Statement s;
+  Error error;
+  if (!parse(sql, &s, &error)) return error;
+  return execute(t, &s, out);
+}
+
+int by_score(const void *pa, const void *pb) {
+  const Row *a = pa, *b = pb;
+  if (a->score != b->score)
+    return (a->score > b->score) - (a->score < b->score);
+  return (a->id > b->id) - (a->id < b->id);
+}
+
+/* Workshop helper: the supported SQL parser does not call this yet. */
+void order_limit(Result *result, size_t limit) {
+  qsort(result->rows, result->count, sizeof result->rows[0], by_score);
+  if (limit < result->count) result->count = limit;
+}
+```
+
+### table.h
+
+```c
+#ifndef TABLE_H
+#define TABLE_H
+#include <stdint.h>
+#include <stddef.h>
+enum { TABLE_CAP = 8 };
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
+typedef struct {
+  Row rows[TABLE_CAP];
+  size_t count;
+} Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
+Status insert_row(Table *t, Row row);
+
+void display(const Table *t);
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
+const char *stage_name(Stage stage) {
+  const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
+  return names[stage];
+}
+bool match(Lexer *l, Token got, Token want, const char *word,
+           const char *sql, Error *error) {
+  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;
+  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,
+                   (size_t)(l->start - sql), word ? word : token_name(want)};
+  return false;
+}
+bool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {
+  return match(l, next(l), want, word, sql, error);
+}
+
+bool parse(const char *sql, Statement *out, Error *error) {
+  Lexer l = {.p = sql};
   Statement s = {0};
-  if (next(&l) != WORD)
-    return false;
-  if (strcmp(l.text, "INSERT") == 0) {
+  *error = (Error){ACCEPTED, 0, ""};
+  Token first = next(&l);
+  if (first == WORD && strcmp(l.text, "INSERT") == 0) {
     s.kind = INSERT_STMT;
-    if (!keyword(&l, "INTO") || !keyword(&l, "people") ||
-        !keyword(&l, "VALUES") || next(&l) != LP || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, WORD, "INTO", sql, error) ||
+        !take(&l, WORD, "people", sql, error) ||
+        !take(&l, WORD, "VALUES", sql, error) ||
+        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.id = l.number;
-    if (next(&l) != COMMA || next(&l) != STRING)
-      return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
-    if (next(&l) != COMMA || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.score = l.number;
-    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)
-      return false;
-  } else if (strcmp(l.text, "SELECT") == 0) {
+    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;
+  } else if (first == WORD && strcmp(l.text, "SELECT") == 0) {
     s.kind = SELECT_STMT;
-    if (next(&l) != STAR || !keyword(&l, "FROM") || !keyword(&l, "people"))
-      return false;
+    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, "FROM", sql, error) ||
+        !take(&l, WORD, "people", sql, error)) return false;
     Token t = next(&l);
     if (t == WORD && strcmp(l.text, "WHERE") == 0) {
-      if (!keyword(&l, "id") || next(&l) != EQUAL || next(&l) != NUMBER)
-        return false;
+      if (!take(&l, WORD, "id", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||
+          !take(&l, NUMBER, NULL, sql, error)) return false;
       s.filtered = true;
       s.key = l.number;
       t = next(&l);
     }
-    if (t != SEMI || next(&l) != END)
-      return false;
-  } else
+    if (!match(&l, t, SEMI, NULL, sql, error)) return false;
+  } else {
+    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,
+                     (size_t)(l.start - sql), "INSERT or SELECT"};
     return false;
+  }
+  if (!take(&l, END, NULL, sql, error)) return false;
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
-}
-bool execute(Table *t, const Statement *s) {
-  if (!validate(s))
-    return false;
-  if (s->kind == INSERT_STMT)
-    return insert_row(t, s->row) == OK;
-  for (size_t i = 0; i < t->count; ++i)
-    if (!s->filtered || t->rows[i].id == s->key)
-      printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-             (unsigned)t->rows[i].score);
-  return true;
+bool validate(const Statement *s, Error *error) {
+  *error = (Error){ACCEPTED, 0, ""};
+  if (s->kind == SELECT_STMT) return true;
+  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&
+      memchr(s->row.name, 0, sizeof s->row.name)) return true;
+  *error = (Error){SCHEMA, 0, "valid kind, positive inserted ID and terminated nonempty name"};
+  return false;
 }
 
-int main(void) {
-  Table t = {.count = 0};
+Error check_or_insert(Table *t, const char *sql) {
   Statement s = {0};
-  if (!parse("INSERT INTO people VALUES (7, 'Ada', 90);", &s) ||
-      !execute(&t, &s))
-    return 1;
-  if (!parse("SELECT * FROM people WHERE id = 7;", &s) || !execute(&t, &s))
-    return 1;
-  if (parse("DELETE nonsense", &s) || t.count != 1)
-    return 1;
-  puts("SQL contract passed");
-  return 0;
+  Error error;
+  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;
+  if (s.kind == INSERT_STMT) {
+    Status status = insert_row(t, s.row);
+    if (status == DUPLICATE) error = (Error){EXECUTION, 0, "new key"};
+    else if (status == FULL) error = (Error){EXECUTION, 0, "available capacity"};
+    else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
+  }
+  return error;
 }
 ```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
+typedef enum {
+  END,
+  WORD,
+  NUMBER,
+  STRING,
+  SEMI,
+  LP,
+  RP,
+  COMMA,
+  STAR,
+  EQUAL,
+  BAD
+} Token;
+typedef struct {
+  const char *p;
+  char text[32];
+  uint32_t number;
+  const char *start;
+} Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### table.c
+
+```c
+#include "table.h"
+#include <string.h>
+#include <inttypes.h>
+#include <stdio.h>
+
+int find_row(const Table *t, uint32_t id) {
+  for (size_t i = 0; i < t->count; ++i)
+    if (t->rows[i].id == id)
+      return (int)i;
+  return -1;
+}
+Status insert_row(Table *t, Row row) {
+  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
+    return INVALID;
+  if (find_row(t, row.id) >= 0)
+    return DUPLICATE;
+  if (t->count == TABLE_CAP)
+    return FULL;
+  t->rows[t->count++] = row;
+  return OK;
+}
+
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+```
+
+**Predict before running:** What must remain unchanged after each of the four rejected input strings?
 
 Output:
 
@@ -246,7 +400,7 @@ Output:
 SQL contract passed
 ```
 
-The selected row confirms execution of the INSERT and SELECT. The final SQL contract passed line appears only after the code checks that the rejected statement left one stored row.
+INSERT accepts, SELECT returns one copied Row 7/Ada/90. The independent expected record is compared before checking four rejected stages and a valid no-match SELECT. The pass line requires the exact statuses and full logical fields, not merely count one.
 
 **Watch for:** A parser-only test cannot establish that the executor interprets the statement correctly.
 
@@ -261,7 +415,9 @@ Parsing, validation, and execution/storage. The observed result depends on the c
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/1). In main.c, change Ada’s score from 90 to 95 in the INSERT text. Run code and compare the selected row and SQL contract passed. Which unsupported command continues to be rejected?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/1). Change only the score in the INSERT SQL string from 90 to 95; leave const Row expected unchanged. Predict the actual selected row and named FAIL selected row. Run. Then independently specify the new expected Row score 95, change its initializer and rerun for the pass line. Unsupported syntax and rejected operations must still preserve the specified row.
+
+**Extend the example:** Use the earlier execution contract fixture for a full table and duplicate/invalid rejection, including complete logical result preservation. Distinguish in-memory query testing from the later file fixture.
 
 ### References and help
 
@@ -285,92 +441,72 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.2 Property tests and fuzzing the parser
 
-Property tests compare many generated operation sequences with a simpler reference model. Parser fuzzing asks whether arbitrary bounded input is handled safely.
+Property tests check stated invariants across varied inputs. This bounded deterministic generator tests known valid and incomplete grammar shapes with independent expectations.
 
-Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
+Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-The fixture generates bounded strings with a fixed seed and passes them to the parser. It counts parser calls that return. Normal completion alone does not establish memory safety; optional external sanitizers can detect selected invalid accesses on the paths that run. It is not exhaustive and does not prove grammatical correctness. Preserve failing seeds and minimize inputs when a crash or inconsistent result is found.
+With seed 17, uint32_t arithmetic intentionally wraps. Each iteration chooses a bounded positive ID, score and one of three fixed names. Four shapes alternate: valid INSERT, valid filtered SELECT, missing semicolon, and unsupported explicit projection. snprintf is checked within 96 bytes. Shape determines expected acceptance independently of parse. Accepted statements must match typed fields and validate; rejected statements must report grammar status and preserve a fully initialized sentinel. Counters distinguish accepted, rejected, preserved and verified cases. This is a defensive correctness fixture for the supplied parser, not exhaustive input coverage or evidence of absence of all memory errors. Native sanitizer checks cover selected executions; separate earlier state-machine tests check table mutations.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "parser.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool same_statement(Statement a,Statement b){
+  return a.kind==b.kind&&a.filtered==b.filtered&&a.key==b.key&&
+    a.row.id==b.row.id&&a.row.score==b.row.score&&!strcmp(a.row.name,b.row.name);
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+int main(void) {
+  uint32_t rng=17;
+  size_t accepted=0,rejected=0,preserved=0,verified=0;
+  const char *names[]={"Ada","Grace","Ken"};
+  for(unsigned n=0;n<256;++n){
+    rng=rng*UINT32_C(1664525)+UINT32_C(1013904223);
+    uint32_t id=1+rng%100,score=(rng>>16)%1000;
+    const char *name=names[(rng>>8)%3];
+    unsigned shape=n%4;
+    char text[96];
+    int len;
+    if(shape==0||shape==2)
+      len=snprintf(text,sizeof text,"INSERT INTO people VALUES (%" PRIu32 ", '%s', %" PRIu32 ")%s",
+                   id,name,score,shape==0?";":"");
+    else len=snprintf(text,sizeof text,"SELECT %s FROM people WHERE id = %" PRIu32 ";",
+                      shape==1?"*":"name",id);
+    if(len<0||(size_t)len>=sizeof text)return 1;
+    Statement sentinel={SELECT_STMT,{77,"Keep",88},true,99},out=sentinel;
+    Error error;
+    bool parsed=parse(text,&out,&error);
+    bool should_accept=shape<2;
+    if(parsed!=should_accept || (!parsed&&(!same_statement(out,sentinel)||error.stage!=GRAMMAR))){
+      printf("FAIL seed=17 case=%u input=[%s]\n",n,text);return 1;
+    }
+    if(parsed){
+      ++accepted;
+      bool typed=shape==0?(out.kind==INSERT_STMT&&out.row.id==id&&out.row.score==score&&!strcmp(out.row.name,name)):
+                 (out.kind==SELECT_STMT&&out.filtered&&out.key==id);
+      if(!typed||!validate(&out,&error)){printf("FAIL typed case=%u\n",n);return 1;}
+    }else {++rejected;++preserved;}
+    ++verified;
+  }
+  printf("generated_cases=%zu accepted=%zu rejected=%zu preserved=%zu verified=%zu\n",
+         accepted+rejected,accepted,rejected,preserved,verified);
+  return 0;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-typedef enum {
-  END,
-  WORD,
-  NUMBER,
-  STRING,
-  SEMI,
-  LP,
-  RP,
-  COMMA,
-  STAR,
-  EQUAL,
-  BAD
-} Token;
-typedef struct {
-  const char *p;
-  char text[32];
-  uint32_t number;
-} Lexer;
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -434,9 +570,22 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "table.h"
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -444,75 +593,188 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
-bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+
+typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
+typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage);
+bool parse(const char *sql, Statement *out, Error *error);
+bool validate(const Statement *s, Error *error);
+Error check_or_insert(Table *t, const char *sql);
+
+#endif
+```
+
+### table.h
+
+```c
+#ifndef TABLE_H
+#define TABLE_H
+#include <stdint.h>
+#include <stddef.h>
+enum { TABLE_CAP = 8 };
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
+typedef struct {
+  Row rows[TABLE_CAP];
+  size_t count;
+} Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
+Status insert_row(Table *t, Row row);
+
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
+const char *stage_name(Stage stage) {
+  const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
+  return names[stage];
+}
+bool match(Lexer *l, Token got, Token want, const char *word,
+           const char *sql, Error *error) {
+  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;
+  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,
+                   (size_t)(l->start - sql), word ? word : token_name(want)};
+  return false;
+}
+bool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {
+  return match(l, next(l), want, word, sql, error);
+}
+
+bool parse(const char *sql, Statement *out, Error *error) {
+  Lexer l = {.p = sql};
   Statement s = {0};
-  if (next(&l) != WORD)
-    return false;
-  if (strcmp(l.text, "INSERT") == 0) {
+  *error = (Error){ACCEPTED, 0, ""};
+  Token first = next(&l);
+  if (first == WORD && strcmp(l.text, "INSERT") == 0) {
     s.kind = INSERT_STMT;
-    if (!keyword(&l, "INTO") || !keyword(&l, "people") ||
-        !keyword(&l, "VALUES") || next(&l) != LP || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, WORD, "INTO", sql, error) ||
+        !take(&l, WORD, "people", sql, error) ||
+        !take(&l, WORD, "VALUES", sql, error) ||
+        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.id = l.number;
-    if (next(&l) != COMMA || next(&l) != STRING)
-      return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
-    if (next(&l) != COMMA || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.score = l.number;
-    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)
-      return false;
-  } else if (strcmp(l.text, "SELECT") == 0) {
+    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;
+  } else if (first == WORD && strcmp(l.text, "SELECT") == 0) {
     s.kind = SELECT_STMT;
-    if (next(&l) != STAR || !keyword(&l, "FROM") || !keyword(&l, "people"))
-      return false;
+    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, "FROM", sql, error) ||
+        !take(&l, WORD, "people", sql, error)) return false;
     Token t = next(&l);
     if (t == WORD && strcmp(l.text, "WHERE") == 0) {
-      if (!keyword(&l, "id") || next(&l) != EQUAL || next(&l) != NUMBER)
-        return false;
+      if (!take(&l, WORD, "id", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||
+          !take(&l, NUMBER, NULL, sql, error)) return false;
       s.filtered = true;
       s.key = l.number;
       t = next(&l);
     }
-    if (t != SEMI || next(&l) != END)
-      return false;
-  } else
+    if (!match(&l, t, SEMI, NULL, sql, error)) return false;
+  } else {
+    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,
+                     (size_t)(l.start - sql), "INSERT or SELECT"};
     return false;
+  }
+  if (!take(&l, END, NULL, sql, error)) return false;
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
+bool validate(const Statement *s, Error *error) {
+  *error = (Error){ACCEPTED, 0, ""};
+  if (s->kind == SELECT_STMT) return true;
+  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&
+      memchr(s->row.name, 0, sizeof s->row.name)) return true;
+  *error = (Error){SCHEMA, 0, "valid kind, positive inserted ID and terminated nonempty name"};
+  return false;
 }
 
-int main(void) {
-  uint32_t seed = 17;
-  char sql[33];
-  unsigned cases = 0;
-  for (unsigned n = 0; n < 256; ++n) {
-    for (size_t i = 0; i < 32; ++i) {
-      seed = seed * 1664525u + 1013904223u;
-      sql[i] = "SELECT (),;'012xyz"[(seed >> 24) % 17];
-    }
-    sql[n % 32] = 0;
-    Statement s = {0};
-    if (parse(sql, &s))
-      (void)validate(&s);
-    ++cases;
+Error check_or_insert(Table *t, const char *sql) {
+  Statement s = {0};
+  Error error;
+  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;
+  if (s.kind == INSERT_STMT) {
+    Status status = insert_row(t, s.row);
+    if (status == DUPLICATE) error = (Error){EXECUTION, 0, "new key"};
+    else if (status == FULL) error = (Error){EXECUTION, 0, "available capacity"};
+    else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
   }
-  printf("fuzz_cases=%u completed\n", cases);
-  return 0;
+  return error;
 }
 ```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
+typedef enum {
+  END,
+  WORD,
+  NUMBER,
+  STRING,
+  SEMI,
+  LP,
+  RP,
+  COMMA,
+  STAR,
+  EQUAL,
+  BAD
+} Token;
+typedef struct {
+  const char *p;
+  char text[32];
+  uint32_t number;
+  const char *start;
+} Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### table.c
+
+```c
+#include "table.h"
+#include <string.h>
+
+int find_row(const Table *t, uint32_t id) {
+  for (size_t i = 0; i < t->count; ++i)
+    if (t->rows[i].id == id)
+      return (int)i;
+  return -1;
+}
+Status insert_row(Table *t, Row row) {
+  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
+    return INVALID;
+  if (find_row(t, row.id) >= 0)
+    return DUPLICATE;
+  if (t->count == TABLE_CAP)
+    return FULL;
+  t->rows[t->count++] = row;
+  return OK;
+}
+```
+
+**Predict before running:** How many of the four generated grammar shapes are expected to be accepted?
 
 Output:
 
 ```text
-fuzz_cases=256 completed
+generated_cases=256 accepted=128 rejected=128 preserved=128 verified=256
 ```
 
-Every buffer is terminated before parsing. The bounded test is deterministic, so a failure can be reproduced using the same seed.
+Four known shapes are exercised equally across 256 deterministic cases. Exactly 128 are valid and 128 intentionally incomplete/unsupported; each rejection retains the sentinel and each acceptance is checked against the generated values. A mismatch prints the case index and seed or typed failure. The pass count is evidence for these checks only.
 
 **Watch for:** Random input testing is a supplement to grammar-specific boundary cases, not a replacement.
 
@@ -527,7 +789,9 @@ No. Only finitely many generated paths were exercised.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/2). In main.c, change the loop limit n < 256 to n < 512. Run code and compare fuzz_cases=. What does the count establish about this deterministic fixture? Run the equivalent in Browser Linux with GCC. Optional sanitizer tooling is described separately.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/2). Change n<256 to n<512. Predict 512 generated/verified cases and 256 accepted, rejected and preserved. Run and explain why the count is not a proof of all possible parser behavior.
+
+**Extend the example:** Add a new normal supported grammar fixture with its own expected typed fields and a separate rejected incomplete grammar case. Specify the expected stage first. Use the earlier parsing and execution contract tests for numeric boundaries and logical table results.
 
 ### References and help
 
@@ -551,92 +815,106 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.3 Fault injection and recovery tests
 
-Fault injection makes rare failure paths repeatable. Test exactly where the protocol permits acknowledged state to survive.
+A deterministic interruption test checks which byte prefixes contain a complete commit. This models prefixes, not actual crashes.
 
-Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
+Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-For each possible byte cut in a single transaction log, the reference expectation is zero before the full COMMIT record and 42 afterward. The loop tests every prefix from zero through 24 bytes. This is an interruption model; it does not simulate all filesystem reorderings, device failures, or checksum-valid corruption.
-
-### Recovery keeps committed work and ignores an incomplete tail
-
-Illustrative log: commit value 42, then leave value 99 uncommitted.
-
-Read a log containing BEGIN, SET score to 42, COMMIT, then a second BEGIN and SET score to 99 with no complete matching COMMIT. Recovery applies the first transaction. It ignores the incomplete second transaction, so the recovered score is 42. A short or invalid tail must be handled according to the log format.
-
-These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms.
+The independent 24-byte fixture uses BEGIN1, SET42, COMMIT1. At every prefix 0 through 24, compare recovered value, explicit status and processed offset with the independently stated contract: zero before length24, committed score at 24; incomplete record versus open transaction versus complete boundary. It does not simulate reordered writes, device faults, complete-record corruption, physical power loss or acknowledgement delivery. A complete recoverable commit can exist without a client receiving acknowledgement.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "wal.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-enum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };
-void log_record(unsigned char *out, unsigned kind, unsigned tx,
-                uint32_t value) {
-  memset(out, 0, LOG_BYTES);
-  out[0] = (unsigned char)kind;
-  out[1] = (unsigned char)tx;
-  put32(out + 4, value);
-}
-uint32_t recover(const unsigned char *log, size_t length, uint32_t base) {
-  unsigned active = 0;
-  uint32_t pending = base;
-  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;
-       at += LOG_BYTES) {
-    const unsigned char *r = log + at;
-    if (!r[1] || r[2] || r[3])
-      break;
-    if (r[0] == BEGIN_REC) {
-      if (active)
-        break;
-      active = r[1];
-      pending = base;
-    } else if (r[0] == SET_REC) {
-      if (active != r[1])
-        break;
-      pending = get32(r + 4);
-    } else if (r[0] == COMMIT_REC) {
-      if (active != r[1])
-        break;
-      base = pending;
-      active = 0;
-    } else
-      break;
-  }
-  return base;
-}
 
 int main(void) {
-  unsigned char log[24];
-  log_record(log, BEGIN_REC, 1, 0);
-  log_record(log + 8, SET_REC, 1, 42);
-  log_record(log + 16, COMMIT_REC, 1, 0);
-  for (size_t cut = 0; cut <= sizeof log; ++cut) {
-    uint32_t expected = cut == sizeof log ? 42 : 0;
-    if (recover(log, cut, 0) != expected)
-      return 1;
+  const unsigned char log[24]={[0]=1,[1]=1,[8]=2,[9]=1,[12]=42,[16]=3,[17]=1};
+  const uint32_t expected_commit=42;
+  for(size_t n=0;n<=sizeof log;++n){
+    uint32_t expected=n<24?0:expected_commit;
+    ReplayStatus status=n%8?SHORT_TAIL:n%24?OPEN_TX:REPLAY_OK;
+    Replay got=recover(log,n,0);
+    if(got.value!=expected||got.status!=status||got.stop!=n-n%8){
+      printf("FAIL prefix=%zu expected=%" PRIu32 " actual=%" PRIu32 " status=%s\n",
+             n,expected,got.value,replay_name(got.status));return 1;
+    }
   }
   puts("25 interruption boundaries passed");
   return 0;
 }
 ```
+
+### wal.h
+
+```c
+#ifndef WAL_H
+#define WAL_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <limits.h>
+_Static_assert(CHAR_BIT==8,"log requires eight-bit bytes");
+enum { BEGIN_REC=1,SET_REC=2,COMMIT_REC=3,LOG_BYTES=8 };
+typedef enum { REPLAY_OK,SHORT_TAIL,OPEN_TX,INVALID_RECORD } ReplayStatus;
+typedef struct { uint32_t value;size_t stop;ReplayStatus status; } Replay;
+bool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value);
+Replay recover(const unsigned char *log,size_t length,uint32_t base);
+const char *replay_name(ReplayStatus status);
+#endif
+```
+
+### wal.c
+
+```c
+#include "wal.h"
+#include <string.h>
+
+static void put32(unsigned char *out,uint32_t value) {
+  for(unsigned i=0;i<4;++i)out[i]=(unsigned char)(value>>(8*i));
+}
+static uint32_t get32(const unsigned char *in) {
+  uint32_t value=0;
+  for(unsigned i=0;i<4;++i)value|=(uint32_t)in[i]<<(8*i);
+  return value;
+}
+bool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value) {
+  if(kind<BEGIN_REC||kind>COMMIT_REC||!tx||tx>255||
+     (kind!=SET_REC&&value!=0))return false;
+  unsigned char bytes[LOG_BYTES]={0};
+  bytes[0]=(unsigned char)kind;bytes[1]=(unsigned char)tx;put32(bytes+4,value);
+  memcpy(out,bytes,LOG_BYTES);
+  return true;
+}
+Replay recover(const unsigned char *log,size_t length,uint32_t base) {
+  unsigned active=0;uint32_t pending=base;
+  size_t at=0;
+  while(length-at>=LOG_BYTES){
+    const unsigned char *r=log+at;
+    uint32_t value=get32(r+4);
+    if(!r[1]||r[2]||r[3]||(r[0]!=SET_REC&&value!=0))
+      return (Replay){base,at,INVALID_RECORD};
+    if(r[0]==BEGIN_REC){
+      if(active)return (Replay){base,at,INVALID_RECORD};
+      active=r[1];pending=base;
+    }else if(r[0]==SET_REC){
+      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};
+      pending=value;
+    }else if(r[0]==COMMIT_REC){
+      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};
+      base=pending;active=0;
+    }else return (Replay){base,at,INVALID_RECORD};
+    at+=LOG_BYTES;
+  }
+  return (Replay){base,at,at!=length?SHORT_TAIL:active?OPEN_TX:REPLAY_OK};
+}
+const char *replay_name(ReplayStatus status) {
+  const char *names[]={"ok","short tail","open transaction","invalid record"};
+  return names[status];
+}
+```
+
+**Predict before running:** Which prefix first contains the complete COMMIT?
 
 Output:
 
@@ -644,7 +922,17 @@ Output:
 25 interruption boundaries passed
 ```
 
-The only prefix containing a complete matching COMMIT is the full 24-byte log. Every shorter prefix leaves the base unchanged.
+Offsets 0–7 contain BEGIN, 8–15 SET, 16–23 COMMIT. Prefix length23 is missing one COMMIT byte, so cannot publish. The pass line follows all 25 independent status/value/offset assertions.
+
+**Original committed transaction’s prefix boundaries**
+
+| Prefix length | Last complete record(s) | Value | Status |
+| --- | --- | --- | --- |
+| 0 | none | 0 | ok |
+| 8 | BEGIN | 0 | open transaction |
+| 16 | SET | 0 | open transaction |
+| 23 | partial COMMIT not processed | 0 | short tail |
+| 24 | COMMIT | 42 | ok |
 
 **Watch for:** Killing a process at one convenient point does not cover all interruption boundaries.
 
@@ -659,7 +947,9 @@ Only the prefix containing the full commit record. Uncommitted records cannot es
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/3). In main.c, change the SET_REC value and the matching final expected value from 42 to 17. Run code and find 25 interruption boundaries passed. Which single prefix publishes the new value in this model?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/3). Change only byte initializer [12]=42 to [12]=17. Predict and run the named failure at prefix 24 because the separate expected_commit remains 42. Then independently specify the new expected value 17 and update expected_commit; rerun. Keep a baseline test for 42 in a separate case.
+
+**Extend the example:** Use the previous recovery workshop’s native/chapters/recovery/wal-contract.c for two committed transactions and an incomplete third, all byte prefixes and invalid full-record statuses. These are controlled in-memory tests, not durable failure certification.
 
 ### References and help
 
@@ -689,44 +979,53 @@ make example EXAMPLE=ship-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 30.4 Benchmarks across growing datasets
+## 30.4 Counting scan work before benchmarking
 
-Benchmark across growing data while retaining correctness checks and separating setup from the measured operation.
+Count actual search comparisons on growing datasets before measuring time. A benchmark needs a valid workload, correctness, a defined measured region and repeats.
 
 Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
 
-The deterministic fixture counts absent-key scan comparisons for two sizes. A native timing harness should create data before timing, use a monotonic clock where available, repeat sufficiently, and report distributions with compiler and machine details. The current eight-row table is a teaching bound, so larger benchmark datasets require an intentionally expanded storage implementation.
+The fixture initializes arrays of eight and 32 distinct positive IDs, then performs an actual absent-key scan. find increments comparisons immediately before each equality test and returns false only after all entries. The independent expectation is not found and comparisons==n. These are algorithm-level observed comparisons, not hardware instruction counts, cache reads or timings; compilers may optimize the implementation. The 128-row local dataset is separate from the eight-row teaching database.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
+enum { MAX_ROWS=128 };
+bool find(const int *rows,size_t n,int key,size_t *comparisons) {
+  *comparisons=0;
+  for(size_t i=0;i<n;++i){
+    ++*comparisons;
+    if(rows[i]==key)return true;
+  }
+  return false;
+}
 int main(void) {
-  for (size_t n = 8; n <= 32; n *= 4) {
-    size_t comparisons = 0;
-    for (size_t i = 0; i < n; ++i)
-      ++comparisons;
-    printf("rows=%zu absent_scan_comparisons=%zu\n", n, comparisons);
+  size_t limit=32;
+  int ids[MAX_ROWS];
+  for(size_t n=8;n<=limit&&n<=MAX_ROWS;n*=4){
+    for(size_t i=0;i<n;++i)ids[i]=(int)i+1;
+    size_t comparisons;
+    bool found=find(ids,n,-1,&comparisons);
+    if(found||comparisons!=n)return 1;
+    printf("rows=%zu absent_scan_comparisons=%zu found=%d\n",n,comparisons,found);
   }
   return 0;
 }
 ```
 
+**Predict before running:** How many comparisons does an absent search of 128 initialized IDs need?
+
 Output:
 
 ```text
-rows=8 absent_scan_comparisons=8
-rows=32 absent_scan_comparisons=32
+rows=8 absent_scan_comparisons=8 found=0
+rows=32 absent_scan_comparisons=32 found=0
 ```
 
-The count grows by the same factor as the input. This is an abstract scan loop, not a timing claim about disk or cache performance.
+The absent key -1 requires eight and then 32 comparisons; the larger array has four times the elements and comparisons. Dataset construction and printing are outside the counted search. No wall-clock time is measured.
 
 **Watch for:** Printing from the measured inner loop can dominate the operation you intended to measure.
 
@@ -741,7 +1040,9 @@ Dataset construction and result formatting. Preparation and reporting answer dif
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/4). In main.c, change n <= 32 to n <= 128. Run code. Compare rows= against absent_scan_comparisons= on every line and explain the pattern. The program counts loop iterations.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/4). Change limit=32 to limit=128. Predict the additional rows=128 absent_scan_comparisons=128 found=0 line. Run and explain why the result remains absent.
+
+**Extend the example:** For a separate native timing experiment, first validate results on an appropriately larger workload, use a monotonic timer around only the search operations, repeat and warm up, prevent elimination through consumed results, and report compiler flags, machine/environment and distribution. Do not present browser/guest timing as native cache performance.
 
 ### References and help
 
@@ -765,70 +1066,61 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.5 Memory and resource audits
 
-A resource audit assigns an owner and cleanup path to every allocation, file, lock, and borrowed pointer.
+Identify which code owns each resource, who borrows it and how success/failure paths release it.
 
-The fixture writes and reloads a table through one temporary stream and closes it on both success and failure paths. It checks close results rather than assuming earlier writes reached their destination. Sanitizers detect many executed memory errors but do not prove that all resource paths or I/O failures are handled.
+roundtrip obtains one temporary FILE from open; failure means no close is owed. Its save, seek and load operations borrow that stream and short-circuit on failure. After a successful open, close is attempted exactly once regardless of earlier status; only the successful complete sequence publishes the candidate table. Failed fclose may report delivery error, but the pointer is not retried. Embedded rows need no heap cleanup. The single-file main is near the top and established codec helpers follow it. Native injected failure tests verify cleanup attempts; successful close and equality are not physical durability.
 
 ### main.c
 
 ```c
 #include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#include <inttypes.h>
+#include <string.h>
+
 typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+  FILE *(*open)(void);
+  bool (*save)(FILE*,const Table*);
+  bool (*seek)(FILE*);
+  bool (*load)(FILE*,Table*);
+  bool (*close)(FILE*);
+} ResourceOps;
+bool roundtrip(const Table *source,Table *out,const ResourceOps *ops);
+extern const ResourceOps actual_ops;
+
+int main(void) {
+  Table source={.count=0},copy={.count=0};
+  if(insert_row(&source,(Row){1,"Ada",90})!=OK)return 1;
+  if(!roundtrip(&source,&copy,&actual_ops)||!same_rows(&source,&copy))return 1;
+  printf("stream_closed=1 rows=%zu equal=1\n",copy.count);
+  return 0;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -853,70 +1145,99 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
+  }
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
+}
 
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  Table source = {.count = 0}, copy = {.count = 0};
-  insert_row(&source, (Row){1, "Ada", 90});
-  bool ok = save(f, &source) && fseek(f, 0, SEEK_SET) == 0 && load(f, &copy);
-  int closed = fclose(f);
-  if (!ok || closed != 0)
-    return 1;
-  printf("stream_closed=1 rows=%zu\n", copy.count);
-  return 0;
+static bool seek_start(FILE *f){return fseek(f,0,SEEK_SET)==0;}
+static bool load_table(FILE *f,Table *out){return load(f,out)==LOAD_OK;}
+static bool close_stream(FILE *f){return fclose(f)==0;}
+const ResourceOps actual_ops={tmpfile,save,seek_start,load_table,close_stream};
+bool roundtrip(const Table *source,Table *out,const ResourceOps *ops){
+  FILE *f=ops->open();
+  if(!f)return false;
+  Table candidate={.count=0};
+  bool ok=ops->save(f,source)&&ops->seek(f)&&ops->load(f,&candidate);
+  bool closed=ops->close(f);
+  if(!ok||!closed)return false;
+  *out=candidate;return true;
 }
 ```
+
+**Predict before running:** How many close attempts are owed after a successful open even if the save fails?
 
 Output:
 
 ```text
-stream_closed=1 rows=1
+stream_closed=1 rows=1 equal=1
 ```
 
-The stream has one owner in main and is closed exactly once after the operation sequence. Embedded table rows need no heap cleanup.
+The checked insertion stores Ada. The sequence writes and seeks back on the same stream, then decodes, closes and compares all logical row fields. Only success prints stream_closed=1 rows=1 equal=1.
 
 **Watch for:** A successful allocation or fopen introduces an obligation even when a later operation fails.
 
@@ -931,7 +1252,9 @@ No. Ownership remains until the resource is released.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/ship-5/main.c, add insert_row(&source, (Row){2, "Grace", 80}); before save. Repeat the terminal command. Which evidence shows the reopened fixture has two rows and the stream closed?
+**Try:** Edit the example in Browser Linux.  Open native/examples/ship-5/main.c in Browser Linux. Add if(insert_row(&source,(Row){2,"Grace",80})!=OK)return 1; immediately before roundtrip. Predict stream_closed=1 rows=2 equal=1, then Run edited source in Linux. The stream is still closed once.
+
+**Extend the example:** Run make check-examples PART=6 in Browser Linux. Inspect native/chapters/ship/resource-contract.c in the source editor. The independent native fixture injects open/save/seek/load/close failures and checks exact close-attempt counts plus preserved caller output; expect PASS resource contract; failure stages=5. It does not destructively fail real storage.
 
 ### References and help
 
@@ -955,70 +1278,60 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.6 File-format documentation and compatibility
 
-Compatibility depends on documented bytes and behavior, not merely on retaining a source-code struct name.
+A stable byte format has an explicit version contract independent of C struct declaration or compiler layout.
 
-The header version selects a decoder contract. This fixture deliberately changes the version byte and verifies rejection without replacing the output table. A migration tool should read the old format through its old validator, write a separate new file, and publish it only after successful verification. Never reinterpret an old layout as the new one because fields look similar.
+The current flat-file loader accepts version 1; a version2 header is unsupported. The fixture begins with a known nonempty live table, calls load and independently compares full logical fields after rejection. A version1 header with matching width/count/reserved and no rows is a valid empty file. A migration needs the correct old decoder, separate new output, verification and a specified publication protocol; this example implements no migration or atomic replacement.
 
 ### main.c
 
 ```c
 #include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#include <inttypes.h>
+#include <string.h>
+
+int main(void) {
+  unsigned char header[8]={0x54,0x44,0x42,0x31,2,40,0,0};
+  FILE *f=tmpfile();
+  if(!f)return 1;
+  if(fwrite(header,1,sizeof header,f)!=sizeof header||fseek(f,0,SEEK_SET)!=0){fclose(f);return 1;}
+  Table live={.count=0};
+  if(insert_row(&live,(Row){9,"Keep",1})!=OK){fclose(f);return 1;}
+  Table before=live;
+  LoadStatus status=load(f,&live);
+  if(fclose(f)!=0)return 1;
+  bool kept=same_rows(&live,&before);
+  printf("version=%u rejected=%d status=%s retained=%d rows=%zu\n",
+         (unsigned)header[4],status!=LOAD_OK,load_name(status),kept,live.count);
+  if(header[4]==1)return !(status==LOAD_OK&&live.count==0);
+  return !(status==BAD_HEADER&&kept);
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -1043,73 +1356,85 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
-
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 2, 40, 0, 0};
-  if (fwrite(header, 1, 8, f) != 8 || fseek(f, 0, SEEK_SET) != 0) {
-    fclose(f);
-    return 1;
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
   }
-  Table live = {.count = 0};
-  bool rejected = !load(f, &live);
-  if (fclose(f) != 0 || !rejected)
-    return 1;
-  printf("unknown_version_rejected=%d\n", rejected);
-  return 0;
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
 }
 ```
+
+**Predict before running:** What is the difference between the version2 and version1 interpretations of this otherwise identical eight-byte header?
 
 Output:
 
 ```text
-unknown_version_rejected=1
+version=2 rejected=1 status=bad header retained=1 rows=1
 ```
 
-Version two has no decoder in this format implementation. Rejection is a compatibility behavior, not a crash.
+Magic and width are valid; version2 is rejected before any table publication. ID9 Keep score1 remains intact. Version1 with count0 would instead be accepted and replace the live table with zero rows.
 
 **Watch for:** Changing a format version without a decoder or explicit rejection policy leaves compatibility undefined.
 
@@ -1124,7 +1449,9 @@ A separate verified new-format file. The old valid state should remain available
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/ship-6/main.c, change the version byte in header from 2 to 3. Repeat the terminal command. Does the fixture still reject it? Which byte identifies the version rather than record width?
+**Try:** Edit the example in Browser Linux.  In native/examples/ship-6/main.c change header[4] (the fifth initializer) from 2 to 3 and run: rejection and retained sentinel stay true. Restore; change to 1 for a separate valid empty file and expect rejected=0 status=ok retained=0 rows=0.
+
+**Extend the example:** Compare the independent persistence fixture’s wrong width, reserved, count and complete valid file checks. A real migration must preserve the original file until the new artifact is independently verified.
 
 ### References and help
 
@@ -1148,70 +1475,64 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.7 Exportable database files and a browser demonstration
 
-A release should make its implemented behavior and boundaries easy to reproduce. Exported files need validation on import and a way to inspect their bytes.
+Package source, reproducible build/check instructions, supported behavior, format specification and an independently verifiable export.
 
-The sample transfer tool in the persistence chapter produces a real named file, and that page provides a downloadable two-row fixture. This release check validates the same header and record contract through a fresh stream. The course examples demonstrate components and bounded models; they are not a general SQL server, arbitrary-height persistent index, or production transaction engine assembled automatically by reading the pages.
+This fixture uses the bounded flat TDB1 codec and a temporary stream: it independently specifies both rows and all 88 file bytes, checks exact bytes and EOF, reloads the table and verifies all logical fields after close. It is not a named export or assembled database. The named export from persistence-5 and the separately bundled TinyDB CLI have distinct contracts; do not claim general SQL, disk B+ trees, WAL or concurrency from these fixtures. The release checklist names the precise artifact, independent validator and environment/feature limits.
 
 ### main.c
 
 ```c
 #include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#include <inttypes.h>
+#include <string.h>
+
+int main(void) {
+  Table source={.count=0},copy={.count=0};
+  if(insert_row(&source,(Row){1,"Ada",90})!=OK||insert_row(&source,(Row){2,"Grace",80})!=OK)return 1;
+  const Table expected={.rows={{1,"Ada",90},{2,"Grace",80}},.count=2};
+  const unsigned char expected_bytes[88]={
+    [0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=2,
+    [8]=1,[12]=0x41,[13]=0x64,[14]=0x61,[44]=90,
+    [48]=2,[52]=0x47,[53]=0x72,[54]=0x61,[55]=0x63,[56]=0x65,[84]=80
+  };
+  FILE *f=tmpfile();
+  if(!f)return 1;
+  unsigned char got[sizeof expected_bytes];
+  bool ok=save(f,&source)&&fseek(f,0,SEEK_SET)==0&&
+    fread(got,1,sizeof got,f)==sizeof got&&fgetc(f)==EOF&&!ferror(f)&&
+    !memcmp(got,expected_bytes,sizeof got)&&fseek(f,0,SEEK_SET)==0&&load(f,&copy)==LOAD_OK;
+  bool closed=fclose(f)==0;
+  if(!ok||!closed||!same_rows(&copy,&expected)||!same_rows(&source,&expected))return 1;
+  printf("release fixture rows=%zu bytes=%zu equal=1 exact=1\n",copy.count,sizeof expected_bytes);
+  return 0;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -1236,70 +1557,85 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
-
-int main(void) {
-  Table source = {.count = 0}, copy = {.count = 0};
-  insert_row(&source, (Row){1, "Ada", 90});
-  insert_row(&source, (Row){2, "Grace", 80});
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  bool ok = save(f, &source) && fseek(f, 0, SEEK_SET) == 0 && load(f, &copy);
-  if (fclose(f) != 0 || !ok || copy.count != 2)
-    return 1;
-  puts("release fixture: two validated rows");
-  return 0;
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
+  }
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
 }
 ```
+
+**Predict before running:** What independent evidence is needed beyond a successful round-trip count?
 
 Output:
 
 ```text
-release fixture: two validated rows
+release fixture rows=2 bytes=88 equal=1 exact=1
 ```
 
-The fixture can be decoded independently of struct layout. The named export command is make example EXAMPLE=persistence-5 KEEP_FILES=1.
+Ada90 and Grace80 occupy two 40-byte records after the eight-byte header. The exact independent byte array and logical Row expectations are checked separately from the encoder/decoder. The pass line reports 88 verified bytes, two rows and equality. The temporary stream is closed, so this fixture does not retain a named file.
 
 **Watch for:** A browser demonstration must disclose whether its database state survives reload; inline lesson files reset for each run. The command workspace saves its own files in this browser; Browser Linux requires an exported backup before closing.
 
@@ -1314,7 +1650,9 @@ Format documentation, validation tests, and execution limits. A recipient needs 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/ship-7/main.c, add a third row with ID 3, name Linus and score 70, change the response check copy.count != 2 to copy.count != 3, and update the printed line to release fixture: three validated rows. Repeat the terminal command. Why does the program check the loaded count before printing the line?
+**Try:** Edit the example in Browser Linux.  Open native/examples/ship-7/main.c in Browser Linux. Predict the three-row file length 128 and fields for ID3 Ken70. Immediately after the two checked source inserts, add if(insert_row(&source,(Row){3,"Ken",70})!=OK)return 1;, update the independent expected table with {3,"Ken",70} and count=3, and use expected_bytes[128], header [6]=3, and new independent byte entries [88]=3,[92]=0x4b,[93]=0x65,[94]=0x6e,[124]=70. Run edited source in Linux. Expect release fixture rows=3 bytes=128 equal=1 exact=1.
+
+**Extend the example:** Restore. In a fresh workspace follow native/chapters/ship/RELEASE-CHECKLIST.md: run make example EXAMPLE=persistence-5 KEEP_FILES=1 only when people.tdb is safe to replace, verify .build/files/persistence-5/people.tdb with python3 tools/check_release_fixture.py and download/retain a separate copy. Record actual revision, compiler/flags, commands and unsupported/untested conditions.
 
 ### References and help
 
@@ -1338,9 +1676,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.8 Optional workshop: Repair a broken TinyDB with GDB
 
-Use GDB to explain two data-integrity failures in a deliberately broken copy of the real TinyDB CLI, then verify the repair after reopening its database file.
+Investigate two logical defects in an isolated TinyDB CLI repair workshop: an update changes the wrong row and a deletion loses an unrelated row. Inspect the mutation with GDB, then verify reopened data.
 
-A database can exit successfully and still update the wrong row or lose a survivor during deletion. The repair workshop freezes a copy of the runnable C CLI and introduces two logical defects. Each launch seeds a new three-row file, so the investigation does not touch a database you want to keep. Begin with the failing contract, inspect the selected ID and array slot, and follow the candidate table through mutation and serialization. The small worked example states the neighbor-preservation contract; the separate workshop contains the full CLI to repair. Complete the [optional Part 2 GDB lab](https://snowch.github.io/c-foundry/#/chapter/files-bytes/7) first, or skip this optional workshop.
+An application may exit successfully while violating row identity. The isolated workshop seeds a fresh three-row fixture for each launch, not a database you want to keep. Reproduce failures, state expected retained rows, inspect selection and mutation, repair the student copy and check complete reopened logical rows. The small correct UPDATE example here is separate from that deliberately faulty CLI. Complete the earlier optional GDB lessons first or skip the workshop.
 
 ## Optional repair workshop: a broken TinyDB (optional)
 
@@ -1352,7 +1690,7 @@ make debug-lab LAB=tinydb
 
 ### Reproduce the contracts
 
-The seed is Ada/90, Grace/80, and Linus/70 with IDs 1, 2, and 3. Updating ID 2 should preserve its neighbors. Deleting any one row should preserve the remaining two. All four starter checks initially fail.
+The fresh seed contains IDs 1,2,3: Ada90, Grace80, Linus70. Updating ID2 must preserve the other rows, and deleting one row must preserve the other two. Run the reproduction and then the four starter checks; all four intentionally fail. Record observed and expected row fields before repairing.
 
 ```text
 make debug-lab LAB=tinydb
@@ -1361,23 +1699,23 @@ make debug-check LAB=tinydb
 
 ### Trace the UPDATE write
 
-The guided launcher opens a fresh fixture and stops in execute. Use list execute to locate the score-assignment line; break at its current source line number and continue. Before the write, statement.id is 2, at is 1, and candidate.rows[at].id is 2. The guide in the lab files includes a watchpoint on the neighboring score.
+The guided launcher stops in execute. At (gdb), use list execute to locate the current UPDATE score-assignment line; break native/debugging/tinydb/main.c:LINE (replace LINE with the actual number) and continue. Before writing, print statement.id, at and candidate.rows[at].id; compare requested and selected IDs. Choose an unchanged neighbor from the contract and inspect its score, set can-use-hw-watchpoints 0, then watch that field and continue. Record observations before opening the hint. GDB_STATIC=1 is the Browser Linux launcher mode; native Linux can use the default build.
 
 ```text
-make debug-gdb LAB=tinydb
+make debug-gdb LAB=tinydb GDB_STATIC=1
 ```
 
 ### Trace the DELETE count
 
-Quit the first GDB session. This command starts another fresh fixture using DELETE for ID 2. Locate the count-decrement line, break there, and watch candidate.count. Explain why a copied record can still be in memory while an incorrect count omits it from the saved file.
+Quit the UPDATE session. Launch the fresh DELETE case below. Use list execute to locate the statement that changes candidate.count; break at that actual line and continue. Inspect candidate.rows[0]@3, candidate.count and table->count. Set a software watchpoint with set can-use-hw-watchpoints 0 and watch candidate.count; continue. Compare before/after count with the expected two surviving rows. A row may still be copied in memory but omitted by an incorrect serialized count.
 
 ```text
-make debug-gdb LAB=tinydb CASE=delete
+make debug-gdb LAB=tinydb CASE=delete GDB_STATIC=1
 ```
 
 ### Rebuild and reopen
 
-Edit native/debugging/tinydb/main.c, then repeat the regression checks. Each check uses an independent fixture and reopens the saved database. Keep both source fixes and add cases beyond the failing examples.
+Quit GDB. Edit the isolated student source native/debugging/tinydb/main.c in Browser Linux’s source editor (Apply edited source), then run the command below to rebuild and verify all four reopened-file checks. Retain both fixes and specify another full expected table independently. The separate reference is a hint, not evidence that your student source passes.
 
 ```text
 make debug-check LAB=tinydb
@@ -1425,7 +1763,7 @@ id=2 score=99
 id=3 score=70
 ```
 
-The lookup matches ID 2 at slot 1 and writes only that slot. IDs 1 and 3 keep their scores. In the repair lab, the update regression reopens the file after changing ID 2, and the delete regressions check that first, middle, and last deletion preserve the other rows. Passing the small worked example does not validate the separate faulty CLI.
+The correct illustrative update finds ID2, changes only its score to99 and preserves ID1 score90 and ID3 score70. It does not persist a file or test the faulty CLI. The isolated repair checks reopen saved files after the update and three deletion cases.
 
 **Watch for:** Do not fix the shared browser CLI to complete this exercise: edit native/debugging/tinydb/main.c. A successful exit and sanitizer-clean execution cannot establish row identity or preservation. Debug only the isolated fixtures, and check persisted results as well as live memory.
 
@@ -1440,9 +1778,9 @@ The in-memory table alone cannot establish that the saved rows are correct. Reop
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  For the guided repair, edit native/debugging/tinydb/main.c using the optional GDB commands above. Run the four specified regression checks on the isolated copy. The separate terminal example below illustrates the correct UPDATE for ID 2.
+**Try:** Edit the example in Browser Linux.  Open the isolated native/debugging/tinydb/main.c workshop in Browser Linux. Follow the UPDATE and DELETE investigations separately, repair that student source, then run make debug-check LAB=tinydb from the course root. Confirm the four independent reopened-row regressions pass. The separate terminal example here is the correct in-memory UPDATE demonstration, not the faulty CLI.
 
-**Extend the example:** After the four guided checks pass, add regression cases in the isolated TinyDB lab for a missing ID, sole-row deletion, and duplicate rejection.
+**Extend the example:** Follow the concrete extension instructions in native/debugging/tinydb/README.md: retain all four original tests in tools/debug_lab.py, add independently expected mutation status and complete reopened rows for a missing ID or duplicate, or seed a separate one-row fixture and test sole-row deletion. Keep all fixtures isolated.
 
 ### References and help
 
@@ -1466,19 +1804,21 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Ship a documented TinyDB build with tests, benchmarks, and exportable files.
+Package and verify the bounded flat-file release checkpoint; list unsupported integration features.
 
-1. Package your assembled program, its build command, acceptance tests, format specification, and an independently validated export.
-2. List implemented features, input limits, unsupported features, and untested failure conditions.
+1. Choose Open Browser Linux below, run make check-examples PART=6, and read the included checklist in the terminal with cat native/chapters/ship/RELEASE-CHECKLIST.md. This checkpoint is the flat TDB1 export program and independent artifact validator, not an automatically assembled database.
+2. From a fresh safe workspace run make example EXAMPLE=persistence-5 KEEP_FILES=1 and python3 tools/check_release_fixture.py .build/files/persistence-5/people.tdb. Verify the 88-byte artifact and actual original two rows before exporting a separate copy. The run can replace that named demonstration file; protect any needed existing data.
+3. Fill in the checklist with source revision or bundle ID, actual compiler/flags, build and native tests, supported features, format/limits and untested failure conditions. Import the artifact in a fresh session with the supported single-file export program; check complete logical rows.
 
 ### Check your work
 
-- Rebuild from that package in a fresh Browser Linux session and list implemented features, input limits, and untested failure conditions.
+- Rebuild from the source package, confirm independent byte and full-row checks, and keep the released artifact separate from learner-edited data.
+- Record observed logical search counts, not unmeasured performance or durability guarantees. List unsupported SQL, index/recovery/concurrency integration explicitly.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=ship-7
+make check-examples PART=6
 ```
 
 Chapter workspace command: `make chapter CHAPTER=ship`.

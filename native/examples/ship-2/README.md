@@ -4,92 +4,72 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.2 Property tests and fuzzing the parser
 
-Property tests compare many generated operation sequences with a simpler reference model. Parser fuzzing asks whether arbitrary bounded input is handled safely.
+Property tests check stated invariants across varied inputs. This bounded deterministic generator tests known valid and incomplete grammar shapes with independent expectations.
 
-Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
+Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-The fixture generates bounded strings with a fixed seed and passes them to the parser. It counts parser calls that return. Normal completion alone does not establish memory safety; optional external sanitizers can detect selected invalid accesses on the paths that run. It is not exhaustive and does not prove grammatical correctness. Preserve failing seeds and minimize inputs when a crash or inconsistent result is found.
+With seed 17, uint32_t arithmetic intentionally wraps. Each iteration chooses a bounded positive ID, score and one of three fixed names. Four shapes alternate: valid INSERT, valid filtered SELECT, missing semicolon, and unsupported explicit projection. snprintf is checked within 96 bytes. Shape determines expected acceptance independently of parse. Accepted statements must match typed fields and validate; rejected statements must report grammar status and preserve a fully initialized sentinel. Counters distinguish accepted, rejected, preserved and verified cases. This is a defensive correctness fixture for the supplied parser, not exhaustive input coverage or evidence of absence of all memory errors. Native sanitizer checks cover selected executions; separate earlier state-machine tests check table mutations.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "parser.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool same_statement(Statement a,Statement b){
+  return a.kind==b.kind&&a.filtered==b.filtered&&a.key==b.key&&
+    a.row.id==b.row.id&&a.row.score==b.row.score&&!strcmp(a.row.name,b.row.name);
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+int main(void) {
+  uint32_t rng=17;
+  size_t accepted=0,rejected=0,preserved=0,verified=0;
+  const char *names[]={"Ada","Grace","Ken"};
+  for(unsigned n=0;n<256;++n){
+    rng=rng*UINT32_C(1664525)+UINT32_C(1013904223);
+    uint32_t id=1+rng%100,score=(rng>>16)%1000;
+    const char *name=names[(rng>>8)%3];
+    unsigned shape=n%4;
+    char text[96];
+    int len;
+    if(shape==0||shape==2)
+      len=snprintf(text,sizeof text,"INSERT INTO people VALUES (%" PRIu32 ", '%s', %" PRIu32 ")%s",
+                   id,name,score,shape==0?";":"");
+    else len=snprintf(text,sizeof text,"SELECT %s FROM people WHERE id = %" PRIu32 ";",
+                      shape==1?"*":"name",id);
+    if(len<0||(size_t)len>=sizeof text)return 1;
+    Statement sentinel={SELECT_STMT,{77,"Keep",88},true,99},out=sentinel;
+    Error error;
+    bool parsed=parse(text,&out,&error);
+    bool should_accept=shape<2;
+    if(parsed!=should_accept || (!parsed&&(!same_statement(out,sentinel)||error.stage!=GRAMMAR))){
+      printf("FAIL seed=17 case=%u input=[%s]\n",n,text);return 1;
+    }
+    if(parsed){
+      ++accepted;
+      bool typed=shape==0?(out.kind==INSERT_STMT&&out.row.id==id&&out.row.score==score&&!strcmp(out.row.name,name)):
+                 (out.kind==SELECT_STMT&&out.filtered&&out.key==id);
+      if(!typed||!validate(&out,&error)){printf("FAIL typed case=%u\n",n);return 1;}
+    }else {++rejected;++preserved;}
+    ++verified;
+  }
+  printf("generated_cases=%zu accepted=%zu rejected=%zu preserved=%zu verified=%zu\n",
+         accepted+rejected,accepted,rejected,preserved,verified);
+  return 0;
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-typedef enum {
-  END,
-  WORD,
-  NUMBER,
-  STRING,
-  SEMI,
-  LP,
-  RP,
-  COMMA,
-  STAR,
-  EQUAL,
-  BAD
-} Token;
-typedef struct {
-  const char *p;
-  char text[32];
-  uint32_t number;
-} Lexer;
+```
+
+### lexer.c
+
+```c
+#include "lexer.h"
+#include <stddef.h>
+
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -153,9 +133,22 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
+```
+
+### parser.h
+
+```c
+#ifndef PARSER_H
+#define PARSER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "table.h"
 typedef enum { INSERT_STMT, SELECT_STMT } Kind;
 typedef struct {
   Kind kind;
@@ -163,75 +156,188 @@ typedef struct {
   bool filtered;
   uint32_t key;
 } Statement;
-bool parse(const char *sql, Statement *out) {
-  Lexer l = {sql, {0}, 0};
+
+typedef enum { ACCEPTED, LEXICAL, GRAMMAR, SCHEMA, EXECUTION } Stage;
+typedef struct { Stage stage; size_t offset; const char *expected; } Error;
+const char *stage_name(Stage stage);
+bool parse(const char *sql, Statement *out, Error *error);
+bool validate(const Statement *s, Error *error);
+Error check_or_insert(Table *t, const char *sql);
+
+#endif
+```
+
+### table.h
+
+```c
+#ifndef TABLE_H
+#define TABLE_H
+#include <stdint.h>
+#include <stddef.h>
+enum { TABLE_CAP = 8 };
+typedef struct {
+  uint32_t id;
+  char name[32];
+  uint32_t score;
+} Row;
+typedef struct {
+  Row rows[TABLE_CAP];
+  size_t count;
+} Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
+Status insert_row(Table *t, Row row);
+
+#endif
+```
+
+### parser.c
+
+```c
+#include "parser.h"
+#include "lexer.h"
+#include <string.h>
+
+const char *stage_name(Stage stage) {
+  const char *names[] = {"accepted", "lexical", "grammar", "schema", "execution"};
+  return names[stage];
+}
+bool match(Lexer *l, Token got, Token want, const char *word,
+           const char *sql, Error *error) {
+  if (got == want && (!word || strcmp(l->text, word) == 0)) return true;
+  *error = (Error){got == BAD ? LEXICAL : GRAMMAR,
+                   (size_t)(l->start - sql), word ? word : token_name(want)};
+  return false;
+}
+bool take(Lexer *l, Token want, const char *word, const char *sql, Error *error) {
+  return match(l, next(l), want, word, sql, error);
+}
+
+bool parse(const char *sql, Statement *out, Error *error) {
+  Lexer l = {.p = sql};
   Statement s = {0};
-  if (next(&l) != WORD)
-    return false;
-  if (strcmp(l.text, "INSERT") == 0) {
+  *error = (Error){ACCEPTED, 0, ""};
+  Token first = next(&l);
+  if (first == WORD && strcmp(l.text, "INSERT") == 0) {
     s.kind = INSERT_STMT;
-    if (!keyword(&l, "INTO") || !keyword(&l, "people") ||
-        !keyword(&l, "VALUES") || next(&l) != LP || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, WORD, "INTO", sql, error) ||
+        !take(&l, WORD, "people", sql, error) ||
+        !take(&l, WORD, "VALUES", sql, error) ||
+        !take(&l, LP, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.id = l.number;
-    if (next(&l) != COMMA || next(&l) != STRING)
-      return false;
-    memcpy(s.row.name, l.text, sizeof s.row.name);
-    if (next(&l) != COMMA || next(&l) != NUMBER)
-      return false;
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, STRING, NULL, sql, error)) return false;
+    memcpy(s.row.name, l.text, strlen(l.text) + 1);
+    if (!take(&l, COMMA, NULL, sql, error) || !take(&l, NUMBER, NULL, sql, error)) return false;
     s.row.score = l.number;
-    if (next(&l) != RP || next(&l) != SEMI || next(&l) != END)
-      return false;
-  } else if (strcmp(l.text, "SELECT") == 0) {
+    if (!take(&l, RP, NULL, sql, error) || !take(&l, SEMI, NULL, sql, error)) return false;
+  } else if (first == WORD && strcmp(l.text, "SELECT") == 0) {
     s.kind = SELECT_STMT;
-    if (next(&l) != STAR || !keyword(&l, "FROM") || !keyword(&l, "people"))
-      return false;
+    if (!take(&l, STAR, NULL, sql, error) || !take(&l, WORD, "FROM", sql, error) ||
+        !take(&l, WORD, "people", sql, error)) return false;
     Token t = next(&l);
     if (t == WORD && strcmp(l.text, "WHERE") == 0) {
-      if (!keyword(&l, "id") || next(&l) != EQUAL || next(&l) != NUMBER)
-        return false;
+      if (!take(&l, WORD, "id", sql, error) || !take(&l, EQUAL, NULL, sql, error) ||
+          !take(&l, NUMBER, NULL, sql, error)) return false;
       s.filtered = true;
       s.key = l.number;
       t = next(&l);
     }
-    if (t != SEMI || next(&l) != END)
-      return false;
-  } else
+    if (!match(&l, t, SEMI, NULL, sql, error)) return false;
+  } else {
+    *error = (Error){first == BAD ? LEXICAL : GRAMMAR,
+                     (size_t)(l.start - sql), "INSERT or SELECT"};
     return false;
+  }
+  if (!take(&l, END, NULL, sql, error)) return false;
   *out = s;
   return true;
 }
-bool validate(const Statement *s) {
-  return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
+bool validate(const Statement *s, Error *error) {
+  *error = (Error){ACCEPTED, 0, ""};
+  if (s->kind == SELECT_STMT) return true;
+  if (s->kind == INSERT_STMT && s->row.id && s->row.name[0] &&
+      memchr(s->row.name, 0, sizeof s->row.name)) return true;
+  *error = (Error){SCHEMA, 0, "valid kind, positive inserted ID and terminated nonempty name"};
+  return false;
 }
 
-int main(void) {
-  uint32_t seed = 17;
-  char sql[33];
-  unsigned cases = 0;
-  for (unsigned n = 0; n < 256; ++n) {
-    for (size_t i = 0; i < 32; ++i) {
-      seed = seed * 1664525u + 1013904223u;
-      sql[i] = "SELECT (),;'012xyz"[(seed >> 24) % 17];
-    }
-    sql[n % 32] = 0;
-    Statement s = {0};
-    if (parse(sql, &s))
-      (void)validate(&s);
-    ++cases;
+Error check_or_insert(Table *t, const char *sql) {
+  Statement s = {0};
+  Error error;
+  if (!parse(sql, &s, &error) || !validate(&s, &error)) return error;
+  if (s.kind == INSERT_STMT) {
+    Status status = insert_row(t, s.row);
+    if (status == DUPLICATE) error = (Error){EXECUTION, 0, "new key"};
+    else if (status == FULL) error = (Error){EXECUTION, 0, "available capacity"};
+    else if (status != OK) error = (Error){EXECUTION, 0, "valid row"};
   }
-  printf("fuzz_cases=%u completed\n", cases);
-  return 0;
+  return error;
 }
 ```
+
+### lexer.h
+
+```c
+#ifndef LEXER_H
+#define LEXER_H
+#include <stdint.h>
+typedef enum {
+  END,
+  WORD,
+  NUMBER,
+  STRING,
+  SEMI,
+  LP,
+  RP,
+  COMMA,
+  STAR,
+  EQUAL,
+  BAD
+} Token;
+typedef struct {
+  const char *p;
+  char text[32];
+  uint32_t number;
+  const char *start;
+} Lexer;
+Token next(Lexer *l);
+const char *token_name(Token t);
+
+#endif
+```
+
+### table.c
+
+```c
+#include "table.h"
+#include <string.h>
+
+int find_row(const Table *t, uint32_t id) {
+  for (size_t i = 0; i < t->count; ++i)
+    if (t->rows[i].id == id)
+      return (int)i;
+  return -1;
+}
+Status insert_row(Table *t, Row row) {
+  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
+    return INVALID;
+  if (find_row(t, row.id) >= 0)
+    return DUPLICATE;
+  if (t->count == TABLE_CAP)
+    return FULL;
+  t->rows[t->count++] = row;
+  return OK;
+}
+```
+
+**Predict before running:** How many of the four generated grammar shapes are expected to be accepted?
 
 Output:
 
 ```text
-fuzz_cases=256 completed
+generated_cases=256 accepted=128 rejected=128 preserved=128 verified=256
 ```
 
-Every buffer is terminated before parsing. The bounded test is deterministic, so a failure can be reproduced using the same seed.
+Four known shapes are exercised equally across 256 deterministic cases. Exactly 128 are valid and 128 intentionally incomplete/unsupported; each rejection retains the sentinel and each acceptance is checked against the generated values. A mismatch prints the case index and seed or typed failure. The pass count is evidence for these checks only.
 
 **Watch for:** Random input testing is a supplement to grammar-specific boundary cases, not a replacement.
 
@@ -246,7 +352,9 @@ No. Only finitely many generated paths were exercised.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/2). In main.c, change the loop limit n < 256 to n < 512. Run code and compare fuzz_cases=. What does the count establish about this deterministic fixture? Run the equivalent in Browser Linux with GCC. Optional sanitizer tooling is described separately.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/ship/2). Change n<256 to n<512. Predict 512 generated/verified cases and 256 accepted, rejected and preserved. Run and explain why the count is not a proof of all possible parser behavior.
+
+**Extend the example:** Add a new normal supported grammar fixture with its own expected typed fields and a separate rejected incomplete grammar case. Specify the expected stage first. Use the earlier parsing and execution contract tests for numeric boundaries and logical table results.
 
 ### References and help
 

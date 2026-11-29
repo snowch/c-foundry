@@ -4,6 +4,7 @@ import argparse
 import json
 import shlex
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -77,6 +78,9 @@ for name, cases in tests.items():
         if name == 'persistence-5':
             expected = bytes.fromhex('54 44 42 31 01 28 02 00') + bytes.fromhex('01 00 00 00 41 64 61') + bytes(29) + bytes.fromhex('5a 00 00 00 02 00 00 00 47 72 61 63 65') + bytes(27) + bytes.fromhex('50 00 00 00')
             assert (Path(work) / 'people.tdb').read_bytes() == expected
+            verified = subprocess.run([sys.executable,str(root/'tools/check_release_fixture.py'),str(Path(work)/'people.tdb')],capture_output=True,text=True,check=True)
+            assert 'PASS original TDB1 fixture: 88 bytes' in verified.stdout
+
             run = subprocess.run([str(binary), 'import', 'people.tdb'], cwd=work,
                                  capture_output=True, text=True, timeout=5, check=True)
             assert run.stdout == '1 | Ada | 90\n2 | Grace | 80\n', run.stdout
@@ -166,4 +170,14 @@ for name, cases in tests.items():
             run=subprocess.run([str(contract)],capture_output=True,text=True,timeout=5,check=True,cwd=work)
             assert run.stdout==expected+'\n',run.stdout
             print('PASS '+expected)
+        if name=='ship-5':
+            example=root/'native/examples/ship-5'
+            fixture=root/'native/chapters/ship/resource-contract.c'
+            contract=Path(work)/'contract'
+            subprocess.run(shlex.split(args.compiler)+['-std=c17','-Wall','-Wextra',
+                           '-Wpedantic','-Werror','-g','-O1','-I',str(example),
+                           str(fixture),'-o',str(contract)]+flags,check=True)
+            run=subprocess.run([str(contract)],capture_output=True,text=True,timeout=5,check=True,cwd=work)
+            assert run.stdout=='resource contract passed; failure stages=5\n',run.stdout
+            print('PASS resource contract; failure stages=5')
     print('PASS native example', name)

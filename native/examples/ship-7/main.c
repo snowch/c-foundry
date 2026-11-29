@@ -1,60 +1,54 @@
 #include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#include <inttypes.h>
+#include <string.h>
+
+int main(void) {
+  Table source={.count=0},copy={.count=0};
+  if(insert_row(&source,(Row){1,"Ada",90})!=OK||insert_row(&source,(Row){2,"Grace",80})!=OK)return 1;
+  const Table expected={.rows={{1,"Ada",90},{2,"Grace",80}},.count=2};
+  const unsigned char expected_bytes[88]={
+    [0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=2,
+    [8]=1,[12]=0x41,[13]=0x64,[14]=0x61,[44]=90,
+    [48]=2,[52]=0x47,[53]=0x72,[54]=0x61,[55]=0x63,[56]=0x65,[84]=80
+  };
+  FILE *f=tmpfile();
+  if(!f)return 1;
+  unsigned char got[sizeof expected_bytes];
+  bool ok=save(f,&source)&&fseek(f,0,SEEK_SET)==0&&
+    fread(got,1,sizeof got,f)==sizeof got&&fgetc(f)==EOF&&!ferror(f)&&
+    !memcmp(got,expected_bytes,sizeof got)&&fseek(f,0,SEEK_SET)==0&&load(f,&copy)==LOAD_OK;
+  bool closed=fclose(f)==0;
+  if(!ok||!closed||!same_rows(&copy,&expected)||!same_rows(&source,&expected))return 1;
+  printf("release fixture rows=%zu bytes=%zu equal=1 exact=1\n",copy.count,sizeof expected_bytes);
+  return 0;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -79,58 +73,71 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
-
-int main(void) {
-  Table source = {.count = 0}, copy = {.count = 0};
-  insert_row(&source, (Row){1, "Ada", 90});
-  insert_row(&source, (Row){2, "Grace", 80});
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  bool ok = save(f, &source) && fseek(f, 0, SEEK_SET) == 0 && load(f, &copy);
-  if (fclose(f) != 0 || !ok || copy.count != 2)
-    return 1;
-  puts("release fixture: two validated rows");
-  return 0;
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
+  }
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
 }

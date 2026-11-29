@@ -2527,7 +2527,7 @@
     },
     {
       "id": "ship/4",
-      "title": "Benchmarks across growing datasets",
+      "title": "Counting scan work before benchmarking",
       "url": "https://snowch.github.io/c-foundry/#/chapter/ship/4",
       "decision": "Keep prose / worked evidence",
       "passage": "The deterministic fixture counts absent-key scan comparisons for two sizes. A native timing harness should create data before timing, use a monotonic clock where available, repeat sufficiently, and report distributions with compiler and machine details. The current eight-row table is a teaching bound, so larger benchmark datasets require an intentionally expanded storage implementation.",

@@ -1892,6 +1892,30 @@ const chapters = {
     },
     tables:{1:['First tentative edit','Rollback','Second commit'],2:['First begin','Repeated begin','Competing second','Rollback first','Begin second'],3:['First commit','Second tentative update','Repeated rollback'],5:['19','23','24','25','40']},
     afterPredictionFigures:{5:'redo-prefix'}
+  },
+  ship: {
+    practices: [],
+    shipNative: true,
+    starters: [
+      '7 | Ada | 90\nSQL contract passed',
+      'generated_cases=256 accepted=128 rejected=128 preserved=128 verified=256',
+      '25 interruption boundaries passed',
+      'rows=8 absent_scan_comparisons=8 found=0\nrows=32 absent_scan_comparisons=32 found=0',
+      null,null,null,null
+    ],
+    variants: {
+      1: [
+        { edits:[["(7, 'Ada', 90)", "(7, 'Ada', 95)"]],error:/FAIL selected row/ },
+        { edits:[["(7, 'Ada', 90)", "(7, 'Ada', 95)"],['expected={7,"Ada",90}','expected={7,"Ada",95}']],output:'7 | Ada | 95\nSQL contract passed' }
+      ],
+      2: [{ edits:[['n<256','n<512']],output:'generated_cases=512 accepted=256 rejected=256 preserved=256 verified=512' }],
+      3: [
+        { edits:[['[12]=42','[12]=17']],error:/FAIL prefix=24 expected=42 actual=17/ },
+        { edits:[['[12]=42','[12]=17'],['expected_commit=42','expected_commit=17']],output:'25 interruption boundaries passed' }
+      ],
+      4: [{ edits:[['limit=32','limit=128']],output:'rows=8 absent_scan_comparisons=8 found=0\nrows=32 absent_scan_comparisons=32 found=0\nrows=128 absent_scan_comparisons=128 found=0' }]
+    },
+    tables:{3:['0','8','16','23','24']}
   }
 };
 
@@ -2026,7 +2050,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2475,6 +2499,33 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.locator('#inline-editor-host #editor').waitFor();
       await editor.fill(fixture);
       await run('WAL contract passed; prefixes=73');
+    }
+    if (cases.shipNative) {
+      for (const topic of [5,6,7,8]) {
+        await page.goto(url+'#/chapter/ship/'+topic);
+        if(topic===8) {
+          const lab=page.locator('.debugging-lab');
+          assert.match(await lab.textContent(),/make debug-gdb LAB=tinydb GDB_STATIC=1/);
+          assert.match(await lab.textContent(),/make debug-gdb LAB=tinydb CASE=delete GDB_STATIC=1/);
+          assert.equal(await lab.locator('details').evaluate(el=>el.open),false);
+        }
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=ship-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        const path='native/examples/ship-'+topic+'/main.c';
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/ship/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/cat native\/chapters\/ship\/RELEASE-CHECKLIST\.md/);
+      assert.match(await practice.textContent(),/python3 tools\/check_release_fixture\.py \.build\/files\/persistence-5\/people\.tdb/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

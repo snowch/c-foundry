@@ -979,7 +979,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "ship/3",
       "maintenance/1"
     ],
     "note": "These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms."

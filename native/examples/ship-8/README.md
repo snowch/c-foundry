@@ -4,9 +4,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.8 Optional workshop: Repair a broken TinyDB with GDB
 
-Use GDB to explain two data-integrity failures in a deliberately broken copy of the real TinyDB CLI, then verify the repair after reopening its database file.
+Investigate two logical defects in an isolated TinyDB CLI repair workshop: an update changes the wrong row and a deletion loses an unrelated row. Inspect the mutation with GDB, then verify reopened data.
 
-A database can exit successfully and still update the wrong row or lose a survivor during deletion. The repair workshop freezes a copy of the runnable C CLI and introduces two logical defects. Each launch seeds a new three-row file, so the investigation does not touch a database you want to keep. Begin with the failing contract, inspect the selected ID and array slot, and follow the candidate table through mutation and serialization. The small worked example states the neighbor-preservation contract; the separate workshop contains the full CLI to repair. Complete the [optional Part 2 GDB lab](https://snowch.github.io/c-foundry/#/chapter/files-bytes/7) first, or skip this optional workshop.
+An application may exit successfully while violating row identity. The isolated workshop seeds a fresh three-row fixture for each launch, not a database you want to keep. Reproduce failures, state expected retained rows, inspect selection and mutation, repair the student copy and check complete reopened logical rows. The small correct UPDATE example here is separate from that deliberately faulty CLI. Complete the earlier optional GDB lessons first or skip the workshop.
 
 ## Optional repair workshop: a broken TinyDB (optional)
 
@@ -18,7 +18,7 @@ make debug-lab LAB=tinydb
 
 ### Reproduce the contracts
 
-The seed is Ada/90, Grace/80, and Linus/70 with IDs 1, 2, and 3. Updating ID 2 should preserve its neighbors. Deleting any one row should preserve the remaining two. All four starter checks initially fail.
+The fresh seed contains IDs 1,2,3: Ada90, Grace80, Linus70. Updating ID2 must preserve the other rows, and deleting one row must preserve the other two. Run the reproduction and then the four starter checks; all four intentionally fail. Record observed and expected row fields before repairing.
 
 ```text
 make debug-lab LAB=tinydb
@@ -27,23 +27,23 @@ make debug-check LAB=tinydb
 
 ### Trace the UPDATE write
 
-The guided launcher opens a fresh fixture and stops in execute. Use list execute to locate the score-assignment line; break at its current source line number and continue. Before the write, statement.id is 2, at is 1, and candidate.rows[at].id is 2. The guide in the lab files includes a watchpoint on the neighboring score.
+The guided launcher stops in execute. At (gdb), use list execute to locate the current UPDATE score-assignment line; break native/debugging/tinydb/main.c:LINE (replace LINE with the actual number) and continue. Before writing, print statement.id, at and candidate.rows[at].id; compare requested and selected IDs. Choose an unchanged neighbor from the contract and inspect its score, set can-use-hw-watchpoints 0, then watch that field and continue. Record observations before opening the hint. GDB_STATIC=1 is the Browser Linux launcher mode; native Linux can use the default build.
 
 ```text
-make debug-gdb LAB=tinydb
+make debug-gdb LAB=tinydb GDB_STATIC=1
 ```
 
 ### Trace the DELETE count
 
-Quit the first GDB session. This command starts another fresh fixture using DELETE for ID 2. Locate the count-decrement line, break there, and watch candidate.count. Explain why a copied record can still be in memory while an incorrect count omits it from the saved file.
+Quit the UPDATE session. Launch the fresh DELETE case below. Use list execute to locate the statement that changes candidate.count; break at that actual line and continue. Inspect candidate.rows[0]@3, candidate.count and table->count. Set a software watchpoint with set can-use-hw-watchpoints 0 and watch candidate.count; continue. Compare before/after count with the expected two surviving rows. A row may still be copied in memory but omitted by an incorrect serialized count.
 
 ```text
-make debug-gdb LAB=tinydb CASE=delete
+make debug-gdb LAB=tinydb CASE=delete GDB_STATIC=1
 ```
 
 ### Rebuild and reopen
 
-Edit native/debugging/tinydb/main.c, then repeat the regression checks. Each check uses an independent fixture and reopens the saved database. Keep both source fixes and add cases beyond the failing examples.
+Quit GDB. Edit the isolated student source native/debugging/tinydb/main.c in Browser Linux’s source editor (Apply edited source), then run the command below to rebuild and verify all four reopened-file checks. Retain both fixes and specify another full expected table independently. The separate reference is a hint, not evidence that your student source passes.
 
 ```text
 make debug-check LAB=tinydb
@@ -91,7 +91,7 @@ id=2 score=99
 id=3 score=70
 ```
 
-The lookup matches ID 2 at slot 1 and writes only that slot. IDs 1 and 3 keep their scores. In the repair lab, the update regression reopens the file after changing ID 2, and the delete regressions check that first, middle, and last deletion preserve the other rows. Passing the small worked example does not validate the separate faulty CLI.
+The correct illustrative update finds ID2, changes only its score to99 and preserves ID1 score90 and ID3 score70. It does not persist a file or test the faulty CLI. The isolated repair checks reopen saved files after the update and three deletion cases.
 
 **Watch for:** Do not fix the shared browser CLI to complete this exercise: edit native/debugging/tinydb/main.c. A successful exit and sanitizer-clean execution cannot establish row identity or preservation. Debug only the isolated fixtures, and check persisted results as well as live memory.
 
@@ -106,9 +106,9 @@ The in-memory table alone cannot establish that the saved rows are correct. Reop
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  For the guided repair, edit native/debugging/tinydb/main.c using the optional GDB commands above. Run the four specified regression checks on the isolated copy. The separate terminal example below illustrates the correct UPDATE for ID 2.
+**Try:** Edit the example in Browser Linux.  Open the isolated native/debugging/tinydb/main.c workshop in Browser Linux. Follow the UPDATE and DELETE investigations separately, repair that student source, then run make debug-check LAB=tinydb from the course root. Confirm the four independent reopened-row regressions pass. The separate terminal example here is the correct in-memory UPDATE demonstration, not the faulty CLI.
 
-**Extend the example:** After the four guided checks pass, add regression cases in the isolated TinyDB lab for a missing ID, sole-row deletion, and duplicate rejection.
+**Extend the example:** Follow the concrete extension instructions in native/debugging/tinydb/README.md: retain all four original tests in tools/debug_lab.py, add independently expected mutation status and complete reopened rows for a missing ID or duplicate, or seed a separate one-row fixture and test sole-row deletion. Keep all fixtures isolated.
 
 ### References and help
 
