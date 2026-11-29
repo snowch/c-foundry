@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window;
-for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
 const m=w.cMachine,e=w.MACHINE_EVIDENCE,d=w.document,main=d.querySelector('main');
 const plain=x=>JSON.parse(JSON.stringify(x));
 const expectedInstructions={pointer:['movl (%rdi), %eax','addl $1, %eax','movl %eax, (%rdi)','ret'],branch:['cmpl $3, %edi','je .L3','movl $11, %eax','ret','.L3:','movl $7, %eax','ret'],stride:['movl (%rdi,%rsi,4), %eax','ret'],width:['widen_signed:','movsbl %dil, %eax','ret','widen_unsigned:','movzbl %dil, %eax','ret']};
@@ -83,7 +83,7 @@ for(const [id,cases] of Object.entries(fixtures)){
  const [chapter,topic]=m.slices[id].anchor.split('/');assert.match(m.embedded({id:chapter},{id:topic}),/How the machine executes this/);
  assert.equal(m.embedded({id:chapter},{id:'999'}),'');
 }
-assert.match(m.render(),/4 \/ 7 machine transfer checks passed/);
+assert.match(m.render(),/4 \/ 8 machine transfer checks passed/);
 for(const id of ['pointer','branch','stride','width'])assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:'+id),'true');
 assert.equal(m.render('missing'),null);
 console.log('PASS recorded source SHA, full listings, all sixteen input paths and complete independent state oracles, boundaries, transfer checks and local progress');

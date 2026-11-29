@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1270899,
-  "sha256": "d7222a5e33e179a638a99b415610a9cdb84fb82c8beec89fe0edba00ede31177",
+  "bytes": 1272399,
+  "sha256": "9489ac601eb1211d62f1c1b4eb11bf6e60577cb4876667890ca69425bfa7a68f",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 5329,
-      "sha256": "d7115a6dd19aa04745b92599577fc83a971c02fa1666e846f3683b30100cc50c"
+      "bytes": 5829,
+      "sha256": "99f6291a597593332018396e6f24d36d96028b007311b43b458703f2bb2a19d3"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 5087,
-      "sha256": "a6093e45a4195547b0f779da1a6d2b7083cc0288c7c6bbc92f31a757cb3fef1e"
+      "bytes": 5511,
+      "sha256": "ed81c98b9bd50cec9fc0021b113ef9d10bb0877b8e6b1b970054a3077346ea4c"
     },
     {
       "path": "native/architecture/branch.c",
@@ -768,6 +768,21 @@
       "path": "native/architecture/driver.c",
       "bytes": 2201,
       "sha256": "aad47551edde621b37be871358bdea53d6e271f67333b1567522100664547fc6"
+    },
+    {
+      "path": "native/architecture/layout-driver.c",
+      "bytes": 813,
+      "sha256": "ae3d027932cffd9244a9fdccafb834e6452d783934372b29f851907f32e03d9a"
+    },
+    {
+      "path": "native/architecture/layout.c",
+      "bytes": 269,
+      "sha256": "4af461eb5f6607df9a8836ae2561dcf434a0617e610c356d245bfaa2d85d1764"
+    },
+    {
+      "path": "native/architecture/layout.h",
+      "bytes": 273,
+      "sha256": "741bfece15a972df170f292f2a8dce6315320accc95a764dfd963531baba28bd"
     },
     {
       "path": "native/architecture/loop-driver.c",
@@ -4558,6 +4573,11 @@
       "path": "tools/check_machine_call.py",
       "bytes": 3561,
       "sha256": "dabaaabef938e4169b410ddeabede387f4b59acec1ba6515fca7d68ba4bd3c3d"
+    },
+    {
+      "path": "tools/check_machine_layout.py",
+      "bytes": 4165,
+      "sha256": "4a62d19e31c40c3157204c34a110f532a81431ba562f93fb8530e1bdaa699811"
     },
     {
       "path": "tools/check_machine_loop.py",

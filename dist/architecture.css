@@ -49,3 +49,13 @@
 
 /* Full loop listing remains keyboard-scrollable; active line stays in view. */
 [data-machine-model="loop"] .machine-instructions{max-height:clamp(190px,36vh,420px);overflow-y:auto;scrollbar-gutter:stable}
+
+/* Explicit byte ranges, not byte-scale geometry; preserve stable row positions. */
+.machine-layout{margin:12px 0;min-width:0}
+.machine-layout-row>p{margin:8px 0 4px}
+.machine-layout-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.machine-layout-cells>div{display:grid;align-content:start;gap:4px;padding:6px 4px;border:1px solid var(--line);border-radius:4px;background:var(--panel);overflow-wrap:anywhere;min-width:0;font-size:.86rem}
+.machine-layout-cells [data-padding=true]{background:var(--soft);border-style:dashed;color:var(--muted)}
+.machine-layout-cells [data-target=true]{border:2px solid var(--accent);padding:5px 3px;background:var(--accent-soft)}
+.machine-layout-cells [data-phase=read]{box-shadow:inset 0 -3px var(--accent)}
+.machine-layout figcaption{margin:8px 0;color:var(--muted)}

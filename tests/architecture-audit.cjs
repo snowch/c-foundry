@@ -3,7 +3,7 @@ const architectureSource=fs.readFileSync('dist/architecture.js','utf8');
 function inventory(source=architectureSource){
  const sourceText=source;
  const dom=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,d=w.document,rows=[];
- for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+ for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
  w.eval(source);w.eval(fs.readFileSync('dist/readings.js','utf8'));
  const machine=w.cMachine;
  function add(route,source,field,text,prerequisites='Read the linked C prerequisite before the model'){
@@ -13,7 +13,7 @@ function inventory(source=architectureSource){
   const visit=(node,path)=>{
    if(node.nodeType===w.Node.TEXT_NODE){add(route,source,path,node.textContent);return;}
    if(node.nodeType!==w.Node.ELEMENT_NODE)return;
-   for(const a of ['aria-label','aria-live','aria-disabled','aria-current','href','role','name','value','title','placeholder','data-target','data-phase'])if(node.hasAttribute(a))add(route,source,path+'@'+a,node.getAttribute(a));
+   for(const a of ['aria-label','aria-live','aria-disabled','aria-current','href','role','name','value','title','placeholder','data-target','data-phase','data-padding'])if(node.hasAttribute(a))add(route,source,path+'@'+a,node.getAttribute(a));
    [...node.childNodes].forEach((n,i)=>visit(n,path+'/'+(n.nodeName.toLowerCase())+'['+i+']'));
   };
   visit(root,'root');
@@ -58,6 +58,13 @@ function inventory(source=architectureSource){
      add(route,source,field+'/low bits',model.querySelector('[data-machine-width-low]').textContent);
      add(route,source,field+'/width caption',model.querySelector('[data-machine-width-caption]').textContent);
     }
+    if(id==='layout'){
+     add(route,source,field+'/layout caption',model.querySelector('[data-layout-caption]').textContent);
+     for(const cell of model.querySelectorAll('[data-layout-cell]')){
+      add(route,source,field+'/cell '+cell.dataset.layoutCell+'/target',cell.dataset.target);
+      add(route,source,field+'/cell '+cell.dataset.layoutCell+'/phase',cell.dataset.phase);
+     }
+    }
     add(route,source,field+'/what',model.querySelector('[data-machine-what]').textContent);
     add(route,source,field+'/why',model.querySelector('[data-machine-why]').textContent);
     [...model.querySelectorAll('[data-machine-value]')].forEach((el,i)=>add(route,source,field+'/'+machine.labels[id][i],el.textContent));
@@ -70,7 +77,7 @@ function inventory(source=architectureSource){
   const form=model.querySelector('form'),feedback=()=>model.querySelector('.machine-feedback').textContent;
   const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   submit();add(route,source,'feedback/incorrect',feedback());
-  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:id==='stride'?[['offset','12'],['result','44']]:id==='width'?[['signed','-1'],['unsigned','255']]:id==='build'?[['provider','rows.o'],['result','12']]:id==='call'?[['callrsp','12280'],['retrsp','12288'],['resume','addq $8, %rsp'],['live','outer only']]:[['zfback','0'],['nextback','addl %eax, %edx'],['zfexit','1'],['nextexit','movl %edx, %eax']])form.elements[name].value=value;
+  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:id==='stride'?[['offset','12'],['result','44']]:id==='width'?[['signed','-1'],['unsigned','255']]:id==='build'?[['provider','rows.o'],['result','12']]:id==='call'?[['callrsp','12280'],['retrsp','12288'],['resume','addq $8, %rsp'],['live','outer only']]:id==='loop'?[['zfback','0'],['nextback','addl %eax, %edx'],['zfexit','1'],['nextexit','movl %edx, %eax']]:[['stride','12'],['offset','44'],['address','8236'],['result','0']])form.elements[name].value=value;
   submit();add(route,source,'feedback/correct',feedback());
   add(route,source,'progress/after-transfer',model.querySelector('[data-machine-progress]').textContent);
   const storage=w.Storage.prototype.setItem;
@@ -80,7 +87,7 @@ function inventory(source=architectureSource){
   holder.innerHTML=spec.render();add(route,source,'feedback/previously checked',holder.querySelector('.machine-feedback').textContent);
   // A second, independently initialized tab receives the other tab's write.
   const other=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),ow=other.window;
-  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/build-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/call-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/loop-evidence.js','utf8'));ow.eval(sourceText);
+  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/build-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/call-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/loop-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/layout-evidence.js','utf8'));ow.eval(sourceText);
 
   const area=ow.document.querySelector('main'),[chapter,topic]=s.anchor.split('/');
   area.innerHTML=spec.embedded?ow.cMachine.embedded({id:chapter},{id:topic}):ow.cMachine.render(id);
@@ -97,7 +104,7 @@ function inventory(source=architectureSource){
  for(let i=0;i<=Object.keys(machine.slices).length;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / '+Object.keys(machine.slices).length+' machine transfer checks passed (separate from C lesson completion)');
  walk('/course','dist/index.html',d.querySelector('.machine-path-card'));
  walk('/course','dist/index.html',d.querySelector('#course-drawer a[href="#/architecture"]'));
- for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','native/architecture/build-main.c','native/architecture/build-rows.c','native/architecture/build.h','tools/check_machine_build.py','native/architecture/call.h','native/architecture/call-caller.c','native/architecture/call-callee.c','native/architecture/call-driver.c','tools/check_machine_call.py','native/architecture/loop.c','native/architecture/loop-driver.c','tools/check_machine_loop.py','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
+ for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','native/architecture/build-main.c','native/architecture/build-rows.c','native/architecture/build.h','tools/check_machine_build.py','native/architecture/call.h','native/architecture/call-caller.c','native/architecture/call-callee.c','native/architecture/call-driver.c','tools/check_machine_call.py','native/architecture/loop.c','native/architecture/loop-driver.c','tools/check_machine_loop.py','native/architecture/layout.h','native/architecture/layout.c','native/architecture/layout-driver.c','tools/check_machine_layout.py','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
   fs.readFileSync(source,'utf8').split('\n').forEach((line,i)=>add('/architecture',source,'line '+(i+1),line));
  }
  dom.window.close();
@@ -110,7 +117,7 @@ else {
  const recorded=JSON.parse(fs.readFileSync(path,'utf8'));
  assert.deepEqual(data,recorded,'Machine audit inventory changed: review each changed item before updating ledger');
  // Re-render and execute the actual interactive paths with mutated source.
- for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales'],['Sign extension copies bit 7','Unreviewed sign extension'],['Correct. The signed value is −1','Unreviewed signed feedback'],['The header declaration did not provide a function body.','Unreviewed missing-provider explanation.'],['Correct. rows.o defines the function','Unreviewed linking feedback'],['The call pushes its continuation','Unreviewed call explanation'],['Correct. Entry 12296','Unreviewed call feedback'],['Count differs from the index; repeat the body.','Unreviewed loop movement.'],['Correct. Case A compares','Unreviewed loop feedback']]){
+ for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales'],['Sign extension copies bit 7','Unreviewed sign extension'],['Correct. The signed value is −1','Unreviewed signed feedback'],['The header declaration did not provide a function body.','Unreviewed missing-provider explanation.'],['Correct. rows.o defines the function','Unreviewed linking feedback'],['The call pushes its continuation','Unreviewed call explanation'],['Correct. Entry 12296','Unreviewed call feedback'],['Count differs from the index; repeat the body.','Unreviewed loop movement.'],['Correct. Case A compares','Unreviewed loop feedback'],['leaq is arithmetic here, not a memory load.','Unreviewed field address explanation.'],['Correct. Each record is 12 bytes','Unreviewed layout transfer feedback']]){
   assert.ok(architectureSource.includes(before));
   const changed=inventory(architectureSource.replaceAll(before,after));
   assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);
