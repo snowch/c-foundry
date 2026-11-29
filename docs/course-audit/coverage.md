@@ -71,11 +71,13 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Landing and part hubs](shared-course-hubs.json): 2166 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
+- [Setup and Linux guide](shared-setup.json): 156 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
+
 These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.
 
 ## Remaining epic scope
 
-- Reconcile shared header/drawer navigation, setup, command workspace, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
+- Reconcile shared header/drawer navigation, command workspace, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
 - Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the continuous learner-owned TinyDB milestones described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 

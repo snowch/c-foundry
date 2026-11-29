@@ -14,7 +14,12 @@ The course has two browser runtimes. Compatible examples use the inline C compil
 The runtime includes GCC 15.2, Clang 21.1, GDB 16.3, Make, Python and nano. The
 Linux x86 target has 32-bit pointers. It uses 1 GiB guest RAM plus browser overhead.
 The guest, compiler and examples are self-hosted. A complete verified offline
-copy includes them; optional documentation links still require internet access.
+copy includes them; optional external documentation links still require internet
+access. While online, choose **App status**, **Save offline copy**, and wait for
+“Downloaded and ready to use offline”. The complete copy needs sufficient browser
+storage. If it is incomplete or evicted, use the offered save or repair action
+while online. The optional source archive alone does not contain a runtime.
+A saved course copy is separate from exports of learner work.
 
 Example commands remain available for direct terminal use:
 
@@ -25,15 +30,15 @@ make example EXAMPLE=atomics-3
 make example EXAMPLE=concurrent-storage-4
 ```
 
-All fourteen Part 8 worked programs use this same Linux path. Their normal compilation and invariant checks do not require a sanitizer runtime. `nano path/to/file.c` opens a source editor: Ctrl+O saves and Ctrl+X exits. A tablet keyboard or external keyboard can enter terminal commands; full-screen mode gives the terminal more room.
+All fourteen Part 8 worked programs use this same Linux path. Their normal compilation and invariant checks do not require a sanitizer runtime. `nano path/to/file.c` opens a source editor: Ctrl+O then Enter saves; Ctrl+X exits. A tablet keyboard or external keyboard can enter terminal commands; full-screen mode gives the terminal more room.
 
 The Browser Linux page also has an **Edit a course file in this browser** section. It loads a source picker on demand, saves per-file drafts, and downloads edited files. Choose Run edited source in Linux to transfer the current editor text and run the selected command. This supplies source editing on tablets without requiring nano control keys. The editor and the guest filesystem are separate until that explicit transfer. To edit a file that was already changed inside Linux, use the generated source-export command, then Import source file into the selected editor path. This preserves restored work instead of replacing it with a course original.
 
-The course preserves the active terminal element when navigating among its pages. A browser reload, tab close, or Stop ends that temporary session. The Linux system is loaded only after Start, independently of the fast inline compiler.
+The course preserves the active terminal element when navigating among its pages. A browser reload, tab close, or Stop ends that temporary session. The Linux system loads on demand when you choose Start Linux or Run lab in Linux, independently of the inline compiler.
 
 ## Save and resume
 
-After the setup above, export a backup before ending the session:
+After the setup above, choose **Export work archive** before ending the session. The button sends this command:
 
 ```sh
 cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundry-work.tar.gz
@@ -41,13 +46,28 @@ cd ~/work && tar czf ~/c-foundry-work.tar.gz c-foundry && export_file ~/c-foundr
 
 This downloads the working directory, including edited sources, generated files, and retained database artifacts. Keep it in your browser’s Downloads or chosen file location. It is a file backup, not a running-machine snapshot or a crash-durability guarantee.
 
-In a fresh session, upload that backup and restore it:
+Before ending the old guest, check the downloaded archive's name and size. The
+upload control accepts at most 32 MiB (33,554,432 bytes) per file. An archive
+larger than that cannot be restored by this control; export critical source
+and data files separately. Keep the intended archive and all backup copies
+until the recovered files have been checked.
+
+In a fresh session, open **Restore a downloaded work backup**. The restore
+command expects the exact filename `c-foundry-work.tar.gz`. If the browser
+renamed another download, for example to `c-foundry-work (1).tar.gz`, make a
+copy of the desired archive with the exact required name in a separate folder
+so you do not replace an earlier backup. In the guest, open **Upload and save
+files**, choose **Upload files to Linux**, select only that copy, and wait for
+“Uploading files to Linux…” to finish and the new “File uploaded to /root.”
+message. At the terminal prompt, check `ls -l ~/c-foundry-work.tar.gz` to
+confirm the intended path exists. Then choose **Restore uploaded archive**. The
+equivalent restore command is:
 
 ```sh
 mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry
 ```
 
-Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.
+Inspect the terminal for errors and check that the intended edited files and data are present; the upload message alone does not verify restoration. If your device can run two guests, keep the original running until the fresh guest is verified. Otherwise keep the archive and independent critical-file exports before stopping. Restore into a fresh session. Unpacking the original course archive over your edited source can replace those edits. Browser lesson marks, inline editor drafts, command-workspace files, and Linux files are separate stores; transferring work between them is explicit. A Linux-produced TDB1 file can be downloaded with `export_file path/to/file.tdb`, then imported into the browser command workspace where its format is supported.
 
 ## Projects and debugging
 
@@ -72,7 +92,13 @@ Later chapter workshops assemble and extend bounded database components. They do
 
 [ThreadSanitizer](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) is a reading page, outside lesson completion and required lab work. The self-hosted image does not currently provide working ASan/TSan toolchain combinations; normal labs use independent fixture and invariant checks. Optional external sanitizer commands in developer documentation are not course requirements. An emulator’s timing does not measure real multicore speedup or physical-device durability.
 
-Use the online C references linked at the bottom of each lesson. The self-hosted image has no installed `man` pages. The help lesson describes optional equivalent manual commands for environments that provide them; reading function contracts and running its printf example work entirely in the browser.
+Use the included C manuals and optional online references linked at the bottom
+of each lesson. The self-hosted image includes the selected course manual pages.
+Use **Man (3)** in the course header or `man 3 printf` in Browser Linux;
+`man -k printf` searches the included descriptions and `q` returns from the
+terminal pager. These are selected included pages, not every Linux manual.
+Reading function contracts and running the printf example work entirely in
+the browser with a saved offline copy.
 
 ## Hosting and source provenance
 
