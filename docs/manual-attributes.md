@@ -58,7 +58,8 @@ it does not guarantee successful I/O, crash durability, transaction isolation
 or async-signal safety. The small CHECK macro exits the demonstration on
 a pthread failure; a long-running service needs a separate recovery policy.
 
-From the course directory:
+Open Browser Linux and wait for Linux is ready. Enter the commands below.
+Use your browser’s Back action to return to the course note.
 
 ```sh
 cd ~/work/c-foundry
@@ -72,8 +73,10 @@ in either order, followed by `accepted=2 records=2`. Do not infer scheduler
 order from one run. Predict the first value changed from 42 to 17, and
 separately the original values with logical capacity 8 instead of 32.
 Both messages exceed that limit, so neither worker attempts a write;
-expect `accepted=0 records=0` and exit status 1. The checker compiles
-both isolated literal edits without altering any learner file:
+expect `accepted=0 records=0` and exit status 1. Each original message
+contains 13 characters, so capacity 14 fits those characters plus the
+terminating zero byte, and capacity 13 rejects both records. The checker
+compiles the isolated literal edits and checks the complete lock region:
 
 ```sh
 python3 tools/check_thread_attributes.py --compiler gcc
