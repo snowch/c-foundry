@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1286808,
-  "sha256": "2f6ab3b8b552932e4485ff911e43e83146fa007c6f08be9f061e380f851fae78",
+  "bytes": 1287974,
+  "sha256": "fe76fbb0d4ed66b96985b1a04b30fa7c4fe7e874d68b7b8903bb5e87fcc5822a",
   "files": [
     {
       "path": "LICENSE",
@@ -670,6 +670,11 @@
       "sha256": "64b512824c389f355c1e18512ace9322c0f1a1de5e43cbb3577f2b19295b36be"
     },
     {
+      "path": "docs/manual-attributes.md",
+      "bytes": 2401,
+      "sha256": "2ccb1a8d8342f81aa50891119c8059eac0a5fd46664b788109acd59b9bc97143"
+    },
+    {
       "path": "docs/navigation-review.md",
       "bytes": 4446,
       "sha256": "0a6781928d733b9c9b6c3ae540b7377f9455c8b88c76e5e22c12ba5fd830e4b8"
@@ -911,8 +916,8 @@
     },
     {
       "path": "native/chapters/first-program/README.md",
-      "bytes": 23144,
-      "sha256": "71d49e976d345d48c1eb910768744f8b1609e318785278f75df9fcaace9a841d"
+      "bytes": 23868,
+      "sha256": "2f2ff2797fc5c60f28270f7867de1a97844857a284b3022f7d9599b6be884b87"
     },
     {
       "path": "native/chapters/functions/README.md",

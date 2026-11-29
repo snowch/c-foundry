@@ -389,6 +389,14 @@ Read native/demos/manual-errors.c and run the checker in native Linux or Browser
 python3 tools/check_manual_errors.py --compiler gcc
 ```
 
+### Look up ATTRIBUTES
+
+In printf(3), find ATTRIBUTES and the row containing printf. Read the Attribute (Thread safety) and Value (MT-Safe locale). A thread is a flow of execution inside a program; the table describes documented Linux/glibc library interface conditions, not universal ISO C17 guarantees. Read the included authored explanation in docs/manual-attributes.md (original attributes(7) is not bundled). Do not change the shared global locale during concurrent locale-dependent calls, or assume that a safe call protects a shared formatting buffer or makes a sequence of calls indivisible. Return to this when you study Threads, Mutexes and Atomic operations in Part 8.
+
+```text
+cat docs/manual-attributes.md
+```
+
 ### main.c
 
 ```c

@@ -1,6 +1,11 @@
 // Curated reading aids: external references never gate running code or completion.
 (() => {
   const catalog = {
+  "manual-attributes": {
+    "title": "attributes(7) — library safety markings",
+    "url": "https://man7.org/linux/man-pages/man7/attributes.7.html",
+    "note": "Read the Linux manual's thread-safety markings and the condition on locale changes. The course includes a separate offline explanation, not the original attributes(7) page."
+  },
   "main": {
     "title": "C reference: main",
     "url": "https://en.cppreference.com/w/c/language/main_function.html",

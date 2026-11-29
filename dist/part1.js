@@ -152,6 +152,11 @@ window.PART_ONE = {
             "title": "Try the separate POSIX program",
             "body": "Read native/demos/manual-errors.c and run the checker in native Linux or Browser Linux. dprintf is not an ISO C17 function or a guaranteed Wasm inline-runner facility. The real success case writes Hi! and a newline (count 4); the demo clears errno only to distinguish a new error from its prior preset value, not as a dprintf requirement, then the invalid descriptor fails with EBADF. The checker makes an isolated edit to the first format C%% followed by a newline (count 3), verifies the same failure symbol and never overwrites your source. Diagnostic wording may vary. Continue with Interfaces and error reporting and Stream errors and EOF later.",
             "command": "python3 tools/check_manual_errors.py --compiler gcc"
+          },
+          {
+            "title": "Look up ATTRIBUTES",
+            "body": "In printf(3), find ATTRIBUTES and the row containing printf. Read the Attribute (Thread safety) and Value (MT-Safe locale). A thread is a flow of execution inside a program; the table describes documented Linux/glibc library interface conditions, not universal ISO C17 guarantees. Read the included authored explanation in docs/manual-attributes.md (original attributes(7) is not bundled). Do not change the shared global locale during concurrent locale-dependent calls, or assume that a safe call protects a shared formatting buffer or makes a sequence of calls indivisible. Return to this when you study Threads, Mutexes and Atomic operations in Part 8.",
+            "command": "cat docs/manual-attributes.md"
           }
         ],
         "code": "#include <stdio.h>\n\nint main(void) {\n    int written = printf(\"Hi!\\n\");\n    printf(\"count=%d\\n\", written);\n    return 0;\n}\n",

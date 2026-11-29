@@ -36,6 +36,7 @@ function inventory(manualSource,html,isBaseline=false,readingSource=restoreSourc
  for(const key of Object.keys(w.lessonReferences.catalog)){
   const route='#/reference/'+key;render(route,w.cManuals.reference(key));
  }
+ if(!isBaseline)fs.readFileSync('docs/manual-attributes.md','utf8').split('\n').forEach((line,i)=>add('#/reference/manual-attributes','docs/manual-attributes.md','line '+(i+1),line,'authored'));
  render('#/manual/<missing>',w.cManuals.render('missing'));
  render('#/reference/<missing>',w.cManuals.reference('missing'));
  // Exercise the real event handlers and derived result state on both index
@@ -104,12 +105,14 @@ const decisions={
  'history-and-restart':'Reconcile the derived visible index and count with restored filters on Back, same-entry reload and coordinated restart.',
  'individual-scope':'Preserve the Linux/glibc C17/STANDARDS guidance and distinguish musl/inline availability, rather than promising host extensions everywhere.',
  'attribution':'Preserve the licensed source, copyright and provenance; imported material is not newly authored or rewritten.',
+ 'attributes-guide':'Distinguish the authored offline paraphrase and source from the imported manual inventory; teach implementation conditions, locale, caller ownership and non-atomic multi-call operations.',
  'reference-guidance':'Preserve offline course-note wrapper and clearly online optional destinations; repeated chapter excerpts are reconciled with their source, not newly reviewed sentences.',
  'missing-page':'Give explicit absent-entry feedback and a route to the included manual search.',
  'index-structure':'Mechanically reconcile index titles, link destinations, generated entry identifiers and structural moves; not a new individual prose review.'
 };
 function decisionFor(row){
  const text=[row.original,row.replacement].filter(Boolean).join(' ');
+ if(row.route==='#/reference/manual-attributes'||/reference\/manual-attributes|attributes\(7\)|Reading ATTRIBUTES/.test(text))return 'attributes-guide';
  if(row.kind.startsWith('imported')||/Sources and licences|Licences and provenance|Original source and copyright notice|Manual source and licence|manuals\/(NOTICE|source)/.test(text))return 'attribution';
  if(row.route==='shared/header')return 'header-entry';
  if(row.route.includes('<missing>'))return 'missing-page';
@@ -176,6 +179,8 @@ if(process.argv.includes('--write')){
 
  const actual=Object.fromEntries(ledger.items.filter(row=>row.replacement!==null).map(row=>[JSON.stringify([row.route,row.source,row.field]),{route:row.route,source:row.source,field:row.field,kind:row.kind,value:row.replacement}]));
  assert.deepEqual(now,actual,'Unreviewed shared manual/reference field');
+ const attributeMutation=inventory(currentSource.replace('Two individually safe calls are not necessarily one indivisible operation.','Unreviewed attributes claim.'),currentHtml);
+ assert.throws(()=>assert.deepEqual(attributeMutation,actual),'Changed authored attribute explanation must fail');
  const mutated=inventory(currentSource.replace('No included entries match.','Unreviewed no-results state.'),currentHtml);
  assert.throws(()=>assert.deepEqual(mutated,actual),'Mutation must fail real dynamic reconciliation');
  for(const route of ['#/manual','#/manual/3'])assert.ok(Object.values(mutated).some(row=>row.route===route&&row.field==='search/none'&&row.value.includes('Unreviewed no-results state.')),route+' dynamic state missing');
