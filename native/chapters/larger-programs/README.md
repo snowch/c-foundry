@@ -380,7 +380,7 @@ A usable interface explains more than parameter types. State what it borrows, wh
 
 Also editable and runnable inline in the browser course. Run here, or use the native command below with your own C toolchain.
 
-A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it.
+A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it. This interface uses its own Status values, not errno. Check the returned status first; a nonzero errno left by an unrelated call would tell you nothing about copy_name. BAD_INPUT needs a corrected argument; NO_MEMORY can be propagated to a caller that owns the recovery decision. Do not retry either unconditionally. For a documented POSIX stream failure, save the actual error before cleanup as shown in [Text and binary file I/O](https://snowch.github.io/c-foundry/#/chapter/files-bytes/1).
 
 ### main.c
 
@@ -434,7 +434,7 @@ name begins as NULL. The first call returns OK and writes the address of its own
 | BAD_INPUT | NULL for a null source | No new allocation |
 | NO_MEMORY | NULL | No new allocation |
 
-**Watch for:** Use an output slot that can safely be overwritten. Release any allocation it already owns first, or use a separate slot. A present source must point to a valid terminated string.
+**Watch for:** Use an output slot that can safely be overwritten. Release any allocation it already owns first, or use a separate slot. A present source must point to a valid terminated string. Do not replace an explicit application status with errno or report success after a failed operation.
 
 **Check:** Which returned status transfers ownership of a newly allocated string through the output slot?
 

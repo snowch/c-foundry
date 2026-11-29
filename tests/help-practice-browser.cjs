@@ -3,6 +3,21 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
 (async()=>{const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});let page;
  try{
  const context=await browser.newContext({viewport:{width:768,height:1024},hasTouch:true}),errors=[],requests=[];page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
+ await page.goto(url+'#/chapter/larger-programs/5');await page.locator('.topic-content').waitFor();
+ assert.match(await page.locator('.topic-content').innerText(),/own Status values, not errno/);
+ await page.locator('.topic-content a[href="#/chapter/files-bytes/1"]').tap();await page.locator('.topic-content').waitFor();
+ assert.match(await page.locator('.topic-content').innerText(),/Check the documented failure indicator first/);
+ for(const [choice,correct] of [['0',false],['2',false],['1',true]]){
+  await page.locator(`input[name="topic-check"][value="${choice}"]`).check();await page.locator('[data-topic-check]').tap();
+  assert.equal((await page.locator('#topic-feedback').textContent()).startsWith('Correct'),correct);
+ }
+ for(const [href,title] of [['perror.3','perror(3)'],['strerror.3','strerror(3)'],['errno.3','errno(3)'],['fclose.3','fclose(3)']]){
+  await page.locator('.topic-content a[href="#/manual/'+href+'"]').tap();await page.locator('.manual-reader h1').waitFor();
+  assert.ok((await page.locator('.manual-reader h1').textContent()).includes(title));await page.goBack();await page.locator('.topic-content').waitFor();
+ }
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:1024});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
+ await page.screenshot({path:'test-results/part2-file-errors.png',fullPage:true});
+ console.log('PASS actual Part 2 status, failure prediction, manual links and responsive layout');
  await page.goto(url+'#/chapter/first-program/6');await page.locator('.help-practice').waitFor();
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('RETURN_VALUE');assert.match(await page.locator('#help-manual-content').innerText(),/negative/);assert.equal(await page.locator('#help-manual-content').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await page.locator('#help-close-manual').tap();assert.equal(await page.locator('#help-manual').isVisible(),false);
  await page.locator('#help-prediction').fill('5');await page.locator('#help-failure').selectOption('negative');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/null byte/);await page.locator('#help-prediction').fill('4');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/Correct/);assert.equal(requests.some(u=>u.includes('/linux/runtime/')),false);
@@ -66,6 +81,14 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());assert.match(transcript,/success=4[\s\S]+failure=EBADF/);assert.match(transcript,/success=3[\s\S]+failure=EBADF/);
  }
  console.log('PASS actual guest GCC/Clang POSIX dprintf original/edited success, EBADF and result-first contract');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_file_errors.py --compiler ${cc} && echo __FILE_ERRORS_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__FILE_ERRORS_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/clean-eof: exit=0 no_more=1 eof=1 error=0/);assert.match(transcript,/open-failure: exit=1 stdout=empty primary=ENOTDIR/);assert.match(transcript,/read-only-stream: exit=1 stdout=empty primary=(?:EBADF|absent)/);assert.match(transcript,/negative-seek: exit=1 stdout=empty primary=EINVAL/);assert.match(transcript,/cleanup-errno-perturbed: exit=1 primary=EINVAL/);assert.match(transcript,/incorrect diagnostic control rejected/);
+ }
+ console.log('PASS real guest GCC/Clang POSIX file stream original, clean EOF, read-only failure, negative seek and preserved primary errno');
+
  // The authored attributes note is present in the real offline guest archive,
  // distinct from the imported manual inventory.
  await frame.locator('#terminal-command').fill('cd /root/work/c-foundry && cat docs/manual-attributes.md && echo __ATTRIBUTES_NOTE_PRESENT__');await frame.locator('#send-command').tap();
@@ -74,5 +97,83 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  console.log('PASS real guest source archive contains the authored offline attributes explanation');
  await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');
+
+ // Reuse the live guest through the File I/O lesson's actual launch and editor.
+ await page.goto(url+'#/chapter/files-bytes/1');
+ await page.locator('.native-example').getByRole('link',{name:/Open Browser Linux/}).tap();
+ assert.match(await page.locator('#linux-command').textContent(),/^make example EXAMPLE=files-bytes-1 RUN_ONLY=1$/);
+ assert.equal(await page.locator('#linux-return').getAttribute('href'),'#/chapter/files-bytes/1');
+ assert.equal(await page.locator('#linux-terminal iframe').count(),1);
+
+ const terminalCommand=frame.locator('#terminal-command');
+ const editor=page.locator('#linux-source-code');
+ const picker=page.locator('#linux-source-file');
+ const starterPath='native/examples/files-bytes-1/main.c';
+ const starter=fs.readFileSync(starterPath,'utf8');
+ const originalRun=page.locator('[data-linux-copy="linux-command"]');
+ const editedRun=page.locator('[data-linux-copy="linux-source-apply"]');
+
+ async function sendLine(command){
+  await terminalCommand.fill(command);
+  await frame.locator('#send-command').tap();
+ }
+
+ async function runFileExample(phase, button, diagnostic){
+  const begin='__FILE_EDITOR_BEGIN_'+phase+'__';
+  const end='__FILE_EDITOR_EXIT_'+phase+'__';
+  await sendLine('echo '+begin);
+  await frame.waitForFunction(marker=>foundryLinux.getTranscript().includes('\n'+marker+'\r\nfoundry:~# '),begin);
+  await button.tap();
+  await frame.waitForFunction(({begin,diagnostic})=>{
+   const text=foundryLinux.getTranscript().split('\n'+begin+'\r\n').at(-1);
+   const start=text.indexOf('\r\n'+diagnostic+'\r\n');
+   return start>=0&&text.indexOf('\r\nfoundry:~# ',start)>=0;
+  },{begin,diagnostic},{timeout:90000});
+  await sendLine('printf "\\n'+end+'=%s\\n" "$?"');
+  await frame.waitForFunction(marker=>new RegExp('(?:^|[\\r\\n])'+marker+'=\\d+\\r?\\n').test(foundryLinux.getTranscript()),end);
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  const output=transcript.split('\n'+begin+'\r\n').at(-1).replaceAll('\r','');
+  const exit=Number(output.match(new RegExp('^'+end+'=(\\d+)$','m'))[1]);
+  return {output,exit};
+ }
+
+ const original=await runFileExample('ORIGINAL',originalRun,'Ada');
+ assert.equal(original.exit,0);
+ assert.match(original.output,/^Ada$/m);
+ await page.locator('#linux-source-tools > summary').tap();
+ await page.waitForFunction(path=>document.querySelector('#linux-source-file').value===path,starterPath);
+ assert.equal(await editor.inputValue(),starter);
+
+ // The restore action must only clear this source's browser draft.
+ const otherPath='native/demos/counter.c';
+ await picker.selectOption(otherPath);
+ const unrelated=(await editor.inputValue())+'\n// unrelated draft stays here\n';
+ await editor.fill(unrelated);
+ await picker.selectOption(starterPath);
+ const seek='fseek(file, 0, SEEK_SET)';
+ assert.equal(starter.split(seek).length,2);
+ await editor.fill(starter.replace(seek,'fseek(file, -1, SEEK_SET)'));
+ const edited=await runFileExample('NEGATIVE_SEEK',editedRun,'Program exited with status 1');
+
+ assert.notEqual(edited.exit,0);
+ assert.match(edited.output,/^fseek: Invalid argument$/m);
+ assert.match(edited.output,/^Program exited with status 1$/m);
+ assert.doesNotMatch(edited.output,/^Ada$/m);
+ page.once('dialog',dialog=>dialog.accept());
+ await page.locator('#linux-source-reset').tap();
+ assert.equal(await editor.inputValue(),starter);
+ const restored=await runFileExample('RESTORED',editedRun,'Ada');
+ assert.equal(restored.exit,0);
+ assert.match(restored.output,/^Ada$/m);
+ assert.doesNotMatch(restored.output,/^fseek:/m);
+ await picker.selectOption(otherPath);
+ assert.equal(await editor.inputValue(),unrelated);
+ await page.locator('#linux-return').tap();
+ assert.equal(new URL(page.url()).hash,'#/chapter/files-bytes/1');
+ await page.goto(url+'#/chapter/first-program/6');
+ assert.equal(await page.locator('#editor').inputValue(),errorsDraft);
+ console.log('PASS File I/O learner launch, original and real editor negative seek, guest exit, restore and unrelated drafts');
+
+ assert.deepEqual(errors,[]);
  }catch(error){if(page){console.error(await page.frames().find(f=>f.url().includes('/linux/index.html'))?.evaluate(()=>foundryLinux.getTranscript()).catch(()=>''));await page.screenshot({path:'test-results/help-practice-failure.png'}).catch(()=>{});}throw error;}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1});
