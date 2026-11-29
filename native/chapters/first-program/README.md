@@ -375,11 +375,11 @@ Predict the return value for Hi! followed by a newline, then run the unchanged e
 
 ### Read documented failure reasons
 
-In printf(3), use NAME and SYNOPSIS to identify the interface, then RETURN VALUE, ERRORS and STANDARDS. ISO C17 printf returns a negative value on output or encoding error; do not assume every ISO C failure sets errno. POSIX dprintf uses a file descriptor, and -1 is invalid: a negative result and EBADF. POSIX EOVERFLOW applies when the mathematical return count exceeds INT_MAX. Follow write(2) for related I/O failure contracts; do not generate enormous output or evaluate an overflowing int expression.
+In printf(3), use NAME and SYNOPSIS to identify the interface, then RETURN VALUE, ERRORS and STANDARDS. ISO C17 printf returns a negative value on output or encoding error. errno (from &lt;errno.h&gt;) is an error indicator whose meaning depends on the documented call; do not assume every ISO C failure sets it. INT_MAX (from &lt;limits.h&gt;) is the largest representable int. POSIX dprintf uses a file descriptor, and -1 is invalid: a negative result and the invalid-descriptor error symbol EBADF. POSIX EOVERFLOW applies when the mathematical return count exceeds INT_MAX. Follow write(2) for related I/O failure contracts; do not generate enormous output or evaluate an overflowing int expression.
 
 ### Check the return value before errno
 
-A successful call may leave or change a previous nonzero errno. Treat the documented failure indicator as decisive; on a POSIX failure whose contract sets errno, save errno before diagnostics or cleanup. Predict the result for dprintf(-1, ...), a mathematically unrepresentable return count, and a successful output of four characters with nonzero errno. Compare EBADF, EOVERFLOW and success respectively.
+A successful call may leave or change a previous nonzero errno; its origin cannot be inferred from success. Ignore errno on success and treat the documented failure indicator as decisive; on a POSIX failure whose contract sets errno, save errno before diagnostics or cleanup. Predict the result for dprintf(-1, ...), a mathematically unrepresentable return count, and a successful output of four characters with nonzero errno. Compare EBADF, EOVERFLOW and success respectively.
 
 ### Try the separate POSIX program
 

@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 532,
+  "reviewedItems": 535,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -48,7 +48,7 @@
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 258
+      "reviewedItems": 261
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -5064,24 +5064,30 @@
           "s2",
           "rewrite",
           "Read that success returns the transmitted character count and output or encoding failure returns a negative value.",
-          "ISO C17 printf returns a negative value on output or encoding error; do not assume every ISO C failure sets errno."
+          "ISO C17 printf returns a negative value on output or encoding error. errno (from <errno.h>) is an error indicator whose meaning depends on the documented call; do not assume every ISO C failure sets it."
         ],
         [
           "s3",
           "rewrite",
           "Predict the result for Hi! followed by a newline, then run the example.",
-          "POSIX dprintf uses a file descriptor, and -1 is invalid: a negative result and EBADF."
+          "INT_MAX (from <limits.h>) is the largest representable int."
         ],
         [
           "s4",
           "rewrite",
           "The Linux terminal also has Find in manual, Previous page, Next page and Close manual controls.",
-          "POSIX EOVERFLOW applies when the mathematical return count exceeds INT_MAX."
+          "POSIX dprintf uses a file descriptor, and -1 is invalid: a negative result and the invalid-descriptor error symbol EBADF."
         ],
         [
           "s5",
           "rewrite",
           "The keyboard equivalents are /RETURN VALUE, n and q. man -k printf searches available names and descriptions.",
+          "POSIX EOVERFLOW applies when the mathematical return count exceeds INT_MAX."
+        ],
+        [
+          "a6",
+          "add",
+          null,
           "Follow write(2) for related I/O failure contracts; do not generate enormous output or evaluate an overflowing int expression."
         ]
       ]
@@ -5278,13 +5284,13 @@
           "a1",
           "add",
           null,
-          "A successful call may leave or change a previous nonzero errno."
+          "A successful call may leave or change a previous nonzero errno; its origin cannot be inferred from success."
         ],
         [
           "a2",
           "add",
           null,
-          "Treat the documented failure indicator as decisive; on a POSIX failure whose contract sets errno, save errno before diagnostics or cleanup."
+          "Ignore errno on success and treat the documented failure indicator as decisive; on a POSIX failure whose contract sets errno, save errno before diagnostics or cleanup."
         ],
         [
           "a3",
@@ -5552,19 +5558,19 @@
           "a1",
           "add",
           null,
-          "ISO C17 printf reports a negative value on an output or encoding error."
+          "ISO C17 printf reports a negative value on an output or encoding error. errno (from ) is an error indicator whose meaning depends on the documented call; do not assume every failure sets it under ISO C."
         ],
         [
           "a2",
           "add",
           null,
-          "Do not assume every failure sets errno under ISO C."
+          "INT_MAX (from ) is the largest representable int."
         ],
         [
           "a3",
           "add",
           null,
-          "POSIX documents additional error conditions for its formatted-output interfaces: EOVERFLOW if the value to return exceeds INT_MAX, and EBADF for dprintf when its file descriptor is not valid."
+          "POSIX documents EOVERFLOW if the value to return exceeds INT_MAX, and EBADF is its invalid-file-descriptor error symbol for dprintf."
         ],
         [
           "a4",
@@ -5592,16 +5598,22 @@
           "a2",
           "add",
           null,
-          "A successful call may leave a previous nonzero errno or change it; a nonzero errno alone does not mean failure."
+          "A successful call may leave a previous nonzero errno or change it; its origin cannot be inferred from a successful result."
         ],
         [
           "a3",
           "add",
           null,
-          "For a failure whose POSIX contract sets errno, save it immediately if later reporting or cleanup might change it."
+          "A nonzero errno alone does not mean failure."
         ],
         [
           "a4",
+          "add",
+          null,
+          "For a failure whose POSIX contract sets errno, save it immediately if later reporting or cleanup might change it."
+        ],
+        [
+          "a5",
           "add",
           null,
           "Decide what to report or recover from the actual error, rather than retrying blindly."
@@ -6016,7 +6028,7 @@
           "a1",
           "add",
           null,
-          "Success; stale errno"
+          "Success; ignore errno"
         ]
       ]
     },
@@ -6768,7 +6780,13 @@
           "a3",
           "add",
           null,
-          "Consult errno only after a documented failure."
+          "You cannot infer where the errno value came from."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Consult it after a documented failure that sets it."
         ]
       ]
     },
@@ -6790,7 +6808,7 @@
           "a2",
           "add",
           null,
-          "The invalid descriptor is EBADF, an unrepresentable POSIX return count is EOVERFLOW, and success is determined by the return value rather than stale errno."
+          "The invalid descriptor is EBADF, an unrepresentable POSIX return count is EOVERFLOW, and success is determined by the return value; ignore errno because its origin cannot be inferred."
         ]
       ]
     },
