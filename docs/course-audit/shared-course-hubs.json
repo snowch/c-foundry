@@ -107,7 +107,7 @@
       "field": "cover/div[0]/p[4]/#text[0]",
       "kind": "interface",
       "original": "This course has 9 parts. Each part contains chapters; each chapter contains lessons.",
-      "replacement": "This course has 9 parts. Each part contains chapters and lessons. Reading marks track your own progress; practice checks and machine transfer checks are separate.",
+      "replacement": "Reading marks track progress; practice and machine transfer checks are separate.",
       "disposition": "revise",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
@@ -116,7 +116,7 @@
       "field": "cover/div[0]/p[5]/#text[0]",
       "kind": "interface",
       "original": "Use",
-      "replacement": "Before going offline, use",
+      "replacement": "Going offline? Save the course in",
       "disposition": "revise",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
@@ -134,7 +134,7 @@
       "field": "cover/div[0]/p[5]/#text[2]",
       "kind": "interface",
       "original": "to save the readings and inline compiler for offline use. Browser Linux needs an internet connection.",
-      "replacement": "to save the course. Wait for “Downloaded and ready to use offline”. The complete copy includes readings, manuals, the inline compiler and Browser Linux. External references still need a connection.",
+      "replacement": "and wait for “Downloaded and ready to use offline”.",
       "disposition": "revise",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
@@ -19493,7 +19493,7 @@
       "field": "cover/div[0]/p[5]/a[3]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Learn how to run examples and save work.",
+      "replacement": "Setup and offline guide",
       "disposition": "add",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
     },
@@ -20234,6 +20234,393 @@
       "replacement": "(reading marks, not mastery)",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-heading",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/h2[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Companion courses",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Optional C-based courses. Online links open in a new tab; they are not included in C Foundry’s offline copy or progress.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-title-0",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-details-0 companion-status-0",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "https://snowch.github.io/computer-systems/",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]@target",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]@rel",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]/h3[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Systems From Scratch",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Connect C to machine execution and performance. Suggested after Part 1.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[1]/a[0]/p[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Online · new tab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-title-1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-details-1 companion-status-1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "https://snowch.github.io/c-linux-systems-lab/",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]@target",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]@rel",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]/h3[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C Linux Systems Lab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore files, processes, memory and threads. Suggested after Part 2.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[3]/a[0]/p[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Online · new tab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-title-2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-details-2 companion-status-2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "https://snowch.github.io/c-network-programming-lab/",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]@target",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]@rel",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]/h3[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C Network Programming Lab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Learn sockets, TCP, UDP and message framing. Suggested after Part 2.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[5]/a[0]/p[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Online · new tab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-title-3",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-details-3 companion-status-3",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "https://snowch.github.io/xv6-lab/",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]@target",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]@rel",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]/h3[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "xv6 Lab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Read and explore a small teaching operating system in C. Suggested after Part 1.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[7]/a[0]/p[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Online · new tab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-title-4",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-details-4 companion-status-4",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "https://snowch.github.io/c-linux-device-driver-lab/",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]@target",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]@rel",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]/h3[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Introduction to Linux Device Drivers in C",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore kernel interfaces with synthetic devices. Suggested after C Linux Systems Lab.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/div[2]/article[9]/a[0]/p[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Online · new tab",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
     {
       "route": "#/part/5",

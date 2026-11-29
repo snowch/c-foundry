@@ -155,3 +155,16 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .compact-part-grid .compact-part-link p{font-size:1rem;line-height:1.42;margin:0}
 .compact-part-grid .compact-part-link .lab-number{font-size:.88rem;margin:0}
 .compact-part-grid .compact-part-link .part-scope,.compact-part-grid .compact-part-link .lab-progress{font-size:.9rem;color:var(--muted)}
+
+/* Optional external courses are separate from core parts and reading counts. */
+.course-cover .course-start-context.sr-only{min-height:0;margin:0}
+.course-companions{border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+.course-companions>h2{margin:0 0 8px}
+.course-companions>p{color:var(--muted);margin:0 0 16px}
+.companion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:12px}
+.companion-card{display:flex;min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.companion-link{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0;min-height:44px;padding:14px 16px;border-radius:11px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.companion-link h3{font-size:1.18rem;line-height:1.3;margin:0;color:var(--accent)}
+.companion-link:hover h3,.companion-link:focus-visible h3{text-decoration:underline}
+.companion-link p{font-size:1rem;line-height:1.42;margin:0}
+.companion-link .companion-status{font-size:.9rem;color:var(--muted);margin-top:auto}

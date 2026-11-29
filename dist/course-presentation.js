@@ -55,6 +55,23 @@
     "Threads, locks, condition variables and atomics.",
     "Isolation, snapshots and advanced TinyDB models.",
   ];
+  const companionCourses = [
+    ["Systems From Scratch", "https://snowch.github.io/computer-systems/", "Connect C to machine execution and performance.", "Suggested after Part 1."],
+    ["C Linux Systems Lab", "https://snowch.github.io/c-linux-systems-lab/", "Explore files, processes, memory and threads.", "Suggested after Part 2."],
+    ["C Network Programming Lab", "https://snowch.github.io/c-network-programming-lab/", "Learn sockets, TCP, UDP and message framing.", "Suggested after Part 2."],
+    ["xv6 Lab", "https://snowch.github.io/xv6-lab/", "Read and explore a small teaching operating system in C.", "Suggested after Part 1."],
+    ["Introduction to Linux Device Drivers in C", "https://snowch.github.io/c-linux-device-driver-lab/", "Explore kernel interfaces with synthetic devices.", "Suggested after C Linux Systems Lab."],
+  ];
+  function companions() {
+    return '<section class="course-companions" aria-labelledby="companion-heading"><h2 id="companion-heading">Companion courses</h2><p>Optional C-based courses. Online links open in a new tab; they are not included in C Foundry’s offline copy or progress.</p><div class="companion-grid">' +
+      companionCourses.map(([title,href,summary,prep],i)=>`
+        <article class="companion-card"><a class="companion-link" href="${escape(href)}" target="_blank" rel="noopener noreferrer" aria-labelledby="companion-title-${i}" aria-describedby="companion-details-${i} companion-status-${i}">
+          <h3 id="companion-title-${i}">${escape(title)}</h3>
+          <p id="companion-details-${i}">${escape(summary)} ${escape(prep)}</p>
+          <p class="companion-status" id="companion-status-${i}">Online · new tab</p>
+        </a></article>`).join("") +
+      '</div></section>';
+  }
   const courseParts = COURSE.parts.map((title, index) => {
     const chapters = COURSE.chapters
       .filter((c) => c.part === index && c.status === "ready")
@@ -107,7 +124,7 @@
     choices = $("curriculum-view").querySelector(".course-outline"),
     art = cover.querySelector("figure");
   choices.innerHTML =
-    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">New to C? Start with Part 1 and work through the parts in order.</p><div class="foundry-lab-grid" id="course-cards"></div>';
+    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">New to C? Start with Part 1 and work through the parts in order.</p><div class="foundry-lab-grid" id="course-cards"></div>' + companions();
   const partPage = document.createElement("section");
   partPage.id = "foundry-lab-page";
   $("curriculum-view").append(partPage);
@@ -225,9 +242,7 @@
         ? "Continue your saved exercise →"
         : target.label + ": " + target.lesson.title;
       $("course-start-context").textContent =
-        "This course has " +
-        courseParts.length +
-        " parts. Each part contains chapters and lessons. Reading marks track your own progress; practice checks and machine transfer checks are separate.";
+        "Reading marks track progress; practice and machine transfer checks are separate.";
       document.title = "C Foundry · All parts";
     }
   }
