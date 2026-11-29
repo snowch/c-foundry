@@ -13,7 +13,7 @@ function inventory(source=architectureSource){
   const visit=(node,path)=>{
    if(node.nodeType===w.Node.TEXT_NODE){add(route,source,path,node.textContent);return;}
    if(node.nodeType!==w.Node.ELEMENT_NODE)return;
-   for(const a of ['aria-label','aria-live','aria-disabled','aria-current','href','role','name','value','title','placeholder'])if(node.hasAttribute(a))add(route,source,path+'@'+a,node.getAttribute(a));
+   for(const a of ['aria-label','aria-live','aria-disabled','aria-current','href','role','name','value','title','placeholder','data-target','data-phase'])if(node.hasAttribute(a))add(route,source,path+'@'+a,node.getAttribute(a));
    [...node.childNodes].forEach((n,i)=>visit(n,path+'/'+(n.nodeName.toLowerCase())+'['+i+']'));
   };
   visit(root,'root');
@@ -22,7 +22,7 @@ function inventory(source=architectureSource){
  const intro=()=>machine.render();
  holder.innerHTML=intro();walk('/architecture','dist/architecture.js',holder);
  const routes=[];
- for(const id of ['pointer','branch']){
+ for(const id of Object.keys(machine.slices)){
   const s=machine.slices[id],[chapter,topic]=s.anchor.split('/');
   const c=w.COURSE.chapters.find(c=>c.id===chapter),t=c.topics.find(t=>t.id===topic);
   routes.push({id,route:'/architecture/'+id,source:'dist/architecture.js',render:()=>machine.render(id),embedded:false});
@@ -40,11 +40,18 @@ function inventory(source=architectureSource){
   const prev=model.querySelector('[data-machine-move="-1"]'),next=model.querySelector('[data-machine-move="1"]');
   for(const [value] of s.inputs){
    input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));
-   for(let index=0;index<5;index++){
+   for(let index=0;index<machine.steps(id,value).length;index++){
     const field='input='+value+'/step='+index;
     const active=model.querySelector('[aria-current=step]');
     add(route,source,field+'/highlight',active?active.textContent:'before first instruction');
     add(route,source,field+'/movement',model.querySelector('[data-machine-flow]').textContent);
+    if(id==='stride'){
+     add(route,source,field+'/array caption',model.querySelector('[data-machine-array-caption]').textContent);
+     for(const cell of model.querySelectorAll('[data-machine-array-cell]')){
+      add(route,source,field+'/cell '+cell.dataset.machineArrayCell+'/target',cell.dataset.target);
+      add(route,source,field+'/cell '+cell.dataset.machineArrayCell+'/phase',cell.dataset.phase);
+     }
+    }
     add(route,source,field+'/what',model.querySelector('[data-machine-what]').textContent);
     add(route,source,field+'/why',model.querySelector('[data-machine-why]').textContent);
     [...model.querySelectorAll('[data-machine-value]')].forEach((el,i)=>add(route,source,field+'/'+machine.labels[id][i],el.textContent));
@@ -57,7 +64,7 @@ function inventory(source=architectureSource){
   const form=model.querySelector('form'),feedback=()=>model.querySelector('.machine-feedback').textContent;
   const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   submit();add(route,source,'feedback/incorrect',feedback());
-  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:[['branch','no'],['result','11']])form.elements[name].value=value;
+  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:[['offset','12'],['result','44']])form.elements[name].value=value;
   submit();add(route,source,'feedback/correct',feedback());
   add(route,source,'progress/after-transfer',model.querySelector('[data-machine-progress]').textContent);
   const storage=w.Storage.prototype.setItem;
@@ -78,17 +85,17 @@ function inventory(source=architectureSource){
   other.window.close();
 
  }
- holder.innerHTML=intro();add('/architecture','dist/architecture.js','progress/after both checks',holder.querySelector('[data-machine-progress]').textContent);
+ holder.innerHTML=intro();add('/architecture','dist/architecture.js','progress/after all checks',holder.querySelector('[data-machine-progress]').textContent);
  // Count wording is also exposed before transfer, after each slice, and after both.
- for(let i=0;i<=2;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / 2 machine transfer checks passed (separate from C lesson completion)');
+ for(let i=0;i<=Object.keys(machine.slices).length;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / '+Object.keys(machine.slices).length+' machine transfer checks passed (separate from C lesson completion)');
  walk('/course','dist/index.html',d.querySelector('.machine-path-card'));
  walk('/course','dist/index.html',d.querySelector('#course-drawer a[href="#/architecture"]'));
- for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/driver.c','native/architecture/README.md','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
+ for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/driver.c','native/architecture/README.md','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
   fs.readFileSync(source,'utf8').split('\n').forEach((line,i)=>add('/architecture',source,'line '+(i+1),line));
  }
  dom.window.close();
  const ids=rows.map(r=>JSON.stringify([r.route,r.source,r.field]));assert.equal(new Set(ids).size,ids.length,'duplicate inventory field');
- return {issue:50,scope:'New machine routes, embedded additions, actual standalone and embedded dynamic DOM states, evidence, native source and guidance',items:rows};
+ return {issue:13,pilotIssue:50,scope:'Machine spine routes, embedded additions, actual standalone and embedded dynamic DOM states, evidence, native source and guidance',items:rows};
 }
 const path='docs/course-audit/architecture-pilot.json',data=inventory();
 if(process.argv.includes('--write'))fs.writeFileSync(path,JSON.stringify(data,null,2)+'\n');
@@ -96,7 +103,7 @@ else {
  const recorded=JSON.parse(fs.readFileSync(path,'utf8'));
  assert.deepEqual(data,recorded,'Machine audit inventory changed: review each changed item before updating ledger');
  // Re-render and execute the actual interactive paths with mutated source.
- for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label']]){
+ for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales']]){
   assert.ok(architectureSource.includes(before));
   const changed=inventory(architectureSource.replaceAll(before,after));
   assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);

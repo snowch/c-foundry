@@ -1,7 +1,7 @@
 # Machine execution pilot — C Foundry
 
-Read the C Foundry machine route and both linked C lessons before inspecting
-the native artifacts. The pointer and branch programs are valid C17 under
+Read the C Foundry machine route and all three linked C lessons before inspecting
+the native artifacts. The pointer, branch and array-stride programs are valid C17 under
 their stated preconditions. The complete driver is in driver.c.
 
 From the repository root in local Linux or Browser Linux:
@@ -28,6 +28,8 @@ cat .build/machine-pilot/pointer.O0.s
 cat .build/machine-pilot/pointer.O2.s
 cat .build/machine-pilot/branch.O0.s
 cat .build/machine-pilot/branch.O2.s
+cat .build/machine-pilot/stride.O0.s
+cat .build/machine-pilot/stride.O2.s
 nm .build/machine-pilot/pointer.o
 objdump -d .build/machine-pilot/driver
 ```
@@ -36,4 +38,4 @@ Their actual symbols/instructions depend on the selected compiler and target.
 A listing is not a runtime trace. The interactive models use illustrative
 virtual addresses and architectural register values, not physical RAM
 addresses, cache state or instruction timings. The fixture driver independently
-checks the C outputs for both transfer questions.
+checks the C outputs for all three transfer questions. The stride driver also prints actual sizeof(int), checked against the selected GCC/Clang compiler target macro; four bytes is the recorded target assumption, not an ISO C guarantee. The recorded indexed load is one instruction: scale and address are derived model values rather than additional instructions.

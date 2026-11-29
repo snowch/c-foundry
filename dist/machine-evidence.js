@@ -3,8 +3,8 @@ window.MACHINE_EVIDENCE = {
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "abi": "System V AMD64 C ABI",
   "driverPath": "native/architecture/driver.c",
-  "driver": "#include <stdio.h>\n\nint increment_and_return(int *p);\nint branch_choice(int x);\n\nint main(void) {\n    int cell = 10;\n    int result = increment_and_return(&cell);\n    printf(\"pointer: cell=%d return=%d\\n\", cell, result);\n    cell = -2;\n    result = increment_and_return(&cell);\n    printf(\"pointer transfer: cell=%d return=%d\\n\", cell, result);\n    printf(\"branch: x=3 return=%d\\n\", branch_choice(3));\n    printf(\"branch: x=4 return=%d\\n\", branch_choice(4));\n    printf(\"branch transfer: x=0 return=%d\\n\", branch_choice(0));\n    return 0;\n}\n",
-  "output": "pointer: cell=11 return=11\npointer transfer: cell=-1 return=-1\nbranch: x=3 return=7\nbranch: x=4 return=11\nbranch transfer: x=0 return=11\n",
+  "driver": "#include <stdio.h>\n#include <stddef.h>\n\nint increment_and_return(int *p);\nint branch_choice(int x);\nint read_index(const int *values, size_t index);\n\nint main(void) {\n    int cell = 10;\n    int result = increment_and_return(&cell);\n    printf(\"pointer: cell=%d return=%d\\n\", cell, result);\n    cell = -2;\n    result = increment_and_return(&cell);\n    printf(\"pointer transfer: cell=%d return=%d\\n\", cell, result);\n    printf(\"branch: x=3 return=%d\\n\", branch_choice(3));\n    printf(\"branch: x=4 return=%d\\n\", branch_choice(4));\n    printf(\"branch transfer: x=0 return=%d\\n\", branch_choice(0));\n    const int values[] = {11, 22, 33, 44};\n    printf(\"stride: int_bytes=%zu index=0 value=%d\\n\", sizeof values[0], read_index(values, 0));\n    printf(\"stride: int_bytes=%zu index=2 value=%d\\n\", sizeof values[0], read_index(values, 2));\n    printf(\"stride transfer: int_bytes=%zu index=3 value=%d\\n\", sizeof values[0], read_index(values, 3));\n    return 0;\n}\n",
+  "output": "pointer: cell=11 return=11\npointer transfer: cell=-1 return=-1\nbranch: x=3 return=7\nbranch: x=4 return=11\nbranch transfer: x=0 return=11\nstride: int_bytes=4 index=0 value=11\nstride: int_bytes=4 index=2 value=33\nstride transfer: int_bytes=4 index=3 value=44\n",
   "listings": {
     "pointer": {
       "sourcePath": "native/architecture/pointer.c",
@@ -32,6 +32,17 @@ window.MACHINE_EVIDENCE = {
         "ret",
         ".L3:",
         "movl $7, %eax",
+        "ret"
+      ]
+    },
+    "stride": {
+      "sourcePath": "native/architecture/stride.c",
+      "source": "#include <stddef.h>\n\n/* values points to a live array of initialized int objects; index is in bounds. */\nint read_index(const int *values, size_t index) {\n    return values[index];\n}\n",
+      "sha256": "8bda3e1c79c03def89fd10757405ce03c804859c194418a0da80ead12abf7e01",
+      "command": "gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 -S stride.c -o stride.recorded.s",
+      "assembly": "\t.file\t\"stride.c\"\n\t.text\n\t.p2align 4\n\t.globl\tread_index\n\t.type\tread_index, @function\nread_index:\n.LFB0:\n\t.cfi_startproc\n\tmovl\t(%rdi,%rsi,4), %eax\n\tret\n\t.cfi_endproc\n.LFE0:\n\t.size\tread_index, .-read_index\n\t.ident\t\"GCC: (Debian 14.2.0-19) 14.2.0\"\n\t.section\t.note.GNU-stack,\"\",@progbits\n",
+      "instructions": [
+        "movl (%rdi,%rsi,4), %eax",
         "ret"
       ]
     }

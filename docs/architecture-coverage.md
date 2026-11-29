@@ -1,6 +1,6 @@
-# C and machine execution coverage map — issue #50
+# C and machine execution coverage map — #13 (pilot #50)
 
-This is the first bounded pilot, not completion of the architecture objective.
+The two-slice architecture pilot #50 is merged. The [stride change ledger](course-audit/architecture-stride-delta.json) reconciles original and replacement fields against the pinned prior machine path; the current snapshot separately reconciles actual rendered states. This adds one bounded array-stride vertical slice; the architecture objective is not complete.
 C Foundry teaches the local mechanisms; companion courses are optional.
 
 | C prerequisite / stable anchor | Machine concept | Evidence and learner exercise | Database application | Status |
@@ -11,7 +11,7 @@ C Foundry teaches the local mechanisms; companion courses are optional.
 | control-flow/3 | Loop control and branch state | Extend with verified loop listing and iteration prediction. | Row scan. | Planned |
 | functions/2 or /3 | Calling convention, stack where needed, return and inlining | Pilot names argument/result registers and return; dedicated call/stack slice planned. | Pass row and query pointers. | Planned, pilot prerequisite |
 | pointers/1 | Address vs value, load, computation, store, return | `#/architecture/pointer` and embedded lesson: valid live int, recorded four instructions, independent -2 transfer, actual C driver. | Row-field update. | Implemented; state and native result checks |
-| pointers/3 | Address calculation and element stride | Verified array access and offset transfer. | Contiguous row and index layout. | Planned |
+| pointers/3 | Address calculation and element stride | `#/architecture/stride` and embedded lesson: actual four-byte indexed load, 0/2/3 indexes, computed offsets/effective address, unchanged initialized array, independent byte-offset/value transfer and native target width probe. | Contiguous row and index layout. | Implemented; independent current-head review pending |
 
 Recorded evidence: `dist/machine-evidence.js` contains actual source SHA-256,
 full compiler listing, GCC version, target, command and independently executed
@@ -25,7 +25,7 @@ Verified optional destination: [Systems From Scratch — Reading a Listing](http
 compares C compiler listings on RISC-V and AArch64). No companion is required.
 No standalone assembly or non-C course dependency.
 
-Independent review: pending exact-commit PR review and hosted CI. Browser
+Pilot #50 passed exact-head independent review and hosted CI and is merged. The new stride slice requires separate exact-head independent review and hosted CI. Browser
 Linux is emulated, and the web runner targets Wasm. Native machine performance
 is not measured by this pilot. Follow-up coverage: locality and caches,
 virtual memory and TLB, pipeline and dependencies, OS process/syscall/I/O,
