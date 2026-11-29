@@ -1167,7 +1167,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "threads/3",
       "coordination/1"
     ],
     "note": "Mutual exclusion requires all relevant accesses to use the protocol. Unsynchronized ordinary C data races have undefined behavior."

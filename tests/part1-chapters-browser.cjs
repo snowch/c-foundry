@@ -1917,6 +1917,12 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'threads': {
+    practices:[],
+    joinedThreadsWorkshop:true,
+    starters:[null,null,null],
+    variants:{}
+  },
   'hardening-tinydb': {
     practices:[],
     hardeningWorkshop:true,
@@ -2119,7 +2125,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2595,6 +2601,31 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.joinedThreadsWorkshop) {
+      for (const topic of [1,2,3]) {
+        await page.goto(url+'#/chapter/threads/'+topic);
+        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['0','1','2','3']);
+        if(topic===3){
+          assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['Before barrier','After both snapshots','Final','Whole increment run']);
+          assert.match(await page.locator('.lesson-table').textContent(),/not a runtime trace/);
+        }
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=threads-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        const path='native/examples/threads-'+topic+'/main.c';
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/threads/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/make example EXAMPLE=threads-3 CC=gcc/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=8');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=8');
     }
     if (cases.hardeningWorkshop) {
       await page.goto(url+'#/chapter/hardening-tinydb/2');

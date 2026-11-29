@@ -525,8 +525,8 @@ The quotations below identify the passage that benefits. Each entry names the le
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
 | [35.1 Concurrency versus parallelism](https://snowch.github.io/c-foundry/#/chapter/threads/1) | Keep text/output | Worker results and joins establish completion; a parallel-lanes graphic could incorrectly imply simultaneous execution or speedup. |
-| [35.2 Thread lifetimes and shared memory](https://snowch.github.io/c-foundry/#/chapter/threads/2) | Keep text/output | The Job scope and join are visible in the short code; the course already pictures object lifetime and copied pointers. |
-| [35.3 Data races and reproducible interleavings](https://snowch.github.io/c-foundry/#/chapter/threads/3) | Retain | Every participating access must follow the same locking contract. |
+| [35.2 Thread lifetimes and shared memory](https://snowch.github.io/c-foundry/#/chapter/threads/2) | Retain | The Job scope and join are visible in the short code; the course already pictures object lifetime and copied pointers. |
+| [35.3 Data races and reproducible interleavings](https://snowch.github.io/c-foundry/#/chapter/threads/3) | Replace with exact ordering table | Compare the barrier-enforced split snapshots and complete locked increments; this is not a scheduler trace. |
 | [36.1 Mutexes and condition variables](https://snowch.github.io/c-foundry/#/chapter/coordination/1) | Retain | Every participating access must follow the same locking contract. |
 | [36.2 Producer–consumer queues](https://snowch.github.io/c-foundry/#/chapter/coordination/2) | Retain | A condition-variable wakeup is not a stored promise that work is available. |
 | [36.3 Lock ordering, deadlocks, and starvation](https://snowch.github.io/c-foundry/#/chapter/coordination/3) | Retain | Both threads can wait forever while retaining the lock the other needs. |
