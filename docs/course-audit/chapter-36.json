@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 36,
   "part": 8,
-  "reviewedItems": 372,
+  "reviewedItems": 375,
   "routes": {
     "#/chapter/coordination": {
       "prerequisites": [],
@@ -12,7 +12,7 @@
       "prerequisites": [
         "Understand mutex and one protected Boolean predicate"
       ],
-      "reviewedItems": 75
+      "reviewedItems": 78
     },
     "#/chapter/coordination/2": {
       "prerequisites": [
@@ -39,14 +39,16 @@
     "chapter1": "Use minimal real wait and publication handshake, both predicates and actual result.",
     "chapter2": "Separate queue API and driver, verify all FIFO IDs, close/drain/output retention and exact protected actions.",
     "chapter3": "Use one consistent lock order and parameterize actual worker count; clarify the cycle is not executed.",
-    "chapter4": "Expose controlled actual POSIX condition tests, assert close and satisfied predicates and repeated capacities; keep fairness limits."
+    "chapter4": "Expose controlled actual POSIX condition tests, assert close and satisfied predicates and repeated capacities; keep fairness limits.",
+    "part8-attributes-contract": "Distinguish documented library MT-Safe locale from caller-owned arrays, ordered output, mutex regions, atomic counters and transaction/durability contracts. Cross-link the actual offline native logging exercise."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
     "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=8 checks native C output.",
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
+    "part8-attributes-contract": "The offline note mirrors native/demos/thread-attributes.c. tools/check_thread_attributes.py checks complete records in either order, bounded capacity edits including 14 and 13, and the deterministic lock region with an unexecuted narrowed-gate negative control. tests/help-practice-browser.cjs follows the note to Browser Linux, runs the documented compile and run commands and verifies both guest compilers and saved drafts. tests/manual-navigation-browser.cjs checks linked routes and mobile offline disclosure."
   },
   "fields": [
     {"route": "#/chapter/coordination", "source": "dist/part8.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Use mutex-protected predicates and condition-variable loops to coordinate bounded work and orderly shutdown.", "Learn a minimal condition-variable handoff before a bounded queue."], ["a2", "add", null, "Check predicates under one mutex, wait and reacquire before rechecking, then deliberately close and drain the queue."], ["a3", "add", null, "Use a consistent lock order without executing a deadlock."], ["a4", "add", null, "The examples use native POSIX synchronization."]]},
@@ -58,7 +60,7 @@
     {"route": "#/chapter/coordination", "source": "dist/course.js", "field": "execution.reason", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Run this chapter in the on-demand Browser Linux terminal with GCC, GDB, and Linux threads.", "Run this chapter in the on-demand Browser Linux terminal with GCC, GDB, and Linux threads."], ["s2", "pass", "No local installation or account is required.", "No local installation or account is required."]]},
     {"route": "#/chapter/coordination/1", "source": "dist/course.js", "field": "topics.1.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Mutexes and condition variables", "Mutexes and condition variables"]]},
     {"route": "#/chapter/coordination/1", "source": "dist/part8.js", "field": "topics.1.intro", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "A condition variable is a way to wait for a protected predicate (a true/false test of shared state) to change, not a remembered message.", "Start with one item and one condition variable instead of a full queue."], ["s2", "rewrite", "Hold the mutex while checking the predicate.", "The protected ready flag, not a notification itself, says when the item is available."]]},
-    {"route": "#/chapter/coordination/1", "source": "dist/part8.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "The queue waits in while loops for not-empty and not-full conditions. pthread_cond_wait releases the mutex while waiting and reacquires it before returning; spurious wakes and competition require a predicate recheck.", "The worker holds gate and checks ready in a while loop."], ["s2", "rewrite", "Mutations and signals occur under the queue’s lock, and close broadcasts to both classes of waiter.", "When false, it sets waiting under the same lock, broadcasts changed to release main's handshake wait, then pthread_cond_wait atomically releases gate while waiting and reacquires it before returning. main waits for waiting to become true; because main must acquire gate, the worker has entered its wait before main can publish payload=21 and ready=true. main signals and unlocks, the worker rechecks ready under gate and computes result=42."], ["a3", "add", null, "A wake alone cannot replace either predicate."], ["a4", "add", null, "Successful join orders the result read and permits destruction."]]},
+    {"route": "#/chapter/coordination/1", "source": "dist/part8.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "part8-attributes-contract", "evidence": "part8-attributes-contract", "items": [["s1", "rewrite", "The queue waits in while loops for not-empty and not-full conditions. pthread_cond_wait releases the mutex while waiting and reacquires it before returning; spurious wakes and competition require a predicate recheck.", "The worker holds gate and checks ready in a while loop."], ["s2", "rewrite", "Mutations and signals occur under the queue’s lock, and close broadcasts to both classes of waiter.", "When false, it sets waiting under the same lock, broadcasts changed to release main's handshake wait, then pthread_cond_wait atomically releases gate while waiting and reacquires it before returning. main waits for waiting to become true; because main must acquire gate, the worker has entered its wait before main can publish payload=21 and ready=true. main signals and unlocks, the worker rechecks ready under gate and computes result=42."], ["a3", "add", null, "A wake alone cannot replace either predicate."], ["a4", "add", null, "Successful join orders the result read and permits destruction."], ["a5", "add", null, "In the Part 8 logging exercise, the same ownership rule applies to a different invariant: a shared log record consists of prefix, message and newline, so every writer holds the same mutex across all three calls."], ["a6", "add", null, "The mutex controls interleaving, not whether a write succeeds or is durable."], ["a7", "add", null, "The reader inspects the log only after joining both writers."]]},
     {"route": "#/chapter/coordination/1", "source": "dist/part8.js", "field": "topics.1.code.output.line9", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "thread error %d\\n"]]},
     {"route": "#/chapter/coordination/1", "source": "dist/part8.js", "field": "topics.1.code.output.line40", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "wait_entered=%d result=%d\\n"]]},
     {"route": "#/chapter/coordination/1", "source": "dist/part8.js", "field": "topics.1.expected", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "received=8 sum=36", "wait_entered=1 result=42"]]},

@@ -65,6 +65,31 @@ async function checkCodeSpacing(block){
   for(const width of [320,390,768]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);const fits=await page.locator('.help-attributes select').evaluateAll(selects=>selects.every(select=>{const style=getComputedStyle(select),ctx=document.createElement('canvas').getContext('2d');ctx.font=style.font;return [...select.options].every(option=>ctx.measureText(option.textContent).width<=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-18)}));assert.equal(fits,true,'attribute select options fit at '+width);await page.locator('.help-attributes').screenshot({path:`test-results/manual-attributes-${width}.png`});}
   await page.reload();assert.equal(await page.locator('#help-attribute-value').inputValue(),'safe');assert.equal(await page.locator('#help-attribute-claim').inputValue(),'call');assert.equal(await page.locator('#editor').inputValue(),savedDraft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
   await page.locator('.help-attributes a[href="#/reference/manual-attributes"]').tap();await page.screenshot({path:'test-results/manual-attributes-offline-note.png',fullPage:true});
+  const advanced=page.locator('.attributes-part8-exercise');
+  assert.equal(await advanced.evaluate(el=>el.open),false,'keep beginner note collapsed');
+  await advanced.locator(':scope > summary').tap();
+  assert.equal(await page.locator('#attributes-demo-source').textContent(),fs.readFileSync('native/demos/thread-attributes.c','utf8'));
+  const answer=advanced.locator('.attributes-transfer-answer');
+  assert.equal(await answer.evaluate(el=>el.open),false);
+  await answer.locator('summary').tap();
+  assert.match(await answer.innerText(),/accepted=0 records=0/);
+  assert.match(await answer.innerText(),/log id=1 value=17/);
+  assert.match(await advanced.innerText(),/possible interleaving, not an executed data race/);
+  for(const width of [320,390,768]){
+   await page.setViewportSize({width,height:900});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.screenshot({path:`test-results/attributes-part8-${width}.png`,fullPage:true});
+  }
+  for(const route of ['threads/3','coordination/1','atomics/1']){
+   await page.goto(url+'#/chapter/'+route);await page.locator('.topic-content').waitFor();
+   await page.locator('.topic-content a[href="#/reference/manual-attributes"]').tap();
+   await page.locator('.attributes-part8-exercise').waitFor();
+   assert.match(await page.locator('.manual-reader h1').textContent(),/Course notes: attributes/);
+   await page.goBack();await page.locator('.topic-content').waitFor();
+   assert.equal(new URL(page.url()).hash,'#/chapter/'+route);
+  }
+  await page.goto(url+'#/chapter/first-program/6');assert.equal(await page.locator('#editor').inputValue(),savedDraft);
+
   assert.deepEqual(errors,[]);await context.close();console.log('PASS header manual lookup via keyboard/touch, mobile/desktop both themes, standalone and embedded code spacing, offline service-worker lookup and preserved editor draft/completion');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

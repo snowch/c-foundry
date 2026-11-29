@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 37,
   "part": 8,
-  "reviewedItems": 290,
+  "reviewedItems": 292,
   "routes": {
     "#/chapter/atomics": {
       "prerequisites": [],
@@ -12,7 +12,7 @@
       "prerequisites": [
         "Understand atomic read-modify-write and successful join"
       ],
-      "reviewedItems": 67
+      "reviewedItems": 69
     },
     "#/chapter/atomics/2": {
       "prerequisites": [
@@ -46,14 +46,16 @@
     "chapter2": "Run actual independently initialized SC trials and explain exact permitted pairs via total-order model.",
     "chapter3": "Publish two ordinary fields using release and acquire; demonstrate reads before join and exact model.",
     "chapter4": "Keep local volatile separate from atomic worker counter and state non-guarantees.",
-    "chapter5": "Verify actual native examples and safe edits, explain order and limits."
+    "chapter5": "Verify actual native examples and safe edits, explain order and limits.",
+    "part8-attributes-contract": "Distinguish documented library MT-Safe locale from caller-owned arrays, ordered output, mutex regions, atomic counters and transaction/durability contracts. Cross-link the actual offline native logging exercise."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
     "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=8 checks native C output.",
     "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
+    "part8-attributes-contract": "The offline note mirrors native/demos/thread-attributes.c. tools/check_thread_attributes.py checks complete records in either order, bounded capacity edits including 14 and 13, and the deterministic lock region with an unexecuted narrowed-gate negative control. tests/help-practice-browser.cjs follows the note to Browser Linux, runs the documented compile and run commands and verifies both guest compilers and saved drafts. tests/manual-navigation-browser.cjs checks linked routes and mobile offline disclosure."
   },
   "fields": [
     {"route": "#/chapter/atomics", "source": "dist/part8.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Use atomic operations for the exact shared-state protocol you need, and treat memory ordering as a correctness contract.", "Use C11/C17 atomics to protect individual shared operations."], ["a2", "add", null, "First compare actual relaxed and sequentially consistent counter totals; then reason about a sequential order and a one-shot release/acquire publication of ordinary data."], ["a3", "add", null, "These bounded POSIX fixtures deliberately avoid ordinary unsynchronized data races."]]},
@@ -71,7 +73,7 @@
     {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.code.output.line77", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "relaxed_total=%u seq_cst_total=%u expected=%u\\n"]]},
     {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.expected", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "atomic_total=4000", "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1"]]},
     {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.walkthrough", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "Four workers perform one thousand indivisible increments each.", "Four workers each add one 1,000 times."], ["s2", "rewrite", "Each fetch-add performs the complete increment atomically, so another worker cannot overwrite it with a stale read-plus-write result.", "The relaxed and seq_cst runs independently produce 4,000; all values fit unsigned on the target."], ["a3", "add", null, "The convenience atomic_fetch_add form uses seq_cst by default."], ["a4", "add", null, "No speed or lock-free guarantee follows from the result."], ["a5", "add", null, "The two independent pair runs show that atomicity of a single load/store does not make the compound read-modify-write indivisible. separate_total=1 with both loaded zeros; rmw_total=2 with prior values 0 and 1 sorted."]]},
-    {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.pitfall", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "An atomic counter does not automatically protect a surrounding mutable table or pointer graph.", "An atomic counter does not automatically protect a surrounding mutable table or pointer graph."]]},
+    {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.pitfall", "severity": "moderate", "rationale": "part8-attributes-contract", "evidence": "part8-attributes-contract", "items": [["s1", "pass", "An atomic counter does not automatically protect a surrounding mutable table or pointer graph.", "An atomic counter does not automatically protect a surrounding mutable table or pointer graph."], ["a2", "add", null, "A count updated atomically is not a lock for a caller-owned formatting buffer or multi-call log record."], ["a3", "add", null, "Compare the mutex in the Part 8 logging exercise; a completed log line is not a database transaction or a crash-durability guarantee."]]},
     {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.question", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "Does relaxed atomicity publish unrelated non-atomic data?", "Why can the separate atomic load/store pair lose an increment?"]]},
     {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.choices.0", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "Not by itself", "The two distinct loads and stores are atomic but the compound increment is not indivisible"]]},
     {"route": "#/chapter/atomics/1", "source": "dist/part8.js", "field": "topics.1.choices.1", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "Always", "Relaxed makes the counter an ordinary non-atomic object"]]},
