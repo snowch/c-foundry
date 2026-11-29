@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1245654,
-  "sha256": "7a6c3007bca2602294d7df5e70f27a73cde31ac8d4011f9cfd739dc5d88306c9",
+  "bytes": 1247586,
+  "sha256": "fd357633e90615bc5d6045b21c771a46fbaffcf1b9b9e1f2f5a929a976427db8",
   "files": [
     {
       "path": "LICENSE",
@@ -851,8 +851,8 @@
     },
     {
       "path": "native/chapters/maintenance/README.md",
-      "bytes": 29922,
-      "sha256": "025114938f630fd7ac6b11f7f7f49fc4e8cf19144ef32ddaefcfb59a8b450013"
+      "bytes": 31076,
+      "sha256": "a92be1dc4290ef63a929f5d3db224a4196fdd9094ecba9cf10cf368377222eff"
     },
     {
       "path": "native/chapters/multi-client/README.md",
@@ -1031,13 +1031,18 @@
     },
     {
       "path": "native/checkpoint-checks/README.md",
-      "bytes": 2410,
-      "sha256": "751644be377b8cbf833ba77c66abd08aa11a1786281e1b6c1934f0cda8b90d12"
+      "bytes": 3367,
+      "sha256": "ae65021164a7ff53ee003b0a86ad7e24e9dba2bf3e17878d8043fb870476f019"
     },
     {
       "path": "native/checkpoint-checks/failures.c",
-      "bytes": 1156,
-      "sha256": "57dde6455adbd3f77d9449aa535827c0d27bbf3e865cf26fe4d5d87c7feaa014"
+      "bytes": 1845,
+      "sha256": "079fb549d943753071259cf2962d5f4a557b53100cfe3fcaecad08919e72fcf5"
+    },
+    {
+      "path": "native/checkpoint-checks/page_bounds.c",
+      "bytes": 1662,
+      "sha256": "be93362aeafa65ab913321e5f92a8ec36a0c4ef4539247fa7986398b07a3011c"
     },
     {
       "path": "native/checkpoint-checks/replay.c",
@@ -2276,8 +2281,8 @@
     },
     {
       "path": "native/examples/maintenance-2/README.md",
-      "bytes": 8345,
-      "sha256": "c2d7624291c979506dcc058064cf8b868a7a0d6411a2d90edc324b583ad84aae"
+      "bytes": 8955,
+      "sha256": "c8444b404cb23a8f91e4bd19502ec7421f3adee520f193a669681500ffea9bbc"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
@@ -2286,8 +2291,8 @@
     },
     {
       "path": "native/examples/maintenance-3/README.md",
-      "bytes": 12278,
-      "sha256": "5a950d80c6a9e0a6e6df1adcade5fc0042b6c9c4a4fa3efad6e926d990e36511"
+      "bytes": 12667,
+      "sha256": "e83930feff495166f0e1dec89df19199cf61008b959fccbc8e27fdad8b604509"
     },
     {
       "path": "native/examples/maintenance-3/main.c",
@@ -4406,8 +4411,8 @@
     },
     {
       "path": "tools/check_checkpoint_protocol.py",
-      "bytes": 5141,
-      "sha256": "abcce30b1c1957ead9ac3d008e44a7b633fe3d43a2e4a00bac53e1861f883bb0"
+      "bytes": 5871,
+      "sha256": "92e7dbf19876d00c9cfc195007408ac5399e30a2c9fc932c9cb19a4b3a4db5ca"
     },
     {
       "path": "tools/check_cli.py",
