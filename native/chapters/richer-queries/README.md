@@ -16,7 +16,7 @@ Composite indexes compare the first tuple field, then the second to break a tie;
 
 Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented.
+The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 43.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented.
 
 ### main.c
 
@@ -67,6 +67,12 @@ int main(void){
     if(!row)return 1;
     printf("unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\n",unbound,invalid,shape);
     printf("prepared=%s\n",row->name);
+    Prepared absent=p;
+    bool missing=bind(&absent,2,2)&&!execute_prepared(&absent,customers,3);
+    bool original_preserved=p.prepared==before.prepared&&p.bound==before.bound&&
+        p.tenant==before.tenant&&p.id==before.id&&execute_prepared(&p,customers,3)==row;
+    printf("missing_bound=%d original_preserved=%d\n",missing,original_preserved);
+    if(!unbound||!invalid||!shape||!missing||!original_preserved)return 1;
     struct Order{unsigned order,tenant,person,total;} orders[]={{100,1,1,20},{101,1,1,30},{102,2,1,40},{103,2,2,50}};
     size_t matches=0;
     for(size_t i=0;i<4;++i){
@@ -86,13 +92,14 @@ Output:
 ```text
 unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1
 prepared=Grace
+missing_bound=1 original_preserved=1
 join=100:1:1:Ada:20
 join=101:1:1:Ada:30
 join=102:2:1:Ken:40
 matches=3 missing=1
 ```
 
-The first flags check unbound execution and failed preparation/binding policies. The prepared result is Grace; each join line prints order:tenant:customer-id:name:total. Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2.
+The first flags check unbound execution and failed preparation/binding policies. The prepared result is Grace; the separate missing-bound and original-preserved flags are both1. Each join line prints order:tenant:customer-id:name:total. Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2.
 
 **Actual inner join results and missing order**
 
@@ -116,7 +123,7 @@ To keep data separate from the prepared syntax. Typed binding retains the query 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1). Change bind(&p,1,2) to bind(&p,2,1). Run code: prepared=Ken, with all flags and all three join lines unchanged. Then restore the starter. Explain why the binding change affects only the prepared lookup and why tenant is part of the key.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1). Change bind(&p,1,2) to bind(&p,2,1). Run code: prepared=Ken, with all flags, including the independent missing-key and original-binding checks and all three join lines unchanged. Then restore the starter. Explain why the binding change affects only the prepared lookup and why tenant is part of the key.
 
 ### References and help
 
@@ -152,7 +159,7 @@ Better statistics model the distribution that predicates actually encounter. His
 
 Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-A uniform estimate assumes eight rows spread equally across ten possible score values, so predicts 0.8 rows for 1. The bounded histogram instead validates each score 0–9 and counts actual occurrences into a temporary array, then copies all ten bins on success. The independent scan counts ones. Mutate score at index6 from1 to9; the old histogram is now stale (7), actual count is6, rebuilt count is6. Score10 is outside the represented domain; reject before indexing and leave all previous bins unchanged. The histogram rejects a row count above UINT_MAX before counting, so each bin fits unsigned. The independent scan is used only for this eight-row fixture. These statistics describe a snapshot, not correlations between columns or future data.
+A uniform estimate assumes eight rows spread equally across ten possible score values, so predicts 0.8 rows for 1. The bounded histogram instead validates each score 0–9 and counts actual occurrences into a temporary array, then copies all ten bins on success. The independent scan counts ones. Mutate score at index6 from1 to9; the old histogram is now stale (7), actual count is6, rebuilt count is6. Score10 is outside the represented domain; reject before indexing and leave all previous bins unchanged. The histogram rejects a row count above UINT_MAX before counting, so each bin fits unsigned. The independent scan is used only for this eight-row fixture. These statistics describe a snapshot, not correlations between columns or future data. A separate independent fixture {0,9,0,9} verifies both accepted domain endpoints and every interior bin is zero.
 
 ### Data frequency changes the match estimate
 
@@ -201,6 +208,12 @@ int main(void){
     bool preserved=true;
     for(size_t i=0;i<10;++i)if(before[i]!=refreshed[i])preserved=false;
     printf("out_of_domain_rejected=%d preserved=%d\n",rejected,preserved);
+    unsigned edges[]={0,9,0,9},edge_bins[10];
+    if(!histogram(edges,4,edge_bins))return 1;
+    bool edge_ok=edge_bins[0]==2&&edge_bins[9]==2;
+    for(size_t i=1;i<9;++i)if(edge_bins[i]!=0)edge_ok=false;
+    printf("score0=%u score9=%u middle_zero=%d\n",edge_bins[0],edge_bins[9],edge_ok);
+    if(!rejected||!preserved||!edge_ok)return 1;
     return 0;
 }
 ```
@@ -211,9 +224,10 @@ Output:
 uniform=0.80 histogram=7 actual=7
 stale=7 actual_after=6 refreshed=6
 out_of_domain_rejected=1 preserved=1
+score0=2 score9=2 middle_zero=1
 ```
 
-The first frequency7 matches actual. Changing one known score leaves the old estimate7; refreshed histogram reports6. The invalid score is rejected without changing the valid histogram.
+The first frequency7 matches actual. Changing one known score leaves the old estimate7; refreshed histogram reports6. The invalid score is rejected without changing the valid histogram. The endpoint fixture prints score0=2 score9=2 middle_zero=1.
 
 **Watch for:** An out-of-domain score must not be used as an array index. An accurate single-column histogram may still miss correlated predicates; stale counts cannot be assumed current after mutations.
 
@@ -228,7 +242,7 @@ The values are heavily skewed. The distribution assumption disagrees with the st
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2). In main.c change the first two initial 1s in scores[] to 9, leaving index6 unchanged initially. Run code: uniform=0.80 histogram=5 actual=5; stale=5 actual_after=4 refreshed=4; rejection and preservation stay1. Explain which estimate uses actual observed distribution.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2). In main.c change the first two initial 1s in scores[] to 9, leaving index6 unchanged initially. Run code: uniform=0.80 histogram=5 actual=5; stale=5 actual_after=4 refreshed=4; rejection and preservation stay1; the separate endpoint check stays 2,2,1. Explain which estimate uses actual observed distribution.
 
 ### References and help
 
@@ -390,8 +404,8 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Verify richer queries with complete result identities and separately counted build/query work.
 
-1. Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser.
-2. Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score.
+1. Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser. Verify the separate absent-key bound copy preserves the original successful binding and result.
+2. Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score. Verify the independent 0/9 fixture and all interior bins.
 3. Run the nested/indexed edit with missing target; compare every canonical pair before counts. Add a separate duplicate request and tenant case and independently list expected pairs.
 4. Choose Open Browser Linux and run make check-examples PART=9. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.
 

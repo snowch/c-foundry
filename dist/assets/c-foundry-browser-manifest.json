@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1248953,
-  "sha256": "8bc91b3621bb052cab4cd7dee83370ebbf9d55033f2ee483e6e2b88432bb1eed",
+  "bytes": 1249871,
+  "sha256": "713a930c7ccec3602889ad04a41996bcecf0fd95966e53f4490ca4679d09091e",
   "files": [
     {
       "path": "LICENSE",
@@ -961,8 +961,8 @@
     },
     {
       "path": "native/chapters/richer-queries/README.md",
-      "bytes": 20544,
-      "sha256": "1e383a00987a6146958e6485da1bda4a2c78d4d8cf840e36f2e48803092025f3"
+      "bytes": 22167,
+      "sha256": "cf1e053c4cf0b2118d73ceec8ac932ef5d30b3a348e1a50c48dc7e9c8e433796"
     },
     {
       "path": "native/chapters/searching/README.md",
@@ -3131,23 +3131,23 @@
     },
     {
       "path": "native/examples/richer-queries-1/README.md",
-      "bytes": 7022,
-      "sha256": "1989083bec74ce6c2ed5dfee53600c633767adab44a9abff01ca72e098c86722"
+      "bytes": 7904,
+      "sha256": "4f9853f37ae4041db170e22023feaaa82533410939962d061256294209eaf4a9"
     },
     {
       "path": "native/examples/richer-queries-1/main.c",
-      "bytes": 2495,
-      "sha256": "edd95b30517a6e9328045b71923d9ffacf0f9cb2554523fec88978b7ddb3c211"
+      "bytes": 2922,
+      "sha256": "c4920e02446fb55245ec0ad5a2ab9235457f7a5946375cfe171b60049a40c84a"
     },
     {
       "path": "native/examples/richer-queries-2/README.md",
-      "bytes": 5406,
-      "sha256": "6a18114a7868c5b521ba154422a1648711b1585f1176ad2d42a282e9b46bb9a2"
+      "bytes": 5993,
+      "sha256": "1d5dc846f6cb2b6c1a19234ae7ca6cd0bef17c9e39245e56280c5e30658705b6"
     },
     {
       "path": "native/examples/richer-queries-2/main.c",
-      "bytes": 1290,
-      "sha256": "d7940e20f3ea1c27d172b7023ca24510896d6764412a5f72126c3d1f6b1a3c12"
+      "bytes": 1630,
+      "sha256": "6849e2d62961787a818ad62772c787f1e0d3db3989bfbe0269da7a9a554754be"
     },
     {
       "path": "native/examples/richer-queries-3/README.md",
@@ -3551,8 +3551,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 51436,
-      "sha256": "68fd8c33417eb4204771a6056e310b3eaa09637cadde7cd54f433dba796aba56"
+      "bytes": 51507,
+      "sha256": "6a8b28a6b9150f95aabf0abf84c523d1de1e742dae99f92080ca5d5670c002f4"
     },
     {
       "path": "native/examples/threads-1/README.md",

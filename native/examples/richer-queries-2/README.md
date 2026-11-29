@@ -8,7 +8,7 @@ Better statistics model the distribution that predicates actually encounter. His
 
 Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-A uniform estimate assumes eight rows spread equally across ten possible score values, so predicts 0.8 rows for 1. The bounded histogram instead validates each score 0–9 and counts actual occurrences into a temporary array, then copies all ten bins on success. The independent scan counts ones. Mutate score at index6 from1 to9; the old histogram is now stale (7), actual count is6, rebuilt count is6. Score10 is outside the represented domain; reject before indexing and leave all previous bins unchanged. The histogram rejects a row count above UINT_MAX before counting, so each bin fits unsigned. The independent scan is used only for this eight-row fixture. These statistics describe a snapshot, not correlations between columns or future data.
+A uniform estimate assumes eight rows spread equally across ten possible score values, so predicts 0.8 rows for 1. The bounded histogram instead validates each score 0–9 and counts actual occurrences into a temporary array, then copies all ten bins on success. The independent scan counts ones. Mutate score at index6 from1 to9; the old histogram is now stale (7), actual count is6, rebuilt count is6. Score10 is outside the represented domain; reject before indexing and leave all previous bins unchanged. The histogram rejects a row count above UINT_MAX before counting, so each bin fits unsigned. The independent scan is used only for this eight-row fixture. These statistics describe a snapshot, not correlations between columns or future data. A separate independent fixture {0,9,0,9} verifies both accepted domain endpoints and every interior bin is zero.
 
 ### Data frequency changes the match estimate
 
@@ -57,6 +57,12 @@ int main(void){
     bool preserved=true;
     for(size_t i=0;i<10;++i)if(before[i]!=refreshed[i])preserved=false;
     printf("out_of_domain_rejected=%d preserved=%d\n",rejected,preserved);
+    unsigned edges[]={0,9,0,9},edge_bins[10];
+    if(!histogram(edges,4,edge_bins))return 1;
+    bool edge_ok=edge_bins[0]==2&&edge_bins[9]==2;
+    for(size_t i=1;i<9;++i)if(edge_bins[i]!=0)edge_ok=false;
+    printf("score0=%u score9=%u middle_zero=%d\n",edge_bins[0],edge_bins[9],edge_ok);
+    if(!rejected||!preserved||!edge_ok)return 1;
     return 0;
 }
 ```
@@ -67,9 +73,10 @@ Output:
 uniform=0.80 histogram=7 actual=7
 stale=7 actual_after=6 refreshed=6
 out_of_domain_rejected=1 preserved=1
+score0=2 score9=2 middle_zero=1
 ```
 
-The first frequency7 matches actual. Changing one known score leaves the old estimate7; refreshed histogram reports6. The invalid score is rejected without changing the valid histogram.
+The first frequency7 matches actual. Changing one known score leaves the old estimate7; refreshed histogram reports6. The invalid score is rejected without changing the valid histogram. The endpoint fixture prints score0=2 score9=2 middle_zero=1.
 
 **Watch for:** An out-of-domain score must not be used as an array index. An accurate single-column histogram may still miss correlated predicates; stale counts cannot be assumed current after mutations.
 
@@ -84,7 +91,7 @@ The values are heavily skewed. The distribution assumption disagrees with the st
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2). In main.c change the first two initial 1s in scores[] to 9, leaving index6 unchanged initially. Run code: uniform=0.80 histogram=5 actual=5; stale=5 actual_after=4 refreshed=4; rejection and preservation stay1. Explain which estimate uses actual observed distribution.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/2). In main.c change the first two initial 1s in scores[] to 9, leaving index6 unchanged initially. Run code: uniform=0.80 histogram=5 actual=5; stale=5 actual_after=4 refreshed=4; rejection and preservation stay1; the separate endpoint check stays 2,2,1. Explain which estimate uses actual observed distribution.
 
 ### References and help
 
