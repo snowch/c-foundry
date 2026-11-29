@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1283208,
-  "sha256": "fea2fab92ce03be355422692f64f7bc779f1d72f380036068f7c6cb812f27a77",
+  "bytes": 1285259,
+  "sha256": "c717f643f425cb9c05fd2a7438ac07206dcbed93026999cfa35e5899f6ebec1d",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 6542,
-      "sha256": "c94eb964dc6939a23b82c7f98234a7833e3e53c1a8a764d3fcf3391912eb0826"
+      "bytes": 7175,
+      "sha256": "5fd9002ed67ad7f6ac3486f73c94e5e18b6fa3d43cc1d90f368d9abcd7d6ecd8"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 7000,
-      "sha256": "dfe962e594500f62b90a0d9d58bb834aef228a77b1000d5de4f9bfc15eb0e883"
+      "bytes": 8201,
+      "sha256": "da485afe730b849bd3ccb79b8ec9204b3f33c463f0baa9fb728758cb77ee0811"
     },
     {
       "path": "native/architecture/branch.c",
@@ -808,6 +808,21 @@
       "path": "native/architecture/loop.c",
       "bytes": 185,
       "sha256": "d10ede1dea4e424914b643a6b4b953153c96335d314ba21111feaca17c0149de"
+    },
+    {
+      "path": "native/architecture/pipeline-driver.c",
+      "bytes": 996,
+      "sha256": "d3f044eee27c4a0dc7658fca812d8c32ded50f5b52e098fd46a507b47fb8d07f"
+    },
+    {
+      "path": "native/architecture/pipeline.c",
+      "bytes": 618,
+      "sha256": "412d405346a24bfbb817331b1d8d58450419eaac0d23d4af4bbb9b53ee3a6e07"
+    },
+    {
+      "path": "native/architecture/pipeline.h",
+      "bytes": 327,
+      "sha256": "0b2a3a76ccb6f0aeb9c45a4c14b77eb05d1b5409fbba1554a3133429bd7e6a0e"
     },
     {
       "path": "native/architecture/pointer.c",
@@ -4658,6 +4673,11 @@
       "path": "tools/check_machine_pilot.py",
       "bytes": 4914,
       "sha256": "992e9944e2260c421fc7a4a4fcc13df4a90b4fd1505598481a398271fe32c010"
+    },
+    {
+      "path": "tools/check_machine_pipeline.py",
+      "bytes": 4173,
+      "sha256": "4e338010a3f47198f5682be367089ee4588a395b50a0b15407daff0675f0f871"
     },
     {
       "path": "tools/check_native.py",
