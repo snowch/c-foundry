@@ -1,0 +1,77 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{JSDOM}=require('jsdom');
+const baseline='4186d11b842713696c7d167b53a0a554022db33c';
+const sources=['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','manual-pages','references','concepts','readings'];
+const currentSource=fs.readFileSync('dist/manuals.js','utf8'),currentHtml=fs.readFileSync('dist/index.html','utf8');
+function inventory(manualSource,html,isBaseline=false){
+ const dom=new JSDOM(html,{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
+ for(const name of sources)w.eval(fs.readFileSync('dist/'+name+'.js','utf8'));
+ w.eval(manualSource);
+ function add(route,source,field,text,kind='authored'){
+  if(!String(text).trim())return;
+  const id=JSON.stringify([route,source,field]);
+  assert.ok(!rows[id],id);
+  rows[id]={route,source,field,kind,value:String(text).trim()};
+ }
+ function walk(route,source,root,path='root'){
+  if(root.nodeType===w.Node.TEXT_NODE){add(route,source,path,root.textContent);return;}
+  if(root.nodeType!==w.Node.ELEMENT_NODE)return;
+  // Imported licensed manual bodies and descriptions are covered by the manual
+  // provenance manifest; do not silently treat them as authored course text.
+  if(root.matches('.manual-text'))return;
+  if(root.matches('#manual-index li>p'))return;
+  for(const name of ['aria-label','for','role','title','placeholder','href','value'])if(root.hasAttribute(name))add(route,source,path+'@'+name,root.getAttribute(name));
+  [...root.childNodes].forEach((node,i)=>walk(route,source,node,path+'/'+node.nodeName.toLowerCase()+'['+i+']'));
+ }
+ const header=d.querySelector('#manual-header-link');
+ if(header)walk('shared/header','dist/index.html',header,'manualLink');
+ const holder=d.createElement('div');
+ function render(route,html){holder.innerHTML=html;walk(route,'dist/manuals.js',holder);}
+ render('#/manual',w.cManuals.render());
+ if(!isBaseline)render('#/manual/3',w.cManuals.render('3'));
+ for(const [id,page] of Object.entries(w.C_MANUAL_PAGES)){
+  const route='#/manual/'+id;render(route,w.cManuals.render(id));
+  add(route,'dist/manual-pages.js','imported-description',page.summary,'imported-summary');
+  add(route,'dist/manual-pages.js','imported-entry',id,'imported-reference');
+ }
+ for(const key of Object.keys(w.lessonReferences.catalog)){
+  const route='#/reference/'+key;render(route,w.cManuals.reference(key));
+ }
+ render('#/manual/<missing>',w.cManuals.render('missing'));
+ render('#/reference/<missing>',w.cManuals.reference('missing'));
+ // Actual event handling: use the real generated index and DOM controls.
+ holder.innerHTML=w.cManuals.render();d.body.append(holder);
+ const search=holder.querySelector('#manual-search');
+ const count=()=>holder.querySelector('#manual-count').textContent;
+ for(const [label,value] of [['empty',''],['one','printf(3)'],['none','not-included'],['keyword','malloc']]){
+  search.value=value;search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  add('#/manual','dist/manuals.js','search/'+label,count());
+ }
+ if(!isBaseline){
+  search.value='';search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const select=holder.querySelector('#manual-section-filter');
+  for(const section of ['3','2','7','all']){
+   select.value=section;select.dispatchEvent(new w.Event('change',{bubbles:true}));
+   add('#/manual','dist/manuals.js','section/'+section,count());
+  }
+ }
+ dom.window.close();
+ return rows;
+}
+const path='docs/course-audit/shared-manual-navigation.json';
+const now=inventory(currentSource,currentHtml);
+if(process.argv.includes('--write')){
+ const old=inventory(execFileSync('git',['show',baseline+':dist/manuals.js'],{encoding:'utf8'}),execFileSync('git',['show',baseline+':dist/index.html'],{encoding:'utf8'}),true);
+ const items=Object.keys({...old,...now}).map(id=>{
+  const before=old[id],after=now[id],row=after||before;
+  const disposition=!before?'add':!after?'remove':before.value===after.value?'pass':'rewrite';
+  return {route:row.route,source:row.source,field:row.field,kind:row.kind,prerequisites:'Know the distinction between section numbers, C library functions and host-specific interfaces; links explain the included scope.',disposition,original:before?.value??null,replacement:after?.value??null,rationale:row.kind.startsWith('imported')?'Licensed source retained; verify provenance and surrounding scope, not rewrite the manual.':disposition==='pass'?'Retained: guidance supports manual lookup, stable routes and source attribution.':'Expose section-3 entry, clarify scope, make exact notation and no-results feedback actionable.'};
+ });
+ fs.writeFileSync(path,JSON.stringify({baseline,scope:'Shared header manual link, manual indexes and runtime search states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.',items},null,2)+'\n');
+}else{
+ const ledger=JSON.parse(fs.readFileSync(path,'utf8'));
+ const actual=Object.fromEntries(ledger.items.filter(row=>row.replacement!==null).map(row=>[JSON.stringify([row.route,row.source,row.field]),{route:row.route,source:row.source,field:row.field,kind:row.kind,value:row.replacement}]));
+ assert.deepEqual(now,actual,'Unreviewed shared manual/reference field');
+ const mutated=inventory(currentSource.replace('No included entries match.','Unreviewed no-results state.'),currentHtml);
+ assert.notDeepEqual(mutated,actual,'Mutation must change the real dynamic inventory');
+}
+console.log('PASS shared manual/reference audit: '+Object.keys(now).length+' current fields across '+new Set(Object.values(now).map(row=>row.route)).size+' routes/states');
