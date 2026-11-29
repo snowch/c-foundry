@@ -1920,7 +1920,7 @@
     {
       "name": "Reader/writer locking",
       "input": "",
-      "expected": "consistent=1 final_total=100",
+      "expected": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100",
       "flags": [
         "-pthread"
       ],
@@ -1933,7 +1933,7 @@
     {
       "name": "Lost updates and inconsistent reads",
       "input": "",
-      "expected": "first=1 stale_rejected=1 value=11 version=2",
+      "expected": "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1",
       "sources": [
         "isolation-2/main.c"
       ]
@@ -1943,7 +1943,7 @@
     {
       "name": "Defining and testing an isolation contract",
       "input": "",
-      "expected": "statement_reads=10,20 repeatable=0",
+      "expected": "statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1",
       "sources": [
         "isolation-3/main.c"
       ]

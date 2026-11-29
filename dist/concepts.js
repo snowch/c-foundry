@@ -1438,85 +1438,94 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": "The capacity policy and acknowledgement point must be explicit parts of the interface."
   },
   "lost-update": {
-    "title": "Safe individual accesses can still lose a transaction’s update",
-    "caption": "The full read–modify–write operation needs a suitable isolation contract.",
-    "description": "Two transactions both read balance 100. Transaction A computes 110 and later writes 110. Transaction B computes 120 from its stale value 100 and writes 120 after A. The final result is 120, so A’s addition of 10 has been lost; a correctly serialized pair of additions would yield 130.",
-    "kind": "comparison",
+    "title": "Reject the stale observation before writing",
+    "caption": "Which version makes each compare_commit succeed?",
+    "description": "Both observe version 1 and value 10. First commit publishes value 11 version 2. Stale second with observed 1 rejects and preserves 11 version 2. In the separate refresh edit, second observes 2 and commits 12 version 3.",
+    "note": "Rows 1–3 are the original deterministic sequential fixture; the last is the separate refresh edit. Saturation is checked separately; concurrent use needs one atomic critical section.",
+    "kind": "learning-model",
     "data": {
+      "title": "Reject the stale observation before writing",
+      "question": "Which version makes each compare_commit succeed?",
+      "kind": "table",
       "headings": [
-        "Step",
-        "Transaction A",
-        "Transaction B"
+        "Operation",
+        "Observed version",
+        "Actual live value / version"
       ],
       "rows": [
         [
-          "Read",
-          "100",
-          "100"
+          "Both observe",
+          "1",
+          "10 / 1"
         ],
         [
-          "Compute",
-          "100 + 10 = 110",
-          "100 + 20 = 120"
+          "First compare_commit",
+          "1",
+          "11 / 2"
         ],
         [
-          "Write order",
-          "write 110 first",
-          "write 120 second"
+          "Second compare_commit",
+          "1 (stale)",
+          "11 / 2 (preserved)"
         ],
         [
-          "Final state",
-          "A’s update lost",
-          "balance = 120"
+          "Edited refresh variant",
+          "2",
+          "12 / 3"
         ]
-      ]
+      ],
+      "label": "Original sequential fixture, not a thread trace",
+      "links": [],
+      "note": "Rows 1–3 are the original deterministic sequential fixture; the last is the separate refresh edit. Saturation is checked separately; concurrent use needs one atomic critical section.",
+      "description": "Both observe version 1 and value 10. First commit publishes value 11 version 2. Stale second with observed 1 rejects and preserves 11 version 2. In the separate refresh edit, second observes 2 and commits 12 version 3."
     },
     "routes": [
       "isolation/2"
     ],
-    "note": "A conceptual schedule with individually safe accesses. It does not predict the result of an ordinary C data race, which has undefined behavior."
+    "placement": "after-example",
+    "focus": true
   },
   "snapshot": {
-    "title": "Two statements can observe different committed values",
-    "caption": "Which commit happens between the two reads?",
-    "description": "Which commit happens between the two reads? Step; Reader session; Other session. 1; first = 10; —; 2; —; commit value 20; version 1 → 2; 3; second = 20; —; Result; statement_reads=10,20; repeatable=0; —. . . The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation.",
-    "note": "The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation. Illustration of the supplied example; edits do not update this picture.",
+    "title": "A copied snapshot differs from a new statement read",
+    "caption": "Which value and version does each policy see?",
+    "description": "The reader copies 10/version1, reads the live first statement, another session commits 20/version2, and the second statement sees 20/version2. Both saved-copy reads remain 10/version1. The exact output distinguishes both value and version.",
+    "note": "This is one copied object, not full multi-row database isolation. The separate same-value edit still changes the live version.",
     "kind": "learning-model",
     "data": {
-      "title": "Two statements can observe different committed values",
-      "question": "Which commit happens between the two reads?",
+      "title": "A copied snapshot differs from a new statement read",
+      "question": "Which value and version does each policy see?",
       "kind": "table",
       "headings": [
         "Step",
-        "Reader session",
-        "Other session"
+        "Per-statement read",
+        "Saved copy"
       ],
       "rows": [
         [
-          "1",
-          "first = 10",
-          "—"
+          "Start",
+          "value 10 / version 1",
+          "value 10 / version 1"
         ],
         [
-          "2",
-          "—",
-          "commit value 20; version 1 → 2"
+          "Other commit publishes 20 / version 2",
+          "live changes",
+          "copy unchanged"
         ],
         [
-          "3",
-          "second = 20",
-          "—"
+          "Next read",
+          "value 20 / version 2",
+          "value 10 / version 1"
         ],
         [
-          "Result",
-          "statement_reads=10,20; repeatable=0",
-          "—"
+          "Actual output",
+          "10@1,20@2",
+          "10@1,10@1"
         ]
       ],
-      "label": "",
+      "label": "Original sequential fixture, not a thread trace",
       "links": [],
-      "note": "The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation.",
-      "description": "Which commit happens between the two reads? Step; Reader session; Other session. 1; first = 10; —; 2; —; commit value 20; version 1 → 2; 3; second = 20; —; Result; statement_reads=10,20; repeatable=0; —. . . The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation."
+      "note": "This is one copied object, not full multi-row database isolation. The separate same-value edit still changes the live version.",
+      "description": "The reader copies 10/version1, reads the live first statement, another session commits 20/version2, and the second statement sees 20/version2. Both saved-copy reads remain 10/version1. The exact output distinguishes both value and version."
     },
     "routes": [
       "isolation/3"

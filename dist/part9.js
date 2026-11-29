@@ -137,7 +137,7 @@ window.PART_NINE = {
     }
   },
   "isolation": {
-    "intro": "Specify what readers may observe before changing locks. Race freedom and transaction isolation are related but different contracts.",
+    "intro": "Test precise isolation guarantees before naming a database isolation level. Use an actual POSIX reader/writer lock for one two-field invariant, then deterministic sequential schedules for stale version rejection and copied snapshots. The examples do not implement a full transactional database.",
     "outcomes": [
       "Protect multi-field invariants with reader/writer locking.",
       "Detect stale writes rather than losing updates.",
@@ -146,11 +146,11 @@ window.PART_NINE = {
     "topics": {
       "1": {
         "intro": "Reader/writer locking permits simultaneous readers while excluding a writer from protected state. Every access must follow the same protocol.",
-        "explanation": "The account transfer updates two fields under an exclusive lock; readers compute their sum under a shared lock. No reader may observe the half-completed transfer. The test verifies an invariant rather than a particular scheduling order. Lock fairness and starvation behavior depend on the implementation and policy, not merely the use of a reader/writer lock.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\ntypedef struct {\n  int a, b;\n  pthread_rwlock_t lock;\n} Account;\nAccount account = {100, 0, PTHREAD_RWLOCK_INITIALIZER};\natomic_bool invalid_read;\nvoid *transfer(void *unused) {\n  (void)unused;\n  for (unsigned i = 0; i < 1000; ++i) {\n    CHECK(pthread_rwlock_wrlock(&account.lock));\n    if (i % 2 == 0) {\n      --account.a;\n      ++account.b;\n    } else {\n      ++account.a;\n      --account.b;\n    }\n    CHECK(pthread_rwlock_unlock(&account.lock));\n  }\n  return NULL;\n}\nvoid *read_total(void *unused) {\n  (void)unused;\n  for (unsigned i = 0; i < 1000; ++i) {\n    CHECK(pthread_rwlock_rdlock(&account.lock));\n    if (account.a + account.b != 100)\n      atomic_store(&invalid_read, true);\n    CHECK(pthread_rwlock_unlock(&account.lock));\n  }\n  return NULL;\n}\nvoid run_accounts(void) {\n  atomic_init(&invalid_read, false);\n  pthread_t writer, readers[2];\n  CHECK(pthread_create(&writer, NULL, transfer, NULL));\n  for (unsigned i = 0; i < 2; ++i)\n    CHECK(pthread_create(&readers[i], NULL, read_total, NULL));\n  CHECK(pthread_join(writer, NULL));\n  for (unsigned i = 0; i < 2; ++i)\n    CHECK(pthread_join(readers[i], NULL));\n}\n\nint main(void) {\n  run_accounts();\n  printf(\"consistent=%d final_total=%d\\n\", !atomic_load(&invalid_read),\n         account.a + account.b);\n  CHECK(pthread_rwlock_destroy(&account.lock));\n  return 0;\n}\n",
-        "expected": "consistent=1 final_total=100",
-        "walkthrough": "After joins there is no concurrent access, so main can read the final total directly. During execution every account access follows the lock discipline.",
-        "pitfall": "Adding a read lock to only some readers leaves the overall shared-state contract broken.",
+        "explanation": "A writer obtains an exclusive lock covering both field updates; two readers obtain shared locks and copy both balances within one acquisition. A shared lock excludes an exclusive holder but can coexist with other shared holders. Each reader writes only its own result object. Every observed pair must be either the initial balances or the complete one-unit transfer, and the total must stay constant. The writer repeats 1000 alternating bounded transfers so the final pair returns to the start. Main reads both results and final account only after all joins. The stated initial values and prescribed edit keep all arithmetic representable.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error=(call); \\\n    if (error) { fprintf(stderr,\"thread error %d\\n\",error); exit(1); } \\\n} while (0)\ntypedef struct {\n    int a,b,start_a,start_b;\n    pthread_rwlock_t lock;\n} Account;\ntypedef struct { Account *account; size_t reads; bool consistent; } Reader;\n\nvoid *transfer(void *arg) {\n    Account *a=arg;\n    for(unsigned i=0;i<1000;++i) {\n        CHECK(pthread_rwlock_wrlock(&a->lock));\n        if(i%2==0){--a->a;++a->b;}else{++a->a;--a->b;}\n        CHECK(pthread_rwlock_unlock(&a->lock));\n    }\n    return NULL;\n}\nvoid *read_total(void *arg) {\n    Reader *r=arg; Account *a=r->account;\n    for(unsigned i=0;i<1000;++i) {\n        CHECK(pthread_rwlock_rdlock(&a->lock));\n        int x=a->a,y=a->b;\n        bool initial=x==a->start_a && y==a->start_b;\n        bool moved=x==a->start_a-1 && y==a->start_b+1;\n        if((!initial && !moved) || x+y!=a->start_a+a->start_b) r->consistent=false;\n        ++r->reads;\n        CHECK(pthread_rwlock_unlock(&a->lock));\n    }\n    return NULL;\n}\nint main(void) {\n    Account account={.a=100,.b=0};\n    account.start_a=account.a; account.start_b=account.b;\n    CHECK(pthread_rwlock_init(&account.lock,NULL));\n    Reader result[2]={{&account,0,true},{&account,0,true}};\n    pthread_t writer,readers[2];\n    CHECK(pthread_create(&writer,NULL,transfer,&account));\n    for(unsigned i=0;i<2;++i) CHECK(pthread_create(&readers[i],NULL,read_total,&result[i]));\n    CHECK(pthread_join(writer,NULL));\n    for(unsigned i=0;i<2;++i) CHECK(pthread_join(readers[i],NULL));\n    printf(\"observations=%zu consistent=%d final_a=%d final_b=%d final_total=%d\\n\",\n        result[0].reads+result[1].reads,result[0].consistent&&result[1].consistent,\n        account.a,account.b,account.a+account.b);\n    CHECK(pthread_rwlock_destroy(&account.lock));\n    return 0;\n}\n",
+        "expected": "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100",
+        "walkthrough": "There are 2000 actual paired observations (1000 per reader). Every pair passes the full allowed-pair and total check. The final values return to 100,0. The model shows a protected critical section, not actual interleaving or measured simultaneous readers.",
+        "pitfall": "A reader/writer lock does not by itself give a multi-statement snapshot, fairness or writer-starvation guarantees. A writer must protect both writes and readers both reads with the same lock. Do not remove synchronization to demonstrate an invalid C race.",
         "question": "What protects a reader from a half-completed transfer?",
         "choices": [
           "Holding the shared lock across both field reads",
@@ -158,7 +158,7 @@ window.PART_NINE = {
         ],
         "answer": 0,
         "why": "The invariant spans both fields and needs one consistent observation interval.",
-        "tryit": "In native/examples/isolation-1/main.c, change Account account’s initial balances from 100, 0 to 90, 10. Repeat the terminal run. Why can consistent= and final_total= remain the same when the individual balances differ?",
+        "tryit": "In Browser Linux select native/examples/isolation-1/main.c. Change .a=100,.b=0 to .a=90,.b=10. Run edited source: observations=2000 consistent=1 final_a=90 final_b=10 final_total=100. Explain why only the two complete bounded pairs are allowed during the run.",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -167,52 +167,58 @@ window.PART_NINE = {
       },
       "2": {
         "intro": "An optimistic update can reject a stale read instead of silently overwriting a newer result. The version comparison and write must share one atomic critical section in concurrent use.",
-        "explanation": "Two logical sessions read version one. The first commits a new value and advances the version; the second is rejected when its observed version no longer matches. This deterministic sequential schedule models the conflict rule. A threaded implementation must guard compare_commit with a mutex or an appropriate atomic state protocol, including version-wrap handling.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  int value;\n  unsigned version;\n} Versioned;\nbool compare_commit(Versioned *db, unsigned observed, int value) {\n  if (db->version != observed)\n    return false;\n  db->value = value;\n  ++db->version;\n  return true;\n}\n\nint main(void) {\n  Versioned db = {10, 1};\n  unsigned first = db.version, second = db.version;\n  bool a = compare_commit(&db, first, 11), b = compare_commit(&db, second, 12);\n  printf(\"first=%d stale_rejected=%d value=%d version=%u\\n\", a, !b, db.value,\n         db.version);\n  return 0;\n}\n",
-        "expected": "first=1 stale_rejected=1 value=11 version=2",
-        "walkthrough": "The stale second write does not erase the first committed update. A client may retry after rereading under an explicit application policy.",
-        "pitfall": "A plain version check followed by an unlocked store is still vulnerable to a check-then-act race.",
-        "question": "Which steps need one concurrent atomic boundary?",
+        "explanation": "Two logical sessions observe version 1 before either writes. The first compare_commit succeeds and changes value to 11 and version to 2. The second still observes 1, so it rejects before writing; verify both fields against the saved post-first-commit state. A matching version at UINT_MAX also rejects before writing, rather than reusing an older unsigned version after wrap. This is a deterministic sequential model. A threaded implementation would have to serialize the comparison and both writes together under a mutex or equivalent state protocol, and define how to retire or replace saturated versions.",
+        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stdio.h>\n\ntypedef struct { int value; unsigned version; } Versioned;\n\nbool compare_commit(Versioned *db, unsigned observed, int value) {\n    if(db->version!=observed || db->version==UINT_MAX) return false;\n    db->value=value; ++db->version;\n    return true;\n}\n\nint main(void) {\n    Versioned db={10,1};\n    unsigned first=db.version, second=db.version;\n    bool a=compare_commit(&db,first,11);\n    Versioned before=db;\n    bool refresh=false;\n    if(refresh) second=db.version;\n    bool b=compare_commit(&db,second,12);\n    bool preserved=db.value==before.value && db.version==before.version;\n    printf(\"first=%d second_accepted=%d second_preserved=%d value=%d version=%u\\n\",\n           a,b,preserved,db.value,db.version);\n    Versioned last={7,UINT_MAX};\n    bool saturated=!compare_commit(&last,UINT_MAX,9);\n    printf(\"saturation_rejected=%d preserved=%d\\n\",\n           saturated,last.value==7&&last.version==UINT_MAX);\n    return 0;\n}\n",
+        "expected": "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1",
+        "walkthrough": "The stale value is identified by version mismatch, not just by the numeric value. The first write succeeds, the stale second preserves both fields, the independent maximum-version case rejects without increment or mutation.",
+        "pitfall": "A version comparison followed by an unlocked write does not implement an atomic conditional update. Version wrap can make a formerly stale observation appear current; the example rejects saturation rather than silently reusing a version.",
+        "question": "When may the second operation commit?",
         "choices": [
-          "Only reading the version number",
-          "Version validation and publication of the new value/version"
+          "When its observed version matches the current nonsaturated version",
+          "Whenever the new value is numerically larger"
         ],
-        "answer": 1,
-        "why": "Another writer must not slip between validation and publication.",
-        "tryit": "In main.c, assign second = db.version; before the second compare_commit, after the first call has returned. Split the declarations of a and b if needed. Run code and compare stale_rejected=, value=, and version=. Which version makes the second commit valid?",
+        "answer": 0,
+        "why": "The comparison and version advance enforce this bounded stale-observation rule. The proposed value itself is not an ownership or timestamp test.",
+        "tryit": "Change bool refresh=false to true. Run code: first=1 second_accepted=1 second_preserved=0 value=12 version=3; saturation_rejected=1 preserved=1. The second call now reads the current version after the first commits. Restore false to observe stale rejection.",
         "input": "",
         "runtime": "native",
         "browser": {}
       },
       "3": {
         "intro": "An isolation contract states which anomalies are allowed across a transaction’s sequence of operations. Protecting each statement does not automatically provide repeatable reads.",
-        "explanation": "The fixture models a reader observing a committed value, another session committing a change, and the first reader observing the newer value on its next statement. That is compatible with a per-statement committed-read policy but not a repeatable snapshot. A complete implementation must specify multi-row reads, phantoms, write conflicts, and transaction boundaries rather than borrowing a label without its tests.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n  int value;\n  unsigned version;\n} Versioned;\nbool compare_commit(Versioned *db, unsigned observed, int value) {\n  if (db->version != observed)\n    return false;\n  db->value = value;\n  ++db->version;\n  return true;\n}\n\nint main(void) {\n  Versioned db = {10, 1};\n  int first = db.value;\n  compare_commit(&db, 1, 20);\n  int second = db.value;\n  printf(\"statement_reads=%d,%d repeatable=%d\\n\", first, second,\n         first == second);\n  return 0;\n}\n",
-        "expected": "statement_reads=10,20 repeatable=0",
-        "walkthrough": "Both reads observe committed state, but they do not belong to one frozen snapshot. The example makes the nonrepeatable read explicit without using a C data race.",
-        "pitfall": "Race-free field access is necessary but does not define all database isolation semantics.",
-        "question": "Does per-statement locking guarantee repeatable reads for a longer transaction?",
+        "explanation": "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance.",
+        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stdio.h>\n\ntypedef struct { int value; unsigned version; } Versioned;\n\nbool compare_commit(Versioned *db, unsigned observed, int value) {\n    if(db->version!=observed || db->version==UINT_MAX) return false;\n    db->value=value; ++db->version;\n    return true;\n}\n\nint main(void) {\n    Versioned db={10,1};\n    Versioned saved=db;\n    Versioned first=db;\n    if(!compare_commit(&db,db.version,20)) return 1;\n    Versioned second=db;\n    printf(\"statement_reads=%d@%u,%d@%u same_value=%d same_version=%d\\n\",\n           first.value,first.version,second.value,second.version,\n           first.value==second.value,first.version==second.version);\n    printf(\"snapshot_reads=%d@%u,%d@%u\\n\",\n           saved.value,saved.version,saved.value,saved.version);\n    return 0;\n}\n",
+        "expected": "statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1",
+        "walkthrough": "The actual statement version changes from 1 to 2, while the saved value and version remain unchanged. In the edited same-value case, equal values do not prove a repeated snapshot because the versions still differ.",
+        "pitfall": "A private copy of one row is not a database snapshot of all rows, predicates or ranges. A full isolation contract must define multi-row membership, phantoms and write conflicts; test those schedules before assigning a standard isolation name.",
+        "question": "If both statement reads show value 10, what still might have changed?",
         "choices": [
-          "No",
-          "Yes"
+          "The committed version; equal values do not prove repeatable snapshot",
+          "Nothing; equal values prove all isolation properties"
         ],
         "answer": 0,
-        "why": "Another transaction may commit between statements after each lock is released.",
-        "tryit": "In main.c, change compare_commit(&db, 1, 20) to compare_commit(&db, 1, 10). Run code and compare statement_reads= and repeatable=. What does equal output in this one schedule tell you about the fixture? What remains to demonstrate about repeated reads?",
+        "why": "The independently advancing version reveals a new commit even if the numeric value is unchanged.",
+        "tryit": "Change the value argument in compare_commit(&db,db.version,20) to 10. Run code: statement_reads=10@1,10@2 same_value=1 same_version=0; snapshot_reads=10@1,10@1. Explain what each policy read and why equal values do not establish snapshot isolation.",
         "input": "",
         "runtime": "native",
         "browser": {}
       }
     },
     "practicePlan": {
-      "goal": "Specify the behavior of concurrent reads before changing the locking strategy.",
+      "goal": "Specify exact read/commit observations before naming an isolation level.",
       "tasks": [
-        "Write fixed schedules for a nonrepeatable read, a stale write, and a two-account transfer before choosing an isolation label."
+        "Run the native two-account reader/writer example with initial 90,10. Check paired observations, exact final balances and the invariant.",
+        "Run the stale-version model, then refresh the second version; compare both fields and the saturation rejection.",
+        "Run the statement versus saved-copy schedule with changed value and same value; compare versions separately.",
+        "Choose Open Browser Linux and run make check-examples PART=9. Write additional fixed multi-row read, membership and write-conflict schedules for your database before selecting an isolation contract."
       ],
       "checks": [
-        "Check which committed versions each read may observe and whether the account total stays constant; name only the isolation guarantees your tests specify."
+        "Reads and writers use the intended lock scopes; exact final values and each observed pair fit the contract.",
+        "Reject stale or saturated versions with no logical mutation. Repeated equal values alone do not establish snapshot isolation.",
+        "Name only the one-row, bounded and actual synchronization guarantees tested; no claim of universal transaction isolation, fairness or durability."
       ],
-      "example": "isolation-3"
+      "example": "isolation-3",
+      "command": "make check-examples PART=9"
     }
   },
   "snapshots": {
