@@ -9386,11 +9386,71 @@
     {
       "route": "/architecture/build",
       "source": "dist/architecture.js",
-      "field": "root/section[4]/div[7]/section[0]/pre[1]/code[0]/#text[0]",
+      "field": "root/section[4]/div[7]/section[0]/p[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "native/architecture/build-main.c\n#include <stdio.h>\n#include \"build.h\"\n\n#ifndef BASE\n#define BASE 4\n#endif\n\nint main(void)\n{\n    printf(\"%d\\n\", BASE + row_count());\n    return 0;\n}\n\nnative/architecture/build-rows.c\n#include \"build.h\"\n\nint row_count(void)\n{\n    return 3;\n}\n\nnative/architecture/build.h\n#ifndef FOUNDRY_BUILD_H\n#define FOUNDRY_BUILD_H\n\nint row_count(void);\n\n#endif",
+      "replacement": "These are separate files; do not combine them into one C source.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/build",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/div[7]/section[0]/h4[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "native/architecture/build-main.c",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/build",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/div[7]/section[0]/pre[3]/code[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "#include <stdio.h>\n#include \"build.h\"\n\n#ifndef BASE\n#define BASE 4\n#endif\n\nint main(void)\n{\n    printf(\"%d\\n\", BASE + row_count());\n    return 0;\n}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/build",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/div[7]/section[0]/h4[4]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "native/architecture/build-rows.c",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/build",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/div[7]/section[0]/pre[5]/code[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "#include \"build.h\"\n\nint row_count(void)\n{\n    return 3;\n}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/build",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/div[7]/section[0]/h4[6]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "native/architecture/build.h",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/build",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/div[7]/section[0]/pre[7]/code[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "#ifndef FOUNDRY_BUILD_H\n#define FOUNDRY_BUILD_H\n\nint row_count(void);\n\n#endif",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -10596,11 +10656,71 @@
     {
       "route": "/chapter/larger-programs/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[8]/section[0]/pre[1]/code[0]/#text[0]",
+      "field": "root/div[8]/section[0]/p[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "native/architecture/build-main.c\n#include <stdio.h>\n#include \"build.h\"\n\n#ifndef BASE\n#define BASE 4\n#endif\n\nint main(void)\n{\n    printf(\"%d\\n\", BASE + row_count());\n    return 0;\n}\n\nnative/architecture/build-rows.c\n#include \"build.h\"\n\nint row_count(void)\n{\n    return 3;\n}\n\nnative/architecture/build.h\n#ifndef FOUNDRY_BUILD_H\n#define FOUNDRY_BUILD_H\n\nint row_count(void);\n\n#endif",
+      "replacement": "These are separate files; do not combine them into one C source.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/larger-programs/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/div[8]/section[0]/h4[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "native/architecture/build-main.c",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/larger-programs/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/div[8]/section[0]/pre[3]/code[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "#include <stdio.h>\n#include \"build.h\"\n\n#ifndef BASE\n#define BASE 4\n#endif\n\nint main(void)\n{\n    printf(\"%d\\n\", BASE + row_count());\n    return 0;\n}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/larger-programs/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/div[8]/section[0]/h4[4]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "native/architecture/build-rows.c",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/larger-programs/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/div[8]/section[0]/pre[5]/code[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "#include \"build.h\"\n\nint row_count(void)\n{\n    return 3;\n}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/larger-programs/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/div[8]/section[0]/h4[6]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "native/architecture/build.h",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/larger-programs/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/div[8]/section[0]/pre[7]/code[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "#ifndef FOUNDRY_BUILD_H\n#define FOUNDRY_BUILD_H\n\nint row_count(void);\n\n#endif",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {

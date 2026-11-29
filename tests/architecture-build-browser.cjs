@@ -32,7 +32,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
     await expect(next).toHaveAttribute('aria-disabled',String(i===expected.length-1));
     if(i<expected.length-1)await next.click();
    }
-   await next.click();await expect(model).toHaveAttribute('data-step',String(expected.length-1));
+   await next.evaluate(el=>el.click());await expect(model).toHaveAttribute('data-step',String(expected.length-1));
    if(missing){await expect(model.locator('[data-machine-why]')).toContainText('creates no executable');await expect(model.locator('[aria-current="step"]')).toHaveText('Link the objects');}
   }
   await model.getByText('Actual C compiler, object and link evidence',{exact:true}).click();
