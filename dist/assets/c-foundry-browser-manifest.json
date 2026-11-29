@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1228505,
-  "sha256": "b1c7457a1e940b4b5f7d4058823a999a288d8c11928912831e8fa3d33447b4a6",
+  "bytes": 1235462,
+  "sha256": "22776d664ad55d2536320b7afeb3b12db90eb380c61d87dfcb8fdb1207c82067",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86737,
-      "sha256": "78f55d62dba2d0e7909eb717238b2b08fec0f1a6699dd26edf8c2d75a50c6a62"
+      "bytes": 86723,
+      "sha256": "53635e4452eadba3a9a9d74669ac70273c5b3a4fb279e1b5c78754657c202b15"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -826,8 +826,8 @@
     },
     {
       "path": "native/chapters/maintenance/README.md",
-      "bytes": 17865,
-      "sha256": "c10b2156bc229840c9ca71abd16d8e0a27301b4bcdfeb6a8e4c621f1bb044000"
+      "bytes": 28317,
+      "sha256": "c51356a4993fe1de094d9ed22facbfc71cb76a8437a5b5dd51fccdd7b3ae2671"
     },
     {
       "path": "native/chapters/multi-client/README.md",
@@ -2226,33 +2226,53 @@
     },
     {
       "path": "native/examples/maintenance-1/README.md",
-      "bytes": 6098,
-      "sha256": "b5b06c829af0ec7e96db22c056b0d096f27923c0627e60105231030ff5a160ce"
+      "bytes": 6480,
+      "sha256": "f76cfc116b78a96d5ae143130756a1701e8592130a0869fe244ecb767e83e61a"
     },
     {
       "path": "native/examples/maintenance-1/main.c",
-      "bytes": 2754,
-      "sha256": "3cece577bf73c47d5f52880bfb2d153c8437a072cd8dc39ed1a89ba613c7a639"
+      "bytes": 2184,
+      "sha256": "3804ddc3d30033151f6acb1f3ffefccdeac100849f65aec05bcccc305240affe"
     },
     {
       "path": "native/examples/maintenance-2/README.md",
-      "bytes": 5596,
-      "sha256": "3050176a5118c9aa76bc37b8c78af2a3473ff288874207777d6d2bb264bb262b"
+      "bytes": 7637,
+      "sha256": "db7f12634d1194f7fc0cc2c6002bcba18790f16e32cbbbc5cd382df3058eeef4"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
-      "bytes": 1478,
-      "sha256": "d0ff5d9b36f50ec61473bbf10d9abbb6b41d902a702ac4c75fcaaaec2226856a"
+      "bytes": 2423,
+      "sha256": "23989b8865e02206383a6179298b67afb8c1cdfb08a6e2d712e04666a29ef997"
     },
     {
       "path": "native/examples/maintenance-3/README.md",
-      "bytes": 5399,
-      "sha256": "32d0119ec80aec5a25f57c1eaf0302b5ed6279efe43df0a011795cb87af6a308"
+      "bytes": 12278,
+      "sha256": "5a950d80c6a9e0a6e6df1adcade5fc0042b6c9c4a4fa3efad6e926d990e36511"
     },
     {
       "path": "native/examples/maintenance-3/main.c",
-      "bytes": 2553,
-      "sha256": "e2d18e130dd1d33e75da27d533b4a57a971c9b38973add7b2b4d6eb28e4ba8cd"
+      "bytes": 2835,
+      "sha256": "9faeb45d8f4d67e55450db475ab177556c5856ad5550117ddb22e85187e5aa8a"
+    },
+    {
+      "path": "native/examples/maintenance-3/page.c",
+      "bytes": 1854,
+      "sha256": "2bb48c2ea099cba504af1aefb1b47b3d80cb35f546e68751ccc6f6e2e154db48"
+    },
+    {
+      "path": "native/examples/maintenance-3/page.h",
+      "bytes": 726,
+      "sha256": "1135909e273019f86667ef0e46496a7cadae640c67a5b21124836c9e8c62b074"
+    },
+    {
+      "path": "native/examples/maintenance-3/pool.c",
+      "bytes": 1182,
+      "sha256": "3363d737e7739ad7fce3ca5bd002e42a0158970b3cb1abcdd1214c1e3bd18655"
+    },
+    {
+      "path": "native/examples/maintenance-3/pool.h",
+      "bytes": 635,
+      "sha256": "847af41fdc8b8ffc6af57dc5d604da6ddfa2cae140ac07a542d13de19a819e29"
     },
     {
       "path": "native/examples/multi-client-1/README.md",
@@ -3491,8 +3511,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 50515,
-      "sha256": "163ba64959932ffabb1def5874f34a0c85f9fbe30d6e8ac9bad165e23b3cef41"
+      "bytes": 51115,
+      "sha256": "642fc6c215904c6c1682264a3a84c7c4250661a56f464e90a6556e5aa2198d27"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4338,6 +4358,11 @@
       "path": "tools/check_admission.py",
       "bytes": 2085,
       "sha256": "d0b6ca4000a08376a97b2eeb987debd0e2217f34ba117ec6075c5f43e42c62c8"
+    },
+    {
+      "path": "tools/check_checkpoint_fixture.py",
+      "bytes": 899,
+      "sha256": "cff3f2fc26962b0850b1126391b762866473d00456a8ae21a54165e17772e179"
     },
     {
       "path": "tools/check_cli.py",

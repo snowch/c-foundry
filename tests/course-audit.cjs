@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41'], ['maintenance', '42']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -343,6 +343,14 @@ function collect(chapterId, revision, overrides = {}) {
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
           }
+        }
+        if (chapterId === 'maintenance') {
+          const tool='tools/check_checkpoint_fixture.py';
+          const exists=revision
+            ? !!execFileSync('git',['ls-tree','--name-only',revision,'--',tool],{encoding:'utf8'}).trim()
+            : Object.hasOwn(overrides,tool)||fs.existsSync(tool);
+          if(exists)for(const [index,line] of sourceText(tool).split('\n').entries())
+            if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
         }
         if (chapterId === 'multi-client') {
           const tool = 'tools/check_admission.py';
@@ -753,5 +761,10 @@ if (mode === '--diff') {
   const changedAdmission=mutate(fs.readFileSync(admissionTool,'utf8'),'available-space timed waits','unreviewed wait result');
   assert.throws(() => reconcile(collect('multi-client',undefined,{[admissionTool]:changedAdmission}),
     'multi-client',admissionAudit),/tools\/check_admission\.py line/);
+  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-42.json','utf8'));
+  const checkpointTool='tools/check_checkpoint_fixture.py';
+  const changedCheckpoint=mutate(fs.readFileSync(checkpointTool,'utf8'),'PASS independent checkpoint bytes','unreviewed checkpoint diagnostic');
+  assert.throws(()=>reconcile(collect('maintenance',undefined,{[checkpointTool]:changedCheckpoint}),
+    'maintenance',checkpointAudit),/tools\/check_checkpoint_fixture\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

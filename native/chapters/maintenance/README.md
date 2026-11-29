@@ -2,7 +2,7 @@
 
 Part 9: Advanced TinyDB. Teaching baseline: C17.
 
-Make recovery work with snapshots, log positions, and reusable storage without freeing data that remains referenced.
+Maintain ordered recovery and safe storage reuse. Replay a typed log suffix from a known committed checkpoint, verify an actual isolated POSIX checkpoint publication before retiring the old log, and separate page integrity from generation-tagged reachability and reader/log pins. These bounded fixtures are not a complete crash-recovery or concurrent allocator implementation.
 
 ## Outcomes
 
@@ -14,148 +14,99 @@ Make recovery work with snapshots, log positions, and reusable storage without f
 
 A log sequence number (LSN) identifies a position in a stable ordered log. Recovery must know which committed position a checkpoint already includes.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This typed, single-owner model runs in the inline C17 toolchain. Use Browser Linux for the separate actual POSIX checkpoint fixture. The model is not a disk or power-failure test.
 
-The typed-record model skips records at or before the checkpoint’s applied LSN, requires a contiguous suffix, and updates the checkpoint only on a matching COMMIT. It retains the one-value single-writer transaction restriction. An on-disk log needs explicit record encoding, checksums, and torn-record framing; this struct is not a file format.
-
-### Recovery keeps committed work and ignores an incomplete tail
-
-Illustrative log: commit value 42, then leave value 99 uncommitted.
-
-Read a log containing BEGIN, SET score to 42, COMMIT, then a second BEGIN and SET score to 99 with no complete matching COMMIT. Recovery applies the first transaction. It ignores the incomplete second transaction, so the recovered score is 42. A short or invalid tail must be handled according to the log format.
-
-These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms.
+The trusted checkpoint publishes value10 at committed log position3. This model uses typed in-memory records and a caller-supplied valid checkpoint, not encoded bytes. Skip only the retained leading prefix at or below that initial applied LSN. Once suffix replay begins, every record must have the next LSN and matching transaction rules. BEGIN creates one pending value; SET changes pending; only matching COMMIT publishes value and applied LSN together. An open tail or invalid suffix keeps the last complete commit; distinguish status and accepted suffix count. A duplicate after publication is invalid rather than silently skipped as an old prefix. UINT64_MAX prevents increment wrap.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include <inttypes.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-enum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };
-void log_record(unsigned char *out, unsigned kind, unsigned tx,
-                uint32_t value) {
-  memset(out, 0, LOG_BYTES);
-  out[0] = (unsigned char)kind;
-  out[1] = (unsigned char)tx;
-  put32(out + 4, value);
-}
-uint32_t recover(const unsigned char *log, size_t length, uint32_t base) {
-  unsigned active = 0;
-  uint32_t pending = base;
-  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;
-       at += LOG_BYTES) {
-    const unsigned char *r = log + at;
-    if (!r[1] || r[2] || r[3])
-      break;
-    if (r[0] == BEGIN_REC) {
-      if (active)
-        break;
-      active = r[1];
-      pending = base;
-    } else if (r[0] == SET_REC) {
-      if (active != r[1])
-        break;
-      pending = get32(r + 4);
-    } else if (r[0] == COMMIT_REC) {
-      if (active != r[1])
-        break;
-      base = pending;
-      active = 0;
-    } else
-      break;
-  }
-  return base;
-}
-typedef struct {
-  uint64_t lsn;
-  unsigned kind, tx;
-  uint32_t value;
-} LogRecord;
-typedef struct {
-  uint64_t applied;
-  uint32_t value;
-} Checkpoint;
-Checkpoint replay(const LogRecord *log, size_t n, Checkpoint base) {
-  unsigned active = 0;
-  uint64_t seen = base.applied;
-  uint32_t pending = base.value;
-  for (size_t i = 0; i < n; ++i) {
-    LogRecord r = log[i];
-    if (r.lsn <= base.applied)
-      continue;
-    if (seen == UINT64_MAX || r.lsn != seen + 1 || !r.tx)
-      break;
-    seen = r.lsn;
-    if (r.kind == BEGIN_REC) {
-      if (active)
-        break;
-      active = r.tx;
-      pending = base.value;
-    } else if (r.kind == SET_REC) {
-      if (active != r.tx)
-        break;
-      pending = r.value;
-    } else if (r.kind == COMMIT_REC) {
-      if (active != r.tx)
-        break;
-      base = (Checkpoint){r.lsn, pending};
-      active = 0;
-    } else
-      break;
-  }
-  return base;
-}
+enum { BEGIN_REC=1, SET_REC, COMMIT_REC };
+typedef struct { uint64_t lsn; unsigned kind,tx; uint32_t value; } LogRecord;
+typedef struct { uint64_t applied; uint32_t value; } Checkpoint;
+typedef enum { COMPLETE, OPEN_TX, INVALID_SUFFIX } ReplayStatus;
+typedef struct { Checkpoint state; ReplayStatus status; size_t skipped,processed; } Replay;
 
+Replay replay(const LogRecord *log,size_t n,Checkpoint base) {
+    Replay result={.state=base,.status=COMPLETE};
+    unsigned active=0; uint64_t seen=base.applied; uint32_t pending=base.value;
+    bool suffix=false;
+    for(size_t i=0;i<n;++i) {
+        LogRecord r=log[i];
+        if(!suffix && r.lsn<=base.applied) { ++result.skipped; continue; }
+        suffix=true;
+        if(seen==UINT64_MAX || r.lsn!=seen+1 || !r.tx) {
+            result.status=INVALID_SUFFIX; return result;
+        }
+        if(r.kind==BEGIN_REC && !active) { active=r.tx; pending=result.state.value; }
+        else if(r.kind==SET_REC && active==r.tx) pending=r.value;
+        else if(r.kind==COMMIT_REC && active==r.tx) {
+            result.state=(Checkpoint){r.lsn,pending}; active=0;
+        } else { result.status=INVALID_SUFFIX; return result; }
+        seen=r.lsn; ++result.processed;
+    }
+    if(active) result.status=OPEN_TX;
+    return result;
+}
+static void show(const char *label,Replay r) {
+    const char *status=r.status==COMPLETE?"complete":r.status==OPEN_TX?"open":"invalid";
+    printf("%s value=%" PRIu32 " applied=%" PRIu64 " status=%s skipped=%zu processed=%zu\n",
+          label,r.state.value,r.state.applied,status,r.skipped,r.processed);
+}
 int main(void) {
-  LogRecord log[] = {{1, BEGIN_REC, 1, 0},  {2, SET_REC, 1, 10},
-                     {3, COMMIT_REC, 1, 0}, {4, BEGIN_REC, 2, 0},
-                     {5, SET_REC, 2, 20},   {6, COMMIT_REC, 2, 0}};
-  Checkpoint result = replay(log, 6, (Checkpoint){3, 10});
-  printf("value=%u applied=%llu\n", (unsigned)result.value,
-         (unsigned long long)result.applied);
-  return 0;
+    LogRecord log[]={{1,BEGIN_REC,1,0},{2,SET_REC,1,10},{3,COMMIT_REC,1,0},
+                     {4,BEGIN_REC,2,0},{5,SET_REC,2,20},{6,COMMIT_REC,2,0},{6,COMMIT_REC,2,0}};
+    Checkpoint base={3,10};
+    Replay complete=replay(log,6,base);
+    show("complete",complete);
+    show("repeat",replay(log,6,complete.state));
+    show("open",replay(log,5,base));
+    log[5].lsn=7; show("gap",replay(log,6,base)); log[5].lsn=6;
+    show("duplicate",replay(log,7,base));
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-value=20 applied=6
+complete value=20 applied=6 status=complete skipped=3 processed=3
+repeat value=20 applied=6 status=complete skipped=6 processed=0
+open value=10 applied=3 status=open skipped=3 processed=2
+gap value=10 applied=3 status=invalid skipped=3 processed=2
+duplicate value=20 applied=6 status=invalid skipped=3 processed=3
 ```
 
-The first committed transaction is already represented by the checkpoint. Only the second changes the recovered state.
+Complete suffix 4–6 publishes20@6; replaying the same retained log from that checkpoint skips all six. Stopping before COMMIT leaves 10@3/open. A gap at 7 leaves 10@3/invalid. A duplicate after the complete commit returns 20@6/invalid. Status and processed count distinguish the actual paths.
 
-**Watch for:** A log offset that changes meaning after truncation is not a stable global LSN without an epoch or base-offset convention.
+### Only matching commit advances the checkpoint
 
-**Check:** Which records are skipped during replay?
+What happens to the last committed value after each suffix outcome?
 
-1. Those already covered by the applied checkpoint LSN
-2. Every record before the most recent SET regardless of commit
+The actual complete and repeat cases retain20@6. Open and gap leave10@3. A duplicate after successful commit is invalid but retains20@6.
+
+The records are not an on-disk encoding. Prefix already included by the trusted checkpoint may be skipped, but a started suffix must be contiguous.
+
+**Watch for:** This is a typed single-value sequential replay model. An actual disk format needs framing, explicit byte encoding, integrity and durable publication rules. Do not derive applied LSN from a tentative SET or silently skip a gap.
+
+**Check:** What changes the applied checkpoint position in this model?
+
+1. A complete matching COMMIT
+2. Every record, even an uncommitted SET
 
 <details><summary>Answer</summary>
 
-Those already covered by the applied checkpoint LSN. A committed applied boundary identifies what the snapshot already contains.
+A complete matching COMMIT. Only completed committed state is published; the processed suffix count separately describes accepted tentative records.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/maintenance/1). In main.c, change the SET_REC value for transaction 2 from 20 to 25, retaining the sequence numbers. Run code and compare value= and applied=. Which record publishes the new value, and what advances the applied checkpoint?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/maintenance/1). In main.c change {5,SET_REC,2,20} to {5,SET_REC,2,25}. Run code. Complete, repeat and duplicate retain value25@6 with their original statuses; open and gap retain value10@3. Explain why changing a SET does not publish an incomplete transaction.
 
 ### References and help
 
@@ -181,87 +132,92 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A checkpoint permits old log removal only after the snapshot is safely published. Reversing that order can erase the only recoverable copy.
 
-This Linux/POSIX teaching fixture pauses writers, writes and syncs a temporary snapshot, renames it to the checkpoint path, syncs the directory, then truncates and syncs the older log. The fixed 16-byte snapshot encodes a small LSN and value with zero high bytes. A concurrent engine additionally needs a consistent snapshot boundary, complete page coverage, checksums, and a carefully defined log retention horizon.
+The Linux/POSIX fixture has one owner in a fresh scratch directory, no actual concurrent writers to pause. It requires absent destination files; exclusive creation avoids overwriting an existing WAL/temp, and the checkpoint-existence check assumes no competing paths. Encode SNP1 magic, eight little-endian LSN bytes and four value bytes. Write/flush/sync the old log, write/flush/sync/close the temporary snapshot, rename it, then sync and close the containing directory. Only after those operations succeed may this fixture truncate and sync its old log. Check actual byte count with fstat and reopen the exact checkpoint bytes, check EOF, decode the real value and LSN for output. The optional retain_log edit keeps the old log after publication as a controlled protocol boundary, not a crash or power-loss test.
 
 ### Checkpoint before retiring recovery information
 
 Log retirement depends on persisted state and the readers that still need it.
 
-A checkpoint determines which logged changes are eligible, writes the required database state and recovery metadata, and establishes the host-specific persistence boundary. Only log or version data no longer needed for recovery or active readers can then be retired. A successful in-memory copy or stream flush alone does not establish this protocol.
+The actual isolated POSIX fixture writes, flushes and syncs old WAL; writes, flushes, syncs and closes checkpoint.tmp; renames it to checkpoint.db and syncs the directory; then truncates and syncs wal.log. It reads actual snapshot bytes and WAL size. A separate retain-log edit stops retirement after publication; no power-failure guarantee.
 
-A high-level dependency model, not a complete filesystem durability algorithm.
+One isolated owner, no competing path writers. Calls and actual file readback are verified; no power-loss crash test or complete filesystem protocol is claimed.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
+#include <errno.h>
 #include <fcntl.h>
-#include <limits.h>
+#include <inttypes.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
+static void put_le(unsigned char *out,uint64_t value,size_t width) {
+    for(size_t i=0;i<width;++i) out[i]=(unsigned char)(value>>(8*i));
+}
+static uint64_t get_le(const unsigned char *in,size_t width) {
+    uint64_t value=0;
+    for(size_t i=0;i<width;++i) value|=(uint64_t)in[i]<<(8*i);
+    return value;
+}
 int main(void) {
-  unsigned char snapshot[16] = {0x53, 0x4e, 0x50, 0x31};
-  snapshot[4] = 3;
-  snapshot[12] = 10;
-  FILE *log = fopen("wal.log", "w+b");
-  if (!log)
-    return 1;
-  if (fwrite("old-log", 1, 7, log) != 7 || fflush(log) || fsync(fileno(log))) {
-    fclose(log);
-    return 1;
-  }
-  FILE *temp = fopen("checkpoint.tmp", "wb");
-  if (!temp) {
-    fclose(log);
-    return 1;
-  }
-  bool ok = fwrite(snapshot, 1, sizeof snapshot, temp) == sizeof snapshot &&
-            fflush(temp) == 0 && fsync(fileno(temp)) == 0;
-  int closed = fclose(temp);
-  if (!ok || closed || rename("checkpoint.tmp", "checkpoint.db")) {
-    fclose(log);
-    return 1;
-  }
-  int dir = open(".", O_RDONLY);
-  if (dir < 0) {
-    fclose(log);
-    return 1;
-  }
-  int synced = fsync(dir), dir_closed = close(dir);
-  if (synced || dir_closed || ftruncate(fileno(log), 0) || fsync(fileno(log))) {
-    fclose(log);
-    return 1;
-  }
-  if (fclose(log))
-    return 1;
-  FILE *read = fopen("checkpoint.db", "rb");
-  if (!read)
-    return 1;
-  unsigned char bytes[16];
-  ok = fread(bytes, 1, sizeof bytes, read) == sizeof bytes &&
-       memcmp(bytes, snapshot, sizeof bytes) == 0;
-  if (fclose(read) || !ok)
-    return 1;
-  puts("checkpoint=10 applied_lsn=3 wal_truncated=1");
-  return 0;
+    uint64_t lsn=3; uint32_t value=10;
+    bool retain_log=false;
+    unsigned char snapshot[16]={0x53,0x4e,0x50,0x31};
+    put_le(snapshot+4,lsn,8); put_le(snapshot+12,value,4);
+    /* Only run in a fresh isolated fixture directory; no competing writers. */
+    FILE *existing=fopen("checkpoint.db","rb");
+    if(existing){fclose(existing);return 1;}
+    if(errno!=ENOENT) return 1;
+    FILE *log=fopen("wal.log","w+bx");
+    if(!log) return 1;
+    if(fwrite("old-log",1,7,log)!=7 || fflush(log) || fsync(fileno(log))) {
+        fclose(log);return 1;
+    }
+    FILE *temp=fopen("checkpoint.tmp","wbx");
+    if(!temp){fclose(log);return 1;}
+    bool ok=fwrite(snapshot,1,sizeof snapshot,temp)==sizeof snapshot &&
+            fflush(temp)==0 && fsync(fileno(temp))==0;
+    int closed=fclose(temp);
+    if(!ok || closed || rename("checkpoint.tmp","checkpoint.db")) {
+        fclose(log);return 1;
+    }
+    int dir=open(".",O_RDONLY);
+    if(dir<0){fclose(log);return 1;}
+    int synced=fsync(dir),dir_closed=close(dir);
+    if(synced || dir_closed){fclose(log);return 1;}
+    /* Controlled retained-log variant stops retirement after publication. */
+    if(!retain_log && (ftruncate(fileno(log),0)||fsync(fileno(log)))) {
+        fclose(log);return 1;
+    }
+    struct stat statbuf;
+    ok=fstat(fileno(log),&statbuf)==0 && statbuf.st_size==(retain_log?7:0);
+    if(fclose(log)!=0 || !ok) return 1;
+    FILE *read=fopen("checkpoint.db","rb");
+    if(!read) return 1;
+    unsigned char bytes[16];
+    ok=fread(bytes,1,sizeof bytes,read)==sizeof bytes &&
+       memcmp(bytes,snapshot,sizeof bytes)==0 && fgetc(read)==EOF && !ferror(read);
+    if(fclose(read)!=0 || !ok) return 1;
+    printf("checkpoint=%" PRIu64 " applied_lsn=%" PRIu64 " wal_bytes=%jd wal_truncated=%d\n",
+           get_le(bytes+12,4),get_le(bytes+4,8),(intmax_t)statbuf.st_size,statbuf.st_size==0);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-checkpoint=10 applied_lsn=3 wal_truncated=1
+checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1
 ```
 
-The pass line follows checked file and directory synchronization and a byte-for-byte reload of the published snapshot. It exercises a local filesystem, not all possible power-loss or remote-filesystem behavior.
+The result prints decoded checkpoint10/LSN3 and actual WAL size zero. The original named files are retained by the runner when KEEP_FILES=1. A separate retained-log run leaves the same checkpoint but seven old-log bytes. No fixture simulates a power failure or proves a filesystem's durability under every crash.
 
-**Watch for:** Atomic rename alone does not establish every required durability guarantee, and truncating the log first is unsafe.
+**Watch for:** The isolated path check is not a general replacement/locking protocol. Never retire the only old log before a valid checkpoint is safely published under the real storage contract.
 
 **Check:** When may the old log be truncated?
 
@@ -274,7 +230,7 @@ After the covering checkpoint is durably published. Recovery needs at least one 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/maintenance-2/main.c, change snapshot[12] from 10 to 17 and update the checkpoint= value printed in puts. Repeat the terminal command, which retains checkpoint.db and wal.log. Compare checkpoint=, applied_lsn=, and wal_truncated=, then use wc -c on those files in the displayed directory. Which file still carries the checkpoint?
+**Try:** Edit the example in Browser Linux.  In Browser Linux use make example EXAMPLE=maintenance-2 KEEP_FILES=1. Then run python3 tools/check_checkpoint_fixture.py .build/files/maintenance-2; expect PASS independent checkpoint bytes and WAL length. For an edited variant set value=17; Run edited source in Linux, expect checkpoint=17 applied_lsn=3 wal_bytes=0 wal_truncated=1. Separately set retain_log=true; expect wal_bytes=7 wal_truncated=0 for that draft. Use an isolated fixture directory, not learner database files. The edited launch keeps fixture output. After the value17 variant run python3 tools/check_checkpoint_fixture.py .build/files/maintenance-2 --value 17. Restore value10 before the retain_log=true edit, then run the checker with --wal-bytes 7; it checks actual old-log bytes. Each run is an isolated teaching fixture.
 
 **Extend the example:** For a separate fault-injection project, list each write, sync, rename, and truncation boundary. At each injected failure, check which file is a valid recovery source.
 
@@ -310,115 +266,208 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Free-page reuse and compaction require a reachability and identity policy. An unlinked physical page may still be needed by a snapshot or recovery log.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This typed, single-owner model runs in the inline C17 toolchain. Use Browser Linux for the separate actual POSIX checkpoint fixture. The model is not a disk or power-failure test.
 
-The fixture checks a slotted-page model for bounds and overlapping live ranges before compaction. It then constructs an overlapping corruption and verifies rejection. A full storage allocator must also track roots, index references, active snapshots, and log dependencies before placing a page on the reusable free list. A generation number can help reject stale external page handles.
+Separate the page byte invariant from physical-page reuse. page.c validates bounded half-open live ranges before any insert/read/delete/compaction; the copy with equal live offsets rejects without changing bytes or metadata. A valid deletion and compaction keep Ken's copied bytes and original slot ID; borrowed pointers do not survive mutation. pool.c is a separate bounded single-owner model: handles are slot/generation pairs, walk follows at most one child per node, rejects stale references or cycles, and computes root reachability without modifying the caller output on failure. A live page is reusable only when unreachable and both snapshot and WAL pins are clear. Allocate increments the slot generation and rejects exhausted generations instead of wrapping. These Boolean pins are explicit assumed dependencies of this model, not a complete storage allocator or actual reader/log registry. The additional fixtures check an old-generation child link and a reference cycle without modifying walk output; pool full and generation exhaustion preserve the output handle.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "page.h"
+#include "pool.h"
+#include <stdio.h>
+#include <string.h>
+
+int main(void){
+    Page page;page_init(&page);size_t a,b;
+    if(!page_insert(&page,(const unsigned char*)"Ada",3,&a)||
+       !page_insert(&page,(const unsigned char*)"Ken",3,&b))return 1;
+    Page bad=page;bad.offset[b]=bad.offset[a];Page before=bad;
+    bool overlap=!page_valid(&bad),bad_rejected=!page_compact(&bad);
+    printf("valid=%d overlap_rejected=%d compact_bad_rejected=%d unchanged=%d\n",
+        page_valid(&page),overlap,bad_rejected,page_same(&bad,&before));
+    if(!page_delete(&page,a)||!page_compact(&page))return 1;
+    const unsigned char *data;size_t n;
+    bool preserved=page_read(&page,b,&data,&n)&&n==3&&memcmp(data,"Ken",3)==0;
+    printf("compact_valid=%d remaining_Ken=%d\n",page_valid(&page),preserved);
+
+    Pool pool;memset(&pool,0,sizeof pool);Handle root,old,reused;
+    if(!allocate(&pool,&root)||!allocate(&pool,&old))return 1;
+    pool.nodes[root.slot].has_child=true;pool.nodes[root.slot].child=old;
+    bool reached[POOL_CAP];size_t count;
+    if(!walk(&pool,root,reached,&count))return 1;
+    bool rooted=!release_node(&pool,root,old);
+    pool.nodes[root.slot].has_child=false;
+    pool.nodes[old.slot].snapshot_pin=true;
+    bool snapshot=!release_node(&pool,root,old);
+    pool.nodes[old.slot].snapshot_pin=false;pool.nodes[old.slot].wal_pin=true;
+    bool wal=!release_node(&pool,root,old);
+    pool.nodes[old.slot].wal_pin=false;
+    if(!release_node(&pool,root,old)||!allocate(&pool,&reused))return 1;
+    bool stale=!live_handle(&pool,old);
+    pool.nodes[root.slot].has_child=true;pool.nodes[root.slot].child=reused;
+    if(!walk(&pool,root,reached,&count))return 1;
+    printf("root_kept=%d snapshot_kept=%d wal_kept=%d reused=%d stale_rejected=%d reachable=%zu\n",
+        rooted,snapshot,wal,reused.slot==old.slot&&reused.generation!=old.generation,stale,count);
+    Pool wrong=pool;wrong.nodes[root.slot].child=old;
+    bool flags[POOL_CAP]={true,true,true};size_t sentinel=77;
+    bool bad_ref=!walk(&wrong,root,flags,&sentinel)&&sentinel==77&&flags[0]&&flags[1]&&flags[2];
+    wrong=pool;wrong.nodes[reused.slot].has_child=true;wrong.nodes[reused.slot].child=root;
+    bool cycle=!walk(&wrong,root,flags,&sentinel)&&sentinel==77&&flags[0]&&flags[1]&&flags[2];
+    Handle third,extra={SIZE_MAX,77};
+    if(!allocate(&pool,&third))return 1;
+    bool full=!allocate(&pool,&extra)&&extra.slot==SIZE_MAX&&extra.generation==77;
+    Pool exhausted;memset(&exhausted,0,sizeof exhausted);
+    for(size_t i=0;i<POOL_CAP;++i)exhausted.nodes[i].generation=UINT64_MAX;
+    bool saturated=!allocate(&exhausted,&extra)&&extra.slot==SIZE_MAX&&extra.generation==77;
+    printf("stale_link_rejected=%d cycle_rejected=%d full_preserved=%d saturated_preserved=%d\n",
+        bad_ref,cycle,full,saturated);
+    return 0;
+}
+```
+
+### page.h
+
+```c
+#ifndef CF_MAINT_PAGE_H
+#define CF_MAINT_PAGE_H
+#include <stdbool.h>
+#include <stddef.h>
+enum { PSIZE=64, MAX_SLOTS=8 };
+typedef struct { unsigned char bytes[PSIZE]; size_t offset[MAX_SLOTS],length[MAX_SLOTS],count,free_end; } Page;
+/* APIs use a live Page and writable outputs; insert data must be a separate readable span.
+ * A borrowed page_read pointer is valid only until mutation. */
+void page_init(Page *p);
+bool page_valid(const Page *p);
+bool page_insert(Page *p,const unsigned char *data,size_t n,size_t *slot);
+bool page_delete(Page *p,size_t slot);
+bool page_compact(Page *p);
+bool page_same(const Page *a,const Page *b);
+bool page_read(const Page *p,size_t slot,const unsigned char **data,size_t *length);
+#endif
+```
+
+### page.c
+
+```c
+#include "page.h"
+#include <string.h>
+void page_init(Page *p){memset(p,0,sizeof *p);p->free_end=PSIZE;}
+bool page_valid(const Page *p){
+    if(p->count>MAX_SLOTS||p->free_end>PSIZE)return false;
+    for(size_t i=0;i<p->count;++i)if(p->length[i]){
+        if(p->offset[i]<p->free_end||p->offset[i]>PSIZE||p->length[i]>PSIZE-p->offset[i])return false;
+        for(size_t j=0;j<i;++j)if(p->length[j]&&
+            p->offset[i]<p->offset[j]+p->length[j]&&p->offset[j]<p->offset[i]+p->length[i])return false;
+    }
+    return true;
+}
+bool page_insert(Page *p,const unsigned char *data,size_t n,size_t *slot){
+    if(!page_valid(p)||!n||p->count==MAX_SLOTS||n>p->free_end)return false;
+    size_t i=p->count;
+    p->free_end-=n;memcpy(p->bytes+p->free_end,data,n);
+    p->offset[i]=p->free_end;p->length[i]=n;++p->count;*slot=i;return true;
+}
+bool page_delete(Page *p,size_t slot){
+    if(!page_valid(p)||slot>=p->count||!p->length[slot])return false;
+    p->length[slot]=0;return true;
+}
+bool page_compact(Page *p){
+    if(!page_valid(p))return false;
+    Page next;page_init(&next);next.count=p->count;
+    for(size_t i=0;i<p->count;++i)if(p->length[i]){
+        next.free_end-=p->length[i];next.offset[i]=next.free_end;next.length[i]=p->length[i];
+        memcpy(next.bytes+next.free_end,p->bytes+p->offset[i],p->length[i]);
+    }
+    *p=next;return true;
+}
+bool page_same(const Page *a,const Page *b){
+    if(a->count!=b->count||a->free_end!=b->free_end||memcmp(a->bytes,b->bytes,PSIZE))return false;
+    for(size_t i=0;i<MAX_SLOTS;++i)if(a->offset[i]!=b->offset[i]||a->length[i]!=b->length[i])return false;
+    return true;
+}
+bool page_read(const Page *p,size_t slot,const unsigned char **data,size_t *length){
+    if(!page_valid(p)||slot>=p->count||!p->length[slot])return false;
+    *data=p->bytes+p->offset[slot];*length=p->length[slot];return true;
+}
+```
+
+### pool.h
+
+```c
+#ifndef CF_PAGE_POOL_H
+#define CF_PAGE_POOL_H
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+enum { POOL_CAP=3 };
+typedef struct { size_t slot; uint64_t generation; } Handle;
+typedef struct { bool live,has_child,snapshot_pin,wal_pin; uint64_t generation; Handle child; } Node;
+typedef struct { Node nodes[POOL_CAP]; } Pool;
+/* Serialized owner; live writable outputs, no raw page pointer escapes. */
+bool allocate(Pool *pool,Handle *out);
+bool live_handle(const Pool *pool,Handle h);
+bool walk(const Pool *pool,Handle root,bool reached[POOL_CAP],size_t *count);
+bool release_node(Pool *pool,Handle root,Handle h);
+#endif
+```
 
-enum { PSIZE = 64, MAX_SLOTS = 8 };
-typedef struct {
-  unsigned char bytes[PSIZE];
-  size_t offset[MAX_SLOTS], length[MAX_SLOTS], count, free_end;
-} Page;
-void page_init(Page *p) {
-  memset(p, 0, sizeof *p);
-  p->free_end = PSIZE;
+### pool.c
+
+```c
+#include "pool.h"
+bool live_handle(const Pool *p,Handle h){
+    return h.slot<POOL_CAP&&p->nodes[h.slot].live&&p->nodes[h.slot].generation==h.generation;
 }
-bool page_insert(Page *p, const unsigned char *data, size_t n, size_t *slot) {
-  if (!n || p->count == MAX_SLOTS || n > p->free_end)
-    return false;
-  size_t i = p->count;
-  p->free_end -= n;
-  memcpy(p->bytes + p->free_end, data, n);
-  p->offset[i] = p->free_end;
-  p->length[i] = n;
-  ++p->count;
-  *slot = i;
-  return true;
-}
-bool page_read(const Page *p, size_t slot, const unsigned char **data,
-               size_t *length) {
-  if (slot >= p->count || !p->length[slot] || p->offset[slot] > PSIZE ||
-      p->length[slot] > PSIZE - p->offset[slot])
-    return false;
-  *data = p->bytes + p->offset[slot];
-  *length = p->length[slot];
-  return true;
-}
-bool page_delete(Page *p, size_t slot) {
-  if (slot >= p->count || !p->length[slot])
-    return false;
-  p->length[slot] = 0;
-  return true;
-}
-void compact(Page *p) {
-  Page next;
-  page_init(&next);
-  next.count = p->count;
-  for (size_t i = 0; i < p->count; ++i)
-    if (p->length[i]) {
-      next.free_end -= p->length[i];
-      next.offset[i] = next.free_end;
-      next.length[i] = p->length[i];
-      memcpy(next.bytes + next.free_end, p->bytes + p->offset[i], p->length[i]);
+bool allocate(Pool *p,Handle *out){
+    for(size_t i=0;i<POOL_CAP;++i)if(!p->nodes[i].live&&p->nodes[i].generation<UINT64_MAX){
+        uint64_t next=p->nodes[i].generation+1;
+        p->nodes[i]=(Node){.live=true,.generation=next};
+        *out=(Handle){i,next};return true;
     }
-  *p = next;
-}
-bool page_valid(const Page *p) {
-  if (p->count > MAX_SLOTS || p->free_end > PSIZE)
     return false;
-  for (size_t i = 0; i < p->count; ++i) {
-    if (!p->length[i])
-      continue;
-    if (p->offset[i] < p->free_end || p->offset[i] > PSIZE ||
-        p->length[i] > PSIZE - p->offset[i])
-      return false;
-    for (size_t j = 0; j < i; ++j)
-      if (p->length[j]) {
-        if (p->offset[j] > PSIZE || p->length[j] > PSIZE - p->offset[j])
-          return false;
-        size_t end_i = p->offset[i] + p->length[i],
-               end_j = p->offset[j] + p->length[j];
-        if (p->offset[i] < end_j && p->offset[j] < end_i)
-          return false;
-      }
-  }
-  return true;
 }
-
-int main(void) {
-  Page p;
-  page_init(&p);
-  size_t a, b;
-  page_insert(&p, (const unsigned char *)"Ada", 3, &a);
-  page_insert(&p, (const unsigned char *)"Ken", 3, &b);
-  bool good = page_valid(&p);
-  Page bad = p;
-  bad.offset[b] = bad.offset[a];
-  printf("valid=%d overlap_rejected=%d\n", good, !page_valid(&bad));
-  return 0;
+bool walk(const Pool *p,Handle root,bool reached[POOL_CAP],size_t *count){
+    bool next[POOL_CAP]={false};size_t n=0;Handle h=root;
+    for(;;){
+        if(!live_handle(p,h)||next[h.slot])return false;
+        next[h.slot]=true;++n;
+        if(!p->nodes[h.slot].has_child)break;
+        h=p->nodes[h.slot].child;
+    }
+    for(size_t i=0;i<POOL_CAP;++i)reached[i]=next[i];
+    *count=n;return true;
+}
+bool release_node(Pool *p,Handle root,Handle h){
+    bool reached[POOL_CAP];size_t count;
+    if(!live_handle(p,h)||!walk(p,root,reached,&count)||reached[h.slot]||
+        p->nodes[h.slot].snapshot_pin||p->nodes[h.slot].wal_pin)return false;
+    p->nodes[h.slot].live=false;p->nodes[h.slot].has_child=false;return true;
 }
 ```
 
 Output:
 
 ```text
-valid=1 overlap_rejected=1
+valid=1 overlap_rejected=1 compact_bad_rejected=1 unchanged=1
+compact_valid=1 remaining_Ken=1
+root_kept=1 snapshot_kept=1 wal_kept=1 reused=1 stale_rejected=1 reachable=2
+stale_link_rejected=1 cycle_rejected=1 full_preserved=1 saturated_preserved=1
 ```
 
-Both individual ranges fit the byte area, but their overlap violates the page’s stronger structural invariant.
+The original page is valid; a copied equal-offset fixture rejects compaction and remains unchanged. Delete Ada and compact, then read fresh Ken bytes. The separate pool first rejects reuse while root reaches old, then after detach while snapshot-pinned and WAL-pinned. Clear pins, release, allocate the same slot with new generation; old handle is rejected. Reattach the new handle and walk exactly two reachable nodes. The last line verifies that a stale reference and a cycle reject preserving walk output, plus full and saturated pool admission preservation.
 
-**Watch for:** Bounds checks alone do not prove that two live records occupy distinct bytes.
+**Actual separate page reuse guard sequence**
+
+| State of old handle | Release result | Reason |
+| --- | --- | --- |
+| Root points to old | Reject | Reachable |
+| Detached; snapshot pin | Reject | Reader dependency |
+| No snapshot; WAL pin | Reject | Log dependency |
+| Detached; both pins clear | Release | No modeled dependency |
+| Allocate same slot again | Old handle rejects | Generation differs |
+
+**Watch for:** Unlinking a page is not sufficient to reclaim it. Real publication must coordinate roots, snapshots, log retention, mutation and lifetimes. Do not access a borrowed record pointer after page compaction.
 
 **Check:** Is an unlinked page always immediately reusable?
 
@@ -431,14 +480,13 @@ No, snapshots or recovery may still reference it. Logical unlinking does not aut
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/maintenance/3). In main.c, remove bad.offset[b] = bad.offset[a]; and run. Compare valid= and overlap_rejected=. Why does a copied page without deliberate overlap pass the same integrity check?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/maintenance/3). In main.c remove only bad.offset[b]=bad.offset[a];. Run code: overlap_rejected=0 compact_bad_rejected=0 unchanged=1; valid compaction/Ken and all pool flags stay 1, reachable=2; final stale-link/cycle/full/saturation flags stay 1. Explain why the original copied equal ranges reject and why unlinking alone cannot release the pool page.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: write-ahead logging (included in the explanation above) — Compare logging, checkpoints, and durability assumptions with the bounded redo models.
-- [Read free(3)](../../manuals/free.3.txt) (included) — Check valid pointer arguments and access after deallocation.
 - Course notes: integrity checks (included in the explanation above) — Compare structural checks with the invariants tested in the teaching database.
 
 **Optional further reading (internet required):**
@@ -456,19 +504,23 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Extend the earlier pager and log with a tested checkpoint protocol.
+Verify typed replay, actual isolated checkpoint publication, and bounded generation-tagged reclamation.
 
-1. Add generation numbers to page handles and a root-to-page integrity walk.
-2. Save a handle, delete and reuse its page, then verify that the old handle is rejected.
+1. Run maintenance-1 with changed SET; compare complete/repeat/open/gap/duplicate status and applied positions.
+2. Run make example EXAMPLE=maintenance-2 KEEP_FILES=1 in Browser Linux. Verify .build/files/maintenance-2 with python3 tools/check_checkpoint_fixture.py .build/files/maintenance-2. Compare decoded fields and independent bytes. Use separate edits for value17 and retained-log stop; no learner files.
+3. Run maintenance-3 and its valid-copy edit; check exact page preservation, retained byte identity, root/snapshot/WAL reuse guards and stale generation.
+4. Choose Open Browser Linux and run make check-examples PART=9. Extend your own pager and log only after defining complete reachability, publication and retention contracts.
 
 ### Check your work
 
-- Reject the stale handle, check live-page reachability, and list which snapshot or log still prevents each proposed page reuse.
+- Only complete matching commits advance applied LSN; explicit open/invalid status preserves the last commit.
+- Check the actual checkpoint bytes and old-log retirement after publication; a retained-log variant is a controlled stop, not a crash test.
+- Reject reuse while any modeled dependency remains, and reject old-generation handles after actual reuse. Check valid page ranges before touching bytes.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=maintenance-3
+make check-examples PART=9
 ```
 
 Chapter workspace command: `make chapter CHAPTER=maintenance`.

@@ -952,62 +952,57 @@ function learningFigure(model, id, cls='concept-diagram') {
     "focus": true
   },
   "redo": {
-    "title": "Recovery keeps committed work and ignores an incomplete tail",
-    "caption": "Illustrative log: commit value 42, then leave value 99 uncommitted.",
-    "description": "Read a log containing BEGIN, SET score to 42, COMMIT, then a second BEGIN and SET score to 99 with no complete matching COMMIT. Recovery applies the first transaction. It ignores the incomplete second transaction, so the recovered score is 42. A short or invalid tail must be handled according to the log format.",
-    "kind": "lanes",
-    "data": [
-      {
-        "label": "Complete transaction · keep",
-        "cards": [
-          {
-            "label": "Begin",
-            "value": "BEGIN",
-            "detail": "",
-            "state": "normal"
-          },
-          {
-            "label": "Tentative change",
-            "value": "SET 42",
-            "detail": "",
-            "state": "normal"
-          },
-          {
-            "label": "Boundary",
-            "value": "COMMIT",
-            "detail": "",
-            "state": "active"
-          }
+    "title": "Only matching commit advances the checkpoint",
+    "caption": "What happens to the last committed value after each suffix outcome?",
+    "description": "The actual complete and repeat cases retain20@6. Open and gap leave10@3. A duplicate after successful commit is invalid but retains20@6.",
+    "note": "The records are not an on-disk encoding. Prefix already included by the trusted checkpoint may be skipped, but a started suffix must be contiguous.",
+    "kind": "learning-model",
+    "data": {
+      "title": "Only matching commit advances the checkpoint",
+      "question": "What happens to the last committed value after each suffix outcome?",
+      "kind": "table",
+      "headings": [
+        "Actual replay",
+        "Value / applied LSN",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Complete 4–6",
+          "20 / 6",
+          "complete"
+        ],
+        [
+          "Repeat already applied log",
+          "20 / 6",
+          "complete; no suffix applied"
+        ],
+        [
+          "Stop after SET 5",
+          "10 / 3",
+          "open"
+        ],
+        [
+          "Gap instead of COMMIT6",
+          "10 / 3",
+          "invalid"
+        ],
+        [
+          "Duplicate 6 after commit",
+          "20 / 6",
+          "invalid; commit retained"
         ]
-      },
-      {
-        "label": "Incomplete transaction · ignore",
-        "cards": [
-          {
-            "label": "Begin",
-            "value": "BEGIN",
-            "detail": "",
-            "state": "normal"
-          },
-          {
-            "label": "Tentative change",
-            "value": "SET 99",
-            "detail": "",
-            "state": "normal"
-          },
-          {
-            "label": "Tail",
-            "value": "no complete COMMIT",
-            "detail": "",
-            "state": "boundary"
-          }
-        ]
-      }
-    ],
+      ],
+      "label": "Original typed log fixture",
+      "links": [],
+      "note": "The records are not an on-disk encoding. Prefix already included by the trusted checkpoint may be skipped, but a started suffix must be contiguous.",
+      "description": "The actual complete and repeat cases retain20@6. Open and gap leave10@3. A duplicate after successful commit is invalid but retains20@6."
+    },
     "routes": [
       "maintenance/1"
     ],
-    "note": "These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms."
+    "placement": "after-example",
+    "focus": true
   },
   "redo-prefix": {
     "title": "Replay complete SET commits and ignore the unfinished transaction",
@@ -1536,38 +1531,44 @@ function learningFigure(model, id, cls='concept-diagram') {
   "checkpoint": {
     "title": "Checkpoint before retiring recovery information",
     "caption": "Log retirement depends on persisted state and the readers that still need it.",
-    "description": "A checkpoint determines which logged changes are eligible, writes the required database state and recovery metadata, and establishes the host-specific persistence boundary. Only log or version data no longer needed for recovery or active readers can then be retired. A successful in-memory copy or stream flush alone does not establish this protocol.",
+    "description": "The actual isolated POSIX fixture writes, flushes and syncs old WAL; writes, flushes, syncs and closes checkpoint.tmp; renames it to checkpoint.db and syncs the directory; then truncates and syncs wal.log. It reads actual snapshot bytes and WAL size. A separate retain-log edit stops retirement after publication; no power-failure guarantee.",
     "kind": "flow",
     "data": [
       {
-        "label": "1 · Determine",
-        "value": "eligible log range",
-        "detail": "",
+        "label": "1 · Old log",
+        "value": "write, flush, sync WAL",
+        "detail": "7 prior bytes",
         "state": "normal"
       },
       {
-        "label": "2 · Write",
-        "value": "database state + metadata",
-        "detail": "",
+        "label": "2 · Temporary snapshot",
+        "value": "write, flush, sync, close",
+        "detail": "16 encoded bytes",
         "state": "normal"
       },
       {
-        "label": "3 · Establish",
-        "value": "persistence boundary",
-        "detail": "",
-        "state": "normal"
+        "label": "3 · Publish",
+        "value": "rename + directory sync",
+        "detail": "before log retirement",
+        "state": "active"
       },
       {
         "label": "4 · Retire",
-        "value": "only data no longer needed",
-        "detail": "",
+        "value": "truncate + sync old WAL",
+        "detail": "retain-log edit skips this stage",
+        "state": "normal"
+      },
+      {
+        "label": "5 · Verify",
+        "value": "reopen snapshot; actual size",
+        "detail": "independent byte checker",
         "state": "normal"
       }
     ],
     "routes": [
       "maintenance/2"
     ],
-    "note": "A high-level dependency model, not a complete filesystem durability algorithm."
+    "note": "One isolated owner, no competing path writers. Calls and actual file readback are verified; no power-loss crash test or complete filesystem protocol is claimed."
   },
   "feature-probe": {
     "title": "Select a facility using evidence from the actual toolchain",
