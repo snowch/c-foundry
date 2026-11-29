@@ -94,3 +94,11 @@ writes full assembly and object/executable artifacts. The interactive model
 follows the recorded GCC x86-64 -O1 comparison and backedge, not a universal
 compiler output or measured branch predictor. Other compilers may transform
 the loop while preserving the C results.
+
+## Struct member layout and array stride
+
+Run `python3 tools/check_machine_layout.py --compiler gcc` (or clang) from the
+course root. It checks actual sizeof, _Alignof, offsetof, array size and named
+member results at -O0 and -O2. The recorded x86-64 -O2 listing uses scaled
+addressing and four-byte int/one-byte unsigned-char loads. No padding bytes
+are inspected or treated as fields. The actual guest target can differ.
