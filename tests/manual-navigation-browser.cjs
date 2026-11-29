@@ -90,6 +90,20 @@ async function checkCodeSpacing(block){
   }
   await page.goto(url+'#/chapter/first-program/6');assert.equal(await page.locator('#editor').inputValue(),savedDraft);
 
+  const readingMap=page.locator('.help-manual-map');
+  assert.equal(await readingMap.evaluate(el=>el.open),false);
+  await readingMap.locator(':scope > summary').tap();
+  assert.equal(await readingMap.locator('.help-manual-map-answer').evaluate(el=>el.open),false);
+  await page.locator('#help-open-manual').tap();
+  await page.locator('#help-manual-section').selectOption('SEE_ALSO');
+  await page.locator('#help-see-also-note a').tap();
+  assert.match(await page.locator('.manual-reader h1').textContent(),/puts\(3\)/);
+  assert.match(await page.locator('.manual-reader').innerText(),/nonnegative number on success/);
+  await page.goBack();
+  assert.equal(await page.locator('#editor').inputValue(),savedDraft);
+  console.log('PASS offline manual reading map and included puts cross-reference');
+
+
   assert.deepEqual(errors,[]);await context.close();console.log('PASS header manual lookup via keyboard/touch, mobile/desktop both themes, standalone and embedded code spacing, offline service-worker lookup and preserved editor draft/completion');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
