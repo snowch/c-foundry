@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "setup-lock-test-20261129T200500Z",
-  "role": "setup-test",
-  "started_at": "2026-11-29T20:05:32Z",
-  "finished_at": "2026-11-29T20:05:43Z",
-  "outcome": "Setup test passed: claimed by current blob SHA; competing stale SHA returned HTTP 409; released. #76/#77/#78 next.",
+  "status": "RUNNING",
+  "run_id": "review-20261129T201309Z",
+  "role": "review",
+  "started_at": "2026-11-29T20:13:09Z",
+  "finished_at": null,
+  "outcome": "Independent review of current C Foundry queue and acceptance evidence",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/85"
   ]
