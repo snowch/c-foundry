@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];

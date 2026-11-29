@@ -8,89 +8,97 @@ A transaction boundary must belong to a session, not merely to whichever request
 
 Also editable and runnable inline in the browser course.
 
-The serialized-owner model tracks the active session ID. SET and COMMIT reject a different session without changing the active transaction. This fixture contains one value and an in-memory commit; integrating durable logging must retain the same ownership checks before acknowledgement. Define timeouts, disconnect rollback, and admission fairness separately.
-
-### A private working copy can commit or roll back
-
-Illustrative transaction: live score 10 is separate from tentative score 42.
-
-The live table starts with a score of 10. Begin copies it into a private working table. Editing changes the working score to 42 while live remains 10. Commit publishes the working table, making live 42. Rollback discards the working changes and leaves live 10.
-
-An in-process, single-writer model. Publication alone provides neither crash durability nor concurrent isolation.
+This single-threaded owner model associates one active working value with a nonzero session ID. Begin takes ownership and copies committed to working. SET, COMMIT and ROLLBACK check active and matching owner before touching state. Four separate calls from session 2 are rejected while session 1 works; after each, compare owner, active, committed and working against a saved snapshot. Session 1 commits and releases ownership. Session 2 then obtains ownership, changes its private working value, rolls back, and leaves committed unchanged. No concurrency, disk log or disconnect timer is implemented in this fixture.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct {
-  unsigned owner;
-  bool active;
-  int committed, working;
+    unsigned owner;
+    bool active;
+    int committed, working;
 } SessionDB;
+
 bool tx_begin(SessionDB *db, unsigned session) {
-  if (!session || db->active)
-    return false;
-  db->owner = session;
-  db->working = db->committed;
-  db->active = true;
-  return true;
+    if (!session || db->active) return false;
+    db->owner=session; db->working=db->committed; db->active=true;
+    return true;
 }
 bool tx_set(SessionDB *db, unsigned session, int value) {
-  if (!db->active || db->owner != session)
-    return false;
-  db->working = value;
-  return true;
+    if (!db->active || db->owner!=session) return false;
+    db->working=value; return true;
 }
 bool tx_commit(SessionDB *db, unsigned session) {
-  if (!db->active || db->owner != session)
-    return false;
-  db->committed = db->working;
-  db->active = false;
-  db->owner = 0;
-  return true;
+    if (!db->active || db->owner!=session) return false;
+    db->committed=db->working; db->active=false; db->owner=0;
+    return true;
 }
-
+bool tx_rollback(SessionDB *db, unsigned session) {
+    if (!db->active || db->owner!=session) return false;
+    db->working=db->committed; db->active=false; db->owner=0;
+    return true;
+}
+bool same_state(SessionDB a, SessionDB b) {
+    return a.owner==b.owner && a.active==b.active &&
+        a.committed==b.committed && a.working==b.working;
+}
 int main(void) {
-  SessionDB db = {0};
-  tx_begin(&db, 1);
-  tx_set(&db, 1, 42);
-  bool wrong = tx_commit(&db, 2);
-  bool right = tx_commit(&db, 1);
-  printf("other_rejected=%d owner_committed=%d value=%d\n", !wrong, right,
-         db.committed);
-  return 0;
+    SessionDB db={0};
+    bool zero_rejected=!tx_begin(&db,0);
+    if (!tx_begin(&db,1) || !tx_set(&db,1,42)) return 1;
+    SessionDB before=db;
+    bool begin=!tx_begin(&db,2) && same_state(db,before);
+    bool set=!tx_set(&db,2,99) && same_state(db,before);
+    bool commit=!tx_commit(&db,2) && same_state(db,before);
+    bool rollback=!tx_rollback(&db,2) && same_state(db,before);
+    bool right=tx_commit(&db,1);
+    printf("zero_rejected=%d other_begin=%d other_set=%d other_commit=%d other_rollback=%d\n",
+           zero_rejected,begin,set,commit,rollback);
+    printf("owner_committed=%d value=%d active=%d owner=%u\n",
+           right,db.committed,db.active,db.owner);
+    if (!tx_begin(&db,2) || !tx_set(&db,2,99)) return 1;
+    bool rolled=tx_rollback(&db,2);
+    printf("next_rollback=%d committed=%d working=%d active=%d owner=%u\n",
+           rolled,db.committed,db.working,db.active,db.owner);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-other_rejected=1 owner_committed=1 value=42
+zero_rejected=1 other_begin=1 other_set=1 other_commit=1 other_rollback=1
+owner_committed=1 value=42 active=0 owner=0
+next_rollback=1 committed=42 working=42 active=0 owner=0
 ```
 
-The failed session-two commit leaves session one’s working value intact. Only its owner can publish it.
+The wrong-session calls leave every field unchanged. Session 1 publishes 42 and clears active/owner. Session 2 later starts, sets 99 and rolls back; both working and committed return to 42 with no active transaction. The flags mean rejection plus full state preservation, not just a Boolean return.
+
+### Only the owning session may finish a transaction
+
+Which logical state changes after each request?
+
+Session 1 obtains ownership and sets working to 42 while committed remains 0. Every wrong-session operation preserves owner 1/active, committed 0 and working 42. Session 1 commits to 42 and releases ownership. Session 2 begins and sets working 99, then rolls back to committed 42 and releases ownership.
+
+These rows are derived from the original source and the verified state-preservation checks, not a runtime trace. The fixture provides neither concurrent execution nor durable commit.
 
 **Watch for:** Serializing individual requests does not automatically serialize a multi-request transaction under one owner.
 
-**Check:** Under this model’s session-ownership rule, may a different session commit the active transaction?
+**Check:** Can session 2 roll back the working value while session 1 owns it?
 
-1. Yes
-2. No
+1. No: owner must match for every mutation or completion
+2. Yes: any serialized request can finish the active transaction
 
 <details><summary>Answer</summary>
 
-No. The transaction handle is associated with a session identity.
+No: owner must match for every mutation or completion. Serialization alone does not establish transaction ownership. Wrong-session operations preserve all four fields.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/multi-client/2). In main.c, change the tx_set value from 42 to 17. Run code. Compare other_rejected=, owner_committed=, and value=. Which session can publish the new value?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/multi-client/2). Change only tx_set(&db,1,42) to tx_set(&db,1,17). Run code: all rejection flags stay 1; owner_committed=1 value=17 active=0 owner=0; next_rollback=1 committed=17 working=17 active=0 owner=0. Identify the ownership check shared by SET, COMMIT and ROLLBACK.
 
 ### References and help
 

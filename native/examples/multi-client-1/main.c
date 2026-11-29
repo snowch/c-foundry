@@ -1,110 +1,69 @@
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "queue.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
-typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
-void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
-}
-void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
-}
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
-}
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
 
+enum { WORK_ITEMS = 8 };
+typedef struct { WorkQueue *q; int session; unsigned admitted; } Client;
+typedef struct { int session, id; bool seen; } Reply;
+typedef struct {
+    WorkQueue *q;
+    Reply replies[WORK_ITEMS];
+    size_t processed;
+    long total;
+    bool unique, session_order;
+} Owner;
+
+void *submit(void *arg) {
+    Client *c = arg;
+    for (int id = c->session; id <= WORK_ITEMS; id += 2) {
+        if (!offer_work(c->q, id)) return NULL;
+        ++c->admitted;
+    }
+    return NULL;
+}
+void *process(void *arg) {
+    Owner *o = arg;
+    int next[2] = {1,2}, id;
+    while (take_work(o->q, &id)) {
+        if (id < 1 || id > WORK_ITEMS || o->replies[id-1].seen) {
+            o->unique = false;
+            continue;
+        }
+        int session = (id-1)%2 + 1;
+        if (id != next[session-1]) o->session_order = false;
+        next[session-1] += 2;
+        o->replies[id-1] = (Reply){session,id,true};
+        ++o->processed; o->total += id;
+    }
+    return NULL;
+}
 int main(void) {
-  unsigned count;
-  long total;
-  run_queue(&count, &total);
-  printf("scheduled=%u owner_total=%ld\n", count, total);
-  return 0;
+    WorkQueue q; init_work(&q);
+    Client clients[] = {{&q,1,0},{&q,2,0}};
+    Owner owner = {.q=&q,.unique=true,.session_order=true};
+    pthread_t a,b,writer;
+    CHECK(pthread_create(&writer,NULL,process,&owner));
+    CHECK(pthread_create(&a,NULL,submit,&clients[0]));
+    CHECK(pthread_create(&b,NULL,submit,&clients[1]));
+    CHECK(pthread_join(a,NULL)); CHECK(pthread_join(b,NULL));
+    close_work(&q);
+    CHECK(pthread_join(writer,NULL));
+    bool matches = owner.processed == WORK_ITEMS &&
+        clients[0].admitted == (WORK_ITEMS+1)/2 && clients[1].admitted == WORK_ITEMS/2;
+    printf("replies_by_id=");
+    for (int i=0;i<WORK_ITEMS;++i) {
+        Reply r=owner.replies[i];
+        matches = matches && r.seen && r.id==i+1 && r.session==i%2+1;
+        printf("%s%d:%d",i?",":"",r.session,r.id);
+    }
+    printf("\nclients=2 scheduled=%zu unique=%d session_order=%d replies_match=%d owner_total=%ld\n",
+           owner.processed,owner.unique,owner.session_order,matches,owner.total);
+    destroy_work(&q);
+    return 0;
 }

@@ -1,110 +1,63 @@
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "admission.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
-typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
-void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
-}
-void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
-}
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
-}
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
 
+typedef enum { FIRST, REPLAY, CONFLICT, INVALID } Execution;
+typedef struct { bool seen; int delta, reply; } Applied;
+typedef struct { Applied records[8]; int state; } Ledger;
+
+Execution apply_once(Ledger *l, int id, int delta, int *reply) {
+    if (id<1 || id>8 || delta<1 || delta>8) return INVALID;
+    Applied *entry=&l->records[id-1];
+    if (entry->seen) {
+        if (entry->delta!=delta) return CONFLICT;
+        *reply=entry->reply; return REPLAY;
+    }
+    l->state+=delta;
+    *entry=(Applied){true,delta,l->state};
+    *reply=entry->reply; return FIRST;
+}
 int main(void) {
-  unsigned count;
-  long sum;
-  run_queue(&count, &sum);
-  printf("queue_bound=%d processed=%u\n", WORK_CAP, count);
-  return 0;
+    WorkQueue q; init_work(&q);
+    for (int i=1;i<=WORK_CAP;++i)
+        if (!offer_work(&q,i)) return 1;
+    Admission full=try_admit(&q,99);
+    const struct timespec expired={0,0};
+    Admission timeout=admit_until(&q,99,&expired);
+    close_work(&q);
+    Admission closed=try_admit(&q,99);
+    bool fifo=true;
+    for(int i=1;i<=WORK_CAP;++i) {
+        int out=77;
+        if (!take_work(&q,&out) || out!=i) fifo=false;
+    }
+    int out=77;
+    bool drained=!take_work(&q,&out) && out==77;
+    printf("queue_bound=%d full=%d timed_out=%d closed=%d fifo=%d drained=%d\n",
+        WORK_CAP,full==FULL,timeout==TIMED_OUT,closed==CLOSED,fifo,drained);
+    destroy_work(&q);
+
+    init_work(&q);
+    bool try_ok=try_admit(&q,5)==ADMITTED && take_work(&q,&out) && out==5;
+    bool deadline_ok=admit_until(&q,6,&expired)==ADMITTED && take_work(&q,&out) && out==6;
+    close_work(&q); destroy_work(&q);
+    printf("open_try=%d open_expired=%d\n",try_ok,deadline_ok);
+
+    Ledger l; memset(&l,0,sizeof l); int reply=77;
+    bool first=apply_once(&l,1,5,&reply)==FIRST && reply==5;
+    bool next=apply_once(&l,2,3,&reply)==FIRST && reply==8;
+    bool replay=apply_once(&l,1,5,&reply)==REPLAY && reply==5 && l.state==8;
+    reply=77;
+    bool conflict=apply_once(&l,1,6,&reply)==CONFLICT && reply==77 && l.state==8;
+    bool invalid=apply_once(&l,0,1,&reply)==INVALID && reply==77 && l.state==8;
+    printf("first=%d next=%d replay_old_reply=%d conflict_preserved=%d invalid_preserved=%d state=%d\n",
+           first,next,replay,conflict,invalid,l.state);
+    return 0;
 }

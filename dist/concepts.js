@@ -893,36 +893,63 @@ function learningFigure(model, id, cls='concept-diagram') {
     "placement": "after-example"
   },
   "transaction": {
-    "title": "A private working copy can commit or roll back",
-    "caption": "Illustrative transaction: live score 10 is separate from tentative score 42.",
-    "description": "The live table starts with a score of 10. Begin copies it into a private working table. Editing changes the working score to 42 while live remains 10. Commit publishes the working table, making live 42. Rollback discards the working changes and leaves live 10.",
-    "kind": "branch",
+    "title": "Only the owning session may finish a transaction",
+    "caption": "Which logical state changes after each request?",
+    "description": "Session 1 obtains ownership and sets working to 42 while committed remains 0. Every wrong-session operation preserves owner 1/active, committed 0 and working 42. Session 1 commits to 42 and releases ownership. Session 2 begins and sets working 99, then rolls back to committed 42 and releases ownership.",
+    "note": "These rows are derived from the original source and the verified state-preservation checks, not a runtime trace. The fixture provides neither concurrent execution nor durable commit.",
+    "kind": "learning-model",
     "data": {
-      "root": {
-        "label": "Uncommitted edit",
-        "value": "live = 10; working = 42",
-        "detail": "",
-        "state": "normal"
-      },
-      "children": [
-        {
-          "label": "Commit",
-          "value": "live becomes 42",
-          "detail": "publish working state",
-          "state": "active"
-        },
-        {
-          "label": "Rollback",
-          "value": "live stays 10",
-          "detail": "discard working changes",
-          "state": "boundary"
-        }
-      ]
+      "title": "Only the owning session may finish a transaction",
+      "question": "Which logical state changes after each request?",
+      "kind": "table",
+      "headings": [
+        "Phase",
+        "Owner / active",
+        "Committed",
+        "Working"
+      ],
+      "rows": [
+        [
+          "Session 1 begins and sets",
+          "1 / true",
+          "0",
+          "42"
+        ],
+        [
+          "Session 2 calls begin/set/commit/rollback",
+          "1 / true",
+          "0",
+          "42"
+        ],
+        [
+          "Session 1 commits",
+          "0 / false",
+          "42",
+          "42"
+        ],
+        [
+          "Session 2 begins and sets",
+          "2 / true",
+          "42",
+          "99"
+        ],
+        [
+          "Session 2 rolls back",
+          "0 / false",
+          "42",
+          "42"
+        ]
+      ],
+      "label": "Original single-owner state model",
+      "links": [],
+      "note": "These rows are derived from the original source and the verified state-preservation checks, not a runtime trace. The fixture provides neither concurrent execution nor durable commit.",
+      "description": "Session 1 obtains ownership and sets working to 42 while committed remains 0. Every wrong-session operation preserves owner 1/active, committed 0 and working 42. Session 1 commits to 42 and releases ownership. Session 2 begins and sets working 99, then rolls back to committed 42 and releases ownership."
     },
     "routes": [
       "multi-client/2"
     ],
-    "note": "An in-process, single-writer model. Publication alone provides neither crash durability nor concurrent isolation."
+    "placement": "after-example",
+    "focus": true
   },
   "redo": {
     "title": "Recovery keeps committed work and ignores an incomplete tail",
@@ -1406,8 +1433,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     ],
     "routes": [
       "concurrent-storage/3",
-      "multi-client/1",
-      "multi-client/3"
+      "multi-client/1"
     ],
     "note": "The capacity policy and acknowledgement point must be explicit parts of the interface."
   },
