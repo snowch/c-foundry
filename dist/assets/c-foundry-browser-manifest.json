@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1265712,
-  "sha256": "a8f0ab01f501979e4377e24e8615c5d8d679134a78430fe17d967cf65cc0786c",
+  "bytes": 1265775,
+  "sha256": "d4859dc32a2e3695226e2207bccf56f91983d7248c821c265ecfa54165566cf7",
   "files": [
     {
       "path": "LICENSE",
@@ -611,8 +611,8 @@
     },
     {
       "path": "docs/browser-linux.md",
-      "bytes": 8703,
-      "sha256": "cb3e5f84b201e1b3bf99b9c8b21c8ce51b875a00d11cf7594d1ad4bac775a0fa"
+      "bytes": 8866,
+      "sha256": "ecca05b4a37334bbadf79598abf424496192784128e2081fd39d85390229b262"
     },
     {
       "path": "docs/clarity-review-2026-11-27.json",

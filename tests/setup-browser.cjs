@@ -13,7 +13,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   }
   await expect(setup).toContainText('Save offline copy');await expect(setup).toContainText('Downloaded and ready to use offline');
   await expect(setup).toContainText('32-bit pointers');await expect(setup).toContainText('1 GiB');await expect(setup).toContainText('not a complete offline runtime');
-  await expect(setup).toContainText('32 MiB (33,554,432 bytes)');await expect(setup).toContainText('c-foundry-work.tar.gz');await expect(setup).toContainText('Upload and save files');await expect(setup).toContainText('Upload files to Linux');await expect(setup).toContainText('upload message alone does not verify restoration');
+  await expect(setup).toContainText('32 MiB (33,554,432 bytes)');await expect(setup).toContainText('c-foundry-work.tar.gz');await expect(setup).toContainText('Upload and save files');await expect(setup).toContainText('Upload files to Linux');await expect(setup).toContainText('Uploading files to Linux…');await expect(setup).toContainText('ls -l ~/c-foundry-work.tar.gz');await expect(setup).toContainText('upload message alone does not verify restoration');
   await page.locator('#app-status-open').click();await expect(page.locator('#download-update')).toHaveText('Save offline copy',{timeout:120000});await page.locator('#app-status-close').click();
   await setup.getByRole('link',{name:'Man (3)'}).click();assert.equal(new URL(page.url()).hash,'#/manual/3');await expect(page.locator('#manual-section-filter')).toHaveValue('3');await page.goBack();
   await setup.getByRole('link',{name:'Browser Linux'}).click();await expect(page.locator('#linux-start')).toBeVisible();

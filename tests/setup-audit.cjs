@@ -32,6 +32,7 @@ function inventory({baseline=false,mutation=null}={}){
  const handler=read('dist/linux/terminal.mjs');
  const capacity=handler.match(/file\.size>([^)]+)\)throw Error\('([^']+)'\)/);
  assert.ok(capacity);add('dist/linux/terminal.mjs','upload limit expression',capacity[1],section);add('dist/linux/terminal.mjs','upload over-limit feedback',capacity[2],section);
+ const pending=handler.match(/status\('([^']*Uploading files[^']*)'\)/);if(pending)add('dist/linux/terminal.mjs','fresh upload pending feedback',pending[1],section);
 
  // Exact authored source guide: paragraphs, headings, each command line.
  const guide=read('docs/browser-linux.md');let current='Introduction',index=0;
@@ -93,6 +94,7 @@ if(process.argv.includes('--write')){
   ['dist/index.html','Restore a downloaded work backup','Unreviewed restore label'],
   ['docs/browser-linux.md','The self-hosted image includes the selected course manual pages.','Unreviewed manual availability'],
   ['dist/linux/terminal.mjs','32*1024*1024','33*1024*1024'],
+  ['dist/linux/terminal.mjs','Uploading files to Linux…','Uploading files differently…'],
   ['dist/index.html','Check the downloaded archive before ending the old guest.','Unreviewed backup instructions'],
  ])assert.notDeepEqual(inventory({mutation}),current,mutation[1]);
  const changed=ledger.items.findIndex(r=>r.disposition==='revise');assert.ok(changed>=0);

@@ -87,14 +87,29 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='Linux is ready.',null,{timeout:300000});
   const uploadName=kind==='go'?'go-foundry-work.tar.gz':'c-foundry-work.tar.gz';
   const bytes=await fs.readFile(backup);
+  async function uploadFile(name,buffer,expected){
+   if(kind==='c')await fresh.evaluate(()=>{
+    window.__uploadStates=[];
+    window.__uploadObserver=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)window.__uploadStates.push(node.textContent);});
+    window.__uploadObserver.observe(document.querySelector('#status'),{childList:true});
+   });
+   await fresh.locator('#upload').setInputFiles({name,mimeType:'application/gzip',buffer});
+   await fresh.waitForFunction(expected=>{
+    const input=document.querySelector('#upload');
+    return !input.disabled&&input.files.length===0&&document.querySelector('#status').textContent===expected;
+   },expected,{timeout:90000});
+   if(kind==='c'){
+    const states=await fresh.evaluate(()=>{window.__uploadObserver.disconnect();return window.__uploadStates;});
+    assert.ok(states.includes('Uploading files to Linux…'),'each upload must show a fresh in-progress status');
+    assert.ok(states.includes(expected),'each upload must publish a fresh completion/error status');
+   }
+  }
   if(kind==='c'){
    await page.locator('.linux-backup details > summary').click();
    // The actual UI upload rejects an oversized file before copying it to the guest.
-   await fresh.locator('#upload').setInputFiles({name:'oversized-work.tar.gz',mimeType:'application/gzip',buffer:Buffer.alloc(32*1024*1024+1)});
-   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='Choose a file no larger than 32 MB.');
+   await uploadFile('oversized-work.tar.gz',Buffer.alloc(32*1024*1024+1),'Choose a file no larger than 32 MB.');
    // Browser-renamed downloads upload successfully but cannot satisfy the fixed restore path.
-   await fresh.locator('#upload').setInputFiles({name:'c-foundry-work (1).tar.gz',mimeType:'application/gzip',buffer:bytes});
-   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='File uploaded to /root.');
+   await uploadFile('c-foundry-work (1).tar.gz',bytes,'File uploaded to /root.');
    page.once('dialog',d=>d.accept());await page.locator('[data-linux-copy="linux-restore"]').click();
    await fresh.waitForFunction(()=>/No such file or directory|Cannot open.*c-foundry-work/.test(foundryLinux.getTranscript()),null,{timeout:90000});
    await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"test -f '/root/c-foundry-work (1).tar.gz' && test ! -e /root/c-foundry-work.tar.gz && echo __RENAMED_ARCHIVE_NOT_RESTORABLE__"},location.origin));
@@ -102,11 +117,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    console.log('PASS actual guest upload limit rejects >32 MiB; renamed archive uploads but fixed-name restore fails');
   }
   // Follow the documented recovery: upload the intended archive under the exact name.
-  await fresh.locator('#upload').setInputFiles({name:uploadName,mimeType:'application/gzip',buffer:bytes});
-  await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='File uploaded to /root.');
+  await uploadFile(uploadName,bytes,'File uploaded to /root.');
+  if(kind==='c'){
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:'test -s /root/c-foundry-work.tar.gz && echo __EXPECTED_ARCHIVE_PRESENT__'},location.origin));
+   await fresh.waitForFunction(()=>/(?:^|[\r\n])__EXPECTED_ARCHIVE_PRESENT__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000});
+  }
   page.once('dialog',d=>d.accept());await page.locator(kind==='go'?'#copy-restore':'[data-linux-copy="linux-restore"]').click();
   if(kind==='c')await page.locator('[data-linux-copy="linux-command"]').click();
-  await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000});
+  await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);
   await fs.writeFile('test-results/'+kind+'-self-hosted.json',JSON.stringify({date:new Date().toISOString(),kind,blocked,failed,errors,output:await fresh.evaluate(()=>foundryLinux.getTranscript())},null,2));

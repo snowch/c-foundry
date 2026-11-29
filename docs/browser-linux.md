@@ -58,7 +58,9 @@ renamed another download, for example to `c-foundry-work (1).tar.gz`, make a
 copy of the desired archive with the exact required name in a separate folder
 so you do not replace an earlier backup. In the guest, open **Upload and save
 files**, choose **Upload files to Linux**, select only that copy, and wait for
-“File uploaded to /root.”. Then choose **Restore uploaded archive**. The
+“Uploading files to Linux…” to finish and the new “File uploaded to /root.”
+message. At the terminal prompt, check `ls -l ~/c-foundry-work.tar.gz` to
+confirm the intended path exists. Then choose **Restore uploaded archive**. The
 equivalent restore command is:
 
 ```sh
