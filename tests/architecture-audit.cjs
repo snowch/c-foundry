@@ -1,0 +1,106 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const architectureSource=fs.readFileSync('dist/architecture.js','utf8');
+function inventory(source=architectureSource){
+ const sourceText=source;
+ const dom=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,d=w.document,rows=[];
+ for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','machine-evidence'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+ w.eval(source);w.eval(fs.readFileSync('dist/readings.js','utf8'));
+ const machine=w.cMachine;
+ function add(route,source,field,text,prerequisites='Read the linked C prerequisite before the model'){
+  if(String(text).trim())rows.push({route,source,field,prerequisites,disposition:'add',original:null,replacement:String(text).trim(),rationale:'Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback.'});
+ }
+ function walk(route,source,root){
+  const visit=(node,path)=>{
+   if(node.nodeType===w.Node.TEXT_NODE){add(route,source,path,node.textContent);return;}
+   if(node.nodeType!==w.Node.ELEMENT_NODE)return;
+   for(const a of ['aria-label','aria-live','aria-disabled','aria-current','href','role','name','value','title','placeholder'])if(node.hasAttribute(a))add(route,source,path+'@'+a,node.getAttribute(a));
+   [...node.childNodes].forEach((n,i)=>visit(n,path+'/'+(n.nodeName.toLowerCase())+'['+i+']'));
+  };
+  visit(root,'root');
+ }
+ const holder=d.createElement('div');d.body.append(holder);
+ const intro=()=>machine.render();
+ holder.innerHTML=intro();walk('/architecture','dist/architecture.js',holder);
+ const routes=[];
+ for(const id of ['pointer','branch']){
+  const s=machine.slices[id],[chapter,topic]=s.anchor.split('/');
+  const c=w.COURSE.chapters.find(c=>c.id===chapter),t=c.topics.find(t=>t.id===topic);
+  routes.push({id,route:'/architecture/'+id,source:'dist/architecture.js',render:()=>machine.render(id),embedded:false});
+  routes.push({id,route:'/chapter/'+s.anchor,source:'dist/architecture.js (embedded)',render:()=>w.authoredLessons.render(c,t),embedded:true});
+ }
+ // Initial states on all routes are captured before any transfer is checked.
+ for(const spec of routes){
+  holder.innerHTML=spec.render();
+  const model=holder.querySelector('[data-machine-model]');assert.ok(model);
+  walk(spec.route,spec.source,spec.embedded?model:holder);
+ }
+ for(const spec of routes){
+  const {id,route,source}=spec,s=machine.slices[id];
+  holder.innerHTML=spec.render();const model=holder.querySelector('[data-machine-model]'),input=model.querySelector('[data-machine-input]');
+  const prev=model.querySelector('[data-machine-move="-1"]'),next=model.querySelector('[data-machine-move="1"]');
+  for(const [value] of s.inputs){
+   input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));
+   for(let index=0;index<5;index++){
+    const field='input='+value+'/step='+index;
+    const active=model.querySelector('[aria-current=step]');
+    add(route,source,field+'/highlight',active?active.textContent:'before first instruction');
+    add(route,source,field+'/movement',model.querySelector('[data-machine-flow]').textContent);
+    add(route,source,field+'/what',model.querySelector('[data-machine-what]').textContent);
+    add(route,source,field+'/why',model.querySelector('[data-machine-why]').textContent);
+    [...model.querySelectorAll('[data-machine-value]')].forEach((el,i)=>add(route,source,field+'/'+machine.labels[id][i],el.textContent));
+    add(route,source,field+'/progress',model.querySelector('.machine-step').textContent);
+    add(route,source,field+'/previous disabled',prev.getAttribute('aria-disabled'));
+    add(route,source,field+'/next disabled',next.getAttribute('aria-disabled'));
+    next.click();
+   }
+  }
+  const form=model.querySelector('form'),feedback=()=>model.querySelector('.machine-feedback').textContent;
+  const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  submit();add(route,source,'feedback/incorrect',feedback());
+  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:[['branch','no'],['result','11']])form.elements[name].value=value;
+  submit();add(route,source,'feedback/correct',feedback());
+  add(route,source,'progress/after-transfer',model.querySelector('[data-machine-progress]').textContent);
+  const storage=w.Storage.prototype.setItem;
+  w.Storage.prototype.setItem=function(){throw Error('blocked storage');};
+  submit();add(route,source,'feedback/storage failure',feedback());
+  w.Storage.prototype.setItem=storage;
+  holder.innerHTML=spec.render();add(route,source,'feedback/previously checked',holder.querySelector('.machine-feedback').textContent);
+  // A second, independently initialized tab receives the other tab's write.
+  const other=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),ow=other.window;
+  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(sourceText);
+
+  const area=ow.document.querySelector('main'),[chapter,topic]=s.anchor.split('/');
+  area.innerHTML=spec.embedded?ow.cMachine.embedded({id:chapter},{id:topic}):ow.cMachine.render(id);
+  const key='c-foundry:machine-transfers:v1:'+id;
+  ow.localStorage.setItem(key,'true');ow.dispatchEvent(new ow.StorageEvent('storage',{key,newValue:'true',storageArea:ow.localStorage}));
+  add(route,source,'feedback/storage event',area.querySelector('.machine-feedback').textContent);
+  add(route,source,'progress/storage event',area.querySelector('[data-machine-progress]').textContent);
+  other.window.close();
+
+ }
+ holder.innerHTML=intro();add('/architecture','dist/architecture.js','progress/after both checks',holder.querySelector('[data-machine-progress]').textContent);
+ // Count wording is also exposed before transfer, after each slice, and after both.
+ for(let i=0;i<=2;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / 2 machine transfer checks passed (separate from C lesson completion)');
+ walk('/course','dist/index.html',d.querySelector('.machine-path-card'));
+ walk('/course','dist/index.html',d.querySelector('#course-drawer a[href="#/architecture"]'));
+ for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/driver.c','native/architecture/README.md','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
+  fs.readFileSync(source,'utf8').split('\n').forEach((line,i)=>add('/architecture',source,'line '+(i+1),line));
+ }
+ dom.window.close();
+ const ids=rows.map(r=>JSON.stringify([r.route,r.source,r.field]));assert.equal(new Set(ids).size,ids.length,'duplicate inventory field');
+ return {issue:50,scope:'New machine routes, embedded additions, actual standalone and embedded dynamic DOM states, evidence, native source and guidance',items:rows};
+}
+const path='docs/course-audit/architecture-pilot.json',data=inventory();
+if(process.argv.includes('--write'))fs.writeFileSync(path,JSON.stringify(data,null,2)+'\n');
+else {
+ const recorded=JSON.parse(fs.readFileSync(path,'utf8'));
+ assert.deepEqual(data,recorded,'Machine audit inventory changed: review each changed item before updating ledger');
+ // Re-render and execute the actual interactive paths with mutated source.
+ for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label']]){
+  assert.ok(architectureSource.includes(before));
+  const changed=inventory(architectureSource.replaceAll(before,after));
+  assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);
+  assert.ok(changed.items.some(r=>r.route.startsWith('/chapter/')&&r.replacement.includes(after)),'embedded dynamic state not collected');
+ }
+}
+console.log('PASS machine audit inventory: '+data.items.length+' actual authored fields and dynamic states');

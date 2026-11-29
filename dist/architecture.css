@@ -1,0 +1,33 @@
+.machine-model,.machine-concepts,.machine-build,.machine-path-list{min-width:0}
+.machine-model{border:1px solid var(--line);border-radius:8px;padding:clamp(12px,2.5vw,24px);margin-block:24px;background:var(--soft)}
+.machine-code-pair{display:grid;gap:14px;min-width:0}
+.machine-code-pair>section{min-width:0}
+@media(min-width:1000px){.machine-code-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.machine-model pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.machine-instructions{margin:0 0 8px;padding:8px 8px 8px 2.4em;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.machine-instructions li{padding:6px;overflow-wrap:anywhere}
+.machine-instructions code{white-space:pre-wrap;overflow-wrap:anywhere}
+.machine-instructions [aria-current=step]{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent);font-weight:600}
+.machine-controls{display:flex;align-items:stretch;gap:8px;min-width:0}
+.machine-controls button{min-height:44px;min-width:0;white-space:normal;padding:8px 12px;text-align:center}
+.machine-controls button:last-child{margin-inline-start:auto}
+.machine-controls [aria-disabled=true]{color:var(--muted);background:var(--soft);cursor:default}
+.machine-explanation dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.machine-explanation dt,.machine-state dt,.machine-concepts dt{font-weight:600}
+.machine-explanation dd,.machine-state dd{margin:0;overflow-wrap:anywhere}
+.machine-state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.machine-state>div{border-top:1px solid var(--line);padding-block:8px;min-width:0}
+.machine-state dd{font-family:var(--mono,monospace)}
+.machine-input,.machine-transfer label{display:block;margin-block:12px}
+.machine-input select,.machine-transfer input,.machine-transfer select{display:block;width:100%;max-width:22rem;box-sizing:border-box;min-height:44px;margin-block:6px}
+.machine-transfer form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.machine-transfer form label{flex:1 1 140px;min-width:0;margin:0}
+.machine-transfer form button{min-height:44px}
+.machine-evidence{margin-block:12px}
+.machine-evidence summary{cursor:pointer}
+.machine-path-card{border:1px solid var(--line);padding:16px;border-radius:8px;margin-block:18px}
+.machine-concepts dd{margin:0 0 12px}
+.machine-build li,.machine-path-list li{margin-bottom:12px}
+.machine-route-nav{margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+
+.machine-flow{border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel);overflow-wrap:anywhere}

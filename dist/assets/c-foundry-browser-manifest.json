@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1230819,
-  "sha256": "74225de55a264e3d732539442c6fb3aa7a017600a2391d74ba7425494f45b19e",
+  "bytes": 1234496,
+  "sha256": "05abfd21ed7f01d75ec95a73de94bafb94fff8c2899155344f4161fdc8bdbc88",
   "files": [
     {
       "path": "LICENSE",
@@ -595,6 +595,11 @@
       "sha256": "17d3636f3c4bdba37356b1d43e14bb0a828163d1cdff2965f4c6a18b2c73482d"
     },
     {
+      "path": "docs/architecture-coverage.md",
+      "bytes": 3306,
+      "sha256": "c5cdebe603a5d00bd3c02145c009fb13c16a319d048dfd4fe15919d828ed48fd"
+    },
+    {
       "path": "docs/browser-examples.md",
       "bytes": 3513,
       "sha256": "5b540a47ecd6a708befba665b2c3c76b58f5906da9324dab5a9a4505d9d25612"
@@ -713,6 +718,26 @@
       "path": "native/admission-checks/waits.c",
       "bytes": 2727,
       "sha256": "a63f6260fb0dbf42462d0f6e3a05d5745ae20482624310944ed3275fa79b4c4e"
+    },
+    {
+      "path": "native/architecture/README.md",
+      "bytes": 1758,
+      "sha256": "29ace81be1cc305427c7699b510017638a9415556e7714466c09eae57dcb3217"
+    },
+    {
+      "path": "native/architecture/branch.c",
+      "bytes": 78,
+      "sha256": "c0ded9187881a764bd84e801487bcd1088cdc2840d81a844c8e10d5a08c5ca6f"
+    },
+    {
+      "path": "native/architecture/driver.c",
+      "bytes": 541,
+      "sha256": "3b42aa2fcb93929cda5a1c843dd5023e87c6d83c83b2476987683fb0caae05d8"
+    },
+    {
+      "path": "native/architecture/pointer.c",
+      "bytes": 170,
+      "sha256": "a081e9f7aa4f73b6fb153c4f4afc1b5830eadec1a362fed13533fe1920ef850b"
     },
     {
       "path": "native/chapters/allocation/README.md",
@@ -4363,6 +4388,11 @@
       "path": "tools/check_help.py",
       "bytes": 929,
       "sha256": "1ca8b6c99b97acf5474dae6e6e2b6a4588061cb1f826cf17352e3422ad28d0bf"
+    },
+    {
+      "path": "tools/check_machine_pilot.py",
+      "bytes": 3809,
+      "sha256": "cb116c9f386454f0242511d38c140bfcabb954618d7a1acd43e36f7d8b11638a"
     },
     {
       "path": "tools/check_native.py",
