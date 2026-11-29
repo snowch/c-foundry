@@ -76,3 +76,12 @@ not the source preprocessing or other diagnostics. The recorded GCC x86-64 outpu
 not a promise about the guest's ELF relocation type, ABI or loader path.
 An ELF loader maps the linked program and its dependencies before runtime
 startup calls main; the stage model is not a trace of the loader or CPU.
+
+## Function call and return
+
+Run `python3 tools/check_machine_call.py --compiler gcc` (or clang) from the
+course root. It separately compiles caller, callee and driver at -O0 and -O2,
+links without LTO, checks three bounded valid inputs and inspects actual linked
+call targets. The recorded x86-64 model follows the -O2 listing; the -O0
+listing illustrates frame-pointer allocation, not a C requirement. Guest i586
+may use stack arguments. No physical timing or arbitrary trace is implied.
