@@ -25,5 +25,16 @@ int main(void) {
     bool saturated=!compare_commit(&last,UINT_MAX,9);
     printf("saturation_rejected=%d preserved=%d\n",
            saturated,last.value==7&&last.version==UINT_MAX);
+    /* Separate two +1 intentions; compare stale proposal and recomputation. */
+    Versioned retry={10,1};
+    unsigned observed=retry.version;
+    int stale_proposal=retry.value+1;
+    if(!compare_commit(&retry,observed,retry.value+1))return 1;
+    Versioned stale_copy=retry,fresh_copy=retry;
+    bool stale_ok=compare_commit(&stale_copy,retry.version,stale_proposal);
+    int refreshed_value=fresh_copy.value;unsigned refreshed_version=fresh_copy.version;
+    bool fresh_ok=compare_commit(&fresh_copy,refreshed_version,refreshed_value+1);
+    printf("refreshed_stale=%d@%u recomputed=%d@%u accepted=%d,%d\n",
+        stale_copy.value,stale_copy.version,fresh_copy.value,fresh_copy.version,stale_ok,fresh_ok);
     return 0;
 }
