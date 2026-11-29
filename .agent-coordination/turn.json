@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-20261129T201309Z",
-  "role": "review",
-  "started_at": "2026-11-29T20:13:09Z",
-  "finished_at": "2026-11-29T20:14:38.364Z",
-  "outcome": "Verified #82/#83/#85 actual merges and 30 successful required CI jobs; no open PRs. Posted one bounded virtual-address translation handoff under #13, preserving #76–78 queue. No new PR or issue.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-29T20:30:12Z",
+  "role": "implementation",
+  "started_at": "2026-11-29T20:30:12Z",
+  "finished_at": null,
+  "outcome": "Read queue; implement next bounded #76 error-handling slice.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7261920497",
     "https://github.com/snowch/c-foundry/issues/76",
