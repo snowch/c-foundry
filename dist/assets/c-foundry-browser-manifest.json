@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1125505,
-  "sha256": "18a9c10946956bbccdffad5aa22b4348bd6b8887a960a61ae03e572a01e3649a",
+  "bytes": 1138426,
+  "sha256": "a73dd2dd98d55ef335630f2c85339bdbacfd47d9d1c9bddc9d6077e6b493ae8f",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86186,
-      "sha256": "03de9898c225727b839f28d4815c75a12d0349ec92e1a9cca2b4baca02fbef5f"
+      "bytes": 86169,
+      "sha256": "615654fe56201355de885a3c2deeb1e735172eaa00c675504291e827caf079b1"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -726,8 +726,13 @@
     },
     {
       "path": "native/chapters/bplus-trees/README.md",
-      "bytes": 45029,
-      "sha256": "4d4be2efb20c49f25c36fa61290b466c8353bd1249d67f09ad06a1bc3db21ad1"
+      "bytes": 64084,
+      "sha256": "2fcae58915cfb5ca77b1970e6022a3700ee37685caf253b815c7d01bd4ccb8c9"
+    },
+    {
+      "path": "native/chapters/bplus-trees/contract.c",
+      "bytes": 5138,
+      "sha256": "f874b1e353762ea8f4bd8f1bd89cff77c78a01321499d166efa74d5f7bd3573a"
     },
     {
       "path": "native/chapters/c-guarantees/README.md",
@@ -1155,34 +1160,214 @@
       "sha256": "450bd861b8cded6b4b1eee96e74e33244e6f8c1a89c3bc64ee12f9cc38afdae5"
     },
     {
-      "path": "native/examples/bplus-trees-1.c",
-      "bytes": 4299,
-      "sha256": "70e7b276c236e159f228d9170ae48dacc13928ffdc5502bc2bfe5caea19b08bb"
+      "path": "native/examples/bplus-trees-1/README.md",
+      "bytes": 10080,
+      "sha256": "85904a74734cd90a4371275204ddeea9721aee1640119c8f9eddfaf419886c88"
     },
     {
-      "path": "native/examples/bplus-trees-2.c",
-      "bytes": 4349,
-      "sha256": "8c6b30681da3b40ebd35629c47ad276a5c20e909697091da16df57cf4d71eb1f"
+      "path": "native/examples/bplus-trees-1/btree.h",
+      "bytes": 784,
+      "sha256": "22dcccb5ff76f469a426f02b46b7612747656942a9584e1046eea230031473aa"
     },
     {
-      "path": "native/examples/bplus-trees-3.c",
-      "bytes": 4391,
-      "sha256": "653f179c6a177b78575d892a204e7281ba56f070445b4d3ea7cdda9d4f6a9ecd"
+      "path": "native/examples/bplus-trees-1/erase.c",
+      "bytes": 1616,
+      "sha256": "980b9a27e01cc9b2d3537d38bb4bd54e294efce7502e2d58f00d0e1aacba158f"
     },
     {
-      "path": "native/examples/bplus-trees-4.c",
-      "bytes": 4355,
-      "sha256": "f1b012cecb18c76fd03efccd24a5e4f03cd41830673778e4c013b96bd92824fd"
+      "path": "native/examples/bplus-trees-1/insert.c",
+      "bytes": 1495,
+      "sha256": "e94b52d498ef386bdf64b54bc943736f72bc5cc37ee6630ae213edadef7ab90d"
     },
     {
-      "path": "native/examples/bplus-trees-5.c",
-      "bytes": 4253,
-      "sha256": "eb9417bef782381a777f43a8a4530e1bc94d375fa99a006690862b0d42e50345"
+      "path": "native/examples/bplus-trees-1/inspect.c",
+      "bytes": 1288,
+      "sha256": "c003b8ac93c3b23e0d8949634fb563d5d7afcd1cdd7d9303becd397567afd7fd"
     },
     {
-      "path": "native/examples/bplus-trees-6.c",
-      "bytes": 4315,
-      "sha256": "3f50ac8d689f385103df2da3198af8be49b340f15bc09a864f0ee2b71d53a3e6"
+      "path": "native/examples/bplus-trees-1/lookup.c",
+      "bytes": 752,
+      "sha256": "f273ebfa061fdf16ec4794e35c584009ce8b398a9ef916c12c43b3a68f9b02a3"
+    },
+    {
+      "path": "native/examples/bplus-trees-1/main.c",
+      "bytes": 306,
+      "sha256": "1e136c8b56178033819e013b7d685e2a8d4bc1d90fb39592b1083bc5ca275310"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/README.md",
+      "bytes": 10911,
+      "sha256": "9a4cf582b8250ecffcf5a77bd221d18c099aca83feb5d558c14adbf7e2ac47ba"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/btree.h",
+      "bytes": 784,
+      "sha256": "22dcccb5ff76f469a426f02b46b7612747656942a9584e1046eea230031473aa"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/erase.c",
+      "bytes": 1616,
+      "sha256": "980b9a27e01cc9b2d3537d38bb4bd54e294efce7502e2d58f00d0e1aacba158f"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/insert.c",
+      "bytes": 1495,
+      "sha256": "e94b52d498ef386bdf64b54bc943736f72bc5cc37ee6630ae213edadef7ab90d"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/inspect.c",
+      "bytes": 1288,
+      "sha256": "c003b8ac93c3b23e0d8949634fb563d5d7afcd1cdd7d9303becd397567afd7fd"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/lookup.c",
+      "bytes": 752,
+      "sha256": "f273ebfa061fdf16ec4794e35c584009ce8b398a9ef916c12c43b3a68f9b02a3"
+    },
+    {
+      "path": "native/examples/bplus-trees-2/main.c",
+      "bytes": 462,
+      "sha256": "d68e70cce83342e4699e2e0bf85cc473d190308961115f43808db09b1c0aef62"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/README.md",
+      "bytes": 9827,
+      "sha256": "38e3020348265ceb9e2bb10020972a5ae6ee64787d011fa4a56e63e6983b9c7e"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/btree.h",
+      "bytes": 784,
+      "sha256": "22dcccb5ff76f469a426f02b46b7612747656942a9584e1046eea230031473aa"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/erase.c",
+      "bytes": 1616,
+      "sha256": "980b9a27e01cc9b2d3537d38bb4bd54e294efce7502e2d58f00d0e1aacba158f"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/insert.c",
+      "bytes": 1495,
+      "sha256": "e94b52d498ef386bdf64b54bc943736f72bc5cc37ee6630ae213edadef7ab90d"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/inspect.c",
+      "bytes": 1288,
+      "sha256": "c003b8ac93c3b23e0d8949634fb563d5d7afcd1cdd7d9303becd397567afd7fd"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/lookup.c",
+      "bytes": 752,
+      "sha256": "f273ebfa061fdf16ec4794e35c584009ce8b398a9ef916c12c43b3a68f9b02a3"
+    },
+    {
+      "path": "native/examples/bplus-trees-3/main.c",
+      "bytes": 411,
+      "sha256": "852a458f23f7f04b6a7bad9161d8bb4338a45b6d1d30fd8a608f5630a2a8af31"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/README.md",
+      "bytes": 10450,
+      "sha256": "0545e11d80f0ebe9db0476c71f9c5cc68250852e1dd9e4ecd6bf3ce76f7d35a7"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/btree.h",
+      "bytes": 784,
+      "sha256": "22dcccb5ff76f469a426f02b46b7612747656942a9584e1046eea230031473aa"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/erase.c",
+      "bytes": 1616,
+      "sha256": "980b9a27e01cc9b2d3537d38bb4bd54e294efce7502e2d58f00d0e1aacba158f"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/insert.c",
+      "bytes": 1495,
+      "sha256": "e94b52d498ef386bdf64b54bc943736f72bc5cc37ee6630ae213edadef7ab90d"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/inspect.c",
+      "bytes": 1288,
+      "sha256": "c003b8ac93c3b23e0d8949634fb563d5d7afcd1cdd7d9303becd397567afd7fd"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/lookup.c",
+      "bytes": 752,
+      "sha256": "f273ebfa061fdf16ec4794e35c584009ce8b398a9ef916c12c43b3a68f9b02a3"
+    },
+    {
+      "path": "native/examples/bplus-trees-4/main.c",
+      "bytes": 389,
+      "sha256": "d95fb36aec86fc8be6edd1256c46e5cf21b962262047f978c825177e43c1b538"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/README.md",
+      "bytes": 9912,
+      "sha256": "3886ccb30cdec8850d18b73e6bb646ab65e7883cc40ebf75916f4a20f05afa4b"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/btree.h",
+      "bytes": 784,
+      "sha256": "22dcccb5ff76f469a426f02b46b7612747656942a9584e1046eea230031473aa"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/erase.c",
+      "bytes": 1616,
+      "sha256": "980b9a27e01cc9b2d3537d38bb4bd54e294efce7502e2d58f00d0e1aacba158f"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/insert.c",
+      "bytes": 1495,
+      "sha256": "e94b52d498ef386bdf64b54bc943736f72bc5cc37ee6630ae213edadef7ab90d"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/inspect.c",
+      "bytes": 1288,
+      "sha256": "c003b8ac93c3b23e0d8949634fb563d5d7afcd1cdd7d9303becd397567afd7fd"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/lookup.c",
+      "bytes": 752,
+      "sha256": "f273ebfa061fdf16ec4794e35c584009ce8b398a9ef916c12c43b3a68f9b02a3"
+    },
+    {
+      "path": "native/examples/bplus-trees-5/main.c",
+      "bytes": 496,
+      "sha256": "32feb3dd7cab483157d850606bf4ff539e2e4e0e316f14960d10da1439cb4f32"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/README.md",
+      "bytes": 11152,
+      "sha256": "94fdd482200610214e98b58dfc5a7b6b9ff71d6833904ea36ed9fea64ded8070"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/btree.h",
+      "bytes": 784,
+      "sha256": "22dcccb5ff76f469a426f02b46b7612747656942a9584e1046eea230031473aa"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/erase.c",
+      "bytes": 1616,
+      "sha256": "980b9a27e01cc9b2d3537d38bb4bd54e294efce7502e2d58f00d0e1aacba158f"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/insert.c",
+      "bytes": 1495,
+      "sha256": "e94b52d498ef386bdf64b54bc943736f72bc5cc37ee6630ae213edadef7ab90d"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/inspect.c",
+      "bytes": 1288,
+      "sha256": "c003b8ac93c3b23e0d8949634fb563d5d7afcd1cdd7d9303becd397567afd7fd"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/lookup.c",
+      "bytes": 752,
+      "sha256": "f273ebfa061fdf16ec4794e35c584009ce8b398a9ef916c12c43b3a68f9b02a3"
+    },
+    {
+      "path": "native/examples/bplus-trees-6/main.c",
+      "bytes": 497,
+      "sha256": "046a9902dc8a4251e7453905845145e8cce0915f568873ea3458db9a66c9790c"
     },
     {
       "path": "native/examples/c-guarantees-1/README.md",
@@ -2931,8 +3116,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 44911,
-      "sha256": "80a15c2c4d92e4c9519ee681e64203bf9544deeb611c53f563e5efd8e130dbe6"
+      "bytes": 46339,
+      "sha256": "0d7ef8b02f8fc6295de215e74c4362c2eebd7bd4eda7621b6300015b1ac629f0"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -3771,8 +3956,8 @@
     },
     {
       "path": "tools/check_examples.py",
-      "bytes": 8506,
-      "sha256": "9b26430a2f0db936f9cda4aa04587c191588b3a6b766cf7c7d13061fc37ea960"
+      "bytes": 9410,
+      "sha256": "9464fc67f57a877c6fda3982bf8433d08e9501b3bb1b78d20966b0c41a892ac2"
     },
     {
       "path": "tools/check_help.py",

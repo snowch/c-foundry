@@ -1760,6 +1760,51 @@ const chapters = {
     },
     tables:{1:['[0,61)','[61,64)','slot 0'],2:['Fixed width of 5 bytes','Variable width'],4:['After both inserts','After deleting Ada','After compaction'],5:['1','2','1','3']},
     afterPredictionFigures:{3:'slots'}
+  },
+  'bplus-trees': {
+    practices: [],
+    bplusWorkshop: true,
+    starters: [
+      'root_children=3 leaf_capacity=4 splits=2\nleaf0: 1 2\nleaf1: 3 4\nleaf2: 5 6 7',
+      'leaf0 min=1 count=2\nleaf1 min=3 count=2\nleaf2 min=5 count=3\nroute5=2 route4=1 route0=0',
+      'found=1 value=60 missing=1 retained=1',
+      'leaves=2 left=2 right=3 boundary=3\nleaf0: 1 2\nleaf1: 3 4 5',
+      'keys=2 3 4 5 6 7\nvalues=20 30 40 50 60 70\ncount=6',
+      'start:\nleaf0: 1 2\nleaf1: 3 4 5\nafter delete 1:\nleaf0: 2 3\nleaf1: 4 5\nafter delete 2:\nleaf0: 3 4 5\nleaves=1 remaining=3 4 5'
+    ],
+    variants: {
+      1: [
+        { edits:[['key<=7','key<=5']],output:'root_children=2 leaf_capacity=4 splits=1\nleaf0: 1 2\nleaf1: 3 4 5' },
+        { restoreBefore:true, edits:[['key<=7','key<=18']],output:'root_children=8 leaf_capacity=4 splits=7\nleaf0: 1 2\nleaf1: 3 4\nleaf2: 5 6\nleaf3: 7 8\nleaf4: 9 10\nleaf5: 11 12\nleaf6: 13 14\nleaf7: 15 16 17 18' }
+      ],
+      2: [
+        { edits:[['key<=7','key<=6']],output:'leaf0 min=1 count=2\nleaf1 min=3 count=4\nroute5=1 route4=1 route0=0' },
+        { restoreBefore:true, edits:[['route5=','route3='],['route(&t,5)','route(&t,3)']],output:'leaf0 min=1 count=2\nleaf1 min=3 count=2\nleaf2 min=5 count=3\nroute3=1 route4=1 route0=0' },
+        { restoreBefore:true, edits:[['key<=7','key<=0']],output:'leaf0 empty\nroute5=0 route4=0 route0=0' }
+      ],
+      3: [
+        { edits:[['tree_find(&t,6,&value)','tree_find(&t,3,&value)']],output:'found=1 value=30 missing=1 retained=1' },
+        { restoreBefore:true, edits:[['tree_find(&t,6,&value)','tree_find(&t,0,&value)']],output:'found=0 value=-1 missing=1 retained=1' },
+        { restoreBefore:true, edits:[['tree_find(&t,6,&value)','tree_find(&t,1,&value)']],output:'found=1 value=10 missing=1 retained=1' },
+        { restoreBefore:true, edits:[['tree_find(&t,6,&value)','tree_find(&t,7,&value)']],output:'found=1 value=70 missing=1 retained=1' },
+        { restoreBefore:true, edits:[['tree_find(&t,6,&value)','tree_find(&t,99,&value)']],output:'found=0 value=-1 missing=1 retained=1' },
+        { restoreBefore:true, edits:[['key<=7','key<=0']],output:'found=0 value=-1 missing=1 retained=1' }
+      ],
+      4: [
+        { edits:[['key<=5','key<=6']],output:'leaves=2 left=2 right=4 boundary=3\nleaf0: 1 2\nleaf1: 3 4 5 6' },
+        { restoreBefore:true, edits:[['  for (int key=1; key<=5; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;','  int keys[]={1,3,4,5,2};\n  for (size_t i=0;i<5;++i) if (!tree_put(&t,keys[i],keys[i]*10)) return 1;']],output:'leaves=2 left=2 right=3 boundary=3\nleaf0: 1 2\nleaf1: 3 4 5' },
+        { restoreBefore:true, edits:[['key<=5','key<=4']],output:'no split' }
+      ],
+      5: [
+        { edits:[['tree_range(&t,2,8)','tree_range(&t,3,6)']],output:'keys=3 4 5\nvalues=30 40 50\ncount=3' },
+        ...['5,5','8,2','-2,0','8,10'].map(bounds=>({restoreBefore:true,edits:[['tree_range(&t,2,8)','tree_range(&t,'+bounds+')']],output:'keys=\nvalues=\ncount=0'}))
+      ],
+      6: [
+        { edits:[['  if (!tree_erase(&t,2) || !tree_valid(&t)) return 1;\n  puts("after delete 2:"); print_leaves(&t);\n','']],output:'start:\nleaf0: 1 2\nleaf1: 3 4 5\nafter delete 1:\nleaf0: 2 3\nleaf1: 4 5\nleaves=2 remaining=2 3 4 5' }
+      ]
+    },
+    tables:{1:['0','1','2'],5:['0','1','2']},
+    afterPredictionFigures:{2:'root-routing',4:'bplus-split',6:'leaf-repair'}
   }
 };
 
@@ -1894,7 +1939,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2262,6 +2307,24 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.locator('#inline-editor-host #editor').waitFor();
       await editor.fill(fixture);
       await run('page contract passed; operations=4096');
+    }
+    if (cases.bplusWorkshop) {
+      await page.goto(url+'#/chapter/bplus-trees/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/native\/chapters\/bplus-trees\/contract\.c/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/chapters/bplus-trees/contract.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      const fixture=await page.locator('#linux-source-code').inputValue();
+      assert.equal(fixture,fs.readFileSync(path,'utf8'));
+      await page.goto(url+'#/chapter/bplus-trees/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      await editor.fill(fixture);
+      await run('B+ tree contract passed; operations=10240');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
