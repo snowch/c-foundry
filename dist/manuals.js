@@ -2,6 +2,38 @@
 (() => {
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pages=()=>window.C_MANUAL_PAGES||{};
+  // mandoc's HTML fragment contains literal newlines around BR elements.
+  // With pre-wrap they produce three visible line advances for one code
+  // line. Normalize only redundant presentation markers, never source text,
+  // indentation, real blank lines, inline emphasis or documentation links.
+  function manualMarkup(page){
+    const template=document.createElement('template');template.innerHTML=page.html;
+    const root=template.content;
+    for(const pre of root.querySelectorAll('pre'))for(const br of pre.querySelectorAll('br')){
+      const before=br.previousSibling,after=br.nextSibling;
+      // The HTML parser already consumed the first newline of a PRE.
+      if(!before&&br.parentElement===pre&&after?.nodeType===Node.TEXT_NODE&&after.data.startsWith('\n')){
+        after.data=after.data.slice(1);br.remove();
+      }else if(before?.nodeType===Node.TEXT_NODE&&after?.nodeType===Node.TEXT_NODE&&before.data.endsWith('\n')&&after.data.startsWith('\n')){
+        after.data=after.data.slice(1);br.remove();
+      }
+    }
+    // Empty paragraph/BR spacers are redundant with the block margins.
+    for(const p of root.querySelectorAll('p.Pp')){
+      if(!p.textContent.trim()&&[...p.children].every(el=>el.tagName==='BR'))p.remove();
+    }
+    function neighbor(br,direction){
+      let node=br[direction];
+      while(node?.nodeType===Node.TEXT_NODE&&!node.textContent.trim())node=node[direction];
+      return node;
+    }
+    for(const br of root.querySelectorAll('br')){
+      if(br.closest('pre,p,td,th,li'))continue;
+      const before=neighbor(br,'previousSibling'),after=neighbor(br,'nextSibling');
+      if(before?.matches?.('pre,p')&&after?.matches?.('pre,p'))br.remove();
+    }
+    return template.innerHTML;
+  }
   function entry(id){return window.lessonReferences?.manualKey(id);}
   function href(id){const key=entry(id);return key?'#/manual/'+key:'#/reference/'+id;}
   const online=link=>`<a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.title)} (online, internet required, new tab)</a>`;
@@ -13,7 +45,7 @@
       return `<a href="#/chapter/first-program/6">← Finding and reading C documentation</a><article class="manual-reader"><h1 tabindex="-1">C manual pages</h1><p>These ${Object.keys(all).length} included Linux manual entries work offline after the course is saved. Section 3 describes C library functions; section 2 covers Linux system calls and section 7 gives general guidance. Search by function name, description, or a notation such as printf(3).</p><div class="manual-search-controls"><label for="manual-section-filter">Manual section<select id="manual-section-filter"><option value="all"${section==='all'?' selected':''}>All included sections</option><option value="3"${section==='3'?' selected':''}>3 — C library functions</option><option value="2">2 — Linux system calls</option><option value="7">7 — Overview and conventions</option></select></label><label for="manual-search">Find a manual page<input id="manual-search" type="search" placeholder="For example: printf, fgets, allocate" autocomplete="off"></label></div><p id="manual-count" role="status">${count} entries</p><ul id="manual-index">${Object.entries(all).map(([id,p])=>`<li data-manual-key="${escape(id)}" data-manual-section="${escape(p.section)}" data-manual-search="${escape((id+' '+p.summary).toLowerCase())}"${section!=='all'&&p.section!==section?' hidden':''}><a href="#/manual/${id}">${escape(p.name)}(${escape(p.section)})</a><p>${escape(p.summary)}</p></li>`).join('')}</ul><p><a href="manuals/NOTICE.md">Sources and licences</a></p></article>`;
     }
     const p=all[key];if(!p)return '<h1 tabindex="-1">Manual page not included</h1><p><a href="#/manual">Search the included C manual pages →</a></p>';
-    return `<a href="#/manual">← C manual pages</a><article class="manual-reader"><h1 tabindex="-1">${escape(p.name)}(${escape(p.section)})</h1><p class="manual-scope">Included Linux manual. C17 is the teaching baseline; check STANDARDS for ISO C, POSIX and Linux extensions. These pages describe Linux/glibc; an extension may be unavailable in the inline compiler or Browser Linux’s musl library.</p>${p.html}<footer aria-label="Manual source and licence"><p>Source: Linux man-pages 6.16 · <a href="manuals/source/${escape(key)}" download>Original source and copyright notice</a> · <a href="manuals/NOTICE.md">Licences and provenance</a></p></footer></article>`;
+    return `<a href="#/manual">← C manual pages</a><article class="manual-reader"><h1 tabindex="-1">${escape(p.name)}(${escape(p.section)})</h1><p class="manual-scope">Included Linux manual. C17 is the teaching baseline; check STANDARDS for ISO C, POSIX and Linux extensions. These pages describe Linux/glibc; an extension may be unavailable in the inline compiler or Browser Linux’s musl library.</p>${manualMarkup(p)}<footer aria-label="Manual source and licence"><p>Source: Linux man-pages 6.16 · <a href="manuals/source/${escape(key)}" download>Original source and copyright notice</a> · <a href="manuals/NOTICE.md">Licences and provenance</a></p></footer></article>`;
   }
   function reference(id){
     const included=entry(id);if(included)return render(included);
@@ -60,7 +92,7 @@
   const helpKey='c-foundry:help-practice:v1';
   function savedHelp(){try{return JSON.parse(localStorage.getItem(helpKey))||{};}catch(_){return {};}}
   function saveHelp(){const state=savedHelp();for(const id of ['help-prediction','help-failure','help-transfer']){const el=document.getElementById(id);if(el)state[id]=el.value;}try{localStorage.setItem(helpKey,JSON.stringify(state));}catch(_){}}
-  function sections(){const doc=new DOMParser().parseFromString(pages()['printf.3'].html,'text/html');return [...doc.querySelectorAll('.manual-text>section.Sh')].map(section=>({id:section.querySelector('h2')?.id,title:section.querySelector('h2')?.textContent.replace(/\s+/g,' ').trim(),html:section.outerHTML})).filter(section=>section.id);}
+  function sections(){const doc=new DOMParser().parseFromString(manualMarkup(pages()['printf.3']),'text/html');return [...doc.querySelectorAll('.manual-text>section.Sh')].map(section=>({id:section.querySelector('h2')?.id,title:section.querySelector('h2')?.textContent.replace(/\s+/g,' ').trim(),html:section.outerHTML})).filter(section=>section.id);}
   const starterPrompt = 'Run the starter to compare its count= line with your prediction.';
   const transferPrompt = 'Run your changed program, then inspect count= in Console.';
   function practice(){return `<section class="help-practice" aria-labelledby="help-goal"><h2 id="help-goal">1. Find printf’s return contract</h2><aside class="manual-section-callout" aria-label="Manual section numbers"><p><strong>Section 3 is for C library functions.</strong></p><p><code>printf(3)</code> is the C function’s manual; <code>printf(1)</code> is the shell command’s manual.</p></aside><p>Choose <strong>Open printf(3)</strong>. In <strong>Manual section</strong>, select <strong>RETURN VALUE</strong>. Read the first paragraph for successful printf calls and the last for errors. The middle paragraphs describe other functions; skip them for this exercise.</p><button type="button" id="help-open-manual" aria-expanded="false" aria-controls="help-manual">Open printf(3)</button><section id="help-manual" class="help-manual" hidden aria-label="printf manual"><div class="help-manual-controls"><div class="help-manual-toolbar"><strong>printf(3) · included manual</strong><button type="button" id="help-close-manual">Close manual</button></div><label for="help-manual-section">Manual section</label><select id="help-manual-section">${sections().map(s=>`<option value="${escape(s.id)}">${escape(s.title)}</option>`).join('')}</select></div><div id="help-manual-content" class="manual-reader"></div><p class="supporting">Linux/glibc manual; check STANDARDS for ISO C and extensions. You can ignore unfamiliar pointer annotations for now.</p><footer class="supporting"><p>Source: Linux man-pages 6.16 · <a href="manuals/source/printf.3" download>Original source</a> · <a href="manuals/NOTICE.md">Sources and licences</a></p></footer></section><h2>2. Predict before running</h2><p>The first call prints <code>Hi!</code> followed by a newline. What value will that call return? Write the number returned by printf. Include the newline in your reasoning.</p><div class="help-answer-fields"><label for="help-prediction">Predicted character count<input id="help-prediction" type="number" min="0" step="1" inputmode="numeric"></label><label for="help-failure">On output or encoding failure<select id="help-failure"><option value="">Choose from the manual</option><option value="zero">Always zero</option><option value="negative">A negative value</option><option value="count">The requested character count</option></select></label></div><button type="button" id="help-check-contract">Check my reading</button><p id="help-contract-feedback" role="status"></p><p id="help-run-evidence" role="status">${starterPrompt}</p></section>`;}
