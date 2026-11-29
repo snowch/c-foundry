@@ -18,7 +18,7 @@ An assumption audit checks where input sizes, arithmetic ranges, alignment, and 
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without requesting memory or dereferencing a pointer. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.
+For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without allocating or accessing an array. The bytes parameter must point to a live, writable size_t output object. The helper writes that object through *bytes on success, and leaves it unchanged on rejection. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.
 
 ### main.c
 
@@ -79,7 +79,7 @@ Before multiplying. An overflowed size may request a small allocation and later 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/1). Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0 (the output now holds a valid byte count, not 77). Change count to SIZE_MAX / sizeof(int) + 1 to test the first rejected count. No large allocation is attempted.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/1). Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0; the output object now holds 8 * sizeof(int), not 77. Then use SIZE_MAX / sizeof(int) + 1: oversize_rejected=1 output_preserved=1, so the sentinel stays 77. In both cases the later lines stay zero_rejected=1 output_preserved=1 and last_fits=1 exact_product=1. No array is allocated or accessed.
 
 ### References and help
 
@@ -105,7 +105,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Version checks are part of the decoder’s public contract. Unknown formats must not partially replace existing data.
 
-The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count.
+The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count. The existing native/cli/tinydb.c reader also checks version 1 but accepts up to 128 rows and validates the visible name through its first NUL; this eight-row audit codec also requires zero bytes from that terminator through the field end. For an Ada row, an ordinary X at file offset 16 (after the NUL) is accepted by the CLI as visible Ada and rejected by the audit reader. The version byte alone does not imply identical accepted inputs.
 
 ### main.c
 
@@ -240,17 +240,17 @@ accepted=0 preserved=1 count=1
 
 The eight bytes are otherwise a valid version-1 empty table. With version 99 the codec rejects. The caller checks every logical field of its original row. Version 1 instead accepts an empty table and publishes count zero; no old row is part of the live logical result.
 
-**Actual empty table header candidate**
+**Independently verified version-1 reader compatibility (all other fields valid unless noted)**
 
-| Offset | Bytes | Meaning |
+| File case | Existing CLI reader (128 rows) | Bounded audit reader (8 rows) |
 | --- | --- | --- |
-| 0–3 | 54 44 42 31 | TDB1 magic |
-| 4 | 63 (99) | Unsupported version |
-| 5 | 28 (40) | Row width |
-| 6 | 00 | Row count zero |
-| 7 | 00 | Reserved |
+| Canonical 0–8 rows | Accept | Accept |
+| Canonical 9–128 rows | Accept | Reject; preserve |
+| Nonzero byte after name NUL | Accept visible name | Reject; preserve |
+| Malformed UTF-8 | Reject | Reject; preserve |
+| Unsupported version | Reject | Reject; preserve |
 
-**Watch for:** Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration.
+**Watch for:** Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration. A migration needs an explicitly defined common subset and validation of both source and destination; no migration is implemented here.
 
 **Check:** What is the live-state result after unknown-version rejection?
 
@@ -263,7 +263,7 @@ The previous state remains. The loader commits its temporary state only after fu
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result.
+**Try:** Edit the example in Browser Linux.  Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result. Then run python3 tools/check_reader_compatibility.py --compiler gcc in Browser Linux. It constructs separate ordinary TDB1 fixtures and runs both actual readers, checks visible rows and preservation on audit rejection. No migration or stricter CLI behavior is implemented.
 
 ### References and help
 
@@ -899,8 +899,9 @@ Audit TinyDB assumptions, separate its codec from file access, and compare brows
 
 1. Read native/portability/README.md and complete its assumptions table for your assembled database. Keep portable byte logic separate from host operations.
 2. Use Browser Linux with the original topic 5 source: make example EXAMPLE=hardening-tinydb-5 KEEP_FILES=1 ; then python3 tools/check_release_fixture.py .build/files/hardening-tinydb-5/audit-output.tdb. The exact original 88-byte fixture must pass. Change score in a separate draft and compare bytes, size and decoded fields; do not overwrite a file you want to preserve.
-3. Run make check-portability CC=gcc and repeat CC=clang; compare actual reports and hosted producer/consumer jobs. Read the fixture assertions in native/portability/tests.c.
-4. Document what a future replacement/durability interface would promise. The current adapter creates new files only; it does not implement replacement, locks, or power-loss durability.
+3. Run python3 tools/check_reader_compatibility.py --compiler gcc in Browser Linux; compare the existing CLI and canonical audit reader on independent fixtures (0,1,8,9,128 rows, post-NUL suffix, malformed UTF-8, unknown version). Inspect both reader policies; no format migration is supplied.
+4. Run make check-portability CC=gcc and repeat CC=clang; compare actual reports and hosted producer/consumer jobs. Read the fixture assertions in native/portability/tests.c.
+5. Document what a future replacement/durability interface would promise. The current adapter creates new files only; it does not implement replacement, locks, or power-loss durability.
 
 ### Check your work
 

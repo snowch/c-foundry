@@ -735,7 +735,7 @@ window.PART_SEVEN = {
     "topics": {
       "1": {
         "intro": "An assumption audit checks where input sizes, arithmetic ranges, alignment, and lifetimes cross API boundaries.",
-        "explanation": "For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without requesting memory or dereferencing a pointer. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.",
+        "explanation": "For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without allocating or accessing an array. The bytes parameter must point to a live, writable size_t output object. The helper writes that object through *bytes on success, and leaves it unchanged on rejection. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.",
         "code": "#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n\nbool int_array_bytes(size_t count, size_t *bytes) {\n    if (!count || count > SIZE_MAX / sizeof(int)) return false;\n    *bytes = count * sizeof(int);\n    return true;\n}\nint main(void) {\n    _Static_assert(sizeof(int) > 1, \"fixture requires multi-byte int\");\n    size_t count = SIZE_MAX, bytes = 77;\n    bool accepted = int_array_bytes(count, &bytes);\n    printf(\"oversize_rejected=%d output_preserved=%d\\n\", !accepted, bytes == 77);\n    bytes = 77;\n    bool zero = int_array_bytes(0, &bytes);\n    printf(\"zero_rejected=%d output_preserved=%d\\n\", !zero, bytes == 77);\n    size_t last = SIZE_MAX / sizeof(int);\n    bool fits = int_array_bytes(last, &bytes);\n    printf(\"last_fits=%d exact_product=%d\\n\", fits, bytes == last * sizeof(int));\n    return 0;\n}\n",
         "expected": "oversize_rejected=1 output_preserved=1\nzero_rejected=1 output_preserved=1\nlast_fits=1 exact_product=1",
         "walkthrough": "The SIZE_MAX count fails the division bound, leaving bytes at 77. Reset the sentinel and reject zero by policy. The last mathematically fitting count multiplies safely. None of these calls allocates memory.",
@@ -747,7 +747,7 @@ window.PART_SEVEN = {
         ],
         "answer": 0,
         "why": "An overflowed size may request a small allocation and later cause an out-of-bounds write.",
-        "tryit": "Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0 (the output now holds a valid byte count, not 77). Change count to SIZE_MAX / sizeof(int) + 1 to test the first rejected count. No large allocation is attempted.",
+        "tryit": "Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0; the output object now holds 8 * sizeof(int), not 77. Then use SIZE_MAX / sizeof(int) + 1: oversize_rejected=1 output_preserved=1, so the sentinel stays 77. In both cases the later lines stay zero_rejected=1 output_preserved=1 and last_fits=1 exact_product=1. No array is allocated or accessed.",
         "input": "",
         "runtime": "native",
         "browser": {
@@ -756,11 +756,11 @@ window.PART_SEVEN = {
       },
       "2": {
         "intro": "Version checks are part of the decoder’s public contract. Unknown formats must not partially replace existing data.",
-        "explanation": "The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count.",
+        "explanation": "The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count. The existing native/cli/tinydb.c reader also checks version 1 but accepts up to 128 rows and validates the visible name through its first NUL; this eight-row audit codec also requires zero bytes from that terminator through the field end. For an Ada row, an ordinary X at file offset 16 (after the NUL) is accepted by the CLI as visible Ada and rejected by the audit reader. The version byte alone does not imply identical accepted inputs.",
         "code": "#include \"portable.h\"\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    unsigned char header[8] = {0x54, 0x44, 0x42, 0x31, 99, 40, 0, 0};\n    PortTable live; memset(&live, 0, sizeof live);\n    live.count = 1;\n    live.rows[0].id = 9;\n    strcpy(live.rows[0].name, \"Keep\");\n    live.rows[0].score = 17;\n    bool accepted = port_decode(header, sizeof header, &live);\n    bool retained = live.count == 1 && live.rows[0].id == 9 &&\n                    strcmp(live.rows[0].name, \"Keep\") == 0 && live.rows[0].score == 17;\n    printf(\"accepted=%d preserved=%d count=%zu\\n\", accepted, retained, live.count);\n    return 0;\n}\n",
         "expected": "accepted=0 preserved=1 count=1",
         "walkthrough": "The eight bytes are otherwise a valid version-1 empty table. With version 99 the codec rejects. The caller checks every logical field of its original row. Version 1 instead accepts an empty table and publishes count zero; no old row is part of the live logical result.",
-        "pitfall": "Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration.",
+        "pitfall": "Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration. A migration needs an explicitly defined common subset and validation of both source and destination; no migration is implemented here.",
         "question": "What is the live-state result after unknown-version rejection?",
         "choices": [
           "A partially decoded replacement",
@@ -768,7 +768,7 @@ window.PART_SEVEN = {
         ],
         "answer": 1,
         "why": "The loader commits its temporary state only after full validation.",
-        "tryit": "Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result.",
+        "tryit": "Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result. Then run python3 tools/check_reader_compatibility.py --compiler gcc in Browser Linux. It constructs separate ordinary TDB1 fixtures and runs both actual readers, checks visible rows and preservation on audit rejection. No migration or stricter CLI behavior is implemented.",
         "input": "",
         "runtime": "native",
         "files": {
@@ -777,37 +777,37 @@ window.PART_SEVEN = {
           "codec.c": "/* Portable core: no filesystem, process, locale, or native-layout dependency. */\n#include \"portable.h\"\n#include <string.h>\n\nstatic uint32_t get32(const unsigned char *bytes) {\n    uint32_t value = 0;\n    for (unsigned i = 0; i < 4; ++i) value |= (uint32_t)bytes[i] << (8 * i);\n    return value;\n}\nstatic void put32(unsigned char *bytes, uint32_t value) {\n    for (unsigned i = 0; i < 4; ++i) bytes[i] = (unsigned char)(value >> (8 * i));\n}\nstatic bool name_ok(const char name[32]) {\n    const unsigned char *p = (const unsigned char *)name;\n    const char *end = memchr(name, 0, 32);\n    if (!end || end == name) return false;\n    size_t n = (size_t)(end - name);\n    for (size_t i = n; i < 32; ++i) if (p[i] != 0) return false;\n    for (size_t i = 0; i < n;) {\n        unsigned char ch = p[i];\n        if (ch < 32 || ch == 127) return false;\n        if (ch < 128) { ++i; continue; }\n        size_t width = ch >= 0xc2 && ch <= 0xdf ? 2 : ch >= 0xe0 && ch <= 0xef ? 3 : ch >= 0xf0 && ch <= 0xf4 ? 4 : 0;\n        if (!width || width > n - i) return false;\n        for (size_t j = 1; j < width; ++j) if ((p[i+j] & 0xc0) != 0x80) return false;\n        if ((ch == 0xe0 && p[i+1] < 0xa0) || (ch == 0xed && p[i+1] >= 0xa0) ||\n            (ch == 0xf0 && p[i+1] < 0x90) || (ch == 0xf4 && p[i+1] >= 0x90)) return false;\n        i += width;\n    }\n    return true;\n}\nstatic bool table_ok(const PortTable *table) {\n    if (table->count > PORT_CAPACITY) return false;\n    for (size_t i = 0; i < table->count; ++i) {\n        if (!table->rows[i].id || !name_ok(table->rows[i].name)) return false;\n        for (size_t j = 0; j < i; ++j) if (table->rows[j].id == table->rows[i].id) return false;\n    }\n    return true;\n}\nbool port_encode(const PortTable *table, unsigned char *bytes, size_t capacity, size_t *size) {\n    if (!table_ok(table)) return false;\n    size_t n = 8 + table->count * 40;\n    if (capacity < n) return false;\n    unsigned char next[PORT_BYTES] = {0x54, 0x44, 0x42, 0x31, 1, 40, 0, 0};\n    next[6] = (unsigned char)table->count;\n    for (size_t i = 0; i < table->count; ++i) {\n        unsigned char *row = next + 8 + i * 40;\n        put32(row, table->rows[i].id);\n        memcpy(row + 4, table->rows[i].name, 32);\n        put32(row + 36, table->rows[i].score);\n    }\n    memcpy(bytes, next, n); *size = n;\n    return true;\n}\nbool port_decode(const unsigned char *bytes, size_t size, PortTable *out) {\n    static const unsigned char magic[] = {0x54, 0x44, 0x42, 0x31};\n    if (size < 8 || memcmp(bytes, magic, 4) != 0 || bytes[4] != 1 || bytes[5] != 40 ||\n        bytes[6] > PORT_CAPACITY || bytes[7] != 0 || size != 8 + (size_t)bytes[6] * 40) return false;\n    PortTable next; memset(&next, 0, sizeof next); next.count = bytes[6];\n    for (size_t i = 0; i < next.count; ++i) {\n        const unsigned char *row = bytes + 8 + i * 40;\n        next.rows[i].id = get32(row);\n        memcpy(next.rows[i].name, row + 4, 32);\n        next.rows[i].score = get32(row + 36);\n    }\n    if (!table_ok(&next)) return false;\n    *out = next; return true;\n}\n"
         },
         "exampleTable": {
-          "caption": "Actual empty table header candidate",
+          "caption": "Independently verified version-1 reader compatibility (all other fields valid unless noted)",
           "headings": [
-            "Offset",
-            "Bytes",
-            "Meaning"
+            "File case",
+            "Existing CLI reader (128 rows)",
+            "Bounded audit reader (8 rows)"
           ],
           "rows": [
             [
-              "0–3",
-              "54 44 42 31",
-              "TDB1 magic"
+              "Canonical 0–8 rows",
+              "Accept",
+              "Accept"
             ],
             [
-              "4",
-              "63 (99)",
-              "Unsupported version"
+              "Canonical 9–128 rows",
+              "Accept",
+              "Reject; preserve"
             ],
             [
-              "5",
-              "28 (40)",
-              "Row width"
+              "Nonzero byte after name NUL",
+              "Accept visible name",
+              "Reject; preserve"
             ],
             [
-              "6",
-              "00",
-              "Row count zero"
+              "Malformed UTF-8",
+              "Reject",
+              "Reject; preserve"
             ],
             [
-              "7",
-              "00",
-              "Reserved"
+              "Unsupported version",
+              "Reject",
+              "Reject; preserve"
             ]
           ]
         }
@@ -901,6 +901,7 @@ window.PART_SEVEN = {
       "tasks": [
         "Read native/portability/README.md and complete its assumptions table for your assembled database. Keep portable byte logic separate from host operations.",
         "Use Browser Linux with the original topic 5 source: make example EXAMPLE=hardening-tinydb-5 KEEP_FILES=1 ; then python3 tools/check_release_fixture.py .build/files/hardening-tinydb-5/audit-output.tdb. The exact original 88-byte fixture must pass. Change score in a separate draft and compare bytes, size and decoded fields; do not overwrite a file you want to preserve.",
+        "Run python3 tools/check_reader_compatibility.py --compiler gcc in Browser Linux; compare the existing CLI and canonical audit reader on independent fixtures (0,1,8,9,128 rows, post-NUL suffix, malformed UTF-8, unknown version). Inspect both reader policies; no format migration is supplied.",
         "Run make check-portability CC=gcc and repeat CC=clang; compare actual reports and hosted producer/consumer jobs. Read the fixture assertions in native/portability/tests.c.",
         "Document what a future replacement/durability interface would promise. The current adapter creates new files only; it does not implement replacement, locks, or power-loss durability."
       ],

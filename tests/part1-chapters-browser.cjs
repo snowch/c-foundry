@@ -2598,7 +2598,13 @@ async function verifyChapter(browser, url, chapter, cases) {
     }
     if (cases.hardeningWorkshop) {
       await page.goto(url+'#/chapter/hardening-tinydb/2');
-      assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['0–3','4','5','6','7']);
+      assert.deepEqual(await page.locator('.lesson-table tbody tr').evaluateAll(rows=>rows.map(row=>Array.from(row.cells).map(cell=>cell.textContent))),[
+        ['Canonical 0–8 rows','Accept','Accept'],
+        ['Canonical 9–128 rows','Accept','Reject; preserve'],
+        ['Nonzero byte after name NUL','Accept visible name','Reject; preserve'],
+        ['Malformed UTF-8','Reject','Reject; preserve'],
+        ['Unsupported version','Reject','Reject; preserve']
+      ]);
       await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=hardening-tinydb-2 RUN_ONLY=1');
       const tools=page.locator('#linux-source-tools');
@@ -2618,6 +2624,7 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/hardening-tinydb/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/python3 tools\/check_release_fixture\.py \.build\/files\/hardening-tinydb-5\/audit-output\.tdb/);
+      assert.match(await practice.textContent(),/python3 tools\/check_reader_compatibility\.py --compiler gcc/);
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-portability');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-portability');

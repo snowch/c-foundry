@@ -360,6 +360,15 @@ function collect(chapterId, revision, overrides = {}) {
             }
           }
         }
+        if (chapterId === 'hardening-tinydb') {
+          const tool = 'tools/check_reader_compatibility.py';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', tool], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, tool) || fs.existsSync(tool);
+          if (exists) for (const [index, line] of sourceText(tool).split('\n').entries()) {
+            if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
         if (chapterId === 'portable-c') {
           const tool = 'tools/check_portability.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
@@ -686,5 +695,9 @@ if (mode === '--diff') {
   const changedReadme = mutate(fs.readFileSync(portableReadme, 'utf8'), 'The independent checker accepts only the original Ada90/Grace80 fixture.', 'Unreviewed checker claim.');
   assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [portableReadme]: changedReadme }),
     'hardening-tinydb', hardeningAudit), /native\/portability\/README\.md line/);
+  const readerTool = 'tools/check_reader_compatibility.py';
+  const changedReader = mutate(fs.readFileSync(readerTool, 'utf8'), 'noncanonical-padding', 'unreviewed fixture label');
+  assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [readerTool]: changedReader }),
+    'hardening-tinydb', hardeningAudit), /tools\/check_reader_compatibility\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

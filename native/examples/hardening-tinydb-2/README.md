@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Version checks are part of the decoder’s public contract. Unknown formats must not partially replace existing data.
 
-The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count.
+The authored header is an independently specified complete empty-table candidate. Byte 4 holds the version; only version 1 is accepted by this codec. Byte 5 is the row width, byte 6 the count, byte 7 reserved zero. port_decode validates header and complete length before building a temporary table; assigns the caller only after all rows pass validation. Unknown version 99 rejects without modifying the live row's id, name, score or count. The existing native/cli/tinydb.c reader also checks version 1 but accepts up to 128 rows and validates the visible name through its first NUL; this eight-row audit codec also requires zero bytes from that terminator through the field end. For an Ada row, an ordinary X at file offset 16 (after the NUL) is accepted by the CLI as visible Ada and rejected by the audit reader. The version byte alone does not imply identical accepted inputs.
 
 ### main.c
 
@@ -141,17 +141,17 @@ accepted=0 preserved=1 count=1
 
 The eight bytes are otherwise a valid version-1 empty table. With version 99 the codec rejects. The caller checks every logical field of its original row. Version 1 instead accepts an empty table and publishes count zero; no old row is part of the live logical result.
 
-**Actual empty table header candidate**
+**Independently verified version-1 reader compatibility (all other fields valid unless noted)**
 
-| Offset | Bytes | Meaning |
+| File case | Existing CLI reader (128 rows) | Bounded audit reader (8 rows) |
 | --- | --- | --- |
-| 0–3 | 54 44 42 31 | TDB1 magic |
-| 4 | 63 (99) | Unsupported version |
-| 5 | 28 (40) | Row width |
-| 6 | 00 | Row count zero |
-| 7 | 00 | Reserved |
+| Canonical 0–8 rows | Accept | Accept |
+| Canonical 9–128 rows | Accept | Reject; preserve |
+| Nonzero byte after name NUL | Accept visible name | Reject; preserve |
+| Malformed UTF-8 | Reject | Reject; preserve |
+| Unsupported version | Reject | Reject; preserve |
 
-**Watch for:** Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration.
+**Watch for:** Do not infer support for a new version from the existence of an old reader. A migration should read a verified source, produce a separately validated result and preserve the original file; this fixture does not implement migration. A migration needs an explicitly defined common subset and validation of both source and destination; no migration is implemented here.
 
 **Check:** What is the live-state result after unknown-version rejection?
 
@@ -164,7 +164,7 @@ The previous state remains. The loader commits its temporary state only after fu
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result.
+**Try:** Edit the example in Browser Linux.  Select native/examples/hardening-tinydb-2/main.c in Browser Linux. Change header version 99 to 1 and run edited source: accepted=1 preserved=0 count=0. Change it to 2: accepted=0 preserved=1 count=1. Inspect the header checks in codec.c; the version policy, not a guessed struct layout, determines the result. Then run python3 tools/check_reader_compatibility.py --compiler gcc in Browser Linux. It constructs separate ordinary TDB1 fixtures and runs both actual readers, checks visible rows and preservation on audit rejection. No migration or stricter CLI behavior is implemented.
 
 ### References and help
 
