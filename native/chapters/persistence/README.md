@@ -2,7 +2,7 @@
 
 Part 5: Build TinyDB. Teaching baseline: C17.
 
-Define bytes independently of structs, check every stream operation, and load untrusted files into a temporary validated table.
+Define the bytes of a file independently of struct layout. Save and load a bounded flat TDB1 record file, then learn a separate fixed-page addressing abstraction. Loading validates a temporary table before replacing live rows. These are separate teaching components, not a paged database or a crash-durable transaction protocol; the bundled TinyDB CLI and later portability target have their own contracts.
 
 ## Outcomes
 
@@ -12,11 +12,11 @@ Define bytes independently of structs, check every stream operation, and load un
 
 ## 25.1 Encoding a file header and schema
 
-A file header identifies a format and states how to interpret the remaining bytes. Unknown versions should fail clearly.
+A header is a small byte sequence at the start of a file that identifies its format and supplies information for reading it. Unsupported versions require rejection or an explicit migration.
 
 Also editable and runnable inline in the browser course. Run and change the format example here. The same source also builds with a native C17 toolchain.
 
-The teaching format begins with ASCII TDB1, version byte one, record-size byte forty, a one-byte row count, and a reserved zero byte. It requires eight-bit bytes and exact-width uint32_t. The count is capped by the bounded table; a larger format would use wider lengths and checked offset calculations. Header bytes are a protocol, not the memory layout of a C header struct.
+The header has eight bytes: offsets 0–3 are magic TDB1 (54 44 42 31 hexadecimal); offset 4 is version 1; offset 5 is record width 40 decimal (0x28); offset 6 is row count, at most eight; offset 7 is reserved zero. For n records the complete flat file needs 8 + 40n bytes. This example checks CHAR_BIT == 8; later records use uint32_t. Magic identifies a format, not authenticity. This starter only constructs the header array, not a complete file.
 
 ### A header tells a decoder how to read the following bytes
 
@@ -46,13 +46,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** How long would a complete file with two declared records be?
+
 Output:
 
 ```text
 version=1 record_bytes=40 rows=2 reserved=0
 ```
 
-Every offset has a documented meaning. A loader must validate all these fields before using the row count to read records.
+The array advertises two records. Console prints version 1, width 40, rows 2 and reserved 0. A valid complete file would have 88 bytes; the array has only eight. The reader must check magic, version, width, reserved byte, count, all declared records and clean end of file.
 
 **Watch for:** An application must not treat an unknown version as if it were the current format.
 
@@ -67,7 +69,9 @@ Explicit rejection or a defined migration path. Different layouts need deliberat
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/1). In main.c, change header[6] from 2 to 3 in the initializer. Run code and compare version=, record_bytes=, and rows=. This header task changes the advertised count. What further check would a complete file reader need before accepting that count?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/1). Change header[6] from 2 to 3. Predict the fields, run and calculate the required complete file length: 128 bytes. The array is still eight bytes; the 128-byte total is a coincidence, not pager integration.
+
+**Extend the example:** Use the later loader to reject a wrong magic, version, record width, reserved byte and count. The loader must not publish the replacement table until all checks succeed.
 
 ### References and help
 
@@ -91,11 +95,11 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 25.2 Serializing rows without dumping raw structs
 
-Serialization must encode field widths and byte order explicitly. Raw struct dumps expose padding and native representation assumptions.
+Encode the specified fields and bytes, not a C struct’s object representation.
 
-Also editable and runnable inline in the browser course. Run and change the format example here. The same source also builds with a native C17 toolchain.
+Also editable and runnable inline in the browser course. Run the focused codec in the browser or GCC. Reset loads the current source tabs; Undo replacement recovers an earlier runnable single-file draft.
 
-A record contains four little-endian ID bytes, 32 name bytes with a required terminator and a nonempty name, and four little-endian score bytes. The encoder clears spare name bytes for reproducible output. The decoder checks length and validity before assigning the output row. Numeric ranges and name ownership stay consistent with the in-memory schema.
+A 40-byte record stores the little-endian uint32_t ID at offsets 0–3, a 32-byte nonempty terminated name at 4–35, and little-endian score at 36–39. encode_row checks fields, clears all output bytes, copies only the name bytes before NUL and encodes the two numbers. decode_row first checks exact size and validity, builds a local Row and assigns only on success. It accepts any bytes after the first name NUL and normalizes the unused suffix to zeros in the decoded Row; it does not validate UTF-8. The encoder/decoder assume valid nonoverlapping pointers with space for the stated record/Row. Eight-bit bytes and uint32_t are required. Inspect codec.c for the helpers.
 
 ### A file format chooses its byte order
 
@@ -108,63 +112,48 @@ Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the c
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "codec.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { TABLE_CAP = 8 };
+int main(void) {
+  Row row = {513, "Ada", 90}, copy = {0};
+  unsigned char bytes[ROW_BYTES];
+  if (!encode_row(bytes,&row) || !decode_row(bytes,sizeof bytes,&copy)) return 1;
+  printf("id_bytes=%u,%u,%u,%u row=%" PRIu32 ":%s:%" PRIu32 "\n",
+         (unsigned)bytes[0],(unsigned)bytes[1],(unsigned)bytes[2],(unsigned)bytes[3],
+         copy.id,copy.name,copy.score);
+  return 0;
+}
+```
+
+### codec.h
+
+```c
+#ifndef CODEC_H
+#define CODEC_H
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#endif
+```
+
+### codec.c
+
+```c
+#include "codec.h"
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -189,58 +178,14 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
-
-int main(void) {
-  Row row = {513, "Ada", 90}, copy = {0};
-  unsigned char bytes[ROW_BYTES];
-  if (!encode_row(bytes, &row) || !decode_row(bytes, sizeof bytes, &copy))
-    return 1;
-  printf("id_bytes=%u,%u,%u,%u row=%u:%s:%u\n", (unsigned)bytes[0], (unsigned)bytes[1], (unsigned)bytes[2],
-         (unsigned)bytes[3], (unsigned)copy.id, copy.name, (unsigned)copy.score);
-  return 0;
-}
 ```
+
+**Predict before running:** Which of the four ID bytes is nonzero for 513?
 
 Output:
 
@@ -248,7 +193,7 @@ Output:
 id_bytes=1,2,0,0 row=513:Ada:90
 ```
 
-The ID 513 is 1+2·256, so its first two bytes are one and two. The name is copied into owned embedded storage.
+ID 513 is 0x00000201, encoded as 01 02 00 00 in hex. On the supported ASCII-compatible target Ada starts 41 64 61 00; the suffix is zero through offset 35. Score 90 stores 5a 00 00 00. Console displays the decimal ID bytes and decoded row, not the entire record.
 
 **Watch for:** A round trip alone can hide matching encoder/decoder bugs; also compare independently specified bytes.
 
@@ -263,7 +208,9 @@ No. Its forty bytes are specified by offsets, independent of struct padding.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/2). In main.c, change the first initializer value 513 to 258. Run code and compare id_bytes= and the decoded row=. Which position holds the least significant byte?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/2). Change ID 513 to 258. Predict id_bytes and the decoded row. Run and explain the little-endian order. Expected decimal bytes are 2,1,0,0.
+
+**Extend the example:** Restore the starter. Add a hex dump before return: for (size_t i=0; i<ROW_BYTES; ++i) printf("%02x ", (unsigned)bytes[i]); then puts("");. Compare with independent byte ranges for ID, name, score. Test 31-byte name, invalid zero ID, unterminated name, maximum score and rejected decode using the workshop fixture.
 
 ### References and help
 
@@ -295,175 +242,79 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 25.3 Reading and writing fixed-size pages
 
-Fixed-size pages give storage a simple addressing unit. A page number maps to an offset only after range and multiplication checks.
+A database page is a fixed-size block addressed by number. It is not an OS virtual-memory page or CPU cache line. This separate page-file model is not the flat row format.
 
-The pager uses 128-byte pages and permits writing an existing page or appending exactly the next page. Reads reject IDs outside the known count. fseek positions the update stream before switching between reads and writes. These checks establish logical addressing; successful buffered I/O alone does not promise crash durability.
+Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks that the full page extent fits size_t and long before multiplication/conversion to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "pager.h"
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+int main(void) {
+  FILE *f=tmpfile();
+  if (!f) return 1;
+  Pager p={f,0};
+  unsigned char page[PAGE_BYTES]={0},copy[PAGE_BYTES];
+  page[7]=42;
+  if (!write_page(&p,0,page) || !read_page(&p,0,copy)) { fclose(f); return 1; }
+  unsigned marker=copy[7];
+  bool missing=!read_page(&p,1,copy);
+  printf("pages=%zu byte7=%u missing=%d\n",p.pages,marker,missing);
+  return fclose(f)!=0;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-bool encode_row(unsigned char *out, const Row *row) {
-  if (!row->id || !memchr(row->name, 0, 32) || !row->name[0])
-    return false;
-  memset(out, 0, ROW_BYTES);
-  put32(out, row->id);
-  memcpy(out + 4, row->name, strlen(row->name));
-  put32(out + 36, row->score);
+```
+
+### pager.h
+
+```c
+#ifndef PAGER_H
+#define PAGER_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+enum { PAGE_BYTES = 128 };
+typedef struct { FILE *file; size_t pages; } Pager;
+bool page_offset(size_t id, long *out);
+bool write_page(Pager *p, size_t id, const unsigned char *data);
+bool read_page(Pager *p, size_t id, unsigned char *out);
+#endif
+```
+
+### pager.c
+
+```c
+#include "pager.h"
+#include <limits.h>
+#include <stdint.h>
+
+bool page_offset(size_t id, long *out) {
+  if (id > SIZE_MAX / PAGE_BYTES) return false;
+  size_t start=id * PAGE_BYTES;
+  if (start > SIZE_MAX - PAGE_BYTES ||
+      (uintmax_t)start > (uintmax_t)LONG_MAX - PAGE_BYTES) return false;
+  *out=(long)start;
   return true;
 }
-bool decode_row(const unsigned char *in, size_t n, Row *out) {
-  if (n != ROW_BYTES || get32(in) == 0 || !memchr(in + 4, 0, 32) || in[4] == 0)
-    return false;
-  Row row = {0};
-  row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
-  row.score = get32(in + 36);
-  *out = row;
-  return true;
-}
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
-typedef struct {
-  FILE *file;
-  size_t pages;
-} Pager;
-bool write_page(Pager *p, size_t id, const unsigned char *bytes) {
-  if (id > p->pages || id > (size_t)LONG_MAX / PAGE_BYTES)
-    return false;
-  if (fseek(p->file, (long)(id * PAGE_BYTES), SEEK_SET) != 0 ||
-      fwrite(bytes, 1, PAGE_BYTES, p->file) != PAGE_BYTES)
-    return false;
-  if (id == p->pages)
-    ++p->pages;
+bool write_page(Pager *p, size_t id, const unsigned char *data) {
+  long offset;
+  if (id>p->pages || !page_offset(id,&offset)) return false;
+  if (fseek(p->file,offset,SEEK_SET)!=0 ||
+      fwrite(data,1,PAGE_BYTES,p->file)!=PAGE_BYTES || fflush(p->file)!=0) return false;
+  if (id==p->pages) ++p->pages;
   return true;
 }
 bool read_page(Pager *p, size_t id, unsigned char *out) {
-  if (id >= p->pages || id > (size_t)LONG_MAX / PAGE_BYTES)
-    return false;
-  return fseek(p->file, (long)(id * PAGE_BYTES), SEEK_SET) == 0 &&
-         fread(out, 1, PAGE_BYTES, p->file) == PAGE_BYTES;
-}
-
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  Pager p = {f, 0};
-  unsigned char page[PAGE_BYTES] = {0}, copy[PAGE_BYTES];
-  page[7] = 42;
-  bool ok = write_page(&p, 0, page) && read_page(&p, 0, copy);
-  if (!ok) {
-    fclose(f);
-    return 1;
-  }
-  printf("pages=%zu byte7=%u missing=%d\n", p.pages, copy[7],
-         !read_page(&p, 1, copy));
-  if (fclose(f) != 0)
-    return 1;
-  return 0;
+  long offset;
+  if (id>=p->pages || !page_offset(id,&offset)) return false;
+  return fseek(p->file,offset,SEEK_SET)==0 &&
+         fread(out,1,PAGE_BYTES,p->file)==PAGE_BYTES;
 }
 ```
+
+**Predict before running:** Which page ID is missing after appending page zero?
 
 Output:
 
@@ -471,7 +322,7 @@ Output:
 pages=1 byte7=42 missing=1
 ```
 
-The first write establishes page zero. Reading page one fails before accessing a nonexistent page.
+tmpfile opens an empty binary update stream. Write page 0 with marker 42 at byte 7, then read it. The attempt to read page 1 is rejected before I/O. The marker is captured and the rejection evaluated in separate statements before printing.
 
 **Watch for:** An unchecked page_id×page_size can overflow before fseek receives the offset.
 
@@ -486,13 +337,16 @@ Exactly the current page count. This pager rejects gaps and tracks contiguous in
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/persistence-3/main.c, change page[7] = 42; to page[7] = 17;. Repeat the terminal command. Compare pages=, byte7=, and missing=. Which evidence comes from reading a stored byte and which comes from checking page bounds?
+**Try:** Edit the example in Browser Linux.  Open native/examples/persistence-3/main.c in Browser Linux’s source editor. Change page[7]=42 to page[7]=17. Choose Run edited source in Linux and predict pages=1 byte7=17 missing=1.
+
+**Extend the example:** Restore the starter. Append page 1 with marker 99, read both pages and verify markers at file offsets 7 and 135. Overwrite page 0 and verify count stays two. Test gap write and missing read; compare all bytes and count on pre-I/O rejection using the pager contract fixture.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: database file format (included in the explanation above) — Compare explicit headers, page layouts, and encoding rules with the teaching format.
+- [Read fflush(3)](../../manuals/fflush.3.txt) (included) — Read the stream-buffer contract; it does not promise storage-device durability.
 - [Read stdio(3)](../../manuals/stdio.3.txt) (included) — stdio - standard input/output library functions
 
 **Optional further reading (internet required):**
@@ -510,179 +364,87 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 25.4 Building a pager abstraction
 
-A pager centralizes page addressing and I/O errors so higher layers do not duplicate those checks. Its lifecycle includes stream ownership.
+A pager concentrates address arithmetic and stream operations in one interface, with explicit ownership and failure behavior.
 
-The Pager borrows an already opened FILE; its caller is responsible for closing it. write_page may fail and higher layers must stop rather than treating the page as committed. This minimal layer tracks initialized page count but has no cache, dirty flags, transaction log, or durable commit protocol. Later chapters add those capabilities behind explicit contracts.
+Pager borrows a FILE pointer and counts initialized pages. The caller opens and closes the stream. write_page rejects gaps before seeking, and a failed seek, short write or failed flush leaves logical count unchanged. The bytes may nevertheless be partially changed on I/O failure; treat such a file as potentially inconsistent. Read failures after I/O can partly change the destination. Pre-I/O bounds failures do not touch it. Both lessons use the same pager implementation; there is no transaction or crash-durable guarantee.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "pager.h"
+#include <stdio.h>
+
+int main(void) {
+  FILE *f=tmpfile();
+  if (!f) return 1;
+  Pager p={f,0};
+  unsigned char page[PAGE_BYTES]={0},copy[PAGE_BYTES];
+  page[0]=9;
+  bool gap=!write_page(&p,2,page);
+  size_t after_gap=p.pages;
+  bool valid=write_page(&p,0,page) && read_page(&p,0,copy);
+  printf("gap_rejected=%d after_gap=%zu valid=%d pages=%zu marker=%u\n",
+         gap,after_gap,valid,p.pages,valid?(unsigned)copy[0]:0);
+  return fclose(f)!=0 || !valid;
+}
+```
+
+### pager.h
+
+```c
+#ifndef PAGER_H
+#define PAGER_H
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+enum { PAGE_BYTES = 128 };
+typedef struct { FILE *file; size_t pages; } Pager;
+bool page_offset(size_t id, long *out);
+bool write_page(Pager *p, size_t id, const unsigned char *data);
+bool read_page(Pager *p, size_t id, unsigned char *out);
+#endif
+```
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-bool encode_row(unsigned char *out, const Row *row) {
-  if (!row->id || !memchr(row->name, 0, 32) || !row->name[0])
-    return false;
-  memset(out, 0, ROW_BYTES);
-  put32(out, row->id);
-  memcpy(out + 4, row->name, strlen(row->name));
-  put32(out + 36, row->score);
+### pager.c
+
+```c
+#include "pager.h"
+#include <limits.h>
+#include <stdint.h>
+
+bool page_offset(size_t id, long *out) {
+  if (id > SIZE_MAX / PAGE_BYTES) return false;
+  size_t start=id * PAGE_BYTES;
+  if (start > SIZE_MAX - PAGE_BYTES ||
+      (uintmax_t)start > (uintmax_t)LONG_MAX - PAGE_BYTES) return false;
+  *out=(long)start;
   return true;
 }
-bool decode_row(const unsigned char *in, size_t n, Row *out) {
-  if (n != ROW_BYTES || get32(in) == 0 || !memchr(in + 4, 0, 32) || in[4] == 0)
-    return false;
-  Row row = {0};
-  row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
-  row.score = get32(in + 36);
-  *out = row;
-  return true;
-}
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
-typedef struct {
-  FILE *file;
-  size_t pages;
-} Pager;
-bool write_page(Pager *p, size_t id, const unsigned char *bytes) {
-  if (id > p->pages || id > (size_t)LONG_MAX / PAGE_BYTES)
-    return false;
-  if (fseek(p->file, (long)(id * PAGE_BYTES), SEEK_SET) != 0 ||
-      fwrite(bytes, 1, PAGE_BYTES, p->file) != PAGE_BYTES)
-    return false;
-  if (id == p->pages)
-    ++p->pages;
+bool write_page(Pager *p, size_t id, const unsigned char *data) {
+  long offset;
+  if (id>p->pages || !page_offset(id,&offset)) return false;
+  if (fseek(p->file,offset,SEEK_SET)!=0 ||
+      fwrite(data,1,PAGE_BYTES,p->file)!=PAGE_BYTES || fflush(p->file)!=0) return false;
+  if (id==p->pages) ++p->pages;
   return true;
 }
 bool read_page(Pager *p, size_t id, unsigned char *out) {
-  if (id >= p->pages || id > (size_t)LONG_MAX / PAGE_BYTES)
-    return false;
-  return fseek(p->file, (long)(id * PAGE_BYTES), SEEK_SET) == 0 &&
-         fread(out, 1, PAGE_BYTES, p->file) == PAGE_BYTES;
-}
-
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  Pager p = {f, 0};
-  unsigned char page[PAGE_BYTES] = {0}, copy[PAGE_BYTES];
-  bool gap = write_page(&p, 2, page);
-  page[0] = 9;
-  bool ok = write_page(&p, 0, page) && read_page(&p, 0, copy);
-  printf("gap_rejected=%d valid=%d marker=%u\n", !gap, ok, ok ? copy[0] : 0);
-  if (fclose(f) != 0 || !ok)
-    return 1;
-  return 0;
+  long offset;
+  if (id>=p->pages || !page_offset(id,&offset)) return false;
+  return fseek(p->file,offset,SEEK_SET)==0 &&
+         fread(out,1,PAGE_BYTES,p->file)==PAGE_BYTES;
 }
 ```
+
+**Predict before running:** Why is page 0 still the next valid append after the rejected write?
 
 Output:
 
 ```text
-gap_rejected=1 valid=1 marker=9
+gap_rejected=1 after_gap=0 valid=1 pages=1 marker=9
 ```
 
-The rejected gap write leaves the page count zero, allowing the valid page-zero append afterward.
+Writing page 2 with pages=0 is a gap and leaves count zero. Writing page 0 then appends successfully; reading it returns marker 9. The stream still belongs to main, which checks fclose.
 
 **Watch for:** A boolean page write is not a transaction commit; naming it commit would imply guarantees it lacks.
 
@@ -697,7 +459,9 @@ The caller that owns it. The pager borrows the FILE rather than taking ownership
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/persistence-4/main.c, replace page[0] = 9; with page[0] = 17;. Repeat the terminal command and compare gap_rejected=, valid=, and marker=. Why does the rejected write to page 2 leave page 0 writable?
+**Try:** Edit the example in Browser Linux.  Open native/examples/persistence-4/main.c in Browser Linux. Change page[0]=9 to page[0]=17 and Run edited source in Linux. Predict gap_rejected=1 after_gap=0 valid=1 pages=1 marker=17.
+
+**Extend the example:** Restore. Test existing-page overwrite, a gap and a deliberately shortened file in the independent pager contract. Compare the logical count, all initialized bytes and pre-I/O rejected read output. Do not assert that an actual partial I/O failure preserves bytes.
 
 ### References and help
 
@@ -721,72 +485,73 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 25.5 Browser-backed files, import, and export
 
-A browser compiler’s virtual files are temporary unless explicitly transferred to persistent browser storage or exported to the user.
+The inline runner creates temporary program files for each run. To keep a file between commands, use the separate browser-backed command workspace or export a copy.
 
-Also editable and runnable inline in the browser course. Inline runs use temporary files. Open the command workspace from Editor tools to keep a database between runs.
+Also editable and runnable inline in the browser course. Inline files are temporary. Transfer the source to the command workspace and run the program there to retain files between commands. Download a separate copy before clearing browser data.
 
-This tool writes people.tdb and reads it back with the decoder. The inline run uses temporary files. The command workspace keeps files between runs, separately from lesson drafts and progress. Its Files list lets you download a copy. The native alternative can keep the named file when run with KEEP_FILES=1.
+The no-argument mode writes people.tdb, closes it, reopens for reading and validates into a new table. The import mode takes two command-line arguments: import and a filename. It only reads that file. Opening with wb truncates an existing file; choose the demonstration filename only if it is safe to replace. The 88-byte two-row file has an eight-byte header and two 40-byte records. Inline files reset each run; workspace files are separately saved in browser storage and Download creates a separate copy. Browser Linux guest files and native files are separate. KEEP_FILES=1 controls native example cleanup, not physical durability. main is near the top of this single-file example so the whole program can transfer to command workspace; previously studied helpers follow it.
 
 ### main.c
 
 ```c
 #include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#include <string.h>
+
+int main(int argc, char **argv) {
+  Table source={.count=0},copy={.count=0};
+  if (insert_row(&source,(Row){1,"Ada",90})!=OK ||
+      insert_row(&source,(Row){2,"Grace",80})!=OK) return 1;
+  if (argc==3 && strcmp(argv[1],"import")==0) {
+    FILE *in=fopen(argv[2],"rb");
+    if (!in) return 1;
+    LoadStatus status=load(in,&copy);
+    if (fclose(in)!=0) { puts("close failed"); return 1; }
+    if (status!=LOAD_OK) { puts(load_name(status)); return 1; }
+    display(&copy);
+    return 0;
+  }
+  if (argc!=1) return 1;
+  FILE *out=fopen("people.tdb","wb");
+  if (!out) return 1;
+  bool written=save(out,&source);
+  if (fclose(out)!=0) { puts("close failed"); return 1; }
+  if (!written) { puts("save failed"); return 1; }
+  FILE *in=fopen("people.tdb","rb");
+  if (!in) return 1;
+  LoadStatus status=load(in,&copy);
+  if (fclose(in)!=0) { puts("close failed"); return 1; }
+  if (status!=LOAD_OK) { puts(load_name(status)); return 1; }
+  bool equal=same_rows(&source,&copy);
+  printf("exported=1 imported=1 rows=%zu equal=%d\n",copy.count,equal);
+  return !equal;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -811,90 +576,87 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
-
-int main(int argc, char **argv) {
-  Table source = {.count = 0}, copy = {.count = 0};
-  insert_row(&source, (Row){1, "Ada", 90});
-  insert_row(&source, (Row){2, "Grace", 80});
-  if (argc == 3 && strcmp(argv[1], "import") == 0) {
-    FILE *in = fopen(argv[2], "rb");
-    if (!in)
-      return 1;
-    bool ok = load(in, &copy);
-    if (fclose(in) != 0 || !ok)
-      return 1;
-    display(&copy);
-    return 0;
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
   }
-  if (argc != 1)
-    return 1;
-  FILE *out = fopen("people.tdb", "wb");
-  if (!out)
-    return 1;
-  bool written = save(out, &source);
-  if (fclose(out) != 0 || !written)
-    return 1;
-  FILE *in = fopen("people.tdb", "rb");
-  if (!in)
-    return 1;
-  bool read = load(in, &copy);
-  if (fclose(in) != 0 || !read)
-    return 1;
-  printf("exported=1 imported=1 rows=%zu\n", copy.count);
-  return 0;
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
 }
 ```
+
+**Predict before running:** Will the row count or equality status reveal the changed score?
 
 Output:
 
 ```text
-exported=1 imported=1 rows=2
+exported=1 imported=1 rows=2 equal=1
 ```
 
-The default run exports and reimports two rows. The optional import argument loads an external file and prints its validated contents; no raw struct casts are used.
+The no-argument program checks successful saves, loads and closes and compares every logical source/copy row field; its status output does not expose the changed score itself. With arguments import people.tdb it instead displays validated rows. No crash-safe replacement, transaction or physical durability is implemented.
 
-**Watch for:** Use the round-trip result to check this small format fixture. A successfully decoded file leaves crash durability and transaction guarantees to separate tests.
+**Watch for:** A round trip should compare complete logical row values and independently specified bytes. Opening a file with wb can destroy its old contents; even a successful write and close are not a crash-safe transaction.
 
 **Check:** Does compiling in a browser automatically persist program files?
 
@@ -903,11 +665,13 @@ The default run exports and reimports two rows. The optional import argument loa
 
 <details><summary>Answer</summary>
 
-No. Inline lesson files reset on each run. The command workspace saves its own files in this browser; Download keeps a separate copy.
+No. Inline files reset for each run. Command workspace has separate browser-backed files; Download saves a separate copy outside that workspace.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/5). In main.c, change Ada’s score from 90 to 95 and choose Run code. Compare exported=, imported=, and rows=. In Editor tools, choose Open in command workspace. Choose Run to execute the prepared cc command and wait for Built program. Enter ./program in Command and choose Run, then do the same with ./program import people.tdb. Which score appears for Ada? Select people.tdb in Files and choose Download to keep it.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/5). Change the Ada score from 90 to 95 in main and Run code. The status remains exported=1 imported=1 rows=2 equal=1. Choose Editor tools → Open in command workspace and verify the transferred source contains 95. Check that people.tdb is safe to replace (it is a demonstration filename; rename any important file first). Run the prepared cc command, then ./program, then ./program import people.tdb. Expect 1 | Ada | 95 and 2 | Grace | 80. Select people.tdb in Files and choose Download to save a separate copy.
+
+**Extend the example:** Restore the starter and import the provided original two-row fixture, not an edited export. Compare its 88 bytes against the independent codec layout. Try an invalid fixture and observe a rejection. Do not overwrite important workspace data.
 
 ### References and help
 
@@ -931,70 +695,61 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 25.6 Testing truncated and corrupt input
 
-Untrusted files must be validated completely before replacing a live table. Truncated input is a normal error case, not an invitation to read partial objects.
+Validate the complete structure and row values in a temporary table before replacing the live table. A rejected load preserves its logical fields.
 
-load constructs a temporary table, validates the header, reads exact record lengths, checks decoded rows and duplicate IDs, and rejects trailing bytes. Only after reaching a clean end does it assign the output table. This fixed-size approach bounds memory use. A production format should also document checksums, limits, and evolution rules; checksums detect accidental corruption, not malicious authenticity.
+load reads exactly eight header bytes and checks magic, version, width, maximum count and reserved byte. It reads each declared 40-byte record, checks fields and inserts into a temporary Table, rejecting duplicate IDs. Any trailing byte or stream error rejects. Only clean EOF publishes the new table. Status distinguishes short header, bad header, short row, bad row, duplicate, trailing and I/O errors. The file cursor and stream flags may change even when logical state is preserved. Name suffix bytes after NUL are accepted; payload encoding is not validated as Unicode. Valid-looking changes in scores may still be valid files, not detected corruption; checksums/authenticity require separate policies.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "storage.h"
+#include <inttypes.h>
 
-enum { TABLE_CAP = 8 };
+int main(void) {
+  FILE *f=tmpfile();
+  if (!f) return 1;
+  unsigned char bad[]={0x54,0x44,0x42,0x31,1,40,1,0,7};
+  if (fwrite(bad,1,sizeof bad,f)!=sizeof bad || fseek(f,0,SEEK_SET)!=0) {
+    fclose(f); return 1;
+  }
+  Table live={.count=0};
+  if (insert_row(&live,(Row){9,"Keep",1})!=OK) { fclose(f); return 1; }
+  Table before=live;
+  LoadStatus status=load(f,&live);
+  printf("rejected=%d reason=%s retained=%d count=%zu\n",
+         status!=LOAD_OK,load_name(status),same_rows(&before,&live),live.count);
+  display(&live);
+  return fclose(f)!=0;
+}
+```
+
+### codec.h
+
+```c
+#ifndef CODEC_H
+#define CODEC_H
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#endif
+```
+
+### codec.c
+
+```c
+#include "codec.h"
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -1019,76 +774,113 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+```
+
+### storage.h
+
+```c
+#ifndef STORAGE_H
+#define STORAGE_H
+#include "codec.h"
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#endif
+```
+
+### storage.c
+
+```c
+#include "storage.h"
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
-
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  unsigned char bad[] = {0x54, 0x44, 0x42, 0x31, 1, 40, 1, 0, 7};
-  if (fwrite(bad, 1, sizeof bad, f) != sizeof bad ||
-      fseek(f, 0, SEEK_SET) != 0) {
-    fclose(f);
-    return 1;
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
   }
-  Table live = {.count = 0};
-  insert_row(&live, (Row){9, "Keep", 1});
-  bool loaded = load(f, &live);
-  printf("rejected=%d retained=%s count=%zu\n", !loaded, live.rows[0].name,
-         live.count);
-  if (fclose(f) != 0)
-    return 1;
-  return 0;
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
 }
 ```
+
+**Predict before running:** Does the short file publish any new logical rows?
 
 Output:
 
 ```text
-rejected=1 retained=Keep count=1
+rejected=1 reason=short row retained=1 count=1
+9 | Keep | 1
 ```
 
-The header declares one forty-byte row but provides only one byte. Loading fails and the previously live Keep row remains unchanged.
+A valid-looking header declares one row, but the fixture contains only one of the 40 payload bytes. load rejects with short row. The caller initially held ID 9, Keep, score 1; compare every logical field with before and print the retained table, not only its name.
 
 ### Reject a partial file before replacing the live table
 
@@ -1111,9 +903,9 @@ Only after complete validation succeeds. Later records or trailing input may sti
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/persistence-6/main.c, change the final byte 7 in bad to 9 while leaving the file short. Repeat the terminal command. What do rejected=, retained=, and count= show about the existing table after a failed import?
+**Try:** Edit the example in Browser Linux.  Open native/examples/persistence-6/main.c in Browser Linux and run the short fixture. Predict the named reason and retained logical row. Then run the independent contract fixture covering short header, wrong version/reserved/count, duplicate ID, unterminated name, trailing data and all truncation lengths.
 
-**Extend the example:** An independent folder of malformed files can cover truncation at every byte, duplicate IDs, a missing name terminator and trailing bytes. For each one, start with a known live row and check that failed import preserves it.
+**Extend the example:** Use the independent complete fixture as a positive control and compare the status of each rejected load and all original logical fields. The pager tests are separate; this loader reads sequential flat records. No promise of atomic disk writes follows from a safe load.
 
 ### References and help
 
@@ -1137,18 +929,21 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Persist rows through a pager and reject corrupt database input.
+Validate flat-file persistence and test the separate pager contract.
 
-1. Try every byte truncation of a valid export, duplicate IDs, a missing name terminator, and one trailing byte.
+1. Open Browser Linux below and run make check-examples PART=5. Inspect native/chapters/persistence/contract.c in the source editor; its independent bytes encode a complete two-row file. Look for PASS storage contract; 88 truncations and PASS pager contract.
+2. Test every truncated prefix, wrong header fields, invalid record values, duplicate IDs, trailing bytes, empty and maximum-capacity valid files. Compare all logical fields in the live table on each rejection.
+3. Run the independent native/chapters/persistence/pager-contract.c fixture in the same test command. Check two pages at offsets 0 and 128, overwrite and gap rejection, and a short read. Do not confuse these page files with the flat TDB1 record format.
 
 ### Check your work
 
-- Load each invalid file over a known live table and compare every row before and after rejection.
+- Compare the written bytes to the independent 88-byte fixture, not merely round-trip values; state the accepted name-suffix policy.
+- Compare logical rows, not struct padding. Save failures may leave partially changed disk bytes; no durability guarantee.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=persistence-6
+make check-examples PART=5
 ```
 
 Chapter workspace command: `make chapter CHAPTER=persistence`.

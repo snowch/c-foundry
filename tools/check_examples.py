@@ -73,4 +73,31 @@ for name, cases in tests.items():
             run = subprocess.run([str(contract)], capture_output=True, text=True,
                                  timeout=5, check=True, cwd=work)
             assert run.stdout == 'execution contract passed; order checks=720\n', run.stdout
+        if name == 'persistence-5':
+            expected = bytes.fromhex('54 44 42 31 01 28 02 00') + bytes.fromhex('01 00 00 00 41 64 61') + bytes(29) + bytes.fromhex('5a 00 00 00 02 00 00 00 47 72 61 63 65') + bytes(27) + bytes.fromhex('50 00 00 00')
+            assert (Path(work) / 'people.tdb').read_bytes() == expected
+            run = subprocess.run([str(binary), 'import', 'people.tdb'], cwd=work,
+                                 capture_output=True, text=True, timeout=5, check=True)
+            assert run.stdout == '1 | Ada | 90\n2 | Grace | 80\n', run.stdout
+            (Path(work) / 'damaged.tdb').write_bytes(expected[:-1])
+            run = subprocess.run([str(binary), 'import', 'damaged.tdb'], cwd=work,
+                                 capture_output=True, text=True, timeout=5)
+            assert run.returncode == 1 and run.stdout == 'short row\n'
+            assert (Path(work) / 'people.tdb').read_bytes() == expected
+        if name == 'persistence-6':
+            for number, fixture_name, modules, expected in [
+                (6, 'contract.c', ('codec.c', 'storage.c'), 'storage contract passed; 88 truncations\n'),
+                (3, 'pager-contract.c', ('pager.c',), 'pager contract passed\n')
+            ]:
+                example = root / 'native/examples' / f'persistence-{number}'
+                fixture = root / 'native/chapters/persistence' / fixture_name
+                contract = Path(work) / 'contract'
+                subprocess.run(shlex.split(args.compiler) + ['-std=c17', '-Wall', '-Wextra',
+                               '-Wpedantic', '-Werror', '-g', '-O1', '-I', str(example),
+                               str(fixture)] + [str(example / f) for f in modules] +
+                               ['-o', str(contract)] + flags, check=True)
+                run = subprocess.run([str(contract)], capture_output=True, text=True,
+                                     timeout=5, check=True, cwd=work)
+                assert run.stdout == expected, run.stdout
+                print('PASS ' + ('storage contract; 88 truncations' if number == 6 else 'pager contract'))
     print('PASS native example', name)

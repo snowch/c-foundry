@@ -1713,6 +1713,21 @@ const chapters = {
       ]
     },
     tables: {2:['Ada','Grace','Ken'],3:['1 | Ada | 90','2 | Grace | 80','3 | Ken | 90'],4:['0','1','2'],5:['90 (Ada)','80 (Grace)','90 (Ken)'],6:['INSERT','SELECT WHERE id=1']}
+  },
+  persistence: {
+    practices: [],
+    persistenceNative: true,
+    starters: ['version=1 record_bytes=40 rows=2 reserved=0',
+      'id_bytes=1,2,0,0 row=513:Ada:90',null,null,
+      'exported=1 imported=1 rows=2 equal=1',null],
+    variants: {
+      1: [{ edits:[['1, 40, 2, 0','1, 40, 3, 0']],output:'version=1 record_bytes=40 rows=3 reserved=0' }],
+      2: [
+        { edits:[['{513, "Ada", 90}','{258, "Ada", 90}']], output:'id_bytes=2,1,0,0 row=258:Ada:90' },
+        { restoreBefore:true, edits:[['  return 0;', '  for (size_t i=0; i<ROW_BYTES; ++i) printf("%02x ", (unsigned)bytes[i]);\n  puts("");\n  return 0;']], output:'id_bytes=1,2,0,0 row=513:Ada:90\n01 02 00 00 41 64 61 '+Array(29).fill('00').join(' ')+' 5a 00 00 00' }
+      ],
+      5: [{ edits:[['{1,"Ada",90}','{1,"Ada",95}']],output:'exported=1 imported=1 rows=2 equal=1' }]
+    }
   }
 };
 
@@ -1847,7 +1862,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2135,6 +2150,59 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.getByRole('button', { name: 'main.c', exact: true }).click();
       await editor.fill(fs.readFileSync('native/chapters/execution/contract.c','utf8'));
       await run('execution contract passed; order checks=720');
+    }
+    if (cases.persistenceNative) {
+      for (const topic of [3,4,6]) {
+        await page.goto(url+'#/chapter/persistence/'+topic);
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=persistence-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator('summary').click();
+        const path='native/examples/persistence-'+topic+'/main.c';
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/persistence/practice');
+      const plan=page.locator('.practice-content');
+      assert.match(await plan.textContent(),/native\/chapters\/persistence\/contract\.c/);
+      assert.equal(await plan.locator('.launch-command').textContent(),'make check-examples PART=5');
+      await page.goto(url+'#/chapter/persistence/5');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const source=await page.evaluate(()=>authoredLessons.content.persistence.topics['5'].code);
+      await editor.fill(edited(source,[['{1,"Ada",90}','{1,"Ada",95}']]));
+      await run('exported=1 imported=1 rows=2 equal=1');
+      const tools=page.locator('#editor-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator('summary').click();
+      await page.locator('#workspace-button').click();
+      const command=page.locator('#ws-command'),status=page.locator('#ws-status');
+      await command.waitFor();
+      const cc=await command.inputValue();
+      assert.match(cc,/^cc .* -o program$/);
+      const name=cc.slice(3,-' -o program'.length);
+      await page.locator('#ws-files button').filter({hasText:name+' ·'}).click();
+      assert.match(await page.locator('#ws-text').inputValue(),/\{1,"Ada",95\}/);
+      async function commandRun(text,end) {
+        await command.fill(text);
+        await page.locator('#ws-run').click();
+        await status.waitFor();
+        await page.waitForFunction(end=>document.querySelector('#ws-status').textContent===end,end,{timeout:180000});
+      }
+      await commandRun(cc,'Built program. Run ./program');
+      await commandRun('./program','Exited with status 0');
+      await commandRun('./program import people.tdb','Exited with status 0');
+      assert.match(await page.locator('#ws-output').textContent(),/1 \| Ada \| 95\n2 \| Grace \| 80/);
+      await page.locator('#ws-files button').filter({hasText:'people.tdb · 88 B'}).click();
+      const downloaded=page.waitForEvent('download');
+      await page.locator('#ws-download').click();
+      const download=await downloaded,bytes=fs.readFileSync(await download.path());
+      assert.equal(download.suggestedFilename(),'people.tdb');
+      const expected=Buffer.from(fs.readFileSync('dist/assets/tinydb-sample.tdb'));expected[44]=95;
+      assert.deepEqual(bytes,expected);
+      await page.reload();await page.locator('#ws-files button').filter({hasText:'people.tdb · 88 B'}).waitFor();
+      await commandRun('./program import people.tdb','Exited with status 0');
+      assert.match(await page.locator('#ws-output').textContent(),/1 \| Ada \| 95\n2 \| Grace \| 80/);
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

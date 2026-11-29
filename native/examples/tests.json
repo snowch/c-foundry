@@ -1014,7 +1014,8 @@
       "input": "",
       "expected": "id_bytes=1,2,0,0 row=513:Ada:90",
       "sources": [
-        "persistence-2/main.c"
+        "persistence-2/main.c",
+        "persistence-2/codec.c"
       ]
     }
   ],
@@ -1024,7 +1025,8 @@
       "input": "",
       "expected": "pages=1 byte7=42 missing=1",
       "sources": [
-        "persistence-3/main.c"
+        "persistence-3/main.c",
+        "persistence-3/pager.c"
       ]
     }
   ],
@@ -1032,9 +1034,10 @@
     {
       "name": "Building a pager abstraction",
       "input": "",
-      "expected": "gap_rejected=1 valid=1 marker=9",
+      "expected": "gap_rejected=1 after_gap=0 valid=1 pages=1 marker=9",
       "sources": [
-        "persistence-4/main.c"
+        "persistence-4/main.c",
+        "persistence-4/pager.c"
       ]
     }
   ],
@@ -1042,7 +1045,7 @@
     {
       "name": "Browser-backed files, import, and export",
       "input": "",
-      "expected": "exported=1 imported=1 rows=2",
+      "expected": "exported=1 imported=1 rows=2 equal=1",
       "sources": [
         "persistence-5/main.c"
       ]
@@ -1052,9 +1055,11 @@
     {
       "name": "Testing truncated and corrupt input",
       "input": "",
-      "expected": "rejected=1 retained=Keep count=1",
+      "expected": "rejected=1 reason=short row retained=1 count=1\n9 | Keep | 1",
       "sources": [
-        "persistence-6/main.c"
+        "persistence-6/main.c",
+        "persistence-6/codec.c",
+        "persistence-6/storage.c"
       ]
     }
   ],
