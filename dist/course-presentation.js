@@ -18,7 +18,7 @@
     row = document.createElement("section");
   row.className = "course-navigation";
   row.innerHTML =
-    '<div class="course-location"><span id="course-control-slot"></span><p id="course-row-progress"></p><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><div id="course-contents" hidden></div>';
+    '<div class="course-location"><span id="course-control-slot"></span><p id="course-row-progress" role="status"></p><nav id="course-breadcrumbs" aria-label="Course location"></nav></div><div id="course-contents" hidden></div>';
   document.querySelector("main").before(row);
   $("course-control-slot").append(button);
   button.innerHTML = "Course contents " + materialSymbol("expand_more");
@@ -216,7 +216,16 @@
     button.setAttribute("aria-expanded", "false");
     $("course-contents").hidden = true;
   }
-  function outline() {
+  function outline(preserve=false) {
+    const contents=$("course-contents");
+    preserve=preserve&&!contents.hidden;
+    const rememberChapter=preserve&&!!contents.querySelector('.outline-chapter');
+    const openChapter=rememberChapter?contents.querySelector('.outline-chapter[open]')?.dataset.outlineChapter:null;
+    const openWorkspaces=preserve&&!!contents.querySelector('.outline-workspaces[open]');
+    const focused=preserve&&contents.contains(document.activeElement)?document.activeElement:null;
+    const focusHref=focused?.getAttribute('href'),focusId=focused?.id;
+    const focusChapter=focused?.matches('.outline-chapter summary')?focused.closest('.outline-chapter').dataset.outlineChapter:null;
+    const focusWorkspaces=focused?.matches('.outline-workspaces summary');
     const current = route(),
       part =
         courseParts[
@@ -225,22 +234,27 @@
       scoped = current.part
         ? current.part.lessons
         : courseParts.flatMap((p) => p.lessons);
-    $("course-row-progress").textContent =
+    const progress =
       (current.part ? "Part " + current.part.number : "Course") +
       " progress: " +
       scoped.filter((l) => done(l.id)).length +
       " / " +
       scoped.length +
-      " lessons complete";
+      " lessons marked complete";
+    if($("course-row-progress").textContent!==progress)$("course-row-progress").textContent=progress;
     const activeChapter = part.chapters.find(c=>c.id===current.chapter?.id) || part.chapters[0];
     function outlineStep(step, number, completed, practice=false){
-      return `<li><a href="${step.href}" ${location.hash===step.href?'aria-current="page"':''} data-completed="${completed}" aria-label="${escape((practice?'Practice: ':'Lesson '+number+': ')+step.title+(completed?', complete':''))}"><span class="outline-lesson-number" aria-hidden="true">${practice?materialSymbol('terminal'):number}</span><span class="outline-step-title">${escape(step.title)}${practice?'<small>Practice</small>':''}</span><span class="outline-step-status">${completed?materialSymbol('check')+'<span class="sr-only">'+(practice?'Practice complete':'Completed')+'</span>':''}</span></a></li>`;
+      return `<li><a href="${step.href}" ${location.hash===step.href?'aria-current="page"':''} data-completed="${completed}" aria-label="${escape((practice?'Practice: ':'Lesson '+number+': ')+step.title+(completed?', marked complete':''))}"><span class="outline-lesson-number" aria-hidden="true">${practice?materialSymbol('terminal'):number}</span><span class="outline-step-title">${escape(step.title)}${practice?'<small>Practice</small>':''}</span><span class="outline-step-status">${completed?materialSymbol('check')+'<span class="sr-only">'+(practice?'Practice marked complete':'Lesson marked complete')+'</span>':''}</span></a></li>`;
     }
     $("course-contents").innerHTML =
       `<div class="outline-toolbar"><label for="outline-part">Browse a part<select id="outline-part">${courseParts.map((p,i)=>`<option value="${i}" ${p===part?'selected':''}>${escape(partLabel(p))}</option>`).join('')}</select></label>${part!==current.part?`<a href="${part.href}">Part overview ${materialSymbol('chevron_right')}</a>`:''}</div><div class="course-chapter-list">${part.chapters.map(c=>{
         const chapter=COURSE.chapters.find(ch=>ch.id===c.id),completed=c.lessons.filter(l=>done(l.id)).length;
-        return `<details class="outline-chapter" name="course-chapters" ${c===activeChapter?'open':''}><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small>${completed} of ${c.lessons.length} lessons complete</small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number,done(l.id))).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,practiceCompletion.isDone(p.id),true)).join('')}</ol><a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
-      }).join('')}</div><details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
+        return `<details class="outline-chapter" name="course-chapters" data-outline-chapter="${escape(c.id)}" ${(rememberChapter?c.id===openChapter:c===activeChapter)?'open':''}><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small>${completed} of ${c.lessons.length} lessons marked complete</small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number,done(l.id))).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,practiceCompletion.isDone(p.id),true)).join('')}</ol><a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
+      }).join('')}</div><details class="outline-workspaces" ${openWorkspaces?'open':''}><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
+    if(focused){
+      const target=focusId?$(focusId):focusHref?[...contents.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===focusHref):focusChapter?[...contents.querySelectorAll('.outline-chapter')].find(c=>c.dataset.outlineChapter===focusChapter)?.querySelector('summary'):focusWorkspaces?contents.querySelector('.outline-workspaces summary'):null;
+      target?.focus({preventScroll:true});
+    }
     $("outline-part").onchange = (event) => {
       selectedPart = Number(event.target.value);
       outline();
@@ -538,7 +552,7 @@
     }
   }
   addEventListener("c-foundry:route", render);
-  addEventListener("lessoncompletionchange", outline);
-  addEventListener("practicecompletionchange",()=>{hub();outline();});
+  addEventListener("lessoncompletionchange", ()=>outline(true));
+  addEventListener("practicecompletionchange",()=>{hub();outline(true);});
   render();
 })();

@@ -24,6 +24,7 @@ const manualCurrent=manual.items.filter(row=>row.replacement!==null);
 const hubs=JSON.parse(fs.readFileSync('docs/course-audit/shared-course-hubs.json','utf8')).items.filter(row=>row.replacement!==null);
 const setup=JSON.parse(fs.readFileSync('docs/course-audit/shared-setup.json','utf8')).items.filter(row=>row.replacement!==null);
 const workspace=JSON.parse(fs.readFileSync('docs/course-audit/shared-workspace.json','utf8')).items.filter(row=>row.replacement!==null);
+const navigation=JSON.parse(fs.readFileSync('docs/course-audit/shared-navigation.json','utf8')).items.filter(row=>row.replacement!==null);
 const countRoutes=rows=>new Set(rows.map(r=>r.route)).size;
 const total=parts.reduce((n,p)=>n+p.items,0),topics=parts.reduce((n,p)=>n+p.topics,0);
 const lines=[
@@ -53,11 +54,13 @@ const lines=[
  '',
  '- [Command workspace](shared-workspace.json): '+workspace.length+' current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).',
  '',
+ '- [Course navigation and breadcrumbs](shared-navigation.json): '+navigation.length+' current fields across '+countRoutes(navigation)+' route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).',
+ '',
  'These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.',
  '',
  '## Remaining epic scope',
  '',
- '- Reconcile shared header/drawer navigation, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
+ '- Reconcile Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
  '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
  '- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the continuous learner-owned TinyDB milestones described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
  '',
