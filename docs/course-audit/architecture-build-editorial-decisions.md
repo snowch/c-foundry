@@ -30,12 +30,12 @@ follow-up link; the complete interactive model is at
   exact checker exits 0. Actual R_386_PLT32 relocation and
   /lib/ld-musl-i386.so.1 interpreter differ from the host. Both real runs
   verified 7/12 and missing-provider failure. No off-project requests.
-  The subsequent source-display-only edit leaves this archive unchanged.
+  That earlier archive was the exact source on the first handoff. The later Clang generated-file fix and parent upload correction regenerate the source archive; current exact guest and CI results are recorded in the PR handoff.
 - Reproduce using `python3 tools/check_machine_build.py --compiler gcc`
   and the Clang equivalent, from the course root. The current required
   CI also exercises those commands in native Linux and real Browser Linux.
-- The current machine inventory reconciles 3,999 real authored fields and
-  states; the exact before/after build delta contains 3,999 rows, and the
+- The current machine inventory reconciles 4,008 real authored fields and
+  states; the exact before/after build delta contains 4,008 rows, and the
   earlier width and stride baselines remain checked. These mechanical
   counts are not separate independently reviewed sentences or proof of
   learner mastery. Physical-device and hardware timing claims are excluded.
@@ -50,3 +50,5 @@ warning. Suppress only that specific Clang diagnostic when consuming the
 compiler-generated .i file. GCC recording is unaffected. This is a narrow
 intermediate-file toolchain accommodation, not a weakening of C source
 validation or a change to the examples. Exact new hosted CI remains required.
+
+Current corrected source archive SHA-256: `2120aeb51bf830b2062ba32bcce6606a4285ca71cf183e47c3c3e4a7bd81362e`. The actual hosted failure specifies Clang19; local host Clang unavailable and the existing Docker image could not start due to disk capacity. Do not equate a newer guest Clang pass with the hosted Clang19 release gate.
