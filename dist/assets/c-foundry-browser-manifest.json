@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1233847,
-  "sha256": "6305be057c0a2c41af3725b956b169968b24b1afe2fd196521ed55c4c961e2bd",
+  "bytes": 1234496,
+  "sha256": "05abfd21ed7f01d75ec95a73de94bafb94fff8c2899155344f4161fdc8bdbc88",
   "files": [
     {
       "path": "LICENSE",
@@ -711,13 +711,13 @@
     },
     {
       "path": "native/admission-checks/README.md",
-      "bytes": 1509,
-      "sha256": "2a60e381ddbf8021d7ac3ebc9113b9d3b77ceefe263a0df65fe9ff3049465556"
+      "bytes": 2180,
+      "sha256": "4fe2121e7d6d833a683ce8b29f2dae884f1ddeb6e99198e5ffa70955c705c62f"
     },
     {
       "path": "native/admission-checks/waits.c",
-      "bytes": 2432,
-      "sha256": "d5f5c44004e1dea174b2a6fcd91f59a17666ba2683203112c80a7a28eb63eb76"
+      "bytes": 2727,
+      "sha256": "a63f6260fb0dbf42462d0f6e3a05d5745ae20482624310944ed3275fa79b4c4e"
     },
     {
       "path": "native/architecture/README.md",
@@ -856,8 +856,8 @@
     },
     {
       "path": "native/chapters/multi-client/README.md",
-      "bytes": 30747,
-      "sha256": "01e86b15072cf319e86bb9b518a98a9c027ff37ba077b45a30b0f7162aad5307"
+      "bytes": 31261,
+      "sha256": "dfbd5ca3abc951abc4f635b6e333dea1009b3ebe24cf16a0e393e872ccf859f8"
     },
     {
       "path": "native/chapters/pages/README.md",
@@ -2311,8 +2311,8 @@
     },
     {
       "path": "native/examples/multi-client-3/README.md",
-      "bytes": 12796,
-      "sha256": "317259729a19dbd5c17062751d13f6eea3aca4e78ea66eb375aef0ae4aef7cbb"
+      "bytes": 13103,
+      "sha256": "6453c05e5d501d52772733ce222fe9ba33b297665f13fc7cecd23a37d4f8bc85"
     },
     {
       "path": "native/examples/multi-client-3/admission.c",
@@ -4361,8 +4361,8 @@
     },
     {
       "path": "tools/check_admission.py",
-      "bytes": 2085,
-      "sha256": "d0b6ca4000a08376a97b2eeb987debd0e2217f34ba117ec6075c5f43e42c62c8"
+      "bytes": 2232,
+      "sha256": "600b1ac6cd9c65838933c5861369d2ec9b490a1a8b12eccddeb841a4ad881b3d"
     },
     {
       "path": "tools/check_cli.py",

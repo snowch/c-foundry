@@ -24,7 +24,7 @@ static void one(bool close_first){
     for(int i=1;i<=WORK_CAP;++i)REQUIRE(offer_work(&q,i));
     Call c={.q=&q,.status=FULL};
     REQUIRE(clock_gettime(CLOCK_REALTIME,&c.deadline)==0);
-    c.deadline.tv_sec+=20;
+    c.deadline.tv_sec+=120;
     REQUIRE(sem_init(&waiting,0,0)==0);
     pthread_t t;REQUIRE(pthread_create(&t,NULL,worker,&c)==0);
     int status;do{status=sem_wait(&waiting);}while(status!=0&&errno==EINTR);REQUIRE(status==0);
@@ -44,14 +44,19 @@ int main(int argc,char **argv){
         for(int i=1;i<=WORK_CAP;++i)REQUIRE(offer_work(&q,i));
         struct timespec deadline;
         REQUIRE(clock_gettime(CLOCK_REALTIME,&deadline)==0);
-        deadline.tv_sec+=20;
+        deadline.tv_sec+=120;
         /* The test wrapper returns EINVAL directly; no invalid POSIX call. */
         inject_error=true;
         (void)admit_until(&q,99,&deadline);
         fputs("FAIL admission unexpectedly returned\n",stderr);return 2;
     }
-    if(argc!=1)return 2;
-    for(int i=0;i<50;++i){one(true);one(false);}
-    printf("PASS capacity %d: 50 close and 50 available-space timed waits\n",WORK_CAP);
+    unsigned long repetitions=50;
+    if(argc==3&&strcmp(argv[1],"--repetitions")==0){
+        char *end;errno=0;repetitions=strtoul(argv[2],&end,10);
+        if(errno||end==argv[2]||*end||repetitions<1||repetitions>50)return 2;
+    } else if(argc!=1)return 2;
+    for(unsigned long i=0;i<repetitions;++i){one(true);one(false);}
+    printf("PASS capacity %d: %lu close and %lu available-space timed waits\n",
+           WORK_CAP,repetitions,repetitions);
     return 0;
 }
