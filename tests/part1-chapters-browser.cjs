@@ -1917,6 +1917,21 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'maintenance': {
+    practices:[],
+    maintenanceWorkshop:true,
+    nativeCommands:{2:'make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1'},
+    starters:[
+      'complete value=20 applied=6 status=complete skipped=3 processed=3\nrepeat value=20 applied=6 status=complete skipped=6 processed=0\nopen value=10 applied=3 status=open skipped=3 processed=2\ngap value=10 applied=3 status=invalid skipped=3 processed=2\nduplicate value=20 applied=6 status=invalid skipped=3 processed=3',
+      null,
+      'valid=1 overlap_rejected=1 compact_bad_rejected=1 unchanged=1\ncompact_valid=1 remaining_Ken=1\nroot_kept=1 snapshot_kept=1 wal_kept=1 reused=1 stale_rejected=1 reachable=2\nstale_link_rejected=1 cycle_rejected=1 full_preserved=1 saturated_preserved=1'
+    ],
+    variants:{
+      1:[{edits:[['{5,SET_REC,2,20}','{5,SET_REC,2,25}']],output:'complete value=25 applied=6 status=complete skipped=3 processed=3\nrepeat value=25 applied=6 status=complete skipped=6 processed=0\nopen value=10 applied=3 status=open skipped=3 processed=2\ngap value=10 applied=3 status=invalid skipped=3 processed=2\nduplicate value=25 applied=6 status=invalid skipped=3 processed=3'}],
+      3:[{edits:[['bad.offset[b]=bad.offset[a];','']],output:'valid=1 overlap_rejected=0 compact_bad_rejected=0 unchanged=1\ncompact_valid=1 remaining_Ken=1\nroot_kept=1 snapshot_kept=1 wal_kept=1 reused=1 stale_rejected=1 reachable=2\nstale_link_rejected=1 cycle_rejected=1 full_preserved=1 saturated_preserved=1'}]
+    },
+    tables:{3:['Root points to old','Detached; snapshot pin','No snapshot; WAL pin','Detached; both pins clear','Allocate same slot again']}
+  },
   'snapshots': {
     practices:[],
     snapshotsWorkshop:true,
@@ -2172,7 +2187,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop || cases.maintenanceWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2184,7 +2199,7 @@ async function verifyChapter(browser, url, chapter, cases) {
         await native.waitFor();
         assert.equal(await page.locator('#inline-editor-host').count(), 0);
         assert.equal(await native.locator('.launch-command').textContent(),
-          'make example EXAMPLE=' + chapter + '-' + topic + ' RUN_ONLY=1');
+          cases.nativeCommands?.[topic] || 'make example EXAMPLE=' + chapter + '-' + topic + ' RUN_ONLY=1');
         continue;
       }
       await page.locator('#inline-editor-host[data-topic="' + topic + '"] #editor').waitFor();
@@ -2648,6 +2663,33 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.maintenanceWorkshop) {
+      await page.goto(url+'#/chapter/maintenance/1');
+      const redo=page.locator('[data-concept="redo"]');
+      assert.match(await redo.textContent(),/Duplicate 6 after commit/);
+      assert.match(await redo.textContent(),/invalid; commit retained/);
+      await page.goto(url+'#/chapter/maintenance/2');
+      const checkpoint=page.locator('[data-concept="checkpoint"]');
+      assert.match(await checkpoint.textContent(),/rename \+ directory sync/);
+      assert.match(await checkpoint.textContent(),/retain-log edit skips this stage/);
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/examples/maintenance-2/main.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      await page.goto(url+'#/chapter/maintenance/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_protocol\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/exact new Retained program files: path/);
+      assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_fixture\.py \.build\/files\/maintenance-2/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
     }
     if (cases.snapshotsWorkshop) {
       for(const topic of [1,2,3]){

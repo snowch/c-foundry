@@ -1987,7 +1987,7 @@
     {
       "name": "Extending the write-ahead log",
       "input": "",
-      "expected": "value=20 applied=6",
+      "expected": "complete value=20 applied=6 status=complete skipped=3 processed=3\nrepeat value=20 applied=6 status=complete skipped=6 processed=0\nopen value=10 applied=3 status=open skipped=3 processed=2\ngap value=10 applied=3 status=invalid skipped=3 processed=2\nduplicate value=20 applied=6 status=invalid skipped=3 processed=3",
       "sources": [
         "maintenance-1/main.c"
       ]
@@ -1997,7 +1997,8 @@
     {
       "name": "Checkpoints and log truncation",
       "input": "",
-      "expected": "checkpoint=10 applied_lsn=3 wal_truncated=1",
+      "expected": "checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1",
+      "isolated_files": true,
       "sources": [
         "maintenance-2/main.c"
       ]
@@ -2007,9 +2008,11 @@
     {
       "name": "Free-page reuse, compaction, and integrity checking",
       "input": "",
-      "expected": "valid=1 overlap_rejected=1",
+      "expected": "valid=1 overlap_rejected=1 compact_bad_rejected=1 unchanged=1\ncompact_valid=1 remaining_Ken=1\nroot_kept=1 snapshot_kept=1 wal_kept=1 reused=1 stale_rejected=1 reachable=2\nstale_link_rejected=1 cycle_rejected=1 full_preserved=1 saturated_preserved=1",
       "sources": [
-        "maintenance-3/main.c"
+        "maintenance-3/main.c",
+        "maintenance-3/page.c",
+        "maintenance-3/pool.c"
       ]
     }
   ],

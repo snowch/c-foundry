@@ -1,91 +1,51 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "page.h"
+#include "pool.h"
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-enum { PSIZE = 64, MAX_SLOTS = 8 };
-typedef struct {
-  unsigned char bytes[PSIZE];
-  size_t offset[MAX_SLOTS], length[MAX_SLOTS], count, free_end;
-} Page;
-void page_init(Page *p) {
-  memset(p, 0, sizeof *p);
-  p->free_end = PSIZE;
-}
-bool page_insert(Page *p, const unsigned char *data, size_t n, size_t *slot) {
-  if (!n || p->count == MAX_SLOTS || n > p->free_end)
-    return false;
-  size_t i = p->count;
-  p->free_end -= n;
-  memcpy(p->bytes + p->free_end, data, n);
-  p->offset[i] = p->free_end;
-  p->length[i] = n;
-  ++p->count;
-  *slot = i;
-  return true;
-}
-bool page_read(const Page *p, size_t slot, const unsigned char **data,
-               size_t *length) {
-  if (slot >= p->count || !p->length[slot] || p->offset[slot] > PSIZE ||
-      p->length[slot] > PSIZE - p->offset[slot])
-    return false;
-  *data = p->bytes + p->offset[slot];
-  *length = p->length[slot];
-  return true;
-}
-bool page_delete(Page *p, size_t slot) {
-  if (slot >= p->count || !p->length[slot])
-    return false;
-  p->length[slot] = 0;
-  return true;
-}
-void compact(Page *p) {
-  Page next;
-  page_init(&next);
-  next.count = p->count;
-  for (size_t i = 0; i < p->count; ++i)
-    if (p->length[i]) {
-      next.free_end -= p->length[i];
-      next.offset[i] = next.free_end;
-      next.length[i] = p->length[i];
-      memcpy(next.bytes + next.free_end, p->bytes + p->offset[i], p->length[i]);
-    }
-  *p = next;
-}
-bool page_valid(const Page *p) {
-  if (p->count > MAX_SLOTS || p->free_end > PSIZE)
-    return false;
-  for (size_t i = 0; i < p->count; ++i) {
-    if (!p->length[i])
-      continue;
-    if (p->offset[i] < p->free_end || p->offset[i] > PSIZE ||
-        p->length[i] > PSIZE - p->offset[i])
-      return false;
-    for (size_t j = 0; j < i; ++j)
-      if (p->length[j]) {
-        if (p->offset[j] > PSIZE || p->length[j] > PSIZE - p->offset[j])
-          return false;
-        size_t end_i = p->offset[i] + p->length[i],
-               end_j = p->offset[j] + p->length[j];
-        if (p->offset[i] < end_j && p->offset[j] < end_i)
-          return false;
-      }
-  }
-  return true;
-}
+int main(void){
+    Page page;page_init(&page);size_t a,b;
+    if(!page_insert(&page,(const unsigned char*)"Ada",3,&a)||
+       !page_insert(&page,(const unsigned char*)"Ken",3,&b))return 1;
+    Page bad=page;bad.offset[b]=bad.offset[a];Page before=bad;
+    bool overlap=!page_valid(&bad),bad_rejected=!page_compact(&bad);
+    printf("valid=%d overlap_rejected=%d compact_bad_rejected=%d unchanged=%d\n",
+        page_valid(&page),overlap,bad_rejected,page_same(&bad,&before));
+    if(!page_delete(&page,a)||!page_compact(&page))return 1;
+    const unsigned char *data;size_t n;
+    bool preserved=page_read(&page,b,&data,&n)&&n==3&&memcmp(data,"Ken",3)==0;
+    printf("compact_valid=%d remaining_Ken=%d\n",page_valid(&page),preserved);
 
-int main(void) {
-  Page p;
-  page_init(&p);
-  size_t a, b;
-  page_insert(&p, (const unsigned char *)"Ada", 3, &a);
-  page_insert(&p, (const unsigned char *)"Ken", 3, &b);
-  bool good = page_valid(&p);
-  Page bad = p;
-  bad.offset[b] = bad.offset[a];
-  printf("valid=%d overlap_rejected=%d\n", good, !page_valid(&bad));
-  return 0;
+    Pool pool;memset(&pool,0,sizeof pool);Handle root,old,reused;
+    if(!allocate(&pool,&root)||!allocate(&pool,&old))return 1;
+    pool.nodes[root.slot].has_child=true;pool.nodes[root.slot].child=old;
+    bool reached[POOL_CAP];size_t count;
+    if(!walk(&pool,root,reached,&count))return 1;
+    bool rooted=!release_node(&pool,root,old);
+    pool.nodes[root.slot].has_child=false;
+    pool.nodes[old.slot].snapshot_pin=true;
+    bool snapshot=!release_node(&pool,root,old);
+    pool.nodes[old.slot].snapshot_pin=false;pool.nodes[old.slot].wal_pin=true;
+    bool wal=!release_node(&pool,root,old);
+    pool.nodes[old.slot].wal_pin=false;
+    if(!release_node(&pool,root,old)||!allocate(&pool,&reused))return 1;
+    bool stale=!live_handle(&pool,old);
+    pool.nodes[root.slot].has_child=true;pool.nodes[root.slot].child=reused;
+    if(!walk(&pool,root,reached,&count))return 1;
+    printf("root_kept=%d snapshot_kept=%d wal_kept=%d reused=%d stale_rejected=%d reachable=%zu\n",
+        rooted,snapshot,wal,reused.slot==old.slot&&reused.generation!=old.generation,stale,count);
+    Pool wrong=pool;wrong.nodes[root.slot].child=old;
+    bool flags[POOL_CAP]={true,true,true};size_t sentinel=77;
+    bool bad_ref=!walk(&wrong,root,flags,&sentinel)&&sentinel==77&&flags[0]&&flags[1]&&flags[2];
+    wrong=pool;wrong.nodes[reused.slot].has_child=true;wrong.nodes[reused.slot].child=root;
+    bool cycle=!walk(&wrong,root,flags,&sentinel)&&sentinel==77&&flags[0]&&flags[1]&&flags[2];
+    Handle third,extra={SIZE_MAX,77};
+    if(!allocate(&pool,&third))return 1;
+    bool full=!allocate(&pool,&extra)&&extra.slot==SIZE_MAX&&extra.generation==77;
+    Pool exhausted;memset(&exhausted,0,sizeof exhausted);
+    for(size_t i=0;i<POOL_CAP;++i)exhausted.nodes[i].generation=UINT64_MAX;
+    bool saturated=!allocate(&exhausted,&extra)&&extra.slot==SIZE_MAX&&extra.generation==77;
+    printf("stale_link_rejected=%d cycle_rejected=%d full_preserved=%d saturated_preserved=%d\n",
+        bad_ref,cycle,full,saturated);
+    return 0;
 }

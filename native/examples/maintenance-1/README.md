@@ -6,148 +6,99 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A log sequence number (LSN) identifies a position in a stable ordered log. Recovery must know which committed position a checkpoint already includes.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This typed, single-owner model runs in the inline C17 toolchain. Use Browser Linux for the separate actual POSIX checkpoint fixture. The model is not a disk or power-failure test.
 
-The typed-record model skips records at or before the checkpoint’s applied LSN, requires a contiguous suffix, and updates the checkpoint only on a matching COMMIT. It retains the one-value single-writer transaction restriction. An on-disk log needs explicit record encoding, checksums, and torn-record framing; this struct is not a file format.
-
-### Recovery keeps committed work and ignores an incomplete tail
-
-Illustrative log: commit value 42, then leave value 99 uncommitted.
-
-Read a log containing BEGIN, SET score to 42, COMMIT, then a second BEGIN and SET score to 99 with no complete matching COMMIT. Recovery applies the first transaction. It ignores the incomplete second transaction, so the recovered score is 42. A short or invalid tail must be handled according to the log format.
-
-These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms.
+The trusted checkpoint publishes value10 at committed log position3. This model uses typed in-memory records and a caller-supplied valid checkpoint, not encoded bytes. Skip only the retained leading prefix at or below that initial applied LSN. Once suffix replay begins, every record must have the next LSN and matching transaction rules. BEGIN creates one pending value; SET changes pending; only matching COMMIT publishes value and applied LSN together. An open tail or invalid suffix keeps the last complete commit; distinguish status and accepted suffix count. A duplicate after publication is invalid rather than silently skipped as an old prefix. UINT64_MAX prevents increment wrap. Native host CI additionally tests zero transaction ID, a nested BEGIN, a mismatched transaction, a supplied checkpoint inside a retained transaction, the last representable commit and a wrapped suffix. That test can reject a visible unmatched COMMIT but cannot authenticate the trusted checkpoint or skipped prefix.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include <inttypes.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-enum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };
-void log_record(unsigned char *out, unsigned kind, unsigned tx,
-                uint32_t value) {
-  memset(out, 0, LOG_BYTES);
-  out[0] = (unsigned char)kind;
-  out[1] = (unsigned char)tx;
-  put32(out + 4, value);
-}
-uint32_t recover(const unsigned char *log, size_t length, uint32_t base) {
-  unsigned active = 0;
-  uint32_t pending = base;
-  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;
-       at += LOG_BYTES) {
-    const unsigned char *r = log + at;
-    if (!r[1] || r[2] || r[3])
-      break;
-    if (r[0] == BEGIN_REC) {
-      if (active)
-        break;
-      active = r[1];
-      pending = base;
-    } else if (r[0] == SET_REC) {
-      if (active != r[1])
-        break;
-      pending = get32(r + 4);
-    } else if (r[0] == COMMIT_REC) {
-      if (active != r[1])
-        break;
-      base = pending;
-      active = 0;
-    } else
-      break;
-  }
-  return base;
-}
-typedef struct {
-  uint64_t lsn;
-  unsigned kind, tx;
-  uint32_t value;
-} LogRecord;
-typedef struct {
-  uint64_t applied;
-  uint32_t value;
-} Checkpoint;
-Checkpoint replay(const LogRecord *log, size_t n, Checkpoint base) {
-  unsigned active = 0;
-  uint64_t seen = base.applied;
-  uint32_t pending = base.value;
-  for (size_t i = 0; i < n; ++i) {
-    LogRecord r = log[i];
-    if (r.lsn <= base.applied)
-      continue;
-    if (seen == UINT64_MAX || r.lsn != seen + 1 || !r.tx)
-      break;
-    seen = r.lsn;
-    if (r.kind == BEGIN_REC) {
-      if (active)
-        break;
-      active = r.tx;
-      pending = base.value;
-    } else if (r.kind == SET_REC) {
-      if (active != r.tx)
-        break;
-      pending = r.value;
-    } else if (r.kind == COMMIT_REC) {
-      if (active != r.tx)
-        break;
-      base = (Checkpoint){r.lsn, pending};
-      active = 0;
-    } else
-      break;
-  }
-  return base;
-}
+enum { BEGIN_REC=1, SET_REC, COMMIT_REC };
+typedef struct { uint64_t lsn; unsigned kind,tx; uint32_t value; } LogRecord;
+typedef struct { uint64_t applied; uint32_t value; } Checkpoint;
+typedef enum { COMPLETE, OPEN_TX, INVALID_SUFFIX } ReplayStatus;
+typedef struct { Checkpoint state; ReplayStatus status; size_t skipped,processed; } Replay;
 
+Replay replay(const LogRecord *log,size_t n,Checkpoint base) {
+    Replay result={.state=base,.status=COMPLETE};
+    unsigned active=0; uint64_t seen=base.applied; uint32_t pending=base.value;
+    bool suffix=false;
+    for(size_t i=0;i<n;++i) {
+        LogRecord r=log[i];
+        if(!suffix && r.lsn<=base.applied) { ++result.skipped; continue; }
+        suffix=true;
+        if(seen==UINT64_MAX || r.lsn!=seen+1 || !r.tx) {
+            result.status=INVALID_SUFFIX; return result;
+        }
+        if(r.kind==BEGIN_REC && !active) { active=r.tx; pending=result.state.value; }
+        else if(r.kind==SET_REC && active==r.tx) pending=r.value;
+        else if(r.kind==COMMIT_REC && active==r.tx) {
+            result.state=(Checkpoint){r.lsn,pending}; active=0;
+        } else { result.status=INVALID_SUFFIX; return result; }
+        seen=r.lsn; ++result.processed;
+    }
+    if(active) result.status=OPEN_TX;
+    return result;
+}
+static void show(const char *label,Replay r) {
+    const char *status=r.status==COMPLETE?"complete":r.status==OPEN_TX?"open":"invalid";
+    printf("%s value=%" PRIu32 " applied=%" PRIu64 " status=%s skipped=%zu processed=%zu\n",
+          label,r.state.value,r.state.applied,status,r.skipped,r.processed);
+}
 int main(void) {
-  LogRecord log[] = {{1, BEGIN_REC, 1, 0},  {2, SET_REC, 1, 10},
-                     {3, COMMIT_REC, 1, 0}, {4, BEGIN_REC, 2, 0},
-                     {5, SET_REC, 2, 20},   {6, COMMIT_REC, 2, 0}};
-  Checkpoint result = replay(log, 6, (Checkpoint){3, 10});
-  printf("value=%u applied=%llu\n", (unsigned)result.value,
-         (unsigned long long)result.applied);
-  return 0;
+    LogRecord log[]={{1,BEGIN_REC,1,0},{2,SET_REC,1,10},{3,COMMIT_REC,1,0},
+                     {4,BEGIN_REC,2,0},{5,SET_REC,2,20},{6,COMMIT_REC,2,0},{6,COMMIT_REC,2,0}};
+    Checkpoint base={3,10};
+    Replay complete=replay(log,6,base);
+    show("complete",complete);
+    show("repeat",replay(log,6,complete.state));
+    show("open",replay(log,5,base));
+    log[5].lsn=7; show("gap",replay(log,6,base)); log[5].lsn=6;
+    show("duplicate",replay(log,7,base));
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-value=20 applied=6
+complete value=20 applied=6 status=complete skipped=3 processed=3
+repeat value=20 applied=6 status=complete skipped=6 processed=0
+open value=10 applied=3 status=open skipped=3 processed=2
+gap value=10 applied=3 status=invalid skipped=3 processed=2
+duplicate value=20 applied=6 status=invalid skipped=3 processed=3
 ```
 
-The first committed transaction is already represented by the checkpoint. Only the second changes the recovered state.
+Complete suffix 4–6 publishes20@6; replaying the same retained log from that checkpoint skips all six. Stopping before COMMIT leaves 10@3/open. A gap at 7 leaves 10@3/invalid. A duplicate after the complete commit returns 20@6/invalid. Status and processed count distinguish the actual paths.
 
-**Watch for:** A log offset that changes meaning after truncation is not a stable global LSN without an epoch or base-offset convention.
+### Only matching commit advances the checkpoint
 
-**Check:** Which records are skipped during replay?
+What happens to the last committed value after each suffix outcome?
 
-1. Those already covered by the applied checkpoint LSN
-2. Every record before the most recent SET regardless of commit
+The actual complete and repeat cases retain20@6. Open and gap leave10@3. A duplicate after successful commit is invalid but retains20@6.
+
+The records are not an on-disk encoding. Prefix already included by the trusted checkpoint may be skipped, but a started suffix must be contiguous.
+
+**Watch for:** This is a typed single-value sequential replay model. An actual disk format needs framing, explicit byte encoding, integrity and durable publication rules. Do not derive applied LSN from a tentative SET or silently skip a gap.
+
+**Check:** What changes the applied checkpoint position in this model?
+
+1. A complete matching COMMIT
+2. Every record, even an uncommitted SET
 
 <details><summary>Answer</summary>
 
-Those already covered by the applied checkpoint LSN. A committed applied boundary identifies what the snapshot already contains.
+A complete matching COMMIT. Only completed committed state is published; the processed suffix count separately describes accepted tentative records.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/maintenance/1). In main.c, change the SET_REC value for transaction 2 from 20 to 25, retaining the sequence numbers. Run code and compare value= and applied=. Which record publishes the new value, and what advances the applied checkpoint?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/maintenance/1). In main.c change {5,SET_REC,2,20} to {5,SET_REC,2,25}. Run code. Complete, repeat and duplicate retain value25@6 with their original statuses; open and gap retain value10@3. Explain why changing a SET does not publish an incomplete transaction.
 
 ### References and help
 
