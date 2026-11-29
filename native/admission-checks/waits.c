@@ -4,11 +4,14 @@
 #include <errno.h>
 #include <semaphore.h>
 #include <stdio.h>
+#include <string.h>
 
 /* Test-only observer records the actual timed-wait entry with the queue lock held. */
 #define REQUIRE(condition) do { if(!(condition)){fprintf(stderr,"check failed at line %d\n",__LINE__);exit(1);} } while(0)
 static sem_t waiting;
+static bool inject_error;
 int observed_timedwait(pthread_cond_t *c,pthread_mutex_t *m,const struct timespec *deadline){
+    if(inject_error)return EINVAL;
     REQUIRE(sem_post(&waiting)==0);
     return pthread_cond_timedwait(c,m,deadline);
 }
@@ -35,4 +38,20 @@ static void one(bool close_first){
     out=77;REQUIRE(!take_work(&q,&out)&&out==77);
     destroy_work(&q);REQUIRE(sem_destroy(&waiting)==0);
 }
-int main(void){for(int i=0;i<50;++i){one(true);one(false);}printf("PASS capacity %d: 50 close and 50 available-space timed waits\n",WORK_CAP);return 0;}
+int main(int argc,char **argv){
+    if(argc==2&&strcmp(argv[1],"--injected-error")==0){
+        WorkQueue q;init_work(&q);
+        for(int i=1;i<=WORK_CAP;++i)REQUIRE(offer_work(&q,i));
+        struct timespec deadline;
+        REQUIRE(clock_gettime(CLOCK_REALTIME,&deadline)==0);
+        deadline.tv_sec+=20;
+        /* The test wrapper returns EINVAL directly; no invalid POSIX call. */
+        inject_error=true;
+        (void)admit_until(&q,99,&deadline);
+        fputs("FAIL admission unexpectedly returned\n",stderr);return 2;
+    }
+    if(argc!=1)return 2;
+    for(int i=0;i<50;++i){one(true);one(false);}
+    printf("PASS capacity %d: 50 close and 50 available-space timed waits\n",WORK_CAP);
+    return 0;
+}

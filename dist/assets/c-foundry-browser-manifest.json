@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1214455,
-  "sha256": "59f83f58b5dc516e511edbe36f40c73f5b0ad1172021d99f5e4e82a31e458b23",
+  "bytes": 1215197,
+  "sha256": "fca8efa3716116d78369aeabc13a10b29d1ef1b26c10f1c2954932f0e9886511",
   "files": [
     {
       "path": "LICENSE",
@@ -706,13 +706,13 @@
     },
     {
       "path": "native/admission-checks/README.md",
-      "bytes": 1146,
-      "sha256": "765db093a5834abe28eac40c38ba4762f29f3181d014f050536cb82f473aa4ec"
+      "bytes": 1509,
+      "sha256": "2a60e381ddbf8021d7ac3ebc9113b9d3b77ceefe263a0df65fe9ff3049465556"
     },
     {
       "path": "native/admission-checks/waits.c",
-      "bytes": 1787,
-      "sha256": "1b2b68db8f93c14ba02b7b1995710789798298e3e210a3c628e4d926baea0071"
+      "bytes": 2432,
+      "sha256": "d5f5c44004e1dea174b2a6fcd91f59a17666ba2683203112c80a7a28eb63eb76"
     },
     {
       "path": "native/chapters/allocation/README.md",
@@ -831,8 +831,8 @@
     },
     {
       "path": "native/chapters/multi-client/README.md",
-      "bytes": 30296,
-      "sha256": "8036fee1c7560404583eac548a986e9733089cfd8516b6db7e00c17f0a6f158c"
+      "bytes": 30747,
+      "sha256": "01e86b15072cf319e86bb9b518a98a9c027ff37ba077b45a30b0f7162aad5307"
     },
     {
       "path": "native/chapters/pages/README.md",
@@ -2286,13 +2286,13 @@
     },
     {
       "path": "native/examples/multi-client-3/README.md",
-      "bytes": 12345,
-      "sha256": "72aee9b0f8b7695d06654bcaf52dcb1b886ac178d092f2530e794966547fd6a9"
+      "bytes": 12796,
+      "sha256": "317259729a19dbd5c17062751d13f6eea3aca4e78ea66eb375aef0ae4aef7cbb"
     },
     {
       "path": "native/examples/multi-client-3/admission.c",
-      "bytes": 1337,
-      "sha256": "67d64ce0f15a630a59b32c2fc9a04bba98515fd4d785984d558139bd0869d9ef"
+      "bytes": 1382,
+      "sha256": "305de67e9ab7af5de621cf3b28f48d15fcf4324e062eac87adf2f9bceb7730b5"
     },
     {
       "path": "native/examples/multi-client-3/admission.h",
@@ -4296,8 +4296,8 @@
     },
     {
       "path": "tools/check_admission.py",
-      "bytes": 1769,
-      "sha256": "902738888a5f471171a36a71ab82288d81bbce2527abaf5b21f1af51f442407a"
+      "bytes": 2086,
+      "sha256": "aea7d05d26f159f69b21af12707e9455e769ffcc87807f6320d0326e16723eba"
     },
     {
       "path": "tools/check_cli.py",

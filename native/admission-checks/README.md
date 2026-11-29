@@ -21,3 +21,9 @@ space was made, and unchanged empty output. At capacities 4, 2 and 1, repeat
 each outcome fifty times. The deadline bounds the wait; this is not an elapsed
 time measurement or a guarantee against real-time clock changes. A timeout
 or failure in this controlled test is a failed check, not proof of a cause.
+
+The runner also executes an isolated injected-error mode. The test-only wrapper
+returns EINVAL directly, without calling POSIX with invalid arguments. The real
+admission code must report that non-timeout status and terminate the demonstration
+with status 1, not treat it as a timeout or continue. Ordinary successful wakes
+return zero and recheck the predicate.
