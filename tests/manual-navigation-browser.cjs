@@ -67,7 +67,7 @@ async function checkCodeSpacing(block){
   await page.locator('.help-attributes a[href="#/reference/manual-attributes"]').tap();await page.screenshot({path:'test-results/manual-attributes-offline-note.png',fullPage:true});
   const advanced=page.locator('.attributes-part8-exercise');
   assert.equal(await advanced.evaluate(el=>el.open),false,'keep beginner note collapsed');
-  await advanced.locator('summary').tap();
+  await advanced.locator(':scope > summary').tap();
   assert.equal(await page.locator('#attributes-demo-source').textContent(),fs.readFileSync('native/demos/thread-attributes.c','utf8'));
   const answer=advanced.locator('.attributes-transfer-answer');
   assert.equal(await answer.evaluate(el=>el.open),false);
