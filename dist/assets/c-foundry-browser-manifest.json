@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1285259,
-  "sha256": "c717f643f425cb9c05fd2a7438ac07206dcbed93026999cfa35e5899f6ebec1d",
+  "bytes": 1286508,
+  "sha256": "7787af706aef45dd6d2c57606d83fa68023db7137f9ff9b6c11c078f08f78647",
   "files": [
     {
       "path": "LICENSE",
@@ -911,8 +911,8 @@
     },
     {
       "path": "native/chapters/first-program/README.md",
-      "bytes": 21398,
-      "sha256": "7b40d41e519e38f4a95ff173920c8f2d1c20590a3ccad8db34fb8d007ae04765"
+      "bytes": 23026,
+      "sha256": "01c7d0c6a9da3465aeff16f61550727675ba7afab1f5c592512a7edadefd1ca7"
     },
     {
       "path": "native/chapters/functions/README.md",
@@ -1228,6 +1228,11 @@
       "path": "native/demos/hello.c",
       "bytes": 87,
       "sha256": "5a96c8f65d4b65f4f28905d23815eaf532cd4dbbaa7c4afaf3d46cd31062a0d8"
+    },
+    {
+      "path": "native/demos/manual-errors.c",
+      "bytes": 787,
+      "sha256": "0a4df43a187d09f593ae0143ac38879a136ab2c97c6d00992d917eb0ec7d9017"
     },
     {
       "path": "native/demos/queue.c",
@@ -4678,6 +4683,11 @@
       "path": "tools/check_machine_pipeline.py",
       "bytes": 4173,
       "sha256": "4e338010a3f47198f5682be367089ee4588a395b50a0b15407daff0675f0f871"
+    },
+    {
+      "path": "tools/check_manual_errors.py",
+      "bytes": 1546,
+      "sha256": "e74f2661b00036f29e274d08def34a0d701bf8363f6f855fed8ad00e2640d9c7"
     },
     {
       "path": "tools/check_native.py",
