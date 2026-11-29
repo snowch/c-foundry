@@ -139,4 +139,16 @@ for name, cases in tests.items():
                                  timeout=5, check=True, cwd=work)
             assert run.stdout == 'B+ tree contract passed; operations=10240\n', run.stdout
             print('PASS B+ tree contract; operations=10240')
+        if name in ('planning-5','planning-6'):
+            module='access' if name=='planning-5' else 'join'
+            cases=21504 if name=='planning-5' else 4096
+            example=root/'native/examples'/name
+            fixture=root/'native/chapters/planning'/(module+'-contract.c')
+            contract=Path(work)/'contract'
+            subprocess.run(shlex.split(args.compiler)+['-std=c17','-Wall','-Wextra',
+                           '-Wpedantic','-Werror','-g','-O1','-I',str(example),str(fixture),
+                           str(example/(module+'.c')),'-o',str(contract)]+flags,check=True)
+            run=subprocess.run([str(contract)],capture_output=True,text=True,timeout=5,check=True,cwd=work)
+            assert run.stdout==f'{module} contract passed; cases={cases}\n',run.stdout
+            print(f'PASS {module} contract; cases={cases}')
     print('PASS native example', name)

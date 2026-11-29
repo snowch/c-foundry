@@ -720,7 +720,6 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "parsing/4",
       "execution/6",
-      "planning/4",
       "richer-queries/3"
     ],
     "note": "A conceptual pipeline, not evidence that every SQL feature or optimizer transformation is implemented."
@@ -1744,38 +1743,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       "strategies/5"
     ],
     "note": "This isolates the first item of the fixture. Capacities count weight units; best values count value units. Upward updates solve a different, reusable-item problem."
-  },
-  "plan-cost": {
-    "title": "Compare the estimated work of both paths",
-    "caption": "A cheaper access path depends on how many data pages the matches require.",
-    "description": "The model has one hundred table pages and an index with three levels. It charges one page unit for each index level and one distinct data-page fetch per matching row. For one match, the index costs three plus one, or four units, versus one hundred for a scan, so choose the index. For ninety-eight matches, the index costs one hundred and one units, versus one hundred for a scan, so choose the scan.",
-    "kind": "comparison",
-    "data": {
-      "headings": [
-        "Matches",
-        "Index: 3 + matches",
-        "Scan",
-        "Lower estimated work"
-      ],
-      "rows": [
-        [
-          "1",
-          "4 page units",
-          "100 page units",
-          "Index"
-        ],
-        [
-          "98",
-          "101 page units",
-          "100 page units",
-          "Scan"
-        ]
-      ]
-    },
-    "routes": [
-      "planning/1"
-    ],
-    "note": "Cold cache; each match needs a different data page. These are estimated page units, not measured disk reads or timings; both paths must return the same rows."
   },
   "skew-estimates": {
     "title": "Data frequency changes the match estimate",

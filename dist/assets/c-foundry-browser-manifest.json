@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1138559,
-  "sha256": "ddc949aa1f933c3c5fdc17c79064991d24ed0498521c21e3e94e0b472e62e682",
+  "bytes": 1147980,
+  "sha256": "e50c14b7c93f866802c7180909a9411e2f8247a8c5a7458b9ce922c1dce97df0",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86169,
-      "sha256": "615654fe56201355de885a3c2deeb1e735172eaa00c675504291e827caf079b1"
+      "bytes": 86052,
+      "sha256": "ac83d5abcfaa987455399cd87080860f6f34b960d42b02625fdb057e8772ad20"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -866,8 +866,18 @@
     },
     {
       "path": "native/chapters/planning/README.md",
-      "bytes": 20359,
-      "sha256": "fded323e332aa0ef1b8961d3689de6733bb3c7bd3a052684736e23ac196d130f"
+      "bytes": 32811,
+      "sha256": "1dce3ea8886e3740a32ca30ee9abed6587e37bf98d4e7399abb982c5f9f37f8f"
+    },
+    {
+      "path": "native/chapters/planning/access-contract.c",
+      "bytes": 1339,
+      "sha256": "1eb216abffd319c9958d6bdc2f684dd4ab0fb73b5e64ba4ea040bbe965bee1d6"
+    },
+    {
+      "path": "native/chapters/planning/join-contract.c",
+      "bytes": 1693,
+      "sha256": "7c0c51657f41b3e10f58ac93d02df7537f69991753e73f80339993722971d94d"
     },
     {
       "path": "native/chapters/pointers/README.md",
@@ -2516,33 +2526,63 @@
     },
     {
       "path": "native/examples/planning-1.c",
-      "bytes": 652,
-      "sha256": "35898d3f3f6df5c056523dda6d6254e5e6a6c107b073bb1248d04f737af89ad6"
+      "bytes": 1009,
+      "sha256": "e99d8fd43edbed31ba40543df42b430da648456a389cd836c1754b71374a17ee"
     },
     {
       "path": "native/examples/planning-2.c",
-      "bytes": 301,
-      "sha256": "e65dd0cde4cc8369c6ea4d110beab68cdfa175cb9ce8f6273f2a578151050747"
+      "bytes": 950,
+      "sha256": "03739804200b63c66bd298235a223873a211c14903b11a4dfc6ef1c77b8a6c17"
     },
     {
       "path": "native/examples/planning-3.c",
-      "bytes": 499,
-      "sha256": "e4f8bc478dfa990df1ac8519ada8554af571c9966529604536127fd667e9d549"
+      "bytes": 722,
+      "sha256": "f0bc925957184bb85918b356e8d08ad8ee0a29d5ddf968069a610bc769276816"
     },
     {
       "path": "native/examples/planning-4.c",
-      "bytes": 610,
-      "sha256": "3395fa6413fba3c7cdc6c13bdb54417780e6c5760ce8cffb8d04b12643251acb"
+      "bytes": 980,
+      "sha256": "618ec7bf0bf10add80f6788671b65a315cd68ea072188bbfc39e4097c89e9d91"
     },
     {
-      "path": "native/examples/planning-5.c",
-      "bytes": 412,
-      "sha256": "9ce4f68db8eff3c0ec3cf04898c893df8d9ed8665ca7d476900a7e6ec9aae24a"
+      "path": "native/examples/planning-5/README.md",
+      "bytes": 6321,
+      "sha256": "e1e6788b729b0658b3d8dc4234f44d377394af845aeb557016a0624c053d9e4e"
     },
     {
-      "path": "native/examples/planning-6.c",
-      "bytes": 599,
-      "sha256": "90658fde9750059549751c2d17e6524c79b30bad1fc01ffa7c995afd46f9d1c0"
+      "path": "native/examples/planning-5/access.c",
+      "bytes": 1046,
+      "sha256": "7e681eaf3d8f2a1d0ba9262df2af1da8c457218e295daec8b3687c3b1834fc0a"
+    },
+    {
+      "path": "native/examples/planning-5/access.h",
+      "bytes": 481,
+      "sha256": "12fede97c798ed41d1e18de7f6d0f27c9e5e2e6bf7cc150a37a607f2c00fb457"
+    },
+    {
+      "path": "native/examples/planning-5/main.c",
+      "bytes": 744,
+      "sha256": "50b0fcaa0567782d1fbf850747b6fda78bc6810527257bb200b788908c80f296"
+    },
+    {
+      "path": "native/examples/planning-6/README.md",
+      "bytes": 6490,
+      "sha256": "3b66784b7be123478ddc94ad8ba675ae721aa1f2d1de49d4e7501b751226e0ae"
+    },
+    {
+      "path": "native/examples/planning-6/join.c",
+      "bytes": 1378,
+      "sha256": "bc59063e1ea6971d9b78858444d1d6331f7c6e7f7bdb1c41ebc29b2441c02102"
+    },
+    {
+      "path": "native/examples/planning-6/join.h",
+      "bytes": 592,
+      "sha256": "69e140f87c545cec1294426f02b0d967e5f44594c392384371f082e07bf03c64"
+    },
+    {
+      "path": "native/examples/planning-6/main.c",
+      "bytes": 624,
+      "sha256": "6bfc6af087d8dfd99db1fe94d59f67f6e8c9d7b17ea1f2996ebdbdf4d5701f28"
     },
     {
       "path": "native/examples/pointers-1.c",
@@ -3116,8 +3156,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 46339,
-      "sha256": "0d7ef8b02f8fc6295de215e74c4362c2eebd7bd4eda7621b6300015b1ac629f0"
+      "bytes": 46946,
+      "sha256": "786fe1538d31eaae8e9991b9ce44b0232567cda8966f874aad23e1eee4af6b00"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -3956,8 +3996,8 @@
     },
     {
       "path": "tools/check_examples.py",
-      "bytes": 9410,
-      "sha256": "9464fc67f57a877c6fda3982bf8433d08e9501b3bb1b78d20966b0c41a892ac2"
+      "bytes": 10267,
+      "sha256": "166b25d58927b2cfccac9d1269872bcde2d8fabcdff1d7d79db4e34ac5dd7d45"
     },
     {
       "path": "tools/check_help.py",
