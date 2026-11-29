@@ -44,6 +44,12 @@ int main(void){
     if(!row)return 1;
     printf("unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\n",unbound,invalid,shape);
     printf("prepared=%s\n",row->name);
+    Prepared absent=p;
+    bool missing=bind(&absent,2,2)&&!execute_prepared(&absent,customers,3);
+    bool original_preserved=p.prepared==before.prepared&&p.bound==before.bound&&
+        p.tenant==before.tenant&&p.id==before.id&&execute_prepared(&p,customers,3)==row;
+    printf("missing_bound=%d original_preserved=%d\n",missing,original_preserved);
+    if(!unbound||!invalid||!shape||!missing||!original_preserved)return 1;
     struct Order{unsigned order,tenant,person,total;} orders[]={{100,1,1,20},{101,1,1,30},{102,2,1,40},{103,2,2,50}};
     size_t matches=0;
     for(size_t i=0;i<4;++i){

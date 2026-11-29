@@ -1932,13 +1932,13 @@ const chapters = {
     practices:[],
     richerQueriesWorkshop:true,
     starters:[
-      'unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1',
-      'uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1',
+      'unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1',
+      'uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1',
       'pairs=11:102,11:103,12:202,12:203,13:102,13:103,14:208\nnested=40 indexed=28 index_build=18 results=7 pairs_equal=1'
     ],
     variants:{
-      1:[{edits:[['bind(&p,1,2)','bind(&p,2,1)']],output:'unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Ken\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1'}],
-      2:[{edits:[['{1,1,1,1,1,1,1,9}','{9,9,1,1,1,1,1,9}']],output:'uniform=0.80 histogram=5 actual=5\nstale=5 actual_after=4 refreshed=4\nout_of_domain_rejected=1 preserved=1'}],
+      1:[{edits:[['bind(&p,1,2)','bind(&p,2,1)']],output:'unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Ken\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1'}],
+      2:[{edits:[['{1,1,1,1,1,1,1,9}','{9,9,1,1,1,1,1,9}']],output:'uniform=0.80 histogram=5 actual=5\nstale=5 actual_after=4 refreshed=4\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1'}],
       3:[{edits:[['{2,8,14}','{2,9,14}']],output:'pairs=11:102,11:103,12:202,12:203,13:102,13:103\nnested=40 indexed=27 index_build=18 results=6 pairs_equal=1'}]
     },
     tables:{1:['100','101','102','103'],3:['11','12','13','14','15']}
@@ -2752,6 +2752,7 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/maintenance/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_protocol\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/exact new Retained program files: path/);
       assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_fixture\.py \.build\/files\/maintenance-2/);
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
