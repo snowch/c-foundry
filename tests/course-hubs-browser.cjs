@@ -54,12 +54,12 @@ async function layout(page){
    }
   }
   fs.writeFileSync('test-results/compact-tiles-layout.json',JSON.stringify(metrics,null,2)+'\n');
-  // Reflow at an effective 200% CSS zoom; the 720px equivalent viewport also
-  // exercises the genuinely narrower layout in the width loop above.
+  // Reflow at 200% CSS zoom (not a physical device/browser setting).
   await page.setViewportSize({width:1440,height:1000});await page.goto(url+'#/course');
   await page.evaluate(()=>document.documentElement.style.zoom='2');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'200% CSS zoom page overflow');
   const zoomed=await layout(page);assert.equal(zoomed.overflow,false);assert.ok(zoomed.touch);
+  await page.locator('.compact-part-link').first().focus();await expect(page.locator('.compact-part-link').first()).toBeFocused();
   await page.screenshot({path:'test-results/compact-tiles-zoom-200.png'});await page.evaluate(()=>document.documentElement.style.zoom='');
   // Native body click, Back and Forward retain route and heading focus.
   await page.locator('.compact-part-link').first().locator('.part-scope').click();await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
@@ -82,7 +82,10 @@ async function layout(page){
   await expect(page.locator('#hub-count')).toHaveText(`1 / ${parts.length} parts complete (all readings marked, not mastery)`);
   await expect(page.locator('.lab-progress').first()).toHaveText(`${parts[0].ids.length} / ${parts[0].ids.length} complete (reading marks, not mastery)`);
   await page.reload();await expect(page.locator('#hub-count')).toHaveText(`1 / ${parts.length} parts complete (all readings marked, not mastery)`);
-  await reading.evaluate(ids=>ids.forEach(id=>lessonCompletion.mark(id,false)),parts[0].ids);
+  await reading.evaluate(ids=>ids.forEach(id=>lessonCompletion.mark(id,true)),parts.flatMap(p=>p.ids));
+  await expect(page.locator('#hub-count')).toHaveText(`${parts.length} / ${parts.length} parts complete (all readings marked, not mastery)`);
+  for(let i=0;i<parts.length;i++)await expect(page.locator('.lab-progress').nth(i)).toHaveText(`${parts[i].ids.length} / ${parts[i].ids.length} complete (reading marks, not mastery)`);
+  await reading.evaluate(ids=>ids.forEach(id=>lessonCompletion.mark(id,false)),parts.flatMap(p=>p.ids));
   await expect(page.locator('#hub-count')).toHaveText(`0 / ${parts.length} parts complete (all readings marked, not mastery)`);
   await reading.evaluate(()=>{const p=authoredLessons.practices(COURSE.chapters[0])[0];practiceCompletion.mark(p.id,true)});
   await expect(page.locator('.lab-progress').first()).toHaveText('0 / 26 complete (reading marks, not mastery)');
