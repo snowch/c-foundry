@@ -1,4 +1,4 @@
-const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),{inputs,oracle}=require('./architecture-pipeline-oracle.cjs');
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),{inputs,oracle,visibleRows}=require('./architecture-pipeline-oracle.cjs');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
 for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.PIPELINE_EVIDENCE,plain=x=>JSON.parse(JSON.stringify(x));
@@ -13,15 +13,19 @@ main.innerHTML=m.render('pipeline');const host=main.querySelector('[data-machine
 for(const input of inputs){
  const {rows,states}=oracle(input);assert.deepEqual(plain(m.steps('pipeline',input).map(({active,statuses,state})=>({active,statuses,state}))),states);
  select.value=input;select.dispatchEvent(new w.Event('change',{bubbles:true}));
- assert.deepEqual([...host.querySelectorAll('.machine-pipeline tbody tr')].map(row=>[...row.cells].slice(0,3).map(c=>c.textContent)),rows);
+ assert.equal(host.querySelector('.machine-step').textContent,'Cycle 0 · before issue');
+ assert.match(host.textContent,/Original C header, functions and driver \(read-only\)/);assert.match(host.textContent,/does not edit the original C source/);
+ assert.ok([...host.querySelectorAll('pre code')].some(el=>el.textContent===e.sources.find(f=>f.path.endsWith('pipeline-driver.c')).text));
  for(const [index,state] of states.entries()){
+  assert.deepEqual([...host.querySelectorAll('.machine-pipeline tbody tr')].map(row=>[...row.cells].slice(0,3).map(c=>c.textContent)),visibleRows(rows,index));
+  assert.equal(host.querySelector('.machine-step').textContent,index===0?'Cycle 0 · before issue':'Cycle '+index+(index===states.length-1?' · final result ready':''));
   assert.equal(host.dataset.step,String(index));assert.deepEqual([...host.querySelectorAll('[data-machine-value]')].map(n=>n.textContent),state.state.map(String));
   assert.deepEqual([...host.querySelectorAll('[data-pipeline-status]')].map(n=>n.textContent),state.statuses);
   assert.equal([...host.querySelectorAll('.machine-instructions li')].findIndex(n=>n.hasAttribute('aria-current')),state.active);
   assert.equal(prev.getAttribute('aria-disabled'),String(index===0));assert.equal(next.getAttribute('aria-disabled'),String(index===states.length-1));
   if(index===0){prev.click();assert.equal(host.dataset.step,'0');}if(index===states.length-1){next.click();assert.equal(host.dataset.step,String(index));}else next.click();
  }
- prev.click();assert.equal(host.dataset.step,String(states.length-2));
+ prev.click();assert.equal(host.dataset.step,String(states.length-2));assert.deepEqual([...host.querySelectorAll('.machine-pipeline tbody tr')].map(row=>[...row.cells].slice(0,3).map(c=>c.textContent)),visibleRows(rows,states.length-2));
 }
 for(const id of Object.keys(m.slices).filter(id=>id!=='pipeline'))w.localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');
 const form=host.querySelector('form'),submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true})),answers={second:'2',combine:'6',ready:'8',sum:'22'};
