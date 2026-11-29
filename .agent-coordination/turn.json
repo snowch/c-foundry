@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-29T21:10:27Z",
-  "role": "review",
-  "started_at": "2026-11-29T21:10:27Z",
-  "finished_at": "2026-11-29T21:11:57.879Z",
-  "outcome": "CHANGES_REQUESTED on #86 exact 65ba7f36daad785e4debcaf1da76c066ced3cb52 and dependency-blocked #87 exact 7a16bac64411f68a46b75f28170c29c6fa00d855. Actual native logs verified both compilers; each CI 9/10, package pending. Requested actual learner routes and targeted errno/lock/boundary regressions. No merges or duplicate work.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-29T21:27:27Z",
+  "role": "implementation",
+  "started_at": "2026-11-29T21:27:27Z",
+  "finished_at": null,
+  "outcome": "Address active review findings on PR #86.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/86#issuecomment-7262681344",
     "https://github.com/snowch/c-foundry/pull/87#issuecomment-7262681738",
