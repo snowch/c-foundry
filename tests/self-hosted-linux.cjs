@@ -78,6 +78,20 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    const moduleText=await fs.readFile(await moduleFile.path(),'utf8');
    assert.equal(moduleText,(await fs.readFile('native/projects/tinydb/.reference/table.c','utf8'))+'\n/* checkpoint verification edit */\n');
    console.log('PASS actual guest GCC/Clang checkpoint starter/reference, isolated edited module build and separate source download');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-query CC=${cc} >/tmp/query-${cc}-starter.log 2>&1; result=$?; cat /tmp/query-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_parse("INSERT INTO people VALUES' /tmp/query-${cc}-starter.log && make project PROJECT=tinydb-query REFERENCE=1 CC=${cc}) && echo __QUERY_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__QUERY_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   }
+   // This guest already has the isolated checkpoint-1 edit. Keep it intact.
+   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/query.c native/projects/tinydb/query.c && printf '\\n/* query verification edit */\\n' >> native/projects/tinydb/query.c && make project PROJECT=tinydb-query CC=gcc && echo __QUERY_EDIT_PASSED__");
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__QUERY_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000});
+   const queryDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/query.c');
+   const queryFile=await queryDownload;assert.equal(queryFile.suggestedFilename(),'query.c');
+   const queryText=await fs.readFile(await queryFile.path(),'utf8');
+   assert.equal(queryText,(await fs.readFile('native/projects/tinydb/.reference/query.c','utf8'))+'\n/* query verification edit */\n');
+   console.log('PASS actual guest checkpoint 2 starter/reference, edited student using existing table and separate query download');
+
 
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
@@ -171,9 +185,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   if(kind==='c'){
-   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && make project PROJECT=tinydb CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
    await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000});
-   console.log('PASS edited TinyDB learner module survived actual fresh offline guest recovery and still passes its contract');
+   console.log('PASS both edited TinyDB learner modules survived actual fresh offline guest recovery and pass both contracts');
   }
 
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);

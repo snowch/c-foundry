@@ -1,7 +1,7 @@
 {
   "issue": 13,
   "baseline": "626c175ae2beced8ab1e34f3703db9bb4b14425f",
-  "scope": "Actual capstone route, Part 5 entry, owned in-memory checkpoint contract and initial/reference C plus independent caller, source guide and project build path. Later integration not implemented.",
+  "scope": "Actual capstone route, Part 5 entry, owned table and bounded two-statement query checkpoints, actual initial/reference C and independent callers, source guides and project build paths. Further integration not implemented.",
   "items": [
     {
       "source": "dist/index.html",
@@ -44,7 +44,7 @@
       "field": "#/capstone/p[5]/#text[0]",
       "kind": "text",
       "original": "Store rows, execute commands, and test how your project responds to an interrupted write.",
-      "replacement": "Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the in-memory table below. Later topics currently provide separate worked examples and workshops, not an assembled database.",
+      "replacement": "Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.",
       "disposition": "revise",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -98,7 +98,7 @@
       "field": "#/capstone/div[7]/div[1]/div[3]/div[5]/#text[0]",
       "kind": "text",
       "original": "Parser and executor",
-      "replacement": "Parser and executor (later checkpoint)",
+      "replacement": "Parser and executor (checkpoint 2)",
       "disposition": "revise",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -197,7 +197,7 @@
       "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/h3[0]/#text[0]",
       "kind": "text",
       "original": "Insert and query",
-      "replacement": "2. Parse and execute commands — planned integration",
+      "replacement": "2. Parse and execute two statements — available",
       "disposition": "revise",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -206,7 +206,7 @@
       "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/#text[0]",
       "kind": "text",
       "original": "Parse commands and scan the table for matching rows.",
-      "replacement": "Explore",
+      "replacement": "After checkpoint 1 passes, implement the bounded INSERT and SELECT parser and dispatch below. Revisit",
       "disposition": "revise",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -305,7 +305,16 @@
       "field": "runner line 11",
       "kind": "runner",
       "original": "parser.add_argument('project', choices=['record-store', 'binary-record'])",
-      "replacement": "parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb'])",
+      "replacement": "parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query'])",
+      "disposition": "revise",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 16",
+      "kind": "runner",
+      "original": "folder = root / 'native/projects' / args.project",
+      "replacement": "folder = root / 'native/projects' / ('tinydb' if args.project == 'tinydb-query' else args.project)",
       "disposition": "revise",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -314,7 +323,7 @@
       "field": "runner line 17",
       "kind": "runner",
       "original": "module = 'store.c' if args.project == 'record-store' else 'record.c'",
-      "replacement": "module = {'record-store': 'store.c', 'binary-record': 'record.c', 'tinydb': 'table.c'}[args.project]",
+      "replacement": "modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],",
       "disposition": "revise",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
@@ -323,8 +332,8 @@
       "field": "runner line 18",
       "kind": "runner",
       "original": "source = folder / '.reference' / module if args.reference else folder / module",
-      "replacement": "source = folder / '.reference' / module if args.reference else folder / module",
-      "disposition": "retain",
+      "replacement": "'tinydb-query': ['table.c', 'query.c']}[args.project]",
+      "disposition": "revise",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
     {
@@ -332,8 +341,8 @@
       "field": "runner line 22",
       "kind": "runner",
       "original": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
-      "replacement": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
     {
@@ -341,8 +350,8 @@
       "field": "runner line 25",
       "kind": "runner",
       "original": "subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder), str(source), str(folder / 'tests.c'), '-o', str(binary)], check=True)",
-      "replacement": "subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder), str(source), str(folder / 'tests.c'), '-o', str(binary)], check=True)",
-      "disposition": "retain",
+      "replacement": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
+      "disposition": "revise",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
     {
@@ -350,8 +359,8 @@
       "field": "runner line 26",
       "kind": "runner",
       "original": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
-      "replacement": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
     {
@@ -359,8 +368,8 @@
       "field": "runner line 27",
       "kind": "runner",
       "original": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
-      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
-      "disposition": "retain",
+      "replacement": null,
+      "disposition": "remove",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     },
     {
@@ -386,7 +395,7 @@
       "field": "#/capstone/div[7]/div[1]/p[5]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "The row notation above is an illustration, not a C initializer or file representation. Checkpoint 1 receives these fields through a C function rather than parsing SQL.",
+      "replacement": "The row notation above is an illustration, not a C initializer or file representation. Checkpoint 1 receives these fields through a C function; checkpoint 2 parses the displayed INSERT statement and calls that same table API.",
       "disposition": "add",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -512,7 +521,7 @@
       "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/#text[4]",
       "kind": "text",
       "original": null,
-      "replacement": "in the current separate chapter examples.",
+      "replacement": "as prerequisites. UPDATE and DELETE syntax remain later work.",
       "disposition": "add",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -1139,7 +1148,511 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/h2[11]/#text[0]",
+      "field": "#/capstone/section[11]@aria-labelledby",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "tinydb-checkpoint-two",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h2[1]@id",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "tinydb-checkpoint-two",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h2[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Checkpoint 2: parse and execute two statements",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Keep your completed table.c from checkpoint 1. This checkpoint adds query.h, query.c and independent query-tests.c in the same project directory. A parser validates text into a caller-owned statement object without changing the table; an executor dispatches that statement through your existing db_insert or db_find. No separate data store or SQL engine is supplied.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h3[5]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1. Read the deliberately small grammar",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Read",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/parsing/1",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "tokens and literals",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ",",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/parsing/3",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/a[3]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "a small SQL grammar",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/a[5]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/execution/6",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/a[5]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "separating parsing, validation and execution",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[7]/#text[6]",
+      "kind": "text",
+      "original": null,
+      "replacement": ". These are the only supported statement forms:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[9]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "INSERT INTO people VALUES (8, 'Lin', 10);",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[9]/command/1",
+      "kind": "command",
+      "original": null,
+      "replacement": "SELECT * FROM people WHERE id = 8;",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[11]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Keywords and identifiers are case-sensitive exactly as shown. Space/tab may separate tokens; words must not run together. Whitespace around punctuation is optional. A semicolon is required and only spaces/tabs may follow it. IDs are decimal digits in 1..INT_MAX; scores are decimal digits 0–100. No sign is accepted; leading zeroes are allowed. Names contain 1–31 bytes: A–Z, a–z, decimal digits or spaces in single quotes, preserving spaces; no escape sequences. No other tables, column lists, multiple statements, comments or UPDATE/DELETE syntax yet.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h3[13]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "2. Predict the parse and execution result",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[15]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Starting empty, parse and execute INSERT for ID 8, Lin, score 10. Next parse an INSERT for ID 3 with score 101. Finally parse and execute SELECT for ID 8. Which calls succeed, and what are the count and copied row? What happens when the next valid SELECT for absent ID 17 is executed into the same output row?",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/details[17]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Compare query prediction",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/details[17]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "The first parse and insert succeed. Score 101 fails parsing and must not execute or change the table. The valid SELECT for ID 8 succeeds; count 1 and the copied row is (8, Lin, 10). SELECT for 17 parses successfully but execution returns DB_NOT_FOUND; table and the previous output row remain unchanged.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h3[19]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "3. Check your existing table and run the unfinished query starter",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[21]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "In",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[21]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/linux",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[21]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[21]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ", keep your existing guest if it is running. If moving to a newer prepared guest, restore only your saved table module onto an untouched starter as described above; do not restore old tools over a new bundle. In the terminal enter:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[23]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "cd ~/work/c-foundry",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[23]/command/1",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[23]/command/2",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-query",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[25]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Your completed table should pass the first check. The untouched query starter compiles but fails at its first valid parse check. If you already edited either module, keep your work and inspect the actual result.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h3[27]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "4. Implement query.c and run the independent caller",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[29]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Read",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[29]/code[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "native/projects/tinydb/QUERY.md",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[29]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[29]/code[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "native/projects/tinydb/query.h",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[29]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": ". Edit only query.c for this checkpoint; keep your completed table and both tests:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[31]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "nano native/projects/tinydb/query.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[33]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "In nano, Ctrl+O then Enter saves; Ctrl+X exits. Parse into a temporary statement, check numeric range before multiplying/adding, check name length before storing and require complete syntax before copying to output. Invalid input leaves the output unchanged. Invalid syntax never reaches execution; SELECT sets unused name empty and score zero. Execute only successfully parsed statements; preserve the table API's failure statuses and unchanged-state/copy guarantees.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[35]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-query",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[37]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "The final successful line begins “PASS TinyDB checkpoint 2”. Read the first failed check and trace the parser or table call. Explain why a valid SELECT for a missing row is a different outcome from invalid syntax, and why a complete parser cannot pass integration with an unfinished table. The selected tests do not prove correctness for all inputs or production SQL.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/details[39]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Separate checkpoint 2 references",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/details[39]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "After your attempt, compare both reference modules. Reference mode compiles the two separate reference files, not your learner modules, and does not replace your work.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/details[39]/pre[2]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-query REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/details[39]/p[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "On supported native toolchains, add SANITIZE=1 for checks of executed paths only. Browser Linux uses its emulated guest compiler.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/h3[41]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "5. Keep both learner modules",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[43]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Before stopping the temporary guest, choose Export work archive and verify the download. Also separately export both learner files, especially before changing versions:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[45]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[45]/command/1",
+      "kind": "command",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[47]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Keep both exact names and the whole-work archive. Use the",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[47]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/setup",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[47]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "setup and recovery guide",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[47]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "for the intended course snapshot. To carry your code into a newer prepared guest, upload both saved files separately, inspect them and the destination. Stop if the destination contains your edits. Only to replace untouched starters intentionally, copy with confirmation:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[49]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/pre[49]/command/1",
+      "kind": "command",
+      "original": null,
+      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[11]/p[51]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Check both source files and rerun both checkpoints. Do not unpack the original bundle over your work or replace new tests/tools with an old archive. Reading marks and inline drafts are not guest backups.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/h2[13]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Separate bundled demonstration",
@@ -1148,7 +1661,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/p[13]/#text[0]",
+      "field": "#/capstone/p[15]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.",
@@ -1157,7 +1670,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/p[15]/a[0]@href",
+      "field": "#/capstone/p[17]/a[0]@href",
       "kind": "attribute",
       "original": null,
       "replacement": "#/workspace",
@@ -1166,7 +1679,7 @@
     },
     {
       "source": "dist/index.html",
-      "field": "#/capstone/p[15]/a[0]/#text[0]",
+      "field": "#/capstone/p[17]/a[0]/#text[0]",
       "kind": "text",
       "original": null,
       "replacement": "Run bundled TinyDB in the command workspace →",
@@ -1178,7 +1691,7 @@
       "field": "part 5 project link",
       "kind": "text",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoint 1 — implement and test an owned in-memory table.",
+      "replacement": "Your TinyDB project: checkpoints 1 and 2 — implement an owned table and two parsed statements.",
       "disposition": "add",
       "rationale": "Provide a real entry to the available checkpoint without presenting planned integration as already implemented."
     },
@@ -1809,6 +2322,42 @@
       "kind": "guide",
       "original": null,
       "replacement": "different implementation, not this checkpoint or your saved work.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 85",
+      "kind": "guide",
+      "original": null,
+      "replacement": "After checkpoint 1 passes, continue to `QUERY.md` for checkpoint 2.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 86",
+      "kind": "guide",
+      "original": null,
+      "replacement": "It adds a bounded INSERT/SELECT parser and executor using your existing",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 87",
+      "kind": "guide",
+      "original": null,
+      "replacement": "table.c. Keep your completed module; do not replace it with a new starter",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 88",
+      "kind": "guide",
+      "original": null,
+      "replacement": "or reference.",
       "disposition": "add",
       "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
     },
@@ -3622,6 +4171,2913 @@
       "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
     },
     {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 1",
+      "kind": "guide",
+      "original": null,
+      "replacement": "# TinyDB — checkpoint 2: parse and execute two statements",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 3",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Complete checkpoint 1, the owned table, first. Continue in this same project",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 4",
+      "kind": "guide",
+      "original": null,
+      "replacement": "directory. Keep your own table.c; the second checkpoint adds query.h,",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 5",
+      "kind": "guide",
+      "original": null,
+      "replacement": "query.c and query-tests.c, not a replacement table. The parser constructs a",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 6",
+      "kind": "guide",
+      "original": null,
+      "replacement": "caller-owned DbQuery; it never writes the table. The executor delegates to",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 7",
+      "kind": "guide",
+      "original": null,
+      "replacement": "the table API you wrote, not a second data store.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 9",
+      "kind": "guide",
+      "original": null,
+      "replacement": "## Deliberately small grammar",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 11",
+      "kind": "guide",
+      "original": null,
+      "replacement": "These are the only two statements:",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 13",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sql",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 14",
+      "kind": "guide",
+      "original": null,
+      "replacement": "INSERT INTO people VALUES (8, 'Lin', 10);",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 15",
+      "kind": "guide",
+      "original": null,
+      "replacement": "SELECT * FROM people WHERE id = 8;",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 16",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 18",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The fixed keywords and identifiers are case-sensitive exactly as above.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 19",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Space and tab may precede/follow tokens; words must not run together,",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 20",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and whitespace is optional around punctuation. A final semicolon is",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 21",
+      "kind": "guide",
+      "original": null,
+      "replacement": "required; only spaces/tabs may follow it. One statement per call.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 22",
+      "kind": "guide",
+      "original": null,
+      "replacement": "IDs are decimal digits with value 1..INT_MAX; scores are decimal digits",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 23",
+      "kind": "guide",
+      "original": null,
+      "replacement": "0..100. No sign; leading zeroes are allowed. Names are 1–31 bytes: A–Z, a–z, decimal",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 24",
+      "kind": "guide",
+      "original": null,
+      "replacement": "digits or spaces in single quotes, with no escape sequences. Names retain",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 25",
+      "kind": "guide",
+      "original": null,
+      "replacement": "their spaces. This is not full SQL: no UPDATE, DELETE, other tables,",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 26",
+      "kind": "guide",
+      "original": null,
+      "replacement": "column lists, expressions, comments, or multiple statements. Later",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 27",
+      "kind": "guide",
+      "original": null,
+      "replacement": "checkpoints may extend the grammar.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 29",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Read query.h. For valid NUL-terminated text, parse into a temporary DbQuery",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 30",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and copy only after complete syntax and domain validation. Check numeric",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 31",
+      "kind": "guide",
+      "original": null,
+      "replacement": "range before multiplying/adding a digit; do not use overflow to detect",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 32",
+      "kind": "guide",
+      "original": null,
+      "replacement": "overflow. Reject a name before exceeding its capacity. Keep input text",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 33",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and the caller's output unmodified on failure. SELECT's unused name is",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 34",
+      "kind": "guide",
+      "original": null,
+      "replacement": "empty and score zero. Execute only a successfully parsed command. INSERT",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 35",
+      "kind": "guide",
+      "original": null,
+      "replacement": "uses db_insert and leaves any caller output unchanged; SELECT uses db_find",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 36",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and copies the row to a separate output. Preserve DB_DUPLICATE, DB_FULL,",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 37",
+      "kind": "guide",
+      "original": null,
+      "replacement": "DB_NOT_FOUND and DB_INVALID exactly as the existing table specifies.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 39",
+      "kind": "guide",
+      "original": null,
+      "replacement": "## Predict before implementing",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 41",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Starting empty, parse and execute INSERT for ID 8, name Lin, score 10.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 42",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Next parse an INSERT for ID 3 with score 101. Finally parse and execute",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 43",
+      "kind": "guide",
+      "original": null,
+      "replacement": "SELECT for ID 8. Which calls succeed? What is the table count and selected",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 44",
+      "kind": "guide",
+      "original": null,
+      "replacement": "row? What should happen to the previously selected output if a valid",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 45",
+      "kind": "guide",
+      "original": null,
+      "replacement": "SELECT for ID 17 returns DB_NOT_FOUND? Compare your answer on the",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 46",
+      "kind": "guide",
+      "original": null,
+      "replacement": "capstone page, then write your own additional caller test in a scratch file.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 48",
+      "kind": "guide",
+      "original": null,
+      "replacement": "From the prepared repository root:",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 50",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 51",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 52",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-query",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 53",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 55",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Checkpoint 1 should pass with your completed table. The untouched query",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 56",
+      "kind": "guide",
+      "original": null,
+      "replacement": "starter compiles but fails at its first valid parse check. Implement the",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 57",
+      "kind": "guide",
+      "original": null,
+      "replacement": "TODOs in query.c, leaving your table and both caller tests intact.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 59",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 60",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-query",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 61",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 63",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The final success line begins \"PASS TinyDB checkpoint 2\". The independent",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 64",
+      "kind": "guide",
+      "original": null,
+      "replacement": "caller tests check complete syntax, whitespace, numeric/name boundaries,",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 65",
+      "kind": "guide",
+      "original": null,
+      "replacement": "invalid output preservation, real table dispatch, duplicate/full precedence,",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 66",
+      "kind": "guide",
+      "original": null,
+      "replacement": "missing lookups and separate returned ownership. The check exercises selected",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 67",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cases, not every possible string or production-grade parsing. Compare the",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 68",
+      "kind": "guide",
+      "original": null,
+      "replacement": "separate references only after your attempt:",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 70",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 71",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-query REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 72",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 74",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Student mode compiles table.c and query.c, so a correct parser still needs",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 75",
+      "kind": "guide",
+      "original": null,
+      "replacement": "your completed table. Reference mode compiles both separate reference files",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 76",
+      "kind": "guide",
+      "original": null,
+      "replacement": "without overwriting either learner module. On supported native toolchains",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 77",
+      "kind": "guide",
+      "original": null,
+      "replacement": "add SANITIZE=1 for executed-path memory/undefined-behavior checks.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 79",
+      "kind": "guide",
+      "original": null,
+      "replacement": "In Browser Linux the prepared repository is ~/work/c-foundry. Use",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 80",
+      "kind": "guide",
+      "original": null,
+      "replacement": "nano native/projects/tinydb/query.c (Ctrl+O, Enter, Ctrl+X).",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 81",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The compiler is native to the emulated guest. Before stopping, export the",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 82",
+      "kind": "guide",
+      "original": null,
+      "replacement": "work archive and verify the download. Also export both learner modules",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 83",
+      "kind": "guide",
+      "original": null,
+      "replacement": "separately before changing course versions:",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 85",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 86",
+      "kind": "guide",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 87",
+      "kind": "guide",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 88",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 90",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Keep their exact names and your whole-work archive. Restore the course",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 91",
+      "kind": "guide",
+      "original": null,
+      "replacement": "snapshot using the setup guide only into a fresh guest of the intended",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 92",
+      "kind": "guide",
+      "original": null,
+      "replacement": "version. To carry learner code into a newer prepared bundle, upload the",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 93",
+      "kind": "guide",
+      "original": null,
+      "replacement": "two intended files separately, inspect their content and the destination;",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 94",
+      "kind": "guide",
+      "original": null,
+      "replacement": "stop if the destination already contains your edits. Only if replacing",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 95",
+      "kind": "guide",
+      "original": null,
+      "replacement": "untouched starters deliberately, copy with cp -i and confirm:",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 97",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 98",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 99",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 100",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 102",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Verify both source files and rerun both checkpoints. Do not unpack the",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 103",
+      "kind": "guide",
+      "original": null,
+      "replacement": "original bundle over saved work or replace newer tools and tests with an",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/QUERY.md",
+      "field": "line 104",
+      "kind": "guide",
+      "original": null,
+      "replacement": "old snapshot. Browser marks and inline drafts are not a guest backup.",
+      "disposition": "add",
+      "rationale": "Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#ifndef TINYDB_QUERY_H",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 2",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#define TINYDB_QUERY_H",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"table.h\"",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 5",
+      "kind": "C source",
+      "original": null,
+      "replacement": "typedef enum { QUERY_INSERT, QUERY_SELECT } DbQueryKind;",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 6",
+      "kind": "C source",
+      "original": null,
+      "replacement": "typedef struct {",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 7",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbQueryKind kind;",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int id;",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 9",
+      "kind": "C source",
+      "original": null,
+      "replacement": "char name[DB_NAME_MAX + 1];",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int score;",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "} DbQuery;",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Parse one complete NUL-terminated statement; NULL arguments are invalid.",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* The grammar in QUERY.md is deliberately small. On DB_INVALID, leave out",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 15",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* unchanged. On DB_OK, copy the parsed statement into caller-owned storage.",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* SELECT sets the unused name to an empty string and score to zero.",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* Parsing never touches a table. */",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 18",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_parse(const char *text, DbQuery *out);",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 20",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Require an initialized table and a query obtained from successful parsing.",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* INSERT delegates to db_insert and leaves out unchanged (NULL is allowed).",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* SELECT delegates to db_find; out must be a separate caller-owned row.",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* Preserve the table API's duplicate/full/missing/invalid status and failure",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 24",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* invariants. A NULL query or unsupported kind returns DB_INVALID. */",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 25",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_execute(DbTable *table, const DbQuery *query, DbRow *out);",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.h",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"query.h\"",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_parse(const char *text, DbQuery *out) {",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)text; (void)out;",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 5",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* TODO: validate one complete statement in a local temporary object;",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 6",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* copy to out only after all syntax and domain checks succeed. */",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 7",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_execute(DbTable *table, const DbQuery *query, DbRow *out) {",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)table; (void)query; (void)out;",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 12",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* TODO: dispatch INSERT and SELECT through the existing table API. */",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the explicit unfinished parser/executor starter and preserved table module."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"query.h\"",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 2",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <limits.h>",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <stdio.h>",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <stdlib.h>",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 5",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <string.h>",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 7",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#define CHECK(test) do { if (!(test)) { fprintf(stderr, \"FAIL line %d: %s\\n\", __LINE__, #test); exit(1); } } while (0)",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 9",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static void row_is(const DbRow *row, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(row->id == id && row->score == score);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(memchr(row->name, '\\0', sizeof row->name) != NULL);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 12",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(strcmp(row->name, name) == 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static void table_same(const DbTable *table, const DbTable *before) {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 15",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(table->count == before->count);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < before->count; ++i)",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&table->rows[i], before->rows[i].id, before->rows[i].name, before->rows[i].score);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 18",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 19",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static void query_is(const DbQuery *q, DbQueryKind kind, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 20",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(q->kind == kind && q->id == id && q->score == score);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(memchr(q->name, '\\0', sizeof q->name) != NULL);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(strcmp(q->name, name) == 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 25",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int main(void) {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbQuery q = {QUERY_SELECT, 99, \"unchanged\", 17};",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 27",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"INSERT INTO people VALUES (8, 'Lin', 10);\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 28",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_INSERT, 8, \"Lin\", 10);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 29",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"\\tINSERT INTO people VALUES(03,'Sam Lee',100);  \", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 30",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_INSERT, 3, \"Sam Lee\", 100);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 31",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"INSERT INTO people VALUES (3, ' A7 ', 1);\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 32",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_INSERT, 3, \" A7 \", 1);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 33",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"INSERT INTO people VALUES (1, '1234567890123456789012345678901', 0);\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 34",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_INSERT, 1, \"1234567890123456789012345678901\", 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 35",
+      "kind": "C source",
+      "original": null,
+      "replacement": "char largest[96];",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 36",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int length = snprintf(largest, sizeof largest, \"SELECT * FROM people WHERE id = %d;\", INT_MAX);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 37",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(length > 0 && (size_t)length < sizeof largest);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 38",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(largest, &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 39",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_SELECT, INT_MAX, \"\", 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 40",
+      "kind": "C source",
+      "original": null,
+      "replacement": "const char *invalid[] = {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 41",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"\", \"insert INTO people VALUES (8, 'Lin', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 42",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERTINTO people VALUES (8, 'Lin', 10);\", \"INSERT INTO other VALUES (8, 'Lin', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 43",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (0, 'Lin', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 44",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, '', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 45",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, '12345678901234567890123456789012', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 46",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin', 101);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 47",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin', -1);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 48",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin', 10)\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 49",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8 'Lin', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 50",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin, 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 51",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin!', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 52",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin\\tLee', 10);\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 53",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"INSERT INTO people VALUES (8, 'Lin', 10); trailing\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 54",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"SELECT id FROM people WHERE id = 8;\", \"SELECT * FROM people WHERE id = 0;\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 55",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"SELECT * FROM people WHERE id = 999999999999999999999999999999999999;\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 56",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"SELECT * FROM people WHERE id = +8;\", \"SELECT * FROM people WHERE id = 8; SELECT\",",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 57",
+      "kind": "C source",
+      "original": null,
+      "replacement": "\"UPDATE people SET score=10 WHERE id=8;\"",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 58",
+      "kind": "C source",
+      "original": null,
+      "replacement": "};",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 59",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; ++i) {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 60",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(invalid[i], &q) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 61",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_SELECT, INT_MAX, \"\", 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 62",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 63",
+      "kind": "C source",
+      "original": null,
+      "replacement": "char overflow[96];",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 64",
+      "kind": "C source",
+      "original": null,
+      "replacement": "length = snprintf(overflow, sizeof overflow, \"SELECT * FROM people WHERE id = %d0;\", INT_MAX);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 65",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(length > 0 && (size_t)length < sizeof overflow);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 66",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(overflow, &q) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 67",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_SELECT, INT_MAX, \"\", 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 68",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(NULL, &q) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 69",
+      "kind": "C source",
+      "original": null,
+      "replacement": "query_is(&q, QUERY_SELECT, INT_MAX, \"\", 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 70",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"SELECT * FROM people WHERE id=8;\", NULL) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 72",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbTable table;",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 73",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&table);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 74",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbRow out = {99, \"untouched\", 23};",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 75",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"INSERT INTO people VALUES (8, 'Lin', 10);\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 76",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 77",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&out, 99, \"untouched\", 23);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 78",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(table.count == 1);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 79",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbTable before = table;",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 80",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, NULL) == DB_DUPLICATE);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 81",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table_same(&table, &before);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 82",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"SELECT * FROM people WHERE id=8;\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 83",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 84",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&out, 8, \"Lin\", 10);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 85",
+      "kind": "C source",
+      "original": null,
+      "replacement": "out.name[0] = 'X';",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 86",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 87",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&out, 8, \"Lin\", 10);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 88",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, NULL) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 89",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"SELECT * FROM people WHERE id=17;\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 90",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 91",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&out, 8, \"Lin\", 10);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 92",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table_same(&table, &before);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 93",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, NULL, &out) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 94",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbQuery unsupported = {.kind = (DbQueryKind)99};",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 95",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &unsupported, &out) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 96",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&out, 8, \"Lin\", 10);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 97",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table_same(&table, &before);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 98",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (int id = 100; id < 100 + DB_CAPACITY - 1; ++id) {",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 99",
+      "kind": "C source",
+      "original": null,
+      "replacement": "char text[96];",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 100",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(snprintf(text, sizeof text, \"INSERT INTO people VALUES (%d, 'row', 0);\", id) > 0);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 101",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(text, &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 102",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, NULL) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 103",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 104",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(table.count == DB_CAPACITY);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 105",
+      "kind": "C source",
+      "original": null,
+      "replacement": "before = table;",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 106",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"INSERT INTO people VALUES (99, 'extra', 70);\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 107",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, &out) == DB_FULL);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 108",
+      "kind": "C source",
+      "original": null,
+      "replacement": "row_is(&out, 8, \"Lin\", 10);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 109",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table_same(&table, &before);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 110",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"INSERT INTO people VALUES (8, 'duplicate', 70);\", &q) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 111",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &q, NULL) == DB_DUPLICATE);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 112",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table_same(&table, &before);",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 113",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 2: complete syntax, bounded integers/names, failed parse output, real table dispatch and failure invariants\");",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 114",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/query-tests.c",
+      "field": "line 115",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"query.h\"",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 2",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <limits.h>",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <stdbool.h>",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <string.h>",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 6",
+      "kind": "C source",
+      "original": null,
+      "replacement": "typedef struct { const char *p; } Cursor;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static bool digit(char c) { return c >= '0' && c <= '9'; }",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 9",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static bool letter(char c) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return c != '\\0' && strchr(\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\", c) != NULL;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 12",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static void spaces(Cursor *c) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "while (*c->p == ' ' || *c->p == '\\t') ++c->p;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static bool word(Cursor *c, const char *token) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "spaces(c);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 18",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t n = strlen(token);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 19",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (strncmp(c->p, token, n) != 0) return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 20",
+      "kind": "C source",
+      "original": null,
+      "replacement": "char next = c->p[n];",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (letter(next) || digit(next) || next == '_') return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "c->p += n;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return true;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 24",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static bool punctuation(Cursor *c, char token) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 27",
+      "kind": "C source",
+      "original": null,
+      "replacement": "spaces(c);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 28",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (*c->p != token) return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 29",
+      "kind": "C source",
+      "original": null,
+      "replacement": "++c->p;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 30",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return true;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 31",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 33",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static bool integer(Cursor *c, int *out) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 34",
+      "kind": "C source",
+      "original": null,
+      "replacement": "spaces(c);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 35",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!digit(*c->p)) return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 36",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int value = 0;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 37",
+      "kind": "C source",
+      "original": null,
+      "replacement": "while (digit(*c->p)) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 38",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int d = *c->p - '0';",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 39",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (value > (INT_MAX - d) / 10) return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 40",
+      "kind": "C source",
+      "original": null,
+      "replacement": "value = value * 10 + d;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 41",
+      "kind": "C source",
+      "original": null,
+      "replacement": "++c->p;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 42",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 43",
+      "kind": "C source",
+      "original": null,
+      "replacement": "*out = value;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 44",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return true;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 45",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 47",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static bool name(Cursor *c, char out[DB_NAME_MAX + 1]) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 48",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!punctuation(c, '\\'')) return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 49",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t n = 0;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 50",
+      "kind": "C source",
+      "original": null,
+      "replacement": "while (letter(*c->p) || digit(*c->p) || *c->p == ' ') {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 51",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (n == DB_NAME_MAX) return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 52",
+      "kind": "C source",
+      "original": null,
+      "replacement": "out[n++] = *c->p++;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 53",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 54",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!n || *c->p != '\\'') return false;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 55",
+      "kind": "C source",
+      "original": null,
+      "replacement": "++c->p;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 56",
+      "kind": "C source",
+      "original": null,
+      "replacement": "out[n] = '\\0';",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 57",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return true;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 58",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 60",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_parse(const char *text, DbQuery *out) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 61",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!text || !out) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 62",
+      "kind": "C source",
+      "original": null,
+      "replacement": "Cursor cursor = {text};",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 63",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbQuery parsed = {0};",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 64",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (word(&cursor, \"INSERT\")) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 65",
+      "kind": "C source",
+      "original": null,
+      "replacement": "parsed.kind = QUERY_INSERT;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 66",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!word(&cursor, \"INTO\") || !word(&cursor, \"people\")",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 67",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !word(&cursor, \"VALUES\") || !punctuation(&cursor, '(')",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 68",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !integer(&cursor, &parsed.id) || !punctuation(&cursor, ',')",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 69",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !name(&cursor, parsed.name) || !punctuation(&cursor, ',')",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 70",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !integer(&cursor, &parsed.score) || !punctuation(&cursor, ')'))",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 71",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 72",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (parsed.score > 100) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 73",
+      "kind": "C source",
+      "original": null,
+      "replacement": "} else if (word(&cursor, \"SELECT\")) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 74",
+      "kind": "C source",
+      "original": null,
+      "replacement": "parsed.kind = QUERY_SELECT;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 75",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!punctuation(&cursor, '*') || !word(&cursor, \"FROM\")",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 76",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !word(&cursor, \"people\") || !word(&cursor, \"WHERE\")",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 77",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !word(&cursor, \"id\") || !punctuation(&cursor, '=')",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 78",
+      "kind": "C source",
+      "original": null,
+      "replacement": "|| !integer(&cursor, &parsed.id))",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 79",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 80",
+      "kind": "C source",
+      "original": null,
+      "replacement": "} else return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 81",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (parsed.id <= 0 || !punctuation(&cursor, ';')) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 82",
+      "kind": "C source",
+      "original": null,
+      "replacement": "spaces(&cursor);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 83",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (*cursor.p != '\\0') return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 84",
+      "kind": "C source",
+      "original": null,
+      "replacement": "*out = parsed;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 85",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 86",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 88",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_execute(DbTable *table, const DbQuery *query, DbRow *out) {",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 89",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!query) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 90",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (query->kind == QUERY_INSERT)",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 91",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return db_insert(table, query->id, query->name, query->score);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 92",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (query->kind == QUERY_SELECT)",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 93",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return db_find(table, query->id, out);",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 94",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/query.c",
+      "field": "line 95",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Separate valid reference parser and table dispatch, without replacing learner modules."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 19",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source_folder = folder / '.reference' if args.reference else folder",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 20",
+      "kind": "runner",
+      "original": null,
+      "replacement": "sources = [str(source_folder / module) for module in modules]",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 21",
+      "kind": "runner",
+      "original": null,
+      "replacement": "test_source = folder / ('query-tests.c' if args.project == 'tinydb-query' else 'tests.c')",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 28",
+      "kind": "runner",
+      "original": null,
+      "replacement": "subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 29",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 30",
+      "kind": "runner",
+      "original": null,
+      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
       "source": "Makefile",
       "field": "reference check",
       "kind": "runner",
@@ -3632,10 +7088,28 @@
     },
     {
       "source": "Makefile",
+      "field": "query reference check",
+      "kind": "runner",
+      "original": null,
+      "replacement": "$(MAKE) project PROJECT=tinydb-query REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "Makefile",
       "field": "project regression",
       "kind": "runner",
       "original": null,
       "replacement": "python3 tools/check_tinydb_project.py --compiler '$(CC)'",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "Makefile",
+      "field": "query regression",
+      "kind": "runner",
+      "original": null,
+      "replacement": "python3 tools/check_tinydb_query.py --compiler '$(CC)'",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
     }
