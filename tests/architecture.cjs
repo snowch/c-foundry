@@ -49,7 +49,7 @@ for(const [id,cases] of Object.entries(fixtures)){
  assert.equal(m.embedded({id:chapter},{id:'999'}),'');
 }
 assert.match(m.render(),/2 \/ 2 machine transfer checks passed/);
-assert.deepEqual(JSON.parse(w.localStorage.getItem('c-foundry:machine-transfers:v1')),{pointer:true,branch:true});
+for(const id of ['pointer','branch'])assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:'+id),'true');
 assert.equal(m.render('missing'),null);
 console.log('PASS recorded source SHA, full listings, all five input paths and complete independent state oracles, boundaries, transfer checks and local progress');
 dom.window.close();
