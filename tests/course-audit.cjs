@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -344,7 +344,19 @@ function collect(chapterId, revision, overrides = {}) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
           }
         }
-        if (chapterId === 'coordination') {
+        if (chapterId === 'concurrent-storage') {
+          const tool = 'tools/check_owned_requests.py';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', tool], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, tool) || fs.existsSync(tool);
+          if (exists) {
+            collectNativeWorkspace(route, 'native/owned-requests');
+            for (const [index, line] of sourceText(tool).split('\n').entries()) {
+              if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+            }
+          }
+        }
+        if (chapterId === 'coordination' || chapterId === 'concurrent-storage') {
           const tool = 'tools/check_coordination.py';
           const exists = revision
             ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', tool], { encoding: 'utf8' }).trim()
@@ -712,9 +724,17 @@ if (mode === '--diff') {
   const changedCoordination = mutate(fs.readFileSync(coordinationTool, 'utf8'), 'PASS full producer wait: close', 'unreviewed producer diagnostic');
   assert.throws(() => reconcile(collect('coordination', undefined, { [coordinationTool]: changedCoordination }),
     'coordination', coordinationAudit), /tools\/check_coordination\.py line/);
+  const storageAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-38.json', 'utf8'));
+  assert.throws(() => reconcile(collect('concurrent-storage', undefined, { [coordinationTool]: changedCoordination }),
+    'concurrent-storage', storageAudit), /tools\/check_coordination\.py line/);
+
   const readerTool = 'tools/check_reader_compatibility.py';
   const changedReader = mutate(fs.readFileSync(readerTool, 'utf8'), 'noncanonical-padding', 'unreviewed fixture label');
   assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [readerTool]: changedReader }),
     'hardening-tinydb', hardeningAudit), /tools\/check_reader_compatibility\.py line/);
+  const ownedTool='tools/check_owned_requests.py';
+  const changedOwned=mutate(fs.readFileSync(ownedTool,'utf8'),'exactly_once=1','unreviewed release result');
+  assert.throws(() => reconcile(collect('concurrent-storage',undefined,{[ownedTool]:changedOwned}),
+    'concurrent-storage',storageAudit),/tools\/check_owned_requests\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

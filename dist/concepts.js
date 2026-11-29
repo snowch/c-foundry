@@ -1172,40 +1172,62 @@ function learningFigure(model, id, cls='concept-diagram') {
     "note": "Mutual exclusion requires all relevant accesses to use the protocol. Unsynchronized ordinary C data races have undefined behavior."
   },
   "condition": {
-    "title": "Wake up, reacquire, and recheck the predicate",
-    "caption": "A condition-variable wakeup is not a stored promise that work is available.",
-    "description": "With the queue mutex held, check whether the queue has an item or is closed. If waiting is needed, the condition-variable wait releases that mutex and blocks. Before the wait returns it reacquires the mutex. Recheck the predicate in a loop, then consume an item or handle the closed state while still holding the mutex.",
-    "kind": "flow",
-    "data": [
-      {
-        "label": "1 · Locked",
-        "value": "check predicate",
-        "detail": "",
-        "state": "normal"
-      },
-      {
-        "label": "2 · Need to wait",
-        "value": "release mutex + wait",
-        "detail": "",
-        "state": "normal"
-      },
-      {
-        "label": "3 · Wakeup",
-        "value": "reacquire mutex",
-        "detail": "",
-        "state": "normal"
-      },
-      {
-        "label": "4 · Loop",
-        "value": "recheck predicate",
-        "detail": "consume only when allowed",
-        "state": "normal"
-      }
-    ],
+    "title": "The slot has its own copy",
+    "caption": "Why does changing the caller's integer not change the queued value?",
+    "description": "The caller starts at 7; after the first offer the slot holds 7. The caller changes to 9 and three subsequent offers create live FIFO values 7,1,2,3. Close rejects the attempted 9 offer without modifying the queue. First take returns 7; 1,2,3 drain before closed-empty rejects. Caller remains 9.",
+    "note": "The queue copies integers, not referent objects. This illustration follows the original 4-slot starter, not arbitrary edited code or an actual scheduler trace.",
+    "kind": "learning-model",
+    "data": {
+      "title": "The slot has its own copy",
+      "question": "Why does changing the caller's integer not change the queued value?",
+      "kind": "table",
+      "headings": [
+        "Operation",
+        "Caller",
+        "Live FIFO slot values"
+      ],
+      "rows": [
+        [
+          "Before first offer",
+          "7",
+          "empty"
+        ],
+        [
+          "First offer succeeds",
+          "7",
+          "7"
+        ],
+        [
+          "Caller assignment + three offers",
+          "9",
+          "7, 1, 2, 3"
+        ],
+        [
+          "Close; offer 9 rejected",
+          "9",
+          "7, 1, 2, 3"
+        ],
+        [
+          "First take",
+          "9",
+          "1, 2, 3"
+        ],
+        [
+          "Drain / empty rejected",
+          "9",
+          "empty"
+        ]
+      ],
+      "label": "Original bounded single-thread admission example",
+      "links": [],
+      "note": "The queue copies integers, not referent objects. This illustration follows the original 4-slot starter, not arbitrary edited code or an actual scheduler trace.",
+      "description": "The caller starts at 7; after the first offer the slot holds 7. The caller changes to 9 and three subsequent offers create live FIFO values 7,1,2,3. Close rejects the attempted 9 offer without modifying the queue. First take returns 7; 1,2,3 drain before closed-empty rejects. Caller remains 9."
+    },
     "routes": [
       "concurrent-storage/2"
     ],
-    "note": "Spurious wakeups and competing consumers are reasons to recheck. Closed-and-empty needs an explicit exit path."
+    "placement": "after-example",
+    "focus": true
   },
   "deadlock": {
     "title": "Consistent order prevents this lock cycle",
@@ -2740,11 +2762,11 @@ function learningFigure(model, id, cls='concept-diagram') {
   "shutdown-lifecycle": {
     "title": "Destroy synchronization objects only after joins",
     "caption": "What must finish between closing the queue and destroying its locks?",
-    "description": "The producer closes the queue after offering eight items. Closing sets closed, rejects future puts, and broadcasts both condition variables so blocked participants recheck their conditions. The consumer drains accepted items, then an empty closed queue ends its take loop. main joins producer and consumer before destroying the two condition variables and the mutex. The fixture checks eight received items with sum 36 in each of twenty cycles.",
+    "description": "The producer closes twice after offering eight items. Close sets closed, rejects new offers and broadcasts ready and space. Consumer drains all admitted IDs, then closed-empty ends its loop. Both joins return before main checks exact IDs, total 36, rejected offer and preserved empty output, then destroys conditions and mutex. Twenty independent cycles do not establish all schedules.",
     "kind": "flow",
     "data": [
       {
-        "label": "Close",
+        "label": "Close (twice)",
         "value": "reject new puts",
         "detail": "broadcast ready and space",
         "state": "normal"
@@ -2762,6 +2784,12 @@ function learningFigure(model, id, cls='concept-diagram') {
         "state": "normal"
       },
       {
+        "label": "Verify",
+        "value": "IDs 1–8; total 36",
+        "detail": "closed reject; empty keeps 77",
+        "state": "normal"
+      },
+      {
         "label": "Destroy",
         "value": "conditions and mutex",
         "detail": "no worker may access them",
@@ -2771,7 +2799,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "concurrent-storage/4"
     ],
-    "note": "Closing wakes waiters; accepted work drains before the consumer exits. Destruction waits until both joins return. Twenty cycles do not test every schedule.",
+    "note": "This diagram orders logical milestones, not calls in scheduler time. Actual blocked waits are tested separately; twenty cycles do not establish fairness or cancellation safety.",
     "placement": "after-example",
     "focus": true
   },

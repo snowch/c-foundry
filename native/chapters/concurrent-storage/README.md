@@ -2,7 +2,7 @@
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
-Put a bounded queue between callers and a single storage owner, with a shutdown and testing contract.
+Build an explicit queue-to-owner boundary for a storage service. Compare native C11 threads with POSIX threads, use the bounded queue from Chapter 36, distinguish copied admission from execution and acknowledgements, and verify cooperative close and drain before destroying synchronization objects.
 
 ## Outcomes
 
@@ -14,36 +14,28 @@ Put a bounded queue between callers and a single storage owner, with a shutdown 
 
 C11 threads and POSIX threads are separate APIs with different names and availability rules. Choose an adapter boundary rather than mixing their handles.
 
-This fixture uses the standard threads.h interface on the Browser Linux toolchain. thrd_create and thrd_join report thrd_success, and a worker returns an int result. Implementations may lack the optional threading facility; the feature guard makes that requirement explicit. The rest of this course’s Linux queue examples use pthreads and do not claim their types are interchangeable.
+The ISO C threads.h facility is not guaranteed on every C17 implementation. The feature guard checks the declared absence; successful compilation, linking and execution of this exact native example establish actual support on the tested target. thrd_create/thrd_join use thrd_t and thrd_success; the standard worker returns int. POSIX uses pthread_t, zero success and a void * worker return. These handle types and entry-point signatures are not interchangeable.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #if defined(__STDC_NO_THREADS__)
 #error "C11 threads required for this example"
 #endif
 #include <threads.h>
 
 int standard_worker(void *unused) {
-  (void)unused;
-  return 42;
+    (void)unused;
+    return 42;
 }
-
 int main(void) {
-  thrd_t thread;
-  int result = 0;
-  if (thrd_create(&thread, standard_worker, NULL) != thrd_success ||
-      thrd_join(thread, &result) != thrd_success)
-    return 1;
-  printf("joined_result=%d\n", result);
-  return 0;
+    thrd_t thread;
+    int result = 0;
+    if (thrd_create(&thread, standard_worker, NULL) != thrd_success) return 1;
+    if (thrd_join(thread, &result) != thrd_success) return 1;
+    printf("joined_result=%d\n", result);
+    return 0;
 }
 ```
 
@@ -53,7 +45,17 @@ Output:
 joined_result=42
 ```
 
-The worker’s return value arrives through the C11 join API. This checks the actual selected compiler and native library combination.
+thrd_create starts the standard_worker, thrd_join waits for completion and stores its int return in result; the actual program prints 42. Both operations are checked independently.
+
+**Separate interfaces, not interchangeable handles**
+
+| Operation | ISO C threads | POSIX threads |
+| --- | --- | --- |
+| Handle | thrd_t | pthread_t |
+| Create | thrd_create | pthread_create |
+| Join | thrd_join | pthread_join |
+| Worker return | int | void * |
+| Success | thrd_success | 0 |
 
 **Watch for:** A language-version macro alone does not guarantee that an optional threading library is present.
 
@@ -68,7 +70,7 @@ No. They belong to distinct APIs and contracts.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/concurrent-storage-1/main.c, change return 42; in standard_worker to return 17;. Repeat the terminal run. Which join argument lets main observe the new joined_result=?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/concurrent-storage-1/main.c. Change return 42 to 17 in standard_worker. Run edited source: joined_result=17. Point to the result output parameter. Repeat the original native example with CC=gcc and CC=clang; report each actual result, not blanket API availability.
 
 ### References and help
 
@@ -91,155 +93,181 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 38.2 A bounded work queue
 
-A storage service should bound pending requests and define when ownership transfers from a caller to the queue.
+A queue owns its copied slots, not every object a caller might refer to. Separate the caller's value, the admitted value, and a rejection status.
 
-The integer request fixture copies values into queue slots. Successful admission transfers the queued value, while rejected admission leaves the caller responsible for any external payload owner. For pointer-bearing requests, define whether enqueue borrows, clones, or takes ownership. A caller must not hold a storage lock while blocking on queue capacity if the consumer needs that lock.
-
-### Wake up, reacquire, and recheck the predicate
-
-A condition-variable wakeup is not a stored promise that work is available.
-
-With the queue mutex held, check whether the queue has an item or is closed. If waiting is needed, the condition-variable wait releases that mutex and blocks. Before the wait returns it reacquires the mutex. Recheck the predicate in a loop, then consume an item or handle the closed state while still holding the mutex.
-
-Spurious wakeups and competing consumers are reasons to recheck. Closed-and-empty needs an explicit exit path.
+This focused admission fixture uses the exact Chapter 36 queue implementation (queue.c and queue.h). offer_work copies the int into the bounded ring under its lock. The caller changes its own object from 7 to 9, but the first queued value remains 7. The remaining three slots receive 1,2,3. The full queue is closed before attempting another offer, so that offer rejects rather than blocking; the caller keeps 9. Closed admission does not discard queued values. All four are drained; a further empty take preserves 77. This fixture is single-threaded to isolate ownership; Chapter 36's actual condition-wait tests separately exercise blocked admissions and wakeups. The integer carries no allocated resource. For a separate actual heap-ownership exercise, run python3 tools/check_owned_requests.py --compiler gcc in Browser Linux and inspect native/owned-requests/owned.c. It moves a caller's owning pointer into a slot only on successful admission, clears it, and moves it to an empty worker owner on dequeue. Full or closed rejection leaves the caller as owner; copying a pointer is not cloning its target. Execution returns a copied reply; even a rejected execution releases its request. The serialized fixture drains accepted requests, releases the closed-rejected caller object and checks one release per ID.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "queue.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
-typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
-void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
-}
-void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
-}
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
-}
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
 
 int main(void) {
-  unsigned count;
-  long sum;
-  run_queue(&count, &sum);
-  printf("accepted_and_drained=%u total=%ld\n", count, sum);
-  return 0;
+    WorkQueue q; init_work(&q);
+    int caller = 7;
+    if (!offer_work(&q, caller)) return 1;
+    caller = 9;
+    for (int i = 1; i < WORK_CAP; ++i)
+        if (!offer_work(&q, i)) return 1;
+
+    close_work(&q);
+    bool rejected = !offer_work(&q, caller);
+    printf("capacity=%d caller=%d closed_rejected=%d\n", WORK_CAP, caller, rejected);
+    int copied = 77;
+    bool accepted = take_work(&q, &copied);
+    printf("copied=%d original_admitted=%d\n", copied, accepted);
+    printf("remaining_ids=");
+    int value; size_t drained = accepted ? 1 : 0;
+    while (take_work(&q, &value)) {
+        printf("%s%d", drained == 1 ? "" : ",", value);
+        ++drained;
+    }
+    value = 77;
+    bool preserved = !take_work(&q, &value) && value == 77;
+    printf("\ndrained=%zu closed_empty_preserved=%d\n", drained, preserved);
+    destroy_work(&q);
+    return 0;
+}
+```
+
+### queue.h
+
+```c
+#ifndef CF_WORK_QUEUE_H
+#define CF_WORK_QUEUE_H
+#include <pthread.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { WORK_CAP = 4 };
+_Static_assert(WORK_CAP > 0, "queue capacity must be positive");
+typedef struct {
+    int data[WORK_CAP];
+    size_t head, count;
+    bool closed;
+    pthread_mutex_t lock;
+    pthread_cond_t ready, space;
+} WorkQueue;
+
+void init_work(WorkQueue *q);
+bool offer_work(WorkQueue *q, int value);
+bool take_work(WorkQueue *q, int *out);
+void close_work(WorkQueue *q);
+void destroy_work(WorkQueue *q);
+#endif
+```
+
+### queue.c
+
+```c
+#include "queue.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+void init_work(WorkQueue *q) {
+    q->head = q->count = 0; q->closed = false;
+    CHECK(pthread_mutex_init(&q->lock, NULL));
+    CHECK(pthread_cond_init(&q->ready, NULL));
+    CHECK(pthread_cond_init(&q->space, NULL));
+}
+bool offer_work(WorkQueue *q, int value) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (q->count == WORK_CAP && !q->closed)
+        CHECK(pthread_cond_wait(&q->space, &q->lock));
+    if (q->closed) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    q->data[(q->head + q->count) % WORK_CAP] = value;
+    ++q->count;
+    CHECK(pthread_cond_signal(&q->ready));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+bool take_work(WorkQueue *q, int *out) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (!q->count && !q->closed)
+        CHECK(pthread_cond_wait(&q->ready, &q->lock));
+    if (!q->count) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    *out = q->data[q->head];
+    q->head = (q->head + 1) % WORK_CAP;
+    --q->count;
+    CHECK(pthread_cond_signal(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+void close_work(WorkQueue *q) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    q->closed = true;
+    CHECK(pthread_cond_broadcast(&q->ready));
+    CHECK(pthread_cond_broadcast(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+}
+void destroy_work(WorkQueue *q) {
+    CHECK(pthread_cond_destroy(&q->ready));
+    CHECK(pthread_cond_destroy(&q->space));
+    CHECK(pthread_mutex_destroy(&q->lock));
 }
 ```
 
 Output:
 
 ```text
-accepted_and_drained=8 total=36
+capacity=4 caller=9 closed_rejected=1
+copied=7 original_admitted=1
+remaining_ids=1,2,3
+drained=4 closed_empty_preserved=1
 ```
 
-All accepted copied requests are processed before shutdown completes. No mutable queue pointer escapes to callers.
+The first take sees 7 even though caller now holds 9. The remaining IDs appear in FIFO order; the closed queue rejects the extra offer, drains four values, then preserves the empty-result sentinel. The capacity policy is wait while open and full, reject when closed.
 
-**Watch for:** Passing pointers to short-lived request objects through a queue does not extend their lifetimes.
+**Separate actual heap-ownership fixture (native/owned-requests/owned.c)**
 
-**Check:** What must be explicit for pointer-bearing requests?
+| Boundary | Owner after action | Release responsibility |
+| --- | --- | --- |
+| Offer accepted | Queue slot; caller pointer cleared | Queue must drain or transfer |
+| Full or closed rejected | Caller retains request | Caller releases if not retried |
+| Dequeue succeeds | Worker receives pointer; slot cleared | Worker releases after success or rejection |
+| Copied response | No request pointer in reply | Worker still releases exactly once |
+| Close / drain | Remaining accepted slots transferred | Drain each; rejected caller releases its own |
 
-1. Only the pointer’s numeric value
-2. Ownership on successful and failed enqueue
+### The slot has its own copy
+
+Why does changing the caller's integer not change the queued value?
+
+The caller starts at 7; after the first offer the slot holds 7. The caller changes to 9 and three subsequent offers create live FIFO values 7,1,2,3. Close rejects the attempted 9 offer without modifying the queue. First take returns 7; 1,2,3 drain before closed-empty rejects. Caller remains 9.
+
+The queue copies integers, not referent objects. This illustration follows the original 4-slot starter, not arbitrary edited code or an actual scheduler trace.
+
+**Watch for:** Passing or copying a pointer does not copy its target. For pointer-bearing requests, specify whether admission borrows, clones or transfers ownership and who releases on failure. Do not hold a storage lock while blocking on queue capacity if the consumer needs that lock.
+
+**Check:** What can be inferred from successful offer_work for the int request?
+
+1. The slot holds a copy of the integer; execution is a separate step
+2. The database has durably committed the request
 
 <details><summary>Answer</summary>
 
-Ownership on successful and failed enqueue. The asynchronous consumer may run after the caller’s scope ends.
+The slot holds a copy of the integer; execution is a separate step. Queue admission copies the value only. Execution and durable acknowledgement require separate protocols.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/concurrent-storage-2/main.c, change WORK_ITEMS from 8 to 6. Repeat the terminal run and compare accepted_and_drained= and total=. Which check would additionally distinguish duplicated request IDs from missing ones?
+**Try:** Edit the example in Browser Linux.  Change caller = 9 to caller = 12. Run edited source: caller=12 but copied=7; the closed rejection stays 1. Change WORK_CAP = 4 to 3 in queue.h separately: remaining_ids=1,2 and drained=3. Explain the ownership boundary. Then run python3 tools/check_owned_requests.py --compiler gcc and repeat with --sanitize where available. Expect transferred=1 full_retained=1 closed_retained=1 drained=1; replies=1:ok:5,2:reject:5,3:ok:12; released=1,1,1,1 exactly_once=1. Identify the sole owner and release point for each ID.
 
 ### References and help
 
@@ -262,9 +290,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 38.3 A single writer processing requests
 
-Single-writer ownership can replace fine-grained mutation locks with serialized request processing. Reads and acknowledgements still need an explicit protocol.
+Give one writer exclusive ownership of in-memory state. A queued request is not an executed request; a copied result or error acknowledges what the writer actually did.
 
-The consumer alone updates its sum while producers only submit copied deltas. main reads the final state after joining the consumer. A database version would execute validated requests in that owner and return copied responses through a completion mechanism; it must not hand callers raw pointers into mutable storage. Durable acknowledgement still depends on the log protocol, not queue admission.
+The producer queues copied IDs 1 through 8, then closes. The sole writer reads an ID, applies its numeric delta only if accepted by this teaching policy, and writes a copied Ack with ID, status and state after the request. Only the writer modifies state and replies; main reads them after both joins. The actual first run applies all eight; the second deliberately rejects ID 3 after admission, leaves state unchanged at that point and continues. Both runs produce one reply per admitted ID; main checks each ID, status and running result against separate expectations. There is no pointer to mutable state handed back, live response channel or durable acknowledgement. To bridge to a real table, revisit the [Chapter 22 independent table workshop](https://snowch.github.io/c-foundry/#/chapter/tables/practice) and native/examples/tables-5.c. Its supplied table contract checks insert, duplicate rejection, score update and deletion; the chapter workshop asks you to wrap actual operation statuses in copied request-ID replies. This is a learner extension, not already implemented in the aggregate starter.
 
 ### A bounded queue separates admission from execution
 
@@ -278,139 +306,196 @@ The capacity policy and acknowledgement point must be explicit parts of the inte
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "queue.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+enum { WORK_ITEMS = 8 };
+typedef struct { int id; bool ok; long after; } Ack;
 typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
+    WorkQueue *queue;
+    int reject_id;
+    Ack replies[WORK_ITEMS];
+    size_t count;
+    long state;
+} Service;
+
+void *submit(void *arg) {
+    Service *s = arg;
+    for (int id = 1; id <= WORK_ITEMS; ++id)
+        if (!offer_work(s->queue, id)) return NULL;
+    close_work(s->queue);
+    return NULL;
+}
+void *writer(void *arg) {
+    Service *s = arg;
+    int id;
+    while (take_work(s->queue, &id)) {
+        if (s->count == WORK_ITEMS) exit(1);
+        bool ok = id >= 1 && id <= WORK_ITEMS && id != s->reject_id;
+        if (ok) s->state += id;
+        s->replies[s->count++] = (Ack){id, ok, s->state};
+    }
+    return NULL;
+}
+void run_service(int reject_id) {
+    WorkQueue q; init_work(&q);
+    Service s = {.queue = &q, .reject_id = reject_id};
+    pthread_t producer, owner;
+    CHECK(pthread_create(&owner, NULL, writer, &s));
+    CHECK(pthread_create(&producer, NULL, submit, &s));
+    CHECK(pthread_join(producer, NULL));
+    CHECK(pthread_join(owner, NULL));
+
+    size_t applied = 0; long expected = 0;
+    bool complete = s.count == WORK_ITEMS;
+    printf("acks=");
+    for (size_t i = 0; i < s.count; ++i) {
+        int want_id = (int)i + 1;
+        bool want_ok = want_id != reject_id;
+        if (want_ok) expected += want_id;
+        Ack ack = s.replies[i];
+        complete = complete && ack.id == want_id && ack.ok == want_ok && ack.after == expected;
+        if (ack.ok) ++applied;
+        printf("%s%d:%s:%ld", i ? "," : "", ack.id, ack.ok ? "ok" : "reject", ack.after);
+    }
+    printf("\nreject_id=%d writer_state=%ld processed=%zu applied=%zu ack_ok=%d\n",
+           reject_id, s.state, s.count, applied, complete && s.state == expected);
+    destroy_work(&q);
+}
+int main(void) {
+    run_service(0);
+    run_service(3);
+    return 0;
+}
+```
+
+### queue.h
+
+```c
+#ifndef CF_WORK_QUEUE_H
+#define CF_WORK_QUEUE_H
+#include <pthread.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { WORK_CAP = 4 };
+_Static_assert(WORK_CAP > 0, "queue capacity must be positive");
+typedef struct {
+    int data[WORK_CAP];
+    size_t head, count;
+    bool closed;
+    pthread_mutex_t lock;
+    pthread_cond_t ready, space;
 } WorkQueue;
+
+void init_work(WorkQueue *q);
+bool offer_work(WorkQueue *q, int value);
+bool take_work(WorkQueue *q, int *out);
+void close_work(WorkQueue *q);
+void destroy_work(WorkQueue *q);
+#endif
+```
+
+### queue.c
+
+```c
+#include "queue.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+void init_work(WorkQueue *q) {
+    q->head = q->count = 0; q->closed = false;
+    CHECK(pthread_mutex_init(&q->lock, NULL));
+    CHECK(pthread_cond_init(&q->ready, NULL));
+    CHECK(pthread_cond_init(&q->space, NULL));
+}
 bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (q->count == WORK_CAP && !q->closed)
+        CHECK(pthread_cond_wait(&q->space, &q->lock));
+    if (q->closed) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    q->data[(q->head + q->count) % WORK_CAP] = value;
+    ++q->count;
+    CHECK(pthread_cond_signal(&q->ready));
     CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
+    return true;
 }
 bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (!q->count && !q->closed)
+        CHECK(pthread_cond_wait(&q->ready, &q->lock));
+    if (!q->count) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    *out = q->data[q->head];
+    q->head = (q->head + 1) % WORK_CAP;
+    --q->count;
+    CHECK(pthread_cond_signal(&q->space));
     CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
+    return true;
 }
 void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
+    CHECK(pthread_mutex_lock(&q->lock));
+    q->closed = true;
+    CHECK(pthread_cond_broadcast(&q->ready));
+    CHECK(pthread_cond_broadcast(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
 }
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
-void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
-}
-void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
-}
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
-}
-
-int main(void) {
-  unsigned processed;
-  long state;
-  run_queue(&processed, &state);
-  printf("writer_state=%ld processed=%u\n", state, processed);
-  return 0;
+void destroy_work(WorkQueue *q) {
+    CHECK(pthread_cond_destroy(&q->ready));
+    CHECK(pthread_cond_destroy(&q->space));
+    CHECK(pthread_mutex_destroy(&q->lock));
 }
 ```
 
 Output:
 
 ```text
-writer_state=36 processed=8
+acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21,7:ok:28,8:ok:36
+reject_id=0 writer_state=36 processed=8 applied=8 ack_ok=1
+acks=1:ok:1,2:ok:3,3:reject:3,4:ok:7,5:ok:12,6:ok:18,7:ok:25,8:ok:33
+reject_id=3 writer_state=33 processed=8 applied=7 ack_ok=1
 ```
 
-There is one writer of the aggregate state, and join establishes the final read boundary. The fixture models request ownership, not a network server.
+The first run reaches 36. In the second run, ID 3 is admitted and processed but not applied: its reply is 3:reject:3. The next request applies 4 to reach 7; the final state is 33 and applied is 7. A response after execution is different from successful queue admission or storage synchronization.
 
-**Watch for:** Enqueued does not mean executed, committed, or durable; those are distinct response stages.
+**Selected actual replies in the run that rejects ID 3**
 
-**Check:** Does successful queue admission mean a transaction is durably committed?
+| ID | Execution status | State after |
+| --- | --- | --- |
+| 2 | ok | 3 |
+| 3 | reject | 3 |
+| 4 | ok | 7 |
+| 8 | ok | 33 |
 
-1. No
-2. Yes
+**Watch for:** Single-writer ownership simplifies mutation ordering, but concurrent readers need copied results or an explicit synchronization protocol. Acknowledgement durability requires the log and publication policy, not just a queue or a successful join.
+
+**Check:** Which event distinguishes admission from executed success?
+
+1. An actual reply containing the request ID and writer's execution status
+2. A producer's successful offer alone
 
 <details><summary>Answer</summary>
 
-No. The request has not necessarily been processed or synchronized to storage.
+An actual reply containing the request ID and writer's execution status. The writer can reject a request after it is admitted; inspect ID and execution status. The example acknowledges in-memory processing only.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/concurrent-storage-3/main.c, change WORK_ITEMS from 8 to 6. Repeat the terminal run and compare writer_state= and processed=. Which result shows the owner executed the requests? The in-memory fixture supplies no durable acknowledgement.
+**Try:** Edit the example in Browser Linux.  Change WORK_ITEMS = 8 to 6 in main.c. Run edited source: all six IDs receive replies; reject_id=0 ends at 21, processed=6 applied=6; reject_id=3 ends at 18, processed=6 applied=5; ack_ok=1 for both. Find the rejected reply and unchanged state.
 
 ### References and help
 
@@ -435,124 +520,155 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Shutdown must wake blocked participants and decide what happens to already accepted work. Cooperative closure is easier to reason about than abrupt cancellation.
 
-The queue’s close flag rejects future puts and lets takes drain existing items before returning false. Both condition variables are broadcast so blocked producers and consumers recheck their predicates. All workers join before mutex and condition-variable destruction. The fixture repeats startup and shutdown to expose lifecycle mistakes without using scheduling sleeps. [Read the optional ThreadSanitizer note](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) for detector scope and limitations; this is not an extra lab.
+Each independently initialized run starts a producer and consumer. The producer copies eight IDs, closes twice, and returns. The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output. Only then does it destroy synchronization objects. The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1. This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules. [Read the optional ThreadSanitizer note](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) for detector scope and limitations. Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure. The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown. A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner. No owner should release an already transferred object. That policy and asynchronous cancellation are not implemented here.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "queue.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+enum { WORK_ITEMS = 8 };
 typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
+    WorkQueue *queue;
+    int ids[WORK_ITEMS];
+    size_t count;
+    long total;
+} Run;
 void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
+    Run *run = arg;
+    for (int i = 1; i <= WORK_ITEMS; ++i)
+        if (!offer_work(run->queue, i)) return NULL;
+    close_work(run->queue);
+    close_work(run->queue);
+    return NULL;
 }
 void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
+    Run *run = arg;
+    int value;
+    while (take_work(run->queue, &value)) {
+        if (run->count == WORK_ITEMS) exit(1);
+        run->ids[run->count++] = value;
+        run->total += value;
+    }
+    return NULL;
 }
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
+bool cycle(void) {
+    WorkQueue q; init_work(&q);
+    Run run = {.queue = &q};
+    pthread_t a, b;
+    CHECK(pthread_create(&b, NULL, consume, &run));
+    CHECK(pthread_create(&a, NULL, produce, &run));
+    CHECK(pthread_join(a, NULL));
+    CHECK(pthread_join(b, NULL));
+    bool ok = run.count == WORK_ITEMS && run.total == 36;
+    for (size_t i = 0; i < run.count; ++i)
+        if (run.ids[i] != (int)i + 1) ok = false;
+    int out = 77;
+    if (offer_work(&q, 99) || take_work(&q, &out) || out != 77) ok = false;
+    destroy_work(&q);
+    return ok;
 }
-
 int main(void) {
-  for (unsigned run = 0; run < 20; ++run) {
-    unsigned count;
-    long sum;
-    run_queue(&count, &sum);
-    if (count != 8 || sum != 36)
-      return 1;
-  }
-  puts("20 start-drain-join cycles passed");
-  return 0;
+    unsigned cycles = 20;
+    for (unsigned run = 0; run < cycles; ++run)
+        if (!cycle()) return 1;
+    printf("%u start-drain-join cycles passed\n", cycles);
+    return 0;
+}
+```
+
+### queue.h
+
+```c
+#ifndef CF_WORK_QUEUE_H
+#define CF_WORK_QUEUE_H
+#include <pthread.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { WORK_CAP = 4 };
+_Static_assert(WORK_CAP > 0, "queue capacity must be positive");
+typedef struct {
+    int data[WORK_CAP];
+    size_t head, count;
+    bool closed;
+    pthread_mutex_t lock;
+    pthread_cond_t ready, space;
+} WorkQueue;
+
+void init_work(WorkQueue *q);
+bool offer_work(WorkQueue *q, int value);
+bool take_work(WorkQueue *q, int *out);
+void close_work(WorkQueue *q);
+void destroy_work(WorkQueue *q);
+#endif
+```
+
+### queue.c
+
+```c
+#include "queue.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+void init_work(WorkQueue *q) {
+    q->head = q->count = 0; q->closed = false;
+    CHECK(pthread_mutex_init(&q->lock, NULL));
+    CHECK(pthread_cond_init(&q->ready, NULL));
+    CHECK(pthread_cond_init(&q->space, NULL));
+}
+bool offer_work(WorkQueue *q, int value) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (q->count == WORK_CAP && !q->closed)
+        CHECK(pthread_cond_wait(&q->space, &q->lock));
+    if (q->closed) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    q->data[(q->head + q->count) % WORK_CAP] = value;
+    ++q->count;
+    CHECK(pthread_cond_signal(&q->ready));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+bool take_work(WorkQueue *q, int *out) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (!q->count && !q->closed)
+        CHECK(pthread_cond_wait(&q->ready, &q->lock));
+    if (!q->count) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    *out = q->data[q->head];
+    q->head = (q->head + 1) % WORK_CAP;
+    --q->count;
+    CHECK(pthread_cond_signal(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+void close_work(WorkQueue *q) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    q->closed = true;
+    CHECK(pthread_cond_broadcast(&q->ready));
+    CHECK(pthread_cond_broadcast(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+}
+void destroy_work(WorkQueue *q) {
+    CHECK(pthread_cond_destroy(&q->ready));
+    CHECK(pthread_cond_destroy(&q->space));
+    CHECK(pthread_mutex_destroy(&q->lock));
 }
 ```
 
@@ -562,15 +678,15 @@ Output:
 20 start-drain-join cycles passed
 ```
 
-Each run initializes fresh synchronization objects and destroys them only after both workers finish. This tests a useful subset of schedules, not every possible interleaving.
+Twenty independent finite runs check exact FIFO IDs 1 through 8, total 36, closed rejection, empty preservation and completed joins. The lifecycle model orders dependencies: main may begin joining earlier, but both joins must return before destruction. No sleeps or observed schedule assumptions.
 
 ### Destroy synchronization objects only after joins
 
 What must finish between closing the queue and destroying its locks?
 
-The producer closes the queue after offering eight items. Closing sets closed, rejects future puts, and broadcasts both condition variables so blocked participants recheck their conditions. The consumer drains accepted items, then an empty closed queue ends its take loop. main joins producer and consumer before destroying the two condition variables and the mutex. The fixture checks eight received items with sum 36 in each of twenty cycles.
+The producer closes twice after offering eight items. Close sets closed, rejects new offers and broadcasts ready and space. Consumer drains all admitted IDs, then closed-empty ends its loop. Both joins return before main checks exact IDs, total 36, rejected offer and preserved empty output, then destroys conditions and mutex. Twenty independent cycles do not establish all schedules.
 
-Closing wakes waiters; accepted work drains before the consumer exits. Destruction waits until both joins return. Twenty cycles do not test every schedule.
+This diagram orders logical milestones, not calls in scheduler time. Actual blocked waits are tested separately; twenty cycles do not establish fairness or cancellation safety.
 
 **Watch for:** pthread_cancel can require cleanup handlers for held resources; it is not a drop-in replacement for this cooperative close protocol.
 
@@ -585,7 +701,7 @@ After every accessing worker has finished. A woken or draining worker may still 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/concurrent-storage-4/main.c, change run < 20 to run < 25 and update the success message to 25 start-drain-join cycles passed. Repeat the terminal run. Which count and sum are checked in every cycle, and which schedule properties would you need separate tests to cover? The optional ThreadSanitizer reading explains a complementary external tool; it is not required to complete this chapter.
+**Try:** Edit the example in Browser Linux.  Change unsigned cycles = 20 to 25. Run edited source; expect 25 start-drain-join cycles passed, with the per-cycle checks unchanged. Run python3 tools/check_coordination.py --compiler gcc in Browser Linux for the actual waiting close and wakeup cases. Explain why repeated passing runs are not a starvation or cancellation guarantee.
 
 ### References and help
 
@@ -616,18 +732,26 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Use the queue as a foundation for a single-writer storage service.
+Use a bounded copied-request queue as a foundation for a single-writer storage service.
 
-1. Add repeated-close, full-queue admission, consumer-failure, and per-request-ID completion cases.
+1. Run concurrent-storage-1 and compare the actual standard thread result with the POSIX API taught earlier.
+2. Run concurrent-storage-2 with edited caller and capacity; distinguish copied admission, rejected offer and retained caller ownership.
+3. Run the separate actual owned-request fixture: python3 tools/check_owned_requests.py --compiler gcc. Read native/owned-requests/README.md and owned.c; verify successful transfer, full/closed caller retention, rejected execution and exactly one release per ID. Repeat with --sanitize if available.
+4. Run concurrent-storage-3 with six IDs. Inspect every reply and the rejected ID 3; describe how a real response channel and durable acknowledgement would differ.
+5. Revisit the Chapter 22 table workshop (#/chapter/tables/practice) and native/examples/tables-5.c. Run make example EXAMPLE=tables-5 RUN_ONLY=1 to see 2 | Grace | 88 and table contract passed; make example EXAMPLE=tables-5 checks that output. Extend a separate draft of the owner with request IDs 1: insert Ada90 ID1 → OK; 2: insert Grace80 ID2 → OK; 3: duplicate ID2 Other0 → DUPLICATE; 4: update ID2 score88 → OK; 5: delete ID1 → OK. Return copied request ID and Status from the actual table API. Compare every intermediate logical state using the independent table fixture in Chapter 22; final row is only ID2 Grace88. The queued int fixture does not do this automatically.
+6. Run concurrent-storage-4 with 25 cycles, then python3 tools/check_coordination.py --compiler gcc for full/empty blocked wait and closure fixtures. Use Open Browser Linux to run make check-examples PART=8.
 
 ### Check your work
 
-- Check accepted requests drain once each and rejected requests retain their owner; join all accessing workers before destroying locks.
+- Every admitted request obtains one copied reply or a drained value. Rejected execution leaves the writer state unchanged at that request; rejected admission retains ownership.
+- Both joins return before destruction, shutdown broadcasts the conditions, and closed-empty take preserves output.
+- Distinguish a finite test from starvation freedom, asynchronous cancellation and durable storage guarantees.
+- The separate owned fixture proves transfer and release for its four distinct allocated IDs; do not attribute heap ownership transfer to copied integers. In your table extension distinguish successful admission from copied execution statuses and any future durable commit.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=concurrent-storage-4
+make check-examples PART=8
 ```
 
 Chapter workspace command: `make chapter CHAPTER=concurrent-storage`.

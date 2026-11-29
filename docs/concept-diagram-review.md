@@ -268,7 +268,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 
 **Learning question:** What must finish between closing the queue and destroying its locks?
 
-**Visual:** The producer closes the queue after offering eight items. Closing sets closed, rejects future puts, and broadcasts both condition variables so blocked participants recheck their conditions. The consumer drains accepted items, then an empty closed queue ends its take loop. main joins producer and consumer before destroying the two condition variables and the mutex. The fixture checks eight received items with sum 36 in each of twenty cycles. Name the completion milestone Both joins return. State that main may begin waiting earlier, so the lifecycle picture cannot be read as a literal call-order trace.
+**Visual:** The producer closes the queue after offering eight items. Closing sets closed, rejects future puts, and broadcasts both condition variables so blocked participants recheck their conditions. The consumer drains accepted items, then an empty closed queue ends its take loop. main joins producer and consumer before destroying the two condition variables and the mutex. The fixture checks every received ID in order, total 36, repeated close, rejected offer and preserved empty output in each of twenty cycles. Name the completion milestone Both joins return. State that main may begin waiting earlier, so the lifecycle picture cannot be read as a literal call-order trace.
 
 **Placement:** After the worked example’s actual console, optional expected output and walkthrough, before the next task. Adds the first figure to this lesson.
 
@@ -535,7 +535,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [37.3 Acquire/release through concrete examples](https://snowch.github.io/c-foundry/#/chapter/atomics/3) | Retain | The acquiring load must observe the value from the releasing store. |
 | [37.4 Why volatile does not provide thread synchronization](https://snowch.github.io/c-foundry/#/chapter/atomics/4) | Keep text/output | The local volatile and shared atomic output distinguish their roles; an interleaving picture must not imply volatile provides synchronization. |
 | [38.1 C11 threading facilities versus POSIX threads](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/1) | Keep text/output | The C11 return values and API names are the contract; a diagram could suggest C11 and POSIX handles are interchangeable. |
-| [38.2 A bounded work queue](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/2) | Retain | A condition-variable wakeup is not a stored promise that work is available. |
+| [38.2 A bounded work queue](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/2) | Replace with actual copy table | Show caller 7→9, independent slot values, closed rejection and FIFO drain. |
 | [38.3 A single writer processing requests](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/3) | Retain | A single writer can own database mutations while callers submit work. |
 | [38.4 Shutdown, cancellation, and concurrency testing](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/4) | Add | What must finish between closing the queue and destroying its locks? |
 

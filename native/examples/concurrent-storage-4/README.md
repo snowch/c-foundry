@@ -6,124 +6,155 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Shutdown must wake blocked participants and decide what happens to already accepted work. Cooperative closure is easier to reason about than abrupt cancellation.
 
-The queue’s close flag rejects future puts and lets takes drain existing items before returning false. Both condition variables are broadcast so blocked producers and consumers recheck their predicates. All workers join before mutex and condition-variable destruction. The fixture repeats startup and shutdown to expose lifecycle mistakes without using scheduling sleeps. [Read the optional ThreadSanitizer note](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) for detector scope and limitations; this is not an extra lab.
+Each independently initialized run starts a producer and consumer. The producer copies eight IDs, closes twice, and returns. The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output. Only then does it destroy synchronization objects. The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1. This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules. [Read the optional ThreadSanitizer note](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) for detector scope and limitations. Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure. The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown. A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner. No owner should release an already transferred object. That policy and asynchronous cancellation are not implemented here.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "queue.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+enum { WORK_ITEMS = 8 };
 typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
+    WorkQueue *queue;
+    int ids[WORK_ITEMS];
+    size_t count;
+    long total;
+} Run;
 void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
+    Run *run = arg;
+    for (int i = 1; i <= WORK_ITEMS; ++i)
+        if (!offer_work(run->queue, i)) return NULL;
+    close_work(run->queue);
+    close_work(run->queue);
+    return NULL;
 }
 void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
+    Run *run = arg;
+    int value;
+    while (take_work(run->queue, &value)) {
+        if (run->count == WORK_ITEMS) exit(1);
+        run->ids[run->count++] = value;
+        run->total += value;
+    }
+    return NULL;
 }
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
+bool cycle(void) {
+    WorkQueue q; init_work(&q);
+    Run run = {.queue = &q};
+    pthread_t a, b;
+    CHECK(pthread_create(&b, NULL, consume, &run));
+    CHECK(pthread_create(&a, NULL, produce, &run));
+    CHECK(pthread_join(a, NULL));
+    CHECK(pthread_join(b, NULL));
+    bool ok = run.count == WORK_ITEMS && run.total == 36;
+    for (size_t i = 0; i < run.count; ++i)
+        if (run.ids[i] != (int)i + 1) ok = false;
+    int out = 77;
+    if (offer_work(&q, 99) || take_work(&q, &out) || out != 77) ok = false;
+    destroy_work(&q);
+    return ok;
 }
-
 int main(void) {
-  for (unsigned run = 0; run < 20; ++run) {
-    unsigned count;
-    long sum;
-    run_queue(&count, &sum);
-    if (count != 8 || sum != 36)
-      return 1;
-  }
-  puts("20 start-drain-join cycles passed");
-  return 0;
+    unsigned cycles = 20;
+    for (unsigned run = 0; run < cycles; ++run)
+        if (!cycle()) return 1;
+    printf("%u start-drain-join cycles passed\n", cycles);
+    return 0;
+}
+```
+
+### queue.h
+
+```c
+#ifndef CF_WORK_QUEUE_H
+#define CF_WORK_QUEUE_H
+#include <pthread.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { WORK_CAP = 4 };
+_Static_assert(WORK_CAP > 0, "queue capacity must be positive");
+typedef struct {
+    int data[WORK_CAP];
+    size_t head, count;
+    bool closed;
+    pthread_mutex_t lock;
+    pthread_cond_t ready, space;
+} WorkQueue;
+
+void init_work(WorkQueue *q);
+bool offer_work(WorkQueue *q, int value);
+bool take_work(WorkQueue *q, int *out);
+void close_work(WorkQueue *q);
+void destroy_work(WorkQueue *q);
+#endif
+```
+
+### queue.c
+
+```c
+#include "queue.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+void init_work(WorkQueue *q) {
+    q->head = q->count = 0; q->closed = false;
+    CHECK(pthread_mutex_init(&q->lock, NULL));
+    CHECK(pthread_cond_init(&q->ready, NULL));
+    CHECK(pthread_cond_init(&q->space, NULL));
+}
+bool offer_work(WorkQueue *q, int value) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (q->count == WORK_CAP && !q->closed)
+        CHECK(pthread_cond_wait(&q->space, &q->lock));
+    if (q->closed) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    q->data[(q->head + q->count) % WORK_CAP] = value;
+    ++q->count;
+    CHECK(pthread_cond_signal(&q->ready));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+bool take_work(WorkQueue *q, int *out) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (!q->count && !q->closed)
+        CHECK(pthread_cond_wait(&q->ready, &q->lock));
+    if (!q->count) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    *out = q->data[q->head];
+    q->head = (q->head + 1) % WORK_CAP;
+    --q->count;
+    CHECK(pthread_cond_signal(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+void close_work(WorkQueue *q) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    q->closed = true;
+    CHECK(pthread_cond_broadcast(&q->ready));
+    CHECK(pthread_cond_broadcast(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+}
+void destroy_work(WorkQueue *q) {
+    CHECK(pthread_cond_destroy(&q->ready));
+    CHECK(pthread_cond_destroy(&q->space));
+    CHECK(pthread_mutex_destroy(&q->lock));
 }
 ```
 
@@ -133,15 +164,15 @@ Output:
 20 start-drain-join cycles passed
 ```
 
-Each run initializes fresh synchronization objects and destroys them only after both workers finish. This tests a useful subset of schedules, not every possible interleaving.
+Twenty independent finite runs check exact FIFO IDs 1 through 8, total 36, closed rejection, empty preservation and completed joins. The lifecycle model orders dependencies: main may begin joining earlier, but both joins must return before destruction. No sleeps or observed schedule assumptions.
 
 ### Destroy synchronization objects only after joins
 
 What must finish between closing the queue and destroying its locks?
 
-The producer closes the queue after offering eight items. Closing sets closed, rejects future puts, and broadcasts both condition variables so blocked participants recheck their conditions. The consumer drains accepted items, then an empty closed queue ends its take loop. main joins producer and consumer before destroying the two condition variables and the mutex. The fixture checks eight received items with sum 36 in each of twenty cycles.
+The producer closes twice after offering eight items. Close sets closed, rejects new offers and broadcasts ready and space. Consumer drains all admitted IDs, then closed-empty ends its loop. Both joins return before main checks exact IDs, total 36, rejected offer and preserved empty output, then destroys conditions and mutex. Twenty independent cycles do not establish all schedules.
 
-Closing wakes waiters; accepted work drains before the consumer exits. Destruction waits until both joins return. Twenty cycles do not test every schedule.
+This diagram orders logical milestones, not calls in scheduler time. Actual blocked waits are tested separately; twenty cycles do not establish fairness or cancellation safety.
 
 **Watch for:** pthread_cancel can require cleanup handlers for held resources; it is not a drop-in replacement for this cooperative close protocol.
 
@@ -156,7 +187,7 @@ After every accessing worker has finished. A woken or draining worker may still 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/concurrent-storage-4/main.c, change run < 20 to run < 25 and update the success message to 25 start-drain-join cycles passed. Repeat the terminal run. Which count and sum are checked in every cycle, and which schedule properties would you need separate tests to cover? The optional ThreadSanitizer reading explains a complementary external tool; it is not required to complete this chapter.
+**Try:** Edit the example in Browser Linux.  Change unsigned cycles = 20 to 25. Run edited source; expect 25 start-drain-join cycles passed, with the per-cycle checks unchanged. Run python3 tools/check_coordination.py --compiler gcc in Browser Linux for the actual waiting close and wakeup cases. Explain why repeated passing runs are not a starvation or cancellation guarantee.
 
 ### References and help
 
