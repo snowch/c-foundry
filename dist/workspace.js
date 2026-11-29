@@ -2,7 +2,7 @@
 (function(){
   const localBase=new URL('.',document.currentScript?.src||location.href);
   const $=id=>document.getElementById('ws-'+id),M=window.commandModel,encoder=new TextEncoder(),decoder=new TextDecoder();
-  let files=[],revision=0,db,ready,busy=false,worker,timer,session='',selected='',dirty=false,history=[],historyIndex=0,conflict=false,unsaved=false,activeResolve;
+  let files=[],revision=0,db,ready,busy=false,worker,timer,session='',selected='',dirty=false,saving=false,editRevision=0,history=[],historyIndex=0,conflict=false,unsaved=false,activeResolve;
   const starter='#include <stdio.h>\n\nint main(int argc, char **argv) {\n    printf("Hello, %s!\\n", argc > 1 ? argv[1] : "C");\n    return 0;\n}\n';
   function log(text){$('output').textContent=($('output').textContent+text).slice(-M.limits.output);$('output').scrollTop=$('output').scrollHeight;}
   function storage(text){$('storage').textContent=text;}
@@ -29,6 +29,7 @@
     if(selected&&!files.some(f=>f.name===selected)){selected='';$('file-editor').hidden=true;}
   }
   function select(name){
+    if(saving)return;
     if(dirty&&!confirm('Discard unsaved file edits?'))return;
     selected=name;dirty=false;const f=files.find(f=>f.name===name);$('file-editor').hidden=false;$('filename').textContent=name;
     const text=/\.(c|h|txt|csv|sql|json|md)$/i.test(name);$('text').hidden=!text;$('save').hidden=!text;$('binary').hidden=text;
@@ -83,9 +84,23 @@
   async function init(){
     if(ready)return ready;
     $('form').onsubmit=run;$('stop').onclick=()=>stop();$('leave').onclick=()=>{session='';render();};$('download').onclick=download;
-    $('text').oninput=()=>{dirty=true;$('status').textContent='File edits not yet saved.';};
-    $('close-file').onclick=()=>{if(dirty&&!confirm('Discard unsaved file edits?'))return;dirty=false;selected='';$('file-editor').hidden=true;render();};
-    $('save').onclick=async()=>{try{const next=files.map(f=>f.name===selected?{name:selected,data:encoder.encode($('text').value)}:f);await replace(next);dirty=false;$('status').textContent=conflict||unsaved?'File updated in this session. Download to keep it.':'File updated and saved in this browser.';}catch(e){$('status').textContent=e.message;}};
+    $('text').oninput=()=>{editRevision++;dirty=true;$('status').textContent='File edits not yet saved.';};
+    $('close-file').onclick=()=>{if(saving)return;if(dirty&&!confirm('Discard unsaved file edits?'))return;dirty=false;selected='';$('file-editor').hidden=true;render();};
+    $('save').onclick=async()=>{
+      if(busy||!selected)return;
+      const name=selected,text=$('text').value,edit=editRevision;
+      saving=true;setBusy(true);$('stop').hidden=true;$('status').textContent='Saving file edits…';
+      try{
+        const next=files.map(f=>f.name===name?{name,data:encoder.encode(text)}:f);
+        await replace(next);
+        if(selected===name&&editRevision===edit&&$('text').value===text){
+          dirty=false;$('status').textContent=conflict||unsaved?'File updated in this session. Download to keep it.':'File updated and saved in this browser.';
+        }else{
+          dirty=true;$('status').textContent='Newer file edits are not yet saved. Save edits again or download them.';
+        }
+      }catch(e){$('status').textContent=e.message;}
+      finally{saving=false;setBusy(false);render();}
+    };
     $('delete').onclick=async()=>{if(confirm('Delete '+selected+' from this workspace?')){await replace(files.filter(f=>f.name!==selected));dirty=false;}};
     $('new').onclick=async()=>{const name=prompt('New .c, .h, .txt, or .sql filename:',unique('main.c'));if(name===null)return;try{if(!M.validName(name)||!/[.](c|h|txt|sql)$/i.test(name)||files.some(f=>f.name===name))throw Error('Use a new .c, .h, .txt, or .sql filename.');await replace([...files,{name,data:encoder.encode(name.endsWith('.c')?starter:'')}]);select(name);}catch(e){$('status').textContent=e.message;}};
     $('import-button').onclick=()=>$('import').click();

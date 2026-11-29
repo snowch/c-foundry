@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{execFileSync}=require('node:child_process'),{JSDOM}=require('jsdom'),{IDBFactory}=require('fake-indexeddb');
-const base='db9bf7afe5d20db145e141727116c5ee6bbca9ed',path='docs/course-audit/shared-workspace.json';
+const base='502fbefcd1a65d5ab667f509de033694d62d37ab',path='docs/course-audit/shared-workspace.json';
 const enc=s=>new TextEncoder().encode(s),tick=()=>new Promise(r=>setTimeout(r,10));
 async function inventory({baseline=false,mutation=null}={}){
  const read=path=>{let s=baseline?execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync(path,'utf8');if(mutation&&mutation[0]===path){assert.ok(s.includes(mutation[1]));s=s.replace(mutation[1],mutation[2]);}return s;},rows={};
@@ -72,6 +72,14 @@ async function inventory({baseline=false,mutation=null}={}){
  offline.$('files').querySelector('button').click();offline.$('text').value='session change';offline.$('text').dispatchEvent(new offline.w.Event('input'));await offline.$('save').onclick();snap(offline,'session save');
  const quotaFactory=new IDBFactory();let quotaDB;const quotaStore={open(...args){const req=quotaFactory.open(...args);req.addEventListener('success',()=>quotaDB=req.result);return req;}};
  const quota=await setup(quotaStore);quotaDB.transaction=()=>{throw Error('fixture quota');};await quota.w.commandWorkspace.acceptSource('retained');snap(quota,'quota');
+ const delayedFactory=new IDBFactory();let delayedDB;const delayedStore={open(...args){const req=delayedFactory.open(...args);req.addEventListener('success',()=>delayedDB=req.result);return req;}};
+ const delayed=await setup(delayedStore),transaction=delayedDB.transaction.bind(delayedDB);let finish;
+ delayedDB.transaction=(...args)=>{const tx=transaction(...args);if(args[1]==='readwrite')Object.defineProperty(tx,'oncomplete',{configurable:true,set(handler){tx.addEventListener('complete',e=>{finish=()=>handler.call(tx,e);});}});return tx;};
+ delayed.$('files').querySelector('button').click();delayed.$('text').value='draft A';delayed.$('text').dispatchEvent(new delayed.w.Event('input'));const pending=delayed.$('save').onclick();for(let i=0;i<100&&!finish;i++)await tick();assert.equal(typeof finish,'function');
+ snap(delayed,'saving in flight');add('dist/workspace.js','state/saving in flight/editor disabled',delayed.$('text').disabled,'actual handler state');
+ delayed.$('text').value='draft B';delayed.$('text').dispatchEvent(new delayed.w.Event('input'));delayedDB.transaction=transaction;finish();await pending;
+ snap(delayed,'newer input after save');delayed.$('download').click();add('dist/workspace.js','state/newer input after save/exported bytes',await delayed.blob().text(),'actual exported bytes');
+ let guard='allowed';try{delayed.w.commandWorkspace.saveForRestart();}catch(e){guard=e.message;}add('dist/workspace.js','state/newer input after save/restart guard',guard,'actual handler state');delayed.dom.window.close();
  for(const [i,text] of [...u.prompts,...other.prompts].entries())add('dist/workspace.js','prompt/'+i,text,'actual confirmation/prompt');
  for(const x of [u,other,offline,quota])x.dom.window.close();
  return rows;

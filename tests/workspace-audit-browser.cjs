@@ -19,8 +19,22 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   assert.equal(await downloadText(),draft,'Download must export current unsaved bytes, not earlier saved bytes');
   await expect(status).toContainText('File edits not yet saved');
   await page.locator('#ws-reload').click();await expect(page.locator('#ws-storage')).toContainText('Saved files reloaded');await select('hello.c');await expect(page.locator('#ws-text')).toHaveValue(original);
-  await page.locator('#ws-text').fill(draft);await page.locator('#ws-save').click();await expect(status).toContainText('File updated and saved in this browser');
-  await run('cc hello.c -o hello','Built hello');await run('./hello','Exited with status 0');await expect(output).toContainText('Edited workspace');
+  // Hold the actual IndexedDB transaction's completion callback, not its commit.
+  await page.evaluate(()=>{
+   const original=IDBDatabase.prototype.transaction;
+   IDBDatabase.prototype.transaction=function(...args){const tx=original.apply(this,args);if(window.__delayWorkspaceSave&&args[1]==='readwrite'){window.__delayWorkspaceSave=false;Object.defineProperty(tx,'oncomplete',{configurable:true,set(handler){tx.addEventListener('complete',event=>{window.__finishWorkspaceSave=()=>handler.call(tx,event);});}});}return tx;};
+   window.__delayWorkspaceSave=true;
+  });
+  await page.locator('#ws-text').fill(draft);await page.locator('#ws-save').click();await page.waitForFunction(()=>typeof window.__finishWorkspaceSave==='function');
+  await expect(page.locator('#ws-text')).toBeDisabled();await expect(page.locator('#ws-save')).toBeDisabled();await expect(page.locator('#ws-close-file')).toBeDisabled();await expect(page.locator('#ws-run')).toBeDisabled();await expect(page.locator('#ws-download')).toBeEnabled();await expect(status).toHaveText('Saving file edits…');
+  await page.keyboard.type('not accepted while disabled');await expect(page.locator('#ws-text')).toHaveValue(draft);
+  const later=draft.replace('Edited workspace','Edited workspace later');
+  await page.evaluate(text=>{const editor=document.querySelector('#ws-text');editor.value=text;editor.dispatchEvent(new Event('input'));},later);
+  const stored=await page.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('c-foundry-workspace',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,read=db.transaction('state').objectStore('state').get('workspace');read.onsuccess=()=>{resolve(new TextDecoder().decode(read.result.files.find(f=>f.name==='hello.c').data));db.close();};};}));assert.equal(stored,draft);
+  await page.evaluate(()=>window.__finishWorkspaceSave());await expect(page.locator('#ws-text')).toBeEnabled();await expect(status).toContainText('Newer file edits are not yet saved');await expect(page.locator('#ws-text')).toHaveValue(later);assert.equal(await downloadText(),later);
+  assert.match(await page.evaluate(()=>{try{commandWorkspace.saveForRestart();return '';}catch(e){return e.message;}}),/save or export/);
+  await page.locator('#ws-save').click();await expect(status).toContainText('File updated and saved in this browser');
+  await run('cc hello.c -o hello','Built hello');await run('./hello','Exited with status 0');await expect(output).toContainText('Edited workspace later');
   // A separately opened tab must not replace a newer saved workspace.
   const second=await context.newPage();second.on('dialog',d=>d.accept());await second.goto(url+'#/workspace');await expect(second.locator('#ws-run')).toBeEnabled();await select('hello.c',second);
   await select('hello.c');const newer=draft.replace('Edited workspace','Newer saved');await page.locator('#ws-text').fill(newer);await page.locator('#ws-save').click();await expect(status).toContainText('File updated and saved');
