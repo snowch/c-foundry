@@ -3,6 +3,21 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
 (async()=>{const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});let page;
  try{
  const context=await browser.newContext({viewport:{width:768,height:1024},hasTouch:true}),errors=[],requests=[];page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
+ await page.goto(url+'#/chapter/larger-programs/5');await page.locator('.topic-content').waitFor();
+ assert.match(await page.locator('.topic-content').innerText(),/own Status values, not errno/);
+ await page.locator('.topic-content a[href="#/chapter/files-bytes/1"]').tap();await page.locator('.topic-content').waitFor();
+ assert.match(await page.locator('.topic-content').innerText(),/Check the documented failure indicator first/);
+ for(const [choice,correct] of [['0',false],['2',false],['1',true]]){
+  await page.locator(`input[name="topic-check"][value="${choice}"]`).check();await page.locator('[data-topic-check]').tap();
+  assert.equal((await page.locator('#topic-feedback').textContent()).startsWith('Correct'),correct);
+ }
+ for(const [href,title] of [['perror.3','perror(3)'],['strerror.3','strerror(3)'],['errno.3','errno(3)'],['fclose.3','fclose(3)']]){
+  await page.locator('.topic-content a[href="#/manual/'+href+'"]').tap();await page.locator('.manual-reader h1').waitFor();
+  assert.ok((await page.locator('.manual-reader h1').textContent()).includes(title));await page.goBack();await page.locator('.topic-content').waitFor();
+ }
+ for(const width of [320,390,768]){await page.setViewportSize({width,height:1024});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
+ await page.screenshot({path:'test-results/part2-file-errors.png',fullPage:true});
+ console.log('PASS actual Part 2 status, failure prediction, manual links and responsive layout');
  await page.goto(url+'#/chapter/first-program/6');await page.locator('.help-practice').waitFor();
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('RETURN_VALUE');assert.match(await page.locator('#help-manual-content').innerText(),/negative/);assert.equal(await page.locator('#help-manual-content').evaluate(e=>e.scrollWidth<=e.clientWidth),true);await page.locator('#help-close-manual').tap();assert.equal(await page.locator('#help-manual').isVisible(),false);
  await page.locator('#help-prediction').fill('5');await page.locator('#help-failure').selectOption('negative');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/null byte/);await page.locator('#help-prediction').fill('4');await page.locator('#help-check-contract').tap();assert.match(await page.locator('#help-contract-feedback').textContent(),/Correct/);assert.equal(requests.some(u=>u.includes('/linux/runtime/')),false);
@@ -66,6 +81,14 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());assert.match(transcript,/success=4[\s\S]+failure=EBADF/);assert.match(transcript,/success=3[\s\S]+failure=EBADF/);
  }
  console.log('PASS actual guest GCC/Clang POSIX dprintf original/edited success, EBADF and result-first contract');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_file_errors.py --compiler ${cc} && echo __FILE_ERRORS_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__FILE_ERRORS_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/clean-eof: exit=0 no_more=1 eof=1 error=0/);assert.match(transcript,/open-failure: exit=1 stdout=empty primary=ENOTDIR/);assert.match(transcript,/read-only-stream: exit=1 stdout=empty primary=EBADF/);assert.match(transcript,/cleanup-errno-perturbed: exit=1 primary=EBADF/);assert.match(transcript,/incorrect diagnostic control rejected/);
+ }
+ console.log('PASS real guest GCC/Clang POSIX file stream original, clean EOF, read-only failure and preserved primary errno');
+
  // The authored attributes note is present in the real offline guest archive,
  // distinct from the imported manual inventory.
  await frame.locator('#terminal-command').fill('cd /root/work/c-foundry && cat docs/manual-attributes.md && echo __ATTRIBUTES_NOTE_PRESENT__');await frame.locator('#send-command').tap();

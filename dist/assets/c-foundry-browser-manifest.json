@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1288089,
-  "sha256": "c5850f533a86296fbda52833b5270e368e47135dcda3f03231501afa39e5d5ca",
+  "bytes": 1291840,
+  "sha256": "ea347e6fc2193442f86f9eaf12a9cd949e845c5474bdce9089ce650141714919",
   "files": [
     {
       "path": "LICENSE",
@@ -911,8 +911,8 @@
     },
     {
       "path": "native/chapters/files-bytes/README.md",
-      "bytes": 33040,
-      "sha256": "ee858d6be49f56cbaae301cda8737dad35d2a89961135cbac29e82bd1c2b1eb6"
+      "bytes": 36350,
+      "sha256": "3a89bee18ac11f0d98379597de7fe73b6134daff7bb1652e2ec08f280697be09"
     },
     {
       "path": "native/chapters/first-program/README.md",
@@ -946,8 +946,8 @@
     },
     {
       "path": "native/chapters/larger-programs/README.md",
-      "bytes": 21562,
-      "sha256": "30cf6baa909ce5ae0e97effc49bb591fb6cfaa12a91e1c5d453311be46bec4bb"
+      "bytes": 22156,
+      "sha256": "a767a1e9b08c196fc2cd743610a5ca93c3b7b9172b3b6a7ad05bb21300ca6474"
     },
     {
       "path": "native/chapters/lists/README.md",
@@ -1981,13 +1981,13 @@
     },
     {
       "path": "native/examples/files-bytes-1/README.md",
-      "bytes": 4837,
-      "sha256": "1488c7d228e5ff4ba222ad8b30fea27263b4ded86f10b12320ace55eded854f7"
+      "bytes": 8147,
+      "sha256": "2f328209442b0951818665a80e2e94543b988bf00cf8f5ac63e1fba81bb5019f"
     },
     {
       "path": "native/examples/files-bytes-1/main.c",
-      "bytes": 382,
-      "sha256": "10cc797364ef1ec19382c9bacdc819e6a47bf29e70f495a52de782eba85bd1d2"
+      "bytes": 1115,
+      "sha256": "6eaff2614be56b92011138eabfdd9236423466f11cc5c10715d04db4e105ced7"
     },
     {
       "path": "native/examples/files-bytes-2/README.md",
@@ -2356,8 +2356,8 @@
     },
     {
       "path": "native/examples/larger-programs-5/README.md",
-      "bytes": 4535,
-      "sha256": "5b9f1da4c4f473b2c05c7ac4cffd593f485e7b1871240ee4e169d41a642ded61"
+      "bytes": 5129,
+      "sha256": "951d0e9159f2e6b4180c402a2faa7132e7ca1aa2fd40ab300ea40751220d8431"
     },
     {
       "path": "native/examples/larger-programs-5/main.c",
@@ -4648,6 +4648,11 @@
       "path": "tools/check_examples.py",
       "bytes": 12273,
       "sha256": "6bc93c28ce1e377c7c7102ed03ad7b83c5945bffd579b36168170221790ea7eb"
+    },
+    {
+      "path": "tools/check_file_errors.py",
+      "bytes": 3745,
+      "sha256": "f484ec12dbeb446888f40bb752c95dc48342143a411ea1691b05058bcbe30d6d"
     },
     {
       "path": "tools/check_help.py",
