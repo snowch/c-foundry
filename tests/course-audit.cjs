@@ -31,7 +31,8 @@ const ledgers = [
   ['persistence', '25'],
   ['pages', '26'],
   ['bplus-trees', '27'],
-  ['planning', '28']
+  ['planning', '28'],
+  ['recovery', '29']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];

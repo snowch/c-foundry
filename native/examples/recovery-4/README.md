@@ -4,107 +4,158 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 29.4 Write-ahead logging
 
-Write-ahead logging records enough information for recovery before acknowledging a durable commit or persisting dependent data pages.
+A write-ahead protocol requires dependent log records to be durable before dependent data pages, and synchronization of the matching commit before durable acknowledgement.
 
-The one-value redo log uses eight-byte BEGIN, SET, and COMMIT records with transaction IDs. In this POSIX fixture, the program checks the write, flushes the library buffer, calls fsync on the temporary file and then runs recovery over the same prepared bytes. A database also needs a recovery-visible log path, error handling and an ordering contract for log and data files.
-
-### Recovery keeps committed work and ignores an incomplete tail
-
-Illustrative log: commit value 42, then leave value 99 uncommitted.
-
-Read a log containing BEGIN, SET score to 42, COMMIT, then a second BEGIN and SET score to 99 with no complete matching COMMIT. Recovery applies the first transaction. It ignores the incomplete second transaction, so the recovered score is 42. A short or invalid tail must be handled according to the log format.
-
-These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms.
+The redo record is eight bytes: kind at 0, nonzero ID at 1, reserved zero bytes 2–3, and little-endian uint32_t at 4–7. BEGIN/COMMIT have zero payload; encoder checks kind/ID and field policy. POSIX sync_log calls fwrite, fflush (C buffered output to host) and fsync(fileno(f)) in that order; fileno obtains the stream’s descriptor. Failure short-circuits later calls. The starter writes 24 bytes to a temporary stream and checks exact readback, EOF, replay and fclose before its success line. This checks actual readback bytes on the supported host/guest, not persistent named recovery after a crash or physical durability. A real protocol must specify persistent path, log/data ordering, failures and acknowledgements; no data page is written here.
 
 ### main.c
 
 ```c
-#define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "wal.h"
+#include "sync.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
-
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-enum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };
-void log_record(unsigned char *out, unsigned kind, unsigned tx,
-                uint32_t value) {
-  memset(out, 0, LOG_BYTES);
-  out[0] = (unsigned char)kind;
-  out[1] = (unsigned char)tx;
-  put32(out + 4, value);
-}
-uint32_t recover(const unsigned char *log, size_t length, uint32_t base) {
-  unsigned active = 0;
-  uint32_t pending = base;
-  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;
-       at += LOG_BYTES) {
-    const unsigned char *r = log + at;
-    if (!r[1] || r[2] || r[3])
-      break;
-    if (r[0] == BEGIN_REC) {
-      if (active)
-        break;
-      active = r[1];
-      pending = base;
-    } else if (r[0] == SET_REC) {
-      if (active != r[1])
-        break;
-      pending = get32(r + 4);
-    } else if (r[0] == COMMIT_REC) {
-      if (active != r[1])
-        break;
-      base = pending;
-      active = 0;
-    } else
-      break;
-  }
-  return base;
-}
 
 int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  unsigned char bytes[24];
-  log_record(bytes, BEGIN_REC, 1, 0);
-  log_record(bytes + 8, SET_REC, 1, 42);
-  log_record(bytes + 16, COMMIT_REC, 1, 0);
-  bool ok = fwrite(bytes, 1, sizeof bytes, f) == sizeof bytes &&
-            fflush(f) == 0 && fsync(fileno(f)) == 0;
-  if (!ok) {
-    fclose(f);
-    return 1;
-  }
-  printf("sync_calls_succeeded value=%u\n",
-         (unsigned)recover(bytes, sizeof bytes, 0));
-  if (fclose(f) != 0)
-    return 1;
+  FILE *f=tmpfile();
+  if(!f)return 1;
+  unsigned char bytes[24],readback[24];
+  if(!log_record(bytes,BEGIN_REC,1,0)||!log_record(bytes+8,SET_REC,1,42)||
+     !log_record(bytes+16,COMMIT_REC,1,0)||
+     !sync_log(f,bytes,sizeof bytes,&posix_ops)||
+     fseek(f,0,SEEK_SET)!=0||
+     fread(readback,1,sizeof readback,f)!=sizeof readback||
+     fgetc(f)!=EOF||ferror(f)) {fclose(f);return 1;}
+  Replay r=recover(readback,sizeof readback,0);
+  bool equal=memcmp(bytes,readback,sizeof bytes)==0;
+  if(fclose(f)!=0||!equal||r.status!=REPLAY_OK)return 1;
+  printf("sync_calls_succeeded readback=%d value=%" PRIu32 "\n",equal,r.value);
   return 0;
 }
 ```
 
+### wal.h
+
+```c
+#ifndef WAL_H
+#define WAL_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <limits.h>
+_Static_assert(CHAR_BIT==8,"log requires eight-bit bytes");
+enum { BEGIN_REC=1,SET_REC=2,COMMIT_REC=3,LOG_BYTES=8 };
+typedef enum { REPLAY_OK,SHORT_TAIL,OPEN_TX,INVALID_RECORD } ReplayStatus;
+typedef struct { uint32_t value;size_t stop;ReplayStatus status; } Replay;
+bool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value);
+Replay recover(const unsigned char *log,size_t length,uint32_t base);
+const char *replay_name(ReplayStatus status);
+#endif
+```
+
+### wal.c
+
+```c
+#include "wal.h"
+#include <string.h>
+
+static void put32(unsigned char *out,uint32_t value) {
+  for(unsigned i=0;i<4;++i)out[i]=(unsigned char)(value>>(8*i));
+}
+static uint32_t get32(const unsigned char *in) {
+  uint32_t value=0;
+  for(unsigned i=0;i<4;++i)value|=(uint32_t)in[i]<<(8*i);
+  return value;
+}
+bool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value) {
+  if(kind<BEGIN_REC||kind>COMMIT_REC||!tx||tx>255||
+     (kind!=SET_REC&&value!=0))return false;
+  unsigned char bytes[LOG_BYTES]={0};
+  bytes[0]=(unsigned char)kind;bytes[1]=(unsigned char)tx;put32(bytes+4,value);
+  memcpy(out,bytes,LOG_BYTES);
+  return true;
+}
+Replay recover(const unsigned char *log,size_t length,uint32_t base) {
+  unsigned active=0;uint32_t pending=base;
+  size_t at=0;
+  while(length-at>=LOG_BYTES){
+    const unsigned char *r=log+at;
+    uint32_t value=get32(r+4);
+    if(!r[1]||r[2]||r[3]||(r[0]!=SET_REC&&value!=0))
+      return (Replay){base,at,INVALID_RECORD};
+    if(r[0]==BEGIN_REC){
+      if(active)return (Replay){base,at,INVALID_RECORD};
+      active=r[1];pending=base;
+    }else if(r[0]==SET_REC){
+      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};
+      pending=value;
+    }else if(r[0]==COMMIT_REC){
+      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};
+      base=pending;active=0;
+    }else return (Replay){base,at,INVALID_RECORD};
+    at+=LOG_BYTES;
+  }
+  return (Replay){base,at,at!=length?SHORT_TAIL:active?OPEN_TX:REPLAY_OK};
+}
+const char *replay_name(ReplayStatus status) {
+  const char *names[]={"ok","short tail","open transaction","invalid record"};
+  return names[status];
+}
+```
+
+### sync.h
+
+```c
+#ifndef SYNC_H
+#define SYNC_H
+#include <stdbool.h>
+#include <stdio.h>
+#include <stddef.h>
+typedef struct {
+  bool (*write)(FILE*,const unsigned char*,size_t);
+  bool (*flush)(FILE*);
+  bool (*sync)(FILE*);
+} SyncOps;
+extern const SyncOps posix_ops;
+bool sync_log(FILE *f,const unsigned char *bytes,size_t n,const SyncOps *ops);
+#endif
+```
+
+### sync.c
+
+```c
+#define _POSIX_C_SOURCE 200809L
+#include "sync.h"
+#include <unistd.h>
+
+static bool write_all(FILE *f,const unsigned char *data,size_t n) {return fwrite(data,1,n,f)==n;}
+static bool flush_all(FILE *f) {return fflush(f)==0;}
+static bool sync_file(FILE *f) {return fsync(fileno(f))==0;}
+const SyncOps posix_ops={write_all,flush_all,sync_file};
+bool sync_log(FILE *f,const unsigned char *bytes,size_t n,const SyncOps *ops) {
+  return ops->write(f,bytes,n)&&ops->flush(f)&&ops->sync(f);
+}
+```
+
+**Predict before running:** Which buffer does recover receive after the stream checks?
+
 Output:
 
 ```text
-sync_calls_succeeded value=42
+sync_calls_succeeded readback=1 value=42
 ```
 
-The prepared log decodes to 42. The success line follows the checked sync call. The fixture uses a temporary file and runs no crash or power-loss test.
+BEGIN, SET42, COMMIT encode 24 bytes. All write/flush/sync calls must succeed before seeking back and reading those same bytes. Recovery receives the readback array, not the original encoding buffer; successful close and equal bytes precede the success line.
+
+**Actual checked temporary-stream path**
+
+| Stage | Bytes or state | Check |
+| --- | --- | --- |
+| Encode | 24 bytes | three valid records |
+| Write / flush / sync | temporary stream | all return success |
+| Seek / read | readback array | 24 equal bytes and EOF |
+| Replay / close | value 42 | status ok and successful close |
 
 **Watch for:** fflush alone moves bytes to the operating-system interface; it is not equivalent to a platform durable-sync operation.
 
@@ -119,7 +170,9 @@ After its required log synchronization succeeds. Recovery must be able to find a
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/recovery-4/main.c, change the value argument of the SET_REC log_record call from 42 to 17. Repeat the terminal command. Find sync_calls_succeeded and value=17. Which code checks the write, flush, and sync before the recovery result is printed?
+**Try:** Edit the example in Browser Linux.  Open native/examples/recovery-4/main.c in Browser Linux, change SET_REC,1,42 to SET_REC,1,17, and Run edited source in Linux. Predict sync_calls_succeeded readback=1 value=17, conditional on successful calls.
+
+**Extend the example:** Run the native contract: injected write/flush/sync failures stop the sequence without successful acknowledgement; an independent named temporary fixture is closed, reopened, read and replayed. These are controlled tests, not a physical crash simulation.
 
 ### References and help
 

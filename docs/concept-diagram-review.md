@@ -473,11 +473,11 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [28.4 Implementing EXPLAIN](https://snowch.github.io/c-foundry/#/chapter/planning/4) | Keep fitted output | Both candidate estimates and the chosen pure plan are explicit; no query executes. |
 | [28.5 Measuring page reads and comparisons](https://snowch.github.io/c-foundry/#/chapter/planning/5) | Keep text/output | Actual logical row/index/cache counters in an explicitly modeled page table. |
 | [28.6 Optional: nested-loop joins](https://snowch.github.io/c-foundry/#/chapter/planning/6) | Keep text/output | Actual candidate-pair matrix plus one-to-many index equality and separate costs. |
-| [29.1 Atomicity, consistency, isolation, and durability](https://snowch.github.io/c-foundry/#/chapter/recovery/1) | Retain | Uncommitted edits do not replace the live table in this model. |
-| [29.2 A single-writer transaction model](https://snowch.github.io/c-foundry/#/chapter/recovery/2) | Retain | Uncommitted edits do not replace the live table in this model. |
-| [29.3 BEGIN, COMMIT, and ROLLBACK](https://snowch.github.io/c-foundry/#/chapter/recovery/3) | Retain | Uncommitted edits do not replace the live table in this model. |
-| [29.4 Write-ahead logging](https://snowch.github.io/c-foundry/#/chapter/recovery/4) | Retain | A complete commit record separates published work from tentative work. |
-| [29.5 Recovery after an interrupted write](https://snowch.github.io/c-foundry/#/chapter/recovery/5) | Retain | A complete commit record separates published work from tentative work. |
+| [29.1 Atomicity, consistency, isolation, and durability](https://snowch.github.io/c-foundry/#/chapter/recovery/1) | Fitted example table | Actual original transaction state, writer admission or stream readback boundaries. |
+| [29.2 A single-writer transaction model](https://snowch.github.io/c-foundry/#/chapter/recovery/2) | Fitted example table | Actual original transaction state, writer admission or stream readback boundaries. |
+| [29.3 BEGIN, COMMIT, and ROLLBACK](https://snowch.github.io/c-foundry/#/chapter/recovery/3) | Fitted example table | Actual original transaction state, writer admission or stream readback boundaries. |
+| [29.4 Write-ahead logging](https://snowch.github.io/c-foundry/#/chapter/recovery/4) | Fitted example table | Actual original transaction state, writer admission or stream readback boundaries. |
+| [29.5 Recovery after an interrupted write](https://snowch.github.io/c-foundry/#/chapter/recovery/5) | Retain fitted replay | Exact committed 10, pending 99 and prefix visibility boundary. |
 | [29.6 Browser storage guarantees and their limits](https://snowch.github.io/c-foundry/#/chapter/recovery/6) | Keep text/output | Storage guarantees and missing guarantees are claims to read explicitly; no diagram can make this model establish host crash durability. |
 | [30.1 End-to-end SQL tests](https://snowch.github.io/c-foundry/#/chapter/ship/1) | Keep text/output | Acceptance output records real checks; a pass/fail graphic would duplicate the report. |
 | [30.2 Property tests and fuzzing the parser](https://snowch.github.io/c-foundry/#/chapter/ship/2) | Keep text/output | Seeds, generated inputs and failures are the useful evidence; a diagram must not suggest exhaustive fuzz coverage. |

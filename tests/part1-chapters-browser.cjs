@@ -1854,6 +1854,41 @@ const chapters = {
       ]
     },
     tables:{1:['1','96','97','98'],2:['Score ≥ 80','Score < 80'],5:['Scan','Index'],6:['Ada (ID1)','Grace (ID2)']}
+  },
+  recovery: {
+    practices: [],
+    recoveryWorkshop: true,
+    starters: [
+      'working=1,2 live=90,80\nafter_rollback=90,80\nafter_commit=95,85',
+      'first=1 nested=0 competing=0 live_rows=0\nafter_release=1',
+      'after_commit=95\nworking=0 live=95\ncommitted_score=95 invalid_commit=1 idle_commit=1',
+      null,
+      'committed=10 status=open transaction stop=40\nprefix=19 value=0 status=short tail stop=16',
+      'prefix=16 value=0 status=open transaction after_commit=7 status=ok'
+    ],
+    variants: {
+      1: [
+        { edits:[['update(&tx,1,1)','update(&tx,1,50)']],output:'working=50,2 live=90,80\nafter_rollback=90,80\nafter_commit=95,85' },
+        { restoreBefore:true,edits:[['  rollback(&tx);','  if(!commit(&tx))return 1;'],['after_rollback=','after_first_commit=']],output:'working=1,2 live=90,80\nafter_first_commit=1,2\nafter_commit=95,85' }
+      ],
+      2: [
+        { edits:[['  bool overlap=begin(&second,&db);','  rollback(&first);\n  bool overlap=begin(&second,&db);'],['competing=','after_early_release=']],output:'first=1 nested=0 after_early_release=1 live_rows=0\nafter_release=0' }
+      ],
+      3: [
+        { edits:[['update(&tx,1,95)','update(&tx,1,50)']],output:'after_commit=50\nworking=0 live=50\ncommitted_score=50 invalid_commit=1 idle_commit=1' },
+        { restoreBefore:true,edits:[['  if(!begin(&tx,&db)||!update(&tx,1,95)||!commit(&tx))return 1;','  if(!begin(&tx,&db))return 1;\n  bool missing=!update(&tx,99,1);\n  printf("missing=%d active=%d\\n",missing,tx.active);\n  if(!update(&tx,1,95)||!commit(&tx))return 1;']],output:'missing=1 active=1\nafter_commit=95\nworking=0 live=95\ncommitted_score=95 invalid_commit=1 idle_commit=1' }
+      ],
+      5: [
+        ...[[24,10,'ok',24],[23,0,'short tail',16],[25,10,'short tail',24],[40,10,'open transaction',40]].map(([prefix,value,status,stop])=>({restoreBefore:true,edits:[['prefix=19','prefix='+prefix]],output:'committed=10 status=open transaction stop=40\nprefix='+prefix+' value='+value+' status='+status+' stop='+stop})),
+        { restoreBefore:true,edits:[['prefix=19','prefix=41']],output:'invalid prefix' }
+      ],
+      6: [
+        { edits:[['SET_REC,1,7','SET_REC,1,12']],output:'prefix=16 value=0 status=open transaction after_commit=12 status=ok' },
+        ...[[15,0,'short tail'],[16,0,'open transaction'],[23,0,'short tail'],[24,7,'ok']].map(([prefix,value,status])=>({restoreBefore:true,edits:[['prefix=16','prefix='+prefix]],output:'prefix='+prefix+' value='+value+' status='+status+' after_commit=7 status=ok'}))
+      ]
+    },
+    tables:{1:['First tentative edit','Rollback','Second commit'],2:['First begin','Repeated begin','Competing second','Rollback first','Begin second'],3:['First commit','Second tentative update','Repeated rollback'],5:['19','23','24','25','40']},
+    afterPredictionFigures:{5:'redo-prefix'}
   }
 };
 
@@ -1988,7 +2023,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2393,6 +2428,34 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.locator('#inline-editor-host #editor').waitFor();
       await editor.fill(fixture);
       await run('join contract passed; cases=4096');
+    }
+    if (cases.recoveryWorkshop) {
+      await page.goto(url+'#/chapter/recovery/4');
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=recovery-4 RUN_ONLY=1');
+      let tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const sourcePath='native/examples/recovery-4/main.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),sourcePath);
+      await page.locator('#linux-source-file').selectOption(sourcePath);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(sourcePath,'utf8'));
+      assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      await page.goto(url+'#/chapter/recovery/practice');
+      const practice=page.locator('.practice-content');
+      for (const fixture of ['tx','wal','sync']) assert.match(await practice.textContent(),new RegExp('native/chapters/recovery/'+fixture+'-contract'));
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/chapters/recovery/wal-contract.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      const fixture=await page.locator('#linux-source-code').inputValue();
+      assert.equal(fixture,fs.readFileSync(path,'utf8'));
+      await page.goto(url+'#/chapter/recovery/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      await editor.fill(fixture);
+      await run('WAL contract passed; prefixes=73');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

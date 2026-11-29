@@ -1263,9 +1263,10 @@
     {
       "name": "Atomicity, consistency, isolation, and durability",
       "input": "",
-      "expected": "after_rollback=90",
+      "expected": "working=1,2 live=90,80\nafter_rollback=90,80\nafter_commit=95,85",
       "sources": [
-        "recovery-1/main.c"
+        "recovery-1/main.c",
+        "recovery-1/tx.c"
       ]
     }
   ],
@@ -1273,9 +1274,10 @@
     {
       "name": "A single-writer transaction model",
       "input": "",
-      "expected": "first=1 nested=0 live_rows=0",
+      "expected": "first=1 nested=0 competing=0 live_rows=0\nafter_release=1",
       "sources": [
-        "recovery-2/main.c"
+        "recovery-2/main.c",
+        "recovery-2/tx.c"
       ]
     }
   ],
@@ -1283,9 +1285,10 @@
     {
       "name": "BEGIN, COMMIT, and ROLLBACK",
       "input": "",
-      "expected": "committed_score=95 invalid_commit=1",
+      "expected": "after_commit=95\nworking=0 live=95\ncommitted_score=95 invalid_commit=1 idle_commit=1",
       "sources": [
-        "recovery-3/main.c"
+        "recovery-3/main.c",
+        "recovery-3/tx.c"
       ]
     }
   ],
@@ -1293,9 +1296,11 @@
     {
       "name": "Write-ahead logging",
       "input": "",
-      "expected": "sync_calls_succeeded value=42",
+      "expected": "sync_calls_succeeded readback=1 value=42",
       "sources": [
-        "recovery-4/main.c"
+        "recovery-4/main.c",
+        "recovery-4/wal.c",
+        "recovery-4/sync.c"
       ]
     }
   ],
@@ -1303,9 +1308,10 @@
     {
       "name": "Recovery after an interrupted write",
       "input": "",
-      "expected": "committed=10 torn=0",
+      "expected": "committed=10 status=open transaction stop=40\nprefix=19 value=0 status=short tail stop=16",
       "sources": [
-        "recovery-5/main.c"
+        "recovery-5/main.c",
+        "recovery-5/wal.c"
       ]
     }
   ],
@@ -1313,9 +1319,10 @@
     {
       "name": "Browser storage guarantees and their limits",
       "input": "",
-      "expected": "before_commit=0 after_commit=7",
+      "expected": "prefix=16 value=0 status=open transaction after_commit=7 status=ok",
       "sources": [
-        "recovery-6/main.c"
+        "recovery-6/main.c",
+        "recovery-6/wal.c"
       ]
     }
   ],

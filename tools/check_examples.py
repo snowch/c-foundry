@@ -151,4 +151,19 @@ for name, cases in tests.items():
             run=subprocess.run([str(contract)],capture_output=True,text=True,timeout=5,check=True,cwd=work)
             assert run.stdout==f'{module} contract passed; cases={cases}\n',run.stdout
             print(f'PASS {module} contract; cases={cases}')
+        if name in ('recovery-3','recovery-4','recovery-6'):
+            module,modules,expected={
+                'recovery-3':('tx',('tx.c',),'transaction contract passed'),
+                'recovery-4':('sync',('wal.c','sync.c'),'sync contract passed; failures=3 readback=1'),
+                'recovery-6':('wal',('wal.c',),'WAL contract passed; prefixes=73')
+            }[name]
+            example=root/'native/examples'/name
+            fixture=root/'native/chapters/recovery'/(module+'-contract.c')
+            contract=Path(work)/'contract'
+            subprocess.run(shlex.split(args.compiler)+['-std=c17','-Wall','-Wextra',
+                           '-Wpedantic','-Werror','-g','-O1','-I',str(example),str(fixture)]+
+                           [str(example/file) for file in modules]+['-o',str(contract)]+flags,check=True)
+            run=subprocess.run([str(contract)],capture_output=True,text=True,timeout=5,check=True,cwd=work)
+            assert run.stdout==expected+'\n',run.stdout
+            print('PASS '+expected)
     print('PASS native example', name)
