@@ -6,54 +6,55 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 volatile changes certain access semantics but does not make ordinary shared accesses atomic or establish thread synchronization.
 
-The volatile variable in this fixture is accessed only by main and serves as a deliberately local example. The shared counter uses C11 atomics, not volatile. Removing atomics and merely adding volatile to the counter would create conflicting unsynchronized accesses and undefined behavior. Device-register use of volatile has additional platform-specific rules.
+The volatile unsigned local is accessed only in main. Its evaluated volatile accesses have special abstract-machine semantics; volatile alone does not make the read-modify-write indivisible, establish happens-before or provide a mutex. The actual shared counter is atomic and uses four joined workers. Atomicity need not be implemented lock-free. Device access requires additional platform-specific contracts.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
 #include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-atomic_uint counter;
-void *increment_counter(void *unused) {
-  (void)unused;
-  for (unsigned i = 0; i < 1000; ++i)
-    atomic_fetch_add_explicit(&counter, 1, memory_order_relaxed);
-  return NULL;
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+typedef struct {
+    atomic_uint total;
+    unsigned increments;
+    memory_order order;
+} CounterRun;
+
+void *increment_counter(void *arg) {
+    CounterRun *run = arg;
+    for (unsigned i = 0; i < run->increments; ++i)
+        atomic_fetch_add_explicit(&run->total, 1, run->order);
+    return NULL;
 }
-unsigned joined_counter(void) {
-  atomic_init(&counter, 0);
-  pthread_t threads[4];
-  for (unsigned i = 0; i < 4; ++i)
-    CHECK(pthread_create(&threads[i], NULL, increment_counter, NULL));
-  for (unsigned i = 0; i < 4; ++i)
-    CHECK(pthread_join(threads[i], NULL));
-  return atomic_load_explicit(&counter, memory_order_relaxed);
+
+unsigned joined_counter(memory_order order, unsigned increments) {
+    CounterRun run;
+    atomic_init(&run.total, 0);
+    run.increments = increments;
+    run.order = order;
+    pthread_t threads[4];
+    for (unsigned i = 0; i < 4; ++i)
+        CHECK(pthread_create(&threads[i], NULL, increment_counter, &run));
+    for (unsigned i = 0; i < 4; ++i)
+        CHECK(pthread_join(threads[i], NULL));
+    return atomic_load_explicit(&run.total, memory_order_relaxed);
 }
 
 int main(void) {
-  volatile unsigned local = 0;
-  for (unsigned i = 0; i < 3; ++i)
-    ++local;
-  printf("local_volatile=%u atomic_total=%u\n", local, joined_counter());
-  return 0;
+    volatile unsigned local = 0;
+    for (unsigned i = 0; i < 3; ++i)
+        ++local;
+    printf("local_volatile=%u atomic_total=%u\n", local, joined_counter(memory_order_relaxed, 1000));
+    return 0;
 }
 ```
 
@@ -63,7 +64,7 @@ Output:
 local_volatile=3 atomic_total=4000
 ```
 
-The local volatile increments have no cross-thread role. The correct shared total comes from atomic fetch-add operations and worker joins.
+The local loop contributes 3 to its own object. The independent relaxed atomic counter contributes 4000 after joins; no other thread accesses local and no ordinary unsynchronized writes are executed.
 
 **Watch for:** An observed correct result from a volatile shared counter does not establish a valid synchronization contract.
 
@@ -78,13 +79,14 @@ No. It supplies neither the required atomic update nor the inter-thread ordering
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/atomics-4/main.c, change the local volatile loop bound from 3 to 5 and repeat the terminal run. Compare local_volatile= and atomic_total=. Which quantity is local and which receives updates from more than one worker?
+**Try:** Edit the example in Browser Linux.  Change the local loop bound from 3 to 5. Run edited source: local_volatile=5 atomic_total=4000. Which variable is local, which receives worker updates, and why does volatile not provide inter-thread synchronization?
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: atomics (included in the explanation above) — Read atomic operations and their memory-order contracts.
+- [Read free(3)](../../manuals/free.3.txt) (included) — Check valid pointer arguments and access after deallocation.
 - Course notes: C11 concurrency (included in the explanation above) — Check thread creation, joining, mutexes, and optional implementation support.
 
 **Optional further reading (internet required):**

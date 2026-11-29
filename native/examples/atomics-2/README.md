@@ -6,38 +6,61 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Sequential consistency provides a single order for sequentially consistent atomic operations that respects each thread’s required ordering. Start with this ordering when reasoning about several atomic objects so their operations can be traced in one consistent order.
 
-The fixture uses the default atomic exchange and load operations, which are sequentially consistent. Exchange returns the previous value while installing the new one atomically. More complex protocols should first have a clear sequentially consistent argument; weakening orderings requires a new proof about which synchronization relationships remain.
+Default atomic exchange, store and load use sequential consistency. Exchange first returns the old value and installs 7. In each independent two-thread trial x=y=0. A stores x=1 before loading y; B stores y=1 before loading x. All those operations are sequentially consistent, so there is one consistent total order respecting required intra-thread order. If both reads saw zero, each read would have to precede the other worker's store, forming a cycle in that total order. This is impossible. The only possible pairs (A reads y, B reads x) are (0,1), (1,0) and (1,1). The actual finite trial checks the invariant without demanding a particular scheduler interleaving. Each worker writes only its own ordinary result and main reads after joins.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
 #include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
 
+typedef struct {
+    atomic_uint x, y;
+    unsigned read_a, read_b;
+} Trial;
+
+void *worker_a(void *arg) {
+    Trial *t = arg;
+    atomic_store(&t->x, 1);
+    t->read_a = atomic_load(&t->y);
+    return NULL;
+}
+void *worker_b(void *arg) {
+    Trial *t = arg;
+    atomic_store(&t->y, 1);
+    t->read_b = atomic_load(&t->x);
+    return NULL;
+}
 int main(void) {
-  atomic_uint state;
-  atomic_init(&state, 0);
-  unsigned previous = atomic_exchange(&state, 7);
-  printf("previous=%u current=%u\n", previous, atomic_load(&state));
-  return 0;
+    atomic_uint state;
+    atomic_init(&state, 0);
+    unsigned previous = atomic_exchange(&state, 7);
+    printf("previous=%u current=%u\n", previous, atomic_load(&state));
+
+    unsigned trials = 40, both_zero = 0;
+    for (unsigned i = 0; i < trials; ++i) {
+        Trial t;
+        atomic_init(&t.x, 0); atomic_init(&t.y, 0);
+        t.read_a = t.read_b = 99;
+        pthread_t a, b;
+        CHECK(pthread_create(&a, NULL, worker_a, &t));
+        CHECK(pthread_create(&b, NULL, worker_b, &t));
+        CHECK(pthread_join(a, NULL));
+        CHECK(pthread_join(b, NULL));
+        if (t.read_a > 1 || t.read_b > 1) return 1;
+        if (t.read_a == 0 && t.read_b == 0) ++both_zero;
+    }
+    printf("sc_trials=%u both_zero=%u\n", trials, both_zero);
+    return both_zero != 0;
 }
 ```
 
@@ -45,24 +68,34 @@ Output:
 
 ```text
 previous=0 current=7
+sc_trials=40 both_zero=0
 ```
 
-The exchange changes the state to seven and returns zero. Atomic exchange is not a substitute for a multi-object transaction.
+The first line observes the exchange with a single thread. The next line reports forty actual joined trials and zero impossible pairs. The table describes permitted operation orders; it is not a trace or a promise every allowed pair will occur during a particular run.
 
-**Watch for:** A collection of atomic fields can still expose a combination of values that violates an application invariant.
+**Permitted sequential orders; not observed scheduler traces**
 
-**Check:** Does exchanging one atomic counter also atomically update other, separately stored fields?
+| Operation order | A reads y | B reads x |
+| --- | --- | --- |
+| A store; A load; B store; B load | 0 | 1 |
+| B store; B load; A store; A load | 1 | 0 |
+| A store; B store; A load; B load | 1 | 1 |
+| Both loads read 0 (would require a cycle) | Impossible | Impossible |
 
-1. Yes
-2. No, it acts on its atomic object
+**Watch for:** A clean finite run is evidence about those executions. Use the total-order argument for the invariant, not a frequency claim. Do not weaken a protocol's ordering without re-establishing its full synchronization contract.
+
+**Check:** Can both sequentially consistent loads in this particular trial read zero?
+
+1. No: it would require a cycle in the common sequential order
+2. Yes: threads can execute concurrently, so the sequential order can contain a cycle
 
 <details><summary>Answer</summary>
 
-No, it acts on its atomic object. The operation’s atomicity scope is the object supplied.
+No: it would require a cycle in the common sequential order. Each store precedes its worker's load; reading zero requires the other store to be later than that load. Satisfying both creates an impossible cycle.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/atomics-2/main.c, change the initial atomic value from 0 to 2 and the exchange value from 7 to 9. Repeat the terminal run. Which of previous= and current= belongs to the state before the exchange?
+**Try:** Edit the example in Browser Linux.  Change atomic_init(&state, 0) to 2 and atomic_exchange(&state, 7) to 9. Run edited source: previous=2 current=9; sc_trials=40 both_zero=0. Change trials to 10 separately. The observed count changes, but the impossible pair remains forbidden by the model.
 
 ### References and help
 
