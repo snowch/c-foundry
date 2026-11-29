@@ -2656,7 +2656,8 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/multi-client/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/wrong-session SET\/COMMIT\/ROLLBACK/);
-      assert.match(await practice.textContent(),/python3 tools\/check_admission\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/make example EXAMPLE=multi-client-3 CC=gcc/);
+      assert.match(await practice.textContent(),/controlled future-deadline runner is host-only/);
       assert.match(await practice.textContent(),/distinct copied reply pairs/);
 
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
