@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1259486,
-  "sha256": "6691e3857eecab4a415a1d439fadd5a2e0ede849f0dd98e0cc74332924107767",
+  "bytes": 1261119,
+  "sha256": "a8ffb2311540a1104ea120ef9fb03055e49f8e08920efbb3b5b63530e62eb74d",
   "files": [
     {
       "path": "LICENSE",
@@ -956,8 +956,8 @@
     },
     {
       "path": "native/chapters/reliability/README.md",
-      "bytes": 32618,
-      "sha256": "cbb66d50d2776c7d460d25c672349f5ade7b5128529d2f8fec8d5a3b8ba99ad3"
+      "bytes": 33248,
+      "sha256": "d6a1c00fb3290079a6b6706f2f2c3de585fa985a4eb0851e40a58912f7a4d7da"
     },
     {
       "path": "native/chapters/richer-queries/README.md",
@@ -1053,6 +1053,16 @@
       "path": "native/cli/tinydb.c",
       "bytes": 13814,
       "sha256": "17d3636f3c4bdba37356b1d43e14bb0a828163d1cdff2965f4c6a18b2c73482d"
+    },
+    {
+      "path": "native/contention-checks/README.md",
+      "bytes": 1029,
+      "sha256": "9f0430d0085f135f3f0fe6805e3433a5780022269fa8c53084d3d16d67b9d7bc"
+    },
+    {
+      "path": "native/contention-checks/trylock_error.c",
+      "bytes": 586,
+      "sha256": "d7fd83bca688c869992017050bef5aa9d7310c9e256e5dcc98fff7c44bcbd78c"
     },
     {
       "path": "native/coordination-checks/README.md",
@@ -3106,13 +3116,13 @@
     },
     {
       "path": "native/examples/reliability-1/README.md",
-      "bytes": 6606,
-      "sha256": "0b51f53b8b385f9bec2773bf4155ec660f9d1de7e07c6cc1356cb3cee9746464"
+      "bytes": 6981,
+      "sha256": "c84a98c1c225043510bb2124ad22a2640168aeff2cfe28bd1ddf957db8f81f5a"
     },
     {
       "path": "native/examples/reliability-1/main.c",
-      "bytes": 2554,
-      "sha256": "be2c49ffb705d71bcc715056779cf6192d7c0aa100b4afcfc29d33f8d1e8971c"
+      "bytes": 2609,
+      "sha256": "5df61b585e6457d80de2b2b42420d4b8cabbd5f349ef6f30bcb13af7f39784c4"
     },
     {
       "path": "native/examples/reliability-2/README.md",
@@ -4458,6 +4468,11 @@
       "path": "tools/check_cli.py",
       "bytes": 1934,
       "sha256": "d775b4001a20da21984421231211cafa681f267d72eb5b16694b6fe7d80aa638"
+    },
+    {
+      "path": "tools/check_contention.py",
+      "bytes": 2134,
+      "sha256": "6d8eacbe7f2f29c335b360b2b13de2f65938da7380728fc10912b75dfecbce1f"
     },
     {
       "path": "tools/check_coordination.py",

@@ -7,8 +7,8 @@
 #include <stdlib.h>
 
 enum { WORKERS=4, PER_WORKER=1000 };
-#define CHECK(call) do { int error=(call); if(error) { \
-    fprintf(stderr,"thread error %d\n",error); exit(EXIT_FAILURE); } } while(0)
+#define CHECK(call) do { int checked_status_=(call); if(checked_status_) { \
+    fprintf(stderr,"thread error %d\n",checked_status_); exit(EXIT_FAILURE); } } while(0)
 static pthread_mutex_t service_lock=PTHREAD_MUTEX_INITIALIZER;
 static atomic_uint busy_attempts;
 static unsigned processed;
@@ -17,11 +17,11 @@ static sem_t observed_busy;
 static void *requests(void *unused) {
     (void)unused;
     for(unsigned i=0;i<PER_WORKER;++i) {
-        int error=pthread_mutex_trylock(&service_lock);
-        if(error==EBUSY) {
+        int try_status=pthread_mutex_trylock(&service_lock);
+        if(try_status==EBUSY) {
             atomic_fetch_add(&busy_attempts,1);
             CHECK(pthread_mutex_lock(&service_lock));
-        } else CHECK(error);
+        } else CHECK(try_status);
         ++processed;
         CHECK(pthread_mutex_unlock(&service_lock));
     }
@@ -30,8 +30,8 @@ static void *requests(void *unused) {
 static void *forced_request(void *unused) {
     (void)unused;
     /* The coordinator owns the lock until the attempt has been observed. */
-    int error=pthread_mutex_trylock(&service_lock);
-    if(error!=EBUSY) exit(EXIT_FAILURE);
+    int try_status=pthread_mutex_trylock(&service_lock);
+    if(try_status!=EBUSY) exit(EXIT_FAILURE);
     atomic_fetch_add(&busy_attempts,1);
     if(sem_post(&observed_busy)!=0) exit(EXIT_FAILURE);
     CHECK(pthread_mutex_lock(&service_lock));
