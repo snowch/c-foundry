@@ -17,7 +17,8 @@ C Foundry teaches the local mechanisms; companion courses are optional.
 | functions/2 | Calling convention, stack where needed, return and inlining | Actual separate caller/callee compiled -O0 and -O2, linked direct call, modeled System V AMD64 argument/result and aligned RSP/return slots, outputs 8/16/−2; embedded functions/2 and standalone call. | Pass row and query pointers. | Implemented; #66 approved and full CI passed, merged |
 | pointers/1 | Address vs value, load, computation, store, return | `#/architecture/pointer` and embedded lesson: valid live int, recorded four instructions, independent -2 transfer, actual C driver. | Row-field update. | Implemented; state and native result checks |
 | pointers/3 | Address calculation and element stride | `#/architecture/stride` and embedded lesson: actual four-byte indexed load, 0/2/3 indexes, computed offsets/effective address, unchanged initialized array, independent byte-offset/value transfer and native target width probe. | Contiguous row and index layout. | Implemented; #61 independent approval and hosted CI passed, merged |
-| structured-data/3 | Struct member offsets, alignment, interior/tail padding, array-of-struct stride and actual named field loads | Actual sizeof, _Alignof, offsetof, full GCC x86-64 -O2 listing with leaq, movl/movzbl; six valid field paths and novel four-row address/field transfer. | In-memory row layout, explicit portable field encoding; no cache claim. | Implemented; current independent review pending |
+| structured-data/3 | Struct member offsets, alignment, interior/tail padding, array-of-struct stride and actual named field loads | Actual sizeof, _Alignof, offsetof, full GCC x86-64 -O2 listing with leaq, movl/movzbl; six valid field paths and novel four-row address/field transfer. | In-memory row layout, explicit portable field encoding; no cache claim. | Implemented; #69 independently approved, exact CI passed and merged |
+| execution/1 (prerequisites arrays-strings/1, pointers/3, structured-data/3) | Spatial locality, source access order, cache lines, capacity and direct mapping | Actual equivalent C 3-by-4 traversals, observed int/row/array size and GCC -O0 scaled member access, -O2 optimized packed loads, original/edited/boundary outputs. Separate explicit two-slot/16-byte-line teaching model and independent novel 2-by-3 access/line transfer. | Row scans and contiguous columns; not a physical timing or cache-miss claim. | Implemented; current independent review and hosted CI pending |
 
 Recorded evidence: `dist/machine-evidence.js` contains actual source SHA-256,
 full compiler listing, GCC version, target, command and independently executed
@@ -31,9 +32,9 @@ Verified optional destination: [Systems From Scratch — Reading a Listing](http
 compares C compiler listings on RISC-V and AArch64). No companion is required.
 No standalone assembly or non-C course dependency.
 
-Pilot #50 passed exact-head independent review and hosted CI and is merged. Stride #61 also merged after independent approval and hosted CI. Width #62 also merged after actual host/guest verification and exact hosted CI. Separate compilation #65 merged after exact hosted CI; call #66 and loop #68 also merged after independent review and exact CI; the new layout slice requires independent review and current-head CI. Browser
+Pilot #50 passed exact-head independent review and hosted CI and is merged. Stride #61 also merged after independent approval and hosted CI. Width #62 also merged after actual host/guest verification and exact hosted CI. Separate compilation #65 merged after exact hosted CI; call #66 and loop #68 also merged after independent review and exact CI; layout #69 also merged after independent review and exact CI; the bounded locality slice requires independent review and current-head CI. Browser
 Linux is emulated, and the web runner targets Wasm. Native machine performance
-is not measured by this pilot. Follow-up coverage: locality and caches,
+is not measured by this pilot. Follow-up coverage: deeper cache hierarchies and controlled native locality measurements,
 virtual memory and TLB, pipeline and dependencies, OS process/syscall/I/O,
 atomics/coherence/NUMA, SIMD and measured native performance linked to C and
 TinyDB lessons. Do not count this pilot as completion of those topics.

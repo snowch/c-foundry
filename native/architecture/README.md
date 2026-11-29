@@ -102,3 +102,32 @@ course root. It checks actual sizeof, _Alignof, offsetof, array size and named
 member results at -O0 and -O2. The recorded x86-64 -O2 listing uses scaled
 addressing and four-byte int/one-byte unsigned-char loads. No padding bytes
 are inspected or treated as fields. The actual guest target can differ.
+
+## Traversal order and spatial locality
+
+Run `python3 tools/check_machine_locality.py --compiler gcc` (or clang) from
+the course root. The complete 3-by-4 initialized int array is traversed by
+rows and by columns, with the same bounded C sum. Actual -O0 and -O2
+listings and objects are saved under .build/machine-locality. FIRST is 1,
+20, 0 or 1000 in the four checks; the expected sums are 78, 97, 77 and
+1077. The recorded target has four-byte int and sixteen-byte rows. The
+-O0 listing shows row scaling and a scaled int load; the -O2 listing may
+use packed loads. Other targets or optimizations can differ.
+
+For a separate edit, run the checker once, then open
+`native/architecture/locality-driver.c` and change the default
+`#define FIRST 1` to `#define FIRST 20`. From the course root compile and
+run:
+
+```sh
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 native/architecture/locality.c native/architecture/locality-driver.c -o .build/machine-locality/learner
+.build/machine-locality/learner
+```
+
+Predict both sums before running. Use the actual output, not the model,
+to check the edit. The teaching model assumes a 16-byte line, aligned
+illustrative base, two direct-mapped initially empty slots, source-level
+element accesses only and no other memory traffic. Its counts are not
+hardware cache measurements; neither the compiler nor ISO C promises that
+the physical processor follows those source-level accesses. Guest
+execution is emulated. No timing or speedup is measured.
