@@ -14,7 +14,7 @@ Evaluate bounded C components with actual protected increments and schedule-depe
 
 A contention workload should preserve correctness while collecting schedule-dependent metrics. Do not require one exact interleaving to pass.
 
-The coordinator owns service_lock while a worker performs one actual try-lock, sees EBUSY, increments the atomic count and signals a semaphore. The worker then takes the lock after the coordinator releases it and finishes one increment; the coordinator waits for the signal, not for the worker to acquire the held lock. The controlled case must observe one busy attempt. After joining and resetting counters, WORKERS workers each perform PER_WORKER protected increments; a failed initial try-lock increments busy_attempts before normal acquisition. All joins precede the check of processed and busy <= processed. The actual schedule-dependent count is printed on stderr, separately from deterministic stdout checked by the runner. A busy initial attempt does not establish blocked duration, fairness, throughput or physical CPU performance. Instrumentation itself changes the work.
+The coordinator owns service_lock while a worker performs one actual try-lock, sees EBUSY, increments the atomic count and signals a semaphore. The worker then takes the lock after the coordinator releases it and finishes one increment; the coordinator waits for the signal, not for the worker to acquire the held lock. The controlled case must observe one busy attempt. After joining and resetting counters, WORKERS workers each perform PER_WORKER protected increments; EBUSY increments busy_attempts before normal acquisition, zero means the lock was acquired, and any other reported status makes CHECK terminate the example. A distinct CHECK-local variable keeps the caller status intact. The native-host test tools/check_contention.py checks the single-worker all-success path and a test-only injected non-EBUSY return without calling POSIX with invalid arguments. All joins precede the check of processed and busy <= processed. The actual schedule-dependent count is printed on stderr, separately from deterministic stdout checked by the runner. A busy initial attempt does not establish blocked duration, fairness, throughput or physical CPU performance. Instrumentation itself changes the work.
 
 ### main.c
 
@@ -28,8 +28,8 @@ The coordinator owns service_lock while a worker performs one actual try-lock, s
 #include <stdlib.h>
 
 enum { WORKERS=4, PER_WORKER=1000 };
-#define CHECK(call) do { int error=(call); if(error) { \
-    fprintf(stderr,"thread error %d\n",error); exit(EXIT_FAILURE); } } while(0)
+#define CHECK(call) do { int checked_status_=(call); if(checked_status_) { \
+    fprintf(stderr,"thread error %d\n",checked_status_); exit(EXIT_FAILURE); } } while(0)
 static pthread_mutex_t service_lock=PTHREAD_MUTEX_INITIALIZER;
 static atomic_uint busy_attempts;
 static unsigned processed;
@@ -38,11 +38,11 @@ static sem_t observed_busy;
 static void *requests(void *unused) {
     (void)unused;
     for(unsigned i=0;i<PER_WORKER;++i) {
-        int error=pthread_mutex_trylock(&service_lock);
-        if(error==EBUSY) {
+        int try_status=pthread_mutex_trylock(&service_lock);
+        if(try_status==EBUSY) {
             atomic_fetch_add(&busy_attempts,1);
             CHECK(pthread_mutex_lock(&service_lock));
-        } else CHECK(error);
+        } else CHECK(try_status);
         ++processed;
         CHECK(pthread_mutex_unlock(&service_lock));
     }
@@ -51,8 +51,8 @@ static void *requests(void *unused) {
 static void *forced_request(void *unused) {
     (void)unused;
     /* The coordinator owns the lock until the attempt has been observed. */
-    int error=pthread_mutex_trylock(&service_lock);
-    if(error!=EBUSY) exit(EXIT_FAILURE);
+    int try_status=pthread_mutex_trylock(&service_lock);
+    if(try_status!=EBUSY) exit(EXIT_FAILURE);
     atomic_fetch_add(&busy_attempts,1);
     if(sem_post(&observed_busy)!=0) exit(EXIT_FAILURE);
     CHECK(pthread_mutex_lock(&service_lock));
@@ -758,7 +758,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Produce a reproducible bounded release-evidence record before assembling an integrated TinyDB.
 
-1. Run make example EXAMPLE=reliability-1 RUN_ONLY=1 with GCC and Clang; record both deterministic lines and observed busy attempts, compiler and target. Change WORKERS=2 in a separate draft.
+1. Run make example EXAMPLE=reliability-1 RUN_ONLY=1 with GCC and Clang; record both deterministic lines and observed busy attempts, compiler and target. Change WORKERS=2 in a separate draft. On a native Linux host with the supported linker, run python3 tools/check_contention.py --compiler gcc and repeat with clang to verify ordinary zero-success and controlled non-EBUSY failure; the ordinary guest example above does not require this wrapper.
 2. Run reliability-2 and compare every initialized row, nine controlled allocation failures, retained sum, and modeled read/write results. Change last=3 and explain logical vs hardware metrics.
 3. Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Chapter 42 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.
 4. Choose Open Browser Linux and run make check-examples PART=9 with GCC and CC=clang. For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes. Report actual measurements only when executed on the specified native hardware.

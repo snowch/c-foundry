@@ -2704,6 +2704,7 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/reliability/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/observed busy attempts/);
+      assert.match(await practice.textContent(),/python3 tools\/check_contention\.py --compiler gcc/);
       assert.match(await practice.textContent(),/controlled failure returns/);
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();

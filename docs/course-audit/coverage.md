@@ -12,8 +12,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2210 |
 | 7. Writing portable C | 4 | 27 | 36 | 2570 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1431 |
-| 9. Advanced TinyDB | 6 | 18 | 30 | 2221 |
-| **Total** | **44** | **227** | **325** | **19476** |
+| 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
+| **Total** | **44** | **227** | **325** | **19545** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -62,7 +62,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [41. Snapshots and versioned records](chapter-41.json) | 5 | 335 |
 | [42. Recovery and maintenance](chapter-42.json) | 5 | 657 |
 | [43. Richer queries](chapter-43.json) | 5 | 254 |
-| [44. Performance and reliability](chapter-44.json) | 5 | 257 |
+| [44. Performance and reliability](chapter-44.json) | 5 | 326 |
 
 ## Other audited surfaces
 
