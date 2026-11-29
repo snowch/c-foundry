@@ -42,7 +42,7 @@ const lines=[
  '## Other audited surfaces',
  '',
  '- [Architecture pilot](architecture-pilot.json): '+machine.items.length+' current items across '+countRoutes(machine.items)+' route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).',
- '- [Manual and reference navigation](shared-manual-navigation.json): '+manualCurrent.length+' current items across '+countRoutes(manualCurrent)+' route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten.',
+ '- [Manual and reference navigation](shared-manual-navigation.json): '+manualCurrent.length+' current items across '+countRoutes(manualCurrent)+' route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.',
  '',
  'These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.',
  '',

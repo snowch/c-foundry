@@ -16,19 +16,25 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    await page.locator('#manual-index li:not([hidden]) a').tap();assert.match(await page.locator('.manual-reader h1').textContent(),/printf\(3\)/);
    if(width===390){fs.mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/manual-header-'+theme+'.png'});}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   await page.goBack();await page.goBack();assert.equal(await page.locator('#editor').inputValue(),draft);
+   await page.goBack();assert.equal(await page.locator('#manual-section-filter').inputValue(),'3');assert.equal(await page.locator('#manual-search').inputValue(),'printf(3)');assert.equal(await page.locator('#manual-count').textContent(),'1 entry');
+   await page.goBack();assert.equal(await page.locator('#editor').inputValue(),draft);
   }
   await manual.tap();await page.locator('#manual-section-filter').selectOption('2');assert.equal(await page.locator('#manual-count').textContent(),'12 entries');
   await page.locator('#manual-search').fill('man 2 open');assert.equal(await page.locator('#manual-index li:not([hidden]) a').textContent(),'open(2)');
   await page.locator('#manual-search').fill('not-included');assert.match(await page.locator('#manual-count').textContent(),/No included entries match/);
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
-  await context.setOffline(true);await page.reload();assert.equal(await page.locator('#manual-count').textContent(),'81 entries');
+  await context.setOffline(true);await page.reload();assert.equal(await page.locator('#manual-section-filter').inputValue(),'2');assert.equal(await page.locator('#manual-search').inputValue(),'not-included');assert.match(await page.locator('#manual-count').textContent(),/No included entries match/);
+  await page.locator('#manual-section-filter').selectOption('3');
   await page.locator('#manual-search').fill('fgets(3)');await page.locator('#manual-index li:not([hidden]) a').click();assert.match(await page.locator('.manual-reader').innerText(),/RETURN VALUE/);
   await page.goto(url+'#/chapter/first-program/1');assert.equal(await page.locator('#editor').inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
   await page.locator('[data-lesson-complete]').check();
-  await manual.tap();await page.locator('#manual-search').fill('printf(3)');await page.locator('#manual-index li:not([hidden]) a').click();
-  await page.goto(url+'#/chapter/first-program/1');assert.equal(await page.locator('#editor').inputValue(),draft);
-  assert.equal(await page.locator('[data-lesson-complete]').isChecked(),true);
+  await manual.tap();await page.locator('#manual-section-filter').selectOption('2');await page.locator('#manual-search').fill('man 2 open');await page.locator('#manual-index li:not([hidden]) a').click();
+  await page.goBack();assert.equal(await page.locator('#manual-section-filter').inputValue(),'2');assert.equal(await page.locator('#manual-search').inputValue(),'man 2 open');
+  assert.equal(await page.locator('#manual-count').textContent(),'1 entry');assert.equal(await page.locator('#manual-index li:not([hidden]) a').textContent(),'open(2)');
+  await page.goBack();assert.equal(await page.locator('#editor').inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),true);
+  await page.reload();assert.equal(await page.locator('#editor').inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),true);
+  // A new header entry starts at section 3, not the previous history entry.
+  await manual.tap();assert.equal(await page.locator('#manual-section-filter').inputValue(),'3');assert.equal(await page.locator('#manual-search').inputValue(),'');
   assert.deepEqual(errors,[]);await context.close();console.log('PASS header manual lookup via keyboard/touch, mobile/desktop both themes, offline service-worker lookup and preserved editor draft/completion');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -40,6 +40,20 @@
       if(!li.hidden)n++;
     });
     document.getElementById('manual-count').textContent=n===0?'No included entries match. Try another name or choose All included sections.':n===1?'1 entry':n+' entries';
+    // Keep a filter with this history entry, not every visit from the header.
+    if(location.hash==='#/manual'||location.hash==='#/manual/3'){
+      try{history.replaceState({...history.state,manualFilter:{route:location.hash,section:section.value,query:search.value}},'');}catch(_){}
+    }
+  }
+  function restoreIndex(){
+    const search=document.getElementById('manual-search'),section=document.getElementById('manual-section-filter');
+    if(!search||!section)return;
+    const saved=history.state?.manualFilter;
+    if(saved?.route===location.hash){
+      if(['all','2','3','7'].includes(saved.section))section.value=saved.section;
+      if(typeof saved.query==='string')search.value=saved.query;
+    }
+    filterIndex();
   }
   document.addEventListener('input',event=>{if(event.target.id==='manual-search')filterIndex();});
   document.addEventListener('change',event=>{if(event.target.id==='manual-section-filter')filterIndex();});
@@ -118,5 +132,5 @@
     evidence.textContent = result + ' ' + explanation;
   });
 
-  window.cManuals={entry,href,render,reference,practice,transfer,refreshIndex:filterIndex};
+  window.cManuals={entry,href,render,reference,practice,transfer,refreshIndex:filterIndex,restoreIndex};
 })();

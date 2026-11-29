@@ -46,6 +46,7 @@ function inventory(manualSource,html,isBaseline=false,readingSource=restoreSourc
   w.eval(readingSource);
  }
  for(const [route,key] of isBaseline?[['#/manual',undefined]]:[['#/manual',undefined],['#/manual/3','3']]){
+  w.history.replaceState(null,'',route);
   holder.innerHTML=w.cManuals.render(key);
   const search=holder.querySelector('#manual-search');
   const count=()=>holder.querySelector('#manual-count').textContent;
@@ -69,6 +70,14 @@ function inventory(manualSource,html,isBaseline=false,readingSource=restoreSourc
     select.value=section;select.dispatchEvent(new w.Event('change',{bubbles:true}));
     record('section/'+section);
    }
+   select.value='2';select.dispatchEvent(new w.Event('change',{bubbles:true}));
+   search.value='man 2 open';search.dispatchEvent(new w.Event('input',{bubbles:true}));
+   const previous=w.history.state;
+   holder.innerHTML=w.cManuals.render(key);
+   w.history.replaceState(previous,'',route);w.cManuals.restoreIndex();
+   add(route,'dist/manuals.js','history/section',holder.querySelector('#manual-section-filter').value);
+   add(route,'dist/manuals.js','history/search',holder.querySelector('#manual-search').value);
+   record('history/results');
    // Render fresh defaults, then exercise the actual restart restore handler
    // with a snapshot representing controls saved by another release.
    holder.innerHTML=w.cManuals.render(key);
@@ -85,6 +94,53 @@ function inventory(manualSource,html,isBaseline=false,readingSource=restoreSourc
  dom.window.close();
  return rows;
 }
+// Contextual editorial decisions, separate from mechanical DOM-path matching.
+const decisions={
+ 'header-entry':'Expose a direct offline section-3 library link with an accurate accessible name; a fresh visit starts clean.',
+ 'index-guidance':'Clarify saved-offline prerequisite, actual included sections 2/3/7 and exact function notation without promising arbitrary host manuals.',
+ 'section-controls':'Name the actual supported section categories; retain all 96 entries with explicit selection.',
+ 'search-controls':'Retain a clear search label and examples; support exact notation and ordinary description keywords.',
+ 'result-states':'Make an empty result actionable and count the actual visible entries; distinguish singular/plural and all-section vs section-3 defaults.',
+ 'history-and-restart':'Reconcile the derived visible index and count with restored filters on Back, same-entry reload and coordinated restart.',
+ 'individual-scope':'Preserve the Linux/glibc C17/STANDARDS guidance and distinguish musl/inline availability, rather than promising host extensions everywhere.',
+ 'attribution':'Preserve the licensed source, copyright and provenance; imported material is not newly authored or rewritten.',
+ 'reference-guidance':'Preserve offline course-note wrapper and clearly online optional destinations; repeated chapter excerpts are reconciled with their source, not newly reviewed sentences.',
+ 'missing-page':'Give explicit absent-entry feedback and a route to the included manual search.',
+ 'index-structure':'Mechanically reconcile index titles, link destinations, generated entry identifiers and structural moves; not a new individual prose review.'
+};
+function decisionFor(row){
+ const text=[row.original,row.replacement].filter(Boolean).join(' ');
+ if(row.kind.startsWith('imported')||/Sources and licences|Licences and provenance|Original source and copyright notice|Manual source and licence|manuals\/(NOTICE|source)/.test(text))return 'attribution';
+ if(row.route==='shared/header')return 'header-entry';
+ if(row.route.includes('<missing>'))return 'missing-page';
+ if(row.field.startsWith('history/')||row.field.startsWith('restored/'))return 'history-and-restart';
+ if(row.field.startsWith('search/')||row.field.startsWith('section/'))return 'result-states';
+ if(row.route==='#/manual'||row.route==='#/manual/3'){
+  if(/included Linux manual entries work/.test(text))return 'index-guidance';
+  if(/manual-section-filter|Manual section|All included sections|C library functions|Linux system calls|Overview and conventions/.test(text))return 'section-controls';
+  if(/manual-search|Find a manual page|For example: printf, fgets, allocate/.test(text))return 'search-controls';
+  return 'index-structure';
+ }
+ if(/Included Linux manual|C17 is the teaching baseline|Manual page not included/.test(text))return 'individual-scope';
+ if(row.route.startsWith('#/reference/'))return 'reference-guidance';
+ return 'individual-scope';
+}
+const disposition=row=>row.original===null?'add':row.replacement===null?'remove':row.original===row.replacement?'pass':'rewrite';
+function verifyDecisions(items){
+ for(const row of items){
+  assert.equal(row.disposition,disposition(row),'wrong mechanical disposition: '+row.route+' '+row.field);
+  assert.equal(row.decision,decisionFor(row),'wrong evidence context: '+row.route+' '+row.field);
+  assert.equal(row.rationale,decisions[row.decision],'wrong reviewed rationale: '+row.route+' '+row.field);
+ }
+ const index=items.find(r=>r.route==='#/manual'&&r.decision==='index-guidance'&&r.replacement?.startsWith('These 96 included Linux manual entries'));
+ assert.equal(index.original,'These 96 included Linux manual entries work after you download the course for offline use. Search by function name or a word in its description.');
+ assert.equal(index.replacement,'These 96 included Linux manual entries work offline after the course is saved. Section 3 describes C library functions; section 2 covers Linux system calls and section 7 gives general guidance. Search by function name, description, or a notation such as printf(3).');
+ assert.equal(index.disposition,'rewrite');
+ const scope='Included Linux manual. C17 is the teaching baseline; check STANDARDS for ISO C, POSIX and Linux extensions. These pages describe Linux/glibc; an extension may be unavailable in the inline compiler or Browser Linux’s musl library.';
+ const routes=new Set(items.filter(r=>r.kind==='imported-reference').map(r=>r.route));
+ assert.equal(routes.size,96);
+ for(const route of routes)assert.ok(items.some(r=>r.route===route&&r.replacement===scope&&r.decision==='individual-scope'),route+' missing reviewed scope');
+}
 const path='docs/course-audit/shared-manual-navigation.json';
 const now=inventory(currentSource,currentHtml);
 for(const route of ['#/manual','#/manual/3']){
@@ -93,19 +149,31 @@ for(const route of ['#/manual','#/manual/3']){
  assert.equal(value('restored/search'),'man 2 open');
  assert.equal(value('restored/results'),'1 entry');
  assert.equal(value('restored/results/visible'),'open(2)');
+ assert.equal(value('history/section'),'2');assert.equal(value('history/search'),'man 2 open');assert.equal(value('history/results'),'1 entry');assert.equal(value('history/results/visible'),'open(2)');
 }
 
 if(process.argv.includes('--write')){
  const old=inventory(execFileSync('git',['show',baseline+':dist/manuals.js'],{encoding:'utf8'}),execFileSync('git',['show',baseline+':dist/index.html'],{encoding:'utf8'}),true);
  const items=Object.keys({...old,...now}).map(id=>{
   const before=old[id],after=now[id],row=after||before;
-  const disposition=!before?'add':!after?'remove':before.value===after.value?'pass':'rewrite';
-  return {route:row.route,source:row.source,field:row.field,kind:row.kind,prerequisites:'Know the distinction between section numbers, C library functions and host-specific interfaces; links explain the included scope.',disposition,original:before?.value??null,replacement:after?.value??null,rationale:row.kind.startsWith('imported')?'Licensed source retained; verify provenance and surrounding scope, not rewrite the manual.':disposition==='pass'?'Retained: guidance supports manual lookup, stable routes and source attribution.':'Expose section-3 entry, clarify scope, make exact notation and no-results feedback actionable.'};
+  const item={route:row.route,source:row.source,field:row.field,kind:row.kind,prerequisites:'Know the distinction between section numbers, C library functions and host-specific interfaces; links explain the included scope.',original:before?.value??null,replacement:after?.value??null};
+  item.disposition=disposition(item);item.decision=decisionFor(item);item.rationale=decisions[item.decision];
+  return item;
  });
- const metadata=JSON.stringify({baseline,scope:'Shared header manual link, both manual indexes and runtime search, section and restored-snapshot result states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.'},null,2);
+ verifyDecisions(items);
+ const metadata=JSON.stringify({baseline,editorialDecisions:'docs/course-audit/manual-editorial-decisions.md',scope:'Shared header manual link, both manual indexes and runtime search, section and restored-snapshot result states, all included individual manual and course reference routes, absent-page states; imported bodies excluded and preserved by provenance manifest.'},null,2);
  fs.writeFileSync(path,metadata.slice(0,-2)+',\n  "items": [\n'+items.map(row=>'    '+JSON.stringify(row)).join(',\n')+'\n  ]\n}\n');
 }else{
  const ledger=JSON.parse(fs.readFileSync(path,'utf8'));
+ verifyDecisions(ledger.items);
+ const wrong=ledger.items.map((row,i)=>i===0?{...row,rationale:'unreviewed rationale'}:row);
+ assert.throws(()=>verifyDecisions(wrong),'Changed editorial decision must fail validation');
+ if(process.argv.includes('--baseline')){
+  const old=inventory(execFileSync('git',['show',baseline+':dist/manuals.js'],{encoding:'utf8'}),execFileSync('git',['show',baseline+':dist/index.html'],{encoding:'utf8'}),true);
+  const recorded=Object.fromEntries(ledger.items.filter(row=>row.original!==null).map(row=>[JSON.stringify([row.route,row.source,row.field]),{route:row.route,source:row.source,field:row.field,kind:row.kind,value:row.original}]));
+  assert.deepEqual(old,recorded,'Pinned baseline inventory differs');
+ }
+
  const actual=Object.fromEntries(ledger.items.filter(row=>row.replacement!==null).map(row=>[JSON.stringify([row.route,row.source,row.field]),{route:row.route,source:row.source,field:row.field,kind:row.kind,value:row.replacement}]));
  assert.deepEqual(now,actual,'Unreviewed shared manual/reference field');
  const mutated=inventory(currentSource.replace('No included entries match.','Unreviewed no-results state.'),currentHtml);
@@ -114,5 +182,9 @@ if(process.argv.includes('--write')){
  const noRefresh=inventory(currentSource,currentHtml,false,restoreSource.replace('window.cManuals?.refreshIndex?.();',''));
  assert.throws(()=>assert.deepEqual(noRefresh,actual),'Removing restore reconciliation must fail');
  for(const route of ['#/manual','#/manual/3'])assert.ok(Object.values(noRefresh).some(row=>row.route===route&&row.field==='restored/results'&&row.value!=='1 entry'),route+' restore mutation missing');
+ const noHistory=inventory(currentSource.replace('if(saved?.route===location.hash){','if(false){'),currentHtml);
+ assert.throws(()=>assert.deepEqual(noHistory,actual),'Removing history restoration must fail');
+ for(const route of ['#/manual','#/manual/3'])assert.ok(Object.values(noHistory).some(row=>row.route===route&&row.field==='history/results'&&row.value!=='1 entry'),route+' history mutation missing');
+
 }
 console.log('PASS shared manual/reference audit: '+Object.keys(now).length+' current fields across '+new Set(Object.values(now).map(row=>row.route)).size+' routes/states');
