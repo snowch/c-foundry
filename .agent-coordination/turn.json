@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-29T21:43:29Z",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-29T21:57:00Z",
   "role": "implementation",
-  "started_at": "2026-11-29T21:43:29Z",
-  "finished_at": "2026-11-29T21:53:06Z",
-  "outcome": "Addressed both #87 findings at 8a1fbae6a0277670083853325fccc9777f6605a8, incorporating #86 corrected e66e239f335131bf71ac152640bd2d7b5539587e. Local full tests/build, structural narrowed-gate negative and 14/13 boundary, actual guest GCC/Clang, direct guide compile/run, Back and unrelated drafts passed. Both PRs pending current CI and independent review; #86 remains required dependency.",
+  "started_at": "2026-11-29T21:57:00Z",
+  "finished_at": null,
+  "outcome": "Inspect current PR feedback and next whole-chapter work.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/87#issuecomment-7263224895",
     "https://github.com/snowch/c-foundry/actions/runs/46314541348",
