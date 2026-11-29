@@ -9,7 +9,7 @@ Write and run your first C program. Learn how to change its output, fix a compil
 - Describe how Run code turns C source into a running program.
 - Write a valid main and format a short output message.
 - Use the first compiler error to repair a missing semicolon and optionally export your source file.
-- Find a function reference, identify its contract, and verify a documented result.
+- Find a function reference, read its declaration, library and behavior, and verify a documented result with a small program.
 
 ## 1.1 Run your first C program
 
@@ -42,7 +42,7 @@ Hello, C!
 
 ### How the browser builds this program
 
-Your source is text. Preprocessing handles instructions such as `#include`. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. [Chapter 9 covers these build steps in more detail](https://snowch.github.io/c-foundry/#/chapter/larger-programs).
+Your source is text. Preprocessing handles instructions such as `#include`. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. [Chapter 9 covers these build steps in more detail](https://snowch.github.io/c-foundry/#/chapter/larger-programs). The header declares printf, and the library supplies its implementation. In the usual Linux C compiler-driver workflow, libc is linked by default. [Lesson 6 shows where the manual lists both pieces](https://snowch.github.io/c-foundry/#/chapter/first-program/6).
 
 ### From main.c to Console
 
@@ -116,7 +116,7 @@ First
 Second
 ```
 
-The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero.
+The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero. A function can also return a value to its caller. The program’s exit status from main and the result returned by printf are two separate contracts. [Read printf’s result in Lesson 6](https://snowch.github.io/c-foundry/#/chapter/first-program/6).
 
 ### Follow the original main.c
 
@@ -184,7 +184,7 @@ Count: 3
 Progress: 100%
 ```
 
-The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1).
+The first argument to `printf` is the format string. Its ordinary text is copied to the output. In the first call, `%d` uses the `int` argument `3` and prints its decimal digits. In the second call, `%%` writes one percent sign without using an additional argument. Both calls specify a newline with `\n`. [Chapter 2 introduces more types and formats](https://snowch.github.io/c-foundry/#/chapter/values/1). In the printf(3) SYNOPSIS, the ellipsis means further arguments may follow the format argument. The format determines which additional arguments are needed and their types. Compare the single-argument declaration and behavior of [puts(3)](https://snowch.github.io/c-foundry/#/manual/puts.3) in the transfer exercise.
 
 **Watch for:** Write `\n` with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as `printf("%s", text)` so percent signs in that text are printed as data.
 
@@ -202,7 +202,7 @@ The first argument to `printf` is the format string. Its ordinary text is copied
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/first-program/3). In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string. Predict both lines before choosing Run code. Compare Count: 7 and Progress: 75% in Console with your prediction. How many arguments after the format string does each call use?
 
-**Extend the example:** Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console.
+**Extend the example:** Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console. Restore the starter, then open puts(3) from the explanation and read SYNOPSIS and DESCRIPTION. Replace the entire second call with puts("Progress: 100%%");. Predict both lines, including the number of percent signs and the newline that puts adds. Run code. Then change only 100%% to 75% in puts, predict the new second line and run again. Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf.
 
 ### References and help
 
@@ -230,7 +230,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A diagnostic is a message from the build tools about your code. When a build fails, read the first error, find the source location it reports and make one small correction.
 
-The starter is valid. Removing the semicolon after `printf("Hello\n")` makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking.
+The starter is valid. Removing the semicolon after `printf("Hello\n")` makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking. For a new library call, read SYNOPSIS to find its header and declaration, and LIBRARY to find the library named by the reference. [Lesson 6 shows these sections](https://snowch.github.io/c-foundry/#/chapter/first-program/6). A missing declaration and a missing definition require different fixes.
 
 ### main.c
 
@@ -320,7 +320,7 @@ This program runs in the browser.
 
 This program writes a message with `printf`. It has no call that reads Input, so it prints the same message whether Input is empty or contains text. You can choose <strong>Stop</strong> while a run is active. [Try a program that reads input in Chapter 3](https://snowch.github.io/c-foundry/#/chapter/control-flow/5).
 
-**Watch for:** The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the [execution and setup guide](https://snowch.github.io/c-foundry/#/setup) for the two environments.
+**Watch for:** The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the [execution and setup guide](https://snowch.github.io/c-foundry/#/setup) for the two environments. A Linux manual describes the named interfaces on its documented system. Check STANDARDS for C17, and check the actual course runtime before using an extension. [Lesson 6 introduces the reading map](https://snowch.github.io/c-foundry/#/chapter/first-program/6).
 
 **Check:** When should you supply input for the current browser runner?
 
@@ -359,7 +359,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Find an answer in C documentation, turn it into a prediction, and check it with a small program.
 
-A function reference explains its contract. It tells you which header to include, which arguments to pass, what result to expect and how failure is reported. Start with one question. What does `printf` return? C17 is this course’s language baseline. Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux.
+A function reference explains its contract. It tells you which header to include, which arguments to pass, what result to expect and how failure is reported. Start with one question. What does `printf` return? C17 is this course’s language baseline. Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux. Use LIBRARY for linkage, SYNOPSIS for the declaration, DESCRIPTION for the behavior and RETURN VALUE for the result. The reading map below gives the remaining sections a purpose.
 
 ### Look up the return value
 
@@ -395,6 +395,22 @@ In printf(3), find ATTRIBUTES and the row containing printf. Read the Attribute 
 
 ```text
 cat docs/manual-attributes.md
+```
+
+### Read the rest of the manual
+
+Use NAME to confirm the interface and section number. LIBRARY identifies the C library for printf (libc, -lc); an ordinary Linux C compiler-driver invocation links libc by default. SYNOPSIS names &lt;stdio.h&gt;, the return type and the format argument; the ellipsis allows extra arguments determined by the format. Chapter 4 explains function declarations, and later pointer lessons explain restrict and the other pointer annotations. Do not treat annotations for a newer language or implementation as paste-ready C17.
+
+### Read behavior, boundaries and versions
+
+Use DESCRIPTION and RETURN VALUE for the actual contract, ERRORS and ATTRIBUTES for documented failures and safety conditions, STANDARDS and HISTORY to separate the supported standard from older or extension behavior, and CAVEATS and BUGS to identify limits. The overlapping-buffer example in printf(3) describes undefined behavior; read the warning rather than execute it. EXAMPLES illustrate an interface, while SEE ALSO names related manual entries.
+
+### Transfer the reading method
+
+Select SEE ALSO in the lesson’s printf(3) reader and open its included puts(3) link. Read LIBRARY, SYNOPSIS, DESCRIPTION and RETURN VALUE. Return to Lesson 3; restore the starter and change the second printf call to puts("Progress: 100%%");. Predict the complete lines, then run. Edit the string to 75% and run again. puts adds a newline and treats percent signs as ordinary characters. A successful nonnegative puts result is not a character-count guarantee. Run the independent native checker for the unchanged and both edited outputs.
+
+```text
+python3 tools/check_manual_literacy.py --compiler gcc
 ```
 
 ### main.c

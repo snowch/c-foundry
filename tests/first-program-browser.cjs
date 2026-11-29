@@ -114,12 +114,24 @@ const { start } = require('./server.cjs');
     }
 
     await openLesson(3);
+    const formatStarter = await editor.inputValue();
     await run('Count: 3\nProgress: 100%');
     await change('%d\\n", 3', '%d\\n", 7');
     await change('100%%', '75%%');
     await run('Count: 7\nProgress: 75%');
     await change('    return 0;', '    printf("Ready: %d%%\\n", 2);\n    return 0;');
     await run('Count: 7\nProgress: 75%\nReady: 2%');
+    // Match the manual literacy transfer with the original source and real runner.
+    await editor.fill(formatStarter);
+    await find('.example-walkthrough a[href="#/manual/puts.3"]').tap();
+    assert.match(await read('.manual-reader h1'),/puts\(3\)/);
+    await page.goBack();
+    assert.equal(await editor.inputValue(),formatStarter);
+    await change('printf("Progress: 100%%\\n");','puts("Progress: 100%%");');
+    await run('Count: 3\nProgress: 100%%');
+    await change('100%%','75%');
+    await run('Count: 3\nProgress: 75%');
+
 
     await openLesson(4);
     const diagnosticStarter = await editor.inputValue();

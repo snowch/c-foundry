@@ -583,6 +583,29 @@ function collect(chapterId, revision, overrides = {}) {
         get('help-attribute-value').value=value;get('help-attribute-claim').value=claim;get('help-check-attributes').click();readManual('attributes.feedback.'+name,get('help-attributes-feedback').textContent);
       }
     }
+    const manualMap=window.document.querySelector('.help-manual-map');
+    if(manualMap){
+      function walkMap(node,path){
+        if(node.nodeType===window.Node.TEXT_NODE){readManual('reading-map.'+path,node.textContent);return;}
+        if(node.nodeType!==window.Node.ELEMENT_NODE)return;
+        for(const attr of ['aria-labelledby','aria-label','role','for','href','value','id'])if(node.hasAttribute(attr))
+          add(manualRoute,'dist/manuals.js','reading-map.'+path+'@'+attr,node.getAttribute(attr),'literal');
+        [...node.childNodes].forEach((child,i)=>walkMap(child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
+      }
+      walkMap(manualMap,'root');
+      const answer=manualMap.querySelector('.help-manual-map-answer');
+      add(manualRoute,'dist/manuals.js','reading-map.initial-disclosure',manualMap.open?'open':'closed','literal');
+      add(manualRoute,'dist/manuals.js','reading-map.initial-answer',answer.open?'open':'closed','literal');
+      const note=get('help-see-also-note');
+      walkMap(note,'contextual-link');
+      get('help-open-manual').click();
+      for(const id of ['SEE_ALSO','RETURN_VALUE']){
+        get('help-manual-section').value=id;
+        get('help-manual-section').dispatchEvent(new window.Event('change',{bubbles:true}));
+        add(manualRoute,'dist/manuals.js','reading-map.contextual-link.'+id,note.hidden?'hidden':'visible','literal');
+      }
+      get('help-close-manual').click();
+    }
     for (const [name, count, failure] of [
       ['empty', '', ''], ['nullByte', 5, 'negative'], ['zero', 0, 'zero'],
       ['chooseFailure', 4, 'zero'], ['correct', 4, 'negative']
@@ -703,6 +726,7 @@ if (mode === '--diff') {
   const part = fs.readFileSync('dist/part1.js', 'utf8');
   const manualErrorsSource=fs.readFileSync('dist/manuals.js','utf8');
   assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('The invalid descriptor is EBADF','Unreviewed error feedback')}),/errors.feedback.correct/);
+  assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('CAVEATS warns about formatting into an output buffer that overlaps an input object.','Unreviewed caveat.')}),/reading-map/);
   assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('MT-Safe locale is the documented conditional thread-safety marking','Unreviewed attribute feedback')}),/attributes.feedback.correct/);
   const mutate = (source, from, to) => {
     assert.ok(source.includes(from), 'Mutation anchor missing: ' + from);

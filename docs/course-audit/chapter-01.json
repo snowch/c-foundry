@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 594,
+  "reviewedItems": 713,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -12,14 +12,14 @@
       "prerequisites": [
         "open the lesson route"
       ],
-      "reviewedItems": 65
+      "reviewedItems": 68
     },
     "#/chapter/first-program/2": {
       "prerequisites": [
         "run a complete C program",
         "read Console"
       ],
-      "reviewedItems": 60
+      "reviewedItems": 63
     },
     "#/chapter/first-program/3": {
       "prerequisites": [
@@ -27,28 +27,28 @@
         "recognize a quoted string",
         "recognize a statement"
       ],
-      "reviewedItems": 36
+      "reviewedItems": 45
     },
     "#/chapter/first-program/4": {
       "prerequisites": [
         "run C",
         "identify the semicolon at the end of a call"
       ],
-      "reviewedItems": 34
+      "reviewedItems": 37
     },
     "#/chapter/first-program/5": {
       "prerequisites": [
         "run a starter",
         "edit main.c"
       ],
-      "reviewedItems": 53
+      "reviewedItems": 56
     },
     "#/chapter/first-program/6": {
       "prerequisites": [
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 320
+      "reviewedItems": 418
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -72,7 +72,8 @@
     "contract": "Focus on the reason to look up the return value and verify it using the two actual calls.",
     "practice": "Separate baseline, edited run and practice check while preserving the exercise and its grading case.",
     "manual-errors": "Teach documented failure indicators first, conditional errno meaning, precise POSIX EBADF/EOVERFLOW, safe bounded reasoning and actual separate native/guest example.",
-    "manual-attributes": "Teach the actual ATTRIBUTES marking, conditional implementation-specific meaning and distinction from shared buffers, atomic multi-call operations and concurrent locale changes; reconcile moved labels and contextual link/feedback."
+    "manual-attributes": "Teach the actual ATTRIBUTES marking, conditional implementation-specific meaning and distinction from shared buffers, atomic multi-call operations and concurrent locale changes; reconcile moved labels and contextual link/feedback.",
+    "manual-literacy": "Review every Chapter 1 lesson for its contribution to reading NAME, LIBRARY, SYNOPSIS, DESCRIPTION, RETURN VALUE, documented limits and version context. Connect the actual puts reference to the literal-format transfer, keeping later prerequisites deferred and the existing error/attribute exercises intact."
   },
   "evidence": {
     "navigation": "Course index and route walkthrough. The overview links to all six readings and the existing greeting practice. Native index parity is checked by tests/execution.cjs.",
@@ -85,7 +86,8 @@
     "practice": "tests/first-program-browser.cjs runs the unedited and edited greetings and the failing and passing output checks.",
     "references": "Compared the authored notes with the linked course notes or bundled manual sections. tests/references.cjs and tests/manuals.cjs check catalogue and link integrity.",
     "posix-errors": "Included printf(3) ERRORS/RETURN VALUE/STANDARDS, write(2), native/demos/manual-errors.c, actual original and edited checker, browser controls and feedback.",
-    "attributes-guide": "Actual bundled printf(3) row, separately authored offline attributes(7) explanation from verified upstream source, native chapter guide, actual lookup/feedback/storage navigation."
+    "attributes-guide": "Actual bundled printf(3) row, separately authored offline attributes(7) explanation from verified upstream source, native chapter guide, actual lookup/feedback/storage navigation.",
+    "manual-literacy": "Actual browser manual section selection, related puts entry, closed prediction disclosure and draft preservation in tests/help-practice-browser.cjs. The native mirror and tools/check_manual_literacy.py check the original printf and two puts edits; tests/first-program-browser.cjs exercises all six Chapter 1 lessons and the literal puts transfer with the real browser runner."
   },
   "fields": [
     {
@@ -162,15 +164,15 @@
       "route": "#/chapter/first-program",
       "source": "dist/part1.js",
       "field": "outcomes.3",
-      "severity": "none",
-      "rationale": "accurate",
-      "evidence": "navigation",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
-          "pass",
+          "rewrite",
           "Find a function reference, identify its contract, and verify a documented result.",
-          "Find a function reference, identify its contract, and verify a documented result."
+          "Find a function reference, read its declaration, library and behavior, and verify a documented result with a small program."
         ]
       ]
     },
@@ -558,9 +560,9 @@
       "route": "#/chapter/first-program/1",
       "source": "dist/part1.js",
       "field": "topics.1.afterRun",
-      "severity": "minor",
-      "rationale": "build",
-      "evidence": "build",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "a1",
@@ -597,6 +599,24 @@
           "add",
           null,
           "Chapter 9 covers these build steps in more detail."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "The header declares printf, and the library supplies its implementation."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "In the usual Linux C compiler-driver workflow, libc is linked by default."
+        ],
+        [
+          "a9",
+          "add",
+          null,
+          "Lesson 6 shows where the manual lists both pieces."
         ]
       ]
     },
@@ -1194,9 +1214,9 @@
       "route": "#/chapter/first-program/2",
       "source": "dist/part1.js",
       "field": "topics.2.walkthrough",
-      "severity": "none",
-      "rationale": "accurate",
-      "evidence": "sequence",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
@@ -1221,6 +1241,24 @@
           "pass",
           "It is a status, not a request to print the number zero.",
           "It is a status, not a request to print the number zero."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "A function can also return a value to its caller."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "The program’s exit status from main and the result returned by printf are two separate contracts."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Read printf’s result in Lesson 6."
         ]
       ]
     },
@@ -1882,9 +1920,9 @@
       "route": "#/chapter/first-program/3",
       "source": "dist/part1.js",
       "field": "topics.3.walkthrough",
-      "severity": "minor",
-      "rationale": "format",
-      "evidence": "format",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
@@ -1921,6 +1959,24 @@
           "add",
           null,
           "Chapter 2 introduces more types and formats."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "In the printf(3) SYNOPSIS, the ellipsis means further arguments may follow the format argument."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "The format determines which additional arguments are needed and their types."
+        ],
+        [
+          "a9",
+          "add",
+          null,
+          "Compare the single-argument declaration and behavior of puts(3) in the transfer exercise."
         ]
       ]
     },
@@ -2076,9 +2132,9 @@
       "route": "#/chapter/first-program/3",
       "source": "dist/part1.js",
       "field": "topics.3.extension",
-      "severity": "minor",
-      "rationale": "format",
-      "evidence": "format",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "a1",
@@ -2097,6 +2153,42 @@
           "add",
           null,
           "Choose Run code and check the third line in Console."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Restore the starter, then open puts(3) from the explanation and read SYNOPSIS and DESCRIPTION."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Replace the entire second call with puts(\"Progress: 100%%\");."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Predict both lines, including the number of percent signs and the newline that puts adds."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Run code."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "Then change only 100%% to 75% in puts, predict the new second line and run again."
+        ],
+        [
+          "a9",
+          "add",
+          null,
+          "Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf."
         ]
       ]
     },
@@ -2241,8 +2333,8 @@
       "source": "dist/part1.js",
       "field": "topics.4.explanation",
       "severity": "moderate",
-      "rationale": "diagnostics",
-      "evidence": "diagnostics",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
@@ -2276,9 +2368,21 @@
         ],
         [
           "s6",
-          "remove",
+          "rewrite",
           "Linking failures, such as an undefined function reference, belong to a later stage.",
-          null
+          "For a new library call, read SYNOPSIS to find its header and declaration, and LIBRARY to find the library named by the reference."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Lesson 6 shows these sections."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "A missing declaration and a missing definition require different fixes."
         ]
       ]
     },
@@ -2705,8 +2809,8 @@
       "source": "dist/part1.js",
       "field": "topics.5.pitfall",
       "severity": "moderate",
-      "rationale": "input",
-      "evidence": "input",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
@@ -2725,6 +2829,24 @@
           "add",
           null,
           "See the execution and setup guide for the two environments."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A Linux manual describes the named interfaces on its documented system."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Check STANDARDS for C17, and check the actual course runtime before using an extension."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Lesson 6 introduces the reading map."
         ]
       ]
     },
@@ -3258,9 +3380,9 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/part1.js",
       "field": "topics.6.explanation",
-      "severity": "minor",
-      "rationale": "contract",
-      "evidence": "printf",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
@@ -3297,6 +3419,18 @@
           "rewrite",
           "Check those labels before assuming an API or format is available in the browser.",
           "Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Use LIBRARY for linkage, SYNOPSIS for the declaration, DESCRIPTION for the behavior and RETURN VALUE for the result."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "The reading map below gives the remaining sections a purpose."
         ]
       ]
     },
@@ -4206,15 +4340,15 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "lookup.p.32",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
-          "remove",
+          "rewrite",
           "The first call prints Hi! followed by a newline.",
-          null
+          "Source: Linux man-pages 6.16 · Original source · Sources and licences"
         ],
         [
           "s2",
@@ -4298,15 +4432,15 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "lookup.option.37",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
-          "rewrite",
+          "remove",
           "A negative value",
-          "Choose from the manual"
+          null
         ]
       ]
     },
@@ -4314,15 +4448,15 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "lookup.option.38",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "s1",
-          "rewrite",
+          "remove",
           "The requested character count",
-          "Always zero"
+          null
         ]
       ]
     },
@@ -7125,136 +7259,16 @@
     {
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
-      "field": "lookup.p.29",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Linux/glibc manual; check STANDARDS for ISO C and extensions."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "You can ignore unfamiliar pointer annotations for now."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.p.30",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Source: Linux man-pages 6.16 · Original source · Sources and licences"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.h2.33",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "2. Predict before running"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.p.34",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The first call prints Hi! followed by a newline."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "What value will that call return?"
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Write the number returned by printf."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Include the newline in your reasoning."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.label.35",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Predicted character count"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.label.36",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "On output or encoding failure"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
       "field": "lookup.option.39",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "a1",
           "add",
           null,
-          "A negative value"
+          "Choose from the manual"
         ]
       ]
     },
@@ -7262,113 +7276,15 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/manuals.js",
       "field": "lookup.option.40",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The requested character count"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.h2.44",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4. Apply the rule to a new string"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.label.46",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Predicted return value for the changed first call"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.summary.48",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Use man in the Linux terminal"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.p.49",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Practise the same lookup with man 3 printf."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The terminal has visible page buttons, a search field and Close manual · q."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "After closing the manual, run man -k printf to search the available names and descriptions."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Return here to use the contract in your code."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/first-program/6",
-      "source": "dist/manuals.js",
-      "field": "lookup.a.50",
-      "severity": "none",
-      "rationale": "manual-attributes",
-      "evidence": "attributes-guide",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Practise man in Linux →"
+          "Always zero"
         ]
       ]
     },
@@ -8079,6 +7995,1316 @@
           "add",
           null,
           "MT-Safe locale is the documented conditional thread-safety marking; it is not a guarantee of atomic multi-call operations or concurrent locale changes."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.6.title",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Read the rest of the manual"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.6.body",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use NAME to confirm the interface and section number."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "LIBRARY identifies the C library for printf (libc, -lc); an ordinary Linux C compiler-driver invocation links libc by default."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "SYNOPSIS names <stdio.h>, the return type and the format argument; the ellipsis allows extra arguments determined by the format."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Chapter 4 explains function declarations, and later pointer lessons explain restrict and the other pointer annotations."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Do not treat annotations for a newer language or implementation as paste-ready C17."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.7.title",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Read behavior, boundaries and versions"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.7.body",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use DESCRIPTION and RETURN VALUE for the actual contract, ERRORS and ATTRIBUTES for documented failures and safety conditions, STANDARDS and HISTORY to separate the supported standard from older or extension behavior, and CAVEATS and BUGS to identify limits."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The overlapping-buffer example in printf(3) describes undefined behavior; read the warning rather than execute it."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "EXAMPLES illustrate an interface, while SEE ALSO names related manual entries."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.8.title",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer the reading method"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.8.body",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Select SEE ALSO in the lesson’s printf(3) reader and open its included puts(3) link."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read LIBRARY, SYNOPSIS, DESCRIPTION and RETURN VALUE."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Return to Lesson 3; restore the starter and change the second printf call to puts(\"Progress: 100%%\");."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Predict the complete lines, then run."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Edit the string to 75% and run again. puts adds a newline and treats percent signs as ordinary characters."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "A successful nonnegative puts result is not a character-count guarantee."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Run the independent native checker for the unchanged and both edited outputs."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.8.command",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "python3 tools/check_manual_literacy.py --compiler gcc"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.help-see-also-note",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "SEE ALSO names related references."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Open the included puts(3) entry to compare its contract."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.31",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Linux/glibc manual; check STANDARDS for ISO C and extensions."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "You can ignore unfamiliar pointer annotations for now."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.h2.35",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "2. Predict before running"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.36",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The first call prints Hi! followed by a newline."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "What value will that call return?"
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Write the number returned by printf."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Include the newline in your reasoning."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.37",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predicted character count"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.38",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "On output or encoding failure"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.option.41",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A negative value"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.option.42",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The requested character count"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.h2.46",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4. Apply the rule to a new string"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.label.48",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predicted return value for the changed first call"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.summary.50",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use man in the Linux terminal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.p.51",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Practise the same lookup with man 3 printf."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The terminal has visible page buttons, a search field and Close manual · q."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "After closing the manual, run man -k printf to search the available names and descriptions."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Return here to use the contract in your code."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "lookup.a.52",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Practise man in Linux →"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/summary[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "7."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read a manual from declaration to caveats"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use Open printf(3) above and choose the named sections."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read just the part needed for each question."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "This is a reading map for the rest of the course."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[0]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "NAME and LIBRARY"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Confirm the interface and section."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "LIBRARY names the library that provides it."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "In the usual Linux C compiler-driver workflow, the standard C library is linked automatically."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[2]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "SYNOPSIS"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[3]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find the header and declaration for the specific function."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read the return type and arguments."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The ellipsis in printf’s declaration allows additional arguments."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Their number and types depend on the format."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Later function and pointer lessons explain the unfamiliar annotations."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[4]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "DESCRIPTION and RETURN VALUE"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[5]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find what the function does with its arguments, then what value it reports."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "For example, DESCRIPTION tells you how %% behaves."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[6]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "ERRORS and ATTRIBUTES"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[7]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find the documented failure conditions and the library’s safety conditions."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Use the exercises above."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[8]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "STANDARDS and HISTORY"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[9]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Identify the standards and versions that contain the interface."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Check whether a documented extension belongs to C17 and is supported by your actual runtime."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[10]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "CAVEATS and BUGS"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[11]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Identify a case to avoid."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The overlapping-buffer example in printf(3) describes undefined behavior."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Read the warning and defer buffer experiments until the array and pointer lessons."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dt[12]/strong[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "EXAMPLES and SEE ALSO"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/dl[2]/dd[13]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use an example to clarify a contract, and SEE ALSO to locate related entries by name and section."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Copy only code you understand and can safely run."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/h3[3]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find the details"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[4]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "In printf(3), select LIBRARY."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Which library is named?"
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "In SYNOPSIS, which header declares printf, what type does it return, and what does the ellipsis allow?"
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Compare STANDARDS and HISTORY to find where dprintf belongs."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Read the overlapping-buffer warning in CAVEATS."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[5]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose SEE ALSO and find puts(3), then open the"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[5]/a[1]@href",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/manual/puts.3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[5]/a[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "included puts(3) manual"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[5]/#text[2]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "In its SYNOPSIS and DESCRIPTION, compare the declaration with printf and predict how puts treats a string containing percent signs."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Read RETURN VALUE to compare success rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[6]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Return to"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[6]/a[1]@href",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/chapter/first-program/3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[6]/a[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Printing with printf (Lesson 3)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/p[6]/#text[2]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "and follow the transfer in Extend the example."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict the output before each run."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/summary[0]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check the manual predictions"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/p[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "printf belongs to libc, the standard C library (named -lc in LIBRARY)."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Its SYNOPSIS uses  and returns int."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The ellipsis allows extra arguments after the format argument."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "The manual lists dprintf as GNU and POSIX.1-2008, and C17 does not define it."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "HISTORY describes prior versions and changes."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "CAVEATS warns about formatting into an output buffer that overlaps an input object."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/p[2]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "puts takes one string argument, adds a newline, and handles percent signs as ordinary characters."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A nonnegative puts result indicates success, whereas a successful printf reports the number of characters written."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "In the edited Lesson 3 program expect Count: 3 followed by Progress: 100%% on a new line."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "The second edit changes that line to Progress: 75%."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/p[3]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Later, compare the LIBRARY and SYNOPSIS of"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/p[3]/a[1]@href",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/manual/sqrt.3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/p[3]/a[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "sqrt(3)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.root/details[7]/p[3]/#text[2]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "with printf."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "It names libm, -lm."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The larger-program lessons cover extra link requirements and the supported toolchain."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.initial-disclosure",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "closed"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.initial-answer",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "closed"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link@id",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-see-also-note"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "SEE ALSO names related references."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Open the included"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link/a[1]@href",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/manual/puts.3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link/a[1]/#text[0]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "puts(3)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link/#text[2]",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "entry to compare its contract."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link.SEE_ALSO",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "visible"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "reading-map.contextual-link.RETURN_VALUE",
+      "severity": "moderate",
+      "rationale": "manual-literacy",
+      "evidence": "manual-literacy",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "hidden"
         ]
       ]
     }
