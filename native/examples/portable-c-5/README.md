@@ -8,7 +8,7 @@ Choose text mode for logical text and binary mode for specified bytes. Treat lin
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-Text streams may translate the host representation of a newline. A text-stream position is not necessarily a byte count, and the physical file need not have one byte for each character written. Use rb/wb for a byte-defined database format. When reading byte-defined text from binary input, a parser can explicitly accept LF and CRLF as terminators. The helper accepts a complete bounded record, strips one trailing LF and its preceding CR, and leaves a lone trailing CR unchanged; deciding whether that lone CR is allowed belongs to the input grammar.
+Text mode may translate newline characters to the host representation; its saved position need not be a physical byte count. Binary mode preserves specified octets. The helper accepts an already complete field in writable storage with at least n+1 bytes; it removes one ending LF or CRLF, retains a lone CR and writes a terminating zero at the new end. It does not detect a truncated line.
 
 ### main.c
 
@@ -63,7 +63,7 @@ Binary mode, such as rb and wb. Binary mode avoids text-stream translations; the
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/5). In main.c, change the lone string from Ada\r to Ada with no line ending. Run code and compare lone_cr= with lf= and crlf=. Which cases actually remove bytes from the original buffer?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/5). Change lone from Ada\r to Ada with no ending; Run code and expect lone_cr=3. Separately use an empty string for lone; expect lone_cr=0. Explain why only a final LF (optionally preceded by CR) changes the length.
 
 ### References and help
 

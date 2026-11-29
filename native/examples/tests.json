@@ -1578,7 +1578,7 @@
     {
       "name": "A portable core and explicit host adapters",
       "input": "",
-      "expected": "portable_bytes=4",
+      "expected": "portable_bytes=4\ndenied=1 denied_bytes=0 short_rejected=1 short_bytes=2 prefix_ok=1",
       "sources": [
         "portable-c-4/main.c",
         "portable-c-4/core.c",
@@ -1620,7 +1620,7 @@
     {
       "name": "Bounded records and reliable numeric parsing",
       "input": "",
-      "expected": "maximum=1 value=4294967295\noverflow_rejected=1 retained=7 sign_rejected=1",
+      "expected": "maximum=1 value=4294967295\noverflow_rejected=1 retained=7\nsign_rejected=1 sign_retained=7",
       "sources": [
         "portable-c-8/main.c"
       ]

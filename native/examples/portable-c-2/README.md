@@ -8,7 +8,7 @@ Fixed-width types simplify an external protocol only when their availability and
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The byte codec extracts and assembles little-endian uint32_t values instead of writing native objects. Exact-width types are optional on some C implementations; this course’s supported targets provide uint32_t and eight-bit bytes. Schema and format compatibility also depend on string encoding, version rules, and validation, not only on integer width. State these requirements at the format boundary with compile-time checks. sizeof a struct includes padding, and sizeof(long), pointer width, alignment, and host byte order are not a portable file specification. Use fixed numeric magic bytes rather than assuming the execution character set defines an external encoding.
+uint32_t exists only when an implementation supplies an exact-width unsigned type. This fixture requires it and CHAR_BIT == 8. For 0x01020304 the prescribed file octets are 04 03 02 01; the first byte is the least significant. The codec handles values and bytes, not native struct padding, alignment, order, or version compatibility.
 
 ### A file format chooses its byte order
 
@@ -31,7 +31,6 @@ Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the c
 
 _Static_assert(CHAR_BIT == 8, "This file format uses octets");
 
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -58,7 +57,16 @@ Output:
 bytes=4,3,2,1 value_ok=1
 ```
 
-The byte order is identical on little- and big-endian supported hosts because the encoder defines it.
+put32 extracts four low-to-high octets by shifting the unsigned value 0, 8, 16 and 24 bits. get32 converts each stored byte to uint32_t before shifting it into the result. The test uses a separately specified literal input value; byte order does not depend on host memory layout.
+
+**Encoding the supplied value into four octets**
+
+| Byte index | Shift | Hex / decimal |
+| --- | --- | --- |
+| 0 | 0 | 04 / 4 |
+| 1 | 8 | 03 / 3 |
+| 2 | 16 | 02 / 2 |
+| 3 | 24 | 01 / 1 |
 
 **Watch for:** Using uint32_t inside a raw dumped struct does not remove padding or byte-order assumptions.
 
@@ -73,7 +81,7 @@ No. Layout, padding, byte order, and other representation choices remain.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/2). In main.c, change both 0x01020304 constants to 0x11223344. Run code and inspect bytes= and value_ok=. Which byte comes first in the specified format?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/2). In main.c change both 0x01020304 constants to 0x11223344. Run code. Expect bytes=68,51,34,17 value_ok=1 (hexadecimal 44 33 22 11). Explain why the encoder defines this order independently of host layout.
 
 ### References and help
 

@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Know which contract an API belongs to before calling it. Portable C is a language-and-library baseline, not a promise that every operating system offers the same services.
 
-ISO C includes streams such as fopen/fread, string processing, allocation, time interfaces, and the limited signal() facility. POSIX adds facilities such as fork, sigaction, and clock_gettime; Win32 has different process, handle, and synchronization interfaces. ioctl requests are device/platform specific, /proc is a host-specific pseudo-filesystem, and shared-memory APIs and guarantees depend on the platform. Keep parsing and byte codecs independent of those services. This example uses only ISO C streams and checks each operation; tmpfile can still fail because a hosted library operation can depend on permissions or resources.
+ISO C includes streams (fopen, fread, fputs, fflush), string processing, allocation, time interfaces, and the limited signal() facility. POSIX provides additional process and clock APIs; Win32 has different process, handle and synchronization services. /proc is a Linux host interface, not a file format or an ISO C facility. tmpfile creates a temporary binary update stream; it can fail on any host. Reposition before changing from writing to reading. Put required OS-specific capabilities behind an explicit interface, not inside the parser.
 
 ### Keep the portable rules behind an explicit host boundary
 
@@ -40,7 +40,16 @@ Output:
 portable
 ```
 
-The temporary stream receives one line and is repositioned before reading. Every path after a successful open closes the stream. The language interface is portable; successful access is still something the program checks.
+tmpfile opens the temporary stream; fputs writes text bytes; fflush and fseek prepare it for reading; fgets retrieves the line and fclose releases the stream on every successful-open path. The returned string contains a newline, so printing it does not require a second one.
+
+**Which contract supplies the facility?**
+
+| Contract | Example | Evidence |
+| --- | --- | --- |
+| ISO C17 | fputs / fgets / tmpfile | C library contract; check runtime return |
+| POSIX | clock_gettime / fork | compile/link and runtime evidence |
+| Win32 | native handles | host adapter contract |
+| Linux-specific | /proc | explicit host capability |
 
 **Watch for:** ISO C signal() exists, but POSIX signal masks, delivery rules, process groups, and signal-safe operations are additional contracts. Do not label all signal handling either universally available or universally Linux-only.
 
@@ -55,7 +64,7 @@ Reading Linux /proc to discover process state. The parser can operate on supplie
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/portable-c-1/main.c, replace portable with still portable inside the fputs string. Repeat the terminal run. Which operation puts the text in the stream and which retrieves it? Identify the ISO C functions used by this fixture.
+**Try:** Edit the example in Browser Linux.  Open Browser Linux and select native/examples/portable-c-1/main.c in the source editor. Replace only the text portable in fputs with still portable and choose Run edited source in Linux. Expect still portable. Identify each ISO C call and the checks that prevent reading an unavailable line.
 
 ### References and help
 

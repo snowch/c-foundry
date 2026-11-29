@@ -60,10 +60,82 @@ for number in range(1, 10):
     with tempfile.TemporaryDirectory(prefix='c foundry text ') as work:
         assert run(binary, cwd=work).strip() == case['expected'].strip(), name
 
+def check_lesson_helper(number, label, driver):
+    source = (ROOT / f'native/examples/portable-c-{number}/main.c').read_text()
+    path = build / (label + '.c')
+    path.write_text(source.split('int main(void)', 1)[0] + driver)
+    assert run(compile_sources(label, [path])).strip() == 'PASS ' + label
+    print('PASS ' + label)
+
+check_lesson_helper(2, 'lesson-byte-codec', r'''
+int main(void) {
+    const uint32_t values[] = {UINT32_C(0), UINT32_C(1), UINT32_C(0x01020304), UINT32_C(0x11223344), UINT32_MAX};
+    const unsigned char encoded[][4] = {{0,0,0,0},{1,0,0,0},{4,3,2,1},{68,51,34,17},{255,255,255,255}};
+    for (size_t i=0; i<sizeof values/sizeof values[0]; ++i) {
+        unsigned char bytes[4] = {0};
+        put32(bytes, values[i]);
+        if (memcmp(bytes, encoded[i], sizeof bytes) || get32(encoded[i]) != values[i]) return 1;
+    }
+    puts("PASS lesson-byte-codec"); return 0;
+}
+''')
+check_lesson_helper(5, 'lesson-line-endings', r'''
+int main(void) {
+    const char *inputs[] = {"","Ada","Ada\n","Ada\r\n","Ada\r","\r\n","\n","Ada \n","Ada\n\n"};
+    const char *expected[] = {"","Ada","Ada","Ada","Ada\r","","","Ada ","Ada\n"};
+    for (size_t i=0;i<sizeof inputs/sizeof inputs[0];++i) {
+        char text[32]; size_t n=strlen(inputs[i]);
+        memcpy(text, inputs[i], n+1);
+        if (strip_line_ending(text,n)!=strlen(expected[i]) || strcmp(text,expected[i])) return 1;
+    }
+    puts("PASS lesson-line-endings"); return 0;
+}
+''')
+check_lesson_helper(6, 'lesson-path-capacity', r'''
+int main(void) {
+    char exact[16], short_path[15];
+    memset(short_path, 'X', sizeof short_path);
+    if (!format_path(exact,sizeof exact,"data","people.tdb") || strcmp(exact,"data/people.tdb")) return 1;
+    if (format_path(short_path,sizeof short_path,"data","people.tdb")) return 1;
+    for (size_t i=0;i<sizeof short_path;++i) if (short_path[i]!='X') return 1;
+    if (format_path(NULL,0,"data","people.tdb")) return 1;
+    puts("PASS lesson-path-capacity"); return 0;
+}
+''')
+check_lesson_helper(8, 'lesson-decimal-span', r'''
+int main(void) {
+    const char *bad[] = {"","-1","+1"," 1","1 ","1x","4294967296","99999999999999999999999999999999","000000000000000000000000000000000"};
+    for (size_t i=0;i<sizeof bad/sizeof bad[0];++i) {
+        uint32_t out=7;
+        if (parse_id(bad[i],strlen(bad[i]),&out) || out!=7) return 1;
+    }
+    const char *good[] = {"0","42","0000000001","4294967295","00000000000000000000000000000000"};
+    const uint32_t expected[] = {0,42,1,UINT32_MAX,0};
+    for (size_t i=0;i<sizeof good/sizeof good[0];++i) {
+        uint32_t out=7;
+        if (!parse_id(good[i],strlen(good[i]),&out) || out!=expected[i]) return 1;
+    }
+    const char span[]={'1','2','3'};
+    uint32_t out=7;
+    if (!parse_id(span,sizeof span,&out) || out!=123) return 1;
+    const char embedded[]={'1',0,'3'};
+    if (parse_id(embedded,sizeof embedded,&out) || out!=123) return 1;
+    puts("PASS lesson-decimal-span"); return 0;
+}
+''')
+
 probe = build / 'monotonic-probe.c'
 probe.write_text('#define _POSIX_C_SOURCE 200809L\n#include <time.h>\nint main(void){struct timespec now;return clock_gettime(CLOCK_MONOTONIC,&now);}\n')
 monotonic = compile_sources('monotonic-probe', [probe], probe=True)
 configured = int(monotonic is not None)
+if monotonic is not None:
+    run(monotonic)
+    probe_report['monotonic-probe']['executed'] = True
+    print('PASS monotonic probe: compile/link succeeded; execution succeeded')
+else:
+    probe_report['monotonic-probe']['executed'] = False
+    print('Monotonic probe unavailable: compile/link failed; execution not attempted')
+    print(probe_report['monotonic-probe']['diagnostics'])
 binary = compile_sources('configured-capability', [ROOT / 'native/examples/portable-c-3/main.c'], [f'CF_HAVE_MONOTONIC={configured}'])
 assert run(binary).strip() == f'monotonic_configured={configured}'
 
