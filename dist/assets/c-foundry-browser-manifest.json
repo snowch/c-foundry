@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1296665,
-  "sha256": "9760c4655191ae7f87078bb20f39ed5865a703cd448c4680deb4f43c8831558e",
+  "bytes": 1298167,
+  "sha256": "58e2bf475df3a5ee44debf61d7f2f3e4cd4ac8364ec88669fe1663b1eb5befb2",
   "files": [
     {
       "path": "LICENSE",
@@ -916,8 +916,8 @@
     },
     {
       "path": "native/chapters/first-program/README.md",
-      "bytes": 24136,
-      "sha256": "6c44ea085f744f059d88be2e40c8cd85c1d5db896ca2f1baabbeeeca736cb949"
+      "bytes": 27891,
+      "sha256": "67ca4d0be1bf7ed5f57a1ced51c0dd23ec5fd9b3081002bb90f1228649dbe280"
     },
     {
       "path": "native/chapters/functions/README.md",
@@ -4703,6 +4703,11 @@
       "path": "tools/check_manual_errors.py",
       "bytes": 1546,
       "sha256": "e74f2661b00036f29e274d08def34a0d701bf8363f6f855fed8ad00e2640d9c7"
+    },
+    {
+      "path": "tools/check_manual_literacy.py",
+      "bytes": 1619,
+      "sha256": "b0a6f4beb889b110c6f0597584f78b6fbb1820da7f7f0aeb15a9bfbad1c14a17"
     },
     {
       "path": "tools/check_native.py",

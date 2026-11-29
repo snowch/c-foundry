@@ -43,6 +43,43 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  for(const width of [320,390,768]){await page.setViewportSize({width,height:1024});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);const fits=await page.locator('.help-errors select').evaluateAll(selects=>selects.every(select=>{const style=getComputedStyle(select),ctx=document.createElement('canvas').getContext('2d');ctx.font=style.font;return [...select.options].every(option=>ctx.measureText(option.textContent).width<=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-18)}));assert.equal(fits,true,'all native select labels fit at '+width);await page.locator('.help-errors').screenshot({path:`test-results/manual-errors-${width}.png`});}
  await page.reload();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');
  await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('RETURN_VALUE');await page.screenshot({path:'test-results/help-practice-tablet.png',fullPage:true});await page.locator('#help-close-manual').tap();
+
+ // Follow the actual manual section reader and the included related entry.
+ const map=page.locator('.help-manual-map');
+ assert.equal(await map.evaluate(el=>el.open),false);
+ await map.locator(':scope > summary').tap();
+ const answers=map.locator('.help-manual-map-answer');
+ assert.equal(await answers.evaluate(el=>el.open),false);
+ await page.locator('#help-open-manual').tap();
+ for(const [id,expected] of [
+  ['LIBRARY',/Standard C library[\s\S]*libc/],
+  ['SYNOPSIS',/stdio\.h[\s\S]*int printf/],
+  ['DESCRIPTION',/format/],
+  ['STANDARDS',/dprintf[\s\S]*POSIX\.1-2008/],
+  ['HISTORY',/C89/],
+  ['CAVEATS',/undefined/],
+  ['BUGS',/overflow/],
+  ['EXAMPLES',/fprintf/],
+ ]){
+  await page.locator('#help-manual-section').selectOption(id);
+  assert.match(await page.locator('#help-manual-content').innerText(),expected);
+  assert.equal(await page.locator('#help-see-also-note').isVisible(),false);
+ }
+ await page.locator('#help-manual-section').selectOption('SEE_ALSO');
+ assert.match(await page.locator('#help-manual-content').innerText(),/puts\(3\)/);
+ await page.locator('#help-see-also-note a').tap();
+ assert.match(await page.locator('.manual-reader h1').textContent(),/puts\(3\)/);
+ assert.match(await page.locator('.manual-reader').innerText(),/nonnegative number on success/);
+ await page.goBack();
+ assert.equal(await page.locator('#editor').inputValue(),errorsDraft);
+ if(!await map.evaluate(el=>el.open))await map.locator(':scope > summary').tap();
+ assert.equal(await answers.evaluate(el=>el.open),false);
+ await answers.locator('summary').tap();
+ assert.match(await answers.innerText(),/Progress: 100%%/);
+ assert.match(await answers.innerText(),/Progress: 75%/);
+ await page.screenshot({path:'test-results/chapter1-manual-reading-map.png',fullPage:true});
+ console.log('PASS actual manual reading map, related puts entry, prediction reveal and preserved draft');
+
  console.log('PASS integrated manual lookup, misconception feedback, real C prediction/transfer, saved answers and explicit completion');
  await page.locator('.help-linux-extension>summary').tap();await page.locator('.help-linux-extension a').tap();await page.locator('#linux-help-open').tap();
  const frame=await (await page.locator('#linux-terminal iframe').elementHandle()).contentFrame();await frame.locator('#quit-pager').waitFor({state:'visible',timeout:300000});
@@ -102,6 +139,16 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/original: accepted=2 records=2 exit=0/);assert.match(transcript,/edited: accepted=2 records=2 exit=0/);assert.match(transcript,/too-small: accepted=0 records=0 exit=1/);assert.match(transcript,/exact-fit: accepted=2 records=2 exit=0/);assert.match(transcript,/one-short: accepted=0 records=0 exit=1/);assert.match(transcript,/narrowed-gate negative control rejected/);
  }
  console.log('PASS real guest GCC/Clang independently owned formatting buffers, complete log records and truncation rejection');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_manual_literacy.py --compiler ${cc} && echo __MANUAL_LITERACY_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__MANUAL_LITERACY_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/original: exit=0 Count: 3 \| Progress: 100%\r?\n/);
+  assert.match(transcript,/literal: exit=0 Count: 3 \| Progress: 100%%\r?\n/);
+  assert.match(transcript,/edited: exit=0 Count: 3 \| Progress: 75%\r?\n/);
+ }
+ console.log('PASS actual guest GCC/Clang printf and puts manual transfer');
+
 
  await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');

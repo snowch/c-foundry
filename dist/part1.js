@@ -5,7 +5,7 @@ window.PART_ONE = {
       "Describe how Run code turns C source into a running program.",
       "Write a valid main and format a short output message.",
       "Use the first compiler error to repair a missing semicolon and optionally export your source file.",
-      "Find a function reference, identify its contract, and verify a documented result."
+      "Find a function reference, read its declaration, library and behavior, and verify a documented result with a small program."
     ],
     "practice": "hello",
     "topics": {
@@ -28,14 +28,14 @@ window.PART_ONE = {
         "tryit": "In main.c, change Hello, C! inside the quotes to Hello, Ada! Leave the quotes and the \\n that starts a new line. Predict the new greeting. Choose Run code and find Hello, Ada! in Console. Which part of the source controls the greeting?",
         "input": "",
         "prediction": "What greeting will appear in Console?",
-        "afterRun": "Your source is text. Preprocessing handles instructions such as <code>#include</code>. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. <a href=\"#/chapter/larger-programs\">Chapter 9 covers these build steps in more detail</a>."
+        "afterRun": "Your source is text. Preprocessing handles instructions such as <code>#include</code>. Compilation translates the prepared C for a target. Linking connects that translation to library routines, which are reusable pieces of code. The browser runner builds a WebAssembly program that it can run on your device. <a href=\"#/chapter/larger-programs\">Chapter 9 covers these build steps in more detail</a>. The header declares printf, and the library supplies its implementation. In the usual Linux C compiler-driver workflow, libc is linked by default. <a href=\"#/chapter/first-program/6\">Lesson 6 shows where the manual lists both pieces</a>."
       },
       "2": {
         "intro": "Your code starts in main in the programs you run here. How does changing the order of two calls change the output?",
         "explanation": "<code>int main(void)</code> defines a function, a named group of instructions. Here <code>main</code> takes no arguments and returns an integer status. The braces surround its body. A call such as <code>printf(...);</code> is a statement, an instruction that ends with a semicolon in this case. A <code>//</code> comment extends to the end of the line. A <code>/* ... */</code> comment can span several lines and ends at <code>*/</code>. Comments explain the code to a reader. <a href=\"#/chapter/functions\">Chapter 4 explains functions and return values in more depth</a>.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    // Print two messages, in order.\n    printf(\"First\\n\");\n    printf(\"Second\\n\");\n    return 0;\n}\n",
         "expected": "First\nSecond",
-        "walkthrough": "The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero.",
+        "walkthrough": "The first printf completes before the second call is reached. Each string contains a newline, so the two calls produce two lines. Returning 0 tells the environment that the program completed successfully. It is a status, not a request to print the number zero. A function can also return a value to its caller. The program’s exit status from main and the result returned by printf are two separate contracts. <a href=\"#/chapter/first-program/6\">Read printf’s result in Lesson 6</a>.",
         "pitfall": "Braces group statements. Many statements end in a semicolon. A missing semicolon can cause an error on the following line. <a href=\"#/chapter/first-program/4\">Lesson 4 shows how to find and fix that error</a>.",
         "question": "Does return 0 print a zero in the console?",
         "choices": [
@@ -77,7 +77,7 @@ window.PART_ONE = {
         "explanation": "A string literal is text enclosed in double quotes. Inside those quotes, escapes such as <code>\\n</code> (newline), <code>\\t</code> (tab), <code>\\\\</code> (backslash) and <code>\\\"</code> (double quote) represent individual characters.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Count: %d\\n\", 3);\n    printf(\"Progress: 100%%\\n\");\n    return 0;\n}\n",
         "expected": "Count: 3\nProgress: 100%",
-        "walkthrough": "The first argument to <code>printf</code> is the format string. Its ordinary text is copied to the output. In the first call, <code>%d</code> uses the <code>int</code> argument <code>3</code> and prints its decimal digits. In the second call, <code>%%</code> writes one percent sign without using an additional argument. Both calls specify a newline with <code>\\n</code>. <a href=\"#/chapter/values/1\">Chapter 2 introduces more types and formats</a>.",
+        "walkthrough": "The first argument to <code>printf</code> is the format string. Its ordinary text is copied to the output. In the first call, <code>%d</code> uses the <code>int</code> argument <code>3</code> and prints its decimal digits. In the second call, <code>%%</code> writes one percent sign without using an additional argument. Both calls specify a newline with <code>\\n</code>. <a href=\"#/chapter/values/1\">Chapter 2 introduces more types and formats</a>. In the printf(3) SYNOPSIS, the ellipsis means further arguments may follow the format argument. The format determines which additional arguments are needed and their types. Compare the single-argument declaration and behavior of <a href=\"#/manual/puts.3\">puts(3)</a> in the transfer exercise.",
         "pitfall": "Write <code>\\n</code> with a backslash. Keep the type of each argument consistent with the format. The C standard does not define what happens when a conversion argument has the wrong type. Later, when printing text from a user, use a fixed format such as <code>printf(\"%s\", text)</code> so percent signs in that text are printed as data.",
         "question": "What does printf(\"%d%%\", 25) print?",
         "choices": [
@@ -89,11 +89,11 @@ window.PART_ONE = {
         "why": "The %d consumes 25; %% contributes one literal percent sign.",
         "tryit": "In main.c, change 3 to 7 in the first call and 100%% to 75%% in the second format string. Predict both lines before choosing Run code. Compare Count: 7 and Progress: 75% in Console with your prediction. How many arguments after the format string does each call use?",
         "input": "",
-        "extension": "Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console."
+        "extension": "Add a third line by writing one more printf call before return 0. Use an integer argument for 2 and print exactly Ready: 2%. Choose Run code and check the third line in Console. Restore the starter, then open puts(3) from the explanation and read SYNOPSIS and DESCRIPTION. Replace the entire second call with puts(\"Progress: 100%%\");. Predict both lines, including the number of percent signs and the newline that puts adds. Run code. Then change only 100%% to 75% in puts, predict the new second line and run again. Read RETURN VALUE: puts reports a nonnegative result on success; it does not promise the count returned by printf."
       },
       "4": {
         "intro": "A diagnostic is a message from the build tools about your code. When a build fails, read the first error, find the source location it reports and make one small correction.",
-        "explanation": "The starter is valid. Removing the semicolon after <code>printf(\"Hello\\n\")</code> makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking.",
+        "explanation": "The starter is valid. Removing the semicolon after <code>printf(\"Hello\\n\")</code> makes the statement incomplete. A compiler might point at the missing semicolon or at the next line, where it discovers the statement is unfinished. A warning draws attention to suspicious code that may still build. A missing function definition can cause an error during linking. For a new library call, read SYNOPSIS to find its header and declaration, and LIBRARY to find the library named by the reference. <a href=\"#/chapter/first-program/6\">Lesson 6 shows these sections</a>. A missing declaration and a missing definition require different fixes.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\");\n    return 0;\n}\n",
         "expected": "Hello",
         "walkthrough": "The original program prints <code>Hello</code>. After removing the semicolon, open <strong>Compiler and execution messages</strong> in Console if it is collapsed. Find the file, line and column near the first error. The exact wording and location can vary with the compiler. After this failure, Console keeps any previous successful output and labels it as earlier output.",
@@ -116,7 +116,7 @@ window.PART_ONE = {
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"This program runs in the browser.\\n\");\n    return 0;\n}\n",
         "expected": "This program runs in the browser.",
         "walkthrough": "This program writes a message with <code>printf</code>. It has no call that reads Input, so it prints the same message whether Input is empty or contains text. You can choose <strong>Stop</strong> while a run is active. <a href=\"#/chapter/control-flow/5\">Try a program that reads input in Chapter 3</a>.",
-        "pitfall": "The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the <a href=\"#/setup\">execution and setup guide</a> for the two environments.",
+        "pitfall": "The inline runner supports a small set of services. For lessons using Linux processes, sockets or threads, choose <strong>Open Browser Linux</strong>. See the <a href=\"#/setup\">execution and setup guide</a> for the two environments. A Linux manual describes the named interfaces on its documented system. Check STANDARDS for C17, and check the actual course runtime before using an extension. <a href=\"#/chapter/first-program/6\">Lesson 6 introduces the reading map</a>.",
         "question": "When should you supply input for the current browser runner?",
         "choices": [
           "Before pressing Run code",
@@ -129,7 +129,7 @@ window.PART_ONE = {
       },
       "6": {
         "intro": "Find an answer in C documentation, turn it into a prediction, and check it with a small program.",
-        "explanation": "A function reference explains its contract. It tells you which header to include, which arguments to pass, what result to expect and how failure is reported. Start with one question. What does <code>printf</code> return? C17 is this course’s language baseline. Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux.",
+        "explanation": "A function reference explains its contract. It tells you which header to include, which arguments to pass, what result to expect and how failure is reported. Start with one question. What does <code>printf</code> return? C17 is this course’s language baseline. Check the manual’s STANDARDS section before relying on a feature from POSIX or Linux. Use LIBRARY for linkage, SYNOPSIS for the declaration, DESCRIPTION for the behavior and RETURN VALUE for the result. The reading map below gives the remaining sections a purpose.",
         "guide": [
           {
             "title": "Look up the return value",
@@ -157,6 +157,19 @@ window.PART_ONE = {
             "title": "Look up ATTRIBUTES",
             "body": "In printf(3), find ATTRIBUTES and the row containing printf. Read the Attribute (Thread safety) and Value (MT-Safe locale). A thread is a flow of execution inside a program; the table describes documented Linux/glibc library interface conditions, not universal ISO C17 guarantees. Read the included authored explanation in docs/manual-attributes.md (original attributes(7) is not bundled). Do not change the shared global locale during concurrent locale-dependent calls, or assume that a safe call protects a shared formatting buffer or makes a sequence of calls indivisible. Return to this when you study Threads, Mutexes and Atomic operations in Part 8.",
             "command": "cat docs/manual-attributes.md"
+          },
+          {
+            "title": "Read the rest of the manual",
+            "body": "Use NAME to confirm the interface and section number. LIBRARY identifies the C library for printf (libc, -lc); an ordinary Linux C compiler-driver invocation links libc by default. SYNOPSIS names &lt;stdio.h&gt;, the return type and the format argument; the ellipsis allows extra arguments determined by the format. Chapter 4 explains function declarations, and later pointer lessons explain restrict and the other pointer annotations. Do not treat annotations for a newer language or implementation as paste-ready C17."
+          },
+          {
+            "title": "Read behavior, boundaries and versions",
+            "body": "Use DESCRIPTION and RETURN VALUE for the actual contract, ERRORS and ATTRIBUTES for documented failures and safety conditions, STANDARDS and HISTORY to separate the supported standard from older or extension behavior, and CAVEATS and BUGS to identify limits. The overlapping-buffer example in printf(3) describes undefined behavior; read the warning rather than execute it. EXAMPLES illustrate an interface, while SEE ALSO names related manual entries."
+          },
+          {
+            "title": "Transfer the reading method",
+            "body": "Select SEE ALSO in the lesson’s printf(3) reader and open its included puts(3) link. Read LIBRARY, SYNOPSIS, DESCRIPTION and RETURN VALUE. Return to Lesson 3; restore the starter and change the second printf call to puts(\"Progress: 100%%\");. Predict the complete lines, then run. Edit the string to 75% and run again. puts adds a newline and treats percent signs as ordinary characters. A successful nonnegative puts result is not a character-count guarantee. Run the independent native checker for the unchanged and both edited outputs.",
+            "command": "python3 tools/check_manual_literacy.py --compiler gcc"
           }
         ],
         "code": "#include <stdio.h>\n\nint main(void) {\n    int written = printf(\"Hi!\\n\");\n    printf(\"count=%d\\n\", written);\n    return 0;\n}\n",
@@ -386,8 +399,23 @@ window.PART_ONE = {
         "extension": "Add printf(\"%u %u\\n\", value, UINT_MAX); before return 0; to compare the actual unsigned values. Then add printf(\"int bytes=%zu bits per byte=%d max=%d\\n\", sizeof(int), CHAR_BIT, INT_MAX);. Run and identify the storage size in C bytes, the bits per C byte and the largest int on this target.",
         "exampleTable": {
           "caption": "Illustrative 4-bit unsigned range, 0 through 15. The actual unsigned int uses its own range.",
-          "headings": ["Start", "Subtract", "Wrapped value"],
-          "rows": [["0", "1", "15"], ["0", "2", "14"]]
+          "headings": [
+            "Start",
+            "Subtract",
+            "Wrapped value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "15"
+            ],
+            [
+              "0",
+              "2",
+              "14"
+            ]
+          ]
         },
         "prediction": "Will subtracting one from unsigned zero make the comparison true?"
       }
