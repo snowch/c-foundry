@@ -294,41 +294,56 @@ window.PART_EIGHT = {
     "topics": {
       "1": {
         "intro": "An atomic read-modify-write updates one atomic object without lost increments. Ordering other objects is a separate requirement.",
-        "explanation": "Each run initializes its own atomic counter to zero, gives four workers the same immutable number of increments and order, and joins before loading the total. Both relaxed and sequentially consistent atomic fetch-add operations are indivisible read-modify-write operations on the same object. All increments contribute to that object's atomic modification order; relaxed does not mean a non-atomic read or write. Successful joins establish completion before the final load. This invariant does not show an ordering difference for other objects. A relaxed flag is not enough to publish an ordinary payload; the next lessons treat ordering and publication separately.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct {\n    atomic_uint total;\n    unsigned increments;\n    memory_order order;\n} CounterRun;\n\nvoid *increment_counter(void *arg) {\n    CounterRun *run = arg;\n    for (unsigned i = 0; i < run->increments; ++i)\n        atomic_fetch_add_explicit(&run->total, 1, run->order);\n    return NULL;\n}\n\nunsigned joined_counter(memory_order order, unsigned increments) {\n    CounterRun run;\n    atomic_init(&run.total, 0);\n    run.increments = increments;\n    run.order = order;\n    pthread_t threads[4];\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_create(&threads[i], NULL, increment_counter, &run));\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_join(threads[i], NULL));\n    return atomic_load_explicit(&run.total, memory_order_relaxed);\n}\n\nint main(void) {\n    unsigned each = 1000;\n    unsigned relaxed = joined_counter(memory_order_relaxed, each);\n    unsigned sequential = joined_counter(memory_order_seq_cst, each);\n    printf(\"relaxed_total=%u seq_cst_total=%u expected=%u\\n\", relaxed, sequential, 4 * each);\n    return 0;\n}\n",
-        "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000",
-        "walkthrough": "Four workers each add one 1,000 times. The relaxed and seq_cst runs independently produce 4,000; all values fit unsigned on the target. The convenience atomic_fetch_add form uses seq_cst by default. No speed or lock-free guarantee follows from the result.",
+        "explanation": "Each run initializes its own atomic counter to zero, gives four workers the same immutable number of increments and order, and joins before loading the total. Both relaxed and sequentially consistent atomic fetch-add operations are indivisible read-modify-write operations on the same object. All increments contribute to that object's atomic modification order; relaxed does not mean a non-atomic read or write. Successful joins establish completion before the final load. This invariant does not show an ordering difference for other objects. A relaxed flag is not enough to publish an ordinary payload; the next lessons treat ordering and publication separately. In the subsequent two-worker comparison, each separate atomic load sees initial zero before the two-party barrier allows either atomic store. Each store writes 1, so the per-object modification order contains initial 0, first store 1, second store 1. No ordinary conflicting access is unsynchronized, but the compound increment loses an update. In the RMW variant both workers first rendezvous, then each fetch-add indivisibly reads its prior value and writes the next: modification order 0,1,2, returned prior values 0 and 1 in whichever thread order. The actual printed prior values are sorted after joins; sorting is not an observed interleaving.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct {\n    atomic_uint total;\n    unsigned increments;\n    memory_order order;\n} CounterRun;\n\nvoid *increment_counter(void *arg) {\n    CounterRun *run = arg;\n    for (unsigned i = 0; i < run->increments; ++i)\n        atomic_fetch_add_explicit(&run->total, 1, run->order);\n    return NULL;\n}\n\nunsigned joined_counter(memory_order order, unsigned increments) {\n    CounterRun run;\n    atomic_init(&run.total, 0);\n    run.increments = increments;\n    run.order = order;\n    pthread_t threads[4];\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_create(&threads[i], NULL, increment_counter, &run));\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_join(threads[i], NULL));\n    return atomic_load_explicit(&run.total, memory_order_relaxed);\n}\n\ntypedef struct {\n    atomic_uint total;\n    pthread_barrier_t barrier;\n    bool rmw;\n} PairRun;\ntypedef struct { PairRun *run; unsigned previous; } PairJob;\n\nvoid *pair_worker(void *arg) {\n    PairJob *job=arg; PairRun *run=job->run;\n    unsigned old=0;\n    if(!run->rmw) old=atomic_load_explicit(&run->total,memory_order_relaxed);\n    int result=pthread_barrier_wait(&run->barrier);\n    if(result!=0 && result!=PTHREAD_BARRIER_SERIAL_THREAD) exit(1);\n    if(run->rmw) old=atomic_fetch_add_explicit(&run->total,1,memory_order_relaxed);\n    else atomic_store_explicit(&run->total,old+1,memory_order_relaxed);\n    job->previous=old;\n    return NULL;\n}\nvoid compare_pair(bool rmw) {\n    PairRun run; atomic_init(&run.total,0); run.rmw=rmw;\n    CHECK(pthread_barrier_init(&run.barrier,NULL,2));\n    PairJob jobs[]={{&run,99},{&run,99}};\n    pthread_t a,b;\n    CHECK(pthread_create(&a,NULL,pair_worker,&jobs[0]));\n    CHECK(pthread_create(&b,NULL,pair_worker,&jobs[1]));\n    CHECK(pthread_join(a,NULL)); CHECK(pthread_join(b,NULL));\n    unsigned lo=jobs[0].previous,hi=jobs[1].previous;\n    if(lo>hi){unsigned swap=lo;lo=hi;hi=swap;}\n    printf(\"%s_total=%u %s=%u,%u\\n\",rmw?\"rmw\":\"separate\",\n           atomic_load_explicit(&run.total,memory_order_relaxed),\n           rmw?\"rmw_previous\":\"separate_loaded\",lo,hi);\n    CHECK(pthread_barrier_destroy(&run.barrier));\n}\n\nint main(void) {\n    unsigned each = 1000;\n    unsigned relaxed = joined_counter(memory_order_relaxed, each);\n    unsigned sequential = joined_counter(memory_order_seq_cst, each);\n    printf(\"relaxed_total=%u seq_cst_total=%u expected=%u\\n\", relaxed, sequential, 4 * each);\n    compare_pair(false);\n    compare_pair(true);\n    return 0;\n}\n",
+        "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000\nseparate_total=1 separate_loaded=0,0\nrmw_total=2 rmw_previous=0,1",
+        "walkthrough": "Four workers each add one 1,000 times. The relaxed and seq_cst runs independently produce 4,000; all values fit unsigned on the target. The convenience atomic_fetch_add form uses seq_cst by default. No speed or lock-free guarantee follows from the result. The two independent pair runs show that atomicity of a single load/store does not make the compound read-modify-write indivisible. separate_total=1 with both loaded zeros; rmw_total=2 with prior values 0 and 1 sorted.",
         "pitfall": "An atomic counter does not automatically protect a surrounding mutable table or pointer graph.",
-        "question": "Why does the relaxed counter still reach 4000?",
+        "question": "Why can the separate atomic load/store pair lose an increment?",
         "choices": [
-          "Each fetch-add is atomic on total, and all workers join before the final load",
-          "Relaxed orders every ordinary access as if there were a global mutex"
+          "The two distinct loads and stores are atomic but the compound increment is not indivisible",
+          "Relaxed makes the counter an ordinary non-atomic object"
         ],
         "answer": 0,
-        "why": "Atomicity of one object's updates and ordering of unrelated data are different guarantees. The join supplies the completion boundary.",
-        "tryit": "In Browser Linux select native/examples/atomics-1/main.c. Change each from 1000 to 250. Run edited source: relaxed_total=1000 seq_cst_total=1000 expected=1000. Explain why the order choice does not change this counter invariant. Do not infer payload publication from the totals.",
+        "why": "Both snapshots are zero before either store; both write one. For each fetch-add the prior value and update are one atomic operation in that object's modification order. The numeric total and ordering of unrelated objects are distinct guarantees.",
+        "tryit": "In Browser Linux select native/examples/atomics-1/main.c. Change each from 1000 to 250. Run edited source: relaxed_total=1000 seq_cst_total=1000 expected=1000. Explain why the order choice does not change this counter invariant. Do not infer payload publication from the totals. The additional two-worker comparison still prints separate_total=1 separate_loaded=0,0 and rmw_total=2 rmw_previous=0,1. Explain why both variants are data-race-free but only the indivisible fetch-add counts both increments.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
         ],
         "exampleTable": {
-          "caption": "What the two actual runs establish",
+          "caption": "Actual joined totals and sorted prior values; modification order derived from the source, not a trace",
           "headings": [
-            "Order of each fetch-add",
-            "Completed increments",
-            "What is not established"
+            "Operation case",
+            "Joined total",
+            "Loaded or returned prior values",
+            "Derived modification order"
           ],
           "rows": [
             [
-              "Relaxed",
-              "4 × 1000 = 4000",
-              "Ordering another object"
+              "Relaxed fetch-add (4 workers)",
+              "4000",
+              "Not recorded",
+              "0 … 4000"
             ],
             [
-              "Sequentially consistent",
-              "4 × 1000 = 4000",
-              "Speedup or lock-free implementation"
+              "Sequentially consistent fetch-add (4 workers)",
+              "4000",
+              "Not recorded",
+              "0 … 4000"
+            ],
+            [
+              "Separate atomic load/store (2 workers)",
+              "1",
+              "Both loaded 0",
+              "0 → 1 → 1"
+            ],
+            [
+              "Relaxed fetch-add (2 workers)",
+              "2",
+              "Returned 0 and 1",
+              "0 → 1 → 2"
             ]
           ]
         }
@@ -386,11 +401,11 @@ window.PART_EIGHT = {
       },
       "3": {
         "intro": "Release and acquire can publish initialized ordinary data when the acquiring load reads the released flag value.",
-        "explanation": "The worker fills both ordinary payload fields, then performs a release store of true to the atomic ready flag. main uses an acquire load until it observes the value true from that release. That synchronizes with the release: the earlier ordinary writes happen before main's subsequent ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store.",
+        "explanation": "Both ordinary payload writes are sequenced-before the release store of true to atomic ready. main uses an acquire load until it observes the value true from that release. The acquire reads-from that release, so the release synchronizes-with the acquire; the acquire is sequenced-before both ordinary reads. The transitive chain establishes happens-before from each ordinary write to the ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store.",
         "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <sched.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\natomic_bool ready;\ntypedef struct { int value, twice; } Payload;\nPayload payload;\n\nvoid *publish_payload(void *unused) {\n    (void)unused;\n    payload.value = 42;\n    payload.twice = payload.value * 2;\n    atomic_store_explicit(&ready, true, memory_order_release);\n    return NULL;\n}\nint main(void) {\n    atomic_init(&ready, false);\n    pthread_t writer;\n    CHECK(pthread_create(&writer, NULL, publish_payload, NULL));\n    while (!atomic_load_explicit(&ready, memory_order_acquire))\n        sched_yield();\n    int value = payload.value, twice = payload.twice;\n    CHECK(pthread_join(writer, NULL));\n    printf(\"published=%d twice=%d\\n\", value, twice);\n    return 0;\n}\n",
         "expected": "published=42 twice=84",
         "walkthrough": "The release publishes value=42 and twice=84; acquire observes true, then main reads those fields. The model is an ordering dependency, not a measured scheduler trace.",
-        "pitfall": "A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee.",
+        "pitfall": "A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee. A successful join before the reads is a separate valid protocol; it cannot order reads that already happened before join.",
         "question": "To publish payload safely, which load must read the true value written by ready’s release store?",
         "choices": [
           "The acquire load of ready",
@@ -398,7 +413,7 @@ window.PART_EIGHT = {
         ],
         "answer": 0,
         "why": "The acquire load of ready must observe the true written by the release store. Loads that still read false do not yet establish this payload-publication relationship.",
-        "tryit": "In Browser Linux change payload.value = 42 to 17 and keep release/acquire. Run edited source: published=17 twice=34. Point to both ordinary writes and the acquire observation that must precede the reader's ordinary reads.",
+        "tryit": "In Browser Linux change payload.value = 42 to 17 and keep release/acquire. Run edited source: published=17 twice=34. Point to both ordinary writes and the acquire observation that must precede the reader's ordinary reads. For a separate valid join-completion variant, restore 42. In main.c replace the while (!atomic_load_explicit(&ready, memory_order_acquire)) loop (including sched_yield()), the following int value/twice declaration, and the following CHECK(pthread_join(writer, NULL)); with exactly two statements in this order: CHECK(pthread_join(writer, NULL)); then int value = payload.value, twice = payload.twice;. Run edited source. Expected published=42 twice=84. In this variant the successful join establishes completion before both reads; no polling occurs. Do not weaken the flag synchronization when using the original read-before-join path.",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -432,7 +447,7 @@ window.PART_EIGHT = {
       "tasks": [
         "Run atomics-1 with both orders and the edited 250 increments; explain the invariant and join.",
         "Run atomics-2 and compare the actual impossible-pair count with the total-order table. Do not interpret the table as a measured schedule.",
-        "Run atomics-3 with payload value 17; explain why the acquire observation, not the later join, orders both ordinary reads.",
+        "Run atomics-3 with payload value 17; explain why the acquire observation, not the later join, orders both ordinary reads. Then restore 42 and follow the exact join-first edit with no polling; compare the named sequencing and synchronization edges.",
         "Run atomics-4 and the edited local loop. List each shared field in your own queue/database with its synchronization protocol. Choose Open Browser Linux and run make check-examples PART=8."
       ],
       "checks": [
@@ -510,7 +525,7 @@ window.PART_EIGHT = {
       },
       "2": {
         "intro": "A queue owns its copied slots, not every object a caller might refer to. Separate the caller's value, the admitted value, and a rejection status.",
-        "explanation": "This focused admission fixture uses the exact Chapter 36 queue implementation (queue.c and queue.h). offer_work copies the int into the bounded ring under its lock. The caller changes its own object from 7 to 9, but the first queued value remains 7. The remaining three slots receive 1,2,3. The full queue is closed before attempting another offer, so that offer rejects rather than blocking; the caller keeps 9. Closed admission does not discard queued values. All four are drained; a further empty take preserves 77. This fixture is single-threaded to isolate ownership; Chapter 36's actual condition-wait tests separately exercise blocked admissions and wakeups.",
+        "explanation": "This focused admission fixture uses the exact Chapter 36 queue implementation (queue.c and queue.h). offer_work copies the int into the bounded ring under its lock. The caller changes its own object from 7 to 9, but the first queued value remains 7. The remaining three slots receive 1,2,3. The full queue is closed before attempting another offer, so that offer rejects rather than blocking; the caller keeps 9. Closed admission does not discard queued values. All four are drained; a further empty take preserves 77. This fixture is single-threaded to isolate ownership; Chapter 36's actual condition-wait tests separately exercise blocked admissions and wakeups. The integer carries no allocated resource. For a separate actual heap-ownership exercise, run python3 tools/check_owned_requests.py --compiler gcc in Browser Linux and inspect native/owned-requests/owned.c. It moves a caller's owning pointer into a slot only on successful admission, clears it, and moves it to an empty worker owner on dequeue. Full or closed rejection leaves the caller as owner; copying a pointer is not cloning its target. Execution returns a copied reply; even a rejected execution releases its request. The serialized fixture drains accepted requests, releases the closed-rejected caller object and checks one release per ID.",
         "code": "#define _POSIX_C_SOURCE 200809L\n#include \"queue.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nint main(void) {\n    WorkQueue q; init_work(&q);\n    int caller = 7;\n    if (!offer_work(&q, caller)) return 1;\n    caller = 9;\n    for (int i = 1; i < WORK_CAP; ++i)\n        if (!offer_work(&q, i)) return 1;\n\n    close_work(&q);\n    bool rejected = !offer_work(&q, caller);\n    printf(\"capacity=%d caller=%d closed_rejected=%d\\n\", WORK_CAP, caller, rejected);\n    int copied = 77;\n    bool accepted = take_work(&q, &copied);\n    printf(\"copied=%d original_admitted=%d\\n\", copied, accepted);\n    printf(\"remaining_ids=\");\n    int value; size_t drained = accepted ? 1 : 0;\n    while (take_work(&q, &value)) {\n        printf(\"%s%d\", drained == 1 ? \"\" : \",\", value);\n        ++drained;\n    }\n    value = 77;\n    bool preserved = !take_work(&q, &value) && value == 77;\n    printf(\"\\ndrained=%zu closed_empty_preserved=%d\\n\", drained, preserved);\n    destroy_work(&q);\n    return 0;\n}\n",
         "expected": "capacity=4 caller=9 closed_rejected=1\ncopied=7 original_admitted=1\nremaining_ids=1,2,3\ndrained=4 closed_empty_preserved=1",
         "walkthrough": "The first take sees 7 even though caller now holds 9. The remaining IDs appear in FIFO order; the closed queue rejects the extra offer, drains four values, then preserves the empty-result sentinel. The capacity policy is wait while open and full, reject when closed.",
@@ -522,7 +537,7 @@ window.PART_EIGHT = {
         ],
         "answer": 0,
         "why": "Queue admission copies the value only. Execution and durable acknowledgement require separate protocols.",
-        "tryit": "Change caller = 9 to caller = 12. Run edited source: caller=12 but copied=7; the closed rejection stays 1. Change WORK_CAP = 4 to 3 in queue.h separately: remaining_ids=1,2 and drained=3. Explain the ownership boundary.",
+        "tryit": "Change caller = 9 to caller = 12. Run edited source: caller=12 but copied=7; the closed rejection stays 1. Change WORK_CAP = 4 to 3 in queue.h separately: remaining_ids=1,2 and drained=3. Explain the ownership boundary. Then run python3 tools/check_owned_requests.py --compiler gcc and repeat with --sanitize where available. Expect transferred=1 full_retained=1 closed_retained=1 drained=1; replies=1:ok:5,2:reject:5,3:ok:12; released=1,1,1,1 exactly_once=1. Identify the sole owner and release point for each ID.",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -532,11 +547,46 @@ window.PART_EIGHT = {
           "main.c": "#define _POSIX_C_SOURCE 200809L\n#include \"queue.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nint main(void) {\n    WorkQueue q; init_work(&q);\n    int caller = 7;\n    if (!offer_work(&q, caller)) return 1;\n    caller = 9;\n    for (int i = 1; i < WORK_CAP; ++i)\n        if (!offer_work(&q, i)) return 1;\n\n    close_work(&q);\n    bool rejected = !offer_work(&q, caller);\n    printf(\"capacity=%d caller=%d closed_rejected=%d\\n\", WORK_CAP, caller, rejected);\n    int copied = 77;\n    bool accepted = take_work(&q, &copied);\n    printf(\"copied=%d original_admitted=%d\\n\", copied, accepted);\n    printf(\"remaining_ids=\");\n    int value; size_t drained = accepted ? 1 : 0;\n    while (take_work(&q, &value)) {\n        printf(\"%s%d\", drained == 1 ? \"\" : \",\", value);\n        ++drained;\n    }\n    value = 77;\n    bool preserved = !take_work(&q, &value) && value == 77;\n    printf(\"\\ndrained=%zu closed_empty_preserved=%d\\n\", drained, preserved);\n    destroy_work(&q);\n    return 0;\n}\n",
           "queue.h": "#ifndef CF_WORK_QUEUE_H\n#define CF_WORK_QUEUE_H\n#include <pthread.h>\n#include <stdbool.h>\n#include <stddef.h>\n\nenum { WORK_CAP = 4 };\n_Static_assert(WORK_CAP > 0, \"queue capacity must be positive\");\ntypedef struct {\n    int data[WORK_CAP];\n    size_t head, count;\n    bool closed;\n    pthread_mutex_t lock;\n    pthread_cond_t ready, space;\n} WorkQueue;\n\nvoid init_work(WorkQueue *q);\nbool offer_work(WorkQueue *q, int value);\nbool take_work(WorkQueue *q, int *out);\nvoid close_work(WorkQueue *q);\nvoid destroy_work(WorkQueue *q);\n#endif\n",
           "queue.c": "#include \"queue.h\"\n#include <stdio.h>\n#include <stdlib.h>\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nvoid init_work(WorkQueue *q) {\n    q->head = q->count = 0; q->closed = false;\n    CHECK(pthread_mutex_init(&q->lock, NULL));\n    CHECK(pthread_cond_init(&q->ready, NULL));\n    CHECK(pthread_cond_init(&q->space, NULL));\n}\nbool offer_work(WorkQueue *q, int value) {\n    CHECK(pthread_mutex_lock(&q->lock));\n    while (q->count == WORK_CAP && !q->closed)\n        CHECK(pthread_cond_wait(&q->space, &q->lock));\n    if (q->closed) {\n        CHECK(pthread_mutex_unlock(&q->lock));\n        return false;\n    }\n    q->data[(q->head + q->count) % WORK_CAP] = value;\n    ++q->count;\n    CHECK(pthread_cond_signal(&q->ready));\n    CHECK(pthread_mutex_unlock(&q->lock));\n    return true;\n}\nbool take_work(WorkQueue *q, int *out) {\n    CHECK(pthread_mutex_lock(&q->lock));\n    while (!q->count && !q->closed)\n        CHECK(pthread_cond_wait(&q->ready, &q->lock));\n    if (!q->count) {\n        CHECK(pthread_mutex_unlock(&q->lock));\n        return false;\n    }\n    *out = q->data[q->head];\n    q->head = (q->head + 1) % WORK_CAP;\n    --q->count;\n    CHECK(pthread_cond_signal(&q->space));\n    CHECK(pthread_mutex_unlock(&q->lock));\n    return true;\n}\nvoid close_work(WorkQueue *q) {\n    CHECK(pthread_mutex_lock(&q->lock));\n    q->closed = true;\n    CHECK(pthread_cond_broadcast(&q->ready));\n    CHECK(pthread_cond_broadcast(&q->space));\n    CHECK(pthread_mutex_unlock(&q->lock));\n}\nvoid destroy_work(WorkQueue *q) {\n    CHECK(pthread_cond_destroy(&q->ready));\n    CHECK(pthread_cond_destroy(&q->space));\n    CHECK(pthread_mutex_destroy(&q->lock));\n}\n"
+        },
+        "exampleTable": {
+          "caption": "Separate actual heap-ownership fixture (native/owned-requests/owned.c)",
+          "headings": [
+            "Boundary",
+            "Owner after action",
+            "Release responsibility"
+          ],
+          "rows": [
+            [
+              "Offer accepted",
+              "Queue slot; caller pointer cleared",
+              "Queue must drain or transfer"
+            ],
+            [
+              "Full or closed rejected",
+              "Caller retains request",
+              "Caller releases if not retried"
+            ],
+            [
+              "Dequeue succeeds",
+              "Worker receives pointer; slot cleared",
+              "Worker releases after success or rejection"
+            ],
+            [
+              "Copied response",
+              "No request pointer in reply",
+              "Worker still releases exactly once"
+            ],
+            [
+              "Close / drain",
+              "Remaining accepted slots transferred",
+              "Drain each; rejected caller releases its own"
+            ]
+          ]
         }
       },
       "3": {
         "intro": "Give one writer exclusive ownership of in-memory state. A queued request is not an executed request; a copied result or error acknowledges what the writer actually did.",
-        "explanation": "The producer queues copied IDs 1 through 8, then closes. The sole writer reads an ID, applies its numeric delta only if accepted by this teaching policy, and writes a copied Ack with ID, status and state after the request. Only the writer modifies state and replies; main reads them after both joins. The actual first run applies all eight; the second deliberately rejects ID 3 after admission, leaves state unchanged at that point and continues. Both runs produce one reply per admitted ID; main checks each ID, status and running result against separate expectations. There is no pointer to mutable state handed back, live response channel or durable acknowledgement.",
+        "explanation": "The producer queues copied IDs 1 through 8, then closes. The sole writer reads an ID, applies its numeric delta only if accepted by this teaching policy, and writes a copied Ack with ID, status and state after the request. Only the writer modifies state and replies; main reads them after both joins. The actual first run applies all eight; the second deliberately rejects ID 3 after admission, leaves state unchanged at that point and continues. Both runs produce one reply per admitted ID; main checks each ID, status and running result against separate expectations. There is no pointer to mutable state handed back, live response channel or durable acknowledgement. To bridge to a real table, revisit the <a href=\"#/chapter/tables/practice\">Chapter 22 independent table workshop</a> and native/examples/tables-5.c. Its supplied table contract checks insert, duplicate rejection, score update and deletion; the chapter workshop asks you to wrap actual operation statuses in copied request-ID replies. This is a learner extension, not already implemented in the aggregate starter.",
         "code": "#define _POSIX_C_SOURCE 200809L\n#include \"queue.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nenum { WORK_ITEMS = 8 };\ntypedef struct { int id; bool ok; long after; } Ack;\ntypedef struct {\n    WorkQueue *queue;\n    int reject_id;\n    Ack replies[WORK_ITEMS];\n    size_t count;\n    long state;\n} Service;\n\nvoid *submit(void *arg) {\n    Service *s = arg;\n    for (int id = 1; id <= WORK_ITEMS; ++id)\n        if (!offer_work(s->queue, id)) return NULL;\n    close_work(s->queue);\n    return NULL;\n}\nvoid *writer(void *arg) {\n    Service *s = arg;\n    int id;\n    while (take_work(s->queue, &id)) {\n        if (s->count == WORK_ITEMS) exit(1);\n        bool ok = id >= 1 && id <= WORK_ITEMS && id != s->reject_id;\n        if (ok) s->state += id;\n        s->replies[s->count++] = (Ack){id, ok, s->state};\n    }\n    return NULL;\n}\nvoid run_service(int reject_id) {\n    WorkQueue q; init_work(&q);\n    Service s = {.queue = &q, .reject_id = reject_id};\n    pthread_t producer, owner;\n    CHECK(pthread_create(&owner, NULL, writer, &s));\n    CHECK(pthread_create(&producer, NULL, submit, &s));\n    CHECK(pthread_join(producer, NULL));\n    CHECK(pthread_join(owner, NULL));\n\n    size_t applied = 0; long expected = 0;\n    bool complete = s.count == WORK_ITEMS;\n    printf(\"acks=\");\n    for (size_t i = 0; i < s.count; ++i) {\n        int want_id = (int)i + 1;\n        bool want_ok = want_id != reject_id;\n        if (want_ok) expected += want_id;\n        Ack ack = s.replies[i];\n        complete = complete && ack.id == want_id && ack.ok == want_ok && ack.after == expected;\n        if (ack.ok) ++applied;\n        printf(\"%s%d:%s:%ld\", i ? \",\" : \"\", ack.id, ack.ok ? \"ok\" : \"reject\", ack.after);\n    }\n    printf(\"\\nreject_id=%d writer_state=%ld processed=%zu applied=%zu ack_ok=%d\\n\",\n           reject_id, s.state, s.count, applied, complete && s.state == expected);\n    destroy_work(&q);\n}\nint main(void) {\n    run_service(0);\n    run_service(3);\n    return 0;\n}\n",
         "expected": "acks=1:ok:1,2:ok:3,3:ok:6,4:ok:10,5:ok:15,6:ok:21,7:ok:28,8:ok:36\nreject_id=0 writer_state=36 processed=8 applied=8 ack_ok=1\nacks=1:ok:1,2:ok:3,3:reject:3,4:ok:7,5:ok:12,6:ok:18,7:ok:25,8:ok:33\nreject_id=3 writer_state=33 processed=8 applied=7 ack_ok=1",
         "walkthrough": "The first run reaches 36. In the second run, ID 3 is admitted and processed but not applied: its reply is 3:reject:3. The next request applies 4 to reach 7; the final state is 33 and applied is 7. A response after execution is different from successful queue admission or storage synchronization.",
@@ -592,7 +642,7 @@ window.PART_EIGHT = {
       },
       "4": {
         "intro": "Shutdown must wake blocked participants and decide what happens to already accepted work. Cooperative closure is easier to reason about than abrupt cancellation.",
-        "explanation": "Each independently initialized run starts a producer and consumer. The producer copies eight IDs, closes twice, and returns. The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output. Only then does it destroy synchronization objects. The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1. This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules. <a href=\"#/tools/threadsanitizer\">Read the optional ThreadSanitizer note</a> for detector scope and limitations.",
+        "explanation": "Each independently initialized run starts a producer and consumer. The producer copies eight IDs, closes twice, and returns. The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output. Only then does it destroy synchronization objects. The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1. This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules. <a href=\"#/tools/threadsanitizer\">Read the optional ThreadSanitizer note</a> for detector scope and limitations. Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure. The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown. A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner. No owner should release an already transferred object. That policy and asynchronous cancellation are not implemented here.",
         "code": "#define _POSIX_C_SOURCE 200809L\n#include \"queue.h\"\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\nenum { WORK_ITEMS = 8 };\ntypedef struct {\n    WorkQueue *queue;\n    int ids[WORK_ITEMS];\n    size_t count;\n    long total;\n} Run;\nvoid *produce(void *arg) {\n    Run *run = arg;\n    for (int i = 1; i <= WORK_ITEMS; ++i)\n        if (!offer_work(run->queue, i)) return NULL;\n    close_work(run->queue);\n    close_work(run->queue);\n    return NULL;\n}\nvoid *consume(void *arg) {\n    Run *run = arg;\n    int value;\n    while (take_work(run->queue, &value)) {\n        if (run->count == WORK_ITEMS) exit(1);\n        run->ids[run->count++] = value;\n        run->total += value;\n    }\n    return NULL;\n}\nbool cycle(void) {\n    WorkQueue q; init_work(&q);\n    Run run = {.queue = &q};\n    pthread_t a, b;\n    CHECK(pthread_create(&b, NULL, consume, &run));\n    CHECK(pthread_create(&a, NULL, produce, &run));\n    CHECK(pthread_join(a, NULL));\n    CHECK(pthread_join(b, NULL));\n    bool ok = run.count == WORK_ITEMS && run.total == 36;\n    for (size_t i = 0; i < run.count; ++i)\n        if (run.ids[i] != (int)i + 1) ok = false;\n    int out = 77;\n    if (offer_work(&q, 99) || take_work(&q, &out) || out != 77) ok = false;\n    destroy_work(&q);\n    return ok;\n}\nint main(void) {\n    unsigned cycles = 20;\n    for (unsigned run = 0; run < cycles; ++run)\n        if (!cycle()) return 1;\n    printf(\"%u start-drain-join cycles passed\\n\", cycles);\n    return 0;\n}\n",
         "expected": "20 start-drain-join cycles passed",
         "walkthrough": "Twenty independent finite runs check exact FIFO IDs 1 through 8, total 36, closed rejection, empty preservation and completed joins. The lifecycle model orders dependencies: main may begin joining earlier, but both joins must return before destruction. No sleeps or observed schedule assumptions.",
@@ -622,13 +672,16 @@ window.PART_EIGHT = {
       "tasks": [
         "Run concurrent-storage-1 and compare the actual standard thread result with the POSIX API taught earlier.",
         "Run concurrent-storage-2 with edited caller and capacity; distinguish copied admission, rejected offer and retained caller ownership.",
+        "Run the separate actual owned-request fixture: python3 tools/check_owned_requests.py --compiler gcc. Read native/owned-requests/README.md and owned.c; verify successful transfer, full/closed caller retention, rejected execution and exactly one release per ID. Repeat with --sanitize if available.",
         "Run concurrent-storage-3 with six IDs. Inspect every reply and the rejected ID 3; describe how a real response channel and durable acknowledgement would differ.",
+        "Revisit the Chapter 22 table workshop (#/chapter/tables/practice) and native/examples/tables-5.c. Run make example EXAMPLE=tables-5 RUN_ONLY=1 to see 2 | Grace | 88 and table contract passed; make example EXAMPLE=tables-5 checks that output. Extend a separate draft of the owner with request IDs 1: insert Ada90 ID1 → OK; 2: insert Grace80 ID2 → OK; 3: duplicate ID2 Other0 → DUPLICATE; 4: update ID2 score88 → OK; 5: delete ID1 → OK. Return copied request ID and Status from the actual table API. Compare every intermediate logical state using the independent table fixture in Chapter 22; final row is only ID2 Grace88. The queued int fixture does not do this automatically.",
         "Run concurrent-storage-4 with 25 cycles, then python3 tools/check_coordination.py --compiler gcc for full/empty blocked wait and closure fixtures. Use Open Browser Linux to run make check-examples PART=8."
       ],
       "checks": [
         "Every admitted request obtains one copied reply or a drained value. Rejected execution leaves the writer state unchanged at that request; rejected admission retains ownership.",
         "Both joins return before destruction, shutdown broadcasts the conditions, and closed-empty take preserves output.",
-        "Distinguish a finite test from starvation freedom, asynchronous cancellation and durable storage guarantees."
+        "Distinguish a finite test from starvation freedom, asynchronous cancellation and durable storage guarantees.",
+        "The separate owned fixture proves transfer and release for its four distinct allocated IDs; do not attribute heap ownership transfer to copied integers. In your table extension distinguish successful admission from copied execution statuses and any future durable commit."
       ],
       "example": "concurrent-storage-4",
       "command": "make check-examples PART=8"

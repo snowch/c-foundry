@@ -1329,14 +1329,14 @@ function learningFigure(model, id, cls='concept-diagram') {
   "publication": {
     "title": "Release/acquire can publish earlier writes",
     "caption": "The acquiring load must observe the value from the releasing store.",
-    "description": "The writer stores payload.value=42 and payload.twice=84, then stores true to ready with release ordering. The reader loads ready with acquire ordering until it reads the released true value. That synchronizes with the release; the earlier ordinary writes happen before the reader's later ordinary reads. The reader copies both fields before joining. This establishes one-shot publication, not scheduling time.",
+    "description": "Writer ordinary stores payload.value=42 and payload.twice=84 are sequenced-before release store ready=true. The reader acquire reads-from that release, so release synchronizes-with acquire. Acquire is sequenced-before both ordinary reads; therefore both writes happen-before those reads. The reader copies both fields before joining. This is an example ordering, not measured scheduling time.",
     "kind": "lanes",
     "data": [
       {
         "label": "Writer · program order",
         "cards": [
           {
-            "label": "Before release",
+            "label": "Sequenced-before release",
             "value": "payload.value = 42",
             "detail": "payload.twice = 84",
             "state": "normal"
@@ -1355,11 +1355,11 @@ function learningFigure(model, id, cls='concept-diagram') {
           {
             "label": "Observe publication",
             "value": "load ready == true",
-            "detail": "acquire reads that release",
+            "detail": "acquire reads-from that release",
             "state": "active"
           },
           {
-            "label": "After acquire",
+            "label": "Sequenced-after acquire",
             "value": "read both fields",
             "detail": "sees 42 and 84 before join",
             "state": "normal"
@@ -1370,8 +1370,8 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "atomics/3"
     ],
-    "note": "The ordering arrow depends on that read-from relationship. This is a one-shot protocol; reusing the flag requires a new protocol.",
-    "bridge": "If this acquire reads that release: synchronizes-with ↓"
+    "note": "The ordinary writes happen-before the ordinary reads via the named sequenced-before and synchronizes-with edges. Reusing this one-shot flag needs a new protocol; the alternate join-first variant does not poll.",
+    "bridge": "Acquire reads-from release: synchronizes-with ↓"
   },
   "bounded-work": {
     "title": "A bounded queue separates admission from execution",
