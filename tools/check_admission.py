@@ -37,4 +37,3 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-admission-') as work:
         injected=subprocess.run([str(binary),'--injected-error'],capture_output=True,text=True,timeout=10)
         assert injected.returncode==1 and injected.stdout=='' and injected.stderr==f'thread error {errno.EINVAL}\n',injected
         print(f'PASS injected non-timeout error: capacity {capacity}')
-
