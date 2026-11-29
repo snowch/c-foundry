@@ -85,3 +85,12 @@ links without LTO, checks three bounded valid inputs and inspects actual linked
 call targets. The recorded x86-64 model follows the -O2 listing; the -O0
 listing illustrates frame-pointer allocation, not a C requirement. Guest i586
 may use stack arguments. No physical timing or arbitrary trace is implied.
+
+## Loop conditions and backedges
+
+Run `python3 tools/check_machine_loop.py --compiler gcc` (or clang) from the
+course root. It checks four actual bounded counts at -O0, -O1 and -O2 and
+writes full assembly and object/executable artifacts. The interactive model
+follows the recorded GCC x86-64 -O1 comparison and backedge, not a universal
+compiler output or measured branch predictor. Other compilers may transform
+the loop while preserving the C results.

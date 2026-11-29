@@ -1,12 +1,12 @@
 /* The models describe the recorded compiler listing, not a runtime trace. */
 (() => {
-  const evidence = window.MACHINE_EVIDENCE, buildEvidence=window.BUILD_EVIDENCE, callEvidence=window.CALL_EVIDENCE;
+  const evidence = window.MACHINE_EVIDENCE, buildEvidence=window.BUILD_EVIDENCE, callEvidence=window.CALL_EVIDENCE, loopEvidence=window.LOOP_EVIDENCE;
   const buildStages=["Preprocess both C files","Compile to assembly","Assemble relocatable objects","Link the objects","Load and run"];
   const esc = value => String(value).replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false};
+  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -91,6 +91,16 @@
       related:[['larger-programs/1','Review separate compilation']],
       transfer:{question:'For input 7, what does plus_one return in EAX, and what does double_next return?',snippet:'int result = double_next(7);',fields:[['callee','Callee result'],['caller','Caller result']],expected:['8','16'],correct:'Correct. The callee returns 8; the caller doubles it to 16. The actual native driver checks both levels of optimization.',incorrect:'Not yet. Add one in plus_one, then double that result in double_next.'},
       application:'TinyDB passes values and pointers between query, row and storage functions. The ABI is a compiler/target convention, not a fixed location for every C variable. This is not a trace of arbitrary edits.'
+    },
+    loop:{
+      title:'Loop control: comparison, backedge and accumulated result',anchor:'control-flow/3',
+      prereq:'Know a C for loop, its condition, increment and accumulator. Review the C loop and earlier branch slice first.',
+      sourceIntro:'This full C function sums indexes from zero up to, but not including, count. The four small nonnegative counts shown are valid; every sum and increment is representable as int.',
+      sourceFacts:'The actual GCC x86-64 -O1 listing passes count in EDI, uses EAX as an index and EDX as the accumulator, then copies the final sum to EAX. testl sets flags; jle checks signed less-or-equal. For these nonnegative inputs, SF and OF are zero after testl, so zero alone takes that guard. cmpl compares count with the incremented index; jne takes the backedge when ZF is zero. The model tracks ZF, not every flag or register. movl preserves flags, and addl updates them. Labels mark locations, not instructions.',
+      inputs:[['0','0 (skip the loop)'],['1','1 (one iteration)'],['3','3 (worked count)'],['4','4 (transfer count)']],
+      related:[['control-flow/1','Review conditional branching']],
+      transfer:{question:'For count 4, how many body additions execute in the recorded model and what int is returned?',snippet:'int result = sum_indices(4);',fields:[['iterations','Body additions'],['result','Returned int']],expected:['4','6'],correct:'Correct. Indexes 0, 1, 2 and 3 enter the body. The sum is 6; the final comparison exits the loop.',incorrect:'Not yet. Count visits from index zero while index < 4. Include zero as a visit even though adding it does not change the sum.'},
+      application:'TinyDB can scan rows with an index and accumulate a count or sum. Each next sum depends on the previous sum; the next index and comparison depend on the increment. A processor can predict a branch before its actual outcome is known, but this model uses the actual comparison outcome; it neither models prediction accuracy nor measures cycles, cache or throughput. Other compilers and optimization levels may transform the loop.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -163,8 +173,37 @@
       {active:6,what:'Return from double_next.',why:'ret consumes the outer return address and advances RSP. The outer caller receives the final int in EAX.',state:[x,result,'0x1010',none,none,'outer caller']}
     ];
   }
-  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
-  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps};
+  function loopSteps(input){
+    const count=Number(input),listing=loopEvidence.instructions,rows=[];
+    let eax='not yet assigned',edx='not yet assigned',zf='not yet set';
+    const add=(active,next,what,why,flow)=>rows.push({active,what,why,flow,state:[count,eax,edx,zf,next===null?'caller':listing[next]]});
+    add(-1,0,'Enter sum_indices with count.','EDI holds the supplied int; the index and sum have not been assigned by this function.','Count → EDI');
+    zf=Number(count===0);
+    add(0,1,'Test count against zero.','testl EDI, EDI sets ZF from whether count is zero. For nonnegative inputs SF and OF are zero.','EDI → guard flags');
+    add(1,count===0?13:2,count===0?'Take jle to the zero-count path.':'Do not take jle; initialize the loop.',count===0?'ZF is 1, so the signed less-or-equal guard succeeds.':'ZF, SF and OF are zero, so the signed less-or-equal guard fails.','Guard flags → next instruction');
+    if(count===0){
+      edx=0;add(13,14,'Set the accumulator to zero.','movl writes EDX and preserves the flags.','0 → EDX');
+      add(14,10,'Jump to the return path.','jmp transfers control unconditionally to .L1; no loop body executes.','Jump → .L1');
+    }else{
+      eax=0;add(2,3,'Initialize the index to zero.','movl writes EAX without changing flags.','0 → EAX');
+      edx=0;add(3,5,'Initialize the accumulator to zero.','movl writes EDX without changing flags.','0 → EDX');
+      while(eax<count){
+        const index=eax;edx+=eax;zf=Number(edx===0);
+        add(5,6,'Add index '+index+' to the accumulator.','The next sum depends on the old sum and index; addl writes EDX and updates flags, including ZF.','EAX + EDX → EDX');
+        eax++;zf=Number(eax===0);
+        add(6,7,'Increment the index to '+eax+'.','The next index depends on the previous index; addl writes EAX and updates flags.','EAX + 1 → EAX');
+        zf=Number(count===eax);
+        add(7,8,'Compare count with the incremented index.','cmpl sets flags for EDI minus EAX; it does not change either operand. ZF is 1 exactly when equal.','EDI − EAX → comparison flags');
+        add(8,zf?10:5,zf?'Do not take jne; leave the loop.':'Take jne back to .L3.','jne tests ZF. '+(zf?'Count equals the index.':'Count differs from the index; repeat the body.'),'ZF → next instruction');
+      }
+    }
+    eax=edx;
+    add(10,11,'Copy the accumulated sum to EAX.','The ABI returns int in EAX; the earlier index value is no longer needed. movl preserves flags.','EDX → EAX');
+    add(11,null,'Return the final int.','The return resumes the caller, which receives EAX. The modeled result matches the actual native driver for this input.','EAX → caller result');
+    return rows;
+  }
+  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
@@ -188,7 +227,7 @@
       if(checked[id]&&feedback.textContent==='Predict both fields, then check.')feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function buildArtifacts(){
@@ -198,6 +237,7 @@
   }
   function evidenceMarkup(id){
     if(id==='build')return buildArtifacts();
+    if(id==='loop')return '<details class="machine-evidence"><summary>Actual compiler loop listings and output</summary>'+paragraph(loopEvidence.version+' · '+loopEvidence.target+' · '+loopEvidence.abi+'; '+loopEvidence.flags)+Object.entries(loopEvidence.levels).map(([level,c])=>'<h4>'+esc(level)+'</h4>'+code(c.assembly)).join('')+paragraph('The model follows the actual recorded -O1 listing. Labels and directives are not executed instructions. A compiler may transform the loop; compare listings, not an assumed instruction count.')+code(loopEvidence.output)+paragraph('In Browser Linux or native Linux from the repository root:')+code('python3 tools/check_machine_loop.py --compiler gcc\npython3 tools/check_machine_loop.py --compiler clang')+'<p><a href="#/linux">Open Browser Linux</a></p></details>';
     if(id==='call')return '<details class="machine-evidence"><summary>Actual call compiler and linked disassembly evidence</summary>'+paragraph(callEvidence.version+' · '+callEvidence.target+' · '+callEvidence.abi+'; separate C translation units, no link-time optimization. '+callEvidence.flags)+
       Object.entries(callEvidence.levels).map(([level,c])=>'<h4>'+esc(level)+'</h4><h5>Complete double_next assembly</h5>'+code(c.caller)+'<h5>Complete plus_one assembly</h5>'+code(c.callee)+'<h5>Linked double_next</h5>'+code(c.linkedCaller)+'<h5>Linked plus_one</h5>'+code(c.linkedCallee)).join('')+paragraph('The model follows the recorded -O2 call path. Compare the -O0 use of a frame pointer and spills; neither is required by C. The actual guest target can use stack arguments instead.')+code(callEvidence.output)+paragraph('In Browser Linux or native Linux, from the repository root, run:')+code('python3 tools/check_machine_call.py --compiler gcc\npython3 tools/check_machine_call.py --compiler clang')+'<p><a href="#/linux">Open Browser Linux</a></p></details>';
     const l=evidence.listings[id];
@@ -235,18 +275,18 @@
     return '<figure class="machine-width-bits" aria-label="Input byte and 32-bit extension"><p>Input DIL, bits 7 to 0</p><div class="machine-width-cells">'+v.bits.split('').map((bit,i)=>'<span data-machine-width-bit="'+(7-i)+'">'+bit+'</span>').join('')+'</div><p>Result EAX, upper 24 bits</p><code data-machine-width-extension>'+widthExtension(input,index)+'</code><p>Result EAX, low 8 bits: <code data-machine-width-low>'+(index===0?'not yet assigned':v.bits)+'</code></p><figcaption data-machine-width-caption>'+widthCaption(input,index)+'</figcaption></figure>';
   }
   function model(id,embedded=false){
-    const build=id==='build',call=id==='call',slice=slices[id],l=build?{instructions:buildStages}:call?callEvidence:evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
-    const sourceMarkup=call?'<p>Separate complete C files and driver:</p>'+callEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):build?'<p>These are separate files; do not combine them into one C source.</p>'+buildEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):code(l.source);
+    const build=id==='build',call=id==='call',loop=id==='loop',slice=slices[id],l=build?{instructions:buildStages}:call?callEvidence:loop?loopEvidence:evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
+    const sourceMarkup=loop?'<p>Separate complete function and driver:</p>'+loopEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):call?'<p>Separate complete C files and driver:</p>'+callEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):build?'<p>These are separate files; do not combine them into one C source.</p>'+buildEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):code(l.source);
     const optionList=slice.inputs.map(([v,text])=>'<option value="'+esc(v)+'">'+esc(text)+'</option>').join('');
     const instructionList=l.instructions.map(i=>'<li><code>'+esc(i)+'</code></li>').join('');
     const states=labels[id].map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
     return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?(build?'How these C files become a program':'How the machine executes this'):esc(slice.title))+'</h2>'+
       (embedded?'<p><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/'+id+'">Follow this machine lesson</a></p>':'')+
       paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+(slice.related?'<p>'+slice.related.map(([route,label])=>'<a href="#/chapter/'+route+'">'+esc(label)+'</a>').join(' · ')+'</p>':'')+paragraph(build?'Predict which object supplies row_count and what is printed. Try the missing-provider case: does it reach execution?':'Predict the resulting register and memory or branch state before stepping. For the transfer input, make your own prediction before selecting it.')+'<p class="supporting">'+esc(build?'Stage model based on actual recorded native C build artifacts, not an instruction trace or a model of arbitrary edited source.':disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
-      '<div class="machine-code-pair"><section><h3>'+(build||call?'Complete C files and header':id==='width'?'Complete C functions':'Complete C function')+'</h3>'+sourceMarkup+'</section><section><h3>'+(build?'Build stages · ':'Recorded instructions · ')+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="'+(build?'Complete native build stages':'Complete recorded instruction sequence')+'" tabindex="0">'+instructionList+'</ol>'+
+      '<div class="machine-code-pair"><section><h3>'+(loop?'Complete C function and driver':build||call?'Complete C files and header':id==='width'?'Complete C functions':'Complete C function')+'</h3>'+sourceMarkup+'</section><section><h3>'+(build?'Build stages · ':'Recorded instructions · ')+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="'+(build?'Complete native build stages':'Complete recorded instruction sequence')+'" tabindex="0">'+instructionList+'</ol>'+
       '<div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">'+(build?'Previous stage':'Previous instruction')+'</button><button type="button" data-machine-move="1" aria-disabled="false">'+(build?'Next stage':'Next instruction')+'</button></div></section></div>'+
       '<p class="machine-step" aria-live="polite">'+(build?'Before build':'Before first instruction')+' · step 0 of '+(initialSteps.length-1)+'</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
-      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):id==='width'?widthFigure(slice.inputs[0][0],0):'')+'<h3>'+(build?'Build artifacts at this stage':'Architectural state at this step')+'</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(initial.flow||flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):id==='width'?widthFigure(slice.inputs[0][0],0):'')+'<h3>'+(build?'Build artifacts at this stage':'Architectural state at this step')+'</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
   }
   function render(id){
     if(!id) return routeNav()+'<p class="eyebrow">C Foundry · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+
@@ -270,10 +310,21 @@
     host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{
       if(i===s.active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
     });
+    if(id==='loop'){
+      // Keep repeated active instructions visible inside the full listing,
+      // without scrolling the page or moving the opposite-edge controls.
+      const list=host.querySelector('.machine-instructions'),active=list.querySelector('[aria-current=step]');
+      if(!active)list.scrollTop=0;
+      else {
+        const viewport=list.getBoundingClientRect(),item=active.getBoundingClientRect();
+        if(item.top<viewport.top)list.scrollTop+=item.top-viewport.top;
+        else if(item.bottom>viewport.bottom)list.scrollTop+=item.bottom-viewport.bottom;
+      }
+    }
     host.querySelector('.machine-step').textContent=index===0?(id==='build'?'Before build':'Before first instruction')+' · step 0 of '+(all.length-1):(id==='build'?'Build stage ':'Instruction step ')+index+' of '+(all.length-1);
     host.querySelector('[data-machine-what]').textContent=s.what;
     host.querySelector('[data-machine-why]').textContent=s.why;
-    host.querySelector('[data-machine-flow]').textContent=flow[id][index];
+    host.querySelector('[data-machine-flow]').textContent=s.flow||flow[id][index];
     if(id==='stride'){
       host.querySelectorAll('[data-machine-array-cell]').forEach(cell=>{
         const target=Number(cell.dataset.machineArrayCell)===Number(input);

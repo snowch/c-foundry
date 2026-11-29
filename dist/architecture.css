@@ -46,3 +46,6 @@
 .machine-width-cells span:first-child{border:2px solid var(--accent);background:var(--accent-soft)}
 .machine-width-bits code{white-space:normal;overflow-wrap:anywhere}
 .machine-width-bits figcaption{margin-block:8px;color:var(--muted)}
+
+/* Full loop listing remains keyboard-scrollable; active line stays in view. */
+[data-machine-model="loop"] .machine-instructions{max-height:clamp(190px,36vh,420px);overflow-y:auto;scrollbar-gutter:stable}
