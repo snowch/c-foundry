@@ -1307,7 +1307,7 @@ function learningFigure(model, id, cls='concept-diagram') {
   "publication": {
     "title": "Release/acquire can publish earlier writes",
     "caption": "The acquiring load must observe the value from the releasing store.",
-    "description": "A writer initializes payload, then stores true to ready with release ordering. A reader loads ready with acquire ordering. If that load reads the released true value, the release synchronizes with the acquire. The earlier payload write happens before the later reader access. Payload remains alive and is not changed again in this one-shot protocol.",
+    "description": "The writer stores payload.value=42 and payload.twice=84, then stores true to ready with release ordering. The reader loads ready with acquire ordering until it reads the released true value. That synchronizes with the release; the earlier ordinary writes happen before the reader's later ordinary reads. The reader copies both fields before joining. This establishes one-shot publication, not scheduling time.",
     "kind": "lanes",
     "data": [
       {
@@ -1315,8 +1315,8 @@ function learningFigure(model, id, cls='concept-diagram') {
         "cards": [
           {
             "label": "Before release",
-            "value": "payload = 42",
-            "detail": "",
+            "value": "payload.value = 42",
+            "detail": "payload.twice = 84",
             "state": "normal"
           },
           {
@@ -1338,18 +1338,17 @@ function learningFigure(model, id, cls='concept-diagram') {
           },
           {
             "label": "After acquire",
-            "value": "read payload",
-            "detail": "sees the published 42",
+            "value": "read both fields",
+            "detail": "sees 42 and 84 before join",
             "state": "normal"
           }
         ]
       }
     ],
     "routes": [
-      "atomics/1",
       "atomics/3"
     ],
-    "note": "The ordering arrow between rows is conditional on that read-from relationship. Reusing the flag needs a new protocol.",
+    "note": "The ordering arrow depends on that read-from relationship. This is a one-shot protocol; reusing the flag requires a new protocol.",
     "bridge": "If this acquire reads that release: synchronizes-with ↓"
   },
   "bounded-work": {

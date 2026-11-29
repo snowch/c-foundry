@@ -1917,6 +1917,12 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'atomics': {
+    practices:[],
+    atomicsWorkshop:true,
+    starters:[null,null,null,null],
+    variants:{}
+  },
   'coordination': {
     practices:[],
     coordinationWorkshop:true,
@@ -2131,7 +2137,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2607,6 +2613,46 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.atomicsWorkshop) {
+      for (const topic of [1,2,3,4]) {
+        await page.goto(url+'#/chapter/atomics/'+topic);
+        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['Relaxed','Sequentially consistent']);
+        if(topic===2){
+          const table=page.locator('.lesson-table');
+          assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells).map(c=>c.textContent))),[
+            ['A store; A load; B store; B load','0','1'],
+            ['B store; B load; A store; A load','1','0'],
+            ['A store; B store; A load; B load','1','1'],
+            ['Both loads read 0 (would require a cycle)','Impossible','Impossible']
+          ]);
+          assert.match(await table.textContent(),/not observed scheduler traces/);
+          await page.setViewportSize({width:320,height:900});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+          await page.setViewportSize({width:390,height:900});
+        }
+        if(topic===3){
+          const publication=page.locator('[data-concept="publication"]');
+          assert.match(await publication.textContent(),/payload\.value = 42/);
+          assert.match(await publication.textContent(),/payload\.twice = 84/);
+          assert.match(await publication.textContent(),/sees 42 and 84 before join/);
+        }
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=atomics-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        const path='native/examples/atomics-'+topic+'/main.c';
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/atomics/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/acquire observation, not the later join/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=8');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=8');
     }
     if (cases.coordinationWorkshop) {
       for (const topic of [1,2,3]) {

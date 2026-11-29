@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1190618,
-  "sha256": "664be56cf7a850a01b70d4dc3645f93298f49731ff676a053d9d8048f2c3aa85",
+  "bytes": 1193690,
+  "sha256": "ef31fcac4d030ddd70c5c71dfd924aa8cad565755d49eda41b4c1cc0552991cf",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86384,
-      "sha256": "d2b09ad695ffc304bf0c2ba5d318e09f44dc98fb1babaf3c92b4e0f6c443e215"
+      "bytes": 86427,
+      "sha256": "d737e53b4dc97ec03eb3a7378624be972d61b6084275fd690c56b89a821829ff"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -716,8 +716,8 @@
     },
     {
       "path": "native/chapters/atomics/README.md",
-      "bytes": 17860,
-      "sha256": "6702bfc3b5b7f746d5ade10f12b28e52936e20a21f55f718c6e7803bd63d1346"
+      "bytes": 20852,
+      "sha256": "6771089deb44fcd752072317de634070fbcc1494e99daefbfead655079f8201d"
     },
     {
       "path": "native/chapters/big-o/README.md",
@@ -1131,43 +1131,43 @@
     },
     {
       "path": "native/examples/atomics-1/README.md",
-      "bytes": 4621,
-      "sha256": "e1281e7081fa8b7de4167938d074f144f9c94cf202a1c6ca4a7ae0ce4b66459c"
+      "bytes": 4860,
+      "sha256": "fd2d4bd5c28be6234b1196a4e5baf6ab3ca9cb73836aa6525fb7a89475a9124b"
     },
     {
       "path": "native/examples/atomics-1/main.c",
-      "bytes": 1429,
-      "sha256": "82d6dde4911d2d9bf25488e68646250f355b84f4e9b2773c6e54f3d73c9dd41c"
+      "bytes": 1337,
+      "sha256": "38da6dcdac09617b825d2a9e64b52241c73b999d35847080f7591397046cfc93"
     },
     {
       "path": "native/examples/atomics-2/README.md",
-      "bytes": 3646,
-      "sha256": "aa4d1f3a5f77d2a170fcf367d558d4813a9b0ef307b67b28c235d4d4737122fd"
+      "bytes": 5301,
+      "sha256": "46cc737d9311e430a0a20b3751efac2aa1fad4ad4712d8efee6820cf1096c552"
     },
     {
       "path": "native/examples/atomics-2/main.c",
-      "bytes": 1015,
-      "sha256": "ff5ad96f3600286c7787106ac4592d7c58d4e47d9bf85ea86d7bc331607360d1"
+      "bytes": 1414,
+      "sha256": "83c0a2922095db7641d5312b351c91ae726c5acca7ae0d885e691bd2d71f92b3"
     },
     {
       "path": "native/examples/atomics-3/README.md",
-      "bytes": 4527,
-      "sha256": "1bb7350b7cef9d43a67598ef3068e9aa5caab8124d464b0c477154fd824f4e42"
+      "bytes": 4790,
+      "sha256": "46cbe26ab710c748b73bb23569174dff4896f00e374d9465f99c5f9d67c0cab9"
     },
     {
       "path": "native/examples/atomics-3/main.c",
-      "bytes": 1297,
-      "sha256": "f2e3fc319da3b6f139cb89aeee3fc716c61366e68d402ab57c350e9152f8b64e"
+      "bytes": 966,
+      "sha256": "e71140d2a1a2338b792517f30859c0127d95bb77fb8bc1a65c6a9db3589e7f23"
     },
     {
       "path": "native/examples/atomics-4/README.md",
-      "bytes": 4445,
-      "sha256": "68167e42b5f6bf896ec18be7e39fd60bae30fad999f71d5289e3fffb2a1511e4"
+      "bytes": 4389,
+      "sha256": "4a4abf468cbf5261d2ab694e22edf1d868883e18d9d3c4ad47574562e4ae8041"
     },
     {
       "path": "native/examples/atomics-4/main.c",
-      "bytes": 1533,
-      "sha256": "26646ba385fc7a9639505319ac85c84a35c2b41b3b22cd0d67f8455932e114dc"
+      "bytes": 1269,
+      "sha256": "f9aaaadada96ed856c501ec18e8ae354d5e18bc2c81984ce0d778fda0442baf0"
     },
     {
       "path": "native/examples/big-o-1.c",
@@ -3381,8 +3381,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 48593,
-      "sha256": "4038b0f143b6d44041d7c27736370681a657b574289b9e06b9d87b94e22667a8"
+      "bytes": 48662,
+      "sha256": "2ae6068b6ce0abe12beabb36aa561cd296b30b6085e5fed26c83fad0b496e2d3"
     },
     {
       "path": "native/examples/threads-1/README.md",

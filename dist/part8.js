@@ -285,7 +285,7 @@ window.PART_EIGHT = {
     }
   },
   "atomics": {
-    "intro": "Use atomic operations for the exact shared-state protocol you need, and treat memory ordering as a correctness contract.",
+    "intro": "Use C11/C17 atomics to protect individual shared operations. First compare actual relaxed and sequentially consistent counter totals; then reason about a sequential order and a one-shot release/acquire publication of ordinary data. These bounded POSIX fixtures deliberately avoid ordinary unsynchronized data races.",
     "outcomes": [
       "Distinguish atomic modification from publication of other data.",
       "Start with sequential consistency for compound reasoning.",
@@ -294,53 +294,103 @@ window.PART_EIGHT = {
     "topics": {
       "1": {
         "intro": "An atomic read-modify-write updates one atomic object without lost increments. Ordering other objects is a separate requirement.",
-        "explanation": "The counter uses relaxed fetch-add because only the numeric total is shared through that atomic object; joins establish worker completion before main reads the total. Relaxed ordering would not be sufficient to publish an unrelated payload through a flag. All increments still participate in the counter’s atomic modification order.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\natomic_uint counter;\nvoid *increment_counter(void *unused) {\n  (void)unused;\n  for (unsigned i = 0; i < 1000; ++i)\n    atomic_fetch_add_explicit(&counter, 1, memory_order_relaxed);\n  return NULL;\n}\nunsigned joined_counter(void) {\n  atomic_init(&counter, 0);\n  pthread_t threads[4];\n  for (unsigned i = 0; i < 4; ++i)\n    CHECK(pthread_create(&threads[i], NULL, increment_counter, NULL));\n  for (unsigned i = 0; i < 4; ++i)\n    CHECK(pthread_join(threads[i], NULL));\n  return atomic_load_explicit(&counter, memory_order_relaxed);\n}\n\nint main(void) {\n  printf(\"atomic_total=%u\\n\", joined_counter());\n  return 0;\n}\n",
-        "expected": "atomic_total=4000",
-        "walkthrough": "Four workers perform one thousand indivisible increments each. Each fetch-add performs the complete increment atomically, so another worker cannot overwrite it with a stale read-plus-write result.",
+        "explanation": "Each run initializes its own atomic counter to zero, gives four workers the same immutable number of increments and order, and joins before loading the total. Both relaxed and sequentially consistent atomic fetch-add operations are indivisible read-modify-write operations on the same object. All increments contribute to that object's atomic modification order; relaxed does not mean a non-atomic read or write. Successful joins establish completion before the final load. This invariant does not show an ordering difference for other objects. A relaxed flag is not enough to publish an ordinary payload; the next lessons treat ordering and publication separately.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct {\n    atomic_uint total;\n    unsigned increments;\n    memory_order order;\n} CounterRun;\n\nvoid *increment_counter(void *arg) {\n    CounterRun *run = arg;\n    for (unsigned i = 0; i < run->increments; ++i)\n        atomic_fetch_add_explicit(&run->total, 1, run->order);\n    return NULL;\n}\n\nunsigned joined_counter(memory_order order, unsigned increments) {\n    CounterRun run;\n    atomic_init(&run.total, 0);\n    run.increments = increments;\n    run.order = order;\n    pthread_t threads[4];\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_create(&threads[i], NULL, increment_counter, &run));\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_join(threads[i], NULL));\n    return atomic_load_explicit(&run.total, memory_order_relaxed);\n}\n\nint main(void) {\n    unsigned each = 1000;\n    unsigned relaxed = joined_counter(memory_order_relaxed, each);\n    unsigned sequential = joined_counter(memory_order_seq_cst, each);\n    printf(\"relaxed_total=%u seq_cst_total=%u expected=%u\\n\", relaxed, sequential, 4 * each);\n    return 0;\n}\n",
+        "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000",
+        "walkthrough": "Four workers each add one 1,000 times. The relaxed and seq_cst runs independently produce 4,000; all values fit unsigned on the target. The convenience atomic_fetch_add form uses seq_cst by default. No speed or lock-free guarantee follows from the result.",
         "pitfall": "An atomic counter does not automatically protect a surrounding mutable table or pointer graph.",
-        "question": "Does relaxed atomicity publish unrelated non-atomic data?",
+        "question": "Why does the relaxed counter still reach 4000?",
         "choices": [
-          "Not by itself",
-          "Always"
+          "Each fetch-add is atomic on total, and all workers join before the final load",
+          "Relaxed orders every ordinary access as if there were a global mutex"
         ],
         "answer": 0,
-        "why": "Atomicity for one object and synchronization of other objects are distinct obligations.",
-        "tryit": "In native/examples/atomics-1/main.c, find atomic_fetch_add_explicit with memory_order_relaxed in the worker. Replace the call with atomic_fetch_add using the same first two arguments. Repeat the terminal run. Which invariant about the atomic counter makes atomic_total= agree in both runs?",
+        "why": "Atomicity of one object's updates and ordering of unrelated data are different guarantees. The join supplies the completion boundary.",
+        "tryit": "In Browser Linux select native/examples/atomics-1/main.c. Change each from 1000 to 250. Run edited source: relaxed_total=1000 seq_cst_total=1000 expected=1000. Explain why the order choice does not change this counter invariant. Do not infer payload publication from the totals.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "exampleTable": {
+          "caption": "What the two actual runs establish",
+          "headings": [
+            "Order of each fetch-add",
+            "Completed increments",
+            "What is not established"
+          ],
+          "rows": [
+            [
+              "Relaxed",
+              "4 × 1000 = 4000",
+              "Ordering another object"
+            ],
+            [
+              "Sequentially consistent",
+              "4 × 1000 = 4000",
+              "Speedup or lock-free implementation"
+            ]
+          ]
+        }
       },
       "2": {
         "intro": "Sequential consistency provides a single order for sequentially consistent atomic operations that respects each thread’s required ordering. Start with this ordering when reasoning about several atomic objects so their operations can be traced in one consistent order.",
-        "explanation": "The fixture uses the default atomic exchange and load operations, which are sequentially consistent. Exchange returns the previous value while installing the new one atomically. More complex protocols should first have a clear sequentially consistent argument; weakening orderings requires a new proof about which synchronization relationships remain.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\n\nint main(void) {\n  atomic_uint state;\n  atomic_init(&state, 0);\n  unsigned previous = atomic_exchange(&state, 7);\n  printf(\"previous=%u current=%u\\n\", previous, atomic_load(&state));\n  return 0;\n}\n",
-        "expected": "previous=0 current=7",
-        "walkthrough": "The exchange changes the state to seven and returns zero. Atomic exchange is not a substitute for a multi-object transaction.",
-        "pitfall": "A collection of atomic fields can still expose a combination of values that violates an application invariant.",
-        "question": "Does exchanging one atomic counter also atomically update other, separately stored fields?",
+        "explanation": "Default atomic exchange, store and load use sequential consistency. Exchange first returns the old value and installs 7. In each independent two-thread trial x=y=0. A stores x=1 before loading y; B stores y=1 before loading x. All those operations are sequentially consistent, so there is one consistent total order respecting required intra-thread order. If both reads saw zero, each read would have to precede the other worker's store, forming a cycle in that total order. This is impossible. The only possible pairs (A reads y, B reads x) are (0,1), (1,0) and (1,1). The actual finite trial checks the invariant without demanding a particular scheduler interleaving. Each worker writes only its own ordinary result and main reads after joins.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct {\n    atomic_uint x, y;\n    unsigned read_a, read_b;\n} Trial;\n\nvoid *worker_a(void *arg) {\n    Trial *t = arg;\n    atomic_store(&t->x, 1);\n    t->read_a = atomic_load(&t->y);\n    return NULL;\n}\nvoid *worker_b(void *arg) {\n    Trial *t = arg;\n    atomic_store(&t->y, 1);\n    t->read_b = atomic_load(&t->x);\n    return NULL;\n}\nint main(void) {\n    atomic_uint state;\n    atomic_init(&state, 0);\n    unsigned previous = atomic_exchange(&state, 7);\n    printf(\"previous=%u current=%u\\n\", previous, atomic_load(&state));\n\n    unsigned trials = 40, both_zero = 0;\n    for (unsigned i = 0; i < trials; ++i) {\n        Trial t;\n        atomic_init(&t.x, 0); atomic_init(&t.y, 0);\n        t.read_a = t.read_b = 99;\n        pthread_t a, b;\n        CHECK(pthread_create(&a, NULL, worker_a, &t));\n        CHECK(pthread_create(&b, NULL, worker_b, &t));\n        CHECK(pthread_join(a, NULL));\n        CHECK(pthread_join(b, NULL));\n        if (t.read_a > 1 || t.read_b > 1) return 1;\n        if (t.read_a == 0 && t.read_b == 0) ++both_zero;\n    }\n    printf(\"sc_trials=%u both_zero=%u\\n\", trials, both_zero);\n    return both_zero != 0;\n}\n",
+        "expected": "previous=0 current=7\nsc_trials=40 both_zero=0",
+        "walkthrough": "The first line observes the exchange with a single thread. The next line reports forty actual joined trials and zero impossible pairs. The table describes permitted operation orders; it is not a trace or a promise every allowed pair will occur during a particular run.",
+        "pitfall": "A clean finite run is evidence about those executions. Use the total-order argument for the invariant, not a frequency claim. Do not weaken a protocol's ordering without re-establishing its full synchronization contract.",
+        "question": "Can both sequentially consistent loads in this particular trial read zero?",
         "choices": [
-          "Yes",
-          "No, it acts on its atomic object"
+          "No: it would require a cycle in the common sequential order",
+          "Yes: threads can execute concurrently, so the sequential order can contain a cycle"
         ],
-        "answer": 1,
-        "why": "The operation’s atomicity scope is the object supplied.",
-        "tryit": "In native/examples/atomics-2/main.c, change the initial atomic value from 0 to 2 and the exchange value from 7 to 9. Repeat the terminal run. Which of previous= and current= belongs to the state before the exchange?",
+        "answer": 0,
+        "why": "Each store precedes its worker's load; reading zero requires the other store to be later than that load. Satisfying both creates an impossible cycle.",
+        "tryit": "Change atomic_init(&state, 0) to 2 and atomic_exchange(&state, 7) to 9. Run edited source: previous=2 current=9; sc_trials=40 both_zero=0. Change trials to 10 separately. The observed count changes, but the impossible pair remains forbidden by the model.",
         "input": "",
         "runtime": "native",
         "flags": [
           "-pthread"
-        ]
+        ],
+        "exampleTable": {
+          "caption": "Permitted sequential orders; not observed scheduler traces",
+          "headings": [
+            "Operation order",
+            "A reads y",
+            "B reads x"
+          ],
+          "rows": [
+            [
+              "A store; A load; B store; B load",
+              "0",
+              "1"
+            ],
+            [
+              "B store; B load; A store; A load",
+              "1",
+              "0"
+            ],
+            [
+              "A store; B store; A load; B load",
+              "1",
+              "1"
+            ],
+            [
+              "Both loads read 0 (would require a cycle)",
+              "Impossible",
+              "Impossible"
+            ]
+          ]
+        }
       },
       "3": {
         "intro": "Release and acquire can publish initialized ordinary data when the acquiring load reads the released flag value.",
-        "explanation": "The worker writes payload before a release store to ready. main waits for an acquire load that observes true, establishing a synchronizes-with relationship and making the earlier payload write visible. The object remains alive throughout, and no writer changes it afterward. Reusing this one-shot flag for repeated publications needs a new protocol.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\natomic_bool ready;\nint payload;\nvoid *publish_payload(void *unused) {\n  (void)unused;\n  payload = 42;\n  atomic_store_explicit(&ready, true, memory_order_release);\n  return NULL;\n}\n\nint main(void) {\n  atomic_init(&ready, false);\n  pthread_t writer;\n  CHECK(pthread_create(&writer, NULL, publish_payload, NULL));\n  while (!atomic_load_explicit(&ready, memory_order_acquire))\n    sched_yield();\n  printf(\"published=%d\\n\", payload);\n  CHECK(pthread_join(writer, NULL));\n  return 0;\n}\n",
-        "expected": "published=42",
-        "walkthrough": "The payload read occurs after the successful acquire, before join. The flag synchronization is therefore essential to that read’s validity.",
-        "pitfall": "Using a relaxed load here would not establish the required payload publication relationship.",
+        "explanation": "The worker fills both ordinary payload fields, then performs a release store of true to the atomic ready flag. main uses an acquire load until it observes the value true from that release. That synchronizes with the release: the earlier ordinary writes happen before main's subsequent ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <sched.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\natomic_bool ready;\ntypedef struct { int value, twice; } Payload;\nPayload payload;\n\nvoid *publish_payload(void *unused) {\n    (void)unused;\n    payload.value = 42;\n    payload.twice = payload.value * 2;\n    atomic_store_explicit(&ready, true, memory_order_release);\n    return NULL;\n}\nint main(void) {\n    atomic_init(&ready, false);\n    pthread_t writer;\n    CHECK(pthread_create(&writer, NULL, publish_payload, NULL));\n    while (!atomic_load_explicit(&ready, memory_order_acquire))\n        sched_yield();\n    int value = payload.value, twice = payload.twice;\n    CHECK(pthread_join(writer, NULL));\n    printf(\"published=%d twice=%d\\n\", value, twice);\n    return 0;\n}\n",
+        "expected": "published=42 twice=84",
+        "walkthrough": "The release publishes value=42 and twice=84; acquire observes true, then main reads those fields. The model is an ordering dependency, not a measured scheduler trace.",
+        "pitfall": "A relaxed flag would not supply the necessary synchronizes-with relationship for this ordinary payload. Do not replace these orders in this example. Repeated publication needs a new ownership and synchronization protocol. The sched_yield polling loop is a small native demonstration, not a fairness, latency or efficient-wait guarantee.",
         "question": "To publish payload safely, which load must read the true value written by ready’s release store?",
         "choices": [
           "The acquire load of ready",
@@ -348,7 +398,7 @@ window.PART_EIGHT = {
         ],
         "answer": 0,
         "why": "The acquire load of ready must observe the true written by the release store. Loads that still read false do not yet establish this payload-publication relationship.",
-        "tryit": "In native/examples/atomics-3/main.c, change the value assigned to payload by publish_payload from 42 to 17. Leave the release and acquire operations in place and repeat the terminal run. Which order lets the reader see published= safely?",
+        "tryit": "In Browser Linux change payload.value = 42 to 17 and keep release/acquire. Run edited source: published=17 twice=34. Point to both ordinary writes and the acquire observation that must precede the reader's ordinary reads.",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -357,10 +407,10 @@ window.PART_EIGHT = {
       },
       "4": {
         "intro": "volatile changes certain access semantics but does not make ordinary shared accesses atomic or establish thread synchronization.",
-        "explanation": "The volatile variable in this fixture is accessed only by main and serves as a deliberately local example. The shared counter uses C11 atomics, not volatile. Removing atomics and merely adding volatile to the counter would create conflicting unsynchronized accesses and undefined behavior. Device-register use of volatile has additional platform-specific rules.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <pthread.h>\n#include <sched.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define CHECK(call)                                                            \\\n  do {                                                                         \\\n    int error = (call);                                                        \\\n    if (error) {                                                               \\\n      fprintf(stderr, \"thread error %d\\n\", error);                             \\\n      exit(1);                                                                 \\\n    }                                                                          \\\n  } while (0)\natomic_uint counter;\nvoid *increment_counter(void *unused) {\n  (void)unused;\n  for (unsigned i = 0; i < 1000; ++i)\n    atomic_fetch_add_explicit(&counter, 1, memory_order_relaxed);\n  return NULL;\n}\nunsigned joined_counter(void) {\n  atomic_init(&counter, 0);\n  pthread_t threads[4];\n  for (unsigned i = 0; i < 4; ++i)\n    CHECK(pthread_create(&threads[i], NULL, increment_counter, NULL));\n  for (unsigned i = 0; i < 4; ++i)\n    CHECK(pthread_join(threads[i], NULL));\n  return atomic_load_explicit(&counter, memory_order_relaxed);\n}\n\nint main(void) {\n  volatile unsigned local = 0;\n  for (unsigned i = 0; i < 3; ++i)\n    ++local;\n  printf(\"local_volatile=%u atomic_total=%u\\n\", local, joined_counter());\n  return 0;\n}\n",
+        "explanation": "The volatile unsigned local is accessed only in main. Its evaluated volatile accesses have special abstract-machine semantics; volatile alone does not make the read-modify-write indivisible, establish happens-before or provide a mutex. The actual shared counter is atomic and uses four joined workers. Atomicity need not be implemented lock-free. Device access requires additional platform-specific contracts.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <pthread.h>\n#include <stdatomic.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define CHECK(call) do { \\\n    int error = (call); \\\n    if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\\n} while (0)\n\ntypedef struct {\n    atomic_uint total;\n    unsigned increments;\n    memory_order order;\n} CounterRun;\n\nvoid *increment_counter(void *arg) {\n    CounterRun *run = arg;\n    for (unsigned i = 0; i < run->increments; ++i)\n        atomic_fetch_add_explicit(&run->total, 1, run->order);\n    return NULL;\n}\n\nunsigned joined_counter(memory_order order, unsigned increments) {\n    CounterRun run;\n    atomic_init(&run.total, 0);\n    run.increments = increments;\n    run.order = order;\n    pthread_t threads[4];\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_create(&threads[i], NULL, increment_counter, &run));\n    for (unsigned i = 0; i < 4; ++i)\n        CHECK(pthread_join(threads[i], NULL));\n    return atomic_load_explicit(&run.total, memory_order_relaxed);\n}\n\nint main(void) {\n    volatile unsigned local = 0;\n    for (unsigned i = 0; i < 3; ++i)\n        ++local;\n    printf(\"local_volatile=%u atomic_total=%u\\n\", local, joined_counter(memory_order_relaxed, 1000));\n    return 0;\n}\n",
         "expected": "local_volatile=3 atomic_total=4000",
-        "walkthrough": "The local volatile increments have no cross-thread role. The correct shared total comes from atomic fetch-add operations and worker joins.",
+        "walkthrough": "The local loop contributes 3 to its own object. The independent relaxed atomic counter contributes 4000 after joins; no other thread accesses local and no ordinary unsynchronized writes are executed.",
         "pitfall": "An observed correct result from a volatile shared counter does not establish a valid synchronization contract.",
         "question": "Can volatile replace a mutex or atomic operation for shared increments?",
         "choices": [
@@ -369,7 +419,7 @@ window.PART_EIGHT = {
         ],
         "answer": 1,
         "why": "It supplies neither the required atomic update nor the inter-thread ordering relationship.",
-        "tryit": "In native/examples/atomics-4/main.c, change the local volatile loop bound from 3 to 5 and repeat the terminal run. Compare local_volatile= and atomic_total=. Which quantity is local and which receives updates from more than one worker?",
+        "tryit": "Change the local loop bound from 3 to 5. Run edited source: local_volatile=5 atomic_total=4000. Which variable is local, which receives worker updates, and why does volatile not provide inter-thread synchronization?",
         "input": "",
         "runtime": "native",
         "flags": [
@@ -378,14 +428,20 @@ window.PART_EIGHT = {
       }
     },
     "practicePlan": {
-      "goal": "Explain atomic counter updates and one-shot payload publication.",
+      "goal": "Separate atomicity, sequential ordering, and one-shot payload publication.",
       "tasks": [
-        "List each shared field in your queue and database, then name the mutex or atomic protocol protecting it. Distinguish counter atomicity from payload publication."
+        "Run atomics-1 with both orders and the edited 250 increments; explain the invariant and join.",
+        "Run atomics-2 and compare the actual impossible-pair count with the total-order table. Do not interpret the table as a measured schedule.",
+        "Run atomics-3 with payload value 17; explain why the acquire observation, not the later join, orders both ordinary reads.",
+        "Run atomics-4 and the edited local loop. List each shared field in your own queue/database with its synchronization protocol. Choose Open Browser Linux and run make check-examples PART=8."
       ],
       "checks": [
-        "Check the counter total after joins and trace the release store read by the payload’s acquire load."
+        "Compare both atomic totals and the actual SC invariant; the model must not deliberately execute an ordinary C data race.",
+        "Trace the release store read by acquire and the intervening happens-before relationships. Explain why volatile is not a substitute.",
+        "Finite executions establish tested outputs, not universal orderings for different code, speed, lock-free implementation or fairness."
       ],
-      "example": "atomics-4"
+      "example": "atomics-4",
+      "command": "make check-examples PART=8"
     }
   },
   "concurrent-storage": {

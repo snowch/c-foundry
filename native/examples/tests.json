@@ -1774,7 +1774,7 @@
     {
       "name": "Atomic operations and happens-before relationships",
       "input": "",
-      "expected": "atomic_total=4000",
+      "expected": "relaxed_total=4000 seq_cst_total=4000 expected=4000",
       "flags": [
         "-pthread"
       ],
@@ -1787,7 +1787,7 @@
     {
       "name": "Sequential consistency first",
       "input": "",
-      "expected": "previous=0 current=7",
+      "expected": "previous=0 current=7\nsc_trials=40 both_zero=0",
       "flags": [
         "-pthread"
       ],
@@ -1800,7 +1800,7 @@
     {
       "name": "Acquire/release through concrete examples",
       "input": "",
-      "expected": "published=42",
+      "expected": "published=42 twice=84",
       "flags": [
         "-pthread"
       ],
