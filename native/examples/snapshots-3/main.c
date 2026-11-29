@@ -32,6 +32,28 @@ static bool check_limits(void) {
     return capacity&&sequence&&generation;
 }
 
+static bool duplicate_history(void) {
+    Store model={.versions={{10,1,0}},.count=1,.current=2};
+    Handle one,two,current;
+    int a=0,b=0;
+    if(!begin_read(&model,&one)||!begin_read(&model,&two)||
+       !read_value(&model,one,&a)||!read_value(&model,two,&b)) return false;
+    int before_a=a,before_b=b;
+    if(!publish(&model,20)||!read_value(&model,one,&a)||!read_value(&model,two,&b)) return false;
+    bool after_ok=a==10&&b==10;
+    printf("duplicate_before=%d,%d duplicate_after=%d,%d\n",before_a,before_b,a,b);
+    if(!end_read(&model,one))return false;
+    uint64_t horizon;size_t kept=reclaim_safe(&model,&horizon);
+    uint64_t one_horizon=horizon;size_t one_kept=kept;
+    if(!end_read(&model,two))return false;
+    kept=reclaim_safe(&model,&horizon);
+    if(!begin_read(&model,&current)||!read_value(&model,current,&a))return false;
+    printf("one_active_horizon=%" PRIu64 " kept=%zu no_active_horizon=%" PRIu64 " kept=%zu newest_sequence=%" PRIu64 " newest=%d\n",
+           one_horizon,one_kept,horizon,kept,model.readers[current.slot].snapshot,a);
+    return end_read(&model,current)&&before_a==10&&before_b==10&&after_ok&&
+           one_horizon==2&&one_kept==2&&horizon==3&&kept==1&&a==20;
+}
+
 int main(void) {
     Store store={.versions={{10,1,0}},.count=1,.current=2};
     Handle old,fresh,extra={SIZE_MAX,77};
@@ -54,6 +76,6 @@ int main(void) {
     bool stale_end=!end_read(&store,old);
     printf("reuse=%d stale_end_rejected=%d current=%d\n",
         again.slot==old.slot&&again.generation!=old.generation,stale_end,out);
-    if(!end_read(&store,fresh)||!end_read(&store,again)||!check_limits()) return 1;
+    if(!end_read(&store,fresh)||!end_read(&store,again)||!check_limits()||!duplicate_history()) return 1;
     return 0;
 }

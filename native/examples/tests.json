@@ -1975,7 +1975,7 @@
     {
       "name": "Visibility rules and reclaiming old versions",
       "input": "",
-      "expected": "old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1",
+      "expected": "old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1\nduplicate_before=10,10 duplicate_after=10,10\none_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20",
       "sources": [
         "snapshots-3/main.c",
         "snapshots-3/version.c",

@@ -1923,12 +1923,12 @@ const chapters = {
     starters:[
       'snapshot0_missing=1 preserved=1\nsnapshot2=10 snapshot3=20',
       'snapshot=0 old=0 new=0 found=0 value=77\nsnapshot=1 old=1 new=0 found=1 value=10\nsnapshot=2 old=1 new=0 found=1 value=10\nsnapshot=3 old=0 new=1 found=1 value=20\nsnapshot=4 old=0 new=1 found=1 value=20',
-      'old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1'
+      'old=10 fresh=20 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=20\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1\nduplicate_before=10,10 duplicate_after=10,10\none_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20'
     ],
     variants:{
       1:[{edits:[['{20,3,0}','{25,3,0}']],output:'snapshot0_missing=1 preserved=1\nsnapshot2=10 snapshot3=25'}],
       2:[{edits:[['{20,3,0}','{20,4,0}']],output:'snapshot=0 old=0 new=0 found=0 value=77\nsnapshot=1 old=1 new=0 found=1 value=10\nsnapshot=2 old=1 new=0 found=1 value=10\nsnapshot=3 old=0 new=0 found=0 value=77\nsnapshot=4 old=0 new=1 found=1 value=20'}],
-      3:[{edits:[['publish(&store,20)','publish(&store,25)']],output:'old=10 fresh=25 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=25\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1'}]
+      3:[{edits:[['publish(&store,20)','publish(&store,25)']],output:'old=10 fresh=25 full_rejected=1 preserved=1\nhorizon=2 kept=2\nold_ended=1 stale_read_rejected=1 preserved=1\nhorizon=3 kept=1\nreuse=1 stale_end_rejected=1 current=25\ncapacity_rejected=1 sequence_saturated=1 generation_saturated=1\nduplicate_before=10,10 duplicate_after=10,10\none_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20'}]
     }
   },
   'isolation': {
@@ -2654,10 +2654,16 @@ async function verifyChapter(browser, url, chapter, cases) {
         await page.goto(url+'#/chapter/snapshots/'+topic);
         const model=page.locator('[data-concept="model-snapshots-'+topic+'"]');
         if(topic===1)assert.match(await model.textContent(),/false; sentinel 77/);
-        if(topic===2)assert.match(await model.textContent(),/0 \/ 77/);
+        if(topic===2){
+          assert.match(await model.textContent(),/0 \/ 77/);
+          assert.match(await page.locator('.lesson-table').textContent(),/outside read helper's contract/);
+        }
         if(topic===3){
           assert.match(await model.textContent(),/old handle cannot end new reader/);
           assert.match(await model.textContent(),/2 \/ 10 and 20/);
+          assert.match(await page.locator('.lesson-table').textContent(),/horizon3, keeps1/);
+          assert.match(await page.locator('.lesson-table').textContent(),/historical admission unsupported/);
+
           await page.setViewportSize({width:320,height:900});
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
           await page.setViewportSize({width:390,height:900});

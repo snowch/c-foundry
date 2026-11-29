@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1221596,
-  "sha256": "540f361764776f56b73914d8e14d0bc2aaa8e366451205a6bc4a32bb7ec0b9b3",
+  "bytes": 1224405,
+  "sha256": "e1810b32af1ddab8961ef7930bdfc68910caa6111bdc187a8e2ba061840b8a2d",
   "files": [
     {
       "path": "LICENSE",
@@ -961,8 +961,8 @@
     },
     {
       "path": "native/chapters/snapshots/README.md",
-      "bytes": 23454,
-      "sha256": "465c65a85ca644cea2e9a95413111ddd4d896d84b91785170216af87f72795be"
+      "bytes": 27885,
+      "sha256": "f8feba1afcdb3c27b20e8bae967cddfb9992ac1c043197b940522567d6af76e0"
     },
     {
       "path": "native/chapters/sorting/README.md",
@@ -3306,8 +3306,8 @@
     },
     {
       "path": "native/examples/snapshots-2/README.md",
-      "bytes": 5696,
-      "sha256": "2e5b89bbfeee47f11c8b5307e799f6a7ea55c4bf2bccceb121377cfec52e391e"
+      "bytes": 6898,
+      "sha256": "ed649bd74f5ff741cb8050de7b83ba896a399786cb3ff0baf1745bfffa290ea8"
     },
     {
       "path": "native/examples/snapshots-2/main.c",
@@ -3326,13 +3326,13 @@
     },
     {
       "path": "native/examples/snapshots-3/README.md",
-      "bytes": 10986,
-      "sha256": "e1c05543c297abfb03813440f12f38a9a53ba38298594725cd1d7003a1d88d87"
+      "bytes": 13987,
+      "sha256": "a409810c459763586a87369266c29d4c4f061d13e1592a4f2ef51b63f8c41523"
     },
     {
       "path": "native/examples/snapshots-3/main.c",
-      "bytes": 2663,
-      "sha256": "aaeaf0915799b058915590d7a51cebcb1906f85b3f1de0596b4fb6b83261ef92"
+      "bytes": 3903,
+      "sha256": "c6ba3906476330b23b9d1e845d5205955b6519ea8d0d9275d3ff2e1e930bdaf8"
     },
     {
       "path": "native/examples/snapshots-3/registry.c",
@@ -3491,8 +3491,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 50312,
-      "sha256": "8293844519217e289dc48c4ae8d23011bbf02bde47840f68b277343dca8cbc77"
+      "bytes": 50442,
+      "sha256": "3c88a783209e939bc672081a26318fccfdee3f6475ce81866f89301e36fd062a"
     },
     {
       "path": "native/examples/threads-1/README.md",

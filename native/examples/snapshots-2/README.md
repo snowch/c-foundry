@@ -8,7 +8,7 @@ Multi-version concurrency control (MVCC) stores multiple committed versions and 
 
 Also editable and runnable inline in the browser course. The sequential owner fixture runs with the inline C17 toolchain; Browser Linux also provides the same native source files. It does not execute concurrent publication or reclamation.
 
-MVCC stores multiple versions; this one-key model contains committed, sorted, nonoverlapping records. visible tests created <= snapshot and either deleted=0 or snapshot<deleted. At 1 the old version first becomes visible; at 3 it ceases to be visible and the new version starts. A gap between intervals is allowed in this static model and represents no visible record. Newest-to-oldest search copies only a visible value; failure leaves the supplied output unchanged. Full MVCC also needs synchronized publication, uncommitted transaction status, multi-row consistency and conflict rules.
+MVCC stores multiple versions; this one-key model contains committed, sorted, nonoverlapping records. visible tests created <= snapshot and either deleted=0 or snapshot<deleted. At 1 the old version first becomes visible; at 3 it ceases to be visible and the new version starts. A gap between intervals is allowed in this static model and represents no visible record. Newest-to-oldest search copies only a visible value; failure leaves the supplied output unchanged. Full MVCC also needs synchronized publication, uncommitted transaction status, multi-row consistency and conflict rules. The helper contract requires increasing creation order, valid nonempty intervals and no overlapping visible intervals for this one key. visible() checks one interval, not the validity of a whole history; snapshot_read trusts that precondition and does not reject overlapping or unsorted arrays. Two individually visible intervals in an overlapping history are not valid alternative versions under this model. A real importer must validate order and nonoverlap separately before admitting history.
 
 ### main.c
 
@@ -81,6 +81,15 @@ snapshot=4 old=0 new=1 found=1 value=20
 
 The five rows report the exact two visibility flags and lookup outcome. Snapshot 0 has no result and retains 77; 1 and 2 see old=10; 3 and 4 see new=20. Changing the new creation boundary to 4 gives no visible version at 3.
 
+**Modeled history validation policy (not checks implemented by visible)**
+
+| History | Valid under the stated contract? | At sequence 3 |
+| --- | --- | --- |
+| Adjacent [1,3), [3,open) | Yes | Only second visible |
+| Gap [1,3), [4,open) | Yes | No version; output preserved |
+| Overlap [1,4), [3,open) | No; rejected by a separate validator if implemented | Both intervals cover3; outside read helper's contract |
+| Reversed creation order | No | Do not interpret lookup as valid |
+
 ### Visibility flags at every tested boundary
 
 Which exact row has no visible version?
@@ -102,7 +111,7 @@ No. Visibility, conflict rules, and transaction coordination jointly determine i
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/snapshots/2). In main.c change the second record's creation from {20,3,0} to {20,4,0}. Run code: snapshot=3 old=0 new=0 found=0 value=77; snapshot=4 still finds 20. Explain why a visibility gap differs from selecting the newest value.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/snapshots/2). In main.c change the second record's creation from {20,3,0} to {20,4,0}. Run code: snapshot=3 old=0 new=0 found=0 value=77; snapshot=4 still finds 20. Explain why a visibility gap differs from selecting the newest value. Use the validation table to explain why the adjacent and gap histories are permitted but overlap/reversed order require a separate validator; do not treat the helper's outcome on invalid history as a valid version choice.
 
 ### References and help
 

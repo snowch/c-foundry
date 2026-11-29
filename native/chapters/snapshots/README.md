@@ -134,7 +134,7 @@ Multi-version concurrency control (MVCC) stores multiple committed versions and 
 
 Also editable and runnable inline in the browser course. The sequential owner fixture runs with the inline C17 toolchain; Browser Linux also provides the same native source files. It does not execute concurrent publication or reclamation.
 
-MVCC stores multiple versions; this one-key model contains committed, sorted, nonoverlapping records. visible tests created <= snapshot and either deleted=0 or snapshot<deleted. At 1 the old version first becomes visible; at 3 it ceases to be visible and the new version starts. A gap between intervals is allowed in this static model and represents no visible record. Newest-to-oldest search copies only a visible value; failure leaves the supplied output unchanged. Full MVCC also needs synchronized publication, uncommitted transaction status, multi-row consistency and conflict rules.
+MVCC stores multiple versions; this one-key model contains committed, sorted, nonoverlapping records. visible tests created <= snapshot and either deleted=0 or snapshot<deleted. At 1 the old version first becomes visible; at 3 it ceases to be visible and the new version starts. A gap between intervals is allowed in this static model and represents no visible record. Newest-to-oldest search copies only a visible value; failure leaves the supplied output unchanged. Full MVCC also needs synchronized publication, uncommitted transaction status, multi-row consistency and conflict rules. The helper contract requires increasing creation order, valid nonempty intervals and no overlapping visible intervals for this one key. visible() checks one interval, not the validity of a whole history; snapshot_read trusts that precondition and does not reject overlapping or unsorted arrays. Two individually visible intervals in an overlapping history are not valid alternative versions under this model. A real importer must validate order and nonoverlap separately before admitting history.
 
 ### main.c
 
@@ -207,6 +207,15 @@ snapshot=4 old=0 new=1 found=1 value=20
 
 The five rows report the exact two visibility flags and lookup outcome. Snapshot 0 has no result and retains 77; 1 and 2 see old=10; 3 and 4 see new=20. Changing the new creation boundary to 4 gives no visible version at 3.
 
+**Modeled history validation policy (not checks implemented by visible)**
+
+| History | Valid under the stated contract? | At sequence 3 |
+| --- | --- | --- |
+| Adjacent [1,3), [3,open) | Yes | Only second visible |
+| Gap [1,3), [4,open) | Yes | No version; output preserved |
+| Overlap [1,4), [3,open) | No; rejected by a separate validator if implemented | Both intervals cover3; outside read helper's contract |
+| Reversed creation order | No | Do not interpret lookup as valid |
+
 ### Visibility flags at every tested boundary
 
 Which exact row has no visible version?
@@ -228,7 +237,7 @@ No. Visibility, conflict rules, and transaction coordination jointly determine i
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/snapshots/2). In main.c change the second record's creation from {20,3,0} to {20,4,0}. Run code: snapshot=3 old=0 new=0 found=0 value=77; snapshot=4 still finds 20. Explain why a visibility gap differs from selecting the newest value.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/snapshots/2). In main.c change the second record's creation from {20,3,0} to {20,4,0}. Run code: snapshot=3 old=0 new=0 found=0 value=77; snapshot=4 still finds 20. Explain why a visibility gap differs from selecting the newest value. Use the validation table to explain why the adjacent and gap histories are permitted but overlap/reversed order require a separate validator; do not treat the helper's outcome on invalid history as a valid version choice.
 
 ### References and help
 
@@ -264,7 +273,7 @@ Old versions can be reclaimed only when no active snapshot may still need them. 
 
 Also editable and runnable inline in the browser course. The sequential owner fixture runs with the inline C17 toolchain; Browser Linux also provides the same native source files. It does not execute concurrent publication or reclamation.
 
-The actual Store starts with value10 created at committed sequence1 and current sequence2. begin_read records current in one of two active slots and returns a slot/generation handle, not a pointer. A commit to20 closes the old interval at3 and publishes a new record only when capacity and sequence range permit. A second reader begins at3. Both handles are live; a third admission rejects and preserves its output. reclaim_safe derives the minimum active snapshot (or current if none), then compacts records whose exclusive deletion is at or before that horizon. While snapshot2 is active, retain both records. End the old reader, reject its stale handle, then horizon3 permits retaining just the new record. Reusing a slot increments its generation so the old handle cannot end the new reader. Sequence or generation saturation is rejected, not wrapped. All calls require one serialized owner; a threaded database must protect registry, read and reclamation under the same protocol. check_limits separately fills the version capacity, tests maximum commit sequence and exhausted slot generations; each rejection compares every initialized logical Store field and preserves the handle output.
+The actual Store starts with value10 created at committed sequence1 and current sequence2. begin_read records current in one of two active slots and returns a slot/generation handle, not a pointer. A commit to20 closes the old interval at3 and publishes a new record only when capacity and sequence range permit. A second reader begins at3. Both handles are live; a third admission rejects and preserves its output. reclaim_safe derives the minimum active snapshot (or current if none), then compacts records whose exclusive deletion is at or before that horizon. While snapshot2 is active, retain both records. End the old reader, reject its stale handle, then horizon3 permits retaining just the new record. Reusing a slot increments its generation so the old handle cannot end the new reader. Sequence or generation saturation is rejected, not wrapped. All calls require one serialized owner; a threaded database must protect registry, read and reclamation under the same protocol. check_limits separately fills the version capacity, tests maximum commit sequence and exhausted slot generations; each rejection compares every initialized logical Store field and preserves the handle output. A separate actual duplicate-history function begins two reader handles at current2, reads both old values before publishing3, and reads both old values again afterward. End only one: the remaining snapshot2 still prevents reclamation. End both: no active readers, horizon equals current3 and the old record is compacted away. A newly registered reader starts only at current3; begin_read never accepts an arbitrary historical sequence, so a reclaimed older snapshot cannot be reopened. The fixed version array is not freed during compaction; a pointer's C value may still point into that array while the logical record at the address has changed. Only indices below the new count denote retained records; stale bytes outside count are not retained versions. No pointer into the array escapes the API.
 
 ### main.c
 
@@ -303,6 +312,28 @@ static bool check_limits(void) {
     return capacity&&sequence&&generation;
 }
 
+static bool duplicate_history(void) {
+    Store model={.versions={{10,1,0}},.count=1,.current=2};
+    Handle one,two,current;
+    int a=0,b=0;
+    if(!begin_read(&model,&one)||!begin_read(&model,&two)||
+       !read_value(&model,one,&a)||!read_value(&model,two,&b)) return false;
+    int before_a=a,before_b=b;
+    if(!publish(&model,20)||!read_value(&model,one,&a)||!read_value(&model,two,&b)) return false;
+    bool after_ok=a==10&&b==10;
+    printf("duplicate_before=%d,%d duplicate_after=%d,%d\n",before_a,before_b,a,b);
+    if(!end_read(&model,one))return false;
+    uint64_t horizon;size_t kept=reclaim_safe(&model,&horizon);
+    uint64_t one_horizon=horizon;size_t one_kept=kept;
+    if(!end_read(&model,two))return false;
+    kept=reclaim_safe(&model,&horizon);
+    if(!begin_read(&model,&current)||!read_value(&model,current,&a))return false;
+    printf("one_active_horizon=%" PRIu64 " kept=%zu no_active_horizon=%" PRIu64 " kept=%zu newest_sequence=%" PRIu64 " newest=%d\n",
+           one_horizon,one_kept,horizon,kept,model.readers[current.slot].snapshot,a);
+    return end_read(&model,current)&&before_a==10&&before_b==10&&after_ok&&
+           one_horizon==2&&one_kept==2&&horizon==3&&kept==1&&a==20;
+}
+
 int main(void) {
     Store store={.versions={{10,1,0}},.count=1,.current=2};
     Handle old,fresh,extra={SIZE_MAX,77};
@@ -325,7 +356,7 @@ int main(void) {
     bool stale_end=!end_read(&store,old);
     printf("reuse=%d stale_end_rejected=%d current=%d\n",
         again.slot==old.slot&&again.generation!=old.generation,stale_end,out);
-    if(!end_read(&store,fresh)||!end_read(&store,again)||!check_limits()) return 1;
+    if(!end_read(&store,fresh)||!end_read(&store,again)||!check_limits()||!duplicate_history()) return 1;
     return 0;
 }
 ```
@@ -447,9 +478,21 @@ old_ended=1 stale_read_rejected=1 preserved=1
 horizon=3 kept=1
 reuse=1 stale_end_rejected=1 current=20
 capacity_rejected=1 sequence_saturated=1 generation_saturated=1
+duplicate_before=10,10 duplicate_after=10,10
+one_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20
 ```
 
-The old and fresh reader values are 10 and 20. The full registry rejects the third handle. Horizon2 keeps both; after end_read(old), stale read rejects with 77 intact, horizon3 keeps only the open version. A new reader reuses the slot with a different generation, so old end rejects. The current reader sees 20. The last line confirms capacity, sequence and generation limits are rejected without mutation.
+The old and fresh reader values are 10 and 20. The full registry rejects the third handle. Horizon2 keeps both; after end_read(old), stale read rejects with 77 intact, horizon3 keeps only the open version. A new reader reuses the slot with a different generation, so old end rejects. The current reader sees 20. The last line confirms capacity, sequence and generation limits are rejected without mutation. In the separate duplicate history both reads are10 before and after publication. One remaining old reader keeps both; ending both gives no-active horizon3 and one record. A new reader sees only current20.
+
+**Separate actual duplicate-history fixture**
+
+| Stage | Active snapshot sequences | Observed / retained |
+| --- | --- | --- |
+| Before publication | 2,2 | 10,10 |
+| Publish new at3 | 2,2 | 10,10 |
+| End one | 2 | horizon2, keeps2 |
+| End both | none | horizon3, keeps1 |
+| Begin new reader | 3 | 20; historical admission unsupported |
 
 ### Active reader slots determine reclamation
 
@@ -472,7 +515,7 @@ No. That reader still requires the value visible before deletion time three.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/snapshots/3). In main.c change publish(&store,20) to publish(&store,25). Run code: old=10 fresh=25, horizon2 keeps2, horizon3 keeps1 and current=25; all rejection flags remain 1. Explain why end_read(old), not the caller's guess about time, releases the old record.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/snapshots/3). In main.c change publish(&store,20) to publish(&store,25). Run code: old=10 fresh=25, horizon2 keeps2, horizon3 keeps1 and current=25; all rejection flags remain 1. Explain why end_read(old), not the caller's guess about time, releases the old record. The separate duplicate-history fixture still prints duplicate_before=10,10 duplicate_after=10,10 and one_active_horizon=2 kept=2 no_active_horizon=3 kept=1 newest_sequence=3 newest=20 because it uses its own unchanged value20. Explain why two readers at the same boundary count separately.
 
 ### References and help
 
@@ -500,7 +543,7 @@ Verify stable one-key visibility and derive a safe reclamation horizon from acti
 
 1. Run snapshots-1 boundary and missing-output check; change the new value to 25.
 2. Run snapshots-2 with a gap at sequence3; verify the exact missing output and strict interval endpoints.
-3. Run snapshots-3 and edit the new value; inspect active capacity rejection, both horizons, stale handle rejection and slot reuse.
+3. Run snapshots-3 and edit the new value; inspect active capacity rejection, both horizons, stale handle rejection and slot reuse. Check the separate duplicate-history fixture: two at2 read10 before/after commit; end one still keeps2 records, end both gives horizon3 and one record; new reader sees20. Compare the actual lines and explain current-only begin.
 4. Choose Open Browser Linux and run make check-examples PART=9. Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation.
 
 ### Check your work
