@@ -828,8 +828,8 @@ function learningFigure(model, id, cls='concept-diagram') {
   },
   "cache": {
     "title": "A cache lookup has a hit path and a miss path",
-    "caption": "The cache is a bounded copy of selected backing pages.",
-    "description": "Look up a page ID in the cache. A hit uses the resident copy. A miss must obtain the page from backing storage and install it in a cache slot, potentially evicting another page. Dirty pages need a writeback and error-handling policy before their storage is reused.",
+    "caption": "The database buffer-cache model is a bounded copy of selected in-memory backing pages.",
+    "description": "Look up a page ID in the cache. A hit uses the resident copy. A miss must copy a page from the modeled backing array and install it in a cache slot, potentially evicting another page. In the fixture, dirty eviction copies the modified value back to the array. Real dirty pages need a writeback and error-handling policy before their storage is reused.",
     "kind": "branch",
     "data": {
       "root": {
@@ -856,7 +856,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     "routes": [
       "reliability/2"
     ],
-    "note": "A hit is not a durability guarantee. Dirty eviction and concurrency need additional protocols."
+    "note": "The model counts logical misses/writebacks, not disk I/O or CPU hardware cache events. A hit is not a durability guarantee. Real storage and concurrency need additional protocols."
   },
   "bplus-split": {
     "title": "A leaf split creates two searchable key ranges",

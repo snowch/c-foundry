@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41'], ['maintenance', '42'], ['richer-queries', '43']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41'], ['maintenance', '42'], ['richer-queries', '43'], ['reliability', '44']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -342,6 +342,17 @@ function collect(chapterId, revision, overrides = {}) {
           const tool = 'tools/standards.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
+        if (chapterId === 'reliability') {
+          const tool='tools/check_contention.py';
+          const exists=revision
+            ? !!execFileSync('git',['ls-tree','--name-only',revision,'--',tool],{encoding:'utf8'}).trim()
+            : Object.hasOwn(overrides,tool)||fs.existsSync(tool);
+          if(exists){
+            collectNativeWorkspace(route,'native/contention-checks');
+            for(const [index,line] of sourceText(tool).split('\n').entries())
+              if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
           }
         }
         if (chapterId === 'maintenance') {
@@ -773,5 +784,9 @@ if (mode === '--diff') {
   const protocolTool='tools/check_checkpoint_protocol.py';
   const changedProtocol=mutate(fs.readFileSync(protocolTool,'utf8'),'PASS controlled syscall-return boundaries','unreviewed test message');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[protocolTool]:changedProtocol}), 'maintenance',checkpointAudit),/tools\/check_checkpoint_protocol\.py line/);
+  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-44.json','utf8'));
+  const contentionTool='tools/check_contention.py';
+  const changedContention=mutate(fs.readFileSync(contentionTool,'utf8'),'PASS injected non-EBUSY return','unreviewed error result');
+  assert.throws(()=>reconcile(collect('reliability',undefined,{[contentionTool]:changedContention}), 'reliability',reliabilityAudit),/tools\/check_contention\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

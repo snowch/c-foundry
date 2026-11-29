@@ -2050,7 +2050,7 @@
     {
       "name": "Concurrent workloads and contention measurements",
       "input": "",
-      "expected": "requests=4000 wait_count_bounded=1",
+      "expected": "controlled_requests=1 controlled_busy=1\nrequests=4000 busy_bounded=1",
       "flags": [
         "-pthread"
       ],
@@ -2063,9 +2063,11 @@
     {
       "name": "Cache behavior and allocation costs",
       "input": "",
-      "expected": "individual_allocations=8 pooled_allocations=1 cache_reads=2",
+      "expected": "individual_allocations=8 pooled_allocations=1 row_sum=360\nallocation_failure_cases=9 all_released=1\nmodeled_page_reads=2\ndirty_evictions=1 backing1=99 reload=99",
       "sources": [
-        "reliability-2/main.c"
+        "reliability-2/main.c",
+        "reliability-2/rows.c",
+        "reliability-2/cache.c"
       ]
     }
   ],
@@ -2073,9 +2075,12 @@
     {
       "name": "Fault injection, fuzzing, and recovery testing",
       "input": "",
-      "expected": "recovery_prefixes=25 parser_cases=256 short_records=40",
+      "expected": "recovery_prefixes=50 unmatched_commit_preserved=1\nshort_records=40 valid_record=1 missing_id_preserved=1\nparser_accepted=128 parser_rejected=128 insert_validated=1 semantic_rejection=1",
       "sources": [
-        "reliability-3/main.c"
+        "reliability-3/main.c",
+        "reliability-3/test_recovery.c",
+        "reliability-3/test_codec.c",
+        "reliability-3/test_parser.c"
       ]
     }
   ]
