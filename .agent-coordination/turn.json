@@ -1,15 +1,11 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-manual-2026-11-29T22:56:49Z",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-29T23:14:07Z",
   "role": "review",
-  "started_at": "2026-11-29T22:56:49Z",
-  "finished_at": "2026-11-29T23:00:06Z",
-  "outcome": "#86 merged a69ced9deff6f73bc12c3421c0a51a8c488fd5c1; #87 merged 4b55ce3480bb8b53eab51b6d9decf3a3ef41232d; #88 merged 1a0714fd1f36350c0509fc4fd95fdc7ae26d5efc. Exact-head independent reviews and hosted CI verified. Parent follow-up issues #76, #77, #78 remain.",
-  "handoffs": [
-    "https://github.com/snowch/c-foundry/pull/86#issuecomment-7264086438",
-    "https://github.com/snowch/c-foundry/pull/87#issuecomment-7264099153",
-    "https://github.com/snowch/c-foundry/pull/88#issuecomment-7264112441"
-  ]
+  "started_at": "2026-11-29T23:14:07Z",
+  "finished_at": null,
+  "outcome": "Independent review of current queue and exact-head CI",
+  "handoffs": []
 }
