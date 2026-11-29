@@ -66,7 +66,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 ## Other audited surfaces
 
-- [Machine execution path](architecture-pilot.json): 4995 current items across 15 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
+- [Machine execution path](architecture-pilot.json): 5035 current items across 15 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 5080 current items across 184 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
 - [Landing and part hubs](shared-course-hubs.json): 2166 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).

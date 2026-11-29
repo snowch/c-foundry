@@ -18,6 +18,10 @@ for(const [x,v,result] of [[3,4,8],[7,8,16],[-2,-1,-2]]){
 assert.match(m.embedded({id:'functions'},{id:'2'}),/How the machine executes this/);
 for(const id of ['pointer','branch','stride','width','build'])w.localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');
 const form=host.querySelector('form');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);
-form.elements.callee.value='8';form.elements.caller.value='16';form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+const answers={callrsp:'12280',retrsp:'12288',resume:'addq $8, %rsp',live:'outer only'};
+for(const [name,value] of Object.entries(answers))form.elements[name].value=value;
+for(const [name,wrong] of [['callrsp','12288'],['retrsp','12296'],['resume','addl %eax, %eax'],['live','both']]){form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:call'),null);form.elements[name].value=answers[name];}
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);
 assert.match(m.progressText(),/6 \/ 6/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:call'),'true');
 dom.window.close();console.log('PASS actual source/listing and independent 24 ABI model states, call/return boundaries and transfer');
