@@ -337,6 +337,26 @@ function collect(chapterId, revision, overrides = {}) {
             add(route, source, field, element.textContent.trim(), element.matches('pre,a,button') ? 'literal' : 'prose');
           }
         }
+        if (chapterId === 'ship') {
+          const exists = path => revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', path], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, path) || fs.existsSync(path);
+          const checklist = 'native/chapters/ship/RELEASE-CHECKLIST.md';
+          if (exists(checklist)) {
+            for (const [index, line] of sourceText(checklist).split('\n').entries()) {
+              if (line.trim()) add(route, checklist, 'line' + (index + 1), line, 'literal');
+            }
+          }
+          const checker = 'tools/check_release_fixture.py';
+          if (exists(checker)) {
+            for (const [index, line] of sourceText(checker).split('\n').entries()) {
+              const message = /^\s*(?:raise SystemExit|print)\((['"])(.*?)\1\)\s*$/.exec(line);
+              if (message) add(route, checker, 'output.line' + (index + 1), message[2], 'literal');
+              const doc = /^\s*"""(.*?)"""\s*$/.exec(line);
+              if (doc) add(route, checker, 'help.line' + (index + 1), doc[1], 'literal');
+            }
+          }
+        }
         if (authored.nativePractice) {
           const runner = 'tools/project.py';
           for (const [index, line] of sourceText(runner).split('\n').entries()) {
@@ -592,5 +612,23 @@ if (mode === '--diff') {
     "sizeSlider.setAttribute('aria-valuetext',n === 2 ? 'Unreviewed value' : valueText);");
   assert.throws(() => reconcile(collect('big-o', undefined, { [explorer]: changedValue }),
     'big-o', explorerAudit), /dist\/visuals\.js explorer\.1\.aria-valuetext/);
+  const shipAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-30.json', 'utf8'));
+  const checklist = 'native/chapters/ship/RELEASE-CHECKLIST.md';
+  const checklistSource = fs.readFileSync(checklist, 'utf8');
+  for (const changed of [
+    mutate(checklistSource, 'Original fixture: 88 bytes', 'Unreviewed release fixture: 88 bytes'),
+    checklistSource + '\n- Unreviewed release instruction.\n'
+  ]) {
+    assert.throws(() => reconcile(collect('ship', undefined, { [checklist]: changed }),
+      'ship', shipAudit), /RELEASE-CHECKLIST\.md line|Unreviewed authored fields/);
+  }
+  const checker = 'tools/check_release_fixture.py';
+  const checkerSource = fs.readFileSync(checker, 'utf8');
+  for (const message of ['FAIL: file is not the independently specified original 88-byte two-row fixture',
+    'PASS original TDB1 fixture: 88 bytes; ID1 Ada90; ID2 Grace80']) {
+    const changed = mutate(checkerSource, message, 'Unreviewed release diagnostic.');
+    assert.throws(() => reconcile(collect('ship', undefined, { [checker]: changed }),
+      'ship', shipAudit), /check_release_fixture\.py output\.line/);
+  }
   console.log('PASS chapter audit mutation checks');
 }
