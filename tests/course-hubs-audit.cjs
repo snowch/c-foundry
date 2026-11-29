@@ -90,6 +90,7 @@ function rationale(row){
  if(row.kind==='illustration')return 'Retain the valid C pointer assignment and separate illustrative TinyDB row; the image introduces the journey rather than a complete program.';
  if(row.field.includes('progress')||row.field.includes('count')||row.field.includes('reading-mark')||row.field.includes('practice/'))return 'Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status.';
  if(row.field.includes('resume'))return 'Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks.';
+ if(row.route==='#/course'&&row.field.startsWith('outline'))return 'Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page.';
  if(row.route==='#/course'&&row.field.startsWith('cover'))return 'Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations.';
  if(row.kind==='route alias')return 'Preserve old shareable lab route as the same part hub.';
  return 'Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels.';
@@ -133,6 +134,8 @@ if(process.argv.includes('--write')){
  for(const mutation of [
   ['dist/index.html','The complete copy includes readings','Unreviewed offline statement includes readings'],
   ['dist/course-presentation.js','Use Browser Linux to coordinate real C threads','Unreviewed Part 8 scope'],
+  ['dist/course-presentation.js','Pointers, allocation, structs and files.','Unreviewed compact summary'],
+  ['dist/lab-hub.js','reading marks, not mastery','Unreviewed progress context'],
   ['dist/lab-hub.js','lessons marked complete in this part','Unreviewed dynamic count'],
   ['dist/lab-hub.js','label: "Review"','label: "Unreviewed review label"'],
  ])assert.notDeepEqual(inventory({full:false,mutation}),sampled,mutation[1]);

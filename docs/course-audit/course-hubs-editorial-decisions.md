@@ -17,3 +17,30 @@ Baseline: `b98af1d5b2c249cb4b7fef1e92f26cdf245b1f19` (width slice). The ledger c
 | README | Replace outdated JSLinux x86-64/manual import instructions with the actual self-hosted v86 32-bit guest and automatic lab launcher described by the runtime guide. |
 
 Verification: `node tests/course-hubs-audit.cjs` checks the current reconciled ledger, including four real-source mutation regressions and ledger-only invalid disposition, placeholder rationale and duplicate-key regressions; `--baseline` additionally compares every original field to the exact baseline. The Chromium test visits the actual landing, every part, legacy aliases, all reading links and progress at four viewport widths and both themes, checking touch, focus, cross-tab progress, retained drafts and offline shell navigation.
+
+### Compact overview tiles (#75)
+
+The course grid opts into a compact renderer; the default shared helper and
+part-detail summaries/prerequisites remain intact. The part number and title
+name the single native link covering each card. Short topic phrases, the
+chapter range, total readings and current reading marks describe the link;
+screen-reader-only context distinguishes reading marks from mastery. The
+visible overall counter and per-card counters are shorter without changing
+the completion keys or formulas. Progress-driven refresh restores the same
+focused card without moving the viewport. The ledger re-reconciles the
+actual rendered labels, links, descriptions and every attainable count
+against the original baseline; no independent new judgment about inherited
+chapter titles or progress-state repetitions is implied.
+
+Matched Chromium measurements at a fresh zero-marked 820 × 1000 CSS-pixel
+viewport, scrolled to the grid with the same 12-pixel offset: previous median
+card height 403.61 px (376 px wide), current 180.86 px (380 px wide, due to
+smaller inter-card gap), a 55.2% reduction. Four complete cards before; nine
+after. At 390 × 900, four versus two; at 1440 × 1000, nine versus six (the
+shorter page cannot scroll the grid to the same top offset on desktop).
+These are Chromium measurements, not a physical tablet observation.
+`tests/course-hubs-browser.cjs` retains responsive screenshots and geometry,
+checks six viewport widths and both themes, accessible names/descriptions,
+keyboard/touch, body/title navigation, CSS zoom, exact destinations and
+progress/aliases/retained drafts/offline shell. Prerequisites remain on each
+part detail route; no course content or runtime changes.

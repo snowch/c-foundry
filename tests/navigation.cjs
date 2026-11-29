@@ -42,8 +42,8 @@ const { chromium, expect } = require("playwright/test"),
         })),
       ),
       parts = await page.evaluate(() => COURSE.parts);
-    assert.equal(await page.locator(".lab-open").count(), parts.length);
-    await page.locator(".lab-open").first().focus();
+    assert.equal(await page.locator(".compact-part-link").count(), parts.length);
+    await page.locator(".compact-part-link").first().focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#foundry-lab-page h1")).toBeFocused();
     for (let part = 0; part < parts.length; part++) {

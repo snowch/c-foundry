@@ -27,7 +27,16 @@
       label: previous || items.some((x) => done(x.id)) ? "Continue" : "Start",
     };
   }
-  function cards(groups, done) {
+  function compactCard(g, done) {
+    const id = "part-card-" + g.number;
+    const count = g.lessons.filter((l) => done(l.id)).length;
+    const scope = g.chapters.length
+      ? `Chapters ${g.chapters[0].number}–${g.chapters.at(-1).number} · ${g.lessons.length} lessons`
+      : `${g.lessons.length} lessons`;
+    return `<article class="foundry-lab-card compact-part-card"><a class="compact-part-link" href="${escape(g.href)}" aria-labelledby="${id}-number ${id}-title" aria-describedby="${id}-summary ${id}-scope ${id}-progress"><p class="lab-number" id="${id}-number">Part ${g.number}</p><h3 id="${id}-title">${escape(g.title)}</h3><p id="${id}-summary">${escape(g.compactSummary || g.summary || g.title)}</p><p class="part-scope" id="${id}-scope">${scope}</p><p class="lab-progress" id="${id}-progress">${count} / ${g.lessons.length} complete<span class="sr-only"> (reading marks, not mastery)</span></p></a></article>`;
+  }
+  function cards(groups, done, {compact = false} = {}) {
+    if (compact) return groups.map(g => compactCard(g, done)).join("");
     return groups
       .map(
         (g, i) =>
