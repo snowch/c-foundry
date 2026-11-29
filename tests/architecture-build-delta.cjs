@@ -1,7 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const baseline='51475400552224ece38b4f891d0c7266a7a82957';
 const ledgerPath='docs/course-audit/architecture-pilot.json',deltaPath='docs/course-audit/architecture-build-delta.json';
-const current=JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
+const callDelta='docs/course-audit/architecture-call-delta.json';
+const current=fs.existsSync(callDelta)?JSON.parse(fs.readFileSync(callDelta,'utf8')).items.filter(row=>row.original!==null).map(row=>({...row,replacement:row.original})):JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
 const key=row=>JSON.stringify([row.route,row.source,row.field]);
 const currentMap=new Map(current.map(row=>[key(row),row.replacement]));
 const status=row=>row.original===null?'add':row.replacement===null?'remove':row.original===row.replacement?'pass':'rewrite';

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1268423,
-  "sha256": "2120aeb51bf830b2062ba32bcce6606a4285ca71cf183e47c3c3e4a7bd81362e",
+  "bytes": 1269832,
+  "sha256": "c33d6babf9835318f8519a6bb298138e188308f09c516e40d7145a5a1c6e4d0f",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 4888,
-      "sha256": "447ac663efb4f8d031f555b747fa2aae1e365275ad34185baa86911da008a9d6"
+      "bytes": 5066,
+      "sha256": "9b43686fcb77de279ec6d5ababaac1b30cc33943ed4e63dea59c3d4fb701a8e1"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 4140,
-      "sha256": "f4cc041df59bd75467df46b4b114341237b4cced5083850e82811e5527e5f8cd"
+      "bytes": 4631,
+      "sha256": "8211590011d4a4ad8b05ca5a625b393fd43b95a061b1412ea2fc5cbd5fa151a7"
     },
     {
       "path": "native/architecture/branch.c",
@@ -743,6 +743,26 @@
       "path": "native/architecture/build.h",
       "bytes": 78,
       "sha256": "e6199d413d3bfcd4424b8a857c1f8464074be6a7fe6fb1edff4b4a559e36b10a"
+    },
+    {
+      "path": "native/architecture/call-callee.c",
+      "bytes": 106,
+      "sha256": "a0cf367b46f7e82a8772e81043270fbc5cdb3f5a6997c3ad7a154c9ddeec7514"
+    },
+    {
+      "path": "native/architecture/call-caller.c",
+      "bytes": 119,
+      "sha256": "6d2588086b6ebca7e82184e634b8c8b9397b647b5de46889103320268992bfc8"
+    },
+    {
+      "path": "native/architecture/call-driver.c",
+      "bytes": 327,
+      "sha256": "de13203fe82ec4afc712757a54639b3af90b130d03c46766f2514661c428c5cd"
+    },
+    {
+      "path": "native/architecture/call.h",
+      "bytes": 98,
+      "sha256": "20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7"
     },
     {
       "path": "native/architecture/driver.c",
@@ -4523,6 +4543,11 @@
       "path": "tools/check_machine_build.py",
       "bytes": 6355,
       "sha256": "a333957617f1787f85b33881fdd4daee66eed6504889ec3e9c3aafd2fdb320a1"
+    },
+    {
+      "path": "tools/check_machine_call.py",
+      "bytes": 3561,
+      "sha256": "dabaaabef938e4169b410ddeabede387f4b59acec1ba6515fca7d68ba4bd3c3d"
     },
     {
       "path": "tools/check_machine_pilot.py",
