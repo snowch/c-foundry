@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 25.1 Encoding a file header and schema
 
-A file header identifies a format and states how to interpret the remaining bytes. Unknown versions should fail clearly.
+A header is a small byte sequence at the start of a file that identifies its format and supplies information for reading it. Unsupported versions require rejection or an explicit migration.
 
 Also editable and runnable inline in the browser course. Run and change the format example here. The same source also builds with a native C17 toolchain.
 
-The teaching format begins with ASCII TDB1, version byte one, record-size byte forty, a one-byte row count, and a reserved zero byte. It requires eight-bit bytes and exact-width uint32_t. The count is capped by the bounded table; a larger format would use wider lengths and checked offset calculations. Header bytes are a protocol, not the memory layout of a C header struct.
+The header has eight bytes: offsets 0–3 are magic TDB1 (54 44 42 31 hexadecimal); offset 4 is version 1; offset 5 is record width 40 decimal (0x28); offset 6 is row count, at most eight; offset 7 is reserved zero. For n records the complete flat file needs 8 + 40n bytes. This example checks CHAR_BIT == 8; later records use uint32_t. Magic identifies a format, not authenticity. This starter only constructs the header array, not a complete file.
 
 ### A header tells a decoder how to read the following bytes
 
@@ -38,13 +38,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** How long would a complete file with two declared records be?
+
 Output:
 
 ```text
 version=1 record_bytes=40 rows=2 reserved=0
 ```
 
-Every offset has a documented meaning. A loader must validate all these fields before using the row count to read records.
+The array advertises two records. Console prints version 1, width 40, rows 2 and reserved 0. A valid complete file would have 88 bytes; the array has only eight. The reader must check magic, version, width, reserved byte, count, all declared records and clean end of file.
 
 **Watch for:** An application must not treat an unknown version as if it were the current format.
 
@@ -59,7 +61,9 @@ Explicit rejection or a defined migration path. Different layouts need deliberat
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/1). In main.c, change header[6] from 2 to 3 in the initializer. Run code and compare version=, record_bytes=, and rows=. This header task changes the advertised count. What further check would a complete file reader need before accepting that count?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/1). Change header[6] from 2 to 3. Predict the fields, run and calculate the required complete file length: 128 bytes. The array is still eight bytes; the 128-byte total is a coincidence, not pager integration.
+
+**Extend the example:** Use the later loader to reject a wrong magic, version, record width, reserved byte and count. The loader must not publish the replacement table until all checks succeed.
 
 ### References and help
 

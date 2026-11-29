@@ -4,70 +4,61 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 25.6 Testing truncated and corrupt input
 
-Untrusted files must be validated completely before replacing a live table. Truncated input is a normal error case, not an invitation to read partial objects.
+Validate the complete structure and row values in a temporary table before replacing the live table. A rejected load preserves its logical fields.
 
-load constructs a temporary table, validates the header, reads exact record lengths, checks decoded rows and duplicate IDs, and rejects trailing bytes. Only after reaching a clean end does it assign the output table. This fixed-size approach bounds memory use. A production format should also document checksums, limits, and evolution rules; checksums detect accidental corruption, not malicious authenticity.
+load reads exactly eight header bytes and checks magic, version, width, maximum count and reserved byte. It reads each declared 40-byte record, checks fields and inserts into a temporary Table, rejecting duplicate IDs. Any trailing byte or stream error rejects. Only clean EOF publishes the new table. Status distinguishes short header, bad header, short row, bad row, duplicate, trailing and I/O errors. The file cursor and stream flags may change even when logical state is preserved. Name suffix bytes after NUL are accepted; payload encoding is not validated as Unicode. Valid-looking changes in scores may still be valid files, not detected corruption; checksums/authenticity require separate policies.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "storage.h"
+#include <inttypes.h>
 
-enum { TABLE_CAP = 8 };
+int main(void) {
+  FILE *f=tmpfile();
+  if (!f) return 1;
+  unsigned char bad[]={0x54,0x44,0x42,0x31,1,40,1,0,7};
+  if (fwrite(bad,1,sizeof bad,f)!=sizeof bad || fseek(f,0,SEEK_SET)!=0) {
+    fclose(f); return 1;
+  }
+  Table live={.count=0};
+  if (insert_row(&live,(Row){9,"Keep",1})!=OK) { fclose(f); return 1; }
+  Table before=live;
+  LoadStatus status=load(f,&live);
+  printf("rejected=%d reason=%s retained=%d count=%zu\n",
+         status!=LOAD_OK,load_name(status),same_rows(&before,&live),live.count);
+  display(&live);
+  return fclose(f)!=0;
+}
+```
+
+### codec.h
+
+```c
+#ifndef CODEC_H
+#define CODEC_H
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#endif
+```
+
+### codec.c
+
+```c
+#include "codec.h"
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -92,76 +83,113 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
+```
+
+### storage.h
+
+```c
+#ifndef STORAGE_H
+#define STORAGE_H
+#include "codec.h"
+#include <stdio.h>
+enum { TABLE_CAP = 8 };
+typedef struct { Row rows[TABLE_CAP]; size_t count; } Table;
+typedef enum { OK, DUPLICATE, FULL, INVALID } Status;
+typedef enum { LOAD_OK, SHORT_HEADER, BAD_HEADER, SHORT_ROW, BAD_ROW,
+               DUPLICATE_ROW, TRAILING, IO_ERROR } LoadStatus;
+Status insert_row(Table *t, Row row);
+bool same_rows(const Table *a, const Table *b);
+void display(const Table *t);
+bool save(FILE *f, const Table *table);
+LoadStatus load(FILE *f, Table *out);
+const char *load_name(LoadStatus status);
+#endif
+```
+
+### storage.c
+
+```c
+#include "storage.h"
+#include <inttypes.h>
+#include <string.h>
+
+Status insert_row(Table *t, Row row) {
+  if (!row.id || !row.name[0] || !memchr(row.name, 0, sizeof row.name)) return INVALID;
+  for (size_t i=0; i<t->count; ++i)
+    if (t->rows[i].id == row.id) return DUPLICATE;
+  if (t->count == TABLE_CAP) return FULL;
+  t->rows[t->count++] = row;
+  return OK;
 }
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
+bool same_rows(const Table *a, const Table *b) {
+  if (a->count != b->count) return false;
+  for (size_t i=0; i<a->count; ++i)
+    if (a->rows[i].id != b->rows[i].id || a->rows[i].score != b->rows[i].score ||
+        strcmp(a->rows[i].name,b->rows[i].name)) return false;
   return true;
 }
-
-int main(void) {
-  FILE *f = tmpfile();
-  if (!f)
-    return 1;
-  unsigned char bad[] = {0x54, 0x44, 0x42, 0x31, 1, 40, 1, 0, 7};
-  if (fwrite(bad, 1, sizeof bad, f) != sizeof bad ||
-      fseek(f, 0, SEEK_SET) != 0) {
-    fclose(f);
-    return 1;
+void display(const Table *t) {
+  for (size_t i=0; i<t->count; ++i)
+    printf("%" PRIu32 " | %s | %" PRIu32 "\n",
+           t->rows[i].id,t->rows[i].name,t->rows[i].score);
+}
+bool save(FILE *f, const Table *table) {
+  if (table->count > TABLE_CAP) return false;
+  unsigned char bytes[TABLE_CAP][ROW_BYTES];
+  for (size_t i=0; i<table->count; ++i) {
+    if (!encode_row(bytes[i],&table->rows[i])) return false;
+    for (size_t j=0; j<i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
   }
-  Table live = {.count = 0};
-  insert_row(&live, (Row){9, "Keep", 1});
-  bool loaded = load(f, &live);
-  printf("rejected=%d retained=%s count=%zu\n", !loaded, live.rows[0].name,
-         live.count);
-  if (fclose(f) != 0)
-    return 1;
-  return 0;
+  unsigned char header[HEADER_BYTES]={0x54,0x44,0x42,0x31,1,ROW_BYTES,0,0};
+  header[6]=(unsigned char)table->count;
+  if (fwrite(header,1,sizeof header,f)!=sizeof header) return false;
+  for (size_t i=0; i<table->count; ++i)
+    if (fwrite(bytes[i],1,ROW_BYTES,f)!=ROW_BYTES) return false;
+  return fflush(f)==0;
+}
+LoadStatus load(FILE *f, Table *out) {
+  unsigned char header[HEADER_BYTES];
+  if (fread(header,1,sizeof header,f)!=sizeof header)
+    return ferror(f)?IO_ERROR:SHORT_HEADER;
+  if (memcmp(header,(const unsigned char[]){0x54,0x44,0x42,0x31},4) ||
+      header[4]!=1 || header[5]!=ROW_BYTES || header[6]>TABLE_CAP || header[7]!=0)
+    return BAD_HEADER;
+  Table table={.count=0};
+  for (size_t i=0; i<header[6]; ++i) {
+    unsigned char bytes[ROW_BYTES];
+    Row row;
+    if (fread(bytes,1,sizeof bytes,f)!=sizeof bytes) return ferror(f)?IO_ERROR:SHORT_ROW;
+    if (!decode_row(bytes,sizeof bytes,&row)) return BAD_ROW;
+    Status status=insert_row(&table,row);
+    if (status==DUPLICATE) return DUPLICATE_ROW;
+    if (status!=OK) return BAD_ROW;
+  }
+  if (fgetc(f)!=EOF) return TRAILING;
+  if (ferror(f)) return IO_ERROR;
+  *out=table;
+  return LOAD_OK;
+}
+const char *load_name(LoadStatus status) {
+  const char *names[]={"ok","short header","bad header","short row","bad row","duplicate row","trailing byte","I/O error"};
+  return names[status];
 }
 ```
+
+**Predict before running:** Does the short file publish any new logical rows?
 
 Output:
 
 ```text
-rejected=1 retained=Keep count=1
+rejected=1 reason=short row retained=1 count=1
+9 | Keep | 1
 ```
 
-The header declares one forty-byte row but provides only one byte. Loading fails and the previously live Keep row remains unchanged.
+A valid-looking header declares one row, but the fixture contains only one of the 40 payload bytes. load rejects with short row. The caller initially held ID 9, Keep, score 1; compare every logical field with before and print the retained table, not only its name.
 
 ### Reject a partial file before replacing the live table
 
@@ -184,9 +212,9 @@ Only after complete validation succeeds. Later records or trailing input may sti
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/persistence-6/main.c, change the final byte 7 in bad to 9 while leaving the file short. Repeat the terminal command. What do rejected=, retained=, and count= show about the existing table after a failed import?
+**Try:** Edit the example in Browser Linux.  Open native/examples/persistence-6/main.c in Browser Linux and run the short fixture. Predict the named reason and retained logical row. Then run the independent contract fixture covering short header, wrong version/reserved/count, duplicate ID, unterminated name, trailing data and all truncation lengths.
 
-**Extend the example:** An independent folder of malformed files can cover truncation at every byte, duplicate IDs, a missing name terminator and trailing bytes. For each one, start with a known live row and check that failed import preserves it.
+**Extend the example:** Use the independent complete fixture as a positive control and compare the status of each rejected load and all original logical fields. The pager tests are separate; this loader reads sequential flat records. No promise of atomic disk writes follows from a safe load.
 
 ### References and help
 

@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 25.2 Serializing rows without dumping raw structs
 
-Serialization must encode field widths and byte order explicitly. Raw struct dumps expose padding and native representation assumptions.
+Encode the specified fields and bytes, not a C struct’s object representation.
 
-Also editable and runnable inline in the browser course. Run and change the format example here. The same source also builds with a native C17 toolchain.
+Also editable and runnable inline in the browser course. Run the focused codec in the browser or GCC. Reset loads the current source tabs; Undo replacement recovers an earlier runnable single-file draft.
 
-A record contains four little-endian ID bytes, 32 name bytes with a required terminator and a nonempty name, and four little-endian score bytes. The encoder clears spare name bytes for reproducible output. The decoder checks length and validity before assigning the output row. Numeric ranges and name ownership stay consistent with the in-memory schema.
+A 40-byte record stores the little-endian uint32_t ID at offsets 0–3, a 32-byte nonempty terminated name at 4–35, and little-endian score at 36–39. encode_row checks fields, clears all output bytes, copies only the name bytes before NUL and encodes the two numbers. decode_row first checks exact size and validity, builds a local Row and assigns only on success. It accepts any bytes after the first name NUL and normalizes the unused suffix to zeros in the decoded Row; it does not validate UTF-8. The encoder/decoder assume valid nonoverlapping pointers with space for the stated record/Row. Eight-bit bytes and uint32_t are required. Inspect codec.c for the helpers.
 
 ### A file format chooses its byte order
 
@@ -21,63 +21,48 @@ Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the c
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "codec.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-enum { TABLE_CAP = 8 };
+int main(void) {
+  Row row = {513, "Ada", 90}, copy = {0};
+  unsigned char bytes[ROW_BYTES];
+  if (!encode_row(bytes,&row) || !decode_row(bytes,sizeof bytes,&copy)) return 1;
+  printf("id_bytes=%u,%u,%u,%u row=%" PRIu32 ":%s:%" PRIu32 "\n",
+         (unsigned)bytes[0],(unsigned)bytes[1],(unsigned)bytes[2],(unsigned)bytes[3],
+         copy.id,copy.name,copy.score);
+  return 0;
+}
+```
+
+### codec.h
+
+```c
+#ifndef CODEC_H
+#define CODEC_H
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+_Static_assert(CHAR_BIT == 8, "TDB1 requires eight-bit bytes");
+enum { ROW_BYTES = 40, HEADER_BYTES = 8 };
 typedef struct {
   uint32_t id;
   char name[32];
   uint32_t score;
 } Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
+bool encode_row(unsigned char *out, const Row *row);
+bool decode_row(const unsigned char *in, size_t n, Row *out);
+#endif
+```
+
+### codec.c
+
+```c
+#include "codec.h"
+#include <string.h>
+
 void put32(unsigned char *out, uint32_t value) {
   for (unsigned i = 0; i < 4; ++i)
     out[i] = (unsigned char)(value >> (8 * i));
@@ -102,58 +87,14 @@ bool decode_row(const unsigned char *in, size_t n, Row *out) {
     return false;
   Row row = {0};
   row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
+  memcpy(row.name, in + 4, strlen((const char *)(in + 4)));
   row.score = get32(in + 36);
   *out = row;
   return true;
 }
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
-
-int main(void) {
-  Row row = {513, "Ada", 90}, copy = {0};
-  unsigned char bytes[ROW_BYTES];
-  if (!encode_row(bytes, &row) || !decode_row(bytes, sizeof bytes, &copy))
-    return 1;
-  printf("id_bytes=%u,%u,%u,%u row=%u:%s:%u\n", (unsigned)bytes[0], (unsigned)bytes[1], (unsigned)bytes[2],
-         (unsigned)bytes[3], (unsigned)copy.id, copy.name, (unsigned)copy.score);
-  return 0;
-}
 ```
+
+**Predict before running:** Which of the four ID bytes is nonzero for 513?
 
 Output:
 
@@ -161,7 +102,7 @@ Output:
 id_bytes=1,2,0,0 row=513:Ada:90
 ```
 
-The ID 513 is 1+2·256, so its first two bytes are one and two. The name is copied into owned embedded storage.
+ID 513 is 0x00000201, encoded as 01 02 00 00 in hex. On the supported ASCII-compatible target Ada starts 41 64 61 00; the suffix is zero through offset 35. Score 90 stores 5a 00 00 00. Console displays the decimal ID bytes and decoded row, not the entire record.
 
 **Watch for:** A round trip alone can hide matching encoder/decoder bugs; also compare independently specified bytes.
 
@@ -176,7 +117,9 @@ No. Its forty bytes are specified by offsets, independent of struct padding.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/2). In main.c, change the first initializer value 513 to 258. Run code and compare id_bytes= and the decoded row=. Which position holds the least significant byte?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/persistence/2). Change ID 513 to 258. Predict id_bytes and the decoded row. Run and explain the little-endian order. Expected decimal bytes are 2,1,0,0.
+
+**Extend the example:** Restore the starter. Add a hex dump before return: for (size_t i=0; i<ROW_BYTES; ++i) printf("%02x ", (unsigned)bytes[i]); then puts("");. Compare with independent byte ranges for ID, name, score. Test 31-byte name, invalid zero ID, unterminated name, maximum score and rejected decode using the workshop fixture.
 
 ### References and help
 
