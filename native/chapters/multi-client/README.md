@@ -14,7 +14,7 @@ Serialize requests from distinct client sessions through a bounded copied-value 
 
 Multiple clients need a request order that storage can enforce and responses can identify. Arrival time is not necessarily admission order.
 
-The fixture has two actual producer threads and one owner. Session 1 submits odd IDs and session 2 even IDs; the unique bounded ID encodes the session in this teaching example. Each producer owns its admitted count. A canonical queue copies every ID; FIFO follows successful admission order, not wall-clock arrival. The owner alone records each reply, checks unique IDs and in-session order and updates its total. main joins both producers before closing, joins the owner, then verifies all expected identities and admission counts. It prints replies sorted by ID from the reply array, not a trace of actual interleaving. A real protocol needs explicitly carried session and request IDs, response delivery and durability policies.
+The fixture has two actual producer threads and one owner. Session 1 submits odd IDs and session 2 even IDs; the unique bounded ID encodes the session in this teaching example. Each producer owns its admitted count. A canonical queue copies every ID; FIFO follows successful admission order, not wall-clock arrival. The owner alone records each reply, checks unique IDs and in-session order and updates its total. main joins both producers before closing, joins the owner, then verifies all expected identities and admission counts. It prints replies sorted by ID from the reply array, not a trace of actual interleaving. A real protocol needs explicitly carried session and request IDs, response delivery and durability policies. The session value is derived from the copied integer; the slot does not carry a separate session field.
 
 ### A bounded queue separates admission from execution
 
@@ -196,14 +196,14 @@ Each session has four submissions; the actual owner processes eight unique IDs t
 
 **Watch for:** Do not close the queue when the first producer finishes; the other may still submit. Do not correlate responses solely by arrival or total count. A live response channel requires a separate completion protocol.
 
-**Check:** What identifies a reply in this fixture?
+**Check:** What identity is actually copied by this queue and how is the session assigned?
 
-1. The copied session and request ID pair
-2. The relative wall-clock arrival order
+1. A unique integer request ID is copied; this fixture derives session from its odd/even parity
+2. The queue copies a separate session field and guarantees global arrival order
 
 <details><summary>Answer</summary>
 
-The copied session and request ID pair. The owner records each admitted ID and associated session; the output is sorted for verification, not a schedule trace.
+A unique integer request ID is copied; this fixture derives session from its odd/even parity. The slot stores only the integer ID. The owner derives the session and stores both session/ID in the reply; sorted replies are not a scheduler trace. A real carried request must explicitly contain both identities.
 
 </details>
 
@@ -234,7 +234,7 @@ A transaction boundary must belong to a session, not merely to whichever request
 
 Also editable and runnable inline in the browser course.
 
-This single-threaded owner model associates one active working value with a nonzero session ID. Begin takes ownership and copies committed to working. SET, COMMIT and ROLLBACK check active and matching owner before touching state. Four separate calls from session 2 are rejected while session 1 works; after each, compare owner, active, committed and working against a saved snapshot. Session 1 commits and releases ownership. Session 2 then obtains ownership, changes its private working value, rolls back, and leaves committed unchanged. No concurrency, disk log or disconnect timer is implemented in this fixture.
+This single-threaded owner model associates one active working value with a nonzero session ID. Begin takes ownership and copies committed to working. SET, COMMIT and ROLLBACK check active and matching owner before touching state. Four separate calls from session 2 are rejected while session 1 works; after each, compare owner, active, committed and working against a saved snapshot. Session 1 commits and releases ownership. Session 2 then obtains ownership, changes its private working value, rolls back, and leaves committed unchanged. No concurrency, disk log or disconnect timer is implemented in this fixture. The numeric session IDs are trusted internal labels under the serialized-owner precondition, not authenticated client identities. A real service must separately establish and validate the session identity at its boundary.
 
 ### main.c
 
@@ -350,7 +350,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Backpressure makes overload behavior explicit. A system must decide whether a full queue blocks, rejects, or sheds work under a documented policy.
 
-The original offer_work waits while open and full. The new local admission.c variants use the same queue mutex/ring invariant: try_admit checks once; admit_until waits with an absolute deadline on the queue's default CLOCK_REALTIME condition, and after each return rechecks closed/full. If a timeout returns while still open and full, report TIMED_OUT without inserting. If space exists at recheck, admission can succeed; the deadline limits waiting, not work already admitted. The actual fixture fills the queue, tests immediate full and an already-expired epoch deadline (not an elapsed-time measurement), closes, tests closed rejection, then drains all original IDs. An independent single-writer ledger tests request deduplication for a bounded one-session ID space: records store original delta and reply, same-ID/same-delta returns the old reply without applying again, conflicting same-ID/different-delta rejects without changing state or output. Only IDs and deltas 1–8 are supported; each ID is applied at most once, so the total fits int.
+The original offer_work waits while open and full. The new local admission.c variants use the same queue mutex/ring invariant: try_admit checks once; admit_until waits with an absolute deadline on the queue's default CLOCK_REALTIME condition, and after each return rechecks closed/full. If a timeout returns while still open and full, report TIMED_OUT without inserting. If space exists at recheck, admission can succeed; the deadline limits waiting, not work already admitted. The actual fixture fills the queue, tests immediate full and an already-expired epoch deadline (not an elapsed-time measurement), closes, tests closed rejection, then drains all original IDs. An independent single-writer ledger tests request deduplication for a bounded one-session ID space: records store original delta and reply, same-ID/same-delta returns the old reply without applying again, conflicting same-ID/different-delta rejects without changing state or output. Only IDs and deltas 1–8 are supported; each ID is applied at most once, so the total fits int. A separate actual controlled future-deadline test, python3 tools/check_admission.py --compiler gcc, observes the timed-wait entry then has the coordinator close or free one slot. It checks actual CLOSED or ADMITTED and FIFO contents at capacities 4, 2 and 1 (fifty of each outcome per capacity), without treating timing as a hardware measurement.
 
 ### main.c
 
@@ -586,24 +586,25 @@ All four original queued IDs remain in order after full, expired-deadline and cl
 
 **Watch for:** A timeout before admission is not a timeout after execution. Real retries must include session/request identity, payload matching, reply retention and durable idempotency rules as appropriate. A lost response does not prove that an admitted request failed.
 
-**Check:** What does the bounded ledger do for a repeated ID with the same delta?
+**Check:** A request was admitted but its reply did not arrive before a response deadline. What is known?
 
-1. Return the previously recorded reply without another mutation
-2. Apply that delta again because it is a new arrival
+1. Execution may be unknown; consult the same request identity and recorded result rather than apply a new logical mutation
+2. The response timeout proves the request was never admitted
 
 <details><summary>Answer</summary>
 
-Return the previously recorded reply without another mutation. Identity and matching payload are checked before execution. The replay reply can describe an earlier state rather than the current state.
+Execution may be unknown; consult the same request identity and recorded result rather than apply a new logical mutation. An admission timeout while full means no insertion in this policy; a later missing response after admission does not determine execution or commit. The bounded ledger returns the original reply for the same ID and matching delta without applying it again; conflicting payload rejects.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select queue.h and change WORK_CAP = 4 to 2. Run edited source: queue_bound=2 with all five status flags still 1; the open-space and ledger output lines remain unchanged. Explain why capacity is a simultaneous pending limit, whereas retry identity controls effects after admission.
+**Try:** Edit the example in Browser Linux.  In Browser Linux select queue.h and change WORK_CAP = 4 to 2. Run edited source: queue_bound=2 with all five status flags still 1; the open-space and ledger output lines remain unchanged. Explain why capacity is a simultaneous pending limit, whereas retry identity controls effects after admission. Then run python3 tools/check_admission.py --compiler gcc in Browser Linux; expect PASS capacity 4, 2 and 1, each with 50 close and 50 available-space timed waits. Read native/admission-checks/README.md for the observer and deadline limits.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - [Read pthread_cond_wait(3)](../../manuals/pthread_cond_wait.3.txt) (included) — Read the predicate-loop and mutex rules for waiting on a condition variable.
+- [Read free(3)](../../manuals/free.3.txt) (included) — Check valid pointer arguments and access after deallocation.
 - Course notes: isolation (included in the explanation above) — Compare committed visibility and snapshot behavior with the lesson’s explicit contract.
 
 **Optional further reading (internet required):**
@@ -631,15 +632,18 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 Verify a bounded multi-session request path and distinguish admission, processing and idempotent logical effects.
 
 1. Run multi-client-1 with six IDs; inspect every copied session/ID reply sorted by ID, not a scheduler trace.
-2. Run the inline multi-client-2 with changed owner value 17; explain wrong-session SET/COMMIT/ROLLBACK preservation and next-session rollback.
-3. Run multi-client-3 with queue capacity 2. Compare actual full, already-expired timed admission, closed rejection and FIFO drain. Inspect the old replay reply and conflicting-payload rejection.
-4. Choose Open Browser Linux and run make check-examples PART=9. Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability.
+2. As a separate learner extension, change the queue slot type from int to Request containing unsigned session and id, and copy that struct on admission. Submit (session1,request1) and (session2,request1), then verify distinct copied reply pairs (1,1) and (2,1). Do not derive identities from parity in that extension. The original fixture still carries only the integer ID.
+3. Run the inline multi-client-2 with changed owner value 17; explain wrong-session SET/COMMIT/ROLLBACK preservation and next-session rollback.
+4. Run multi-client-3 with queue capacity 2. Compare actual full, already-expired timed admission, closed rejection and FIFO drain. Inspect the old replay reply and conflicting-payload rejection.
+5. Run python3 tools/check_admission.py --compiler gcc. Read native/admission-checks/waits.c and README.md; verify the actual future-deadline waiter returns CLOSED after closure and ADMITTED after making space, with exact original FIFO contents and preserved empty output. Repeat with --compiler clang and with --sanitize where available.
+6. Choose Open Browser Linux and run make check-examples PART=9. Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability.
 
 ### Check your work
 
 - Per-session order and unique IDs must be checked independently of total; other sessions cannot mutate an owned transaction.
 - Distinguish full/timeout/closed before admission, rejected execution, replay of a stored response and durable commit. Retried logical mutation must not be applied twice in this bounded ledger.
 - Explain why the fixture does not measure queue wait latency, execute a network protocol or prove fairness.
+- An admitted request whose response is missing may have executed. Distinguish that unknown outcome from the tested pre-admission timeout and return a prior copied reply only for a matching logical identity. Trusted numeric labels in this model are not authentication.
 
 Audit command (checks the documented portable target, not every extension):
 

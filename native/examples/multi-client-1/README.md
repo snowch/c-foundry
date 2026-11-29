@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Multiple clients need a request order that storage can enforce and responses can identify. Arrival time is not necessarily admission order.
 
-The fixture has two actual producer threads and one owner. Session 1 submits odd IDs and session 2 even IDs; the unique bounded ID encodes the session in this teaching example. Each producer owns its admitted count. A canonical queue copies every ID; FIFO follows successful admission order, not wall-clock arrival. The owner alone records each reply, checks unique IDs and in-session order and updates its total. main joins both producers before closing, joins the owner, then verifies all expected identities and admission counts. It prints replies sorted by ID from the reply array, not a trace of actual interleaving. A real protocol needs explicitly carried session and request IDs, response delivery and durability policies.
+The fixture has two actual producer threads and one owner. Session 1 submits odd IDs and session 2 even IDs; the unique bounded ID encodes the session in this teaching example. Each producer owns its admitted count. A canonical queue copies every ID; FIFO follows successful admission order, not wall-clock arrival. The owner alone records each reply, checks unique IDs and in-session order and updates its total. main joins both producers before closing, joins the owner, then verifies all expected identities and admission counts. It prints replies sorted by ID from the reply array, not a trace of actual interleaving. A real protocol needs explicitly carried session and request IDs, response delivery and durability policies. The session value is derived from the copied integer; the slot does not carry a separate session field.
 
 ### A bounded queue separates admission from execution
 
@@ -188,14 +188,14 @@ Each session has four submissions; the actual owner processes eight unique IDs t
 
 **Watch for:** Do not close the queue when the first producer finishes; the other may still submit. Do not correlate responses solely by arrival or total count. A live response channel requires a separate completion protocol.
 
-**Check:** What identifies a reply in this fixture?
+**Check:** What identity is actually copied by this queue and how is the session assigned?
 
-1. The copied session and request ID pair
-2. The relative wall-clock arrival order
+1. A unique integer request ID is copied; this fixture derives session from its odd/even parity
+2. The queue copies a separate session field and guarantees global arrival order
 
 <details><summary>Answer</summary>
 
-The copied session and request ID pair. The owner records each admitted ID and associated session; the output is sorted for verification, not a schedule trace.
+A unique integer request ID is copied; this fixture derives session from its odd/even parity. The slot stores only the integer ID. The owner derives the session and stores both session/ID in the reply; sorted replies are not a scheduler trace. A real carried request must explicitly contain both identities.
 
 </details>
 

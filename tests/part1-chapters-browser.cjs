@@ -2656,6 +2656,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/multi-client/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/wrong-session SET\/COMMIT\/ROLLBACK/);
+      assert.match(await practice.textContent(),/python3 tools\/check_admission\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/distinct copied reply pairs/);
+
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
@@ -2668,12 +2671,20 @@ async function verifyChapter(browser, url, chapter, cases) {
           const model=page.locator('[data-concept="condition"]');
           assert.match(await model.textContent(),/7, 1, 2, 3/);
           assert.match(await model.textContent(),/Close; offer 9 rejected/);
+          const owned=page.locator('.lesson-table');
+          assert.match(await owned.textContent(),/Separate actual heap-ownership fixture/);
+          assert.match(await owned.textContent(),/Full or closed rejected/);
+          assert.match(await owned.textContent(),/Worker releases after success or rejection/);
+
         }
         if(topic===3){
           const table=page.locator('.lesson-table');
           assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(row=>Array.from(row.cells).map(cell=>cell.textContent))),[
             ['2','ok','3'],['3','reject','3'],['4','ok','7'],['8','ok','33']]);
           assert.match(await table.textContent(),/Selected actual replies/);
+          assert.equal(await page.getByRole('link',{name:'Chapter 22 independent table workshop'}).getAttribute('href'),'#/chapter/tables/practice');
+          assert.ok(fs.existsSync('native/examples/tables-5.c'));
+
           await page.setViewportSize({width:320,height:900});
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
           await page.setViewportSize({width:390,height:900});
@@ -2698,6 +2709,10 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/concurrent-storage/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/python3 tools\/check_coordination\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/python3 tools\/check_owned_requests\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/make example EXAMPLE=tables-5 RUN_ONLY=1/);
+      assert.match(await practice.textContent(),/duplicate ID2 Other0 → DUPLICATE/);
+
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=8');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=8');
@@ -2705,7 +2720,14 @@ async function verifyChapter(browser, url, chapter, cases) {
     if (cases.atomicsWorkshop) {
       for (const topic of [1,2,3,4]) {
         await page.goto(url+'#/chapter/atomics/'+topic);
-        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['Relaxed','Sequentially consistent']);
+        if(topic===1){
+          assert.deepEqual(await page.locator('.lesson-table tbody tr').evaluateAll(rows=>rows.map(row=>Array.from(row.cells).map(cell=>cell.textContent))),[
+            ['Relaxed fetch-add (4 workers)','4000','Not recorded','0 … 4000'],
+            ['Sequentially consistent fetch-add (4 workers)','4000','Not recorded','0 … 4000'],
+            ['Separate atomic load/store (2 workers)','1','Both loaded 0','0 → 1 → 1'],
+            ['Relaxed fetch-add (2 workers)','2','Returned 0 and 1','0 → 1 → 2']
+          ]);
+        }
         if(topic===2){
           const table=page.locator('.lesson-table');
           assert.deepEqual(await table.locator('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells).map(c=>c.textContent))),[
@@ -2724,6 +2746,8 @@ async function verifyChapter(browser, url, chapter, cases) {
           assert.match(await publication.textContent(),/payload\.value = 42/);
           assert.match(await publication.textContent(),/payload\.twice = 84/);
           assert.match(await publication.textContent(),/sees 42 and 84 before join/);
+          assert.match(await publication.textContent(),/Sequenced-before release/);
+          assert.match(await publication.textContent(),/synchronizes-with/);
         }
         await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
         assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=atomics-'+topic+' RUN_ONLY=1');
