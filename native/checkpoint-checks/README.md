@@ -41,3 +41,9 @@ not actual process/power interruptions, actual device faults or a guarantee
 of persisted bytes. No unrelated or learner database files are touched.
 The regular Browser Linux exercise remains the independent fixture byte
 checker, rather than this native-host linker-wrapper test.
+
+The same checker runs the actual course launcher repeatedly inside a disposable
+copy of the course. The first named fixture remains byte-identical, including
+an unrelated sentinel file; the next retained run, edited value17 and
+retained-log variant each create their own distinct directory. This checks
+the real keeper path, not a manual cleanup instruction or actual power loss.

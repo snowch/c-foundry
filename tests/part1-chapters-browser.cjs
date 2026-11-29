@@ -2685,6 +2685,7 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/maintenance/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_protocol\.py --compiler gcc/);
+      assert.match(await practice.textContent(),/exact new Retained program files: path/);
       assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_fixture\.py \.build\/files\/maintenance-2/);
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();

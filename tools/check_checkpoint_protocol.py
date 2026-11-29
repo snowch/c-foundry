@@ -4,6 +4,8 @@ import argparse
 import os
 from pathlib import Path
 import shlex
+import shutil
+import sys
 import subprocess
 import tempfile
 
@@ -50,4 +52,47 @@ with tempfile.TemporaryDirectory(prefix="c-foundry-checkpoint-checks-") as folde
         if temp:
             assert temp_path.read_bytes() == expected, stage
         print(f"PASS {stage}: checkpoint={int(published)} WAL-bytes={len(wal)} temp={int(temp)}")
+    # Exercise the actual course launcher in a fresh temporary repository copy.
+    # No fixture directory from the learner's real workspace is opened or removed.
+    mirror = top / "course"
+    for name in ("tools/lab.py", "native/course.json", "native/examples/tests.json",
+                 "native/examples/maintenance-2/main.c"):
+        destination = mirror / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / name, destination)
+    command = [sys.executable, str(mirror/"tools/lab.py"), "--example",
+               "maintenance-2", "--compiler", args.compiler, "--keep-files"]
+    def retained(run_only=False):
+        result = subprocess.run(command + (['--run-only'] if run_only else []), check=True, capture_output=True, text=True)
+        paths = [Path(line.split(": ", 1)[1]) for line in result.stdout.splitlines()
+                 if line.startswith("Retained program files: ")]
+        assert len(paths) == 1, result.stdout
+        return paths[0]
+    first = retained()
+    assert first == mirror/".build/files/maintenance-2"
+    (first/"unrelated.txt").write_bytes(b"keep")
+    second = retained()
+    assert second != first and second.parent == first.parent
+    for work in (first, second):
+        assert (work/"checkpoint.db").read_bytes() == expected
+        assert (work/"wal.log").read_bytes() == b""
+    assert (first/"unrelated.txt").read_bytes() == b"keep"
+    assert not (second/"unrelated.txt").exists()
+    source = mirror/"native/examples/maintenance-2/main.c"
+    original = source.read_text()
+    edited = original.replace("uint32_t value=10", "uint32_t value=17")
+    assert edited != original
+    source.write_text(edited)
+    third = retained(run_only=True)
+    source.write_text(edited.replace("bool retain_log=false", "bool retain_log=true"))
+    fourth = retained(run_only=True)
+    assert len({first, second, third, fourth}) == 4
+    for work in (third, fourth):
+        assert (work/"checkpoint.db").read_bytes() == b"SNP1"+(3).to_bytes(8,"little")+(17).to_bytes(4,"little")
+    assert (third/"wal.log").read_bytes() == b""
+    assert (fourth/"wal.log").read_bytes() == b"old-log"
+    assert (first/"checkpoint.db").read_bytes() == expected
+    assert (first/"wal.log").read_bytes() == b""
+    assert (first/"unrelated.txt").read_bytes() == b"keep"
+    print("PASS actual repeated retained launcher: original/edited/retained-log paths and preserved first fixture")
 print("PASS controlled syscall-return boundaries; not a power-loss test")

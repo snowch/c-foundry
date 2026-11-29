@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1244413,
-  "sha256": "705661503a2d317a3a68ccfbc9b1b09b8ae1ed5439575c0e7795d2572414a5c5",
+  "bytes": 1245654,
+  "sha256": "7a6c3007bca2602294d7df5e70f27a73cde31ac8d4011f9cfd739dc5d88306c9",
   "files": [
     {
       "path": "LICENSE",
@@ -851,8 +851,8 @@
     },
     {
       "path": "native/chapters/maintenance/README.md",
-      "bytes": 29436,
-      "sha256": "79dca09e54fc7c25a047b8c1f32dd1ec3acf42f8797b1cc6ad917b5a94c1c68c"
+      "bytes": 29922,
+      "sha256": "025114938f630fd7ac6b11f7f7f49fc4e8cf19144ef32ddaefcfb59a8b450013"
     },
     {
       "path": "native/chapters/multi-client/README.md",
@@ -1031,8 +1031,8 @@
     },
     {
       "path": "native/checkpoint-checks/README.md",
-      "bytes": 2029,
-      "sha256": "4d4078056ea04b081dd25addcb4707e88074e151e731a75e94ce0fcee81c8649"
+      "bytes": 2410,
+      "sha256": "751644be377b8cbf833ba77c66abd08aa11a1786281e1b6c1934f0cda8b90d12"
     },
     {
       "path": "native/checkpoint-checks/failures.c",
@@ -2276,8 +2276,8 @@
     },
     {
       "path": "native/examples/maintenance-2/README.md",
-      "bytes": 8040,
-      "sha256": "72713df1c301893dad6f3a038dd140dbc1608ca4181598d9c540e5572c4f3c6e"
+      "bytes": 8345,
+      "sha256": "c2d7624291c979506dcc058064cf8b868a7a0d6411a2d90edc324b583ad84aae"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
@@ -3551,8 +3551,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 51166,
-      "sha256": "ec8adcbc95f8f44b395d317a11d6f0442a5fa80588f2c30a3c84a0979c54ba01"
+      "bytes": 51196,
+      "sha256": "4c6c6b4cb33d73e597b6a06ac952c7be750ad45fb68503148e52be030f0142ef"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4406,8 +4406,8 @@
     },
     {
       "path": "tools/check_checkpoint_protocol.py",
-      "bytes": 2668,
-      "sha256": "77c92929ac174cc5fa69cec35563c7eb7fc75d16b58200ae2a48b54cf0ee389b"
+      "bytes": 5141,
+      "sha256": "abcce30b1c1957ead9ac3d008e44a7b633fe3d43a2e4a00bac53e1861f883bb0"
     },
     {
       "path": "tools/check_cli.py",
@@ -4491,8 +4491,8 @@
     },
     {
       "path": "tools/lab.py",
-      "bytes": 5030,
-      "sha256": "020e901050d2290c55ebc51c3035a02c4e340425ebc4734d3a0f5f8fb240ec69"
+      "bytes": 5535,
+      "sha256": "a23cfba9c87debb03636cf8020b3d87e0ef3f11aafe9ba352742cd0c0f8ac8f2"
     },
     {
       "path": "tools/local-linux/build.py",
@@ -4551,8 +4551,8 @@
     },
     {
       "path": "tools/sync_readings.cjs",
-      "bytes": 8367,
-      "sha256": "c7e083e1356423f30507566969894432ecd9beb6a4c9e598d7237acec6d57460"
+      "bytes": 8419,
+      "sha256": "dcc81779811bae58bcfc82981ac012f21e5318b6a1465e7c5d766d714e348eff"
     }
   ]
 }
