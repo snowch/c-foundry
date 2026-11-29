@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1269832,
-  "sha256": "c33d6babf9835318f8519a6bb298138e188308f09c516e40d7145a5a1c6e4d0f",
+  "bytes": 1270050,
+  "sha256": "7630c8c69a5e6c9758242e94a36de558c661f9197a909c0a5b9357f6a249cfe6",
   "files": [
     {
       "path": "LICENSE",
@@ -16,8 +16,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14893,
-      "sha256": "fc26c50fc0933f9391f744fe3d88afe2773f23ec918a9a717b0f195a057a719e"
+      "bytes": 15275,
+      "sha256": "b15fafe85af242d6df67786cf1c81f1fceb32ea62f6533dafbd6337647af1db4"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -4656,8 +4656,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 6141,
-      "sha256": "2649171ae80580dba5cb3714199e598771c64a005cd171796e03cbd1eaab3859"
+      "bytes": 6527,
+      "sha256": "a8e25ddf798d2d19757e04375a6994f638b97aebab98eedcf72c58df003c930e"
     },
     {
       "path": "tools/standards.py",

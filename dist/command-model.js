@@ -9,14 +9,14 @@
     for(const file of files){
       if(!file||!validName(file.name)||seen.has(file.name))throw Error('Use unique, flat filenames beginning with a letter or number (up to 80 characters).');
       if(!(file.data instanceof Uint8Array))throw Error('File contents must be bytes.');
-      if(file.data.byteLength>limits.fileBytes)throw Error('A file exceeds the 2 MB workspace limit.');
+      if(file.data.byteLength>limits.fileBytes)throw Error('A file exceeds the 2 MiB workspace limit.');
       total+=file.data.byteLength;seen.add(file.name);
     }
-    if(total>limits.totalBytes)throw Error('The workspace exceeds its 8 MB limit.');
+    if(total>limits.totalBytes)throw Error('The workspace exceeds its 8 MiB limit.');
     return total;
   }
   function tokenize(text){
-    if(typeof text!=='string'||text.length>4096)throw Error('Commands may contain at most 4096 characters.');
+    if(typeof text!=='string'||text.length>4096)throw Error('Commands may contain at most 4096 text code units.');
     const words=[];let word='',quote='',active=false;
     for(let i=0;i<text.length;i++){
       const ch=text[i];

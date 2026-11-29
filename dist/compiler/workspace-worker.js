@@ -17,7 +17,7 @@ const handle=async({data})=>{
     const files=new Map(data.files.map(file=>[file.name,file.data]));
     const api=new API({readBuffer,compileStreaming,loadSysroot:data.kind==='build',silentRunFooter:true,hostWrite(text){
       text=text.replace(/\x1b\[[0-9;]*m/g,'');size+=text.length;
-      if(size>commandModel.limits.output)throw Error('Output limit reached (100 KB).');
+      if(size>commandModel.limits.output)throw Error('Output limit reached (100,000 text code units).');
       postMessage({type:'output',text,diagnostic:stage!=='running'});
     }});
     api.hostLog=()=>{};api.hostLogAsync=async(_,promise)=>promise;
@@ -28,7 +28,7 @@ const handle=async({data})=>{
       const objects=[];report('compiling');
       for(let i=0;i<data.sources.length;i++){
         const name=data.sources[i],source=files.get(name);
-        if(!commandModel.validName(name)||!name.endsWith('.c')||!source||source.byteLength>commandModel.limits.sourceBytes)throw Error('Build requires existing C sources, at most 256 KB each.');
+        if(!commandModel.validName(name)||!name.endsWith('.c')||!source||source.byteLength>commandModel.limits.sourceBytes)throw Error('Build requires existing C sources, at most 256 KiB each.');
         const obj='.cf-'+i+'.o';await api.compile({input:name,obj,preloaded:true});objects.push(obj);
       }
       await api.link(objects,'.cf-output.wasm');
@@ -51,7 +51,7 @@ const handle=async({data})=>{
     }
     if(!bytes||!commandModel.isWasm(bytes))throw Error('Program not found. Build a C source with cc, or run the included tinydb command.');
     if(!Array.isArray(data.args)||data.args.length>32||data.args.some(arg=>typeof arg!=='string'||arg.length>4096||arg.includes('\0')))throw Error('Program arguments are invalid.');
-    if(typeof data.input!=='string'||data.input.length>65536)throw Error('Standard input is limited to 64 KB.');
+    if(typeof data.input!=='string'||data.input.length>65536)throw Error('Standard input is limited to 65,536 text code units.');
     api.memfs.setStdinStr(data.input);report('running');let exitCode=0;
     try{const active=await api.run(await WebAssembly.compile(bytes),data.program,...data.args);if(active)throw Error('This workspace supports command-line programs, not continuing animation callbacks.');}
     catch(error){if(Number.isInteger(error.code))exitCode=error.code;else throw error;}

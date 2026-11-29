@@ -1,0 +1,2995 @@
+{
+  "issue": 13,
+  "baseline": "db9bf7afe5d20db145e141727116c5ee6bbca9ed",
+  "scope": "Actual workspace route static labels, authored source templates and actual handlers driven by deterministic worker/storage fixtures; real compiler/browser behavior separately tested. Arbitrary learner output not independently authored.",
+  "items": [
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/a[0]@href",
+      "kind": "label/attribute",
+      "original": "#/course",
+      "replacement": "#/course",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/a[0]/#text[0]",
+      "kind": "interface",
+      "original": "← Course map",
+      "replacement": "← Course map",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/h1[1]/#text[0]",
+      "kind": "interface",
+      "original": "Command workspace",
+      "replacement": "Command workspace",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/#text[0]",
+      "kind": "interface",
+      "original": "A new workspace starts with",
+      "replacement": "A new workspace starts with",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/code[1]/#text[0]",
+      "kind": "interface",
+      "original": "hello.c",
+      "replacement": "hello.c",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/#text[2]",
+      "kind": "interface",
+      "original": ". If you reopened a workspace, check Files for it. In Command, enter",
+      "replacement": ". Check Files before running; a reopened workspace may contain your own files instead. With the original hello.c, enter",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/code[3]/#text[0]",
+      "kind": "interface",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/#text[4]",
+      "kind": "interface",
+      "original": "and choose Run. Then enter",
+      "replacement": "in Command and choose Run. Then enter",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/code[5]/#text[0]",
+      "kind": "interface",
+      "original": "./hello Ada",
+      "replacement": "./hello Ada",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/#text[6]",
+      "kind": "interface",
+      "original": "and choose Run again. Find",
+      "replacement": "and choose Run again. The original prints",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/code[7]/#text[0]",
+      "kind": "interface",
+      "original": "Hello, Ada!",
+      "replacement": "Hello, Ada!",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[2]/#text[8]",
+      "kind": "interface",
+      "original": "in the command output.",
+      "replacement": ". If you edited it, compare the actual output with your prediction.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[3]@role",
+      "kind": "label/attribute",
+      "original": "status",
+      "replacement": "status",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/p[3]/#text[0]",
+      "kind": "interface",
+      "original": "Opening saved files…",
+      "replacement": "Opening saved files…",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]@aria-label",
+      "kind": "label/attribute",
+      "original": "Command runner",
+      "replacement": "Command runner",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/pre[0]@aria-label",
+      "kind": "label/attribute",
+      "original": "Command output",
+      "replacement": "Command output",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/pre[0]/#text[0]",
+      "kind": "interface",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/form[1]/label[0]@for",
+      "kind": "label/attribute",
+      "original": "ws-command",
+      "replacement": "ws-command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/form[1]/label[0]/#text[0]",
+      "kind": "interface",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/form[1]/input[1]@aria-label",
+      "kind": "label/attribute",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/form[1]/input[1]@maxlength",
+      "kind": "label/attribute",
+      "original": "4096",
+      "replacement": "4096",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/form[1]/button[2]/#text[0]",
+      "kind": "interface",
+      "original": "Run",
+      "replacement": "Run",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/form[1]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": "Stop",
+      "replacement": "Stop",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/p[2]@role",
+      "kind": "label/attribute",
+      "original": "status",
+      "replacement": "status",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": "Ready.",
+      "replacement": "Ready.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": "Leave TinyDB",
+      "replacement": "Leave TinyDB",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/details[4]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": "Standard input for the next program",
+      "replacement": "Standard input for the next program",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/details[4]/label[1]@for",
+      "kind": "label/attribute",
+      "original": "ws-stdin",
+      "replacement": "ws-stdin",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/details[4]/label[1]/#text[0]",
+      "kind": "interface",
+      "original": "The next program receives this text before it runs. Use it for scanf, fgets, or a batch of database commands.",
+      "replacement": "The next C program receives this text as standard input. Use it for scanf or fgets. The interactive TinyDB prompt sends one statement at a time instead.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[0]/details[4]/textarea[2]@maxlength",
+      "kind": "label/attribute",
+      "original": "65536",
+      "replacement": "65536",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]@aria-labelledby",
+      "kind": "label/attribute",
+      "original": "ws-files-title",
+      "replacement": "ws-files-title",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/h2[0]/#text[0]",
+      "kind": "interface",
+      "original": "Files",
+      "replacement": "Files",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[1]/button[0]/#text[0]",
+      "kind": "interface",
+      "original": "New file",
+      "replacement": "New file",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[1]/button[1]/#text[0]",
+      "kind": "interface",
+      "original": "Import files",
+      "replacement": "Import files",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[1]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": "Add TinyDB source",
+      "replacement": "Add TinyDB source",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[1]/button[4]/#text[0]",
+      "kind": "interface",
+      "original": "Reload saved files",
+      "replacement": "Reload saved files",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": "No files yet.",
+      "replacement": "No files yet.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[4]/textarea[1]@aria-label",
+      "kind": "label/attribute",
+      "original": "Workspace file contents",
+      "replacement": "Workspace file contents",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[0]/#text[0]",
+      "kind": "interface",
+      "original": "Save edits",
+      "replacement": "Save edits",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[1]/#text[0]",
+      "kind": "interface",
+      "original": "Download",
+      "replacement": "Download",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[2]/#text[0]",
+      "kind": "interface",
+      "original": "Delete",
+      "replacement": "Delete",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/div[4]/section[1]/div[4]/div[3]/button[3]/#text[0]",
+      "kind": "interface",
+      "original": "Close file",
+      "replacement": "Close file",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": "How this workspace works",
+      "replacement": "How this workspace works",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": "To use the bundled database, enter",
+      "replacement": "To use the bundled database, enter",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[1]/code[1]/#text[0]",
+      "kind": "interface",
+      "original": "tinydb people.db",
+      "replacement": "tinydb people.db",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[1]/#text[2]",
+      "kind": "interface",
+      "original": "in Command and choose Run. The prompt supplies an example INSERT and SELECT.",
+      "replacement": "in Command and choose Run. The prompt supplies an example INSERT and SELECT.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[1]/strong[3]/#text[0]",
+      "kind": "interface",
+      "original": "Leave TinyDB",
+      "replacement": "Leave TinyDB",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[1]/#text[4]",
+      "kind": "interface",
+      "original": "returns to the C workspace commands.",
+      "replacement": "returns to the C workspace commands.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": "The compiler builds each C program into WebAssembly and runs it on your device. Files share one workspace with no subdirectory paths. It supports arguments, preloaded standard input, multiple C sources, and local headers. It does not provide a Unix shell, pipes, networking, or native Linux executables. Use Browser Linux for native tools and threads.",
+      "replacement": "The compiler builds each C program into WebAssembly and runs it on your device. Files share one workspace with no subdirectory paths. It supports arguments, preloaded standard input, multiple C sources, and local headers. It does not provide a Unix shell, pipes, networking, or native Linux executables. Use Browser Linux for native tools and threads.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": "The TinyDB prompt runs the included C program for each statement against the same file. INSERT, SELECT, UPDATE, DELETE, and COUNT are supported for the people table; each successful mutation commits immediately. It is a teaching database with 128 rows, scans, and a bounded binary format. It has no transactions, indexes, concurrent writers, or crash-durability guarantee. Its source also runs as a stdin REPL in Browser Linux.",
+      "replacement": "The TinyDB prompt runs the included C program for each statement against the same file. INSERT, SELECT, UPDATE, DELETE, and COUNT are supported for the people table; each successful mutation updates the session file immediately; the storage message indicates browser persistence. It is a teaching database with 128 rows, scans, and a bounded binary format. It has no transactions, indexes, concurrent writers, or crash-durability guarantee. Its source also runs as a stdin REPL in Browser Linux.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[4]/#text[0]",
+      "kind": "interface",
+      "original": "Files save in this browser using IndexedDB. Download important files; clearing site data removes them. Files are separate from lesson drafts and completion. Limits: 32 files, 2 MB per file, 8 MB total, 256 KB per C source, 100 KB output, and 5 seconds per run (up to 2 minutes to prepare the compiler). Stopping or trapping retains the files from before the command. A normal nonzero exit still saves file changes.",
+      "replacement": "Files save in this browser using IndexedDB when storage is available. Select a file and choose Save edits to save editor changes. Download exports the selected file, including current unsaved text edits if present; it does not save them to the workspace. Keep important downloads before clearing site data or reloading saved files. Workspace files are separate from lesson drafts and completion.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "README.md",
+      "field": "workspace limits and recovery",
+      "kind": "documentation",
+      "original": "`cc` has fixed C17 options. Quoted arguments and preloaded stdin work; shell expansion, pipes, and Linux binaries belong in Browser Linux. Compatible Wasm binaries must target this runtime’s older `wasi_unstable` ABI. Workspace limits are 32 files, 2 MB per file, 8 MB total, 256 KB per source, 100 KB output, and five seconds per program. Failed builds, traps, and Stop retain previous files; normal exits commit file changes. This is a teaching workspace, not a crash-durable database service.",
+      "replacement": "`cc` has fixed C17 options. Quoted arguments and preloaded stdin work; shell expansion, pipes, and Linux binaries belong in Browser Linux. Compatible Wasm binaries must target this runtime’s older `wasi_unstable` ABI. Workspace limits are 32 flat files, 2 MiB per file, 8 MiB total, 256 KiB per C source; command, standard input and output limits are 4,096, 65,536 and 100,000 text code units (ASCII characters count one). A program has five seconds after it starts, with up to two minutes for compiler preparation. Failed builds, runtime errors, rejected file results and Stop retain previous accepted files; normal nonzero exits can still accept valid file changes. Browser persistence is reported separately. Download exports the selected file including current unsaved text edits; it does not commit them. This is a teaching workspace, not a crash-durable database service.",
+      "disposition": "revise",
+      "rationale": "Align actual command grammar, binary/text limits, separate persistence and unsaved download with the learner route."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 6",
+      "kind": "authored template",
+      "original": "const starter='#include <stdio.h>\\n\\nint main(int argc, char **argv) {\\n    printf(\"Hello, %s!\\\\n\", argc > 1 ? argv[1] : \"C\");\\n    return 0;\\n}\\n';",
+      "replacement": "const starter='#include <stdio.h>\\n\\nint main(int argc, char **argv) {\\n    printf(\"Hello, %s!\\\\n\", argc > 1 ? argv[1] : \"C\");\\n    return 0;\\n}\\n';",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 7",
+      "kind": "authored template",
+      "original": "function log(text){$('output').textContent=($('output').textContent+text).slice(-M.limits.output);$('output').scrollTop=$('output').scrollHeight;}",
+      "replacement": "function log(text){$('output').textContent=($('output').textContent+text).slice(-M.limits.output);$('output').scrollTop=$('output').scrollHeight;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 8",
+      "kind": "authored template",
+      "original": "function storage(text){$('storage').textContent=text;}",
+      "replacement": "function storage(text){$('storage').textContent=text;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 12",
+      "kind": "authored template",
+      "original": "if(conflict){storage('Unsaved changes: another tab saved newer files. Download your files, then reload saved files.');return Promise.resolve();}",
+      "replacement": "if(conflict){storage('Unsaved changes: another tab saved newer files. Download your files, then reload saved files.');return Promise.resolve();}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 13",
+      "kind": "authored template",
+      "original": "if(!db){unsaved=true;storage('Session only — download files to keep them.');return Promise.resolve();}",
+      "replacement": "if(!db){unsaved=true;storage('Session only — download files to keep them.');return Promise.resolve();}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 17",
+      "kind": "authored template",
+      "original": "tx.oncomplete=()=>{revision=next;unsaved=false;storage('Files saved in this browser.');resolve();};",
+      "replacement": "tx.oncomplete=()=>{revision=next;unsaved=false;storage('Files saved in this browser.');resolve();};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 18",
+      "kind": "authored template",
+      "original": "tx.onabort=tx.onerror=()=>{unsaved=true;storage(conflict?'Unsaved changes: another tab saved newer files. Download your files, then reload saved files.':'Save failed — download files to keep these changes.');resolve();};",
+      "replacement": "tx.onabort=tx.onerror=()=>{unsaved=true;storage(conflict?'Unsaved changes: another tab saved newer files. Download your files, then reload saved files.':'Save failed — download files to keep these changes.');resolve();};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 19",
+      "kind": "authored template",
+      "original": "}).catch(()=>{unsaved=true;storage('Save failed — download files to keep these changes.');});",
+      "replacement": "}).catch(()=>{unsaved=true;storage('Save failed — download files to keep these changes.');});",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 25",
+      "kind": "authored template",
+      "original": "for(const file of files){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=file.name+' · '+file.data.length.toLocaleString()+' B';button.setAttribute('aria-pressed',String(file.name===selected));button.onclick=()=>select(file.name);button.disabled=busy;li.append(button);$('files').append(li);}",
+      "replacement": "for(const file of files){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=file.name+' · '+file.data.length.toLocaleString()+' B';button.setAttribute('aria-pressed',String(file.name===selected));button.onclick=()=>select(file.name);button.disabled=busy;li.append(button);$('files').append(li);}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 27",
+      "kind": "authored template",
+      "original": "$('prompt').textContent=session?'Command · TinyDB '+session:'Command';$('leave').hidden=!session;",
+      "replacement": "$('prompt').textContent=session?'Command · TinyDB '+session:'Command';$('command').setAttribute('aria-label',$('prompt').textContent);$('leave').hidden=!session;",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 28",
+      "kind": "authored template",
+      "original": "$('command').placeholder=session?'SELECT * FROM people;':'cc hello.c -o hello';",
+      "replacement": "$('command').placeholder=session?'SELECT * FROM people;':'cc hello.c -o hello';",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 32",
+      "kind": "authored template",
+      "original": "if(dirty&&!confirm('Discard unsaved file edits?'))return;",
+      "replacement": "if(dirty&&!confirm('Discard unsaved file edits?'))return;",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 33",
+      "kind": "authored template",
+      "original": "selected=name;dirty=false;const f=files.find(f=>f.name===name);$('file-editor').hidden=false;$('filename').textContent=name;",
+      "replacement": "selected=name;dirty=false;const f=files.find(f=>f.name===name);$('file-editor').hidden=false;$('filename').textContent=name;",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 35",
+      "kind": "authored template",
+      "original": "$('text').value=text?decoder.decode(f.data):'';$('binary').textContent=M.isWasm(f.data)?'WebAssembly program. Run it with ./'+M.quote(name)+' and any arguments.':'Binary data. Download to export this exact file.';render();",
+      "replacement": "$('text').value=text?decoder.decode(f.data):'';$('binary').textContent=M.isWasm(f.data)?'WebAssembly program. Run it with ./'+M.quote(name)+' and any arguments.':'Binary data. Download to export this exact file.';render();",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 39",
+      "kind": "authored template",
+      "original": "function stop(message='Stopped. Files from the unfinished command were discarded.') {worker?.terminate();worker=null;clearTimeout(timer);setBusy(false);render();activeResolve?.(false);activeResolve=null;$('status').textContent=message;log('\\n'+message+'\\n');}",
+      "replacement": "function stop(message='Stopped. Files from the unfinished command were discarded.') {worker?.terminate();worker=null;clearTimeout(timer);setBusy(false);render();activeResolve?.(false);activeResolve=null;$('status').textContent=message;log('\\n'+message+'\\n');}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 41",
+      "kind": "authored template",
+      "original": "if(selected){selected='';$('file-editor').hidden=true;}setBusy(true);$('status').textContent='Preparing runtime…';",
+      "replacement": "if(selected){selected='';$('file-editor').hidden=true;}setBusy(true);$('status').textContent='Preparing runtime…';",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 45",
+      "kind": "authored template",
+      "original": "function deadline(ms){clearTimeout(timer);timer=setTimeout(()=>{stop('Time limit reached. Previous files were retained.');resolve(false);},ms);}",
+      "replacement": "function deadline(ms){clearTimeout(timer);timer=setTimeout(()=>{stop('Time limit reached. Previous files were retained.');resolve(false);},ms);}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 46",
+      "kind": "authored template",
+      "original": "deadline(120000);",
+      "replacement": "deadline(120000);",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 48",
+      "kind": "authored template",
+      "original": "if(data.type==='output'){log(data.text);return;}",
+      "replacement": "if(data.type==='output'){log(data.text);return;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 49",
+      "kind": "authored template",
+      "original": "if(data.type==='stage'){$('status').textContent={loading:'Loading runtime…',compiling:'Compiling C…',running:'Running…'}[data.stage];deadline(data.stage==='running'?5000:120000);return;}",
+      "replacement": "if(data.type==='stage'){$('status').textContent={loading:'Loading runtime…',compiling:'Compiling C…',running:'Running…'}[data.stage];deadline(data.stage==='running'?5000:120000);return;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 53",
+      "kind": "authored template",
+      "original": "try{await replace(data.files);$('status').textContent=data.built?'Built '+data.built+'. Run ./'+data.built:'Exited with status '+data.exitCode;log(data.built?'Built '+data.built+'\\n':'[exit '+data.exitCode+']\\n');}",
+      "replacement": "try{await replace(data.files);$('status').textContent=data.built?'Built '+data.built+'. Run ./'+data.built:'Exited with status '+data.exitCode;log(data.built?'Built '+data.built+'\\n':'[exit '+data.exitCode+']\\n');}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 54",
+      "kind": "authored template",
+      "original": "catch(error){log(error.message+'\\n');}",
+      "replacement": "catch(error){log(error.message+'\\n');$('status').textContent='Command finished, but its files could not be accepted. Previous files were retained.';setBusy(false);render();resolve(false);return;}",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 56",
+      "kind": "authored template",
+      "original": "}else if(data.type==='cancelled'){stop(data.message);resolve(false);}else if(data.type==='error'){log('Error: '+data.message+'\\n');$('status').textContent='Command failed. Previous files were retained.';setBusy(false);render();resolve(false);}",
+      "replacement": "}else if(data.type==='cancelled'){stop(data.message);resolve(false);}else if(data.type==='error'){log('Error: '+data.message+'\\n');$('status').textContent='Command failed. Previous files were retained.';setBusy(false);render();resolve(false);}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 64",
+      "kind": "authored template",
+      "original": "if(dirty){$('status').textContent='Save or close your file edits before running.';return;}",
+      "replacement": "if(dirty){$('status').textContent='Save or close your file edits before running.';return;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 65",
+      "kind": "authored template",
+      "original": "$('command').value='';history.push(text);history=history.slice(-100);historyIndex=history.length;log((session?'tinydb> ':'$ ')+text+'\\n');",
+      "replacement": "$('command').value='';history.push(text);history=history.slice(-100);historyIndex=history.length;log((session?'tinydb> ':'$ ')+text+'\\n');",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 69",
+      "kind": "authored template",
+      "original": "if(command==='help'){log('cc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\\n./hello Ada          Run Wasm with arguments and optional standard input\\ntinydb people.db     Open the included C database\\nfiles                List workspace files\\nclear                Clear this transcript\\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\\n');return;}",
+      "replacement": "if(command==='help'){log('cc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\\n./hello Ada          Run Wasm with arguments and optional standard input\\ntinydb people.db     Open the included C database\\nfiles                List workspace files\\nclear                Clear this transcript\\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\\n');return;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 70",
+      "kind": "authored template",
+      "original": "if(command==='clear'){$('output').textContent='';return;}",
+      "replacement": "if(command==='clear'){$('output').textContent='';return;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 71",
+      "kind": "authored template",
+      "original": "if(command==='files'){log(files.map(f=>f.name+' ('+f.data.length+' bytes)').join('\\n')+'\\n');return;}",
+      "replacement": "if(command==='files'){log(files.map(f=>f.name+' ('+f.data.length+' bytes)').join('\\n')+'\\n');return;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 74",
+      "kind": "authored template",
+      "original": "if(!M.validName(words[1]))throw Error('Use a flat database filename such as people.db.');",
+      "replacement": "if(!M.validName(words[1]))throw Error('Use a flat database filename such as people.db.');",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 76",
+      "kind": "authored template",
+      "original": "if(ok){session=words[1];log('TinyDB ready. Try INSERT INTO people VALUES (1, \\'Ada\\', 90);\\nThen SELECT * FROM people;   .help for commands, :exit to leave.\\nEach statement is autocommitted to the shared file.\\n');render();}return;",
+      "replacement": "if(ok){session=words[1];log('TinyDB ready. Try INSERT INTO people VALUES (1, \\'Ada\\', 90);\\nThen SELECT * FROM people;   .help for commands, :exit to leave.\\nEach successful mutation updates the shared session file. Check the storage message for browser persistence.\\n');render();}return;",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 78",
+      "kind": "authored template",
+      "original": "const program=command.replace(/^\\.\\//,'');if(!M.validName(program))throw Error('Choose a program in Files, or run help.');",
+      "replacement": "const program=command.replace(/^\\.\\//,'');if(!M.validName(program))throw Error('Choose a program in Files, or run help.');",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 80",
+      "kind": "authored template",
+      "original": "}catch(error){log('Error: '+error.message+'\\n');$('status').textContent=error.message;}",
+      "replacement": "}catch(error){log('Error: '+error.message+'\\n');$('status').textContent=error.message;}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 86",
+      "kind": "authored template",
+      "original": "$('text').oninput=()=>{dirty=true;$('status').textContent='File edits not yet saved.';};",
+      "replacement": "$('text').oninput=()=>{dirty=true;$('status').textContent='File edits not yet saved.';};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 87",
+      "kind": "authored template",
+      "original": "$('close-file').onclick=()=>{if(dirty&&!confirm('Discard unsaved file edits?'))return;dirty=false;selected='';$('file-editor').hidden=true;render();};",
+      "replacement": "$('close-file').onclick=()=>{if(dirty&&!confirm('Discard unsaved file edits?'))return;dirty=false;selected='';$('file-editor').hidden=true;render();};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 88",
+      "kind": "authored template",
+      "original": "$('save').onclick=async()=>{try{const next=files.map(f=>f.name===selected?{name:selected,data:encoder.encode($('text').value)}:f);await replace(next);dirty=false;$('status').textContent='File updated.';}catch(e){$('status').textContent=e.message;}};",
+      "replacement": "$('save').onclick=async()=>{try{const next=files.map(f=>f.name===selected?{name:selected,data:encoder.encode($('text').value)}:f);await replace(next);dirty=false;$('status').textContent=conflict||unsaved?'File updated in this session. Download to keep it.':'File updated and saved in this browser.';}catch(e){$('status').textContent=e.message;}};",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 89",
+      "kind": "authored template",
+      "original": "$('delete').onclick=async()=>{if(confirm('Delete '+selected+' from this workspace?')){await replace(files.filter(f=>f.name!==selected));dirty=false;}};",
+      "replacement": "$('delete').onclick=async()=>{if(confirm('Delete '+selected+' from this workspace?')){await replace(files.filter(f=>f.name!==selected));dirty=false;}};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 90",
+      "kind": "authored template",
+      "original": "$('new').onclick=async()=>{const name=prompt('New C source or header filename:',unique('main.c'));if(name===null)return;try{if(!M.validName(name)||!/[.](c|h|txt|sql)$/i.test(name)||files.some(f=>f.name===name))throw Error('Use a new .c, .h, .txt, or .sql filename.');await replace([...files,{name,data:encoder.encode(name.endsWith('.c')?starter:'')}]);select(name);}catch(e){$('status').textContent=e.message;}};",
+      "replacement": "$('new').onclick=async()=>{const name=prompt('New .c, .h, .txt, or .sql filename:',unique('main.c'));if(name===null)return;try{if(!M.validName(name)||!/[.](c|h|txt|sql)$/i.test(name)||files.some(f=>f.name===name))throw Error('Use a new .c, .h, .txt, or .sql filename.');await replace([...files,{name,data:encoder.encode(name.endsWith('.c')?starter:'')}]);select(name);}catch(e){$('status').textContent=e.message;}};",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 92",
+      "kind": "authored template",
+      "original": "$('import').onchange=async event=>{setBusy(true);$('stop').hidden=true;render();try{const next=[...files];for(const file of event.target.files){if(!M.validName(file.name))throw Error('Unsupported filename: '+file.name);if(file.size>M.limits.fileBytes)throw Error('Each imported file must be 2 MB or smaller.');const name=unique(file.name,next);next.push({name,data:new Uint8Array(await file.arrayBuffer())});}await replace(next);$('status').textContent='Files imported. Existing names were kept.';}catch(e){$('status').textContent=e.message;}event.target.value='';setBusy(false);render();};",
+      "replacement": "$('import').onchange=async event=>{setBusy(true);$('stop').hidden=true;render();try{const next=[...files];for(const file of event.target.files){if(!M.validName(file.name))throw Error('Unsupported filename: '+file.name);if(file.size>M.limits.fileBytes)throw Error('Each imported file must be 2 MiB (2,097,152 bytes) or smaller.');const name=unique(file.name,next);next.push({name,data:new Uint8Array(await file.arrayBuffer())});}await replace(next);$('status').textContent='Files imported. Existing names were kept.';}catch(e){$('status').textContent=e.message;}event.target.value='';setBusy(false);render();};",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 93",
+      "kind": "authored template",
+      "original": "$('source').onclick=async()=>{setBusy(true);$('stop').hidden=true;render();try{const response=await fetch(document.querySelector('meta[name=\"gpu-release\"]')?new URL('programs/tinydb.c',localBase):'programs/tinydb.c');if(!response.ok)throw Error('Could not load TinyDB source.');const name=unique('tinydb.c');await replace([...files,{name,data:new Uint8Array(await response.arrayBuffer())}]);select(name);$('command').value='cc '+M.quote(name)+' -o mydb';}catch(e){$('status').textContent=e.message;}finally{setBusy(false);render();}};",
+      "replacement": "$('source').onclick=async()=>{setBusy(true);$('stop').hidden=true;render();try{const response=await fetch(document.querySelector('meta[name=\"gpu-release\"]')?new URL('programs/tinydb.c',localBase):'programs/tinydb.c');if(!response.ok)throw Error('Could not load TinyDB source.');const name=unique('tinydb.c');await replace([...files,{name,data:new Uint8Array(await response.arrayBuffer())}]);select(name);$('command').value='cc '+M.quote(name)+' -o mydb';}catch(e){$('status').textContent=e.message;}finally{setBusy(false);render();}};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 94",
+      "kind": "authored template",
+      "original": "$('reload').onclick=async()=>{if(busy||!db)return;if(!confirm('Reload the last saved workspace? Download any unsaved files first.'))return;try{const saved=await read();M.validateFiles(saved?.files||[]);files=saved?.files||[];revision=saved?.revision||0;conflict=false;unsaved=false;dirty=false;selected='';$('file-editor').hidden=true;render();storage('Saved files reloaded.');}catch(e){storage(e.message);}};",
+      "replacement": "$('reload').onclick=async()=>{if(busy||!db)return;if(!confirm('Reload the last saved workspace? Download the current edits and any unsaved files first.'))return;try{const saved=await read();M.validateFiles(saved?.files||[]);files=saved?.files||[];revision=saved?.revision||0;conflict=false;unsaved=false;dirty=false;selected='';$('file-editor').hidden=true;render();storage('Saved files reloaded.');}catch(e){storage(e.message);}};",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 96",
+      "kind": "authored template",
+      "original": "window.addEventListener('beforeunload',event=>{if(dirty||busy||conflict||unsaved){event.preventDefault();event.returnValue='';}});",
+      "replacement": "window.addEventListener('beforeunload',event=>{if(dirty||busy||conflict||unsaved){event.preventDefault();event.returnValue='';}});",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 97",
+      "kind": "authored template",
+      "original": "setBusy(true);ready=(async()=>{try{db=await openDB();const saved=await read();if(saved){M.validateFiles(saved.files);files=saved.files;revision=saved.revision;storage('Files saved in this browser.');}else{files=[{name:'hello.c',data:encoder.encode(starter)}];await commit();}}catch(e){db=null;unsaved=true;files=[{name:'hello.c',data:encoder.encode(starter)}];storage('Session only — storage unavailable. Download files to keep them.');}setBusy(false);render();})();return ready;",
+      "replacement": "setBusy(true);ready=(async()=>{try{db=await openDB();const saved=await read();if(saved){M.validateFiles(saved.files);files=saved.files;revision=saved.revision;storage('Files saved in this browser.');}else{files=[{name:'hello.c',data:encoder.encode(starter)}];await commit();}}catch(e){db=null;unsaved=true;files=[{name:'hello.c',data:encoder.encode(starter)}];storage('Session only — storage unavailable. Download files to keep them.');}setBusy(false);render();})();return ready;",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "template/line 99",
+      "kind": "authored template",
+      "original": "window.commandWorkspace={init,saveForRestart(){if(busy||dirty||conflict||unsaved)throw Error('Finish the workspace command and save or export unsaved files before reloading.');},snapshot(){return {initialized:!!ready,selected,session,output:$('output').textContent,command:$('command').value,stdin:$('stdin').value};},async restore(value){if(!value?.initialized)return;await init();session=value.session||'';$('output').textContent=value.output;$('command').value=value.command;$('stdin').value=value.stdin;if(value.selected&&files.some(f=>f.name===value.selected))select(value.selected);render();},async acceptSource(source,input){await init();if(dirty)throw Error('Save or close workspace file edits first.');if(busy)throw Error('Wait for the current workspace command to finish.');const data=encoder.encode(source),same=files.find(f=>f.name.endsWith('.c')&&f.data.length===data.length&&f.data.every((byte,i)=>byte===data[i]));const name=same?.name||unique('main.c');if(!same)await replace([...files,{name,data}]);session='';if(typeof input==='string')$('stdin').value=input;$('command').value='cc '+M.quote(name)+' -o program';render();}};",
+      "replacement": "window.commandWorkspace={init,saveForRestart(){if(busy||dirty||conflict||unsaved)throw Error('Finish the workspace command and save or export unsaved files before reloading.');},snapshot(){return {initialized:!!ready,selected,session,output:$('output').textContent,command:$('command').value,stdin:$('stdin').value};},async restore(value){if(!value?.initialized)return;await init();session=value.session||'';$('output').textContent=value.output;$('command').value=value.command;$('stdin').value=value.stdin;if(value.selected&&files.some(f=>f.name===value.selected))select(value.selected);render();},async acceptSource(source,input){await init();if(dirty)throw Error('Save or close workspace file edits first.');if(busy)throw Error('Wait for the current workspace command to finish.');const data=encoder.encode(source),same=files.find(f=>f.name.endsWith('.c')&&f.data.length===data.length&&f.data.every((byte,i)=>byte===data[i]));const name=same?.name||unique('main.c');if(!same)await replace([...files,{name,data}]);session='';if(typeof input==='string')$('stdin').value=input;$('command').value='cc '+M.quote(name)+' -o program';render();}};",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 3",
+      "kind": "authored template",
+      "original": "const limits={files:32,fileBytes:2*1024*1024,totalBytes:8*1024*1024,sourceBytes:256*1024,output:100000};",
+      "replacement": "const limits={files:32,fileBytes:2*1024*1024,totalBytes:8*1024*1024,sourceBytes:256*1024,output:100000};",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 7",
+      "kind": "authored template",
+      "original": "if(!Array.isArray(files)||files.length>limits.files)throw Error(`A workspace holds at most ${limits.files} files.`);",
+      "replacement": "if(!Array.isArray(files)||files.length>limits.files)throw Error(`A workspace holds at most ${limits.files} files.`);",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 10",
+      "kind": "authored template",
+      "original": "if(!file||!validName(file.name)||seen.has(file.name))throw Error('Use unique, flat filenames beginning with a letter or number (up to 80 characters).');",
+      "replacement": "if(!file||!validName(file.name)||seen.has(file.name))throw Error('Use unique, flat filenames beginning with a letter or number (up to 80 characters).');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 11",
+      "kind": "authored template",
+      "original": "if(!(file.data instanceof Uint8Array))throw Error('File contents must be bytes.');",
+      "replacement": "if(!(file.data instanceof Uint8Array))throw Error('File contents must be bytes.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 12",
+      "kind": "authored template",
+      "original": "if(file.data.byteLength>limits.fileBytes)throw Error('A file exceeds the 2 MB workspace limit.');",
+      "replacement": "if(file.data.byteLength>limits.fileBytes)throw Error('A file exceeds the 2 MiB workspace limit.');",
+      "disposition": "revise",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 15",
+      "kind": "authored template",
+      "original": "if(total>limits.totalBytes)throw Error('The workspace exceeds its 8 MB limit.');",
+      "replacement": "if(total>limits.totalBytes)throw Error('The workspace exceeds its 8 MiB limit.');",
+      "disposition": "revise",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 19",
+      "kind": "authored template",
+      "original": "if(typeof text!=='string'||text.length>4096)throw Error('Commands may contain at most 4096 characters.');",
+      "replacement": "if(typeof text!=='string'||text.length>4096)throw Error('Commands may contain at most 4096 text code units.');",
+      "disposition": "revise",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 23",
+      "kind": "authored template",
+      "original": "if(ch==='\\0'||ch==='\\n'||ch==='\\r')throw Error('Run one command at a time.');",
+      "replacement": "if(ch==='\\0'||ch==='\\n'||ch==='\\r')throw Error('Run one command at a time.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 24",
+      "kind": "authored template",
+      "original": "if(ch==='\\\\'&&quote!==\"'\"){if(i+1===text.length)throw Error('The command ends with an unfinished escape.');word+=text[++i];active=true;continue;}",
+      "replacement": "if(ch==='\\\\'&&quote!==\"'\"){if(i+1===text.length)throw Error('The command ends with an unfinished escape.');word+=text[++i];active=true;continue;}",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 28",
+      "kind": "authored template",
+      "original": "if(/[|&<>;]/.test(ch))throw Error('This command runner does not expand shell operators. Quote an argument containing punctuation.');",
+      "replacement": "if(/[|&<>;]/.test(ch))throw Error('This command runner does not expand shell operators. Quote an argument containing punctuation.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 31",
+      "kind": "authored template",
+      "original": "if(quote)throw Error('Close the quoted argument before running.');",
+      "replacement": "if(quote)throw Error('Close the quoted argument before running.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 39",
+      "kind": "authored template",
+      "original": "if(words[i]==='-o'){if(output||!words[i+1])throw Error('Supply one output name after -o.');output=words[++i];}",
+      "replacement": "if(words[i]==='-o'){if(output||!words[i+1])throw Error('Supply one output name after -o.');output=words[++i];}",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 41",
+      "kind": "authored template",
+      "original": "else throw Error('Build with cc source.c [other.c] -o program. Compiler flags are fixed to the course C17 baseline.');",
+      "replacement": "else throw Error('Build with cc source.c [other.c] -o program. Compiler flags are fixed to the course C17 baseline.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/command-model.js",
+      "field": "template/line 43",
+      "kind": "authored template",
+      "original": "if(!sources.length||sources.length>8||new Set(sources).size!==sources.length||!validName(output)||sources.includes(output))throw Error('Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.');",
+      "replacement": "if(!sources.length||sources.length>8||new Set(sources).size!==sources.length||!validName(output)||sources.includes(output))throw Error('Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 5",
+      "kind": "authored template",
+      "original": "if(!assets.has(name))assets.set(name,(async()=>{const response=await fetch(name+'.gz');if(!response.ok)throw Error('Could not load the browser runtime. Retry when connected.');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})());",
+      "replacement": "if(!assets.has(name))assets.set(name,(async()=>{const response=await fetch(name+'.gz');if(!response.ok)throw Error('Could not load the browser runtime. Retry when connected.');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})());",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 11",
+      "kind": "authored template",
+      "original": "if(inFlight){postMessage({type:'error',message:'Wait for the current command to finish.'});return;}",
+      "replacement": "if(inFlight){postMessage({type:'error',message:'Wait for the current command to finish.'});return;}",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 16",
+      "kind": "authored template",
+      "original": "if(!['build','run'].includes(data.kind))throw Error('Unknown workspace request.');",
+      "replacement": "if(!['build','run'].includes(data.kind))throw Error('Unknown workspace request.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 20",
+      "kind": "authored template",
+      "original": "if(size>commandModel.limits.output)throw Error('Output limit reached (100 KB).');",
+      "replacement": "if(size>commandModel.limits.output)throw Error('Output limit reached (100,000 text code units).');",
+      "disposition": "revise",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 27",
+      "kind": "authored template",
+      "original": "if(!Array.isArray(data.sources)||!data.sources.length||data.sources.length>8||!commandModel.validName(data.output)||files.get(data.output)&&!commandModel.isWasm(files.get(data.output)))throw Error('Choose an output program name that does not replace a data or source file.');",
+      "replacement": "if(!Array.isArray(data.sources)||!data.sources.length||data.sources.length>8||!commandModel.validName(data.output)||files.get(data.output)&&!commandModel.isWasm(files.get(data.output)))throw Error('Choose an output program name that does not replace a data or source file.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 31",
+      "kind": "authored template",
+      "original": "if(!commandModel.validName(name)||!name.endsWith('.c')||!source||source.byteLength>commandModel.limits.sourceBytes)throw Error('Build requires existing C sources, at most 256 KB each.');",
+      "replacement": "if(!commandModel.validName(name)||!name.endsWith('.c')||!source||source.byteLength>commandModel.limits.sourceBytes)throw Error('Build requires existing C sources, at most 256 KiB each.');",
+      "disposition": "revise",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 52",
+      "kind": "authored template",
+      "original": "if(!bytes||!commandModel.isWasm(bytes))throw Error('Program not found. Build a C source with cc, or run the included tinydb command.');",
+      "replacement": "if(!bytes||!commandModel.isWasm(bytes))throw Error('Program not found. Build a C source with cc, or run the included tinydb command.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 53",
+      "kind": "authored template",
+      "original": "if(!Array.isArray(data.args)||data.args.length>32||data.args.some(arg=>typeof arg!=='string'||arg.length>4096||arg.includes('\\0')))throw Error('Program arguments are invalid.');",
+      "replacement": "if(!Array.isArray(data.args)||data.args.length>32||data.args.some(arg=>typeof arg!=='string'||arg.length>4096||arg.includes('\\0')))throw Error('Program arguments are invalid.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 54",
+      "kind": "authored template",
+      "original": "if(typeof data.input!=='string'||data.input.length>65536)throw Error('Standard input is limited to 64 KB.');",
+      "replacement": "if(typeof data.input!=='string'||data.input.length>65536)throw Error('Standard input is limited to 65,536 text code units.');",
+      "disposition": "revise",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 56",
+      "kind": "authored template",
+      "original": "try{const active=await api.run(await WebAssembly.compile(bytes),data.program,...data.args);if(active)throw Error('This workspace supports command-line programs, not continuing animation callbacks.');}",
+      "replacement": "try{const active=await api.run(await WebAssembly.compile(bytes),data.program,...data.args);if(active)throw Error('This workspace supports command-line programs, not continuing animation callbacks.');}",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 63",
+      "kind": "authored template",
+      "original": "if(name.length>4096)throw Error('A program file path exceeded workspace limits. Previous files were retained.');",
+      "replacement": "if(name.length>4096)throw Error('A program file path exceeded workspace limits. Previous files were retained.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 67",
+      "kind": "authored template",
+      "original": "if(error!==0)throw Error('Could not collect the program files. Previous files were retained.');",
+      "replacement": "if(error!==0)throw Error('Could not collect the program files. Previous files were retained.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 69",
+      "kind": "authored template",
+      "original": "if(!commandModel.validName(name))throw Error('Program created an unsupported filename. Use flat workspace filenames; previous files were retained.');",
+      "replacement": "if(!commandModel.validName(name))throw Error('Program created an unsupported filename. Use flat workspace filenames; previous files were retained.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 72",
+      "kind": "authored template",
+      "original": "if(contents.length>commandModel.limits.fileBytes||total>commandModel.limits.totalBytes)throw Error('Program files exceeded workspace limits. Previous files were retained.');",
+      "replacement": "if(contents.length>commandModel.limits.fileBytes||total>commandModel.limits.totalBytes)throw Error('Program files exceeded workspace limits. Previous files were retained.');",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/compiler/workspace-worker.js",
+      "field": "template/line 77",
+      "kind": "authored template",
+      "original": "}catch(error){postMessage({type:'error',message:error.message,runtimeLoad:Boolean(error.runtimeLoad)});}",
+      "replacement": "}catch(error){postMessage({type:'error',message:error.message,runtimeLoad:Boolean(error.runtimeLoad)});}",
+      "disposition": "retain",
+      "rationale": "Preserve command grammar, actual limits, explicit errors and preceding accepted file state; no claim of Unix shell or native execution."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/status",
+      "kind": "actual handler state",
+      "original": "Ready.",
+      "replacement": "Ready.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 124 B",
+      "replacement": "hello.c · 124 B",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/initial/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/help/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/help/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/help/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/files command/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/files command/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/files command/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/selected text/filename",
+      "kind": "actual handler state",
+      "original": "hello.c",
+      "replacement": "hello.c",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/selected text/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/selected text/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/selected text/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/selected text/source",
+      "kind": "actual handler state",
+      "original": "#include <stdio.h>\n\nint main(int argc, char **argv) {\n    printf(\"Hello, %s!\\n\", argc > 1 ? argv[1] : \"C\");\n    return 0;\n}",
+      "replacement": "#include <stdio.h>\n\nint main(int argc, char **argv) {\n    printf(\"Hello, %s!\\n\", argc > 1 ? argv[1] : \"C\");\n    return 0;\n}",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty/status",
+      "kind": "actual handler state",
+      "original": "File edits not yet saved.",
+      "replacement": "File edits not yet saved.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/restart blocked",
+      "kind": "actual handler state",
+      "original": "Finish the workspace command and save or export unsaved files before reloading.",
+      "replacement": "Finish the workspace command and save or export unsaved files before reloading.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/dirty download/exact bytes",
+      "kind": "actual exported bytes",
+      "original": "#include <stdio.h>\n\nint main(int argc, char **argv) {\n    printf(\"Hello, %s!\\n\", argc > 1 ? argv[1] : \"C\");\n    return 0;\n}",
+      "replacement": "// unsaved workspace draft\nint main(void){return 0;}",
+      "disposition": "revise",
+      "rationale": "Export exact current unsaved editor bytes without committing or overwriting the saved workspace."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked command/status",
+      "kind": "actual handler state",
+      "original": "Save or close your file edits before running.",
+      "replacement": "Save or close your file edits before running.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked command/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked command/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked command/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked command/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked command/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/blocked lesson transfer",
+      "kind": "actual handler state",
+      "original": "Save or close workspace file edits first.",
+      "replacement": "Save or close workspace file edits first.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/saved edit/status",
+      "kind": "actual handler state",
+      "original": "File updated.",
+      "replacement": "File updated and saved in this browser.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/saved edit/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/saved edit/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/saved edit/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/saved edit/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/saved edit/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/new text file/status",
+      "kind": "actual handler state",
+      "original": "File updated.",
+      "replacement": "File updated and saved in this browser.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/new text file/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 52 Bnotes.txt · 0 B",
+      "replacement": "hello.c · 52 Bnotes.txt · 0 B",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/new text file/filename",
+      "kind": "actual handler state",
+      "original": "notes.txt",
+      "replacement": "notes.txt",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/new text file/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/new text file/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/duplicate new/status",
+      "kind": "actual handler state",
+      "original": "Use a new .c, .h, .txt, or .sql filename.",
+      "replacement": "Use a new .c, .h, .txt, or .sql filename.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/duplicate new/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/duplicate new/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/duplicate new/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/duplicate new/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/duplicate new/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/lesson copy/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 B",
+      "replacement": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 B",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/lesson copy/status",
+      "kind": "actual handler state",
+      "original": "Use a new .c, .h, .txt, or .sql filename.",
+      "replacement": "Use a new .c, .h, .txt, or .sql filename.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/lesson copy/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/lesson copy/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import duplicate/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 B",
+      "replacement": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 B",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import duplicate/status",
+      "kind": "actual handler state",
+      "original": "Files imported. Existing names were kept.",
+      "replacement": "Files imported. Existing names were kept.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import duplicate/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import duplicate/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import limit/status",
+      "kind": "actual handler state",
+      "original": "Each imported file must be 2 MB or smaller.",
+      "replacement": "Each imported file must be 2 MiB (2,097,152 bytes) or smaller.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import limit/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import limit/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import limit/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import limit/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import limit/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import name/status",
+      "kind": "actual handler state",
+      "original": "Unsupported filename:",
+      "replacement": "Unsupported filename:",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import name/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import name/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import name/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import name/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/import name/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source unavailable/status",
+      "kind": "actual handler state",
+      "original": "Could not load TinyDB source.",
+      "replacement": "Could not load TinyDB source.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source unavailable/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source unavailable/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source unavailable/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source unavailable/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source unavailable/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source supplied/status",
+      "kind": "actual handler state",
+      "original": "Could not load TinyDB source.",
+      "replacement": "Could not load TinyDB source.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source supplied/filename",
+      "kind": "actual handler state",
+      "original": "tinydb.c",
+      "replacement": "tinydb.c",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source supplied/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 Btinydb.c · 25 B",
+      "replacement": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 Btinydb.c · 25 B",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source supplied/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source supplied/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/source supplied/command",
+      "kind": "actual handler state",
+      "original": "cc tinydb.c -o mydb",
+      "replacement": "cc tinydb.c -o mydb",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/invalid compile/status",
+      "kind": "actual handler state",
+      "original": "Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.",
+      "replacement": "Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/invalid compile/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/invalid compile/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/invalid compile/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/unfinished quote/status",
+      "kind": "actual handler state",
+      "original": "Close the quoted argument before running.",
+      "replacement": "Close the quoted argument before running.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/unfinished quote/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/unfinished quote/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/preparing/status",
+      "kind": "actual handler state",
+      "original": "Preparing runtime…",
+      "replacement": "Preparing runtime…",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/preparing/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/preparing/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/preparing/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/preparing/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/preparing/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/loading/status",
+      "kind": "actual handler state",
+      "original": "Loading runtime…",
+      "replacement": "Loading runtime…",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/loading/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/loading/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/loading/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/loading/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/loading/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/compiling/status",
+      "kind": "actual handler state",
+      "original": "Compiling C…",
+      "replacement": "Compiling C…",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/compiling/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/compiling/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/compiling/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/compiling/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/compiling/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/running/status",
+      "kind": "actual handler state",
+      "original": "Running…",
+      "replacement": "Running…",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/running/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/running/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/running/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/running/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/running/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/built/status",
+      "kind": "actual handler state",
+      "original": "Built hello. Run ./hello",
+      "replacement": "Built hello. Run ./hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/built/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/built/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 Btinydb.c · 25 Bhello · 8 Bpeople.db · 7 B",
+      "replacement": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 Btinydb.c · 25 Bhello · 8 Bpeople.db · 7 B",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/built/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/built/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/wasm selected/binary",
+      "kind": "actual handler state",
+      "original": "WebAssembly program. Run it with ./hello and any arguments.",
+      "replacement": "WebAssembly program. Run it with ./hello and any arguments.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/wasm selected/filename",
+      "kind": "actual handler state",
+      "original": "hello",
+      "replacement": "hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/wasm selected/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/wasm selected/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/binary selected/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/binary selected/filename",
+      "kind": "actual handler state",
+      "original": "people.db",
+      "replacement": "people.db",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/binary selected/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/binary selected/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/normal nonzero/status",
+      "kind": "actual handler state",
+      "original": "Exited with status 7",
+      "replacement": "Exited with status 7",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/normal nonzero/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/normal nonzero/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/normal nonzero/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/normal nonzero/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/normal nonzero/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/rejected files/status",
+      "kind": "actual handler state",
+      "original": "Preparing runtime…",
+      "replacement": "Command finished, but its files could not be accepted. Previous files were retained.",
+      "disposition": "revise",
+      "rationale": "A completed worker response with invalid files must report failure and retain earlier accepted files."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/rejected files/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 Btinydb.c · 25 Bhello · 8 Bpeople.db · 7 B",
+      "replacement": "hello.c · 52 Bnotes.txt · 0 Bmain.c · 25 Bmain-2.c · 25 Bnotes-2.txt · 4 Btinydb.c · 25 Bhello · 8 Bpeople.db · 7 B",
+      "disposition": "retain",
+      "rationale": "A completed worker response with invalid files must report failure and retain earlier accepted files."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/rejected files/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.\n$ cc \"hello.c\nError: Close the quoted argument before running.\n$ cc hello.c -o hello\nBuilt hello\n$ ./hello\n[exit 7]\n$ ./hello\nUse unique, flat filenames beginning with a letter or number (up to 80 characters).",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.\n$ cc \"hello.c\nError: Close the quoted argument before running.\n$ cc hello.c -o hello\nBuilt hello\n$ ./hello\n[exit 7]\n$ ./hello\nUse unique, flat filenames beginning with a letter or number (up to 80 characters).",
+      "disposition": "retain",
+      "rationale": "A completed worker response with invalid files must report failure and retain earlier accepted files."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/rejected files/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "A completed worker response with invalid files must report failure and retain earlier accepted files."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/rejected files/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "A completed worker response with invalid files must report failure and retain earlier accepted files."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker error/status",
+      "kind": "actual handler state",
+      "original": "Command failed. Previous files were retained.",
+      "replacement": "Command failed. Previous files were retained.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker error/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.\n$ cc \"hello.c\nError: Close the quoted argument before running.\n$ cc hello.c -o hello\nBuilt hello\n$ ./hello\n[exit 7]\n$ ./hello\nUse unique, flat filenames beginning with a letter or number (up to 80 characters).\n$ ./hello\nError: fixture runtime error",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.\n$ cc \"hello.c\nError: Close the quoted argument before running.\n$ cc hello.c -o hello\nBuilt hello\n$ ./hello\n[exit 7]\n$ ./hello\nUse unique, flat filenames beginning with a letter or number (up to 80 characters).\n$ ./hello\nError: fixture runtime error",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker error/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker error/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cancelled/status",
+      "kind": "actual handler state",
+      "original": "fixture cancellation",
+      "replacement": "fixture cancellation",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cancelled/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cancelled/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cancelled/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cancelled/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cancelled/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/stopped/status",
+      "kind": "actual handler state",
+      "original": "Stopped. Files from the unfinished command were discarded.",
+      "replacement": "Stopped. Files from the unfinished command were discarded.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/stopped/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/stopped/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/stopped/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/stopped/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/stopped/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/deadline/status",
+      "kind": "actual handler state",
+      "original": "Time limit reached. Previous files were retained.",
+      "replacement": "Time limit reached. Previous files were retained.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/deadline/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/deadline/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/deadline/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/deadline/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/deadline/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker failed/status",
+      "kind": "actual handler state",
+      "original": "Runtime failed. Previous files were retained.",
+      "replacement": "Runtime failed. Previous files were retained.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker failed/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker failed/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker failed/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker failed/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/worker failed/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/tinydb session/status",
+      "kind": "actual handler state",
+      "original": "Exited with status 0",
+      "replacement": "Exited with status 0",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/tinydb session/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/tinydb session/prompt",
+      "kind": "actual handler state",
+      "original": "Command · TinyDB people.db",
+      "replacement": "Command · TinyDB people.db",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/tinydb session/output",
+      "kind": "actual handler state",
+      "original": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.\n$ cc \"hello.c\nError: Close the quoted argument before running.\n$ cc hello.c -o hello\nBuilt hello\n$ ./hello\n[exit 7]\n$ ./hello\nUse unique, flat filenames beginning with a letter or number (up to 80 characters).\n$ ./hello\nError: fixture runtime error\n$ ./hello\n\nfixture cancellation\n$ ./hello\n\nStopped. Files from the unfinished command were discarded.\n$ ./hello\n\nTime limit reached. Previous files were retained.\n$ ./hello\n\nRuntime failed. Previous files were retained.\n$ tinydb people.db\n[exit 0]\nTinyDB ready. Try INSERT INTO people VALUES (1, 'Ada', 90);\nThen SELECT * FROM people;   .help for commands, :exit to leave.\nEach statement is autocommitted to the shared file.",
+      "replacement": "C Foundry · C17 / WebAssembly\nType help for commands.\n$ help\ncc hello.c -o hello   Build C17 sources (multiple .c and local .h supported)\n./hello Ada          Run Wasm with arguments and optional standard input\ntinydb people.db     Open the included C database\nfiles                List workspace files\nclear                Clear this transcript\nImport/export files with the Files panel. No pipes, shell expansion, or native Linux executables.\n$ files\nhello.c (124 bytes)\n$ cc\nError: Choose 1–8 unique C sources and a different valid output name: cc main.c -o program.\n$ cc \"hello.c\nError: Close the quoted argument before running.\n$ cc hello.c -o hello\nBuilt hello\n$ ./hello\n[exit 7]\n$ ./hello\nUse unique, flat filenames beginning with a letter or number (up to 80 characters).\n$ ./hello\nError: fixture runtime error\n$ ./hello\n\nfixture cancellation\n$ ./hello\n\nStopped. Files from the unfinished command were discarded.\n$ ./hello\n\nTime limit reached. Previous files were retained.\n$ ./hello\n\nRuntime failed. Previous files were retained.\n$ tinydb people.db\n[exit 0]\nTinyDB ready. Try INSERT INTO people VALUES (1, 'Ada', 90);\nThen SELECT * FROM people;   .help for commands, :exit to leave.\nEach successful mutation updates the shared session file. Check the storage message for browser persistence.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/tinydb session/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command · TinyDB people.db",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/tinydb session/placeholder",
+      "kind": "actual handler state",
+      "original": "SELECT * FROM people;",
+      "replacement": "SELECT * FROM people;",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/exit session/status",
+      "kind": "actual handler state",
+      "original": "Exited with status 0",
+      "replacement": "Exited with status 0",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/exit session/storage",
+      "kind": "actual handler state",
+      "original": "Files saved in this browser.",
+      "replacement": "Files saved in this browser.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/exit session/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/exit session/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/exit session/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/exit session/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cross-tab conflict/status",
+      "kind": "actual handler state",
+      "original": "Ready.",
+      "replacement": "Ready.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cross-tab conflict/storage",
+      "kind": "actual handler state",
+      "original": "Unsaved changes: another tab saved newer files. Download your files, then reload saved files.",
+      "replacement": "Unsaved changes: another tab saved newer files. Download your files, then reload saved files.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cross-tab conflict/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cross-tab conflict/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/cross-tab conflict/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/reload/status",
+      "kind": "actual handler state",
+      "original": "Ready.",
+      "replacement": "Ready.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/reload/storage",
+      "kind": "actual handler state",
+      "original": "Saved files reloaded.",
+      "replacement": "Saved files reloaded.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/reload/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/reload/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/reload/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/storage unavailable/status",
+      "kind": "actual handler state",
+      "original": "Ready.",
+      "replacement": "Ready.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/storage unavailable/storage",
+      "kind": "actual handler state",
+      "original": "Session only — storage unavailable. Download files to keep them.",
+      "replacement": "Session only — storage unavailable. Download files to keep them.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/storage unavailable/files",
+      "kind": "actual handler state",
+      "original": "hello.c · 124 B",
+      "replacement": "hello.c · 124 B",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/storage unavailable/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/storage unavailable/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/session save/status",
+      "kind": "actual handler state",
+      "original": "File updated.",
+      "replacement": "File updated in this session. Download to keep it.",
+      "disposition": "revise",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/session save/storage",
+      "kind": "actual handler state",
+      "original": "Session only — download files to keep them.",
+      "replacement": "Session only — download files to keep them.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/session save/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/session save/binary",
+      "kind": "actual handler state",
+      "original": "Binary data. Download to export this exact file.",
+      "replacement": "Binary data. Download to export this exact file.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/session save/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/session save/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/quota/status",
+      "kind": "actual handler state",
+      "original": "Ready.",
+      "replacement": "Ready.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/quota/storage",
+      "kind": "actual handler state",
+      "original": "Save failed — download files to keep these changes.",
+      "replacement": "Save failed — download files to keep these changes.",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/quota/prompt",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/quota/command name",
+      "kind": "actual handler state",
+      "original": "Command",
+      "replacement": "Command",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "state/quota/placeholder",
+      "kind": "actual handler state",
+      "original": "cc hello.c -o hello",
+      "replacement": "cc hello.c -o hello",
+      "disposition": "retain",
+      "rationale": "Distinguish current session files and durable browser storage, prevent silent replacement and require explicit recovery."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "prompt/0",
+      "kind": "actual confirmation/prompt",
+      "original": "New C source or header filename: Default: main.c",
+      "replacement": "New .c, .h, .txt, or .sql filename: Default: main.c",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "prompt/1",
+      "kind": "actual confirmation/prompt",
+      "original": "New C source or header filename: Default: main.c",
+      "replacement": "New .c, .h, .txt, or .sql filename: Default: main.c",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "prompt/2",
+      "kind": "actual confirmation/prompt",
+      "original": "Delete notes.txt from this workspace?",
+      "replacement": "Delete notes.txt from this workspace?",
+      "disposition": "retain",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/workspace.js",
+      "field": "prompt/3",
+      "kind": "actual confirmation/prompt",
+      "original": "Reload the last saved workspace? Download any unsaved files first.",
+      "replacement": "Reload the last saved workspace? Download the current edits and any unsaved files first.",
+      "disposition": "revise",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/workspace/details[5]/p[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Limits: 32 flat files, 2 MiB per file, 8 MiB total, 256 KiB per C source. The command, standard input and output limits are 4,096, 65,536 and 100,000 text code units respectively (ASCII characters count one). A run has 5 seconds after it starts (up to 2 minutes for compiler preparation). Stopping, a runtime error or rejected file results retain the previous accepted files. A normal nonzero exit still accepts valid file changes; check the storage message to see whether they were saved in this browser.",
+      "disposition": "add",
+      "rationale": "Review actual authored workspace guidance, file/command state, distinct TinyDB session and accessible controls; user program output is not authored guidance."
+    }
+  ]
+}

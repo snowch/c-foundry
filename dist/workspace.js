@@ -24,7 +24,7 @@
     $('files').replaceChildren();
     for(const file of files){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=file.name+' · '+file.data.length.toLocaleString()+' B';button.setAttribute('aria-pressed',String(file.name===selected));button.onclick=()=>select(file.name);button.disabled=busy;li.append(button);$('files').append(li);}
     $('empty').hidden=files.length>0;
-    $('prompt').textContent=session?'Command · TinyDB '+session:'Command';$('leave').hidden=!session;
+    $('prompt').textContent=session?'Command · TinyDB '+session:'Command';$('command').setAttribute('aria-label',$('prompt').textContent);$('leave').hidden=!session;
     $('command').placeholder=session?'SELECT * FROM people;':'cc hello.c -o hello';
     if(selected&&!files.some(f=>f.name===selected)){selected='';$('file-editor').hidden=true;}
   }
@@ -34,7 +34,7 @@
     const text=/\.(c|h|txt|csv|sql|json|md)$/i.test(name);$('text').hidden=!text;$('save').hidden=!text;$('binary').hidden=text;
     $('text').value=text?decoder.decode(f.data):'';$('binary').textContent=M.isWasm(f.data)?'WebAssembly program. Run it with ./'+M.quote(name)+' and any arguments.':'Binary data. Download to export this exact file.';render();
   }
-  function download(){const file=files.find(f=>f.name===selected);if(!file)return;const url=URL.createObjectURL(new Blob([file.data]));const a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  function download(){const file=files.find(f=>f.name===selected);if(!file)return;const bytes=dirty&&!$('text').hidden?encoder.encode($('text').value):file.data;const url=URL.createObjectURL(new Blob([bytes]));const a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   async function replace(next){M.validateFiles(next);files=next;await commit();render();}
   function stop(message='Stopped. Files from the unfinished command were discarded.') {worker?.terminate();worker=null;clearTimeout(timer);setBusy(false);render();activeResolve?.(false);activeResolve=null;$('status').textContent=message;log('\n'+message+'\n');}
   async function execute(request){
@@ -51,7 +51,7 @@
         if(data.type==='done'){
           $('stop').hidden=true;
           try{await replace(data.files);$('status').textContent=data.built?'Built '+data.built+'. Run ./'+data.built:'Exited with status '+data.exitCode;log(data.built?'Built '+data.built+'\n':'[exit '+data.exitCode+']\n');}
-          catch(error){log(error.message+'\n');}
+          catch(error){log(error.message+'\n');$('status').textContent='Command finished, but its files could not be accepted. Previous files were retained.';setBusy(false);render();resolve(false);return;}
           setBusy(false);render();resolve(data.exitCode===0);
         }else if(data.type==='cancelled'){stop(data.message);resolve(false);}else if(data.type==='error'){log('Error: '+data.message+'\n');$('status').textContent='Command failed. Previous files were retained.';setBusy(false);render();resolve(false);}
       };
@@ -73,7 +73,7 @@
       if(command==='tinydb'&&words.length===2&&words[1]!=='--help'){
         if(!M.validName(words[1]))throw Error('Use a flat database filename such as people.db.');
         const ok=await execute({kind:'run',program:'tinydb',builtin:true,args:[words[1],'--execute','.tables'],input:''});
-        if(ok){session=words[1];log('TinyDB ready. Try INSERT INTO people VALUES (1, \'Ada\', 90);\nThen SELECT * FROM people;   .help for commands, :exit to leave.\nEach statement is autocommitted to the shared file.\n');render();}return;
+        if(ok){session=words[1];log('TinyDB ready. Try INSERT INTO people VALUES (1, \'Ada\', 90);\nThen SELECT * FROM people;   .help for commands, :exit to leave.\nEach successful mutation updates the shared session file. Check the storage message for browser persistence.\n');render();}return;
       }
       const program=command.replace(/^\.\//,'');if(!M.validName(program))throw Error('Choose a program in Files, or run help.');
       await execute({kind:'run',program,builtin:command==='tinydb',args:words.slice(1),input:$('stdin').value});
@@ -85,13 +85,13 @@
     $('form').onsubmit=run;$('stop').onclick=()=>stop();$('leave').onclick=()=>{session='';render();};$('download').onclick=download;
     $('text').oninput=()=>{dirty=true;$('status').textContent='File edits not yet saved.';};
     $('close-file').onclick=()=>{if(dirty&&!confirm('Discard unsaved file edits?'))return;dirty=false;selected='';$('file-editor').hidden=true;render();};
-    $('save').onclick=async()=>{try{const next=files.map(f=>f.name===selected?{name:selected,data:encoder.encode($('text').value)}:f);await replace(next);dirty=false;$('status').textContent='File updated.';}catch(e){$('status').textContent=e.message;}};
+    $('save').onclick=async()=>{try{const next=files.map(f=>f.name===selected?{name:selected,data:encoder.encode($('text').value)}:f);await replace(next);dirty=false;$('status').textContent=conflict||unsaved?'File updated in this session. Download to keep it.':'File updated and saved in this browser.';}catch(e){$('status').textContent=e.message;}};
     $('delete').onclick=async()=>{if(confirm('Delete '+selected+' from this workspace?')){await replace(files.filter(f=>f.name!==selected));dirty=false;}};
-    $('new').onclick=async()=>{const name=prompt('New C source or header filename:',unique('main.c'));if(name===null)return;try{if(!M.validName(name)||!/[.](c|h|txt|sql)$/i.test(name)||files.some(f=>f.name===name))throw Error('Use a new .c, .h, .txt, or .sql filename.');await replace([...files,{name,data:encoder.encode(name.endsWith('.c')?starter:'')}]);select(name);}catch(e){$('status').textContent=e.message;}};
+    $('new').onclick=async()=>{const name=prompt('New .c, .h, .txt, or .sql filename:',unique('main.c'));if(name===null)return;try{if(!M.validName(name)||!/[.](c|h|txt|sql)$/i.test(name)||files.some(f=>f.name===name))throw Error('Use a new .c, .h, .txt, or .sql filename.');await replace([...files,{name,data:encoder.encode(name.endsWith('.c')?starter:'')}]);select(name);}catch(e){$('status').textContent=e.message;}};
     $('import-button').onclick=()=>$('import').click();
-    $('import').onchange=async event=>{setBusy(true);$('stop').hidden=true;render();try{const next=[...files];for(const file of event.target.files){if(!M.validName(file.name))throw Error('Unsupported filename: '+file.name);if(file.size>M.limits.fileBytes)throw Error('Each imported file must be 2 MB or smaller.');const name=unique(file.name,next);next.push({name,data:new Uint8Array(await file.arrayBuffer())});}await replace(next);$('status').textContent='Files imported. Existing names were kept.';}catch(e){$('status').textContent=e.message;}event.target.value='';setBusy(false);render();};
+    $('import').onchange=async event=>{setBusy(true);$('stop').hidden=true;render();try{const next=[...files];for(const file of event.target.files){if(!M.validName(file.name))throw Error('Unsupported filename: '+file.name);if(file.size>M.limits.fileBytes)throw Error('Each imported file must be 2 MiB (2,097,152 bytes) or smaller.');const name=unique(file.name,next);next.push({name,data:new Uint8Array(await file.arrayBuffer())});}await replace(next);$('status').textContent='Files imported. Existing names were kept.';}catch(e){$('status').textContent=e.message;}event.target.value='';setBusy(false);render();};
     $('source').onclick=async()=>{setBusy(true);$('stop').hidden=true;render();try{const response=await fetch(document.querySelector('meta[name="gpu-release"]')?new URL('programs/tinydb.c',localBase):'programs/tinydb.c');if(!response.ok)throw Error('Could not load TinyDB source.');const name=unique('tinydb.c');await replace([...files,{name,data:new Uint8Array(await response.arrayBuffer())}]);select(name);$('command').value='cc '+M.quote(name)+' -o mydb';}catch(e){$('status').textContent=e.message;}finally{setBusy(false);render();}};
-    $('reload').onclick=async()=>{if(busy||!db)return;if(!confirm('Reload the last saved workspace? Download any unsaved files first.'))return;try{const saved=await read();M.validateFiles(saved?.files||[]);files=saved?.files||[];revision=saved?.revision||0;conflict=false;unsaved=false;dirty=false;selected='';$('file-editor').hidden=true;render();storage('Saved files reloaded.');}catch(e){storage(e.message);}};
+    $('reload').onclick=async()=>{if(busy||!db)return;if(!confirm('Reload the last saved workspace? Download the current edits and any unsaved files first.'))return;try{const saved=await read();M.validateFiles(saved?.files||[]);files=saved?.files||[];revision=saved?.revision||0;conflict=false;unsaved=false;dirty=false;selected='';$('file-editor').hidden=true;render();storage('Saved files reloaded.');}catch(e){storage(e.message);}};
     $('command').onkeydown=event=>{if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(event.key==='ArrowUp'?-1:1)));$('command').value=history[historyIndex]||'';}};
     window.addEventListener('beforeunload',event=>{if(dirty||busy||conflict||unsaved){event.preventDefault();event.returnValue='';}});
     setBusy(true);ready=(async()=>{try{db=await openDB();const saved=await read();if(saved){M.validateFiles(saved.files);files=saved.files;revision=saved.revision;storage('Files saved in this browser.');}else{files=[{name:'hello.c',data:encoder.encode(starter)}];await commit();}}catch(e){db=null;unsaved=true;files=[{name:'hello.c',data:encoder.encode(starter)}];storage('Session only — storage unavailable. Download files to keep them.');}setBusy(false);render();})();return ready;
