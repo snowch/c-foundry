@@ -16,16 +16,17 @@ Absolute path syntax, separators, case sensitivity, Unicode path APIs, reserved 
 #include <stdio.h>
 #include <string.h>
 
+static int format_path(char *out, size_t capacity, const char *directory, const char *name) {
+    int required = snprintf(NULL, 0, "%s/%s", directory, name);
+    if (required < 0 || (size_t)required >= capacity) return 0;
+    int n = snprintf(out, capacity, "%s/%s", directory, name);
+    return n == required;
+}
 int main(void) {
     char path[32];
-    int n = snprintf(path, sizeof path, "%s/%s", "data", "people.tdb");
-    if (n < 0 || (size_t)n >= sizeof path) return 1;
+    if (!format_path(path, sizeof path, "data", "people.tdb")) return 1;
     char short_path[4];
-    int rejected = strlen(path) >= sizeof short_path;
-    if (!rejected) {
-        int short_n = snprintf(short_path, sizeof short_path, "%s", path);
-        rejected = short_n < 0 || (size_t)short_n >= sizeof short_path;
-    }
+    int rejected = !format_path(short_path, sizeof short_path, "data", "people.tdb");
     printf("path=%s truncated_rejected=%d names_differ=%d\n", path, rejected, strcmp("Data.tdb", "data.tdb") != 0);
     return 0;
 }
@@ -37,7 +38,7 @@ Output:
 path=data/people.tdb truncated_rejected=1 names_differ=1
 ```
 
-The short destination cannot hold the constructed path and is rejected. The final comparison concerns C strings only; the program does not claim that two differently cased names identify distinct files.
+format_path first calls snprintf with size zero to measure the required character count without writing; the count excludes the terminator. Reject if it is negative or at least the capacity. Only the fitting destination is formatted; check the second return against the first. The four-byte destination remains untouched. Comparing two names tests C strings only.
 
 **Watch for:** FILENAME_MAX is not a universal promise that every possible path fits. Never treat a lexical basename whitelist as a sandbox against a hostile directory, symlinks, or concurrent filesystem changes.
 
@@ -52,7 +53,7 @@ No, filesystem case and identity rules are a separate contract. Names can compar
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/6). In main.c, replace people.tdb with people-2.tdb in the first snprintf. Run code and compare path= and truncated_rejected=. Why does the longer path fit the primary buffer while the small-buffer check still rejects it?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/6). Change people.tdb to people-2.tdb in the first format_path call. Run code: path=data/people-2.tdb, truncated_rejected=1. The second call still preflights the original name against four bytes. Does this guarantee the host will accept the longer path? Explain.
 
 ### References and help
 

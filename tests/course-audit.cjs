@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -340,6 +340,12 @@ function collect(chapterId, revision, overrides = {}) {
         }
         if (chapterId === 'standards-evolution') {
           const tool = 'tools/standards.py';
+          for (const [index, line] of sourceText(tool).split('\n').entries()) {
+            if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
+        if (chapterId === 'portable-c') {
+          const tool = 'tools/check_portability.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
           }
@@ -654,5 +660,10 @@ if (mode === '--diff') {
   const changedNumeric = mutate(fs.readFileSync(numericTool, 'utf8'), 'independent cases', 'unreviewed cases');
   assert.throws(() => reconcile(collect('c-guarantees', undefined, { [numericTool]: changedNumeric }),
     'c-guarantees', numericAudit), /tools\/check_numeric\.py line/);
+  const portableTool = 'tools/check_portability.py';
+  const portableAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-33.json', 'utf8'));
+  const changedPortable = mutate(fs.readFileSync(portableTool, 'utf8'), 'PASS monotonic probe: compile/link succeeded; execution succeeded', 'unreviewed probe diagnostic');
+  assert.throws(() => reconcile(collect('portable-c', undefined, { [portableTool]: changedPortable }),
+    'portable-c', portableAudit), /tools\/check_portability\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

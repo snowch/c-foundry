@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1178520,
-  "sha256": "57cca43cfab4006bb9b8d149b940d5aece430c3a29c0f5479e10b8685bc20e20",
+  "bytes": 1180809,
+  "sha256": "ae7f821a0d39492ca950491a8c96858cce1ce4857f7c651360a19c040b198328",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86219,
-      "sha256": "4f42cca71a84e38c6c5604c37d563ec32e6a54a0e4934e051a221bd3682eb468"
+      "bytes": 86206,
+      "sha256": "37289e7afb804b48658e3fb5478d5bdbf224cb212606466d5ce105c9beb69eaf"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -886,8 +886,8 @@
     },
     {
       "path": "native/chapters/portable-c/README.md",
-      "bytes": 40367,
-      "sha256": "2f88ea851c425315b2fc6d42e4fd0146732dbc8279946040e6d854d62f2d63cd"
+      "bytes": 42512,
+      "sha256": "6887a7d2f73378d236b6d4399f57101491d5aacdfa675a9a4a270de9ea11672f"
     },
     {
       "path": "native/chapters/queues/README.md",
@@ -2636,8 +2636,8 @@
     },
     {
       "path": "native/examples/portable-c-1/README.md",
-      "bytes": 4094,
-      "sha256": "d0d3a333f842a2177468063c8976a31d057b019e97cd5ef77e4fa99e794660cd"
+      "bytes": 4455,
+      "sha256": "e3711d67e562937fc3867309167aed5b3f7c7eb1b8a0ab72d864a8d936be1a1f"
     },
     {
       "path": "native/examples/portable-c-1/main.c",
@@ -2646,18 +2646,18 @@
     },
     {
       "path": "native/examples/portable-c-2/README.md",
-      "bytes": 4289,
-      "sha256": "553856c1452610db00f1e7a0e9325aba06cabf367a98422d1ad0d9501a09d7ef"
+      "bytes": 4307,
+      "sha256": "55f5dc898d3fa80a1e9eff2b838b81c59368296f87960bbe2f8edd6f25d5bd6c"
     },
     {
       "path": "native/examples/portable-c-2/main.c",
-      "bytes": 826,
-      "sha256": "fe349b597f530e4492a17e163a29c87a831b7d53be2a949a9af8721cef71c1a5"
+      "bytes": 765,
+      "sha256": "64845da480e7d420e75aa45b6612c4a6e60ec1024618b6884da1b433ddb9e424"
     },
     {
       "path": "native/examples/portable-c-3/README.md",
-      "bytes": 4371,
-      "sha256": "369de9884053540943db20c9768997a8cc97b72ab45f67b2d94e150b9f56a2b9"
+      "bytes": 4417,
+      "sha256": "ecd8354f578dbb1ea73143ac071ac19f242d5e4ff39c741edfbb0f907a90d9ba"
     },
     {
       "path": "native/examples/portable-c-3/main.c",
@@ -2666,8 +2666,8 @@
     },
     {
       "path": "native/examples/portable-c-4/README.md",
-      "bytes": 5127,
-      "sha256": "b919a837b203d217fdae3f75733f8a655059fb2107e5714e60a49f2bf7ecc7b3"
+      "bytes": 6134,
+      "sha256": "09178ef0a175edc0513503acd578c572d675dd32811c86c32992e4983d812d2f"
     },
     {
       "path": "native/examples/portable-c-4/core.c",
@@ -2681,8 +2681,8 @@
     },
     {
       "path": "native/examples/portable-c-4/main.c",
-      "bytes": 498,
-      "sha256": "6c1a8a2c1085d41a99518c266d7b57556ebcc301e07981928ebf12dda0e1a994"
+      "bytes": 1401,
+      "sha256": "dc77af155ab13f11b75a1ceea6da0ac9cac69fbc688007db78a9be191ea1e64f"
     },
     {
       "path": "native/examples/portable-c-4/sink.h",
@@ -2691,8 +2691,8 @@
     },
     {
       "path": "native/examples/portable-c-5/README.md",
-      "bytes": 4501,
-      "sha256": "03871799af69d0bf53ac92b88cad847940873e46f1022d1a331964808bcab21e"
+      "bytes": 4368,
+      "sha256": "979dcb36eb369deeea75b73ce8f940799005ceeef46602da6a3847a262f56b05"
     },
     {
       "path": "native/examples/portable-c-5/main.c",
@@ -2701,18 +2701,18 @@
     },
     {
       "path": "native/examples/portable-c-6/README.md",
-      "bytes": 4122,
-      "sha256": "ba5788338b74ea266b194b371f766d843afa7656a4dd867d3d298fadd54d0536"
+      "bytes": 4443,
+      "sha256": "994c2c772768306334624fd315b43e8d50fc6f1e01380f805b3cc087cc571166"
     },
     {
       "path": "native/examples/portable-c-6/main.c",
-      "bytes": 585,
-      "sha256": "d442ff440a7f3a406c61fca0f8dd6fa56573dbf31820da0ed1f1d171fdcd16b2"
+      "bytes": 704,
+      "sha256": "183fb8c99c3fcbe32d3ffd1f8dec21ad99d1d8acd5366b01d177caf513cfc56c"
     },
     {
       "path": "native/examples/portable-c-7/README.md",
-      "bytes": 4419,
-      "sha256": "f97a923953618d70f4d7fcce6f4adcb86469c6584a03b0702f3d24a45b18be44"
+      "bytes": 4459,
+      "sha256": "1e9583fdab63f03ebcf20fc51a356673818031dce79cefd958df16eee15b0ccf"
     },
     {
       "path": "native/examples/portable-c-7/main.c",
@@ -2721,23 +2721,23 @@
     },
     {
       "path": "native/examples/portable-c-8/README.md",
-      "bytes": 4191,
-      "sha256": "4a7adaaccac77b9299df3e6606dc738f5bc1c77d1655bed352aec04419aa8a81"
+      "bytes": 4257,
+      "sha256": "1d5a8f315e0a98671b0ced9d2463799d231c14fde5d229fd808402c8b1668d2c"
     },
     {
       "path": "native/examples/portable-c-8/main.c",
-      "bytes": 950,
-      "sha256": "c27fa34989068907353633065753e4ce87aef0a63dec954e186d4f3c0b9ee83f"
+      "bytes": 1043,
+      "sha256": "c6aa316a041cdaaf8fee1c594182a8c74a2aea5e5901a8a1afa6714b04223fd6"
     },
     {
       "path": "native/examples/portable-c-9/README.md",
-      "bytes": 4296,
-      "sha256": "5ac08326dc2bb899d74bc298172d6ddc819d5b7219d384449bc5538146b442e2"
+      "bytes": 4241,
+      "sha256": "462fd0772a131f69a3ef9a1cb299fa6cb89135c0422992a3ed8ad0efb7db1da0"
     },
     {
       "path": "native/examples/portable-c-9/main.c",
-      "bytes": 735,
-      "sha256": "0b91e2314af11e9498f4a24f45e59057737545217f131c65a2d5736fa6181f61"
+      "bytes": 749,
+      "sha256": "96677549bcee5aaea7d93ccc5e2baafc58ee45a3284cf7f877043af271b4d955"
     },
     {
       "path": "native/examples/queues-1.c",
@@ -3331,8 +3331,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 48054,
-      "sha256": "c41d1d637599f0cdf138d756c9151c30971a5d51666b21c7b11934e4ffaaf00b"
+      "bytes": 48139,
+      "sha256": "f2fdea977b2ab3e525519a157dbe72d480cb75401432119bdb3ac4062b651eb7"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4196,8 +4196,8 @@
     },
     {
       "path": "tools/check_portability.py",
-      "bytes": 7257,
-      "sha256": "8134d82375dc23ca106d7ba8fb64470870c84949a5f0cd670793156296fdba1b"
+      "bytes": 10606,
+      "sha256": "608677cfb4ec36447151ae85f6647e08705da1f1ebe0e0bb03e96406d9fa0c58"
     },
     {
       "path": "tools/check_release_fixture.py",

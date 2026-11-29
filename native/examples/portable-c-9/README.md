@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Distinguish EOF from an I/O error, and treat a text-stream position as a saved cookie rather than an arithmetic byte offset.
 
-Keep fgetc’s result in int so it can represent every unsigned-char value and EOF. After the read loop stops, use ferror to distinguish an error from clean end-of-file. For text streams, use fgetpos/fsetpos to revisit a saved position; do not assume that subtracting ftell values counts physical bytes. C also restricts which fseek offsets are meaningful on text streams. Switching an update stream between writing and reading requires the relevant flush or positioning operation. The example uses tmpfile’s binary update stream but demonstrates opaque position saving that also avoids assumptions about fpos_t’s representation.
+tmpfile creates a binary update stream in this fixture; fgetpos/fsetpos also provide portable saved-position operations for text streams. Keep fgetc's result in int; EOF can mean exhaustion or read error. After the loop, the lesson checks both feof and ferror before close. A text-mode position may encode stream state rather than a physical byte count, and fpos_t need not be an integer. The write/flush/seek sequence prepares this update stream for reading.
 
 ### main.c
 
@@ -22,7 +22,7 @@ int main(void) {
     if (ok) ok = fgets(first, sizeof first, file) != NULL && fgetpos(file, &position) == 0 && fgets(second, sizeof second, file) != NULL;
     if (ok) ok = fsetpos(file, &position) == 0 && fgets(again, sizeof again, file) != NULL;
     int ch; if (ok) while ((ch = fgetc(file)) != EOF) { }
-    if (ok) ok = !ferror(file);
+    if (ok) ok = feof(file) && !ferror(file);
     if (fclose(file) != 0) ok = 0;
     if (!ok) return 1;
     printf("revisited=%d clean_eof=1\n", strcmp(second, again) == 0);
@@ -36,7 +36,7 @@ Output:
 revisited=1 clean_eof=1
 ```
 
-The saved position is restored without interpreting fpos_t as an integer. The read loop checks errors before closing. This verifies a completed stream operation; it does not establish a large-file offset range or persistence guarantee.
+The first fgets reads Ada. fgetpos saves the position immediately before Grace; a second fgets reads Grace, fsetpos restores the saved position and the third read retrieves the same line. The fgetc loop reaches EOF and explicitly checks both indicators. fclose is checked even after a failed operation.
 
 **Watch for:** Feof predicts nothing about the next read: it is set only after a read reaches EOF. Also, ISO C fseek uses long; very large database files may need a wider, platform-specific seek adapter.
 
@@ -51,7 +51,7 @@ Save and restore it with fgetpos/fsetpos. The position representation can carry 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/portable-c-9/main.c, remove the last newline from the fputs string and change Grace to Linus. Repeat the terminal run. Compare revisited= and clean_eof=. Why can fgets still read a final line without a newline?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/portable-c-9/main.c. Change Ada\nGrace\n to Ada\nLinus, with no final newline. Run edited source in Linux. Expect revisited=1 clean_eof=1. Explain why both reads can still retrieve the final complete record before the EOF test.
 
 ### References and help
 

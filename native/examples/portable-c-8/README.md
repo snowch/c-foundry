@@ -8,7 +8,7 @@ Parse a bounded decimal field with a stated grammar, range checks, and full cons
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-strtoumax accepts optional signs and leading whitespace; this protocol does not. Validate every input character as a decimal digit, copy only a bounded field into a terminated temporary buffer, clear errno, convert in base ten, reject ERANGE, check the end pointer, and check the uint32_t limit before narrowing. The output parameter changes only after every check. This accepts exactly decimal digits with leading zeros permitted. It does not infer whether a surrounding line was truncated: the framing layer must establish the complete field first.
+This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged.
 
 ### main.c
 
@@ -36,7 +36,10 @@ int main(void) {
     printf("maximum=%d value=%" PRIu32 "\n", maximum, value);
     value = 7;
     int rejected = !parse_id("4294967296", 10, &value);
-    printf("overflow_rejected=%d retained=%" PRIu32 " sign_rejected=%d\n", rejected, value, !parse_id("-1", 2, &value));
+    printf("overflow_rejected=%d retained=%" PRIu32 "\n", rejected, value);
+    value = 7;
+    bool sign_ok = parse_id("-1", 2, &value);
+    printf("sign_rejected=%d sign_retained=%" PRIu32 "\n", !sign_ok, value);
     return 0;
 }
 ```
@@ -45,10 +48,11 @@ Output:
 
 ```text
 maximum=1 value=4294967295
-overflow_rejected=1 retained=7 sign_rejected=1
+overflow_rejected=1 retained=7
+sign_rejected=1 sign_retained=7
 ```
 
-The largest uint32_t is accepted without assuming the width of unsigned long. The next integer is rejected before conversion to uint32_t, and both range and sign rejection preserve the previous output value.
+The maximum accepted value is 4294967295. Reset the sentinel before testing 4294967296 and again before testing -1. The second and third calls reject for different reasons while preserving their own sentinel. Conversion and printf are separate statements.
 
 **Watch for:** Atoi cannot distinguish a valid zero from a conversion failure and does not provide a safe overflow policy. Checking errno without checking consumption and the destination range is also incomplete.
 
@@ -63,7 +67,7 @@ The conversion type may have a wider range than the destination. Conversion succ
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/8). In main.c, replace "4294967296" with "0000000001" in the second parse_id call. Run code and compare overflow_rejected= and retained=. What does this parser do with leading zeros when the final value fits?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/8). Replace 4294967296 with 0000000001 in the second call; leave the length 10. Run code: overflow_rejected=0 retained=1; sign_rejected=1 sign_retained=7. For an empty span use length 0. Explain the difference between accepted leading zeros and rejected non-digits.
 
 ### References and help
 

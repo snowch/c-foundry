@@ -1917,6 +1917,20 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'portable-c': {
+    practices:[],
+    portabilityWorkshop:true,
+    starters:[null,'bytes=4,3,2,1 value_ok=1','monotonic_configured=0',null,'lf=3 crlf=3 equal=1 lone_cr=4','path=data/people.tdb truncated_rejected=1 names_differ=1','utf8_bytes=6 ascii_letters=4','maximum=1 value=4294967295\noverflow_rejected=1 retained=7\nsign_rejected=1 sign_retained=7',null],
+    variants:{
+      2:[{edits:[['0x01020304','0x11223344'],['0x01020304','0x11223344']],output:'bytes=68,51,34,17 value_ok=1'}],
+      3:[],
+      5:[{edits:[['lone[] = "Ada\\r"','lone[] = "Ada"']],output:'lf=3 crlf=3 equal=1 lone_cr=3'},{edits:[['lone[] = "Ada\\r"','lone[] = ""']],output:'lf=3 crlf=3 equal=1 lone_cr=0'}],
+      6:[{edits:[['"data", "people.tdb"','"data", "people-2.tdb"']],output:'path=data/people-2.tdb truncated_rejected=1 names_differ=1'}],
+      7:[{edits:[['0xc3, 0xa9','0x65']],output:'utf8_bytes=5 ascii_letters=5'},{edits:[['0xc3, 0xa9','0x20, 0x31']],output:'utf8_bytes=6 ascii_letters=4'}],
+      8:[{edits:[['4294967296','0000000001']],output:'maximum=1 value=4294967295\noverflow_rejected=0 retained=1\nsign_rejected=1 sign_retained=7'}]
+    },
+    tables:{2:['0','1','2','3']}
+  },
   'c-guarantees': {
     practices:['arithmetic'],
     guaranteesWorkshop:true,
@@ -2092,7 +2106,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2568,6 +2582,29 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.portabilityWorkshop) {
+      for (const topic of [1,4,9]) {
+        await page.goto(url+'#/chapter/portable-c/'+topic);
+        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['ISO C17','POSIX','Win32','Linux-specific']);
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=portable-c-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        for (const file of topic===4?['main.c','sink.h','core.c','host.c']:['main.c']) {
+          const path='native/examples/portable-c-'+topic+'/'+file;
+          await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+          await page.locator('#linux-source-file').selectOption(path);
+          assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        }
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/portable-c/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/tools\/check_portability\.py/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-portability');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-portability');
     }
     if (cases.guaranteesWorkshop) {
       for (const topic of [8,9,10]) {

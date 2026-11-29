@@ -21,6 +21,9 @@ int main(void) {
     printf("maximum=%d value=%" PRIu32 "\n", maximum, value);
     value = 7;
     int rejected = !parse_id("4294967296", 10, &value);
-    printf("overflow_rejected=%d retained=%" PRIu32 " sign_rejected=%d\n", rejected, value, !parse_id("-1", 2, &value));
+    printf("overflow_rejected=%d retained=%" PRIu32 "\n", rejected, value);
+    value = 7;
+    bool sign_ok = parse_id("-1", 2, &value);
+    printf("sign_rejected=%d sign_retained=%" PRIu32 "\n", !sign_ok, value);
     return 0;
 }

@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Separate portable data operations from the host that stores their bytes. A small interface makes dependencies and unsupported guarantees visible.
 
-The worked example’s core emits four specified bytes through a ByteSink interface. It knows nothing about FILE, paths, file descriptors, native handles, or durability. The ISO C adapter checks fwrite, while main checks flush, repositioning, the read, and close. A future POSIX or Win32 adapter can implement a stronger publication contract without leaking those APIs into the codec. Name the guarantee carefully: buffered stream acceptance is not a claim that a record survives power loss.
+core.c emits four fixed octets through a ByteSink callback. sink.h describes the signature and borrowed context; host.c implements a FILE adapter. main.c uses the interface with a temporary binary stream, checks flush, seek, every byte and close, then calls two limited sinks: capacity zero rejects without writing; capacity two writes a prefix and reports false. A false return means complete emission did not succeed, not that everything was rolled back. No callback or context ownership is transferred.
 
 ### Keep the portable rules behind an explicit host boundary
 
@@ -21,6 +21,16 @@ Adapters do not make every OS API portable; their contracts must be implemented 
 ```c
 #include "sink.h"
 #include <stdio.h>
+#include <string.h>
+
+typedef struct { unsigned char bytes[4]; size_t written; size_t capacity; } TestSink;
+static bool limited_write(void *context, const unsigned char *bytes, size_t size) {
+    TestSink *target = context;
+    size_t take = size < target->capacity ? size : target->capacity;
+    memcpy(target->bytes, bytes, take);
+    target->written = take;
+    return take == size;
+}
 
 int main(void) {
     FILE *file = tmpfile();
@@ -30,8 +40,15 @@ int main(void) {
     unsigned char bytes[4];
     size_t n = ok ? fread(bytes, 1, sizeof bytes, file) : 0;
     if (fclose(file) != 0) ok = 0;
-    if (!ok || n != sizeof bytes || bytes[0] != 0x54 || bytes[3] != 0x31) return 1;
+    const unsigned char expected[] = {0x54, 0x44, 0x42, 0x31};
+    if (!ok || n != sizeof bytes || memcmp(bytes, expected, sizeof expected) != 0) return 1;
     printf("portable_bytes=%zu\n", n);
+    TestSink none = {{0}, 0, 0}, partial = {{0}, 0, 2};
+    ByteSink denied = {limited_write, &none}, short_sink = {limited_write, &partial};
+    bool denied_ok = emit_header(&denied), short_ok = emit_header(&short_sink);
+    printf("denied=%d denied_bytes=%zu short_rejected=%d short_bytes=%zu prefix_ok=%d\n",
+           !denied_ok, none.written, !short_ok, partial.written,
+           memcmp(partial.bytes, expected, partial.written) == 0);
     return 0;
 }
 ```
@@ -74,11 +91,12 @@ Output:
 
 ```text
 portable_bytes=4
+denied=1 denied_bytes=0 short_rejected=1 short_bytes=2 prefix_ok=1
 ```
 
-The same core can send bytes to another implementation of the callback. This fixture exercises a real temporary binary stream and confirms its contents without putting stdio in the core module.
+The core invokes the chosen callback exactly once, passing the same four bytes. file_write compares fwrite's count with the requested size; limited_write copies at most its stated capacity and returns true only for a complete write. Both test adapters demonstrate how a failure propagates without changing the codec.
 
-**Watch for:** An adapter should report its actual capabilities. A function named durable_save implemented only with fflush would hide a portability and correctness defect.
+**Watch for:** Neither false nor fflush proves atomic publication or durable storage. A short write can leave a prefix. A production adapter must document cleanup, failure and publication semantics separately.
 
 **Check:** Which component should decide how a file is replaced on a particular OS?
 
@@ -91,7 +109,7 @@ The platform adapter with a documented replacement contract. Replacement semanti
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/portable-c-4/main.c, insert a sink callback that ignores its arguments with (void) casts and returns false, matching the existing file_write signature. For the test, replace file_write with the rejecting callback in a second sink and print !emit_header(&rejected) as sink_rejected=. Repeat the terminal run before the successful fixture. Which part of the portable core propagates the host failure?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/portable-c-4/main.c. Change partial capacity from 2 to 4 in its initializer. Run edited source in Linux. Expect short_rejected=0 short_bytes=4 prefix_ok=1; the zero-capacity case still rejects. Find the single callback invocation in core.c.
 
 **Extend the example:** Sketch separate POSIX and Win32 file-publication adapters. Document what each platform can establish about file contents and directory entries after successful synchronization.
 
