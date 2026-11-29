@@ -8,7 +8,7 @@ An isolation contract states which anomalies are allowed across a transaction’
 
 Also editable and runnable inline in the browser course.
 
-This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance.
+This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance. The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit. A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it. The following fixed histories are reasoning models, not an implementation of SQL isolation levels. Revisit the [Chapter 22 table API workshop](https://snowch.github.io/c-foundry/#/chapter/tables/practice) for the independent full-row oracle.
 
 ### main.c
 
@@ -48,6 +48,15 @@ snapshot_reads=10@1,10@1
 ```
 
 The actual statement version changes from 1 to 2, while the saved value and version remain unchanged. In the edited same-value case, equal values do not prove a repeated snapshot because the versions still differ.
+
+**Separate deterministic anomaly histories to reason about (not executed by the one-key starter)**
+
+| Anomaly / initial state | Exact history | Observed and final state / forbidden by |
+| --- | --- | --- |
+| Dirty read; committed X=10 | Writer sets uncommitted working20; reader observes20; writer rolls back | Observed20, final10. Committed-read policy forbids20 before commit. |
+| Nonrepeatable read; X=10@1 | A reads10@1; B commits20@2; A rereads | Observed10,20; final20. Per-statement committed reads allow; stable saved copy would return10,10. |
+| Phantom; only ID1 Ada90 matches score>=80 | A reads IDs{1}; B inserts ID2 Grace85 and commits; A repeats predicate | Observed{1} then{1,2}; final both rows. A stable snapshot of that predicate must exclude the later row. |
+| Write skew; (a,b)=(1,1), at least one must be1 | A and B each read both1; A writes a=0; B writes b=0; both commit without cross-check | Final(0,0) violates invariant. A serializing check must reject or recompute at least one write. |
 
 ### A copied snapshot differs from a new statement read
 

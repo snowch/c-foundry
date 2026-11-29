@@ -50,6 +50,21 @@ int main(void) {
     printf("observations=%zu consistent=%d final_a=%d final_b=%d final_total=%d\n",
         result[0].reads+result[1].reads,result[0].consistent&&result[1].consistent,
         account.a,account.b,account.a+account.b);
+    /* Deterministic separate lock intervals; no concurrent unlocked accesses. */
+    CHECK(pthread_rwlock_rdlock(&account.lock));
+    int earlier_a=account.a;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    CHECK(pthread_rwlock_wrlock(&account.lock));
+    --account.a; ++account.b;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    CHECK(pthread_rwlock_rdlock(&account.lock));
+    int later_b=account.b;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    CHECK(pthread_rwlock_rdlock(&account.lock));
+    int paired_a=account.a,paired_b=account.b;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    printf("separate_reads=%d,%d mixed_total=%d paired_after=%d,%d paired_total=%d\n",
+           earlier_a,later_b,earlier_a+later_b,paired_a,paired_b,paired_a+paired_b);
     CHECK(pthread_rwlock_destroy(&account.lock));
     return 0;
 }

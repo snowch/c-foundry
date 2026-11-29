@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Reader/writer locking permits simultaneous readers while excluding a writer from protected state. Every access must follow the same protocol.
 
-A writer obtains an exclusive lock covering both field updates; two readers obtain shared locks and copy both balances within one acquisition. A shared lock excludes an exclusive holder but can coexist with other shared holders. Each reader writes only its own result object. Every observed pair must be either the initial balances or the complete one-unit transfer, and the total must stay constant. The writer repeats 1000 alternating bounded transfers so the final pair returns to the start. Main reads both results and final account only after all joins. The stated initial values and prescribed edit keep all arithmetic representable.
+A writer obtains an exclusive lock covering both field updates; two readers obtain shared locks and copy both balances within one acquisition. A shared lock excludes an exclusive holder but can coexist with other shared holders. Each reader writes only its own result object. Every observed pair must be either the initial balances or the complete one-unit transfer, and the total must stay constant. The writer repeats 1000 alternating bounded transfers so the final pair returns to the start. Main reads both results and final account only after all joins. The stated initial values and prescribed edit keep all arithmetic representable. After all joins, a separate actual controlled sequence reads only a=100 under one read acquisition, releases it, performs the complete transfer under the write lock to (99,1), then reads only b=1 under a different read acquisition. Combining those two individually locked values gives101 although no ordinary data race happened. One paired acquisition before or after the transfer observes (100,0) or (99,1), both total100. The controlled sequence is executed by main, not an observed concurrent scheduler trace.
 
 ### main.c
 
@@ -63,6 +63,21 @@ int main(void) {
     printf("observations=%zu consistent=%d final_a=%d final_b=%d final_total=%d\n",
         result[0].reads+result[1].reads,result[0].consistent&&result[1].consistent,
         account.a,account.b,account.a+account.b);
+    /* Deterministic separate lock intervals; no concurrent unlocked accesses. */
+    CHECK(pthread_rwlock_rdlock(&account.lock));
+    int earlier_a=account.a;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    CHECK(pthread_rwlock_wrlock(&account.lock));
+    --account.a; ++account.b;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    CHECK(pthread_rwlock_rdlock(&account.lock));
+    int later_b=account.b;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    CHECK(pthread_rwlock_rdlock(&account.lock));
+    int paired_a=account.a,paired_b=account.b;
+    CHECK(pthread_rwlock_unlock(&account.lock));
+    printf("separate_reads=%d,%d mixed_total=%d paired_after=%d,%d paired_total=%d\n",
+           earlier_a,later_b,earlier_a+later_b,paired_a,paired_b,paired_a+paired_b);
     CHECK(pthread_rwlock_destroy(&account.lock));
     return 0;
 }
@@ -72,9 +87,19 @@ Output:
 
 ```text
 observations=2000 consistent=1 final_a=100 final_b=0 final_total=100
+separate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100
 ```
 
-There are 2000 actual paired observations (1000 per reader). Every pair passes the full allowed-pair and total check. The final values return to 100,0. The model shows a protected critical section, not actual interleaving or measured simultaneous readers.
+There are 2000 actual paired observations (1000 per reader). Every pair passes the full allowed-pair and total check. The final values return to 100,0. The model shows a protected critical section, not actual interleaving or measured simultaneous readers. The last line measures the separate acquisition example: mixed100+1=101, paired99+1=100. It demonstrates why race-free individual accesses do not guarantee a consistent paired observation.
+
+**Controlled sequential lock intervals executed by main, not a concurrent scheduler trace**
+
+| Step | Protected state | Observed value |
+| --- | --- | --- |
+| Read only a; release | 100,0 | a=100 |
+| Complete write-locked transfer | 99,1 | — |
+| Read only b; release | 99,1 | b=1; mixed total101 |
+| Read a and b together | 99,1 | paired total100 |
 
 ### One lock protects the whole transfer
 
@@ -97,7 +122,7 @@ Holding the shared lock across both field reads. The invariant spans both fields
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/isolation-1/main.c. Change .a=100,.b=0 to .a=90,.b=10. Run edited source: observations=2000 consistent=1 final_a=90 final_b=10 final_total=100. Explain why only the two complete bounded pairs are allowed during the run.
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/isolation-1/main.c. Change .a=100,.b=0 to .a=90,.b=10. Run edited source: observations=2000 consistent=1 final_a=90 final_b=10 final_total=100; separate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100. Compare the two independent read acquisitions with one paired acquisition.
 
 ### References and help
 

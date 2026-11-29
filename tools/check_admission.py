@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify actual blocked future-deadline admission closes or acquires space."""
 import argparse
+import errno
 from pathlib import Path
 import shlex
 import subprocess
@@ -33,3 +34,6 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-admission-') as work:
         expected=f'PASS capacity {capacity}: 50 close and 50 available-space timed waits\n'
         assert result.stdout==expected,result.stdout
         print(result.stdout,end='')
+        injected=subprocess.run([str(binary),'--injected-error'],capture_output=True,text=True,timeout=10)
+        assert injected.returncode==1 and injected.stdout=='' and injected.stderr==f'thread error {errno.EINVAL}\n',injected
+        print(f'PASS injected non-timeout error: capacity {capacity}')
