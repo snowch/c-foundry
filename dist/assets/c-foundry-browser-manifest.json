@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1286593,
-  "sha256": "e138726bb6ee2b37487b0256ecb9f16d7f129f45a15945a2430a678200c518b1",
+  "bytes": 1286808,
+  "sha256": "2f6ab3b8b552932e4485ff911e43e83146fa007c6f08be9f061e380f851fae78",
   "files": [
     {
       "path": "LICENSE",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 8201,
-      "sha256": "da485afe730b849bd3ccb79b8ec9204b3f33c463f0baa9fb728758cb77ee0811"
+      "bytes": 8743,
+      "sha256": "4e76a81f0909c9e27b23e59c3cc5a077a6f441502af97f82c93c416287da5beb"
     },
     {
       "path": "native/architecture/branch.c",

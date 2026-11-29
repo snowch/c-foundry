@@ -15,4 +15,6 @@ function oracle(input){
  });
  return {rows,states};
 }
-module.exports={inputs,oracle};
+// Expected visible table is independent of the renderer. Both future times are hidden.
+const visibleRows=(rows,cycle)=>rows.map(([label,issue,ready])=>[label,cycle>=Number(issue)?issue:'—',cycle>=Number(ready)?ready:'—']);
+module.exports={inputs,oracle,visibleRows};
