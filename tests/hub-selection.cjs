@@ -1,1 +1,9 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const context={};vm.runInNewContext(fs.readFileSync('dist/lab-hub.js','utf8').replace(/export \{\};?/,''),context);const pick=context.foundryHub.destination;const items=['a','b','c'].map(id=>({id}));const choose=(marks,last)=>pick(items,id=>marks.includes(id),last);assert.equal(choose([],null).lesson.id,'a');assert.equal(choose([],'b').lesson.id,'b');assert.equal(choose(['b'],'b').lesson.id,'c');assert.equal(choose(['b','c'],'c').lesson.id,'a');assert.equal(choose(['a','b','c'],'c').label,'Review');assert.equal(choose([],null).label,'Start');assert.equal(choose(['a'],null).label,'Continue');console.log('PASS hub fresh, unfinished resume, completed advance, earlier gaps and review');
+
+// Compact rendering is opt-in and follows the supplied group data, including
+// future curriculum entries rather than baking in the current nine routes.
+const group={number:12,title:'A future & new part',href:'#/part/12',summary:'Full summary',compactSummary:'Short summary',requirement:'Prerequisite detail',chapters:[{number:45},{number:46}],lessons:[{id:'x'},{id:'y'}]};
+const compact=context.foundryHub.cards([group],id=>id==='x',{compact:true});
+assert.match(compact,/href="#\/part\/12"/);assert.match(compact,/Part 12/);assert.match(compact,/A future &amp; new part/);assert.match(compact,/Short summary/);assert.match(compact,/Chapters 45–46 · 2 lessons/);assert.match(compact,/1 \/ 2 complete/);assert.equal((compact.match(/<a /g)||[]).length,1);assert.doesNotMatch(compact,/Prerequisite detail|lab-open/);
+const standard=context.foundryHub.cards([group],()=>false);assert.match(standard,/Prerequisite detail/);assert.match(standard,/Open Part 12/);assert.match(standard,/Full summary/);assert.doesNotMatch(standard,/compact-part-link/);
+console.log('PASS compact cards opt in, use supplied future part data, escape title and retain default shared renderer');

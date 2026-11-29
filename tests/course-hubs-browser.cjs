@@ -1,4 +1,14 @@
 const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs');
+async function layout(page){
+ await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(()=>{const grid=document.querySelector('#course-cards');window.scrollTo(0,scrollY+grid.getBoundingClientRect().top-12)});
+ return page.locator('#course-cards').evaluate(grid=>{
+  const boxes=[...grid.children].map(c=>c.getBoundingClientRect());
+  const links=[...grid.querySelectorAll('.compact-part-link')];
+  return {width:innerWidth,height:innerHeight,gridTop:grid.getBoundingClientRect().top,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,cardWidth:boxes[0].width,heights:boxes.map(b=>b.height),visible:boxes.filter(b=>b.top>=0&&b.bottom<=innerHeight).length,
+   overflow:links.some(link=>link.scrollWidth>link.clientWidth+1||link.scrollHeight>link.clientHeight+1),touch:links.every(link=>link.getBoundingClientRect().height>=44)};
+ });
+}
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
  try{
@@ -8,26 +18,53 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goto(url+'#/course');
   await expect(page.locator('.course-offline-note')).toContainText('Downloaded and ready to use offline');
   await expect(page.locator('.course-offline-note')).toContainText('Browser Linux');
-  await expect(page.locator('#hub-count')).toHaveText('0 / 9 parts with all lessons marked complete');
+  await expect(page.locator('#hub-count')).toHaveText('0 / 9 parts complete (all readings marked, not mastery)');
   await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-outline-title')).toBeFocused();
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
-  for(const theme of ['light','dark'])for(const width of [320,390,768,1280]){
-   await page.setViewportSize({width,height:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
-   await page.goto(url+'#/course');await expect(page.locator('.lab-open')).toHaveCount(9);
+  const metrics=[];fs.mkdirSync('test-results',{recursive:true});
+  for(const theme of ['light','dark'])for(const width of [320,390,768,820,1280,1440]){
+   await page.setViewportSize({width,height:width>=820?1000:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+   await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(9);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'landing '+width+' '+theme);
+   const measured=await layout(page);metrics.push({theme,...measured});
+   assert.equal(measured.overflow,false,JSON.stringify(measured));assert.equal(measured.touch,true);
+   assert.equal(measured.columns,width<600?1:width<1000?2:3,JSON.stringify(measured));
+   if(width===820)assert.ok(measured.visible>=6,JSON.stringify(measured));
+   if([390,820,1440].includes(width))await page.screenshot({path:`test-results/compact-tiles-${theme}-${width}.png`});
+   for(let i=0;i<parts.length;i++){
+    const card=page.locator('.compact-part-card').nth(i),link=card.locator('a');await expect(card.locator('a,button,input,select,textarea,[tabindex]')).toHaveCount(1);
+    await expect(link).toHaveAccessibleName(`Part ${i+1} ${parts[i].title}`);
+    await expect(link).toHaveAccessibleDescription(/lessons.*complete.*reading marks, not mastery/);
+    await expect(link).toHaveAttribute('href',`#/part/${i+1}`);
+   }
    for(let i=0;i<9;i++){
-    await page.locator('.lab-open').nth(i).tap();
+    const link=page.locator('.compact-part-link').nth(i);
+    if(i===0){await link.focus();await expect(link).toBeFocused();await page.keyboard.press('Enter');}
+    else await link.locator(i%2?'h3':'.part-scope').tap();
     await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[i].title);
     await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
+    await expect(page.locator('.foundry-lab-intro')).toContainText(i?'Assumes the material in Part '+i:'No previous programming experience required.');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'part '+(i+1)+' '+width+' '+theme);
     assert.deepEqual(await page.locator('.foundry-lab-outline li a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),parts[i].ids.map(id=>'#/chapter/'+id));
     const sequence=page.locator('.part-sequence a');await expect(sequence).toHaveCount(2);
     await expect(sequence.first()).toHaveAttribute('href',i?'#/part/'+i:'#/course');
     await expect(sequence.last()).toHaveAttribute('href',i<8?'#/part/'+(i+2):'#/course');
     await page.goto(url+'#/lab/'+(i+1));await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[i].title);
-    await page.goto(url+'#/course');await expect(page.locator('.lab-open')).toHaveCount(9);
+    await page.goto(url+'#/course');await expect(page.locator('.compact-part-link')).toHaveCount(9);
    }
   }
+  fs.writeFileSync('test-results/compact-tiles-layout.json',JSON.stringify(metrics,null,2)+'\n');
+  // Reflow at 200% CSS zoom (not a physical device/browser setting).
+  await page.setViewportSize({width:1440,height:1000});await page.goto(url+'#/course');
+  await page.evaluate(()=>document.documentElement.style.zoom='2');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,'200% CSS zoom page overflow');
+  const zoomed=await layout(page);assert.equal(zoomed.overflow,false);assert.ok(zoomed.touch);
+  await page.locator('.compact-part-link').first().focus();await expect(page.locator('.compact-part-link').first()).toBeFocused();
+  await page.screenshot({path:'test-results/compact-tiles-zoom-200.png'});await page.evaluate(()=>document.documentElement.style.zoom='');
+  // Native body click, Back and Forward retain route and heading focus.
+  await page.locator('.compact-part-link').first().locator('.part-scope').click();await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
+  await page.goBack();await expect(page.locator('.compact-part-link')).toHaveCount(parts.length);
+  await page.goForward();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[0].title);
   assert.equal(workers,0,'hub navigation starts no compiler or guest');
   const reading=await context.newPage();
   await page.goto(url+'#/part/1');await reading.goto(url+'#/chapter/first-program/1');
@@ -35,16 +72,31 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await reading.locator('#editor').fill(draft);await reading.locator('[data-lesson-complete]').check();
   await expect(page.locator('.foundry-lab-intro p').last()).toHaveText('1 / 26 lessons marked complete in this part');
   await expect(page.locator('.lab-primary')).toHaveAttribute('href','#/chapter/first-program/2');
-  await page.goto(url+'#/course');await expect(page.locator('.lab-progress').first()).toHaveText('1 / 26 lessons marked complete');
-  await reading.locator('[data-lesson-complete]').uncheck();await expect(page.locator('.lab-progress').first()).toHaveText('0 / 26 lessons marked complete');
+  await page.goto(url+'#/course');await expect(page.locator('.lab-progress').first()).toHaveText('1 / 26 complete (reading marks, not mastery)');
+  await page.locator('.compact-part-link').first().focus();
+  await reading.locator('[data-lesson-complete]').uncheck();await expect(page.locator('.lab-progress').first()).toHaveText('0 / 26 complete (reading marks, not mastery)');
+  await expect(page.locator('.compact-part-link').first()).toBeFocused();
+  // Every mark is written using the actual completion API in this isolated
+  // browser context. Practice completion does not increment reading counts.
+  await reading.evaluate(ids=>ids.forEach(id=>lessonCompletion.mark(id,true)),parts[0].ids);
+  await expect(page.locator('#hub-count')).toHaveText(`1 / ${parts.length} parts complete (all readings marked, not mastery)`);
+  await expect(page.locator('.lab-progress').first()).toHaveText(`${parts[0].ids.length} / ${parts[0].ids.length} complete (reading marks, not mastery)`);
+  await page.reload();await expect(page.locator('#hub-count')).toHaveText(`1 / ${parts.length} parts complete (all readings marked, not mastery)`);
+  await reading.evaluate(ids=>ids.forEach(id=>lessonCompletion.mark(id,true)),parts.flatMap(p=>p.ids));
+  await expect(page.locator('#hub-count')).toHaveText(`${parts.length} / ${parts.length} parts complete (all readings marked, not mastery)`);
+  for(let i=0;i<parts.length;i++)await expect(page.locator('.lab-progress').nth(i)).toHaveText(`${parts[i].ids.length} / ${parts[i].ids.length} complete (reading marks, not mastery)`);
+  await reading.evaluate(ids=>ids.forEach(id=>lessonCompletion.mark(id,false)),parts.flatMap(p=>p.ids));
+  await expect(page.locator('#hub-count')).toHaveText(`0 / ${parts.length} parts complete (all readings marked, not mastery)`);
+  await reading.evaluate(()=>{const p=authoredLessons.practices(COURSE.chapters[0])[0];practiceCompletion.mark(p.id,true)});
+  await expect(page.locator('.lab-progress').first()).toHaveText('0 / 26 complete (reading marks, not mastery)');
   await reading.reload();await expect(reading.locator('#editor')).toHaveValue(draft);
   // Offline reloading the cached reading shell, not a claim that the complete
   // compiler/guest download was tested by this specific test.
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
-  await context.setOffline(true);await page.reload();await expect(page.locator('.lab-open')).toHaveCount(9);
-  await page.locator('.lab-open').last().tap();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[8].title);
+  await context.setOffline(true);await page.reload();await expect(page.locator('.compact-part-link')).toHaveCount(9);
+  await page.locator('.compact-part-link').last().tap();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[8].title);
   await page.reload();await expect(page.locator('.foundry-lab-outline li a')).toHaveCount(parts[8].ids.length);
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS actual landing and all nine parts/aliases at four widths and both themes, touch/focus, links, cross-tab marks, draft preservation and offline shell reload');
+  console.log('PASS actual landing and all nine parts/aliases at six widths and both themes, compact geometry and accessible names, touch/focus, links, cross-tab marks, draft preservation and offline shell reload');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1});

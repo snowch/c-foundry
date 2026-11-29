@@ -44,6 +44,17 @@
     "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
     "Extend bounded database models for multiple clients, isolation, snapshots, queries and storage maintenance.",
   ];
+  const compactSummaries = [
+    "Programs, documentation, values, loops, functions, arrays and strings.",
+    "Pointers, allocation, structs and files.",
+    "Complexity, searching, sorting and recursion.",
+    "Lists, queues, hash tables, trees, heaps and graphs.",
+    "Rows, parsing, queries and persistence.",
+    "Pages, indexes, query planning and recovery.",
+    "C standards, numeric limits and portability.",
+    "Threads, locks, condition variables and atomics.",
+    "Isolation, snapshots and advanced TinyDB models.",
+  ];
   const courseParts = COURSE.parts.map((title, index) => {
     const chapters = COURSE.chapters
       .filter((c) => c.part === index && c.status === "ready")
@@ -66,7 +77,8 @@
       total: COURSE.parts.length,
       title,
       href: "#/part/" + (index + 1),
-      summary: summaries[index],
+      summary: summaries[index] || title,
+      compactSummary: compactSummaries[index],
       requirement: index
         ? "Assumes the material in Part " + index + ": " + COURSE.parts[index - 1] + "."
         : "No previous programming experience required.",
@@ -95,7 +107,7 @@
     choices = $("curriculum-view").querySelector(".course-outline"),
     art = cover.querySelector("figure");
   choices.innerHTML =
-    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">If you are new to C, start with Part 1 and work through the parts in order. Open a part to see its chapters, readings and practice links.</p><div class="foundry-lab-grid" id="course-cards"></div>';
+    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">New to C? Start with Part 1 and work through the parts in order.</p><div class="foundry-lab-grid" id="course-cards"></div>';
   const partPage = document.createElement("section");
   partPage.id = "foundry-lab-page";
   $("curriculum-view").append(partPage);
@@ -186,13 +198,21 @@
       document.title = partLabel(part) + " · C Foundry";
     }
     if (isHub) {
-      $("course-cards").className = "foundry-lab-grid";
-      $("course-cards").innerHTML = foundryHub.cards(courseParts, done);
-      $("hub-count").textContent =
-        courseParts.filter((p) => p.lessons.every((l) => done(l.id))).length +
+      const grid = $("course-cards");
+      // Progress may update from another tab while a learner is on the grid.
+      // Restore the same native link without shifting the viewport.
+      const focusedHref = grid.contains(document.activeElement)
+        ? document.activeElement.closest(".compact-part-link")?.getAttribute("href")
+        : null;
+      grid.className = "foundry-lab-grid compact-part-grid";
+      grid.innerHTML = foundryHub.cards(courseParts, done, {compact: true});
+      if (focusedHref) [...grid.querySelectorAll(".compact-part-link")]
+        .find(link => link.getAttribute("href") === focusedHref)?.focus({preventScroll:true});
+      $("hub-count").innerHTML =
+        courseParts.filter((p) => p.lessons.length && p.lessons.every((l) => done(l.id))).length +
         " / " +
         courseParts.length +
-        " parts with all lessons marked complete";
+        " parts complete<span class=\"sr-only\"> (all readings marked, not mastery)</span>";
       const target = foundryHub.destination(
           courseParts.flatMap((p) => p.lessons),
           done,
