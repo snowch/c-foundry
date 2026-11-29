@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   await page.goto(url+'#/course');await page.getByRole('link',{name:'Explore the machine execution path'}).click();
   await page.getByRole('heading',{name:'C and the machine that executes it'}).waitFor();
-  for(const [id,anchor,inputs] of [['pointer','pointers/1',['10','-2']],['branch','control-flow/1',['3','4','0']]]){
+  for(const [id,anchor,inputs] of [['pointer','pointers/1',['10','-2']],['branch','control-flow/1',['3','4','0']],['stride','pointers/3',['0','2','3']]]){
    await page.goto(url+'#/architecture/'+id);const host=page.locator('[data-machine-model]');
    await host.waitFor();
    for(const width of [320,390,768,1280])for(const theme of ['light','dark']){
@@ -22,18 +22,24 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    for(const input of inputs){
     await host.locator('[data-machine-input]').selectOption(input);
     const want=await page.evaluate(({id,input})=>cMachine.steps(id,input),{id,input});
-    for(let i=0;i<5;i++){
+    for(let i=0;i<want.length;i++){
      assert.deepEqual(await host.locator('[data-machine-value]').allTextContents(),want[i].state.map(String));
      assert.equal(await host.locator('[aria-current=step]').count(),i===0?0:1);
      if(i!==0)assert.equal(await host.locator('[aria-current=step]').textContent(),await page.evaluate(({id,i})=>MACHINE_EVIDENCE.listings[id].instructions[i],{id,i:want[i].active}));
      assert.equal(await host.locator('[data-machine-what]').textContent(),want[i].what);
-     if(i<4)await host.locator('[data-machine-move="1"]').click();
+     if(id==='stride'){
+      assert.equal(await host.locator('[data-machine-array-cell][data-target=true]').getAttribute('data-machine-array-cell'),input);
+      assert.equal(await host.locator('[data-machine-array-cell][data-target=true]').getAttribute('data-phase'),i===0?'prediction':'read');
+      assert.deepEqual(await host.locator('[data-machine-array-cell] strong').allTextContents(),['11','22','33','44']);
+     }
+     if(i<want.length-1)await host.locator('[data-machine-move="1"]').click();
     }
     assert.equal(await host.locator('[data-machine-move="1"]').getAttribute('aria-disabled'),'true');
    }
    const form=host.locator('form');await form.getByRole('button',{name:'Check transfer'}).click();assert.match(await host.locator('.machine-feedback').textContent(),/Not yet/);
    if(id==='pointer'){await form.locator('[name=cell]').fill('-1');await form.locator('[name=result]').fill('-1');}
-   else{await form.locator('[name=branch]').selectOption('no');await form.locator('[name=result]').fill('11');}
+   else if(id==='branch'){await form.locator('[name=branch]').selectOption('no');await form.locator('[name=result]').fill('11');}
+   else{await form.locator('[name=offset]').fill('12');await form.locator('[name=result]').fill('44');}
    await form.getByRole('button',{name:'Check transfer'}).click();assert.match(await host.locator('.machine-feedback').textContent(),/Correct/);
    await page.goto(url+'#/chapter/'+anchor);
    const editor=page.locator('#editor'),starter=await editor.inputValue(),draft=starter+'\n// retained machine path draft';
@@ -43,30 +49,37 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    assert.equal(await editor.inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
    await editor.fill(starter);
   }
-  await page.goto(url+'#/architecture');assert.match(await page.locator('[data-machine-progress]').textContent(),/2 \/ 2/);
+  await page.goto(url+'#/architecture');assert.match(await page.locator('[data-machine-progress]').textContent(),/3 \/ 3/);
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'C and the machine that executes it'}).waitFor();
   await page.getByRole('link',{name:'Pointer: address, load, add, store'}).click();await page.locator('[data-machine-move="1"]').click();assert.match(await page.locator('[data-machine-what]').textContent(),/Load four bytes/);
-  assert.match(await page.locator('[data-machine-progress]').textContent(),/2 \/ 2/);assert.deepEqual(errors,[]);
-  console.log('PASS actual machine path, embedded anchors, five states per input, touch/keyboard, opposite edges, four widths/two themes, separate progress, drafts and offline reload');
+  assert.match(await page.locator('[data-machine-progress]').textContent(),/3 \/ 3/);assert.deepEqual(errors,[]);
+  console.log('PASS actual machine path, embedded anchors, complete states per input, touch/keyboard, opposite edges, four widths/two themes, separate progress, drafts and offline reload');
   await context.close();
   // Two already-open tabs must not overwrite the independent learner checks.
   for(const order of [['pointer','branch'],['branch','pointer']]){
    const shared=await browser.newContext({serviceWorkers:'block'}),tabs={};
-   for(const id of order){tabs[id]=await shared.newPage();const route=id===order[0]?'#/architecture/'+id:'#/chapter/'+(id==='pointer'?'pointers/1':'control-flow/1');await tabs[id].goto(url+route);assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/0 \/ 2/);}
+   for(const id of order){tabs[id]=await shared.newPage();const route=id===order[0]?'#/architecture/'+id:'#/chapter/'+(id==='pointer'?'pointers/1':'control-flow/1');await tabs[id].goto(url+route);assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/0 \/ 3/);}
    async function correct(id){
     const form=tabs[id].locator('[data-machine-transfer]');
     if(id==='pointer'){await form.locator('[name=cell]').fill('-1');await form.locator('[name=result]').fill('-1');}
     else{await form.locator('[name=branch]').selectOption('no');await form.locator('[name=result]').fill('11');}
     await form.getByRole('button',{name:'Check transfer'}).click();
    }
-   await correct(order[0]);await tabs[order[1]].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('1 / 2'));
+   await correct(order[0]);await tabs[order[1]].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('1 / 3'));
    await correct(order[1]);for(const id of order){
-    await tabs[id].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('2 / 2'));
-    await tabs[id].reload();assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/2 \/ 2/);assert.match(await tabs[id].locator('.machine-feedback').textContent(),/previously checked/);
+    await tabs[id].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('2 / 3'));
+    await tabs[id].reload();assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/2 \/ 3/);assert.match(await tabs[id].locator('.machine-feedback').textContent(),/previously checked/);
    }
    await shared.close();
   }
   console.log('PASS cross-tab machine progress preserved and updated in both completion orders');
+  const prior=await browser.newContext({serviceWorkers:'block'}),stride=await prior.newPage();
+  await prior.addInitScript(()=>{localStorage.setItem('c-foundry:machine-transfers:v1:pointer','true');localStorage.setItem('c-foundry:machine-transfers:v1:branch','true');});
+  await stride.goto(url+'#/architecture/stride');assert.match(await stride.locator('[data-machine-progress]').textContent(),/2 \/ 3/);
+  await stride.locator('[name=offset]').fill('12');await stride.locator('[name=result]').fill('44');await stride.getByRole('button',{name:'Check transfer'}).click();
+  await stride.reload();assert.match(await stride.locator('[data-machine-progress]').textContent(),/3 \/ 3/);assert.match(await stride.locator('.machine-feedback').textContent(),/previously checked/);
+  await prior.close();console.log('PASS prior two machine flags preserved and third transfer persists');
+
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

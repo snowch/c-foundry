@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1263158,
-  "sha256": "54418a6477fe4e02e7f90d5ca8a0b26c6a27ece4ef90b094c47b53486e1ddf65",
+  "bytes": 1263793,
+  "sha256": "af5bf49803293c5d04f2658aac94924d8172a183a7f7bad0701d4c5a25d5a156",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 3306,
-      "sha256": "c5cdebe603a5d00bd3c02145c009fb13c16a319d048dfd4fe15919d828ed48fd"
+      "bytes": 3698,
+      "sha256": "e3f470a8e1fb0f0ce81d29fae0a19fec7c565b786d4f5f8c3cbfe24c9e284bbf"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 1758,
-      "sha256": "29ace81be1cc305427c7699b510017638a9415556e7714466c09eae57dcb3217"
+      "bytes": 2164,
+      "sha256": "45d1b0eeea07a5668b0cf18011954d489341f90d165bb5f57a3094d58ffff357"
     },
     {
       "path": "native/architecture/branch.c",
@@ -731,13 +731,18 @@
     },
     {
       "path": "native/architecture/driver.c",
-      "bytes": 541,
-      "sha256": "3b42aa2fcb93929cda5a1c843dd5023e87c6d83c83b2476987683fb0caae05d8"
+      "bytes": 953,
+      "sha256": "f2f7e96c8d9a8addc995613d14e9fac4a958354c41ab684c1223560267e0c346"
     },
     {
       "path": "native/architecture/pointer.c",
       "bytes": 170,
       "sha256": "a081e9f7aa4f73b6fb153c4f4afc1b5830eadec1a362fed13533fe1920ef850b"
+    },
+    {
+      "path": "native/architecture/stride.c",
+      "bytes": 183,
+      "sha256": "8bda3e1c79c03def89fd10757405ce03c804859c194418a0da80ead12abf7e01"
     },
     {
       "path": "native/chapters/allocation/README.md",
@@ -4496,8 +4501,8 @@
     },
     {
       "path": "tools/check_machine_pilot.py",
-      "bytes": 3809,
-      "sha256": "cb116c9f386454f0242511d38c140bfcabb954618d7a1acd43e36f7d8b11638a"
+      "bytes": 4298,
+      "sha256": "477aff4dd08a06607c40193ad374dcfe24b43ca27fe351a95ba327de873bb9a0"
     },
     {
       "path": "tools/check_native.py",
@@ -4601,8 +4606,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 5399,
-      "sha256": "0c5055dd65010839f712f2f1933302e520a9954114d47e263478f32aa86f0d2f"
+      "bytes": 5403,
+      "sha256": "d73eb3623a4714ad831e71140517ae449ebbba1ac0a7b1386217a8ed8359f2c9"
     },
     {
       "path": "tools/standards.py",
