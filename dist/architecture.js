@@ -1,11 +1,12 @@
 /* The models describe the recorded compiler listing, not a runtime trace. */
 (() => {
-  const evidence = window.MACHINE_EVIDENCE;
+  const evidence = window.MACHINE_EVIDENCE, buildEvidence=window.BUILD_EVIDENCE;
+  const buildStages=["Preprocess both C files","Compile to assembly","Assemble relocatable objects","Link the objects","Load and run"];
   const esc = value => String(value).replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false,width:false};
+  const checked={pointer:false,branch:false,stride:false,width:false,build:false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -70,6 +71,16 @@
       related:[['values/4','Review conversions and casts'],['files-bytes/2','Read bytes and file encodings']],
       transfer:{question:'Independent transfer: the two valid byte objects have the same bits 11111111. What int does each function return?',snippet:'int8_t s = -1;\nuint8_t u = 255;\nint a = widen_signed(s);\nint b = widen_unsigned(u);',fields:[['signed','Signed return'],['unsigned','Unsigned return']],expected:['-1','255'],correct:'Correct. The signed value is −1 and its sign extension is 0xffffffff; the unsigned value is 255 and zero extension is 0x000000ff. The native driver checks these valid values.',incorrect:'Not yet. The eight bits are identical but the argument types interpret them differently. Sign extension copies the high bit; zero extension fills with zeros.'},
       application:'A database file byte or encoded field has a specified signedness and width. Decode that representation according to its format; a raw byte alone does not tell you its intended numeric meaning.'
+    },
+    build:{
+      title:'Separate compilation: from C files to a running program',anchor:'larger-programs/1',
+      prereq:'Know printf, a function declaration and a definition in separate C files. Start with Chapter 1, lesson 1, then review Chapter 10, lesson 1.',
+      sourceIntro:'The header declares row_count. The separate build-rows.c defines it. The complete main calls it and prints BASE plus 3. The default BASE is 4; the edited scenario compiles main with -DBASE=9. These are bounded, valid int additions.',
+      inputs:[['starter','Default BASE = 4'],['edited','Edited BASE = 9'],['missing','Omit the provider object at link']],
+      sourceFacts:'The actual recorded Linux GCC x86-64 build uses C17 and -O0. The chosen -E, -S and -c commands expose individual stages; a normal compiler driver may not save those intermediate files. An object is encoded data and instructions plus symbols and relocations, not a runnable program. U means undefined in this object; T identifies a defined code symbol. The relocation tells the linker where a reference needs resolving; exact type and addresses depend on the target.',
+      related:[['first-program/1','Review your first complete C program'],['larger-programs/1','Review separate compilation']],
+      transfer:{question:'Before checking the edited build, which object provides row_count and what does the linked program print when BASE is 9?',snippet:'gcc -DBASE=9 -c build-main.c -o main.o\ngcc -c build-rows.c -o rows.o\ngcc main.o rows.o -o program\n./program',fields:[['provider','Object defining row_count',['main.o','rows.o']],['result','Printed integer']],expected:['rows.o','12'],correct:'Correct. rows.o defines the function, main.o references it, and the linker combines both. With BASE=9 the actual program prints 12. Omitting rows.o fails at link time.',incorrect:'Not yet. A declaration tells the compiler the function type but does not supply its body. The definition is in rows.o; add its return value 3 to 9.'},
+      application:'TinyDB can compile query, row and storage components separately. A header connects their C contracts; the linker connects object references. This model describes the native ELF path, not the browser’s WebAssembly loader or a physical CPU trace.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -115,14 +126,29 @@
       {active:first+1,what:'Return to the caller.',why:'The returned C int preserves the input value. The two routines are separate calls; the other listing is not executed in this model.',state:[...base,v.extended,'caller',v.value]}
     ];
   }
-  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
-  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps};
+  function buildSteps(input){
+    const prefix=input==='edited'?'edited':'starter',c=buildEvidence.cases[prefix],missing=input==='missing',base=c.base;
+    const artifact=(file,ext)=>prefix+'-'+file+'.'+ext;
+    const src=['build-main.c','build-rows.c'];
+    const rows=[
+      {active:-1,what:'Start with two C source files and a shared header.',why:'The declaration allows the compiler to check the call; it is not the implementation.',state:[base,...src,'not inspected','not inspected','not built','not run']},
+      {active:0,what:'Preprocess both translation units: the header declaration appears and BASE expands.',why:'The preprocessor handles includes and macros before C compilation. The actual preprocessed call is shown in the evidence.',state:[base,artifact('main','i'),artifact('rows','i'),'declaration visible','definition visible','not built','not run']},
+      {active:1,what:'Compile each translation unit to target assembly.',why:'The compiler can emit a call to an external function because its declaration specifies the interface. A listing is not executable machine state.',state:[base,artifact('main','s'),artifact('rows','s'),'call reference','function listing','not built','not run']},
+      {active:2,what:'Assemble both listings into relocatable object files.',why:'The actual symbol table has U row_count in main and T row_count in rows. A relocation marks the unresolved call reference.',state:[base,artifact('main','o'),artifact('rows','o'),'U row_count','T row_count','not linked','not run']},
+      {active:3,what:missing?'Link main.o without the provider: the linker reports an undefined reference.':'Link the two objects: row_count is resolved.',why:missing?'The header declaration did not provide a function body. The actual failing command creates no executable; stop here.':'The linker combines the objects, resolves row_count and records executable program metadata; the output is an ELF executable on this target.',state:[base,artifact('main','o'),artifact('rows','o'),missing?'unresolved row_count':'resolved row_count',missing?'not supplied to linker':'included',missing?'link failed; no executable':'ELF executable','not run']}
+    ];
+    if(!missing)rows.push({active:4,what:'Load the linked program and run it; main prints '+c.output.trim()+'.',why:'The Linux loader maps the ELF program and dependencies; runtime startup calls main. The actual executable output was checked. This step does not trace loader mappings or CPU instructions.',state:[base,artifact('main','o'),artifact('rows','o'),'resolved row_count','included','ELF executable',c.output.trim()]});
+    return rows;
+  }
+  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
     branch:['EDI → comparison input','EDI and constant 3 → ZF','ZF → next instruction','Chosen constant → EAX','Return address → caller; EAX → result'],
     stride:['Base + index × element bytes → predicted address','Memory at effective address → EAX','Return address → caller; EAX → result'],
-    width:['Valid C argument → DIL','DIL → extended EAX bits','Return address → caller; EAX → result']
+    width:['Valid C argument → DIL','DIL → extended EAX bits','Return address → caller; EAX → result'],
+    build:['C sources and header → translation units','Includes and macros → preprocessed .i files','C compiler → target .s listings','Assembler → .o code, symbols and relocation','Linker → link result','Loader and runtime startup → main → stdout']
   };
   const disclaimer='Instruction-by-instruction model of the recorded x86-64 listing, not a trace of an edited program, physical memory or measured execution.';
   const learnerCommand='python3 tools/check_machine_pilot.py --compiler gcc';
@@ -138,10 +164,16 @@
       if(checked[id]&&feedback.textContent==='Predict both fields, then check.')feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
+  function buildArtifacts(){
+    return '<details class="machine-evidence"><summary>Actual C compiler, object and link evidence</summary>'+paragraph(buildEvidence.version+' · '+buildEvidence.target+' · '+buildEvidence.flags+'. The extracts are from actual compiler artifacts, not hand-written pseudo-assembly.')+
+      Object.entries(buildEvidence.cases).map(([name,c])=>'<h4>'+esc(name==='starter'?'Default BASE=4':'Edited BASE=9')+'</h4>'+paragraph('Selected preprocessor lines (the full .i file includes standard declarations):')+code(c.preprocessed)+paragraph('Complete provider preprocessed C:')+code(c.rowsPreprocessed)+paragraph('Complete main assembly:')+code(c.mainAssembly)+paragraph('Complete provider assembly:')+code(c.rowsAssembly)+paragraph('Actual nm unbound and defined symbols; readelf relocation:')+code(c.undefined+'\n'+c.defined+'\n'+c.relocation)+paragraph('Linked symbol and ELF metadata:')+code(c.resolved+'\n'+c.elfType+'\n'+c.interpreter)+paragraph('Observed stdout:')+code(c.output)+paragraph('Linking without the provider fails; diagnostic extract:')+code(c.missingDiagnostic)).join('')+
+      paragraph('In Browser Linux or native Linux with GCC/Clang, nm and readelf, run from the course root:')+code('python3 tools/check_machine_build.py --compiler gcc\npython3 tools/check_machine_build.py --compiler clang')+paragraph('Inspect the actual full .i, .s, .o and linked files under .build/machine-build. The guest is 32-bit x86; its relocation and interpreter can differ. The inline runner compiles C to Wasm, not this ELF file.')+'<p><a href="#/linux">Open Browser Linux</a></p></details>';
+  }
   function evidenceMarkup(id){
+    if(id==='build')return buildArtifacts();
     const l=evidence.listings[id];
     return '<details class="machine-evidence"><summary>Full recorded compiler listing and command</summary>'+paragraph(evidence.version+' · '+evidence.target+' · '+evidence.abi+'. Run this recorded command from native/architecture on that toolchain:')+code(l.command)+code(l.assembly)+paragraph('Compiler directives and labels are not extra executed instructions. The full listing is retained for context.')+'</details>'+
       '<details class="machine-evidence"><summary>Complete native C driver and verified output</summary>'+paragraph(evidence.driverPath)+code(evidence.driver)+code(evidence.output)+paragraph('In Browser Linux, from the repository root run:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('Inspect the actual -O0 and -O2 assembly and object files under .build/machine-pilot; the guest target may differ from the recorded listing. Register interpretations are labeled; raw bit patterns are shown separately where relevant. No performance result is implied.')+'</details>';
@@ -177,22 +209,22 @@
     return '<figure class="machine-width-bits" aria-label="Input byte and 32-bit extension"><p>Input DIL, bits 7 to 0</p><div class="machine-width-cells">'+v.bits.split('').map((bit,i)=>'<span data-machine-width-bit="'+(7-i)+'">'+bit+'</span>').join('')+'</div><p>Result EAX, upper 24 bits</p><code data-machine-width-extension>'+widthExtension(input,index)+'</code><p>Result EAX, low 8 bits: <code data-machine-width-low>'+(index===0?'not yet assigned':v.bits)+'</code></p><figcaption data-machine-width-caption>'+widthCaption(input,index)+'</figcaption></figure>';
   }
   function model(id,embedded=false){
-    const slice=slices[id],l=evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
+    const build=id==='build',slice=slices[id],l=build?{source:buildEvidence.sources.map(s=>s.path+'\n'+s.text).join('\n'),instructions:buildStages}:evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
     const optionList=slice.inputs.map(([v,text])=>'<option value="'+esc(v)+'">'+esc(text)+'</option>').join('');
     const instructionList=l.instructions.map(i=>'<li><code>'+esc(i)+'</code></li>').join('');
     const states=labels[id].map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
-    return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How the machine executes this':esc(slice.title))+'</h2>'+
+    return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?(build?'How these C files become a program':'How the machine executes this'):esc(slice.title))+'</h2>'+
       (embedded?'<p><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/'+id+'">Follow this machine lesson</a></p>':'')+
-      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+(slice.related?'<p>'+slice.related.map(([route,label])=>'<a href="#/chapter/'+route+'">'+esc(label)+'</a>').join(' · ')+'</p>':'')+paragraph('Predict the resulting register and memory or branch state before stepping. For the transfer input, make your own prediction before selecting it.')+'<p class="supporting">'+esc(disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
-      '<div class="machine-code-pair"><section><h3>'+(id==='width'?'Complete C functions':'Complete C function')+'</h3>'+code(l.source)+'</section><section><h3>Recorded instructions · '+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="Complete recorded instruction sequence" tabindex="0">'+instructionList+'</ol>'+
-      '<div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous instruction</button><button type="button" data-machine-move="1" aria-disabled="false">Next instruction</button></div></section></div>'+
-      '<p class="machine-step" aria-live="polite">Before first instruction · step 0 of '+(initialSteps.length-1)+'</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
-      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):id==='width'?widthFigure(slice.inputs[0][0],0):'')+'<h3>Architectural state at this step</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+(slice.related?'<p>'+slice.related.map(([route,label])=>'<a href="#/chapter/'+route+'">'+esc(label)+'</a>').join(' · ')+'</p>':'')+paragraph(build?'Predict which object supplies row_count and what is printed. Try the missing-provider case: does it reach execution?':'Predict the resulting register and memory or branch state before stepping. For the transfer input, make your own prediction before selecting it.')+'<p class="supporting">'+esc(build?'Stage model based on actual recorded native C build artifacts, not an instruction trace or a model of arbitrary edited source.':disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
+      '<div class="machine-code-pair"><section><h3>'+(build?'Complete C files and header':id==='width'?'Complete C functions':'Complete C function')+'</h3>'+code(l.source)+'</section><section><h3>'+(build?'Build stages · ':'Recorded instructions · ')+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="'+(build?'Complete native build stages':'Complete recorded instruction sequence')+'" tabindex="0">'+instructionList+'</ol>'+
+      '<div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">'+(build?'Previous stage':'Previous instruction')+'</button><button type="button" data-machine-move="1" aria-disabled="false">'+(build?'Next stage':'Next instruction')+'</button></div></section></div>'+
+      '<p class="machine-step" aria-live="polite">'+(build?'Before build':'Before first instruction')+' · step 0 of '+(initialSteps.length-1)+'</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
+      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):id==='width'?widthFigure(slice.inputs[0][0],0):'')+'<h3>'+(build?'Build artifacts at this stage':'Architectural state at this step')+'</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
   }
   function render(id){
     if(!id) return routeNav()+'<p class="eyebrow">C Foundry · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+
       '<h2>Machine concepts</h2><dl class="machine-concepts">'+introduction.concepts.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl><h2>From C source to execution</h2><ol class="machine-build">'+introduction.build.map(([a,b])=>'<li><strong>'+esc(a)+'</strong>'+paragraph(b)+'</li>').join('')+'</ol>'+
-      '<h2>Follow the instructions</h2><p data-machine-progress>'+esc(progressText())+'</p><ol class="machine-path-list">'+Object.entries(slices).map(([key,s])=>'<li><a href="#/architecture/'+key+'">'+esc(s.title)+'</a>'+paragraph(s.prereq)+'</li>').join('')+'</ol>'+
+      '<h2>Follow the build and instructions</h2><p data-machine-progress>'+esc(progressText())+'</p><ol class="machine-path-list">'+Object.entries(slices).map(([key,s])=>'<li><a href="#/architecture/'+key+'">'+esc(s.title)+'</a>'+paragraph(s.prereq)+'</li>').join('')+'</ol>'+
       '<h2>Use an actual compiler</h2>'+paragraph('Local Linux or Browser Linux, from the repository root:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('The driver checks valid C results and writes actual assembly at two optimization levels. See the full source/listing in each machine lesson. The recorded examples are one actual host toolchain, not a universal ISA or optimizer promise.')+
       '<p><a href="'+esc(introduction.companion.url)+'">'+esc(introduction.companion.label)+'</a> · '+esc(introduction.companion.note)+'</p><p><a href="#/course">Return to the full C course map</a></p>';
     if(!Object.hasOwn(slices,id))return null;
@@ -202,7 +234,7 @@
   }
   function embedded(chapter,topic){
     const key=Object.keys(slices).find(id=>slices[id].anchor===chapter.id+'/'+topic.id);
-    return key?model(key,true):'';
+    return key?model(key,true):chapter.id==='first-program'&&topic.id==='1'?'<aside class="machine-path-card" data-build-intro><h3>What happens when C is built?</h3><p>Run the greeting first. Later, after learning separate functions and files, inspect the actual compiler and linker artifacts.</p><a href="#/architecture/build">Follow a complete native C build</a></aside>':'';
   }
   function update(host,index){
     const id=host.dataset.machineModel,input=host.querySelector('[data-machine-input]').value;
@@ -211,7 +243,7 @@
     host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{
       if(i===s.active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
     });
-    host.querySelector('.machine-step').textContent=index===0?'Before first instruction · step 0 of '+(all.length-1):'Instruction step '+index+' of '+(all.length-1);
+    host.querySelector('.machine-step').textContent=index===0?(id==='build'?'Before build':'Before first instruction')+' · step 0 of '+(all.length-1):(id==='build'?'Build stage ':'Instruction step ')+index+' of '+(all.length-1);
     host.querySelector('[data-machine-what]').textContent=s.what;
     host.querySelector('[data-machine-why]').textContent=s.why;
     host.querySelector('[data-machine-flow]').textContent=flow[id][index];

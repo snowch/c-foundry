@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1265712,
-  "sha256": "a8f0ab01f501979e4377e24e8615c5d8d679134a78430fe17d967cf65cc0786c",
+  "bytes": 1268112,
+  "sha256": "f42d6908379ed7d317dd624b6d425aa5fa3683e12af7386b8c8206d364d8b2ff",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 4253,
-      "sha256": "a14a2d3fdf0ac3ab8f5c0c9a27417042e9af1898489b851d9af31f181334c6ed"
+      "bytes": 4888,
+      "sha256": "447ac663efb4f8d031f555b747fa2aae1e365275ad34185baa86911da008a9d6"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,13 +721,28 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 2825,
-      "sha256": "a16e4b174cfb930de624b7066aeea7ece72660d8c265b525688342f9be416d26"
+      "bytes": 3914,
+      "sha256": "555f501148f9c87bb1460a6a8ffb63b146b9c07522f32c5de8e53f4e56aacdc6"
     },
     {
       "path": "native/architecture/branch.c",
       "bytes": 78,
       "sha256": "c0ded9187881a764bd84e801487bcd1088cdc2840d81a844c8e10d5a08c5ca6f"
+    },
+    {
+      "path": "native/architecture/build-main.c",
+      "bytes": 148,
+      "sha256": "600b88fe2a225fdb4b0f5319a66308304b9a6c4f489eae60c31b5166bd5dc3d5"
+    },
+    {
+      "path": "native/architecture/build-rows.c",
+      "bytes": 58,
+      "sha256": "08e1a5ae7cf413f8f394099eac1ff77d5b0d7d77051cce04aaa88ce5a9088dff"
+    },
+    {
+      "path": "native/architecture/build.h",
+      "bytes": 78,
+      "sha256": "e6199d413d3bfcd4424b8a857c1f8464074be6a7fe6fb1edff4b4a559e36b10a"
     },
     {
       "path": "native/architecture/driver.c",
@@ -4503,6 +4518,11 @@
       "path": "tools/check_help.py",
       "bytes": 929,
       "sha256": "1ca8b6c99b97acf5474dae6e6e2b6a4588061cb1f826cf17352e3422ad28d0bf"
+    },
+    {
+      "path": "tools/check_machine_build.py",
+      "bytes": 5870,
+      "sha256": "9f01882a66135cc4905780445ae19dffb08962af1f405ea8e888520fd9da77da"
     },
     {
       "path": "tools/check_machine_pilot.py",
