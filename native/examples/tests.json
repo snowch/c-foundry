@@ -1998,6 +1998,7 @@
       "name": "Checkpoints and log truncation",
       "input": "",
       "expected": "checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1",
+      "isolated_files": true,
       "sources": [
         "maintenance-2/main.c"
       ]
