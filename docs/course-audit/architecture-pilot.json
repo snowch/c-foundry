@@ -30880,7 +30880,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "In Chapter 7, lesson 1, copy this complete C source into main.c in the editor after saving any draft. Predict both sums, Run code, change #define FIRST 1 to #define FIRST 20, predict again and run. Restore starter in Editor tools; Undo replacement can recover your previous edit. The result demonstrates object contents and lifetime, not actual physical memory or page-table behavior.",
+      "replacement": "In Chapter 7, lesson 1, first use Editor tools → Export to save any current draft as main.c. Then copy this complete C source into the editor. Predict both sums, Run code, change #define FIRST 1 to #define FIRST 20, predict again and run. Restore starter in Editor tools. Undo replacement can recover the last edit before restoration; paste your exported draft back if you want to resume your earlier work. The result demonstrates object contents and lifetime, not actual physical memory or page-table behavior.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -32020,7 +32020,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "In Chapter 7, lesson 1, copy this complete C source into main.c in the editor after saving any draft. Predict both sums, Run code, change #define FIRST 1 to #define FIRST 20, predict again and run. Restore starter in Editor tools; Undo replacement can recover your previous edit. The result demonstrates object contents and lifetime, not actual physical memory or page-table behavior.",
+      "replacement": "In Chapter 7, lesson 1, first use Editor tools → Export to save any current draft as main.c. Then copy this complete C source into the editor. Predict both sums, Run code, change #define FIRST 1 to #define FIRST 20, predict again and run. Restore starter in Editor tools. Undo replacement can recover the last edit before restoration; paste your exported draft back if you want to resume your earlier work. The result demonstrates object contents and lifetime, not actual physical memory or page-table behavior.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
