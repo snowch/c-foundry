@@ -8,13 +8,13 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
-parser.add_argument('project', choices=['record-store', 'binary-record'])
+parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb'])
 parser.add_argument('--compiler', default='gcc')
 parser.add_argument('--reference', action='store_true')
 parser.add_argument('--sanitize', action='store_true')
 args = parser.parse_args()
 folder = root / 'native/projects' / args.project
-module = 'store.c' if args.project == 'record-store' else 'record.c'
+module = {'record-store': 'store.c', 'binary-record': 'record.c', 'tinydb': 'table.c'}[args.project]
 source = folder / '.reference' / module if args.reference else folder / module
 build = root / '.build/projects' / args.project / ('reference' if args.reference else 'student')
 build.mkdir(parents=True, exist_ok=True)

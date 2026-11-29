@@ -141,3 +141,6 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
   inset-inline-end:-24px;inline-size:6px;block-size:6px;
   border-block-start:2px solid;border-inline-end:2px solid;transform:translateY(-3px) rotate(45deg);
 }
+
+/* The capstone uses native disclosure/links and readable commands at narrow widths. */
+.capstone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.capstone-grid>div{min-width:0}.capstone-grid .db-diagram code{overflow-wrap:anywhere}.capstone-checkpoint{margin-block:24px;padding:clamp(12px,3vw,24px);background:var(--soft);border:1px solid var(--line);border-radius:8px}.capstone-checkpoint pre{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:12px;margin-block:12px}.capstone-checkpoint details{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:12px;margin-block:12px}.capstone-checkpoint summary{cursor:pointer;font-weight:600;min-height:44px;display:list-item;align-content:center}.capstone-checkpoint code{overflow-wrap:anywhere}@media(max-width:760px){.capstone-grid{grid-template-columns:minmax(0,1fr)}}

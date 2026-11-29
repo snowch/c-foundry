@@ -1,0 +1,69 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
+const base='626c175ae2beced8ab1e34f3703db9bb4b14425f',file='docs/course-audit/tinydb-capstone.json',project='native/projects/tinydb/';
+const files=['README.md','table.h','table.c','tests.c','.reference/table.c'];
+function inventory({baseline=false,mutation=null}={}){
+ function read(path){
+  if(baseline&&(path.startsWith(project)||path==='tools/check_tinydb_project.py'))return '';
+  let s=baseline?execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync(path,'utf8');
+  if(mutation&&mutation[0]===path){assert.ok(s.includes(mutation[1]));s=s.replace(mutation[1],mutation[2]);}return s;
+ }
+ const dom=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/capstone',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
+ w.matchMedia=()=>({matches:false,addEventListener(){}});w.scrollTo=()=>{};w.confirm=()=>true;w.Worker=class{postMessage(){}terminate(){}};
+ function add(source,field,value,kind='text'){value=String(value).trim();if(!value)return;const key=JSON.stringify([source,field]);assert.ok(!rows[key],key);rows[key]={source,field,kind,value};}
+ function walk(node,path){
+  if(node.nodeType===w.Node.TEXT_NODE){add('dist/index.html',path,node.textContent);return;}
+  if(node.nodeType!==w.Node.ELEMENT_NODE)return;
+  for(const a of ['aria-label','aria-labelledby','aria-hidden','href','role','id','title'])if(node.hasAttribute(a))add('dist/index.html',path+'@'+a,node.getAttribute(a),'attribute');
+  if(node.tagName==='PRE'){for(const [i,line] of node.textContent.split('\n').entries())add('dist/index.html',path+'/command/'+i,line,'command');return;}
+  [...node.childNodes].forEach((n,i)=>walk(n,path+'/'+n.nodeName.toLowerCase()+'['+i+']'));
+ }
+ for(const name of ['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','readings','visuals','execution','browser-linux','app','lab-hub','course-presentation'])w.eval(read('dist/'+name+'.js'));
+ assert.equal(d.querySelector('#capstone-view').hidden,false);
+ walk(d.querySelector('#capstone-view'),'#/capstone');
+ add('dist/index.html','document title',d.title);
+ for(const link of d.querySelectorAll('#capstone-view a[href^="#/chapter/"]')){
+  const [, , id,topic]=link.hash.split('/'),chapter=w.COURSE.chapters.find(c=>c.id===id);
+  assert.ok(chapter&&(!topic||chapter.topics.some(t=>t.id===topic)),link.hash);
+ }
+ w.history.replaceState(null,'','#/part/5');w.dispatchEvent(new w.Event('hashchange'));
+ const entry=d.querySelector('#foundry-lab-page a[href="#/capstone"]');
+ if(entry){add('dist/course-presentation.js','part 5 project link',entry.parentElement.textContent);add('dist/course-presentation.js','part 5 project destination',entry.getAttribute('href'),'attribute');}
+ dom.window.close();
+ for(const name of files){const path=project+name,content=read(path);
+  for(const [i,line] of content.split('\n').entries())add(path,'line '+(i+1),line,name==='README.md'?'guide':'C source');
+ }
+ const runner=read('tools/project.py');
+ for(const [i,line] of runner.split('\n').entries())if(line.includes('choices=')||line.includes('module =')||line.includes('source =')||line.includes('flags =')||line.includes('TemporaryDirectory')||line.includes('subprocess.run'))add('tools/project.py','runner line '+(i+1),line,'runner');
+ for(const line of read('Makefile').split('\n').filter(line=>line.includes('PROJECT=tinydb')||line.includes('check_tinydb_project.py')||line.includes('tools/project.py')))add('Makefile',line.includes('tools/project.py')?'project runner':line.includes('check_tinydb_project')?'project regression':'reference check',line,'runner');
+ return rows;
+}
+function rationale(r){
+ if(r.source.endsWith('table.h'))return 'Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants.';
+ if(r.source.endsWith('tests.c'))return 'Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence.';
+ if(r.source.endsWith('table.c'))return r.source.includes('.reference')?'Keep the separate valid C17 reference distinct from the editable unfinished starter.':'Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract.';
+ if(r.kind==='runner'||r.kind==='command')return 'Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source.';
+ if(r.source.endsWith('README.md'))return 'Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project.';
+ if(r.field.includes('road map')||r.field.includes('part 5'))return 'Provide a real entry to the available checkpoint without presenting planned integration as already implemented.';
+ return 'Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table.';
+}
+const disposition=(old,next)=>old===next?'retain':old===null?'add':next===null?'remove':'revise';
+function validate(ledger,current){
+ assert.equal(ledger.baseline,base);const found={},seen=new Set();
+ for(const r of ledger.items){const key=JSON.stringify([r.source,r.field]);assert.ok(!seen.has(key),key);seen.add(key);assert.ok(r.original!==null||r.replacement!==null);assert.equal(r.disposition,disposition(r.original,r.replacement),key);assert.equal(r.rationale,rationale(r),key);if(r.replacement!==null)found[key]={source:r.source,field:r.field,kind:r.kind,value:r.replacement};}
+ assert.deepEqual(found,current);
+}
+const current=inventory();
+if(process.argv.includes('--write')){
+ const old=inventory({baseline:true}),items=[];
+ for(const key of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[key]||old[key],original=old[key]?.value??null,replacement=current[key]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}
+ fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual capstone route, Part 5 entry, owned in-memory checkpoint contract and initial/reference C plus independent caller, source guide and project build path. Later integration not implemented.',items},null,2)+'\n');
+}
+const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
+if(process.argv.includes('--baseline')){
+ const old=inventory({baseline:true}),recorded={};for(const r of ledger.items)if(r.original!==null)recorded[JSON.stringify([r.source,r.field])]={source:r.source,field:r.field,kind:r.kind,value:r.original};assert.deepEqual(recorded,old);
+}
+for(const mutation of [['dist/index.html','The table owns inline row values','Unreviewed ownership'],[project+'table.h','DB_CAPACITY = 16','DB_CAPACITY = 15'],[project+'README.md','The untouched starter compiles','Unreviewed starter'],[project+'tests.c','db_insert(&db, 4, input, 0) == DB_OK','db_insert(&db, 4, input, 0) == DB_INVALID']]){
+ assert.notDeepEqual(inventory({mutation}),current,mutation[1]);
+}
+const copy=structuredClone(ledger);copy.items[0].rationale='unreviewed';assert.throws(()=>validate(copy,current));
+console.log('PASS capstone audit: '+Object.keys(current).length+' current fields and '+ledger.items.length+' exact delta rows, contract/source/link and mutation checks');

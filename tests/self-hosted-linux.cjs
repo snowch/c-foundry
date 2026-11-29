@@ -47,6 +47,18 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    await send('cd /root/work/c-foundry && python3 tools/check_machine_layout.py --compiler gcc && python3 tools/check_machine_layout.py --compiler clang && echo __LAYOUT_ARTIFACTS_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__LAYOUT_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    console.log('PASS actual guest GCC/Clang member layout and six field loads at two optimization levels');
+   await send('cd /root/work/c-foundry && python3 tools/check_tinydb_project.py --compiler gcc && python3 tools/check_tinydb_project.py --compiler clang && echo __TINYDB_CHECKPOINT_PASSED__');
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_CHECKPOINT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:240000});
+   // Only this fresh, isolated test guest is edited. The course source and any real learner data remain untouched.
+   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/table.c native/projects/tinydb/table.c && printf '\\n/* checkpoint verification edit */\\n' >> native/projects/tinydb/table.c && make project PROJECT=tinydb CC=gcc && echo __TINYDB_EDIT_PASSED__");
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000});
+   const moduleDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/table.c');
+   const moduleFile=await moduleDownload;assert.equal(moduleFile.suggestedFilename(),'table.c');
+   const moduleText=await fs.readFile(await moduleFile.path(),'utf8');
+   assert.equal(moduleText,(await fs.readFile('native/projects/tinydb/.reference/table.c','utf8'))+'\n/* checkpoint verification edit */\n');
+   console.log('PASS actual guest GCC/Clang checkpoint starter/reference and contract regressions, isolated edited module build and separate source download');
+
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    await send('cd /root/work/c-foundry && make debug-gdb LAB=basics GDB_STATIC=1');
@@ -138,6 +150,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   if(kind==='c')await page.locator('[data-linux-copy="linux-command"]').click();
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
+  if(kind==='c'){
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && make project PROJECT=tinydb CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
+   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000});
+   console.log('PASS edited TinyDB learner module survived actual fresh offline guest recovery and still passes its contract');
+  }
+
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);
   await fs.writeFile('test-results/'+kind+'-self-hosted.json',JSON.stringify({date:new Date().toISOString(),kind,blocked,failed,errors,output:await fresh.evaluate(()=>foundryLinux.getTranscript())},null,2));
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
