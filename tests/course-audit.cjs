@@ -539,6 +539,29 @@ function collect(chapterId, revision, overrides = {}) {
       }
     }
     const get = id => window.document.getElementById(id);
+    const errorSection=window.document.querySelector('.help-errors');
+    if(errorSection){
+      // Audit every authored string and accessible/link label in the new
+      // rendered error-contract lesson, including the complete shown C source.
+      function walkErrors(node,path){
+        if(node.nodeType===window.Node.TEXT_NODE){readManual('errors.'+path,node.textContent);return;}
+        if(node.nodeType!==window.Node.ELEMENT_NODE)return;
+        for(const attr of ['aria-labelledby','aria-label','role','for','href','value'])if(node.hasAttribute(attr))
+          add(manualRoute,'dist/manuals.js','errors.'+path+'@'+attr,node.getAttribute(attr),'literal');
+        if(node.matches('#help-errors-source')){
+          node.textContent.split('\n').forEach((line,i)=>{if(line.trim())add(manualRoute,'dist/manuals.js','errors.source.line.'+(i+1),line,'literal');});
+          return;
+        }
+        [...node.childNodes].forEach((child,i)=>walkErrors(child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
+      }
+      walkErrors(errorSection,'root');
+      for(const [name,descriptor,overflow,stale] of [
+        ['empty','','',''],['descriptor','overflow','overflow','success'],['overflow','bad','bad','success'],['stale','bad','overflow','failure'],['correct','bad','overflow','success']
+      ]){
+        get('help-error-descriptor').value=descriptor;get('help-error-overflow').value=overflow;get('help-error-stale').value=stale;
+        get('help-check-errors').click();readManual('errors.feedback.'+name,get('help-errors-feedback').textContent);
+      }
+    }
     for (const [name, count, failure] of [
       ['empty', '', ''], ['nullByte', 5, 'negative'], ['zero', 0, 'zero'],
       ['chooseFailure', 4, 'zero'], ['correct', 4, 'negative']
@@ -657,6 +680,8 @@ if (mode === '--diff') {
   // for the ledger. No repository files are modified by the tests.
   const readings = fs.readFileSync('dist/readings.js', 'utf8');
   const part = fs.readFileSync('dist/part1.js', 'utf8');
+  const manualErrorsSource=fs.readFileSync('dist/manuals.js','utf8');
+  assert.throws(()=>reconcileMutation({'dist/manuals.js':manualErrorsSource.replace('The invalid descriptor is EBADF','Unreviewed error feedback')}),/errors.feedback.correct/);
   const mutate = (source, from, to) => {
     assert.ok(source.includes(from), 'Mutation anchor missing: ' + from);
     return source.replace(from, () => to);

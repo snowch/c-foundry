@@ -373,6 +373,22 @@ man 3 printf
 
 Predict the return value for Hi! followed by a newline, then run the unchanged example and look for count= in the output. Change Hi! to C%%, keeping the newline, and predict the count before running again.
 
+### Read documented failure reasons
+
+In printf(3), use NAME and SYNOPSIS to identify the interface, then RETURN VALUE, ERRORS and STANDARDS. ISO C17 printf returns a negative value on output or encoding error. errno (from &lt;errno.h&gt;) is an error indicator whose meaning depends on the documented call; do not assume every ISO C failure sets it. INT_MAX (from &lt;limits.h&gt;) is the largest representable int. POSIX dprintf uses a file descriptor, and -1 is invalid: a negative result and the invalid-descriptor error symbol EBADF. POSIX EOVERFLOW applies when the mathematical return count exceeds INT_MAX. Follow write(2) for related I/O failure contracts; do not generate enormous output or evaluate an overflowing int expression.
+
+### Check the return value before errno
+
+A successful call may leave or change a previous nonzero errno; its origin cannot be inferred from success. Ignore errno on success and treat the documented failure indicator as decisive; on a POSIX failure whose contract sets errno, save errno before diagnostics or cleanup. Predict the result for dprintf(-1, ...), a mathematically unrepresentable return count, and a successful output of four characters with nonzero errno. Compare EBADF, EOVERFLOW and success respectively.
+
+### Try the separate POSIX program
+
+Read native/demos/manual-errors.c and run the checker in native Linux or Browser Linux. dprintf is not an ISO C17 function or a guaranteed Wasm inline-runner facility. The real success case writes Hi! and a newline (count 4); the demo clears errno only to distinguish a new error from its prior preset value, not as a dprintf requirement, then the invalid descriptor fails with EBADF. The checker makes an isolated edit to the first format C%% followed by a newline (count 3), verifies the same failure symbol and never overwrites your source. Diagnostic wording may vary. Continue with Interfaces and error reporting and Stream errors and EOF later.
+
+```text
+python3 tools/check_manual_errors.py --compiler gcc
+```
+
 ### main.c
 
 ```c

@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 392,
+  "reviewedItems": 535,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -48,7 +48,7 @@
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 118
+      "reviewedItems": 261
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -70,7 +70,8 @@
     "lookup": "Use the bundled reader’s named controls and keep the terminal equivalent optional. Avoid giving away the transfer answer.",
     "evidence": "Report observed counts for successful edits without claiming unverified program semantics; reserve the documented causal explanation for verified source and output. Clear previous feedback at the start of another run.",
     "contract": "Focus on the reason to look up the return value and verify it using the two actual calls.",
-    "practice": "Separate baseline, edited run and practice check while preserving the exercise and its grading case."
+    "practice": "Separate baseline, edited run and practice check while preserving the exercise and its grading case.",
+    "manual-errors": "Teach documented failure indicators first, conditional errno meaning, precise POSIX EBADF/EOVERFLOW, safe bounded reasoning and actual separate native/guest example."
   },
   "evidence": {
     "navigation": "Course index and route walkthrough. The overview links to all six readings and the existing greeting practice. Native index parity is checked by tests/execution.cjs.",
@@ -81,7 +82,8 @@
     "input": "tests/first-program-browser.cjs compares empty with prepared unused input, checks the edited output, and reads the main.c export.",
     "printf": "Chapter 1 browser regressions cover the verified starter/transfer, formatting-only changes, other successful outputs, missing/negative counts and failed-run reset. The audit collector also exercises ambiguous counts.",
     "practice": "tests/first-program-browser.cjs runs the unedited and edited greetings and the failing and passing output checks.",
-    "references": "Compared the authored notes with the linked course notes or bundled manual sections. tests/references.cjs and tests/manuals.cjs check catalogue and link integrity."
+    "references": "Compared the authored notes with the linked course notes or bundled manual sections. tests/references.cjs and tests/manuals.cjs check catalogue and link integrity.",
+    "posix-errors": "Included printf(3) ERRORS/RETURN VALUE/STANDARDS, write(2), native/demos/manual-errors.c, actual original and edited checker, browser controls and feedback."
   },
   "fields": [
     {
@@ -5032,15 +5034,15 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/part1.js",
       "field": "topics.6.guide.2.title",
-      "severity": "moderate",
-      "rationale": "lookup",
-      "evidence": "printf",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
       "items": [
         [
           "s1",
-          "remove",
+          "rewrite",
           "Search, predict, then verify",
-          null
+          "Read documented failure reasons"
         ]
       ]
     },
@@ -5048,39 +5050,45 @@
       "route": "#/chapter/first-program/6",
       "source": "dist/part1.js",
       "field": "topics.6.guide.2.body",
-      "severity": "moderate",
-      "rationale": "lookup",
-      "evidence": "printf",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
       "items": [
         [
           "s1",
-          "remove",
+          "rewrite",
           "Use your browser’s Find feature to locate RETURN VALUE in the bundled printf(3) manual.",
-          null
+          "In printf(3), use NAME and SYNOPSIS to identify the interface, then RETURN VALUE, ERRORS and STANDARDS."
         ],
         [
           "s2",
-          "remove",
+          "rewrite",
           "Read that success returns the transmitted character count and output or encoding failure returns a negative value.",
-          null
+          "ISO C17 printf returns a negative value on output or encoding error. errno (from <errno.h>) is an error indicator whose meaning depends on the documented call; do not assume every ISO C failure sets it."
         ],
         [
           "s3",
-          "remove",
+          "rewrite",
           "Predict the result for Hi! followed by a newline, then run the example.",
-          null
+          "INT_MAX (from <limits.h>) is the largest representable int."
         ],
         [
           "s4",
-          "remove",
+          "rewrite",
           "The Linux terminal also has Find in manual, Previous page, Next page and Close manual controls.",
-          null
+          "POSIX dprintf uses a file descriptor, and -1 is invalid: a negative result and the invalid-descriptor error symbol EBADF."
         ],
         [
           "s5",
-          "remove",
+          "rewrite",
           "The keyboard equivalents are /RETURN VALUE, n and q. man -k printf searches available names and descriptions.",
-          null
+          "POSIX EOVERFLOW applies when the mathematical return count exceeds INT_MAX."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Follow write(2) for related I/O failure contracts; do not generate enormous output or evaluate an overflowing int expression."
         ]
       ]
     },
@@ -5245,6 +5253,1782 @@
           "remove",
           "C, one percent sign and a newline are three transmitted characters. %% produces one percent sign.",
           null
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.3.title",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check the return value before errno"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.3.body",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A successful call may leave or change a previous nonzero errno; its origin cannot be inferred from success."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Ignore errno on success and treat the documented failure indicator as decisive; on a POSIX failure whose contract sets errno, save errno before diagnostics or cleanup."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Predict the result for dprintf(-1, ...), a mathematically unrepresentable return count, and a successful output of four characters with nonzero errno."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Compare EBADF, EOVERFLOW and success respectively."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.4.title",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Try the separate POSIX program"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.4.body",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Read native/demos/manual-errors.c and run the checker in native Linux or Browser Linux. dprintf is not an ISO C17 function or a guaranteed Wasm inline-runner facility."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The real success case writes Hi! and a newline (count 4); the demo clears errno only to distinguish a new error from its prior preset value, not as a dprintf requirement, then the invalid descriptor fails with EBADF."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The checker makes an isolated edit to the first format C%% followed by a newline (count 3), verifies the same failure symbol and never overwrites your source."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Diagnostic wording may vary."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Continue with Interfaces and error reporting and Stream errors and EOF later."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/part1.js",
+      "field": "topics.6.guide.4.command",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "python3 tools/check_manual_errors.py --compiler gcc"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root@aria-labelledby",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-errors-goal"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/h2[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "5."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read ERRORS and decide what to do"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use the"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/a[1]@href",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/manual/printf.3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/a[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "included printf(3) manual"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/#text[2]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "NAME identifies the interfaces; SYNOPSIS gives the declarations and headers."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Read RETURN VALUE first, then ERRORS to find documented reasons for failure, and STANDARDS to see which runtime contracts apply."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "In ERRORS, follow"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/a[3]@href",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/manual/write.2"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/a[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "write(2)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[1]/#text[4]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "for related Linux I/O failures."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "ISO C17 printf reports a negative value on an output or encoding error. errno (from ) is an error indicator whose meaning depends on the documented call; do not assume every failure sets it under ISO C."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "INT_MAX (from ) is the largest representable int."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "POSIX documents EOVERFLOW if the value to return exceeds INT_MAX, and EBADF is its invalid-file-descriptor error symbol for dprintf."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "POSIX dprintf writes to a file descriptor (an integer handle), not a FILE pointer; -1 is not valid. dprintf is not an ISO C17 function."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check the documented return value before inspecting errno."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A successful call may leave a previous nonzero errno or change it; its origin cannot be inferred from a successful result."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "A nonzero errno alone does not mean failure."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "For a failure whose POSIX contract sets errno, save it immediately if later reporting or cleanup might change it."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Decide what to report or recover from the actual error, rather than retrying blindly."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]@for",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-error-descriptor"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "POSIX dprintf(-1, ...) reports what?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose an error"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[1]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "bad"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Negative; EBADF"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[2]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "overflow"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Negative, EOVERFLOW"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[3]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "zero"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[0]/select[1]/option[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Success; zero"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]@for",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-error-overflow"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A POSIX printf would need to return a count mathematically greater than INT_MAX."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "What documented error applies?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose an error"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[1]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "bad"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "EBADF"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[2]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "overflow"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "EOVERFLOW"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[3]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "wrap"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[1]/select[1]/option[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Wrapped success"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]@for",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "help-error-stale"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A POSIX formatted-output call returns 4 but errno is nonzero."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "What do you conclude?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose the rule"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[1]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "failure"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Failure: nonzero errno"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[2]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "success"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[2]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Success; ignore errno"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[3]@value",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "retry"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/div[4]/label[2]/select[1]/option[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Retry until zero"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/button[5]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check error contracts"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[6]@role",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "status"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/p[7]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Reason about EOVERFLOW without generating huge output or evaluating an overflowing C int expression."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "This is a documented limit, not a runnable huge-output example."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/summary[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Try the real POSIX success and failure in Browser Linux"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The inline browser runner targets C17/WebAssembly, not a guaranteed POSIX dprintf environment."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Run this separate complete program in a supported POSIX environment such as Browser Linux (emulated Linux), or native Linux."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The first call writes four characters despite the preset errno."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Before the second call, the demo clears errno only to distinguish a newly recorded error from the earlier preset value."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "That reset is not required for dprintf."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "The second checks the negative result, saves errno, reports the error and verifies EBADF."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Diagnostic wording from strerror can vary; the symbol is checked by the actual program."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.1",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#define _POSIX_C_SOURCE 200809L"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.2",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#include <errno.h>"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.3",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#include <stdio.h>"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.4",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#include <string.h>"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.5",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#include <unistd.h>"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.7",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "int main(void)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.8",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "{"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.9",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    errno = EBADF; /* Pretend a previous call left an error. */"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.10",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    int written = dprintf(STDOUT_FILENO, \"Hi!\\n\");"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.11",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    if (written < 0) {"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.12",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "        perror(\"dprintf stdout\");"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.13",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "        return 1;"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.14",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    }"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.15",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    printf(\"success=%d\\n\", written); /* Do not inspect errno on success. */"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.17",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    errno = 0; /* Only isolate this demonstration; dprintf does not require it. */"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.18",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    written = dprintf(-1, \"Hi!\\n\");"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.19",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    if (written >= 0) {"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.20",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "        fprintf(stderr, \"Expected invalid descriptor to fail\\n\");"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.21",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "        return 1;"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.22",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    }"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.23",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    int saved_error = errno; /* Save before reporting or cleanup. */"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.24",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    fprintf(stderr, \"dprintf failed: %s\\n\", strerror(saved_error));"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.25",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    if (saved_error != EBADF) {"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.26",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "        return 1;"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.27",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    }"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.28",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    puts(\"failure=EBADF\");"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.29",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "    return 0;"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "From the course root, run:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/pre[4]/code[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "python3 tools/check_manual_errors.py --compiler gcc"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[5]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The checker runs the original program and an isolated source edit changing the first output to C% followed by a newline."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict the edited successful count and the unchanged failure symbol before running."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "It never creates enormous output or replaces your saved files."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.feedback.empty",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose all three answers."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Read RETURN VALUE, ERRORS and STANDARDS in printf(3)."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.feedback.descriptor",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not yet."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "For dprintf, -1 is an invalid file descriptor."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Read the EBADF entry and the negative failure indicator."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.feedback.overflow",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not yet."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "EOVERFLOW means the mathematical return count exceeds INT_MAX."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Do not try to produce that output."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.feedback.stale",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not yet."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A nonnegative successful result is not a failure merely because errno is nonzero."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "You cannot infer where the errno value came from."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Consult it after a documented failure that sets it."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.feedback.correct",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The invalid descriptor is EBADF, an unrepresentable POSIX return count is EOVERFLOW, and success is determined by the return value; ignore errno because its origin cannot be inferred."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.30",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "}"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/details[6]/summary[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare your edit prediction"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/details[6]/p[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Expected: success=3, failure=EBADF."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[7]/a[0]@href",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/linux/first-program/man%203%20printf"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[7]/a[0]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Open Browser Linux documentation practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[7]/#text[1]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "If a manual is open, close it, then enter the checker command above in Command and choose Run."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Return to this lesson to check your answer."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Continue later with"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/a[1]@href",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/chapter/larger-programs/5"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/a[1]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "interfaces and error reporting"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/#text[2]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "and"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/a[3]@href",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "#/chapter/portable-c/9"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/a[3]/#text[0]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "stream errors and EOF"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.root/details[8]/p[8]/#text[4]",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "."
         ]
       ]
     }

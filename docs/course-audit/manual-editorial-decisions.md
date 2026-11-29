@@ -49,3 +49,27 @@ the imported HTML bundle, source archive and terminal manual copies are
 unchanged. `tests/manuals.cjs` reconciles all 96 entries (491 preformatted
 blocks and 870 redundant code breaks); `tests/manual-navigation-browser.cjs`
 measures consecutive code lines in both readers and checks responsive layout.
+
+### Manual ERRORS introduction (#76, Part 1 only)
+
+The existing Chapter 1 documentation exercise now follows successful and
+negative RETURN VALUE lookup with ERRORS and STANDARDS, and links the
+included write(2) reference. The follow-on asks about the specific POSIX
+EBADF and EOVERFLOW cases and stale errno. It does not treat a nonzero errno
+as a failure indicator or claim that ISO C specifies these POSIX contracts.
+The large-count question is mathematical; no huge output or signed overflow
+is executed. The separate complete POSIX C demo shows successful output,
+the deterministic invalid descriptor failure (clear errno only to distinguish
+the newly set error from the prior preset), saving errno before reporting,
+and a literal edit in isolated scratch storage. The checker measures actual
+output/exit status and verifies EBADF in the program (not the localized
+strerror text). No need to run dprintf in the inline C17/Wasm compiler.
+
+The Chapter 1 original-baseline ledger captures the actual new rendered
+text/labels/options/links, complete displayed source lines and five feedback
+states. The native reading mirror and source-only guest archive include the
+same exercise; browser tests verify source equality, the actual bundled
+ERRORS text, offline local write(2) destination, saved answer/draft state and
+actual guest GCC/Clang checks. Part 2/7 cleanup/propagation and stream/parse
+error contracts, recovery policy and database transfer remain follow-on
+work under #76; this is not full issue acceptance.
