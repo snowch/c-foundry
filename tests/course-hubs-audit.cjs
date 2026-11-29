@@ -94,18 +94,37 @@ function rationale(row){
  if(row.kind==='route alias')return 'Preserve old shareable lab route as the same part hub.';
  return 'Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels.';
 }
+const disposition=(original,replacement)=>original===replacement?'retain':original===null?'add':replacement===null?'remove':'revise';
+function validateLedger(ledger,expected){
+ assert.equal(ledger.baseline,base);
+ const recorded={},keys=new Set();
+ for(const row of ledger.items){
+  assert.ok(row.original!==null||row.replacement!==null,'empty audit row: '+row.field);
+  const key=JSON.stringify([row.route,row.field]);assert.ok(!keys.has(key),'duplicate audit row: '+key);keys.add(key);
+  assert.equal(row.disposition,disposition(row.original,row.replacement),'incorrect disposition: '+key);
+  assert.equal(row.rationale,rationale(row),'incorrect contextual rationale: '+key);
+  if(row.replacement!==null)recorded[key]={route:row.route,field:row.field,kind:row.kind,value:row.replacement};
+ }
+ assert.deepEqual(expected,recorded,'Hub audit changed; review exact fields before updating ledger');
+}
 const current=inventory();
 if(process.argv.includes('--write')){
  const previous=inventory({baseline:true}),items=[];
  for(const key of new Set([...Object.keys(previous),...Object.keys(current)])){
   const row=current[key]||previous[key],original=previous[key]?.value??null,replacement=current[key]?.value??null;
-  items.push({...row,value:undefined,original,replacement,disposition:original===replacement?'retain':original===null?'add':replacement===null?'remove':'revise',rationale:rationale(row)});
+  items.push({...row,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(row)});
  }
  fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Landing and nine part hubs plus nine legacy aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.',items},null,2)+'\n');
 }else{
- const ledger=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(ledger.baseline,base);
- const recorded={};for(const row of ledger.items){assert.ok(row.rationale);if(row.replacement!==null){const key=JSON.stringify([row.route,row.field]);assert.ok(!recorded[key]);recorded[key]={route:row.route,field:row.field,kind:row.kind,value:row.replacement};}}
- assert.deepEqual(current,recorded,'Hub audit changed; review exact fields before updating ledger');
+ const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validateLedger(ledger,current);
+ // Ledger-only mutations must fail even when the rendered text is unchanged.
+ const changed=ledger.items.findIndex(row=>row.route==='#/course'&&row.field.startsWith('cover')&&row.disposition==='revise');
+ assert.ok(changed>=0);
+ for(const [property,value,message] of [['disposition','unreviewed',/incorrect disposition/],['rationale','placeholder',/incorrect contextual rationale/]]){
+  const mutated=structuredClone(ledger);mutated.items[changed][property]=value;
+  assert.throws(()=>validateLedger(mutated,current),message);
+ }
+ const duplicate=structuredClone(ledger);duplicate.items.push(duplicate.items[changed]);assert.throws(()=>validateLedger(duplicate,current),/duplicate audit row/);
  if(process.argv.includes('--baseline')){
   const old=inventory({baseline:true}),recordedOld={};for(const row of ledger.items)if(row.original!==null)recordedOld[JSON.stringify([row.route,row.field])]={route:row.route,field:row.field,kind:row.kind,value:row.original};
   assert.deepEqual(old,recordedOld);
