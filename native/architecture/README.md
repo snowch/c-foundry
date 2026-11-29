@@ -51,3 +51,28 @@ the actual compiler target macros. The recorded x86-64 DIL to EAX instructions
 use 8→32-bit sign or zero extension. The guest may use stack operands and
 different instruction forms. No signed out-of-range cast, signed overflow,
 or hardware timing is executed or inferred.
+
+## Separate compilation, linking and loading
+
+From the repository root in a Linux environment with GCC or Clang, nm and
+readelf, run:
+
+```sh
+python3 tools/check_machine_build.py --compiler gcc
+python3 tools/check_machine_build.py --compiler clang
+```
+
+The example has a header declaration, a complete main and a separate definition
+of row_count. The checker separately preprocesses each translation unit,
+compiles it to assembly, assembles actual relocatable objects, inspects the
+undefined and defined symbols and relocation, links the objects, inspects the
+ELF type/interpreter and runs the program. It checks the default BASE=4 output
+7 and the edited macro BASE=9 output 12. Omitting the provider object must fail
+at link time and create no runnable program. Full artifacts and actual
+diagnostics live under .build/machine-build. Clang’s generated GNU line
+markers can produce a pedantic diagnostic when its .i is compiled; the
+checker suppresses only -Wgnu-line-marker for that generated intermediate,
+not the source preprocessing or other diagnostics. The recorded GCC x86-64 output is
+not a promise about the guest's ELF relocation type, ABI or loader path.
+An ELF loader maps the linked program and its dependencies before runtime
+startup calls main; the stage model is not a trace of the loader or CPU.
