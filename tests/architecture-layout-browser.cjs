@@ -5,6 +5,10 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   await page.goto(url+'#/architecture/layout');const model=page.locator('[data-machine-model="layout"]');await expect(model).toBeVisible();
+  const prompt='Choose a row and member in Model input. Predict the record offset, member offset, field address and returned value before stepping. Then calculate the unfamiliar four-row case in Independent transfer check, enter all four fields and choose Check transfer.';
+  await expect(model.getByText(prompt,{exact:true})).toBeVisible();
+  await expect(model.locator('[data-machine-input] option')).toHaveCount(6);
+  assert.deepEqual(await model.locator('form[data-machine-transfer="layout"] input').evaluateAll(nodes=>nodes.map(n=>n.name)),['stride','offset','address','result']);
   const prev=model.locator('[data-machine-move="-1"]'),next=model.locator('[data-machine-move="1"]');
   for(const theme of ['light','dark'])for(const width of [320,390,768,1280]){
    await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
@@ -14,7 +18,10 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
    await next.focus();await page.keyboard.press('Enter');await expect(model).toHaveAttribute('data-step','1');await prev.tap();await expect(model).toHaveAttribute('data-step','0');
   }
   for(const c of cases){
-   await model.locator('[data-machine-input]').selectOption(c[0]);const expected=trace(c);const cellBounds=()=>model.locator('[data-layout-cell]').evaluateAll(cells=>cells.map(cell=>{const r=cell.getBoundingClientRect(),parent=cell.closest('figure').getBoundingClientRect();return [Math.round(r.x-parent.x),Math.round(r.y-parent.y),Math.round(r.width),Math.round(r.height)];}));const startBounds=await cellBounds();
+   await model.locator('[data-machine-input]').selectOption(c[0]);const expected=trace(c);
+   await expect(model.locator('[data-machine-flow]')).toHaveText('Base + index × record stride + member offset → predicted address');
+   assert.equal(0x2000+c[1]*12+c[3],parseInt(c[4],16));
+   const cellBounds=()=>model.locator('[data-layout-cell]').evaluateAll(cells=>cells.map(cell=>{const r=cell.getBoundingClientRect(),parent=cell.closest('figure').getBoundingClientRect();return [Math.round(r.x-parent.x),Math.round(r.y-parent.y),Math.round(r.width),Math.round(r.height)];}));const startBounds=await cellBounds();
    for(let i=0;i<expected.length;i++){
     assert.deepEqual(await model.locator('[data-machine-value]').allTextContents(),expected[i].state.map(String));
     assert.equal(await model.locator('[aria-current="step"]').count(),i?1:0);if(i)await expect(model.locator('[aria-current="step"]')).toHaveText(instructions[expected[i].active]);

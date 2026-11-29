@@ -8,8 +8,15 @@ assert.deepEqual(plain(e.layout),{size:12,alignment:4,intAlignment:4,arraySize:3
 for(const level of ['-O0','-O2'])assert.equal(e.levels[level].output,'row size=12 alignment=4 int_alignment=4 array_size=36\ntag offset=0 size=1; value offset=4 size=4; active offset=8 size=1\nrow 0: tag=7 value=11 active=1\nrow 1: tag=8 value=22 active=0\nrow 2: tag=9 value=33 active=1\n');
 for(const i of instructions)assert.ok(e.levels['-O2'].assembly.split('\n').some(line=>line.trim().replace(/\s+/g,' ')===i));
 main.innerHTML=m.render('layout');const host=main.querySelector('[data-machine-model]'),input=host.querySelector('[data-machine-input]'),next=host.querySelector('[data-machine-move="1"]'),prev=host.querySelector('[data-machine-move="-1"]');
+const prompt='Choose a row and member in Model input. Predict the record offset, member offset, field address and returned value before stepping. Then calculate the unfamiliar four-row case in Independent transfer check, enter all four fields and choose Check transfer.';
+assert.ok([...host.querySelectorAll('p')].some(p=>p.textContent===prompt),'layout prediction and separate transfer instructions');
+assert.deepEqual([...input.options].map(o=>o.value),cases.map(c=>c[0]));
+assert.deepEqual([...host.querySelectorAll('form[data-machine-transfer="layout"] input')].map(n=>n.name),['stride','offset','address','result']);
 for(const c of cases){
  input.value=c[0];input.dispatchEvent(new w.Event('change',{bubbles:true}));const expected=trace(c);
+ assert.equal(host.querySelector('[data-machine-flow]').textContent,'Base + index × record stride + member offset → predicted address');
+ // Independent row-zero and row-two arithmetic, not just the renderer's state strings.
+ assert.equal(0x2000+c[1]*12+c[3],parseInt(c[4],16));
  assert.deepEqual(plain(m.steps('layout',c[0]).map(({active,state})=>({active,state}))),expected);
  for(let i=0;i<expected.length;i++){
   assert.deepEqual([...host.querySelectorAll('[data-machine-value]')].map(n=>n.textContent),expected[i].state.map(String));
