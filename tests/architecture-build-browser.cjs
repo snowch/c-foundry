@@ -39,10 +39,10 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(model).toContainText('R_X86_64_PLT32');await expect(model).toContainText('Position-Independent Executable');await expect(model).toContainText('undefined reference');
   await page.goBack();await expect(page.locator('#editor')).toHaveValue(draft);
   await page.goto(url+'#/chapter/larger-programs/1');await expect(model.getByRole('heading',{name:'How these C files become a program'})).toBeVisible();
-  await page.evaluate(()=>{for(const id of ['pointer','branch','stride','width'])localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');});await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('4 / 8');
+  await page.evaluate(()=>{for(const id of ['pointer','branch','stride','width'])localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');});await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('4 / 9');
   await model.locator('[name=provider]').selectOption('rows.o');await model.locator('[name=result]').fill('12');await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Correct.');
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
-  await context.setOffline(true);await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('5 / 8');await expect(model.locator('.machine-feedback')).toContainText('previously checked');
+  await context.setOffline(true);await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('5 / 9');await expect(model.locator('.machine-feedback')).toContainText('previously checked');
   assert.deepEqual(errors,[]);await context.close();console.log('PASS three actual build model scenarios, two anchors, four widths/two themes, opposite edges, draft, separate transfer and offline restore');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

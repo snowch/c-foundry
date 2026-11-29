@@ -59,3 +59,13 @@
 .machine-layout-cells [data-target=true]{border:2px solid var(--accent);padding:5px 3px;background:var(--accent-soft)}
 .machine-layout-cells [data-phase=read]{box-shadow:inset 0 -3px var(--accent)}
 .machine-layout figcaption{margin:8px 0;color:var(--muted)}
+/* Stable, labelled source cells and modeled cache slots; no color-only state. */
+.machine-locality{margin:12px 0;min-width:0}
+.locality-row>p{margin:8px 0 4px}
+.locality-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.locality-cells>div{display:grid;align-content:start;gap:4px;min-width:0;padding:6px 3px;border:2px solid var(--line);border-radius:4px;background:var(--panel);font-size:.86rem;overflow-wrap:anywhere}
+.locality-cells [data-target=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 -3px var(--accent)}
+.locality-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.locality-slots>div{display:grid;gap:6px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+.machine-locality figcaption{margin:8px 0;color:var(--muted)}
+[data-machine-model=locality] .machine-instructions{max-height:15rem;overflow:auto}

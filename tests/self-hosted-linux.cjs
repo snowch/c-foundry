@@ -47,6 +47,12 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    await send('cd /root/work/c-foundry && python3 tools/check_machine_layout.py --compiler gcc && python3 tools/check_machine_layout.py --compiler clang && echo __LAYOUT_ARTIFACTS_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__LAYOUT_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    console.log('PASS actual guest GCC/Clang member layout and six field loads at two optimization levels');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && python3 tools/check_machine_locality.py --compiler ${cc} && echo __LOCALITY_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__LOCALITY_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   }
+   console.log('PASS actual guest GCC/Clang row/column traversal with original, edited and boundary C results; no physical cache timing');
+
    // The full seven-variant mutation suite runs in required native CI. In the
    // slower guest, verify the actual untouched starter and separate reference
    // for each compiler, with separate time budgets and diagnostic output.

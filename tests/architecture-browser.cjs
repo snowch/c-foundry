@@ -57,36 +57,36 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    assert.equal(await editor.inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
    await editor.fill(starter);
   }
-  await page.goto(url+'#/architecture');assert.match(await page.locator('[data-machine-progress]').textContent(),/4 \/ 8/);
+  await page.goto(url+'#/architecture');assert.match(await page.locator('[data-machine-progress]').textContent(),/4 \/ 9/);
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'C and the machine that executes it'}).waitFor();
   await page.getByRole('link',{name:'Pointer: address, load, add, store'}).click();await page.locator('[data-machine-move="1"]').click();assert.match(await page.locator('[data-machine-what]').textContent(),/Load four bytes/);
-  assert.match(await page.locator('[data-machine-progress]').textContent(),/4 \/ 8/);assert.deepEqual(errors,[]);
+  assert.match(await page.locator('[data-machine-progress]').textContent(),/4 \/ 9/);assert.deepEqual(errors,[]);
   console.log('PASS actual machine path, embedded anchors, complete states per input, touch/keyboard, opposite edges, four widths/two themes, separate progress, drafts and offline reload');
   await context.close();
   // Two already-open tabs must not overwrite the independent learner checks.
   for(const order of [['pointer','branch'],['branch','pointer']]){
    const shared=await browser.newContext({serviceWorkers:'block'}),tabs={};
-   for(const id of order){tabs[id]=await shared.newPage();const route=id===order[0]?'#/architecture/'+id:'#/chapter/'+(id==='pointer'?'pointers/1':'control-flow/1');await tabs[id].goto(url+route);assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/0 \/ 8/);}
+   for(const id of order){tabs[id]=await shared.newPage();const route=id===order[0]?'#/architecture/'+id:'#/chapter/'+(id==='pointer'?'pointers/1':'control-flow/1');await tabs[id].goto(url+route);assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/0 \/ 9/);}
    async function correct(id){
     const form=tabs[id].locator('[data-machine-transfer]');
     if(id==='pointer'){await form.locator('[name=cell]').fill('-1');await form.locator('[name=result]').fill('-1');}
     else{await form.locator('[name=branch]').selectOption('no');await form.locator('[name=result]').fill('11');}
     await form.getByRole('button',{name:'Check transfer'}).click();
    }
-   await correct(order[0]);await tabs[order[1]].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('1 / 8'));
+   await correct(order[0]);await tabs[order[1]].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('1 / 9'));
    await correct(order[1]);for(const id of order){
-    await tabs[id].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('2 / 8'));
-    await tabs[id].reload();assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/2 \/ 8/);assert.match(await tabs[id].locator('.machine-feedback').textContent(),/previously checked/);
+    await tabs[id].waitForFunction(()=>document.querySelector('[data-machine-progress]').textContent.startsWith('2 / 9'));
+    await tabs[id].reload();assert.match(await tabs[id].locator('[data-machine-progress]').textContent(),/2 \/ 9/);assert.match(await tabs[id].locator('.machine-feedback').textContent(),/previously checked/);
    }
    await shared.close();
   }
   console.log('PASS cross-tab machine progress preserved and updated in both completion orders');
   const prior=await browser.newContext({serviceWorkers:'block'}),width=await prior.newPage();
   await prior.addInitScript(()=>{for(const id of ['pointer','branch','stride'])localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');});
-  await width.goto(url+'#/architecture/width');assert.match(await width.locator('[data-machine-progress]').textContent(),/3 \/ 8/);
+  await width.goto(url+'#/architecture/width');assert.match(await width.locator('[data-machine-progress]').textContent(),/3 \/ 9/);
   await width.locator('[name=signed]').fill('-1');await width.locator('[name=unsigned]').fill('255');await width.getByRole('button',{name:'Check transfer'}).click();
-  await width.reload();assert.match(await width.locator('[data-machine-progress]').textContent(),/4 \/ 8/);assert.match(await width.locator('.machine-feedback').textContent(),/previously checked/);
+  await width.reload();assert.match(await width.locator('[data-machine-progress]').textContent(),/4 \/ 9/);assert.match(await width.locator('.machine-feedback').textContent(),/previously checked/);
   await prior.close();console.log('PASS prior three machine flags preserved and fourth transfer persists');
 
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

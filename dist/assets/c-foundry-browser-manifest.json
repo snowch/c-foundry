@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1277078,
-  "sha256": "f93434f7e6770f5cd069a0af247138247d8aa3ac88311d4aaf90af7d241a62a9",
+  "bytes": 1278785,
+  "sha256": "4f73709eca181b3d45cb3810b7894722bad9b2f5cc398b3f09b98f059fe1a637",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 5829,
-      "sha256": "99f6291a597593332018396e6f24d36d96028b007311b43b458703f2bb2a19d3"
+      "bytes": 6542,
+      "sha256": "c94eb964dc6939a23b82c7f98234a7833e3e53c1a8a764d3fcf3391912eb0826"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 5511,
-      "sha256": "ed81c98b9bd50cec9fc0021b113ef9d10bb0877b8e6b1b970054a3077346ea4c"
+      "bytes": 7000,
+      "sha256": "dfe962e594500f62b90a0d9d58bb834aef228a77b1000d5de4f9bfc15eb0e883"
     },
     {
       "path": "native/architecture/branch.c",
@@ -783,6 +783,21 @@
       "path": "native/architecture/layout.h",
       "bytes": 273,
       "sha256": "741bfece15a972df170f292f2a8dce6315320accc95a764dfd963531baba28bd"
+    },
+    {
+      "path": "native/architecture/locality-driver.c",
+      "bytes": 573,
+      "sha256": "8b9261d1d503d082a8c58c3e3b2abe11bfd294631e2a81d5d482e6e3de5ec3fa"
+    },
+    {
+      "path": "native/architecture/locality.c",
+      "bytes": 357,
+      "sha256": "6d388eda5c3217bba54a8ae34a045593a12d004b125718bd6ce9574c5365b9ca"
+    },
+    {
+      "path": "native/architecture/locality.h",
+      "bytes": 347,
+      "sha256": "13400240ff88ab662a5ac1d88bcdcfdb56b9faf2cd9d41ff855a5a159487c457"
     },
     {
       "path": "native/architecture/loop-driver.c",
@@ -4603,6 +4618,11 @@
       "path": "tools/check_machine_layout.py",
       "bytes": 4165,
       "sha256": "4a62d19e31c40c3157204c34a110f532a81431ba562f93fb8530e1bdaa699811"
+    },
+    {
+      "path": "tools/check_machine_locality.py",
+      "bytes": 3063,
+      "sha256": "fa80ef62436d84a7d69405c8dff9720d68270dd5a2a39c827c793a9fa010a636"
     },
     {
       "path": "tools/check_machine_loop.py",
