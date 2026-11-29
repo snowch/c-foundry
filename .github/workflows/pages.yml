@@ -17,7 +17,8 @@ concurrency:
 jobs:
   test-and-package:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The cumulative browser, native-guest recovery and packaging checks can exceed 30 minutes.
+    timeout-minutes: 60
     steps:
       - name: Check out source
         uses: actions/checkout@v4
