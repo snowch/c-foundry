@@ -19496,6 +19496,33 @@
       "replacement": "Learn how to run examples and save work.",
       "disposition": "add",
       "rationale": "Accurate novice entry, saved offline runtime and documentation guidance; preserve machine path and actual link destinations."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[0]/p[6]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[0]/p[6]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Your TinyDB project: checkpoint 1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[0]/p[6]/#text[1]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "— implement and test an owned in-memory table.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     }
   ]
 }

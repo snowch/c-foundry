@@ -69,7 +69,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [Machine execution path](architecture-pilot.json): 9654 current items across 19 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 5080 current items across 184 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 2166 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 2169 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 156 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
@@ -77,12 +77,14 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Course navigation and breadcrumbs](shared-navigation.json): 18266 current fields across 591 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
+- [TinyDB capstone / checkpoint 1](tinydb-capstone.json): 398 current fields across the actual capstone route, Part 5 project entry, editable table starter, caller, reference and source guide/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
+
 These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.
 
 ## Remaining epic scope
 
-- Reconcile Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
+- Reconcile Browser Linux (launch variants, source and terminal controls), optional TSan reading, and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
-- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the continuous learner-owned TinyDB milestones described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
+- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the initial owned table checkpoint described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 
 Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.

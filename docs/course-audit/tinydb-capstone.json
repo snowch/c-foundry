@@ -1,0 +1,3643 @@
+{
+  "issue": 13,
+  "baseline": "626c175ae2beced8ab1e34f3703db9bb4b14425f",
+  "scope": "Actual capstone route, Part 5 entry, owned in-memory checkpoint contract and initial/reference C plus independent caller, source guide and project build path. Later integration not implemented.",
+  "items": [
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone@id",
+      "kind": "attribute",
+      "original": "capstone-view",
+      "replacement": "capstone-view",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/a[1]@href",
+      "kind": "attribute",
+      "original": "#/course",
+      "replacement": "#/part/5",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/a[1]/#text[0]",
+      "kind": "text",
+      "original": "← Course contents",
+      "replacement": "← Part 5: Build TinyDB",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/h1[3]/#text[0]",
+      "kind": "text",
+      "original": "Build your TinyDB project",
+      "replacement": "Build your TinyDB project",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[5]/#text[0]",
+      "kind": "text",
+      "original": "Store rows, execute commands, and test how your project responds to an interrupted write.",
+      "replacement": "Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the in-memory table below. Later topics currently provide separate worked examples and workshops, not an assembled database.",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/h2[1]/#text[0]",
+      "kind": "text",
+      "original": "Follow an insert",
+      "replacement": "From a command to a row — road map",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[1]/#text[0]",
+      "kind": "text",
+      "original": "Command text",
+      "replacement": "Command text",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[1]/code[1]/#text[0]",
+      "kind": "text",
+      "original": "INSERT INTO people VALUES (1, 'Ada', 90);",
+      "replacement": "INSERT INTO people VALUES (1, 'Ada', 90);",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/span[3]@aria-hidden",
+      "kind": "attribute",
+      "original": "true",
+      "replacement": "true",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/span[3]/#text[0]",
+      "kind": "text",
+      "original": "↓",
+      "replacement": "↓",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[5]/#text[0]",
+      "kind": "text",
+      "original": "Parser and executor",
+      "replacement": "Parser and executor (later checkpoint)",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[5]/code[1]/#text[0]",
+      "kind": "text",
+      "original": "Read the ID, name, and score",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/span[7]@aria-hidden",
+      "kind": "attribute",
+      "original": "true",
+      "replacement": "true",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/span[7]/#text[0]",
+      "kind": "text",
+      "original": "↓",
+      "replacement": "↓",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[9]/#text[0]",
+      "kind": "text",
+      "original": "Stored row",
+      "replacement": "Logical row (checkpoint 1)",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[9]/code[1]/#text[0]",
+      "kind": "text",
+      "original": "{ id: 1, name: \"Ada\", score: 90 }",
+      "replacement": "{ id: 1, name: \"Ada\", score: 90 }",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/button[5]@id",
+      "kind": "attribute",
+      "original": "start-db",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/button[5]/#text[0]",
+      "kind": "text",
+      "original": "Start with database foundations →",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/h2[1]/#text[0]",
+      "kind": "text",
+      "original": "What you’ll build",
+      "replacement": "Project checkpoints and related readings",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": "Represent a row",
+      "replacement": "1. Own in-memory rows — available",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/#text[0]",
+      "kind": "text",
+      "original": "Use a struct to hold its ID, name, and score.",
+      "replacement": "Implement and test insert, find, update and delete in the starter below. Revisit",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": "Insert and query",
+      "replacement": "2. Parse and execute commands — planned integration",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/#text[0]",
+      "kind": "text",
+      "original": "Parse commands and scan the table for matching rows.",
+      "replacement": "Explore",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": "Store rows in a file",
+      "replacement": "3. Persist rows and pages — planned integration",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/#text[0]",
+      "kind": "text",
+      "original": "Define the bytes another program needs to read them.",
+      "replacement": "Learn",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": "Find rows by key",
+      "replacement": "4. Find rows by key — planned integration",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/#text[0]",
+      "kind": "text",
+      "original": "Compare a scan with a B+ tree lookup on the same data.",
+      "replacement": "Compare",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[11]/section[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": "Recover committed changes",
+      "replacement": "5. Recover committed changes — planned integration",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[11]/section[0]/p[1]/#text[0]",
+      "kind": "text",
+      "original": "Check which updates a log replay can recover after an interruption.",
+      "replacement": "Study",
+      "disposition": "revise",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[9]/#text[0]",
+      "kind": "text",
+      "original": "The bundled C TinyDB in the command workspace supports basic commands and saved files. The project lessons use separate small programs to explore indexes, transactions, and recovery.",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[11]/a[0]@href",
+      "kind": "attribute",
+      "original": "#/workspace",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[11]/a[0]/#text[0]",
+      "kind": "text",
+      "original": "Run bundled TinyDB in the command workspace →",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "document title",
+      "kind": "text",
+      "original": "Build your TinyDB project · C Foundry",
+      "replacement": "Build your TinyDB project · C Foundry",
+      "disposition": "retain",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 11",
+      "kind": "runner",
+      "original": "parser.add_argument('project', choices=['record-store', 'binary-record'])",
+      "replacement": "parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb'])",
+      "disposition": "revise",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 17",
+      "kind": "runner",
+      "original": "module = 'store.c' if args.project == 'record-store' else 'record.c'",
+      "replacement": "module = {'record-store': 'store.c', 'binary-record': 'record.c', 'tinydb': 'table.c'}[args.project]",
+      "disposition": "revise",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 18",
+      "kind": "runner",
+      "original": "source = folder / '.reference' / module if args.reference else folder / module",
+      "replacement": "source = folder / '.reference' / module if args.reference else folder / module",
+      "disposition": "retain",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 22",
+      "kind": "runner",
+      "original": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
+      "replacement": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
+      "disposition": "retain",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 25",
+      "kind": "runner",
+      "original": "subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder), str(source), str(folder / 'tests.c'), '-o', str(binary)], check=True)",
+      "replacement": "subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder), str(source), str(folder / 'tests.c'), '-o', str(binary)], check=True)",
+      "disposition": "retain",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 26",
+      "kind": "runner",
+      "original": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
+      "replacement": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
+      "disposition": "retain",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 27",
+      "kind": "runner",
+      "original": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "disposition": "retain",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "Makefile",
+      "field": "project runner",
+      "kind": "runner",
+      "original": "python3 tools/project.py '$(PROJECT)' --compiler '$(CC)' $(if $(filter 1,$(REFERENCE)),--reference,) $(if $(filter 1,$(SANITIZE)),--sanitize,)",
+      "replacement": "python3 tools/project.py '$(PROJECT)' --compiler '$(CC)' $(if $(filter 1,$(REFERENCE)),--reference,) $(if $(filter 1,$(SANITIZE)),--sanitize,)",
+      "disposition": "retain",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/div[3]/div[5]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Read the ID, name, and score.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/p[5]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "The row notation above is an illustration, not a C initializer or file representation. Checkpoint 1 receives these fields through a C function rather than parsing SQL.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/button[7]@id",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "start-db",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[1]/button[7]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Read database foundations →",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/tables/1",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "row structures",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/tables/3",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/a[3]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "duplicate IDs and capacity limits",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[3]/section[0]/p[1]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": ".",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/parsing",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "parsing",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/execution",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/a[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "query execution",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[5]/section[0]/p[1]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": "in the current separate chapter examples.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/persistence/2",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "serialization without dumping raw structs",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/persistence/4",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/a[3]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "pager design",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[7]/section[0]/p[1]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": ".",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/planning/1",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "scans and index lookups",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ", and study",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/bplus-trees",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/a[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "B+ tree indexes",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[9]/section[0]/p[1]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": ".",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[11]/section[0]/p[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/5",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[11]/section[0]/p[1]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "log replay after simulated interruptions",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[11]/section[0]/p[1]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ". Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]@aria-labelledby",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "tinydb-checkpoint-one",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h2[1]@id",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "tinydb-checkpoint-one",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h2[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Checkpoint 1: build your owned table",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "After this checkpoint, explain how the table copies input names, returns a separate output row, rejects invalid input without changing existing rows, and preserves order when deleting a row. Read",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/structured-data",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "structures",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/arrays-strings",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/a[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "arrays and strings",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[3]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": "if needed.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h3[5]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1. Predict before editing",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[7]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Start empty. Insert (8, \"Lin\", 10), insert (3, \"Sam\", 20), delete ID 8, then insert (8, \"Lee\", 30). Predict the count, ID order, and result of finding ID 8. If the next find requests absent ID 17, what should happen to the output row and table?",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/details[9]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Compare your prediction",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/details[9]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Count 2; IDs 3, 8 in that order. Finding 8 copies (8, \"Lee\", 30) to the output row. Finding 17 returns DB_NOT_FOUND; the output row and logical table remain unchanged. Changing your copy must not change the table.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h3[11]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "2. Run the unfinished starter",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[13]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Open",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[13]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/linux",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[13]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[13]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ", and, if a guest is not running, choose Start Linux and wait for Linux is ready. This is the native compiler inside the emulated 32-bit Linux guest, not the inline code runner. In its terminal enter:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/pre[15]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "cd ~/work/c-foundry",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/pre[15]/command/1",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[17]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "The original starter compiles but fails at its first successful-insert check. If you previously edited this project, inspect your actual result instead. Do not restore the original over your work.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h3[19]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "3. Implement the contract",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[21]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Read",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[21]/code[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "native/projects/tinydb/table.h",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[21]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[21]/code[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "native/projects/tinydb/README.md",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[21]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": ". Edit only the starter module for now; leave the provided tests unchanged:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/pre[23]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "nano native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[25]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "In nano, Ctrl+O then Enter saves; Ctrl+X exits. Initialize a table of up to 16 rows. IDs must be positive, names 1–31 bytes before their terminator, and scores 0–100. The table owns inline row values, so it needs no allocations. The input string must be a valid terminated string; the caller owns the separate output row. Reject invalid fields before duplicate IDs, then full capacity on insert. A failed operation must not change the logical table or output. Keep the other rows in their original relative order on deletion.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h3[27]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "4. Run the tests again",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/pre[29]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[31]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Inspect the first failed check and trace the operation. The expected successful line begins “PASS TinyDB checkpoint 1”. Explain why the tests modify the input name and output row, why a full table still rejects a duplicate, and how the deleted slot becomes reusable. These are selected contract tests, not a proof of mastery or production correctness.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/details[33]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Separate reference after your attempt",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/details[33]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Compare the reference against the same tests. This does not replace the starter or your edits.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/details[33]/pre[2]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/details[33]/p[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "On a native host with a supported sanitizer toolchain, add SANITIZE=1 to the command. A clean sanitizer result covers executed paths only.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/h3[35]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "5. Keep your work",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Continue in the same",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/code[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "native/projects/tinydb",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "directory. The guest filesystem is temporary. Before stopping, return to the",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/linux",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/a[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Browser Linux",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": "page, choose Export work archive, and verify the download. Use the",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/a[5]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/setup",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/a[5]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "setup and recovery guide",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[37]/#text[6]",
+      "kind": "text",
+      "original": null,
+      "replacement": "to restore that course snapshot into a fresh guest and check your edited table.c before continuing. Do not unpack the original bundle over your edits. Browser reading marks and editor drafts are not backups.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[39]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Also download the learner-owned module separately, especially before changing course versions:",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/pre[41]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[43]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Keep this file with your work archive. In a fresh prepared guest, upload the intended file with its exact name table.c using Upload and save files. Inspect",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[43]/code[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "~/table.c",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[43]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and the destination first; if the destination contains your edits already, stop. To restore the saved module over an untouched starter only, use",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[43]/code[3]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/section[9]/p[43]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and confirm only if you intend that replacement. Rerun the tests. This restores your module without replacing later course tools or tests.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/h2[11]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Separate bundled demonstration",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[13]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[15]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/workspace",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/p[15]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Run bundled TinyDB in the command workspace →",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/course-presentation.js",
+      "field": "part 5 project link",
+      "kind": "text",
+      "original": null,
+      "replacement": "Your TinyDB project: checkpoint 1 — implement and test an owned in-memory table.",
+      "disposition": "add",
+      "rationale": "Provide a real entry to the available checkpoint without presenting planned integration as already implemented."
+    },
+    {
+      "source": "dist/course-presentation.js",
+      "field": "part 5 project destination",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/capstone",
+      "disposition": "add",
+      "rationale": "Provide a real entry to the available checkpoint without presenting planned integration as already implemented."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 1",
+      "kind": "guide",
+      "original": null,
+      "replacement": "# TinyDB — checkpoint 1: owned in-memory rows",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 3",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Keep this project directory for the later TinyDB checkpoints. This checkpoint",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 4",
+      "kind": "guide",
+      "original": null,
+      "replacement": "implements only a bounded C17 table; there is no parser, file format, index,",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 5",
+      "kind": "guide",
+      "original": null,
+      "replacement": "transaction, concurrent access, or network interface yet.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 7",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Prerequisites: [structures](https://snowch.github.io/c-foundry/#/chapter/structured-data),",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 8",
+      "kind": "guide",
+      "original": null,
+      "replacement": "[arrays](https://snowch.github.io/c-foundry/#/chapter/arrays-strings), and",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 9",
+      "kind": "guide",
+      "original": null,
+      "replacement": "[rows and in-memory tables](https://snowch.github.io/c-foundry/#/chapter/tables).",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 11",
+      "kind": "guide",
+      "original": null,
+      "replacement": "From the prepared repository root, run the starter before editing it:",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 13",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 14",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 15",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 17",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The untouched starter compiles but fails at the first successful insert check.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 18",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Read `native/projects/tinydb/table.h` for the contract; implement the TODOs in",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 19",
+      "kind": "guide",
+      "original": null,
+      "replacement": "`native/projects/tinydb/table.c`. Keep `tests.c` unchanged while working. Call db_init on a valid table object before the other C calls; they",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 20",
+      "kind": "guide",
+      "original": null,
+      "replacement": "require the initialized table; input strings must be accessible,",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 21",
+      "kind": "guide",
+      "original": null,
+      "replacement": "NUL-terminated strings; a non-null find output must be a separate caller-owned",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 22",
+      "kind": "guide",
+      "original": null,
+      "replacement": "row. Null input names and null find outputs are invalid. Positive IDs, 1–31",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 23",
+      "kind": "guide",
+      "original": null,
+      "replacement": "name bytes (excluding the terminator), and scores 0 through 100 are the accepted",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 24",
+      "kind": "guide",
+      "original": null,
+      "replacement": "domain. The table owns its inline copies, not the caller's input buffer. No",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 25",
+      "kind": "guide",
+      "original": null,
+      "replacement": "dynamic allocation is needed; rows exist only within the table's lifetime.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 26",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Reject invalid fields before duplicate IDs, then capacity for insert. Failed",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 27",
+      "kind": "guide",
+      "original": null,
+      "replacement": "operations change neither initialized logical rows nor the count nor any",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 28",
+      "kind": "guide",
+      "original": null,
+      "replacement": "caller output. Keep rows in insertion order; delete shifts the remaining",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 29",
+      "kind": "guide",
+      "original": null,
+      "replacement": "rows in order. Compare named fields, not padding bytes.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 31",
+      "kind": "guide",
+      "original": null,
+      "replacement": "**Predict first:** Starting empty, insert (8, \"Lin\", 10), insert (3, \"Sam\", 20),",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 32",
+      "kind": "guide",
+      "original": null,
+      "replacement": "erase ID 8, then insert (8, \"Lee\", 30). What are the count, ID order, and the",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 33",
+      "kind": "guide",
+      "original": null,
+      "replacement": "copied result of finding ID 8? What happens to the result and table when a",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 34",
+      "kind": "guide",
+      "original": null,
+      "replacement": "find of ID 17 fails? Check your answers on the capstone page, then add your",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 35",
+      "kind": "guide",
+      "original": null,
+      "replacement": "own caller test in a separate scratch file if desired.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 37",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Run the checks after each change:",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 39",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 40",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 41",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 43",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The expected final line begins \"PASS TinyDB checkpoint 1\". Read the first",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 44",
+      "kind": "guide",
+      "original": null,
+      "replacement": "failure and trace the operation. Try changing the caller's input buffer and",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 45",
+      "kind": "guide",
+      "original": null,
+      "replacement": "the copied output after insertion/finding. The provided independent tests",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 46",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cover those ownership boundaries, invalid and absent values, duplicate/full",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 47",
+      "kind": "guide",
+      "original": null,
+      "replacement": "precedence, updates, deletion order, unchanged logical state after failure,",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 48",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and reuse. Passing these selected tests is not proof of total correctness.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 49",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Compare the separate reference only after your own attempt:",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 51",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 52",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 53",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 55",
+      "kind": "guide",
+      "original": null,
+      "replacement": "This compiles `.reference/table.c` against the same tests and does not replace",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 56",
+      "kind": "guide",
+      "original": null,
+      "replacement": "your starter or edits. On a supported native host, additionally run",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 57",
+      "kind": "guide",
+      "original": null,
+      "replacement": "`make project PROJECT=tinydb SANITIZE=1` (or add REFERENCE=1 for the reference).",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 58",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Sanitizer availability varies; a clean result covers executed paths only.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 60",
+      "kind": "guide",
+      "original": null,
+      "replacement": "In Browser Linux the prepared repository is `~/work/c-foundry`.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 61",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Use `nano native/projects/tinydb/table.c` from there (Ctrl+O, Enter, Ctrl+X).",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 62",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The compiler is native to the emulated Linux guest, not the inline Wasm",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 63",
+      "kind": "guide",
+      "original": null,
+      "replacement": "compiler. Keep editing this same project directory. Before stopping the",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 64",
+      "kind": "guide",
+      "original": null,
+      "replacement": "temporary guest, use **Export work archive** on the Browser Linux page and",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 65",
+      "kind": "guide",
+      "original": null,
+      "replacement": "verify the download. Restore the archive into a fresh session using the",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 66",
+      "kind": "guide",
+      "original": null,
+      "replacement": "[setup and recovery guide](https://snowch.github.io/c-foundry/#/setup); verify",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 67",
+      "kind": "guide",
+      "original": null,
+      "replacement": "your own table.c before continuing. Do not unpack the original bundle over",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 68",
+      "kind": "guide",
+      "original": null,
+      "replacement": "your edits. Also export your learner module separately before changing course",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 69",
+      "kind": "guide",
+      "original": null,
+      "replacement": "versions:",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 71",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 72",
+      "kind": "guide",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 73",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 75",
+      "kind": "guide",
+      "original": null,
+      "replacement": "In a fresh prepared guest, upload the intended file under its exact name",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 76",
+      "kind": "guide",
+      "original": null,
+      "replacement": "table.c using Upload and save files. Inspect ~/table.c and the destination",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 77",
+      "kind": "guide",
+      "original": null,
+      "replacement": "first. If the destination already contains your edits, stop. For an",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 78",
+      "kind": "guide",
+      "original": null,
+      "replacement": "untouched starter only, explicitly restore that saved module with",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 79",
+      "kind": "guide",
+      "original": null,
+      "replacement": "`cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c` and confirm",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 80",
+      "kind": "guide",
+      "original": null,
+      "replacement": "only if you intend the replacement; rerun checks. This preserves the new",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 81",
+      "kind": "guide",
+      "original": null,
+      "replacement": "course tools and tests. Keep backups until recovery is verified.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 82",
+      "kind": "guide",
+      "original": null,
+      "replacement": "The bundled TinyDB in the separate command workspace is a",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/README.md",
+      "field": "line 83",
+      "kind": "guide",
+      "original": null,
+      "replacement": "different implementation, not this checkpoint or your saved work.",
+      "disposition": "add",
+      "rationale": "Keep the exact contract, actual toolchain commands, independent prediction, edited/reference distinction and guest backup limits aligned with the project."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#ifndef TINYDB_TABLE_H",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 2",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#define TINYDB_TABLE_H",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <stddef.h>",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 5",
+      "kind": "C source",
+      "original": null,
+      "replacement": "enum { DB_CAPACITY = 16, DB_NAME_MAX = 31 };",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 6",
+      "kind": "C source",
+      "original": null,
+      "replacement": "typedef enum { DB_OK, DB_INVALID, DB_DUPLICATE, DB_FULL, DB_NOT_FOUND } DbStatus;",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 7",
+      "kind": "C source",
+      "original": null,
+      "replacement": "typedef struct { int id; char name[DB_NAME_MAX + 1]; int score; } DbRow;",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "typedef struct { DbRow rows[DB_CAPACITY]; size_t count; } DbTable;",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Initialize a valid table object with db_init before other calls.",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* Other calls require that initialized table and valid pointers as documented.",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 12",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* IDs are positive, scores 0..100, names terminated 1..31 byte strings.",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* The table owns inline row values, not the caller's string or output object.",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* Failed operations leave the table and any output row unchanged. */",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 15",
+      "kind": "C source",
+      "original": null,
+      "replacement": "void db_init(DbTable *table);",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Reject invalid input, then duplicate ID, then full capacity. */",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_insert(DbTable *table, int id, const char *name, int score);",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 18",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Reject invalid ID or null output, then search. Copy to a separate caller-owned",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 19",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* output row; no borrowed pointer escapes. */",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 20",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_find(const DbTable *table, int id, DbRow *out);",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Reject invalid fields before search. Replace name and score only, keeping ID",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* and insertion order. */",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_update(DbTable *table, int id, const char *name, int score);",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 24",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Reject invalid ID before search. Remove the matching row and preserve the",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 25",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* relative order of remaining rows. A missing valid ID returns DB_NOT_FOUND. */",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_delete(DbTable *table, int id);",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.h",
+      "field": "line 27",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"table.h\"",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "void db_init(DbTable *table) {",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": null,
+      "replacement": "*table = (DbTable){0};",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 5",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 7",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_insert(DbTable *table, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)table; (void)id; (void)name; (void)score;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 9",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* TODO: validate fields, check duplicate and capacity, then copy a row. */",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_find(const DbTable *table, int id, DbRow *out) {",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)table; (void)id; (void)out;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 15",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* TODO: search only initialized rows, then copy a matching row. */",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_NOT_FOUND;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 19",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_update(DbTable *table, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 20",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)table; (void)id; (void)name; (void)score;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* TODO: validate before changing a matching row. */",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_NOT_FOUND;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 25",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_delete(DbTable *table, int id) {",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)table; (void)id;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 27",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* TODO: remove a matching row, shift remaining rows, adjust count. */",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 28",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_NOT_FOUND;",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/table.c",
+      "field": "line 29",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"table.h\"",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 2",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <stdio.h>",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 3",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <stdlib.h>",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <string.h>",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 6",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#define CHECK(test) do { if (!(test)) { fprintf(stderr, \"FAIL line %d: %s\\n\", __LINE__, #test); exit(1); } } while (0)",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Compare logical fields, not padding bytes. */",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 9",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static void expect_row(const DbRow *row, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(row->id == id);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(memchr(row->name, '\\0', sizeof row->name) != NULL);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 12",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(strcmp(row->name, name) == 0);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(row->score == score);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 15",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static void expect_same(const DbTable *table, const DbTable *before) {",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(table->count == before->count);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < table->count; ++i)",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 18",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&table->rows[i], before->rows[i].id, before->rows[i].name, before->rows[i].score);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 19",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "int main(void) {",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbTable db;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&db);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 24",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.count == 0);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 25",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbRow out = {99, \"untouched\", 23};",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 4, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 27",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 99, \"untouched\", 23);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 28",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 4) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 29",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 4, \"Grace\", 28) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 31",
+      "kind": "C source",
+      "original": null,
+      "replacement": "char input[] = \"Ada\";",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 32",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 4, input, 0) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 33",
+      "kind": "C source",
+      "original": null,
+      "replacement": "input[0] = 'X';",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 34",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 7, \"Grace\", 100) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 35",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 4, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 36",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 4, \"Ada\", 0);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 37",
+      "kind": "C source",
+      "original": null,
+      "replacement": "out.name[0] = 'Y';",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 38",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 4, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 39",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 4, \"Ada\", 0);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 40",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 7, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 41",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 7, \"Grace\", 100);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 43",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbTable before = db;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 44",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 4, \"duplicate\", 13) == DB_DUPLICATE);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 45",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 0, \"invalid\", 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 46",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 5, NULL, 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 47",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 5, \"\", 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 48",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 5, \"12345678901234567890123456789012\", 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 49",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 5, \"valid\", -1) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 50",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 5, \"valid\", 101) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 51",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 52",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Validation must precede lookup, including when the ID is absent.",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 53",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* Check the entire logical table immediately after each failed update. */",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 54",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 0, \"valid\", 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 55",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 56",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, -1, \"valid\", 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 57",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 58",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 4, NULL, 13) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 59",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 60",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 4, \"valid\", 101) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 61",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 62",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 8, \"\", 20) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 63",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 64",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 8, \"absent\", -1) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 65",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 66",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 8, \"absent\", 20) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 67",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 68",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* The nonempty table must also preserve a prior successful output row. */",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 69",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 17, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 70",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 7, \"Grace\", 100);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 71",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 72",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, -1) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 73",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 8) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 74",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, -1, &out) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 75",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 7, \"Grace\", 100);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 76",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 4, NULL) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 77",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 79",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_update(&db, 4, \"1234567890123456789012345678901\", 42) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 80",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 4, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 81",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 4, \"1234567890123456789012345678901\", 42);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 82",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.rows[0].id == 4 && db.rows[1].id == 7);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 83",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (int id = 10; id < 10 + DB_CAPACITY - 2; ++id)",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 84",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, id, \"fill\", id) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 85",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.count == DB_CAPACITY);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 86",
+      "kind": "C source",
+      "original": null,
+      "replacement": "before = db;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 87",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 99, \"overflow\", 70) == DB_FULL);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 88",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 4, \"dupe while full\", 70) == DB_DUPLICATE);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 89",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 99, \"\", 70) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 90",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_same(&db, &before);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 91",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 11) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 92",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.count == DB_CAPACITY - 1);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 93",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < db.count; ++i) {",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 94",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t original = i < 3 ? i : i + 1;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 95",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&db.rows[i], before.rows[original].id, before.rows[original].name, before.rows[original].score);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 96",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 97",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 11, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 98",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 99, \"reused slot\", 70) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 99",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&db.rows[DB_CAPACITY - 1], 99, \"reused slot\", 70);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 100",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 4) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 101",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db.rows[0].id == 7);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 102",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_delete(&db, 99) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 103",
+      "kind": "C source",
+      "original": null,
+      "replacement": "while (db.count) CHECK(db_delete(&db, db.rows[0].id) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 104",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 7, &out) == DB_NOT_FOUND);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 105",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&db, 12, \"new\", 33) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 106",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_find(&db, 12, &out) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 107",
+      "kind": "C source",
+      "original": null,
+      "replacement": "expect_row(&out, 12, \"new\", 33);",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 108",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 1: copy ownership, validation, insert/find/update/delete, order, capacity, failure invariants and reuse\");",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 109",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/tests.c",
+      "field": "line 110",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include \"table.h\"",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 2",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#include <string.h>",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": null,
+      "replacement": "void db_init(DbTable *table) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 5",
+      "kind": "C source",
+      "original": null,
+      "replacement": "*table = (DbTable){0};",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 6",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 8",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static int valid_fields(int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 9",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return id > 0 && name && name[0] && strlen(name) <= DB_NAME_MAX",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": null,
+      "replacement": "&& score >= 0 && score <= 100;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 11",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static size_t locate(const DbTable *table, int id) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < table->count; ++i)",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 15",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (table->rows[i].id == id) return i;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 16",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return table->count;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 17",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 19",
+      "kind": "C source",
+      "original": null,
+      "replacement": "static DbRow row_value(int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 20",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbRow row = {.id = id, .score = score};",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 21",
+      "kind": "C source",
+      "original": null,
+      "replacement": "memcpy(row.name, name, strlen(name) + 1);",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 22",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return row;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 23",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 25",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_insert(DbTable *table, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 26",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!valid_fields(id, name, score)) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 27",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (locate(table, id) != table->count) return DB_DUPLICATE;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 28",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (table->count == DB_CAPACITY) return DB_FULL;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 29",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table->rows[table->count++] = row_value(id, name, score);",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 30",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 31",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 33",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_find(const DbTable *table, int id, DbRow *out) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 34",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (id <= 0 || !out) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 35",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t i = locate(table, id);",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 36",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (i == table->count) return DB_NOT_FOUND;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 37",
+      "kind": "C source",
+      "original": null,
+      "replacement": "*out = table->rows[i];",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 38",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 39",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 41",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_update(DbTable *table, int id, const char *name, int score) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 42",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (!valid_fields(id, name, score)) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 43",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t i = locate(table, id);",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 44",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (i == table->count) return DB_NOT_FOUND;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 45",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table->rows[i] = row_value(id, name, score);",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 46",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 47",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 49",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbStatus db_delete(DbTable *table, int id) {",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 50",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (id <= 0) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 51",
+      "kind": "C source",
+      "original": null,
+      "replacement": "size_t i = locate(table, id);",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 52",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (i == table->count) return DB_NOT_FOUND;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 53",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (; i + 1 < table->count; ++i) table->rows[i] = table->rows[i + 1];",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 54",
+      "kind": "C source",
+      "original": null,
+      "replacement": "table->rows[--table->count] = (DbRow){0};",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 55",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/table.c",
+      "field": "line 56",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Keep the separate valid C17 reference distinct from the editable unfinished starter."
+    },
+    {
+      "source": "Makefile",
+      "field": "reference check",
+      "kind": "runner",
+      "original": null,
+      "replacement": "$(MAKE) project PROJECT=tinydb REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "Makefile",
+      "field": "project regression",
+      "kind": "runner",
+      "original": null,
+      "replacement": "python3 tools/check_tinydb_project.py --compiler '$(CC)'",
+      "disposition": "add",
+      "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    }
+  ]
+}
