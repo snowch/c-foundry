@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "snowch/c-foundry",
+  "status": "IDLE",
+  "run_id": null,
+  "role": null,
+  "started_at": null,
+  "finished_at": "2026-11-29T20:04:53Z",
+  "outcome": "Initialized after #82, #83 and #85 merged; all three work slots free; pending issues #76, #77, #78.",
+  "handoffs": [
+    "https://github.com/snowch/c-foundry/pull/85"
+  ]
+}
