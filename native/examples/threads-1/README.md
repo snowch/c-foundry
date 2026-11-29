@@ -61,7 +61,7 @@ joined=4 sum=20
 
 Create the four Job objects and start their workers, then join in array index order. The actual printed job rows show inputs and results 1→2, 2→4, 3→6 and 4→8. The running sum reaches 20 regardless of worker scheduling.
 
-**Actual rows printed by main after the joins**
+**Starter rows printed after each corresponding join; running sum derived from the source, not printed per row**
 
 | Job index | Input | Result | Running sum |
 | --- | --- | --- | --- |

@@ -2605,7 +2605,11 @@ async function verifyChapter(browser, url, chapter, cases) {
     if (cases.joinedThreadsWorkshop) {
       for (const topic of [1,2,3]) {
         await page.goto(url+'#/chapter/threads/'+topic);
-        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['0','1','2','3']);
+        if(topic===1){
+          const table=page.locator('.lesson-table');
+          assert.deepEqual(await table.locator('tbody th').allTextContents(),['0','1','2','3']);
+          assert.match(await table.textContent(),/after each corresponding join; running sum derived from the source, not printed per row/);
+        }
         if(topic===3){
           assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['Before barrier','After both snapshots','Final','Whole increment run']);
           assert.match(await page.locator('.lesson-table').textContent(),/not a runtime trace/);
@@ -2620,6 +2624,9 @@ async function verifyChapter(browser, url, chapter, cases) {
         assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
         assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
       }
+      await page.goto(url+'#/chapter/threads');
+      assert.match(await page.locator('#preview-content h1').textContent(),/Threads, lifetimes, and shared state/);
+      assert.match(await page.locator('#preview-content .lesson-deck').textContent(),/not process creation or interprocess communication/);
       await page.goto(url+'#/chapter/threads/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/make example EXAMPLE=threads-3 CC=gcc/);

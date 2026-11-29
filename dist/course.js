@@ -1615,7 +1615,7 @@ window.COURSE = {
     },
     {
       "id": "threads",
-      "title": "Processes, threads, and shared state",
+      "title": "Threads, lifetimes, and shared state",
       "part": 7,
       "number": 35,
       "topics": [

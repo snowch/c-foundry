@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1182260,
-  "sha256": "7001a2af7ffc2353ebb1c8d589c003a5e9786d68d943cf3ef07d750a0b8428d6",
+  "bytes": 1182420,
+  "sha256": "8ca511fcf817f4bc26be85c324ea3405c2874cd79b45b06709edf60812dac8f1",
   "files": [
     {
       "path": "LICENSE",
@@ -981,8 +981,8 @@
     },
     {
       "path": "native/chapters/threads/README.md",
-      "bytes": 16212,
-      "sha256": "5b2b7c9f83837ca7fd8448848b57a89e1bcf0f414e51d9dba3732c57a38835b6"
+      "bytes": 16675,
+      "sha256": "df2af1b2dc6542ba463f48fb111cf4905c71f529c41451c83e0e61cd12f664cc"
     },
     {
       "path": "native/chapters/trees-heaps/README.md",
@@ -1002,7 +1002,7 @@
     {
       "path": "native/course.json",
       "bytes": 55168,
-      "sha256": "f1b624d4e4b27557505315e59dfc5c81ec062af86e0059c16d715245bd1ed230"
+      "sha256": "3f717788986641962abade9eeb63de40d7bfd2ba444e34ae29dae8acb278fcb0"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -3366,8 +3366,8 @@
     },
     {
       "path": "native/examples/threads-1/README.md",
-      "bytes": 4021,
-      "sha256": "dfcb264c0d6ffcd3ffc1f6293cf9be9a25ff7b33686139d7fbfbca046d878ee9"
+      "bytes": 4086,
+      "sha256": "e46dfeaa8627a89cbb107848a5cc84b3c5928e1d27d5c027260889c2095b271c"
     },
     {
       "path": "native/examples/threads-1/main.c",
@@ -3386,8 +3386,8 @@
     },
     {
       "path": "native/examples/threads-3/README.md",
-      "bytes": 5986,
-      "sha256": "da0fb8529fe2a966efd92c36e01895b2082bb68bb9944cc46db1d00f2a64dbec"
+      "bytes": 6252,
+      "sha256": "3db3f3d1cf556e4e08081fd49b691489775e16d0af48708e59d4d02a2338c9eb"
     },
     {
       "path": "native/examples/threads-3/main.c",

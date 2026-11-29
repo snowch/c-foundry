@@ -4,17 +4,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 35.3 Data races and reproducible interleavings
 
-A C data race concerns conflicting accesses from different threads, at least one non-atomic, without the required happens-before ordering. A logical lost update can occur even with mutex-protected reads and writes.
+Conflicting accesses target the same memory location and at least one modifies it. A C data race occurs when conflicting accesses are in different threads, at least one is non-atomic, and neither happens before the other. A logical lost update can occur even when every access is synchronized.
 
-Both runs begin with an independently initialized Experiment and two workers. In the split run each worker reads value under gate, unlocks, and reaches the two-party barrier. Both therefore hold the local copy zero before either writes. Each later locks and stores copy+increment; the second overwrites the first. In the whole run both reach the barrier before the protected read-modify-write; the lock serializes complete increments. Every shared value access by workers uses the same mutex. main reads only after both joins, then destroys the synchronization objects. The immutable policy and increment fields are initialized before creation.
-
-### Mutual exclusion protects a complete critical section
-
-Every participating access must follow the same locking contract.
-
-Thread A locks mutex m, reads and updates shared state, then unlocks m. Thread B must acquire that same mutex before accessing the protected state. If A holds m, B waits to acquire it. The mutex must cover the complete invariant-changing operation, not just one convenient line.
-
-Mutual exclusion requires all relevant accesses to use the protocol. Unsynchronized ordinary C data races have undefined behavior.
+Happens-before is an ordering guarantee: the initialization before a successful pthread_create is visible to the worker, its completed accesses precede a successful join return, and an unlock synchronizes protected work with a later acquisition of the same mutex. The mutex permits one holder of the protected region at a time. The two-party barrier waits for both workers; it is a rendezvous, not mutual exclusion. Both runs begin with independently initialized Experiment objects. In the split run each worker reads value under gate, unlocks and reaches the barrier. Both therefore hold the local copy zero before either writes. The first locked write stores the increment using the still-current zero; the second stores the same increment using a stale zero, losing the first update. In the whole run both reach the barrier before the protected read-modify-write; the lock serializes complete increments. Every worker access to the shared value uses the same mutex. main reads only after both joins, then destroys the synchronization objects. The immutable policy and increment are initialized before creation.
 
 ### main.c
 
@@ -98,14 +90,14 @@ The split run prints 1 for two attempts of +1; whole prints 2. The barrier sched
 
 **Watch for:** Race-free individual reads and writes do not guarantee the application operation is indivisible. Do not remove locks: ordinary C conflicting unsynchronized non-atomic access can have undefined behavior.
 
-**Check:** Which region must be protected to guarantee both increments contribute?
+**Check:** Why does separate=1 show a logical lost update rather than an ordinary C data race?
 
-1. The entire read-modify-write for each worker
-2. Only each separate read and write
+1. Each worker access to value holds gate, but the second write uses the old snapshot
+2. Any result smaller than the expected total proves an unsynchronized memory access
 
 <details><summary>Answer</summary>
 
-The entire read-modify-write for each worker. The whole increment must use the same lock for its read and write. In the split version both protected snapshots are stale by the time the writes complete.
+Each worker access to value holds gate, but the second write uses the old snapshot. Both snapshots and both writes are mutex-protected, so the shared accesses are ordered. The second write uses the stale zero after the first write; the application operation is not indivisible. Whole-increment locking keeps the read, addition and write under one acquisition.
 
 </details>
 
