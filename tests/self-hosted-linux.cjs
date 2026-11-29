@@ -1,5 +1,6 @@
 // Run the real guest from the course UI with every off-project request denied.
 const {chromium}=require('playwright');
+const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 (async()=>{
  const kind=process.argv[2],root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -52,6 +53,19 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__LOCALITY_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    console.log('PASS actual guest GCC/Clang row/column traversal with original, edited and boundary C results; no physical cache timing');
+   // Run lab in Linux uses RUN_ONLY=1 and prints stdout. The normal
+   // check target instead prints only PASS after comparing stdout internally.
+   await send('cd /root/work/c-foundry && make example EXAMPLE=threads-3 RUN_ONLY=1 CC=gcc && echo __TSAN_FIXTURE_ORIGINAL__');
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__TSAN_FIXTURE_ORIGINAL__\r?(?:\n|$)/.test(foundryLinux.getTranscript())&&/(?:^|[\r\n])separate=1 whole=2 expected=2\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   await send(`cd /root/work/c-foundry && scratch=$(mktemp -d) && sed 's/int increment = 1;/int increment = 2;/' native/examples/threads-3/main.c > "$scratch/main.c" && gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -pthread "$scratch/main.c" -o "$scratch/demo" && "$scratch/demo" && echo __TSAN_FIXTURE_EDITED__`);
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__TSAN_FIXTURE_EDITED__\r?(?:\n|$)/.test(foundryLinux.getTranscript())&&/(?:^|[\r\n])separate=2 whole=4 expected=4\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   await send(tsanProbe);
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__TSAN_PROBE_DONE__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   const tsanResult=classifyTsan(await output());
+   assert.equal(tsanResult.outcome,'missing-link-support','Guest TSan probe requires investigation: '+JSON.stringify(tsanResult));
+   console.log('Guest TSan capability evidence: '+JSON.stringify(tsanResult));
+   console.log('PASS actual synchronized original and edited lost-update output; current guest TSan unavailable as documented');
+
 
    // The full seven-variant mutation suite runs in required native CI. In the
    // slower guest, verify the actual untouched starter and separate reference

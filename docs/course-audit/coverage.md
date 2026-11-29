@@ -79,11 +79,13 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [TinyDB capstone / checkpoint 1](tinydb-capstone.json): 398 current fields across the actual capstone route, Part 5 project entry, editable table starter, caller, reference and source guide/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
+- [Optional ThreadSanitizer reading](shared-tsan.json): 112 current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).
+
 These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.
 
 ## Remaining epic scope
 
-- Reconcile Browser Linux (launch variants, source and terminal controls), optional TSan reading, and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
+- Reconcile Browser Linux (launch variants, source and terminal controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
 - Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the initial owned table checkpoint described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 

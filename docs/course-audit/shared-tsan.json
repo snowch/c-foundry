@@ -1,0 +1,1195 @@
+{
+  "issue": 13,
+  "baseline": "8e786b2bf848e457ce72aa38e1b66ba3b0f184b7",
+  "scope": "Actual optional ThreadSanitizer route, disclosures, links, source command, guide and existing synchronized fixture; no other runtime state or mastery certification.",
+  "items": [
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/a[0]@href",
+      "kind": "attribute",
+      "original": "#/chapter/concurrent-storage/4",
+      "replacement": "#/chapter/concurrent-storage/4",
+      "disposition": "retain",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/a[0]/span[0]/#text[0]",
+      "kind": "text",
+      "original": "← Concurrency testing",
+      "replacement": "← Shutdown, cancellation, and concurrency testing",
+      "disposition": "revise",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[1]/#text[0]",
+      "kind": "text",
+      "original": "Optional reading · no lab to complete",
+      "replacement": "Optional reading · no lab to complete",
+      "disposition": "retain",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h1[2]@tabindex",
+      "kind": "attribute",
+      "original": "-1",
+      "replacement": "-1",
+      "disposition": "retain",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h1[2]/#text[0]",
+      "kind": "text",
+      "original": "What ThreadSanitizer can tell you",
+      "replacement": "What ThreadSanitizer can tell you",
+      "disposition": "retain",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[3]/#text[0]",
+      "kind": "text",
+      "original": "ThreadSanitizer (TSan) observes executed memory accesses and synchronization to detect many data races. It is a useful debugging tool, not a proof that a concurrent program is correct.",
+      "replacement": "ThreadSanitizer (TSan) is a dynamic race detector. A supported compiler instruments code so its runtime can observe executed memory accesses and synchronization. It can report many data races, with access locations and call stacks. It does not prove that a concurrent program is correct.",
+      "disposition": "revise",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h2[4]/#text[0]",
+      "kind": "text",
+      "original": "A data race is different from a lost update",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[5]/#text[0]",
+      "kind": "text",
+      "original": "Unsynchronized conflicting ordinary C accesses, with at least one write, can form a data race and cause undefined behavior. Do not expect a particular wrong counter value as evidence. TSan can report accesses and call stacks when it observes a race.",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[6]/#text[0]",
+      "kind": "text",
+      "original": "The course’s protected-read/protected-write lost-update example is race-free at the individual-access level. It can still lose an application update. TSan need not report this logical bug: protecting the complete operation and testing its invariant are separate responsibilities.",
+      "replacement": "In C17, a data race involves conflicting accesses to the same memory location in different threads, at least one non-atomic, with neither ordered before the other by happens-before. Conflicting accesses include at least one modification. A data race causes undefined behavior: do not expect a particular wrong result or remove locks to produce one.",
+      "disposition": "revise",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h2[7]/#text[0]",
+      "kind": "text",
+      "original": "Where it fits",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[8]/#text[0]",
+      "kind": "text",
+      "original": "Run correctness fixtures, check ownership and lifetimes, and review synchronization first. A clean TSan run covers only the paths and schedules that executed. It does not establish deadlock freedom, transaction isolation, durability, or correctness on every machine.",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h2[9]/#text[0]",
+      "kind": "text",
+      "original": "Optional use outside this browser lab",
+      "replacement": "Use the existing synchronized demonstration",
+      "disposition": "revise",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[10]/#text[0]",
+      "kind": "text",
+      "original": "The self-hosted Browser Linux image used by this course does not currently have a working TSan runtime. Nothing in the course requires installing one or running this tool. On a separately configured supported compiler/runtime, a typical GCC command for your own program is:",
+      "replacement": "In the",
+      "disposition": "revise",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/pre[11]/command/0",
+      "kind": "command",
+      "original": "gcc -std=c17 -g -O1 -fsanitize=thread -pthread your_program.c -o checked",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/pre[11]/command/1",
+      "kind": "command",
+      "original": "./checked",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[12]/#text[0]",
+      "kind": "text",
+      "original": "Resolve the underlying conflicting accesses with a suitable mutex or atomic protocol, then rerun both the detector and your independent tests. The course’s optional",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[12]/code[1]/#text[0]",
+      "kind": "text",
+      "original": "make tsan",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[12]/#text[2]",
+      "kind": "text",
+      "original": "developer target checks the foundation demonstrations; it is not a requirement for any lesson.",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[0]@href",
+      "kind": "attribute",
+      "original": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[0]@target",
+      "kind": "attribute",
+      "original": "_blank",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[0]@rel",
+      "kind": "attribute",
+      "original": "noopener noreferrer",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[0]/#text[0]",
+      "kind": "text",
+      "original": "GCC instrumentation documentation (new tab)",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/#text[1]",
+      "kind": "text",
+      "original": "·",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[2]@href",
+      "kind": "attribute",
+      "original": "https://clang.llvm.org/docs/ThreadSanitizer.html",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[2]@target",
+      "kind": "attribute",
+      "original": "_blank",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[2]@rel",
+      "kind": "attribute",
+      "original": "noopener noreferrer",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[13]/a[2]/#text[0]",
+      "kind": "text",
+      "original": "Clang ThreadSanitizer documentation (new tab)",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[14]/a[0]@href",
+      "kind": "attribute",
+      "original": "#/chapter/concurrent-storage/4",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[14]/a[0]/span[0]/#text[0]",
+      "kind": "text",
+      "original": "Return to shutdown and concurrency testing →",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "document title",
+      "kind": "text",
+      "original": "What ThreadSanitizer can tell you · C Foundry",
+      "replacement": "What ThreadSanitizer can tell you · C Foundry",
+      "disposition": "retain",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "completion controls",
+      "kind": "state",
+      "original": "none",
+      "replacement": "none",
+      "disposition": "retain",
+      "rationale": "Keep prediction and answer voluntary and separate from reading marks or grading."
+    },
+    {
+      "source": "dist/part8.js",
+      "field": "linked original expected output",
+      "kind": "fixture",
+      "original": "separate=1 whole=2 expected=2",
+      "replacement": "separate=1 whole=2 expected=2",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 1",
+      "kind": "C source",
+      "original": "#define _POSIX_C_SOURCE 200809L",
+      "replacement": "#define _POSIX_C_SOURCE 200809L",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 2",
+      "kind": "C source",
+      "original": "#include <pthread.h>",
+      "replacement": "#include <pthread.h>",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 3",
+      "kind": "C source",
+      "original": "#include <stdbool.h>",
+      "replacement": "#include <stdbool.h>",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 4",
+      "kind": "C source",
+      "original": "#include <stdio.h>",
+      "replacement": "#include <stdio.h>",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 5",
+      "kind": "C source",
+      "original": "#include <stdlib.h>",
+      "replacement": "#include <stdlib.h>",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 7",
+      "kind": "C source",
+      "original": "#define CHECK(call) do { \\",
+      "replacement": "#define CHECK(call) do { \\",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 8",
+      "kind": "C source",
+      "original": "int error = (call); \\",
+      "replacement": "int error = (call); \\",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 9",
+      "kind": "C source",
+      "original": "if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\",
+      "replacement": "if (error) { fprintf(stderr, \"thread error %d\\n\", error); exit(1); } \\",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 10",
+      "kind": "C source",
+      "original": "} while (0)",
+      "replacement": "} while (0)",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 12",
+      "kind": "C source",
+      "original": "typedef struct {",
+      "replacement": "typedef struct {",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 13",
+      "kind": "C source",
+      "original": "pthread_mutex_t gate;",
+      "replacement": "pthread_mutex_t gate;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 14",
+      "kind": "C source",
+      "original": "pthread_barrier_t barrier;",
+      "replacement": "pthread_barrier_t barrier;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 15",
+      "kind": "C source",
+      "original": "int value, increment;",
+      "replacement": "int value, increment;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 16",
+      "kind": "C source",
+      "original": "bool whole;",
+      "replacement": "bool whole;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 17",
+      "kind": "C source",
+      "original": "} Experiment;",
+      "replacement": "} Experiment;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 19",
+      "kind": "C source",
+      "original": "void *update(void *arg) {",
+      "replacement": "void *update(void *arg) {",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 20",
+      "kind": "C source",
+      "original": "Experiment *e = arg;",
+      "replacement": "Experiment *e = arg;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 21",
+      "kind": "C source",
+      "original": "int copy = 0;",
+      "replacement": "int copy = 0;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 22",
+      "kind": "C source",
+      "original": "if (!e->whole) {",
+      "replacement": "if (!e->whole) {",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 23",
+      "kind": "C source",
+      "original": "CHECK(pthread_mutex_lock(&e->gate));",
+      "replacement": "CHECK(pthread_mutex_lock(&e->gate));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 24",
+      "kind": "C source",
+      "original": "copy = e->value;",
+      "replacement": "copy = e->value;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 25",
+      "kind": "C source",
+      "original": "CHECK(pthread_mutex_unlock(&e->gate));",
+      "replacement": "CHECK(pthread_mutex_unlock(&e->gate));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 26",
+      "kind": "C source",
+      "original": "}",
+      "replacement": "}",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 27",
+      "kind": "C source",
+      "original": "int result = pthread_barrier_wait(&e->barrier);",
+      "replacement": "int result = pthread_barrier_wait(&e->barrier);",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 28",
+      "kind": "C source",
+      "original": "if (result != 0 && result != PTHREAD_BARRIER_SERIAL_THREAD) exit(1);",
+      "replacement": "if (result != 0 && result != PTHREAD_BARRIER_SERIAL_THREAD) exit(1);",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 29",
+      "kind": "C source",
+      "original": "CHECK(pthread_mutex_lock(&e->gate));",
+      "replacement": "CHECK(pthread_mutex_lock(&e->gate));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 30",
+      "kind": "C source",
+      "original": "if (e->whole) e->value += e->increment;",
+      "replacement": "if (e->whole) e->value += e->increment;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 31",
+      "kind": "C source",
+      "original": "else e->value = copy + e->increment;",
+      "replacement": "else e->value = copy + e->increment;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 32",
+      "kind": "C source",
+      "original": "CHECK(pthread_mutex_unlock(&e->gate));",
+      "replacement": "CHECK(pthread_mutex_unlock(&e->gate));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 33",
+      "kind": "C source",
+      "original": "return NULL;",
+      "replacement": "return NULL;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 34",
+      "kind": "C source",
+      "original": "}",
+      "replacement": "}",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 36",
+      "kind": "C source",
+      "original": "int run_updates(bool whole, int increment) {",
+      "replacement": "int run_updates(bool whole, int increment) {",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 37",
+      "kind": "C source",
+      "original": "Experiment e;",
+      "replacement": "Experiment e;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 38",
+      "kind": "C source",
+      "original": "e.value = 0; e.increment = increment; e.whole = whole;",
+      "replacement": "e.value = 0; e.increment = increment; e.whole = whole;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 39",
+      "kind": "C source",
+      "original": "CHECK(pthread_mutex_init(&e.gate, NULL));",
+      "replacement": "CHECK(pthread_mutex_init(&e.gate, NULL));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 40",
+      "kind": "C source",
+      "original": "CHECK(pthread_barrier_init(&e.barrier, NULL, 2));",
+      "replacement": "CHECK(pthread_barrier_init(&e.barrier, NULL, 2));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 41",
+      "kind": "C source",
+      "original": "pthread_t a, b;",
+      "replacement": "pthread_t a, b;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 42",
+      "kind": "C source",
+      "original": "CHECK(pthread_create(&a, NULL, update, &e));",
+      "replacement": "CHECK(pthread_create(&a, NULL, update, &e));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 43",
+      "kind": "C source",
+      "original": "CHECK(pthread_create(&b, NULL, update, &e));",
+      "replacement": "CHECK(pthread_create(&b, NULL, update, &e));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 44",
+      "kind": "C source",
+      "original": "CHECK(pthread_join(a, NULL));",
+      "replacement": "CHECK(pthread_join(a, NULL));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 45",
+      "kind": "C source",
+      "original": "CHECK(pthread_join(b, NULL));",
+      "replacement": "CHECK(pthread_join(b, NULL));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 46",
+      "kind": "C source",
+      "original": "int final = e.value;",
+      "replacement": "int final = e.value;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 47",
+      "kind": "C source",
+      "original": "CHECK(pthread_barrier_destroy(&e.barrier));",
+      "replacement": "CHECK(pthread_barrier_destroy(&e.barrier));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 48",
+      "kind": "C source",
+      "original": "CHECK(pthread_mutex_destroy(&e.gate));",
+      "replacement": "CHECK(pthread_mutex_destroy(&e.gate));",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 49",
+      "kind": "C source",
+      "original": "return final;",
+      "replacement": "return final;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 50",
+      "kind": "C source",
+      "original": "}",
+      "replacement": "}",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 52",
+      "kind": "C source",
+      "original": "int main(void) {",
+      "replacement": "int main(void) {",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 53",
+      "kind": "C source",
+      "original": "int increment = 1;",
+      "replacement": "int increment = 1;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 54",
+      "kind": "C source",
+      "original": "int split = run_updates(false, increment);",
+      "replacement": "int split = run_updates(false, increment);",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 55",
+      "kind": "C source",
+      "original": "int whole = run_updates(true, increment);",
+      "replacement": "int whole = run_updates(true, increment);",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 56",
+      "kind": "C source",
+      "original": "printf(\"separate=%d whole=%d expected=%d\\n\", split, whole, 2 * increment);",
+      "replacement": "printf(\"separate=%d whole=%d expected=%d\\n\", split, whole, 2 * increment);",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 57",
+      "kind": "C source",
+      "original": "return 0;",
+      "replacement": "return 0;",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "native/examples/threads-3/main.c",
+      "field": "line 58",
+      "kind": "C source",
+      "original": "}",
+      "replacement": "}",
+      "disposition": "retain",
+      "rationale": "Verify the actual synchronized lost-update fixture, ordering and exact observed results; do not remove locks or claim a numerical result is a race."
+    },
+    {
+      "source": "docs/browser-linux.md",
+      "field": "optional toolchain guide",
+      "kind": "guide",
+      "original": "[ThreadSanitizer](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) is a reading page, outside lesson completion and required lab work. The self-hosted image does not currently provide working ASan/TSan toolchain combinations; normal labs use independent fixture and invariant checks. Optional external sanitizer commands in developer documentation are not course requirements. An emulator’s timing does not measure real multicore speedup or physical-device durability.",
+      "replacement": "[ThreadSanitizer](https://snowch.github.io/c-foundry/#/tools/threadsanitizer) is a reading page, outside lesson completion and required lab work. The self-hosted image does not currently provide working ASan/TSan toolchain combinations; normal labs use independent fixture and invariant checks. Optional external sanitizer commands in developer documentation are not course requirements. An emulator’s timing does not measure real multicore speedup or physical-device durability.",
+      "disposition": "retain",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "Makefile",
+      "field": "tsan developer target",
+      "kind": "command",
+      "original": "tsan:\n\t$(MAKE) check-native NATIVE_BUILD=.build/tsan CFLAGS='-std=c17 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=thread'",
+      "replacement": "tsan:\n\t$(MAKE) check-native NATIVE_BUILD=.build/tsan CFLAGS='-std=c17 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=thread'",
+      "disposition": "retain",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h2[5]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "A data race is different from a lost update",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/threads/3",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Data races and reproducible interleavings",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "and",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/a[3]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/coordination/1",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/a[3]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Mutexes and condition variables",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[7]/#text[4]",
+      "kind": "text",
+      "original": null,
+      "replacement": "for the ordering rules.",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[10]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/threads/3",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[10]/a[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "lost-update example",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[10]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ", each worker's read and write holds the mutex. The barrier ensures both workers have copied the old value before either writes. The individual shared accesses are ordered, but the split read-compute-write operation can lose an update. TSan need not report this logical bug.",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[11]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "With the original example, two attempts to add 1 print",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[11]/code[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "separate=1 whole=2 expected=2",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[11]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": ". The complete increment protected by the mutex meets the invariant; the separate read and write do not. To revisit the actual example in Browser Linux, open the lesson above, choose Open Browser Linux, then Run lab in Linux. The printed values above are for the untouched example. If you already edited the source, keep your edits and compare the actual result with your own prediction; use a fresh copy for the baseline. No sanitizer is required.",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/details[13]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Predict a different increment",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/details[13]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Keep every lock and the barrier. If both workers add 2 instead of 1, predict separate, whole and expected. Does the smaller separate result by itself demonstrate a C data race?",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/details[13]/details[2]/summary[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Compare your prediction",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/details[13]/details[2]/p[1]/code[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "separate=2 whole=4 expected=4",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/details[13]/details[2]/p[1]/#text[1]",
+      "kind": "text",
+      "original": null,
+      "replacement": ". Both separate workers copied zero and later write two, while the whole-operation lock allows the second worker to add to the first result. The split update is logically wrong, but its ordinary shared accesses are still mutex-protected. The numerical result alone does not establish a data race.",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h2[15]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Where the detector fits",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[16]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Run independent correctness fixtures, check ownership and lifetimes, and review synchronization. A TSan report is evidence to investigate: identify the conflicting accesses, check their ordering and repair the underlying synchronization protocol. Rerun the detector and your independent tests. An execution without a report does not establish that every path or schedule was covered, that uninstrumented code is safe, or that the program is free of deadlocks or transaction, isolation or durability bugs.",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/h2[18]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Optional native toolchain, outside Browser Linux",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[19]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "The prepared Browser Linux image does not currently provide a working TSan runtime. Nothing in the course requires installing one or running this tool. On a separately configured supported native Linux GCC and TSan runtime, from the course repository root, compile the synchronized example into a separate build output (inspect your own source first if you edited it):",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/pre[20]/command/0",
+      "kind": "command",
+      "original": null,
+      "replacement": "mkdir -p .build",
+      "disposition": "add",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/pre[20]/command/1",
+      "kind": "command",
+      "original": null,
+      "replacement": "gcc -std=c17 -g -O1 -fsanitize=thread -pthread native/examples/threads-3/main.c -o .build/tsan-lost-update",
+      "disposition": "add",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/pre[20]/command/2",
+      "kind": "command",
+      "original": null,
+      "replacement": ".build/tsan-lost-update",
+      "disposition": "add",
+      "rationale": "Check the actual optional native command, supported-toolchain limits, separate output and no required guest sanitizer."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[21]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "If the compiler or runtime rejects this command or fails before the program runs, the detector experiment is unavailable on that setup. That is not evidence about races. If it runs without a report, still inspect the printed separate, whole and expected results against the invariant. The optional",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[21]/code[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "make tsan",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[21]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "developer target builds and checks the foundation demonstrations with TSan; it is not required for any lesson.",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[0]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[0]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "GCC instrumentation documentation (online, internet required, new tab)",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/#text[1]",
+      "kind": "text",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "https://clang.llvm.org/docs/ThreadSanitizer.html",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[2]@target",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "_blank",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[2]@rel",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "noopener noreferrer",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[22]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clang ThreadSanitizer documentation (online, internet required, new tab)",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[23]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/concurrent-storage/4",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "#/tools/threadsanitizer/p[23]/a[0]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Return to shutdown and concurrency testing →",
+      "disposition": "add",
+      "rationale": "Explain the detector, C data race versus logical update, evidence limits and actual stable prerequisite/documentation routes."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "prediction when loaded",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Keep prediction and answer voluntary and separate from reading marks or grading."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "answer when loaded",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Keep prediction and answer voluntary and separate from reading marks or grading."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "prediction after disclosure",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Keep prediction and answer voluntary and separate from reading marks or grading."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "answer after disclosure",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Keep prediction and answer voluntary and separate from reading marks or grading."
+    },
+    {
+      "source": "dist/browser-linux.js",
+      "field": "answer after close",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Keep prediction and answer voluntary and separate from reading marks or grading."
+    }
+  ]
+}
