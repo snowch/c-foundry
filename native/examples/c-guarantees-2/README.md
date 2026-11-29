@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 32.2 Integer representation, alignment, object lifetime, and aliasing
 
-A pointer’s numeric appearance does not establish alignment, type compatibility, or object lifetime. Use character access and memcpy for representation transfers.
+Typed access needs a live object, correct type/alignment and valid bounds. Representation bytes are not a cast-created object.
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The example copies an unsigned integer’s object representation into an unsigned-char array and back into a compatible object. Access through unsigned char may inspect object bytes; casting arbitrary byte storage to a wider pointer can violate alignment and effective-type rules. None of these operations extend an object’s lifetime or permit access after free.
+memcpy copies sizeof source representation bytes between a uint32_t object and an unsigned-char array, then into a compatible existing uint32_t object. Character-type access can inspect object representation. A cast does not turn a declared character array into a uint32_t object; incompatible typed lvalues, incorrect alignment, expired lifetime and out-of-bounds access are separate problems. Copying the valid representation back into an existing compatible object is safe here; arbitrary bytes need not represent a valid value of another type. Allocated storage has its own effective-type rules distinct from declared arrays.
 
 ### main.c
 
@@ -31,13 +31,15 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Does the byte copy require treating the unsigned-char array as a uint32_t object?
+
 Output:
 
 ```text
 roundtrip=1 bytes=4
 ```
 
-On the supported eight-bit-byte targets, uint32_t occupies four bytes. The test compares restored value rather than assuming a host byte order.
+On the eight-bit-byte uint32_t targets the valid representation is four bytes and the round trip preserves its value. bytes=4 counts storage bytes, not native byte order. The explicit file codec elsewhere specifies byte order independently.
 
 **Watch for:** A byte-for-byte native representation round trip is not a portable external file encoding.
 
@@ -52,19 +54,22 @@ Alignment and object-type requirements may not be satisfied. memcpy transfers re
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/2). In main.c, change the source from 0x12345678 to 0x12345679. Run code and compare roundtrip= and bytes=. What does copying the object representation establish on this target? A portable file format still needs an explicit byte order.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/2). Change source from 0x12345678 to 0x12345679. Predict roundtrip=1 bytes=4. Add for (size_t i=0;i<sizeof bytes;++i) printf("%02x ",(unsigned)bytes[i]); then puts(""); before return to inspect actual representation bytes on this target. Do not infer a universal native byte order.
+
+**Extend the example:** Draw a conceptual lifetime/alignment picture of the original typed object, byte array and destination. Explain why the array bounds and declared destination type matter without dereferencing an invalid cast.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: behavior categories (included in the explanation above) — Distinguish undefined, unspecified, and implementation-defined behavior.
-- [Read free(3)](../../manuals/free.3.txt) (included) — Check valid pointer arguments and access after deallocation.
 - [Read memcpy(3)](../../manuals/memcpy.3.txt) (included) — Check byte counts, valid object ranges, and the non-overlap requirement.
+- Course notes: numeric limits (included in the explanation above) — Find the macros that describe the selected implementation’s ranges.
 
 **Optional further reading (internet required):**
 
 - [C reference: behavior categories](https://en.cppreference.com/w/c/language/behavior.html)
+- [C reference: numeric limits](https://en.cppreference.com/w/c/types/limits.html)
 
 Native source: `native/examples/c-guarantees-2/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 

@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A floating-point result can be finite, infinite, or NaN on the supported IEEE-style targets. Test the category you require rather than relying on ordinary comparisons.
 
-The example obtains special values from the standard NAN and INFINITY macros, not from invalid integer arithmetic or an assumed floating divide-by-zero extension. A quiet NaN is unordered: comparisons such as x==x are false, so x==NAN is not a NaN test. Use isnan, isinf, and isfinite. strtod accepts spellings such as nan and inf; a database field that requires finite numbers must reject them explicitly. This strict parser also rejects ERANGE, no conversion, and trailing input before assigning its output.
+On the stated targets NAN and INFINITY supply special values without invalid arithmetic. Quiet NaN is unordered; equality with itself and ordered comparisons are false. Use isnan, isinf, isfinite. strtod can accept NaN/infinity spellings, optional signs, leading whitespace and hexadecimal floating literals under the current locale (C locale at startup unless changed). parse_finite rejects no conversion, any remaining suffix including trailing whitespace, ERANGE (overflow or range/underflow errors), and nonfinite value before writing. This is a finite-only conversion policy, not strict decimal protocol grammar. Classification requires appropriate compiler options, not fast-math assumptions.
 
 ### main.c
 
@@ -42,6 +42,8 @@ int main(void) {
 }
 ```
 
+**Predict before running:** Does strtod accepting a spelling require the finite-only helper to accept it?
+
 Output:
 
 ```text
@@ -50,7 +52,7 @@ nan_rejected=1 preserved=1
 finite_accepted=1 value=-1.25
 ```
 
-The classification macros return nonzero for the matching category. Rejecting nan retains the earlier value seven; the valid finite literal then replaces it with −1.25. Parse success is not the same as meeting a finite-only schema or fitting a later integer conversion.
+NaN fails self equality and is classified; infinity is classified. The text nan is rejected, preserving 7.0. The finite -1.25 conversion succeeds. Successful parsing alone does not imply a finite-only contract or later integer range.
 
 ### A numeric spelling can still violate the field policy
 
@@ -73,7 +75,9 @@ isfinite(value). Self-equality excludes quiet NaN but still permits infinities; 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/c-guarantees-9/main.c, change the first parse_finite argument from "nan" to "inf" and rename nan_rejected= to inf_rejected=. Repeat the terminal run. Which fields show that the parser kept 7.0 after rejection and accepted the later finite value?
+**Try:** Edit the example in Browser Linux.  In native/examples/c-guarantees-9/main.c change only parse_finite("nan",&value) to parse_finite("inf",&value), rename nan_rejected= to inf_rejected= and run. Predict rejection and preserved=1. Restore between runs; test empty text, suffix, large exponent, leading/trailing whitespace and a hexadecimal finite value with a fresh sentinel.
+
+**Extend the example:** make check-numeric checks the actual helper’s classification, range, whitespace and hexadecimal policy independently. A decimal-only protocol needs additional grammar validation before strtod.
 
 ### References and help
 

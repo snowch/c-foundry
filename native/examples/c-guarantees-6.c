@@ -21,8 +21,10 @@ bool checked_multiply(int a,int b,int *out){
 int main(void) {
     int value=77;bool added=checked_add(INT_MAX,1,&value);
     printf("add_rejected=%d preserved=%d\n",!added,value==77);
+    value=77;
     bool subtracted=checked_subtract(INT_MIN,1,&value);
     printf("subtract_rejected=%d preserved=%d\n",!subtracted,value==77);
+    value=77;
     bool multiplied=checked_multiply(-7,6,&value);
     printf("multiply_accepted=%d result=%d\n",multiplied,value);
     return 0;

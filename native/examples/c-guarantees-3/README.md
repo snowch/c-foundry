@@ -4,11 +4,11 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 32.3 Why code can behave differently under optimization
 
-Optimizers may transform valid programs while preserving their required observable behavior. They need not preserve a guessed result after undefined behavior.
+A compiler may transform valid code while preserving required observable behavior and implementation contract; undefined behavior is not such a contract.
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The fixture uses unsigned fixed-width arithmetic with a defined wrap result and a bounded representable sum. Compile it at multiple optimization levels and compare those outputs. If a different program changes behavior under optimization, audit its language contracts, races, and uninitialized state before treating the difference as an optimizer bug.
+The unsigned wrap and sum of 1 through 4 have required results under the supported C17 uint32_t target. Optimization can replace the loop with a constant or change instructions: source-level intermediate objects need not remain visible in assembly. Unspecified choices may still differ. Compare native -O0 and -O2 builds of identical source. If another program unexpectedly changes behavior, first review bounds, initialization, lifetime, aliasing and synchronization rather than assume a compiler defect.
 
 ### main.c
 
@@ -17,6 +17,7 @@ The fixture uses unsigned fixed-width arithmetic with a defined wrap result and 
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -27,10 +28,12 @@ int main(void) {
   unsigned sum = 0;
   for (unsigned i = 1; i <= 4; ++i)
     sum += i;
-  printf("wrapped=%u sum=%u\n", (unsigned)x, sum);
+  printf("wrapped=%" PRIu32 " sum=%u\n", x, sum);
   return 0;
 }
 ```
+
+**Predict before running:** Which printed values are required even if the optimizer folds the loop?
 
 Output:
 
@@ -38,7 +41,7 @@ Output:
 wrapped=0 sum=10
 ```
 
-The required result remains zero and ten under valid optimizing transformations. The native fixture requests -O2; the inline runner uses its fixed unoptimized C17 build. Compare native -O0 and -O2 builds to investigate optimization.
+The source prints wrapped=0 sum=10. The native example uses its declared compiler flags; the inline runner has a configured C17 toolchain. Printed results do not show which instructions ran. Inspect actual assembly separately.
 
 **Watch for:** Turning optimization off can hide a defect without fixing it.
 
@@ -53,9 +56,9 @@ Lifetime, bounds, aliasing, initialization, and synchronization. A valid source 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/3). In main.c, change x += UINT32_C(1); to x += UINT32_C(2);. Run code. Compare wrapped= and sum=. Which value changes according to the defined uint32_t wrap rule, even if a native compiler later optimizes the loop?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/c-guarantees/3). Change x += UINT32_C(1) to x += UINT32_C(2). Predict wrapped=1 sum=10. Run; Restore before the following native comparison so both builds use identical source.
 
-**Extend the example:** For the optimization comparison, expand Browser Linux and source files and choose Open Browser Linux. At ~/work/c-foundry in that terminal, run gcc -std=c17 -O0 native/examples/c-guarantees-3/main.c -o /tmp/unsigned-probe && /tmp/unsigned-probe. Repeat with -O2. Compare wrapped= and sum=; the two builds of the same valid source must preserve its defined results.
+**Extend the example:** In Browser Linux from ~/work/c-foundry run mkdir -p .build/optimization. Compile and run gcc -std=c17 -O0 native/examples/c-guarantees-3/main.c -o .build/optimization/o0 then ./.build/optimization/o0. Repeat gcc -std=c17 -O2 native/examples/c-guarantees-3/main.c -o .build/optimization/o2 then ./.build/optimization/o2. Generate assembly with gcc -std=c17 -O0 -S native/examples/c-guarantees-3/main.c -o .build/optimization/o0.s and the corresponding -O2 command to .build/optimization/o2.s. Use cat on both files and compare main’s actual instructions and output; a compiler may fold the loop. Record compiler/target, not timing.
 
 ### References and help
 

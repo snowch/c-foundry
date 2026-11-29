@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Floating-point arithmetic approximates many real-number operations. A type with more precision still cannot represent every decimal fraction exactly.
 
-This native experiment explicitly requires binary64 double and round-to-nearest. It adds stored approximations of 0.1 and 0.2, prints enough digits to reveal their result, and compares with a combined absolute/relative tolerance. Absolute tolerance matters near zero; relative tolerance scales with magnitude. The small nearly_equal helper rejects nonfinite values and restricts its domain so its own subtraction and multiplication cannot overflow. A tolerance is an application error budget, not a universal replacement for equality or a sorting comparator. The repository command links the native math library with -lm; headers alone do not provide that linker step on Linux.
+Finite binary64 double represents only some real numbers. This fixture checks the format characteristics, sets nearest rounding and verifies at runtime that the midpoint 2^53+1 rounds to 2^53 and 2^53+2 is the next increment. Relevant additions are stored through volatile double objects before comparison/subtraction, even on targets with excess expression precision; no fast-math. It restores the previous rounding mode. nearly_equal uses max(absolute tolerance, relative tolerance×max(|a|,|b|)); finite input, nonnegative tolerance and deliberately bounded |a|, |b| and relative domain keep arithmetic in range. Choose tolerances by application error budget; near equality is not a consistent ordering.
 
 ### main.c
 
@@ -34,22 +34,37 @@ bool nearly_equal(double a,double b,double absolute,double relative){
 int main(void) {
     int previous=fegetround();if(previous<0||fesetround(FE_TONEAREST)!=0)return 1;
     volatile double a=0.1,b=0.2,big=0x1p53,one=1.0;
-    double sum=a+b;double lost=(big+one)-big;
+    volatile double midpoint=big+1.0, next=big+2.0;
+    if(fegetround()!=FE_TONEAREST||midpoint!=big||next-big!=2.0){fesetround(previous);return 1;}
+    volatile double sum=a+b;
+    volatile double rounded_big=big+one;
+    volatile double lost=rounded_big-big;
+    double spacing=nextafter(big,INFINITY)-big;
     printf("sum=%.17g exact=%d close=%d\n",sum,sum==0.3,nearly_equal(sum,0.3,1e-15,1e-12));
-    printf("small_increment_lost=%d\n",lost==0.0);
+    printf("rounded_big=%.0f small_increment_lost=%d lost=%.0f spacing=%.0f\n",rounded_big,lost==0.0,lost,spacing);
     if(fesetround(previous)!=0)return 1;
     return 0;
 }
 ```
 
+**Predict before running:** Why can adding one near 2^53 be lost before the subtraction?
+
 Output:
 
 ```text
 sum=0.30000000000000004 exact=0 close=1
-small_increment_lost=1
+rounded_big=9007199254740992 small_increment_lost=1 lost=0 spacing=2
 ```
 
-The stored sum differs from the stored 0.3 value but falls inside the stated tolerance. At 2^53, adding one rounds back to the same binary64 value under round-to-nearest, so subtracting the large value returns zero. Printing more decimal places exposes approximation; it does not restore lost information.
+Stored 0.1+0.2 differs exactly from 0.3 but falls within tolerance. Near 2^53, nextafter spacing is two. A stored nearest-even midpoint addition of one returns the original value, so subtracting it gives zero; adding two reaches the next representable value. Printing more digits reveals stored approximations, not recovered lost information.
+
+**Actual representable points near 2^53**
+
+| Exact mathematical point | Stored under nearest-even |
+| --- | --- |
+| 2^53 | 9007199254740992 |
+| 2^53+1 (midpoint) | 9007199254740992 |
+| 2^53+2 | 9007199254740994 |
 
 **Watch for:** Near-equality is generally not transitive and must not define qsort ordering. The safe domain of this helper is deliberately narrower than all finite doubles; a general-purpose comparison must handle overflow in its own calculations.
 
@@ -64,7 +79,9 @@ No, choose absolute/relative tolerances from the problem’s error budget. DBL_E
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/c-guarantees-8/main.c, change one from 1.0 to 2.0 and repeat the terminal run. Compare small_increment_lost= with the first run while checking sum=, exact=, and close=. What does the observed spacing near 2^53 allow on this target?
+**Try:** Edit the example in Browser Linux.  In native/examples/c-guarantees-8/main.c change one=1.0 to one=2.0 and choose Run edited source in Linux. Predict rounded_big=9007199254740994 small_increment_lost=0 lost=2 spacing=2 under the verified contract; compare the actual output.
+
+**Extend the example:** Use make check-numeric for independent near-zero and relative tolerance cases, nontransitivity and invalid finite-domain inputs. The native example links -lm; neither format checks nor setting nearest alone prove every IEEE behavior.
 
 ### References and help
 

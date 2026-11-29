@@ -1917,6 +1917,33 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'c-guarantees': {
+    practices:['arithmetic'],
+    guaranteesWorkshop:true,
+    starters:[
+      'char_bits_at_least8=1 unsigned_wrap=0',
+      'roundtrip=1 bytes=4',
+      'wrapped=0 sum=10',
+      'converted_less=0 mathematical_less=1 valid_index=0\npromoted_sum=260 narrowed_sum=4',
+      'unsigned_narrow=4 signed_rejected=1 output=7\nlow_accepted=1 low=-128 high_accepted=1 high=127\nbelow_rejected=1 below_preserved=1 above_rejected=1 above_preserved=1 negative_unsigned=255',
+      'add_rejected=1 preserved=1\nsubtract_rejected=1 preserved=1\nmultiply_accepted=1 result=-42',
+      'zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nzero_preserved=1 min_div_preserved=1 min_negate_preserved=1\nquotient=-2 remainder=-1',
+      null,null,null
+    ],
+    variants:{
+      1:[{edits:[['wrapped += 1','wrapped += 2']],output:'char_bits_at_least8=1 unsigned_wrap=1'}],
+      2:[{edits:[['0x12345678','0x12345679']],output:'roundtrip=1 bytes=4'}],
+      3:[{edits:[['UINT32_C(1)','UINT32_C(2)']],output:'wrapped=1 sum=10'}],
+      4:[{edits:[['signed_value=-1','signed_value=1']],output:'converted_less=0 mathematical_less=0 valid_index=1\npromoted_sum=260 narrowed_sum=4'},
+         {edits:[['b=10','b=5']],output:'converted_less=0 mathematical_less=1 valid_index=0\npromoted_sum=255 narrowed_sum=255'}],
+      5:[{edits:[['to_signed_char(130','to_signed_char(SCHAR_MAX']],output:'unsigned_narrow=4 signed_rejected=0 output=127\nlow_accepted=1 low=-128 high_accepted=1 high=127\nbelow_rejected=1 below_preserved=1 above_rejected=1 above_preserved=1 negative_unsigned=255'}],
+      6:[{edits:[['checked_multiply(-7,6','checked_multiply(INT_MAX,2']],output:'add_rejected=1 preserved=1\nsubtract_rejected=1 preserved=1\nmultiply_accepted=0 result=77'},
+         {edits:[['checked_multiply(-7,6','checked_multiply(INT_MIN,1']],output:'add_rejected=1 preserved=1\nsubtract_rejected=1 preserved=1\nmultiply_accepted=1 result=-2147483648'},
+         {edits:[['checked_multiply(-7,6','checked_multiply(INT_MIN,0']],output:'add_rejected=1 preserved=1\nsubtract_rejected=1 preserved=1\nmultiply_accepted=1 result=0'}],
+      7:[{edits:[['checked_divrem(-7,3','checked_divrem(7,-3']],output:'zero_rejected=1 min_div_rejected=1 min_negate_rejected=1\nzero_preserved=1 min_div_preserved=1 min_negate_preserved=1\nquotient=-2 remainder=1'}]
+    },
+    tables:{1:['Specified rule','Implementation-defined','Unspecified','Undefined'],6:['positive / positive','positive / negative','negative / positive','negative / negative']}
+  },
   'standards-evolution': {
     practices: [],
     standardsWorkshop: true,
@@ -2065,7 +2092,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2541,6 +2568,26 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.guaranteesWorkshop) {
+      for (const topic of [8,9,10]) {
+        await page.goto(url+'#/chapter/c-guarantees/'+topic);
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=c-guarantees-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        const path='native/examples/c-guarantees-'+topic+'/main.c';
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/c-guarantees/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/tools\/check_numeric\.py/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-numeric');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-numeric');
     }
     if (cases.standardsWorkshop) {
       await page.goto(url+'#/chapter/standards-evolution/2');

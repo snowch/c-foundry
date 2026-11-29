@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31']
+  ['standards-evolution', '31'], ['c-guarantees', '32']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -344,6 +344,12 @@ function collect(chapterId, revision, overrides = {}) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
           }
         }
+        if (chapterId === 'c-guarantees') {
+          const tool = 'tools/check_numeric.py';
+          for (const [index, line] of sourceText(tool).split('\n').entries()) {
+            if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
         if (chapterId === 'ship') {
           const exists = path => revision
             ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', path], { encoding: 'utf8' }).trim()
@@ -643,5 +649,10 @@ if (mode === '--diff') {
   const changedProbe = mutate(standardsSource, "print('    diagnostic:', line)", "print('    unreviewed diagnostic:', line)");
   assert.throws(() => reconcile(collect('standards-evolution', undefined, { [standardsTool]: changedProbe }),
     'standards-evolution', standardsAudit), /tools\/standards\.py line/);
+  const numericTool = 'tools/check_numeric.py';
+  const numericAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-32.json', 'utf8'));
+  const changedNumeric = mutate(fs.readFileSync(numericTool, 'utf8'), 'independent cases', 'unreviewed cases');
+  assert.throws(() => reconcile(collect('c-guarantees', undefined, { [numericTool]: changedNumeric }),
+    'c-guarantees', numericAudit), /tools\/check_numeric\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

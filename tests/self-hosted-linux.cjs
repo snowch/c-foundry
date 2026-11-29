@@ -35,6 +35,8 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   console.log('PASS '+kind+' real compiler/runtime checks; shell metacharacters in editor text did not execute');
   if(kind==='c'){
    const send=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);
+   await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    await send('cd /root/work/c-foundry && make debug-gdb LAB=basics GDB_STATIC=1');
    await frame.waitForFunction(()=>{
     const terminal=foundryLinux.getTranscript().replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');
