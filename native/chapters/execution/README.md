@@ -1205,7 +1205,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Extend the bounded typed SELECT result with one earlier operator.
 
-1. First read executor.c and run the original INSERT and SELECT. Use the provided independent contract fixture to compare logical state after rejected statements.
+1. First run the original INSERT and SELECT. Choose Open Browser Linux below and run make check-examples PART=5 to execute the independent native contract (look for PASS execution contract; order checks=720). In the Browser Linux source editor, select native/chapters/execution/contract.c to read or copy the fixture. To run the same fixture inline, replace only the main.c tab below with that file’s complete contents; leave the helper tabs unchanged. Run code and expect execution contract passed; order checks=720. Choose Reset to restore the original main before extending the grammar.
 2. Add optional ordered and limit fields to Statement in parser.h. In parser.c, accept ORDER BY score LIMIT 2 (or another unsigned limit) after the optional WHERE and before the required semicolon. Validate that these new fields are meaningful only for SELECT. Preserve all existing grammar and rejection behavior.
 3. After collecting SELECT rows, call the supplied order_limit helper only for the ordered form. Preserve the original storage order. Keep result collection separate from output.
 4. Test an empty table, fewer than two matches, ties, zero limit and a limit above the result count. Test no ORDER BY, malformed order/limit syntax, duplicate insertion and preserved state.
@@ -1215,10 +1215,10 @@ Extend the bounded typed SELECT result with one earlier operator.
 - Compare complete sorted result rows with an independent minimum-selection reference, including tie ID and original storage order.
 - The provided contract verifies current grammar, operators and state preservation; extend it to cover your newly accepted SQL syntax before marking this workshop complete.
 
-Baseline command (checks original output, not every extension):
+Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make example EXAMPLE=execution-6
+make check-examples PART=5
 ```
 
 Chapter workspace command: `make chapter CHAPTER=execution`.

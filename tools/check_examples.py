@@ -73,4 +73,5 @@ for name, cases in tests.items():
             run = subprocess.run([str(contract)], capture_output=True, text=True,
                                  timeout=5, check=True, cwd=work)
             assert run.stdout == 'execution contract passed; order checks=720\n', run.stdout
+            print('PASS execution contract; order checks=720')
     print('PASS native example', name)
