@@ -89,7 +89,7 @@ Output:
 checkpoint=10 applied_lsn=3 wal_bytes=0 wal_truncated=1
 ```
 
-The result prints decoded checkpoint10/LSN3 and actual WAL size zero. The original named files are retained by the runner when KEEP_FILES=1. A separate retained-log run leaves the same checkpoint but seven old-log bytes. No fixture simulates a power failure or proves a filesystem's durability under every crash.
+The result prints decoded checkpoint10/LSN3 and actual WAL size zero. The original named files are retained by the runner when KEEP_FILES=1. A separate retained-log run leaves the same checkpoint but seven old-log bytes. No fixture simulates a power failure or proves a filesystem's durability under every crash. The native-host test tools/check_checkpoint_protocol.py injects known syscall failure returns and checks actual isolated files: old WAL remains seven bytes for temp sync, rename, directory sync and truncate failures. After successful truncation followed by final-sync failure the WAL is already zero bytes. A visible renamed snapshot after directory-sync failure is not evidence of durable publication.
 
 **Watch for:** The isolated path check is not a general replacement/locking protocol. Never retire the only old log before a valid checkpoint is safely published under the real storage contract.
 
