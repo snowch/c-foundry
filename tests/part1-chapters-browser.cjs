@@ -1666,6 +1666,53 @@ const chapters = {
       ]
     },
     tables: {4:['INSERT','SELECT without WHERE','SELECT with WHERE'],5:['Grace, ID 2','Ada, ID 0','Missing )']}
+  },
+  execution: {
+    practices: [],
+    executionWorkshop: true,
+    starters: [
+      '1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90\nexamined=3 emitted=3',
+      'Ada\nKen\nexamined=3 matched=2',
+      '1 | Ada\n2 | Grace\n3 | Ken',
+      'result:\nGrace 80\nAda 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80',
+      'count=3 sum=260 average=86.67',
+      'matched=0\n1 | Ada | 90\nmatched=1\nrows=1'
+    ],
+    variants: {
+      1: [
+        { edits: [['  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;', '  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;']], output:'3 | Ken | 90\n2 | Grace | 80\n1 | Ada | 90\nexamined=3 emitted=3' },
+        { restoreBefore:true, edits: [['  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;\n','']], output:'examined=0 emitted=0' },
+        { restoreBefore:true, edits: [['  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;', '  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;\n  for (uint32_t id=4; id<=8; ++id) if (insert_row(&t,(Row){id,"Extra",id})!=OK) return 1;']], output:'1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90\n4 | Extra | 4\n5 | Extra | 5\n6 | Extra | 6\n7 | Extra | 7\n8 | Extra | 8\nexamined=8 emitted=8' }
+      ],
+      2: [
+        { edits: [['threshold = 90','threshold = 80']], output:'Ada\nGrace\nKen\nexamined=3 matched=3' },
+        { edits: [['threshold = 90','threshold = 91']], output:'examined=3 matched=0' },
+        { restoreBefore:true, edits: [['  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;\n','']], output:'examined=0 matched=0' }
+      ],
+      3: [
+        { edits: [['t.rows[i].id, t.rows[i].name','t.rows[i].score, t.rows[i].name']], output:'90 | Ada\n80 | Grace\n90 | Ken' },
+        { edits: [['t.rows[i].id, t.rows[i].name','t.rows[i].score, t.rows[i].name'],['  return 0;','  display(&t);\n  return 0;']], output:'90 | Ada\n80 | Grace\n90 | Ken\n1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90' },
+        { restoreBefore:true, edits: [['printf("%" PRIu32 " | %s\\n", t.rows[i].id, t.rows[i].name);','printf("%" PRIu32 "\\n", t.rows[i].score);']], output:'90\n80\n90' }
+      ],
+      4: [
+        { edits: [['limit = 2','limit = 3']], output:'result:\nGrace 80\nAda 90\nKen 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80' },
+        { restoreBefore:true, edits: [['limit = 2','limit = 0']], output:'result:\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80' },
+        { restoreBefore:true, edits: [['limit = 2','limit = 4']], output:'result:\nGrace 80\nAda 90\nKen 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80' },
+        { restoreBefore:true, edits: [['qsort(result, t.count','qsort(result, limit']], output:'result:\nAda 90\nKen 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80' }
+      ],
+      5: [
+        { edits: [['"Ken", 90','"Ken", 100']], output:'count=3 sum=270 average=90.00' },
+        { restoreBefore:true, edits: [['  if (insert_row(&t, (Row){1, "Ada", 90}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){2, "Grace", 80}) != OK) return 1;\n',''],['  if (insert_row(&t, (Row){3, "Ken", 90}) != OK) return 1;\n','']], output:'count=0 sum=0 average=0.00' },
+        { restoreBefore:true, edits: [['"Ada", 90','"Ada", UINT32_MAX'],['"Grace", 80','"Grace", UINT32_MAX'],['"Ken", 90','"Ken", UINT32_MAX']], output:'count=3 sum=12884901885 average=4294967295.00' }
+      ],
+      6: [
+        { edits: [['id = 1;','id = 2;']], output:'matched=0\nmatched=0\nrows=1' },
+        { restoreBefore:true, edits: [['"SELECT * FROM people WHERE id = 1;"','"INSERT INTO people VALUES (1, \'Other\', 9);",\n                       "SELECT * FROM people WHERE id = 1;"']], output:'matched=0\nexecution expected=new key\n1 | Ada | 90\nmatched=1\nrows=1' },
+        { restoreBefore:true, edits: [['"SELECT * FROM people WHERE id = 1;"','"INSERT INTO people VALUES (0, \'Other\', 9);",\n                       "SELECT * FROM people WHERE id = 1;"']], output:'matched=0\nschema expected=valid kind, positive inserted ID and terminated nonempty name\n1 | Ada | 90\nmatched=1\nrows=1' },
+        { restoreBefore:true, edits: [['"SELECT * FROM people WHERE id = 1;"','"INSERT INTO people VALUES (2, \'Other\', 9;",\n                       "SELECT * FROM people WHERE id = 1;"']], output:'matched=0\ngrammar offset=40 expected=RP\n1 | Ada | 90\nmatched=1\nrows=1' }
+      ]
+    },
+    tables: {2:['Ada','Grace','Ken'],3:['1 | Ada | 90','2 | Grace | 80','3 | Ken | 90'],4:['0','1','2'],5:['90 (Ada)','80 (Grace)','90 (Ken)'],6:['INSERT','SELECT WHERE id=1']}
   }
 };
 
@@ -1800,7 +1847,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2079,6 +2126,23 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.getByRole('button', { name: 'main.c', exact: true }).click();
       await editor.fill(fs.readFileSync('native/chapters/parsing/contract.c','utf8'));
       await run('parser contract passed');
+    }
+    if (cases.executionWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      const practice = page.locator('.practice-content');
+      assert.match(await practice.textContent(), /native\/chapters\/execution\/contract\.c/);
+      assert.match(await practice.textContent(), /replace only the main\.c tab/);
+      assert.match(await practice.textContent(), /execution contract passed; order checks=720/);
+      assert.equal(await practice.locator('.launch-command').textContent(), 'make check-examples PART=5');
+      await practice.getByRole('link', {name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=5');
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      await page.getByRole('button', { name: 'executor.c', exact: true }).click();
+      assert.match(await editor.inputValue(), /Error execute/);
+      await page.getByRole('button', { name: 'main.c', exact: true }).click();
+      await editor.fill(fs.readFileSync('native/chapters/execution/contract.c','utf8'));
+      await run('execution contract passed; order checks=720');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);

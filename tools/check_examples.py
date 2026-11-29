@@ -61,4 +61,17 @@ for name, cases in tests.items():
             run = subprocess.run([str(contract)], capture_output=True, text=True,
                                  timeout=5, check=True, cwd=work)
             assert run.stdout == 'parser contract passed\n', run.stdout
+        if name == 'execution-6':
+            example = root / 'native/examples/execution-6'
+            fixture = root / 'native/chapters/execution/contract.c'
+            contract = Path(work) / 'contract'
+            subprocess.run(shlex.split(args.compiler) + ['-std=c17', '-Wall', '-Wextra',
+                           '-Wpedantic', '-Werror', '-g', '-O1', '-I', str(example),
+                           str(fixture)] + [str(example / f) for f in
+                           ('lexer.c', 'parser.c', 'table.c', 'executor.c')] +
+                           ['-o', str(contract)] + flags, check=True)
+            run = subprocess.run([str(contract)], capture_output=True, text=True,
+                                 timeout=5, check=True, cwd=work)
+            assert run.stdout == 'execution contract passed; order checks=720\n', run.stdout
+            print('PASS execution contract; order checks=720')
     print('PASS native example', name)
