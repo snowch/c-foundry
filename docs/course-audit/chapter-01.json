@@ -2,7 +2,7 @@
   "baseline": "0fc0785afac5b3a6d4dcbf31331ed64856f423c5",
   "chapter": 1,
   "part": 1,
-  "reviewedItems": 528,
+  "reviewedItems": 531,
   "routes": {
     "#/chapter/first-program": {
       "prerequisites": [],
@@ -48,7 +48,7 @@
         "count displayed characters and newlines",
         "read a printf format"
       ],
-      "reviewedItems": 254
+      "reviewedItems": 257
     },
     "#/lesson/hello": {
       "prerequisites": [
@@ -5334,7 +5334,7 @@
           "a2",
           "add",
           null,
-          "The real success case writes Hi! and a newline (count 4); the invalid descriptor fails with EBADF."
+          "The real success case writes Hi! and a newline (count 4); the demo clears errno only to distinguish a new error from its prior preset value, not as a dprintf requirement, then the invalid descriptor fails with EBADF."
         ],
         [
           "a3",
@@ -6152,10 +6152,22 @@
           "a4",
           "add",
           null,
-          "The second checks the negative result, saves errno, reports the error and verifies EBADF."
+          "Before the second call, the demo clears errno only to distinguish a newly recorded error from the earlier preset value."
         ],
         [
           "a5",
+          "add",
+          null,
+          "That reset is not required for dprintf."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "The second checks the negative result, saves errno, reports the error and verifies EBADF."
+        ],
+        [
+          "a7",
           "add",
           null,
           "Diagnostic wording from strerror can vary; the symbol is checked by the actual program."
@@ -6398,7 +6410,7 @@
           "a1",
           "add",
           null,
-          "    written = dprintf(-1, \"Hi!\\n\");"
+          "    errno = 0; /* Only isolate this demonstration; dprintf does not require it. */"
         ]
       ]
     },
@@ -6414,7 +6426,7 @@
           "a1",
           "add",
           null,
-          "    if (written >= 0) {"
+          "    written = dprintf(-1, \"Hi!\\n\");"
         ]
       ]
     },
@@ -6430,7 +6442,7 @@
           "a1",
           "add",
           null,
-          "        fprintf(stderr, \"Expected invalid descriptor to fail\\n\");"
+          "    if (written >= 0) {"
         ]
       ]
     },
@@ -6446,7 +6458,7 @@
           "a1",
           "add",
           null,
-          "        return 1;"
+          "        fprintf(stderr, \"Expected invalid descriptor to fail\\n\");"
         ]
       ]
     },
@@ -6462,7 +6474,7 @@
           "a1",
           "add",
           null,
-          "    }"
+          "        return 1;"
         ]
       ]
     },
@@ -6478,7 +6490,7 @@
           "a1",
           "add",
           null,
-          "    int saved_error = errno; /* Save before reporting or cleanup. */"
+          "    }"
         ]
       ]
     },
@@ -6494,7 +6506,7 @@
           "a1",
           "add",
           null,
-          "    fprintf(stderr, \"dprintf failed: %s\\n\", strerror(saved_error));"
+          "    int saved_error = errno; /* Save before reporting or cleanup. */"
         ]
       ]
     },
@@ -6510,7 +6522,7 @@
           "a1",
           "add",
           null,
-          "    if (saved_error != EBADF) {"
+          "    fprintf(stderr, \"dprintf failed: %s\\n\", strerror(saved_error));"
         ]
       ]
     },
@@ -6526,7 +6538,7 @@
           "a1",
           "add",
           null,
-          "        return 1;"
+          "    if (saved_error != EBADF) {"
         ]
       ]
     },
@@ -6542,7 +6554,7 @@
           "a1",
           "add",
           null,
-          "    }"
+          "        return 1;"
         ]
       ]
     },
@@ -6558,7 +6570,7 @@
           "a1",
           "add",
           null,
-          "    puts(\"failure=EBADF\");"
+          "    }"
         ]
       ]
     },
@@ -6574,7 +6586,7 @@
           "a1",
           "add",
           null,
-          "    return 0;"
+          "    puts(\"failure=EBADF\");"
         ]
       ]
     },
@@ -6590,7 +6602,7 @@
           "a1",
           "add",
           null,
-          "}"
+          "    return 0;"
         ]
       ]
     },
@@ -6957,6 +6969,22 @@
           "add",
           null,
           "The invalid descriptor is EBADF, an unrepresentable POSIX return count is EOVERFLOW, and success is determined by the return value rather than stale errno."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/first-program/6",
+      "source": "dist/manuals.js",
+      "field": "errors.source.line.30",
+      "severity": "none",
+      "rationale": "manual-errors",
+      "evidence": "posix-errors",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "}"
         ]
       ]
     }

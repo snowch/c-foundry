@@ -14,6 +14,7 @@ int main(void)
     }
     printf("success=%d\n", written); /* Do not inspect errno on success. */
 
+    errno = 0; /* Only isolate this demonstration; dprintf does not require it. */
     written = dprintf(-1, "Hi!\n");
     if (written >= 0) {
         fprintf(stderr, "Expected invalid descriptor to fail\n");

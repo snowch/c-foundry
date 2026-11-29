@@ -59,7 +59,8 @@ EBADF and EOVERFLOW cases and stale errno. It does not treat a nonzero errno
 as a failure indicator or claim that ISO C specifies these POSIX contracts.
 The large-count question is mathematical; no huge output or signed overflow
 is executed. The separate complete POSIX C demo shows successful output,
-the deterministic invalid descriptor failure, saving errno before reporting,
+the deterministic invalid descriptor failure (clear errno only to distinguish
+the newly set error from the prior preset), saving errno before reporting,
 and a literal edit in isolated scratch storage. The checker measures actual
 output/exit status and verifies EBADF in the program (not the localized
 strerror text). No need to run dprintf in the inline C17/Wasm compiler.

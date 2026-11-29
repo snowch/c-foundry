@@ -383,7 +383,7 @@ A successful call may leave or change a previous nonzero errno. Treat the docume
 
 ### Try the separate POSIX program
 
-Read native/demos/manual-errors.c and run the checker in native Linux or Browser Linux. dprintf is not an ISO C17 function or a guaranteed Wasm inline-runner facility. The real success case writes Hi! and a newline (count 4); the invalid descriptor fails with EBADF. The checker makes an isolated edit to the first format C%% followed by a newline (count 3), verifies the same failure symbol and never overwrites your source. Diagnostic wording may vary. Continue with Interfaces and error reporting and Stream errors and EOF later.
+Read native/demos/manual-errors.c and run the checker in native Linux or Browser Linux. dprintf is not an ISO C17 function or a guaranteed Wasm inline-runner facility. The real success case writes Hi! and a newline (count 4); the demo clears errno only to distinguish a new error from its prior preset value, not as a dprintf requirement, then the invalid descriptor fails with EBADF. The checker makes an isolated edit to the first format C%% followed by a newline (count 3), verifies the same failure symbol and never overwrites your source. Diagnostic wording may vary. Continue with Interfaces and error reporting and Stream errors and EOF later.
 
 ```text
 python3 tools/check_manual_errors.py --compiler gcc
