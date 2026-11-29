@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1264974,
-  "sha256": "7ad38f65bc81e7cfae59ae106d1556950fa6a9c0851ab4f7105f406c7b6c0517",
+  "bytes": 1265328,
+  "sha256": "410b19903ee62fafbf50455ed940c3696ece44c0dfd8ed8907137a354d862bfa",
   "files": [
     {
       "path": "LICENSE",
@@ -611,8 +611,8 @@
     },
     {
       "path": "docs/browser-linux.md",
-      "bytes": 6841,
-      "sha256": "fa918e1e85edf6903071cc6cd23ff2852b6dcd8cc2d4a50e1fe3172dfcacda25"
+      "bytes": 7652,
+      "sha256": "3fdadaa03a422725600c7d6750386ea3f0072f53a7353a9490c4abce48f03bf3"
     },
     {
       "path": "docs/clarity-review-2026-11-27.json",
@@ -4611,8 +4611,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 5792,
-      "sha256": "ecc19bb89f4e6d487c9f0c7d14a1a49e586c8b64ae099641ce97ccd101c9f481"
+      "bytes": 6141,
+      "sha256": "2649171ae80580dba5cb3714199e598771c64a005cd171796e03cbd1eaab3859"
     },
     {
       "path": "tools/standards.py",
