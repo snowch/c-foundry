@@ -18600,7 +18600,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The two-slice architecture pilot #50 is merged. This adds one bounded array-stride vertical slice; the architecture objective is not complete.",
+      "replacement": "The two-slice architecture pilot #50 is merged. The [stride change ledger](course-audit/architecture-stride-delta.json) reconciles original and replacement fields against the pinned prior machine path; the current snapshot separately reconciles actual rendered states. This adds one bounded array-stride vertical slice; the architecture objective is not complete.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {

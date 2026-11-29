@@ -1,6 +1,6 @@
 # C and machine execution coverage map — #13 (pilot #50)
 
-The two-slice architecture pilot #50 is merged. This adds one bounded array-stride vertical slice; the architecture objective is not complete.
+The two-slice architecture pilot #50 is merged. The [stride change ledger](course-audit/architecture-stride-delta.json) reconciles original and replacement fields against the pinned prior machine path; the current snapshot separately reconciles actual rendered states. This adds one bounded array-stride vertical slice; the architecture objective is not complete.
 C Foundry teaches the local mechanisms; companion courses are optional.
 
 | C prerequisite / stable anchor | Machine concept | Evidence and learner exercise | Database application | Status |
