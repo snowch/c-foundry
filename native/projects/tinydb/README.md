@@ -81,3 +81,8 @@ only if you intend the replacement; rerun checks. This preserves the new
 course tools and tests. Keep backups until recovery is verified.
 The bundled TinyDB in the separate command workspace is a
 different implementation, not this checkpoint or your saved work.
+
+After checkpoint 1 passes, continue to `QUERY.md` for checkpoint 2.
+It adds a bounded INSERT/SELECT parser and executor using your existing
+table.c. Keep your completed module; do not replace it with a new starter
+or reference.

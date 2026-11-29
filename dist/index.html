@@ -22,24 +22,24 @@ Type help for commands.
 <section id="capstone-view" hidden>
 <a href="#/part/5">← Part 5: Build TinyDB</a>
 <h1 tabindex="-1">Build your TinyDB project</h1>
-<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the in-memory table below. Later topics currently provide separate worked examples and workshops, not an assembled database.</p>
+<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
 <div class="capstone-grid">
 <div>
 <h2>From a command to a row — road map</h2>
 <div class="db-diagram">
 <div>Command text<code>INSERT INTO people VALUES (1, 'Ada', 90);</code></div>
 <span aria-hidden="true">↓</span>
-<div>Parser and executor (later checkpoint)<span>Read the ID, name, and score.</span></div>
+<div>Parser and executor (checkpoint 2)<span>Read the ID, name, and score.</span></div>
 <span aria-hidden="true">↓</span>
 <div>Logical row (checkpoint 1)<code>{ id: 1, name: "Ada", score: 90 }</code></div>
 </div>
-<p>The row notation above is an illustration, not a C initializer or file representation. Checkpoint 1 receives these fields through a C function rather than parsing SQL.</p>
+<p>The row notation above is an illustration, not a C initializer or file representation. Checkpoint 1 receives these fields through a C function; checkpoint 2 parses the displayed INSERT statement and calls that same table API.</p>
 <button id="start-db" class="primary-button">Read database foundations →</button>
 </div>
 <div class="milestones">
 <h2>Project checkpoints and related readings</h2>
 <div><section><h3>1. Own in-memory rows — available</h3><p>Implement and test insert, find, update and delete in the starter below. Revisit <a href="#/chapter/tables/1">row structures</a> and <a href="#/chapter/tables/3">duplicate IDs and capacity limits</a>.</p></section></div>
-<div><section><h3>2. Parse and execute commands — planned integration</h3><p>Explore <a href="#/chapter/parsing">parsing</a> and <a href="#/chapter/execution">query execution</a> in the current separate chapter examples.</p></section></div>
+<div><section><h3>2. Parse and execute two statements — available</h3><p>After checkpoint 1 passes, implement the bounded INSERT and SELECT parser and dispatch below. Revisit <a href="#/chapter/parsing">parsing</a> and <a href="#/chapter/execution">query execution</a> as prerequisites. UPDATE and DELETE syntax remain later work.</p></section></div>
 <div><section><h3>3. Persist rows and pages — planned integration</h3><p>Learn <a href="#/chapter/persistence/2">serialization without dumping raw structs</a> and <a href="#/chapter/persistence/4">pager design</a>.</p></section></div>
 <div><section><h3>4. Find rows by key — planned integration</h3><p>Compare <a href="#/chapter/planning/1">scans and index lookups</a>, and study <a href="#/chapter/bplus-trees">B+ tree indexes</a>.</p></section></div>
 <div><section><h3>5. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
@@ -69,6 +69,39 @@ make project PROJECT=tinydb</pre>
 <p>Also download the learner-owned module separately, especially before changing course versions:</p>
 <pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c</pre>
 <p>Keep this file with your work archive. In a fresh prepared guest, upload the intended file with its exact name table.c using Upload and save files. Inspect <code>~/table.c</code> and the destination first; if the destination contains your edits already, stop. To restore the saved module over an untouched starter only, use <code>cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c</code> and confirm only if you intend that replacement. Rerun the tests. This restores your module without replacing later course tools or tests.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-two">
+<h2 id="tinydb-checkpoint-two">Checkpoint 2: parse and execute two statements</h2>
+<p>Keep your completed table.c from checkpoint 1. This checkpoint adds query.h, query.c and independent query-tests.c in the same project directory. A parser validates text into a caller-owned statement object without changing the table; an executor dispatches that statement through your existing db_insert or db_find. No separate data store or SQL engine is supplied.</p>
+<h3>1. Read the deliberately small grammar</h3>
+<p>Read <a href="#/chapter/parsing/1">tokens and literals</a>, <a href="#/chapter/parsing/3">a small SQL grammar</a> and <a href="#/chapter/execution/6">separating parsing, validation and execution</a>. These are the only supported statement forms:</p>
+<pre>INSERT INTO people VALUES (8, 'Lin', 10);
+SELECT * FROM people WHERE id = 8;</pre>
+<p>Keywords and identifiers are case-sensitive exactly as shown. Space/tab may separate tokens; words must not run together. Whitespace around punctuation is optional. A semicolon is required and only spaces/tabs may follow it. IDs are decimal digits in 1..INT_MAX; scores are decimal digits 0–100. No sign is accepted; leading zeroes are allowed. Names contain 1–31 bytes: A–Z, a–z, decimal digits or spaces in single quotes, preserving spaces; no escape sequences. No other tables, column lists, multiple statements, comments or UPDATE/DELETE syntax yet.</p>
+<h3>2. Predict the parse and execution result</h3>
+<p>Starting empty, parse and execute INSERT for ID 8, Lin, score 10. Next parse an INSERT for ID 3 with score 101. Finally parse and execute SELECT for ID 8. Which calls succeed, and what are the count and copied row? What happens when the next valid SELECT for absent ID 17 is executed into the same output row?</p>
+<details><summary>Compare query prediction</summary><p>The first parse and insert succeed. Score 101 fails parsing and must not execute or change the table. The valid SELECT for ID 8 succeeds; count 1 and the copied row is (8, Lin, 10). SELECT for 17 parses successfully but execution returns DB_NOT_FOUND; table and the previous output row remain unchanged.</p></details>
+<h3>3. Check your existing table and run the unfinished query starter</h3>
+<p>In <a href="#/linux">Browser Linux</a>, keep your existing guest if it is running. If moving to a newer prepared guest, restore only your saved table module onto an untouched starter as described above; do not restore old tools over a new bundle. In the terminal enter:</p>
+<pre>cd ~/work/c-foundry
+make project PROJECT=tinydb
+make project PROJECT=tinydb-query</pre>
+<p>Your completed table should pass the first check. The untouched query starter compiles but fails at its first valid parse check. If you already edited either module, keep your work and inspect the actual result.</p>
+<h3>4. Implement query.c and run the independent caller</h3>
+<p>Read <code>native/projects/tinydb/QUERY.md</code> and <code>native/projects/tinydb/query.h</code>. Edit only query.c for this checkpoint; keep your completed table and both tests:</p>
+<pre>nano native/projects/tinydb/query.c</pre>
+<p>In nano, Ctrl+O then Enter saves; Ctrl+X exits. Parse into a temporary statement, check numeric range before multiplying/adding, check name length before storing and require complete syntax before copying to output. Invalid input leaves the output unchanged. Invalid syntax never reaches execution; SELECT sets unused name empty and score zero. Execute only successfully parsed statements; preserve the table API's failure statuses and unchanged-state/copy guarantees.</p>
+<pre>make project PROJECT=tinydb-query</pre>
+<p>The final successful line begins “PASS TinyDB checkpoint 2”. Read the first failed check and trace the parser or table call. Explain why a valid SELECT for a missing row is a different outcome from invalid syntax, and why a complete parser cannot pass integration with an unfinished table. The selected tests do not prove correctness for all inputs or production SQL.</p>
+<details><summary>Separate checkpoint 2 references</summary><p>After your attempt, compare both reference modules. Reference mode compiles the two separate reference files, not your learner modules, and does not replace your work.</p><pre>make project PROJECT=tinydb-query REFERENCE=1</pre><p>On supported native toolchains, add SANITIZE=1 for checks of executed paths only. Browser Linux uses its emulated guest compiler.</p></details>
+<h3>5. Keep both learner modules</h3>
+<p>Before stopping the temporary guest, choose Export work archive and verify the download. Also separately export both learner files, especially before changing versions:</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c</pre>
+<p>Keep both exact names and the whole-work archive. Use the <a href="#/setup">setup and recovery guide</a> for the intended course snapshot. To carry your code into a newer prepared guest, upload both saved files separately, inspect them and the destination. Stop if the destination contains your edits. Only to replace untouched starters intentionally, copy with confirmation:</p>
+<pre>cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c
+cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c</pre>
+<p>Check both source files and rerun both checkpoints. Do not unpack the original bundle over your work or replace new tests/tools with an old archive. Reading marks and inline drafts are not guest backups.</p>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>

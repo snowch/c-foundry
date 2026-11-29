@@ -1,10 +1,11 @@
-# TinyDB capstone and checkpoint 1 — contextual decisions (#13)
+# TinyDB capstone and checkpoints 1–2 — contextual decisions (#13)
 
 The old capstone page was an isolated overview with a foundation button and
 a separate bundled demonstration. Part 5 now leads to the actual capstone URL.
-The SQL-to-row illustration is a road map, not an executable parser or a C
-initializer. Only checkpoint 1 is available as a continuous learner-owned
-starter; parser/execution, portable persistence/pager, index, cache-aware and
+The SQL-to-row illustration is a conceptual path, not executable code or a C
+initializer; checkpoint 2 handles its displayed INSERT form. Checkpoints 1 and 2 are available as a continuous learner-owned
+starter: owned table and bounded INSERT/SELECT parser/executor. UPDATE/DELETE
+syntax, portable persistence/pager, index, cache-aware and
 columnar/SIMD access, recovery, concurrency and network integration remain
 outstanding. Existing readings and workshop routes are preserved.
 
@@ -43,3 +44,22 @@ native contract and starter/reference/test lines and runner. Source mirrors
 and the existing Part 5 hub ledger are regenerated. Responsive Chromium and
 actual runtime tests do not establish novice effectiveness or physical-device
 usability.
+
+## Checkpoint 2 continuation
+
+The second checkpoint adds query.h/query.c and an independent caller in the
+same directory. It does not change table.c, table.h or the first caller.
+The deliberately small grammar consumes exactly one statement; numeric
+range checks precede arithmetic, name bounds precede stores, and parse
+failure leaves the caller-owned statement unchanged. Successful execution
+delegates to the learner's existing table API. The separate reference build
+uses both reference modules; the student build uses both student modules.
+The scratch regression proves a correct parser alone cannot pass with the
+unfinished table, verifies a known-correct isolated edit and four wrong
+contract variants, and never modifies the original sources.
+
+Keep both learner modules and the work archive, with explicit separate
+downloads to carry work across newer course versions. No full SQL, parser
+robustness proof, portable pager/index, production engine, physical storage
+durability or mastery claim. The new exact delta is pinned to the prior
+checkpoint inventory; the original historical baseline remains reconciled.

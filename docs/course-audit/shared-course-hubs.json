@@ -19511,7 +19511,7 @@
       "field": "part/section[0]/p[6]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoint 1",
+      "replacement": "Your TinyDB project: checkpoints 1 and 2",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -19520,7 +19520,7 @@
       "field": "part/section[0]/p[6]/#text[1]",
       "kind": "interface",
       "original": null,
-      "replacement": "— implement and test an owned in-memory table.",
+      "replacement": "— implement an owned table and two parsed statements.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     }

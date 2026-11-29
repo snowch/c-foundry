@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
 const base='626c175ae2beced8ab1e34f3703db9bb4b14425f',file='docs/course-audit/tinydb-capstone.json',project='native/projects/tinydb/';
-const files=['README.md','table.h','table.c','tests.c','.reference/table.c'];
+const files=['README.md','table.h','table.c','tests.c','.reference/table.c','QUERY.md','query.h','query.c','query-tests.c','.reference/query.c'];
 function inventory({baseline=false,mutation=null}={}){
  function read(path){
   if(baseline&&(path.startsWith(project)||path==='tools/check_tinydb_project.py'))return '';
@@ -30,14 +30,18 @@ function inventory({baseline=false,mutation=null}={}){
  if(entry){add('dist/course-presentation.js','part 5 project link',entry.parentElement.textContent);add('dist/course-presentation.js','part 5 project destination',entry.getAttribute('href'),'attribute');}
  dom.window.close();
  for(const name of files){const path=project+name,content=read(path);
-  for(const [i,line] of content.split('\n').entries())add(path,'line '+(i+1),line,name==='README.md'?'guide':'C source');
+  for(const [i,line] of content.split('\n').entries())add(path,'line '+(i+1),line,name.endsWith('.md')?'guide':'C source');
  }
  const runner=read('tools/project.py');
- for(const [i,line] of runner.split('\n').entries())if(line.includes('choices=')||line.includes('module =')||line.includes('source =')||line.includes('flags =')||line.includes('TemporaryDirectory')||line.includes('subprocess.run'))add('tools/project.py','runner line '+(i+1),line,'runner');
- for(const line of read('Makefile').split('\n').filter(line=>line.includes('PROJECT=tinydb')||line.includes('check_tinydb_project.py')||line.includes('tools/project.py')))add('Makefile',line.includes('tools/project.py')?'project runner':line.includes('check_tinydb_project')?'project regression':'reference check',line,'runner');
+ for(const [i,line] of runner.split('\n').entries())if(line.includes('choices=')||line.includes('module =')||line.includes('modules =')||line.includes("'tinydb-query': [")||line.includes('source =')||line.includes('source_folder =')||line.includes('sources =')||line.includes('test_source =')||line.includes('folder =')||line.includes('flags =')||line.includes('TemporaryDirectory')||line.includes('subprocess.run'))add('tools/project.py','runner line '+(i+1),line,'runner');
+ for(const line of read('Makefile').split('\n').filter(line=>line.includes('PROJECT=tinydb')||line.includes('check_tinydb_project.py')||line.includes('check_tinydb_query.py')||line.includes('tools/project.py')))add('Makefile',line.includes('tools/project.py')?'project runner':line.includes('check_tinydb_project')?'project regression':line.includes('check_tinydb_query')?'query regression':line.includes('PROJECT=tinydb-query')?'query reference check':'reference check',line,'runner');
  return rows;
 }
 function rationale(r){
+ if(r.source.endsWith('query.h'))return 'Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim.';
+ if(r.source.endsWith('query-tests.c'))return 'Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths.';
+ if(r.source.endsWith('query.c'))return r.source.includes('.reference')?'Separate valid reference parser and table dispatch, without replacing learner modules.':'Keep the explicit unfinished parser/executor starter and preserved table module.';
+ if(r.source.endsWith('QUERY.md'))return 'Keep precise bounded grammar, actual commands, independent prediction and two-module carry-forward aligned with actual C.';
  if(r.source.endsWith('table.h'))return 'Pin the actual bounded table interface, data ownership, input domain, status precedence and logical failure invariants.';
  if(r.source.endsWith('tests.c'))return 'Check the independent caller oracle with named fields rather than padding; include boundary, ownership and failure-state evidence.';
  if(r.source.endsWith('table.c'))return r.source.includes('.reference')?'Keep the separate valid C17 reference distinct from the editable unfinished starter.':'Keep the initial TODO module explicit, buildable and intentionally failing until the learner implements the contract.';
@@ -56,13 +60,13 @@ const current=inventory();
 if(process.argv.includes('--write')){
  const old=inventory({baseline:true}),items=[];
  for(const key of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[key]||old[key],original=old[key]?.value??null,replacement=current[key]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}
- fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual capstone route, Part 5 entry, owned in-memory checkpoint contract and initial/reference C plus independent caller, source guide and project build path. Later integration not implemented.',items},null,2)+'\n');
+ fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual capstone route, Part 5 entry, owned table and bounded two-statement query checkpoints, actual initial/reference C and independent callers, source guides and project build paths. Further integration not implemented.',items},null,2)+'\n');
 }
 const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
 if(process.argv.includes('--baseline')){
  const old=inventory({baseline:true}),recorded={};for(const r of ledger.items)if(r.original!==null)recorded[JSON.stringify([r.source,r.field])]={source:r.source,field:r.field,kind:r.kind,value:r.original};assert.deepEqual(recorded,old);
 }
-for(const mutation of [['dist/index.html','The table owns inline row values','Unreviewed ownership'],[project+'table.h','DB_CAPACITY = 16','DB_CAPACITY = 15'],[project+'README.md','The untouched starter compiles','Unreviewed starter'],[project+'tests.c','db_insert(&db, 4, input, 0) == DB_OK','db_insert(&db, 4, input, 0) == DB_INVALID']]){
+for(const mutation of [['dist/index.html','The table owns inline row values','Unreviewed ownership'],[project+'table.h','DB_CAPACITY = 16','DB_CAPACITY = 15'],[project+'README.md','The untouched starter compiles','Unreviewed starter'],[project+'tests.c','db_insert(&db, 4, input, 0) == DB_OK','db_insert(&db, 4, input, 0) == DB_INVALID'],[project+'query.h','Parsing never touches a table.','Unreviewed parse contract'],[project+'query-tests.c','db_parse(overflow, &q) == DB_INVALID','db_parse(overflow, &q) == DB_OK'],['dist/index.html','Score 101 fails parsing','Unreviewed query prediction']]){
  assert.notDeepEqual(inventory({mutation}),current,mutation[1]);
 }
 const copy=structuredClone(ledger);copy.items[0].rationale='unreviewed';assert.throws(()=>validate(copy,current));
