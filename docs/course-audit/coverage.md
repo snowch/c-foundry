@@ -5,7 +5,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 | Part | Chapter ledgers | Reading routes | Distinct chapter-ledger routes | Current items |
 |---|---:|---:|---:|---:|
 | 1. Learn the language | 5 | 26 | 37 | 2323 |
-| 2. Understand memory and practical C | 5 | 27 | 39 | 2225 |
+| 2. Understand memory and practical C | 5 | 27 | 39 | 2233 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
 | 5. Build TinyDB | 5 | 27 | 38 | 1954 |
@@ -13,7 +13,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 4 | 27 | 36 | 2570 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1431 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **19775** |
+| **Total** | **44** | **227** | **325** | **19783** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -28,7 +28,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [7. Dynamic memory and ownership](chapter-07.json) | 8 | 433 |
 | [8. Structured data](chapter-08.json) | 8 | 456 |
 | [9. Building larger programs](chapter-09.json) | 7 | 349 |
-| [10. Files, bytes, and reliable C](chapter-10.json) | 9 | 592 |
+| [10. Files, bytes, and reliable C](chapter-10.json) | 9 | 600 |
 | [11. Correctness and Big O](chapter-11.json) | 10 | 642 |
 | [12. Searching](chapter-12.json) | 8 | 359 |
 | [13. Sorting](chapter-13.json) | 11 | 645 |

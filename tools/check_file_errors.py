@@ -23,8 +23,9 @@ def replace(text, old, new):
 
 readonly = replace(raw, 'FILE *file = tmpfile();', 'FILE *file = fopen("/dev/null", "r");')
 # Controlled perturbation, not a claim that a successful fclose really changes errno.
-perturbed = replace(readonly, '    fprintf(stderr, "%s: %s\\n", operation, strerror(saved));',
-                    '    errno = EIO;\n    fprintf(stderr, "%s: %s\\n", operation, strerror(saved));')
+negative_seek = replace(raw, 'fseek(file, 0, SEEK_SET)', 'fseek(file, -1, SEEK_SET)')
+perturbed = replace(negative_seek, '    if (saved != 0)',
+                    '    errno = EIO;\n    if (saved != 0)')
 eof = replace(raw, '    if (fclose(file) == EOF) { perror("fclose"); return 1; }',
               '    int no_more = fgets(line, sizeof line, file) == NULL;\n'
               '    printf("no_more=%d eof=%d error=%d\\n", no_more, feof(file) != 0, ferror(file) != 0);\n'
@@ -53,18 +54,23 @@ with tempfile.TemporaryDirectory(prefix='foundry-file-errors-') as work:
     got = run('open-failure', no_stream)
     assert (got.returncode, got.stdout, got.stderr) == (1, '', 'open stream: ' + os.strerror(errno.ENOTDIR) + '\n'), got
     print('open-failure: exit=1 stdout=empty primary=ENOTDIR')
-    primary = 'fputs: ' + os.strerror(errno.EBADF) + '\n'
+    # The prepared guest has returned failure without errno, unlike host glibc.
+    # Both diagnostic paths must report failure, never infer success from errno.
+    expected_write = 'fputs: ' + os.strerror(errno.EBADF) + '\n'
+    absent_write = 'fputs failed (no error number supplied)\n'
     got = run('read-only-stream', readonly)
+    assert got.returncode == 1 and got.stdout == '' and got.stderr in (expected_write, absent_write), got
+    print('read-only-stream: exit=1 stdout=empty primary=' + ('EBADF' if got.stderr == expected_write else 'absent'))
+    primary = 'fseek: ' + os.strerror(errno.EINVAL) + '\n'
+    got = run('negative-seek', negative_seek)
     assert (got.returncode, got.stdout, got.stderr) == (1, '', primary), got
-    print('read-only-stream: exit=1 stdout=empty primary=EBADF')
+    print('negative-seek: exit=1 stdout=empty primary=EINVAL')
     got = run('cleanup-errno-perturbed', perturbed)
     assert (got.returncode, got.stdout, got.stderr) == (1, '', primary), got
-    print('cleanup-errno-perturbed: exit=1 primary=EBADF')
+    print('cleanup-errno-perturbed: exit=1 primary=EINVAL')
     # Prove that reading errno after cleanup rather than saved cannot satisfy the oracle.
     mutant = replace(perturbed, 'strerror(saved)', 'strerror(errno)')
-    mutant = replace(mutant, '// The caller saved the primary error before cleanup.',
-                     '(void)saved;')
     got = run('incorrect-diagnostic-control', mutant)
     assert got.returncode == 1 and got.stdout == '' and got.stderr != primary, got
     print('incorrect diagnostic control rejected')
-print('PASS POSIX original, nonzero errno, clean EOF, read-only failure and saved error through cleanup')
+print('PASS POSIX original, nonzero errno, clean EOF, read-only failure, negative seek and saved error through cleanup')

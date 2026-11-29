@@ -14,7 +14,7 @@ Read and write C streams, work with bits, and encode records as specified bytes.
 
 A C stream is an interface for reading or writing a sequence of data. A buffer holds bytes temporarily. A FILE * identifies an open stream and lets the program use its buffer and position. This example uses a temporary stream in the Browser Linux POSIX environment; no existing learner file is opened for writing.
 
-`tmpfile` opens a temporary binary stream for writing and reading. Check the pointer before using it. `fputs` writes a string and returns EOF on failure. `fflush` sends buffered output to the host environment and `fseek` moves the position to the start here; each reports failure through its own return value. `fgets` returns NULL on either EOF or an error; use `ferror` to distinguish an error. On POSIX these failed I/O operations can set errno; the ISO C return/stream indicators are not a general guarantee that errno was set. Check the documented failure indicator first, then save errno before cleanup. The open-failure branch calls [perror(3)](https://snowch.github.io/c-foundry/#/manual/perror.3) immediately; it prints the operation and the current error description to stderr. For a failed operation on an open stream, close_failed receives the saved error number by value, closes once, and uses [strerror(3)](https://snowch.github.io/c-foundry/#/manual/strerror.3) to describe that original number rather than any errno left by fclose. fclose can fail too; even then the stream is no longer usable. The separate cleanup message cannot replace the original diagnostic. See [errno(3)](https://snowch.github.io/c-foundry/#/manual/errno.3) and [fclose(3)](https://snowch.github.io/c-foundry/#/manual/fclose.3).
+`tmpfile` opens a temporary binary stream for writing and reading. Check the pointer before using it. `fputs` writes a string and returns EOF on failure. `fflush` sends buffered output to the host environment and `fseek` moves the position to the start here; each reports failure through its own return value. `fgets` returns NULL on either EOF or an error; use `ferror` to distinguish an error. Read the POSIX contract for errno; the ISO C return/stream indicators are not a general guarantee that errno was set. This prepared guest has also been observed returning EOF on fputs to a read-only stream without setting errno, while the host supplied EBADF. The example clears errno immediately before fputs to avoid attributing a stale number to that particular failure; a zero value is reported as no error number supplied, not success. Check the documented failure indicator first, then save errno before cleanup. The open-failure branch calls [perror(3)](https://snowch.github.io/c-foundry/#/manual/perror.3) immediately; it prints the operation and the current error description to stderr. For a failed operation on an open stream, close_failed receives the saved error number by value, closes once, and uses [strerror(3)](https://snowch.github.io/c-foundry/#/manual/strerror.3) if an error number was supplied, rather than any errno left by fclose. fclose can fail too; even then the stream is no longer usable. The separate cleanup message cannot replace the original diagnostic. See [errno(3)](https://snowch.github.io/c-foundry/#/manual/errno.3) and [fclose(3)](https://snowch.github.io/c-foundry/#/manual/fclose.3).
 
 ### main.c
 
@@ -26,13 +26,17 @@ A C stream is an interface for reading or writing a sequence of data. A buffer h
 static int close_failed(FILE *file, const char *operation, int saved) {
     // The caller saved the primary error before cleanup.
     if (fclose(file) == EOF) perror("cleanup fclose");
-    fprintf(stderr, "%s: %s\n", operation, strerror(saved));
+    if (saved != 0)
+        fprintf(stderr, "%s: %s\n", operation, strerror(saved));
+    else
+        fprintf(stderr, "%s failed (no error number supplied)\n", operation);
     return 1;
 }
 
 int main(void) {
     FILE *file = tmpfile();
     if (!file) { perror("open stream"); return 1; }
+    errno = 0; // Distinguish an absent fputs error number from a stale one.
     if (fputs("Ada\n", file) == EOF)
         return close_failed(file, "fputs", errno);
     if (fflush(file) == EOF)
@@ -54,7 +58,7 @@ int main(void) {
 }
 ```
 
-**Predict before running:** For the original and the read-only Linux edit, predict stdout, the operation named on stderr (if any) and whether the process exits successfully.
+**Predict before running:** For the original and the negative-seek edit, predict stdout, the operation named on stderr (if any) and whether the process exits successfully.
 
 Output:
 
@@ -74,21 +78,21 @@ This is the supplied temporary update stream. It does not assert that text-strea
 
 **Watch for:** Do not inspect errno on success or treat clean EOF as an errno failure. Do not close or use a stream again after fclose, even if the close reports failure. Do not blindly retry a failed write: some data may already have been written. Buffering and persistence are different stages; successful fflush is not a crash-durability guarantee. For a specified byte format, open named files in binary mode using rb or wb.
 
-**Check:** Suppose fputs returns EOF and sets errno to EBADF in this POSIX environment, and the subsequent fclose changes errno. Which value should the primary error diagnostic describe?
+**Check:** Suppose fseek returns failure and sets errno to EINVAL (invalid argument) in the POSIX environment, and subsequent fclose changes errno. Which value should the primary diagnostic describe?
 
 1. The errno value after fclose
-2. The saved EBADF value from the failed fputs
+2. The saved EINVAL value from the failed fseek
 3. No error if fclose succeeds
 
 <details><summary>Answer</summary>
 
-The saved EBADF value from the failed fputs. The failed fputs is the primary operation. Copy its documented error number before cleanup, report that saved value and report cleanup failure separately if it occurs.
+The saved EINVAL value from the failed fseek. The failed fseek is the primary operation. Copy its documented error number before cleanup, report that saved value and report cleanup failure separately if it occurs.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In the Browser Linux source editor, select native/examples/files-bytes-1/main.c. Run the original and predict Ada and exit status 0. Restore the original if needed. Change only FILE *file = tmpfile(); to FILE *file = fopen("/dev/null", "r");. This Linux device is opened read-only, so fputs fails with EBADF in the prepared POSIX guest; no existing file is modified. Predict which operation is named on stderr and the exit status, then choose Run edited source in Linux. The error description text may vary. Explain why no later fgets runs and why fclose is called once.
+**Try:** Edit the example in Browser Linux.  In the Browser Linux source editor, select native/examples/files-bytes-1/main.c. Run the original and predict Ada and exit status 0. Restore the original if needed. Change only fseek(file, 0, SEEK_SET) to fseek(file, -1, SEEK_SET). Seeking before the start of this temporary file fails with EINVAL on the POSIX target. Predict the operation named on stderr and exit status, then choose Run edited source in Linux. The error description text may vary. Explain why no later fgets runs and why fclose is called once. No existing learner file is modified.
 
-**Extend the example:** Restore the original. After the complete if (printf(...)) check (including its return statement), insert int no_more = fgets(line, sizeof line, file) == NULL; and printf("no_more=%d eof=%d error=%d\n", no_more, feof(file) != 0, ferror(file) != 0);. Predict the three fields and run. Compare clean EOF with the read-only write failure. For TinyDB, a failed read must not be mistaken for a valid empty record or a successful save; leave existing data unchanged and propagate failure to the caller that decides recovery.
+**Extend the example:** Restore the original. After the complete if (printf(...)) check (including its return statement), insert int no_more = fgets(line, sizeof line, file) == NULL; and printf("no_more=%d eof=%d error=%d\n", no_more, feof(file) != 0, ferror(file) != 0);. Predict the three fields and run. Compare clean EOF with the negative-seek failure. For another Linux experiment, restore the original and change FILE *file = tmpfile(); to FILE *file = fopen("/dev/null", "r");. The write fails, but the prepared guest may not supply errno. Compare the reported diagnostic with the host if available; in both cases the return value signals failure. For TinyDB, a failed read must not be mistaken for a valid empty record or a successful save; leave existing data unchanged and propagate failure to the caller that decides recovery.
 
 ### References and help
 

@@ -85,9 +85,9 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_file_errors.py --compiler ${cc} && echo __FILE_ERRORS_${cc}__`);await frame.locator('#send-command').tap();
   await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__FILE_ERRORS_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
   const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
-  assert.match(transcript,/clean-eof: exit=0 no_more=1 eof=1 error=0/);assert.match(transcript,/open-failure: exit=1 stdout=empty primary=ENOTDIR/);assert.match(transcript,/read-only-stream: exit=1 stdout=empty primary=EBADF/);assert.match(transcript,/cleanup-errno-perturbed: exit=1 primary=EBADF/);assert.match(transcript,/incorrect diagnostic control rejected/);
+  assert.match(transcript,/clean-eof: exit=0 no_more=1 eof=1 error=0/);assert.match(transcript,/open-failure: exit=1 stdout=empty primary=ENOTDIR/);assert.match(transcript,/read-only-stream: exit=1 stdout=empty primary=(?:EBADF|absent)/);assert.match(transcript,/negative-seek: exit=1 stdout=empty primary=EINVAL/);assert.match(transcript,/cleanup-errno-perturbed: exit=1 primary=EINVAL/);assert.match(transcript,/incorrect diagnostic control rejected/);
  }
- console.log('PASS real guest GCC/Clang POSIX file stream original, clean EOF, read-only failure and preserved primary errno');
+ console.log('PASS real guest GCC/Clang POSIX file stream original, clean EOF, read-only failure, negative seek and preserved primary errno');
 
  // The authored attributes note is present in the real offline guest archive,
  // distinct from the imported manual inventory.
