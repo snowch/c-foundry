@@ -1,112 +1,65 @@
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
+#include "queue.h"
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+enum { WORK_ITEMS = 8 };
 typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
+    WorkQueue *queue;
+    int ids[WORK_ITEMS];
+    size_t count;
+    long sum;
 } Work;
+
 void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
+    Work *w = arg;
+    for (int i = 1; i <= WORK_ITEMS; ++i)
+        if (!offer_work(w->queue, i)) return NULL;
+    close_work(w->queue);
+    return NULL;
 }
 void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
+    Work *w = arg;
+    int value;
+    while (take_work(w->queue, &value)) {
+        if (w->count == WORK_ITEMS) exit(1);
+        w->ids[w->count++] = value;
+        w->sum += value;
+    }
+    return NULL;
 }
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
-}
-
 int main(void) {
-  unsigned count;
-  long sum;
-  run_queue(&count, &sum);
-  if (count != WORK_ITEMS || sum != 36)
-    return 1;
-  printf("capacity=%d received_count=%u\n", WORK_CAP, count);
-  return 0;
+    WorkQueue q; init_work(&q);
+    Work work = {.queue = &q};
+    pthread_t producer, consumer;
+    CHECK(pthread_create(&consumer, NULL, consume, &work));
+    CHECK(pthread_create(&producer, NULL, produce, &work));
+    CHECK(pthread_join(producer, NULL));
+    CHECK(pthread_join(consumer, NULL));
+    bool fifo = work.count == WORK_ITEMS;
+    printf("ids=");
+    for (size_t i = 0; i < work.count; ++i) {
+        printf("%s%d", i ? "," : "", work.ids[i]);
+        if (work.ids[i] != (int)i + 1) fifo = false;
+    }
+    printf("\ncapacity=%d received=%zu fifo=%d sum=%ld\n", WORK_CAP, work.count, fifo, work.sum);
+    destroy_work(&q);
+
+    init_work(&q);
+    if (!offer_work(&q, 11)) return 1;
+    close_work(&q); close_work(&q);
+    bool rejected = !offer_work(&q, 22);
+    int out = 77;
+    bool drained = take_work(&q, &out) && out == 11;
+    out = 77;
+    bool empty_preserved = !take_work(&q, &out) && out == 77;
+    printf("closed_offer_rejected=%d drained=%d empty_preserved=%d\n", rejected, drained, empty_preserved);
+    destroy_work(&q);
+    return 0;
 }

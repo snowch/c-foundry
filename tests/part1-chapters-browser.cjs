@@ -1917,6 +1917,12 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'coordination': {
+    practices:[],
+    coordinationWorkshop:true,
+    starters:[null,null,null],
+    variants:{}
+  },
   'threads': {
     practices:[],
     joinedThreadsWorkshop:true,
@@ -2125,7 +2131,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2601,6 +2607,38 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.coordinationWorkshop) {
+      for (const topic of [1,2,3]) {
+        await page.goto(url+'#/chapter/coordination/'+topic);
+        if(topic===1)assert.deepEqual(await page.locator('.lesson-table tbody th').allTextContents(),['Initial','Handshake','Publication','Completion']);
+        if(topic===2){
+          const model=page.locator('[data-concept="model-coordination-2"]');
+          assert.match(await model.textContent(),/Closed, empty/);
+          assert.match(await model.textContent(),/return false; keep output/);
+          await page.setViewportSize({width:320,height:900});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+          await page.setViewportSize({width:390,height:900});
+        }
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=coordination-'+topic+' RUN_ONLY=1');
+        const tools=page.locator('#linux-source-tools');
+        if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+        for(const file of topic===2?['main.c','queue.h','queue.c']:['main.c']){
+          const path='native/examples/coordination-'+topic+'/'+file;
+          await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+          await page.locator('#linux-source-file').selectOption(path);
+          assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+        }
+        assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      }
+      await page.goto(url+'#/chapter/coordination/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/queue\.h capacity to 3 and then 1/);
+      assert.match(await practice.textContent(),/python3 tools\/check_coordination\.py --compiler gcc/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=8');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=8');
     }
     if (cases.joinedThreadsWorkshop) {
       for (const topic of [1,2,3]) {

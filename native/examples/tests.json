@@ -1734,7 +1734,7 @@
     {
       "name": "Mutexes and condition variables",
       "input": "",
-      "expected": "received=8 sum=36",
+      "expected": "wait_entered=1 result=42",
       "flags": [
         "-pthread"
       ],
@@ -1747,12 +1747,13 @@
     {
       "name": "Producer–consumer queues",
       "input": "",
-      "expected": "capacity=4 received_count=8",
+      "expected": "ids=1,2,3,4,5,6,7,8\ncapacity=4 received=8 fifo=1 sum=36\nclosed_offer_rejected=1 drained=1 empty_preserved=1",
       "flags": [
         "-pthread"
       ],
       "sources": [
-        "coordination-2/main.c"
+        "coordination-2/main.c",
+        "coordination-2/queue.c"
       ]
     }
   ],

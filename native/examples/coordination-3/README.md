@@ -6,54 +6,47 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Lock ordering prevents circular wait when every path follows the same global order. It does not by itself guarantee fairness or eliminate every blocking failure.
 
-Both workers acquire first_lock before second_lock and release in reverse order. A conflicting path that acquires them in the opposite order could deadlock. Also avoid holding a database lock while waiting for queue space or an external callback that may need that same lock. POSIX mutexes do not generally promise a specific fairness order.
+Every worker acquires first_lock, then second_lock, and releases in reverse order. The shared counter is accessed by workers under both locks and by main after all joins. Establish a global ordering of locks; a separate conceptual opposite-order cycle explains why inconsistent order can deadlock, but the program never executes it. Avoid holding a database lock while waiting for queue space or external callbacks that might need that lock. Mutex ordering is not a fairness guarantee.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-pthread_mutex_t first_lock = PTHREAD_MUTEX_INITIALIZER,
-                second_lock = PTHREAD_MUTEX_INITIALIZER;
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+pthread_mutex_t first_lock = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t second_lock = PTHREAD_MUTEX_INITIALIZER;
 unsigned completed_work;
+
 void *ordered_locks(void *unused) {
-  (void)unused;
-  CHECK(pthread_mutex_lock(&first_lock));
-  CHECK(pthread_mutex_lock(&second_lock));
-  ++completed_work;
-  CHECK(pthread_mutex_unlock(&second_lock));
-  CHECK(pthread_mutex_unlock(&first_lock));
-  return NULL;
+    (void)unused;
+    CHECK(pthread_mutex_lock(&first_lock));
+    CHECK(pthread_mutex_lock(&second_lock));
+    ++completed_work;
+    CHECK(pthread_mutex_unlock(&second_lock));
+    CHECK(pthread_mutex_unlock(&first_lock));
+    return NULL;
 }
 
 int main(void) {
-  pthread_t a, b;
-  CHECK(pthread_create(&a, NULL, ordered_locks, NULL));
-  CHECK(pthread_create(&b, NULL, ordered_locks, NULL));
-  CHECK(pthread_join(a, NULL));
-  CHECK(pthread_join(b, NULL));
-  printf("completed=%u\n", completed_work);
-  CHECK(pthread_mutex_destroy(&first_lock));
-  CHECK(pthread_mutex_destroy(&second_lock));
-  return 0;
+    enum { WORKERS = 2 };
+    pthread_t workers[WORKERS];
+    for (int i = 0; i < WORKERS; ++i)
+        CHECK(pthread_create(&workers[i], NULL, ordered_locks, NULL));
+    for (int i = 0; i < WORKERS; ++i)
+        CHECK(pthread_join(workers[i], NULL));
+    printf("completed=%u\n", completed_work);
+    CHECK(pthread_mutex_destroy(&first_lock));
+    CHECK(pthread_mutex_destroy(&second_lock));
+    return 0;
 }
 ```
 
@@ -63,7 +56,7 @@ Output:
 completed=2
 ```
 
-Both critical sections complete and their increments are protected. The output does not establish starvation freedom under an unbounded workload.
+Both workers finish using the same order; the joined count is 2. A finite successful run verifies completion of those workers, not deadlock-freedom for an arbitrary program or starvation freedom.
 
 ### Consistent order prevents this lock cycle
 
@@ -86,7 +79,7 @@ No. It addresses circular wait, not every scheduling policy.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/coordination-3/main.c, create a third pthread_t, start it with ordered_locks as for a and b, and join it before the printf and lock destruction. Repeat the terminal run. How does completed= change when another worker follows the same acquisition order?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/coordination-3/main.c, change WORKERS = 2 to 3. Keep the same acquisition and release order. Run edited source: completed=3. The opposite-order cycle is a model only; do not execute it.
 
 ### References and help
 

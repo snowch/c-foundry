@@ -4,9 +4,9 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 36.1 Mutexes and condition variables
 
-A condition variable is a way to wait for a protected predicate (a true/false test of shared state) to change, not a remembered message. Hold the mutex while checking the predicate.
+Start with one item and one condition variable instead of a full queue. The protected ready flag, not a notification itself, says when the item is available.
 
-The queue waits in while loops for not-empty and not-full conditions. pthread_cond_wait releases the mutex while waiting and reacquires it before returning; spurious wakes and competition require a predicate recheck. Mutations and signals occur under the queue’s lock, and close broadcasts to both classes of waiter.
+The worker holds gate and checks ready in a while loop. When false, it sets waiting under the same lock, broadcasts changed to release main's handshake wait, then pthread_cond_wait atomically releases gate while waiting and reacquires it before returning. main waits for waiting to become true; because main must acquire gate, the worker has entered its wait before main can publish payload=21 and ready=true. main signals and unlocks, the worker rechecks ready under gate and computes result=42. A wake alone cannot replace either predicate. Successful join orders the result read and permits destruction.
 
 ### Mutual exclusion protects a complete critical section
 
@@ -20,139 +20,82 @@ Mutual exclusion requires all relevant accesses to use the protocol. Unsynchroni
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
 #include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
-typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
-} Work;
-void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
-}
-void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
-}
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+pthread_mutex_t gate = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t changed = PTHREAD_COND_INITIALIZER;
+bool waiting, ready;
+int payload, result;
+
+void *consume_one(void *unused) {
+    (void)unused;
+    CHECK(pthread_mutex_lock(&gate));
+    while (!ready) {
+        waiting = true;
+        CHECK(pthread_cond_broadcast(&changed));
+        CHECK(pthread_cond_wait(&changed, &gate));
+    }
+    result = payload * 2;
+    CHECK(pthread_mutex_unlock(&gate));
+    return NULL;
 }
 
 int main(void) {
-  unsigned count;
-  long sum;
-  run_queue(&count, &sum);
-  printf("received=%u sum=%ld\n", count, sum);
-  return 0;
+    pthread_t consumer;
+    CHECK(pthread_create(&consumer, NULL, consume_one, NULL));
+    CHECK(pthread_mutex_lock(&gate));
+    while (!waiting) CHECK(pthread_cond_wait(&changed, &gate));
+    payload = 21;
+    ready = true;
+    CHECK(pthread_cond_signal(&changed));
+    CHECK(pthread_mutex_unlock(&gate));
+    CHECK(pthread_join(consumer, NULL));
+    printf("wait_entered=%d result=%d\n", waiting, result);
+    CHECK(pthread_cond_destroy(&changed));
+    CHECK(pthread_mutex_destroy(&gate));
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-received=8 sum=36
+wait_entered=1 result=42
 ```
 
-The consumer drains all eight items. No timing sleep is needed to make the producer and consumer coordinate correctly.
+waiting is a small demonstration handshake, separate from the ready predicate that protects the actual payload. Both threads use while, not if, because a wait may return without the predicate becoming true. The output proves the worker entered the waiting path and computed the supplied result; it does not measure wait time, wake count or fairness.
 
-**Watch for:** Replacing while with if assumes a wake guarantees the predicate is still true, which condition variables do not promise.
+**One permitted handoff; ordering constraints, not a scheduler trace**
 
-**Check:** Why recheck after a condition wait?
+| Stage | Consumer | main |
+| --- | --- | --- |
+| Initial | ready=false, holds gate | waiting=false |
+| Handshake | waiting=true; enters wait and releases gate | acquires gate, observes waiting |
+| Publication | may wake, reacquires gate | payload=21; ready=true; signal; unlock |
+| Completion | rechecks ready; result=42; returns | joins; reads result |
 
-1. The predicate may still be false
-2. Every wake owns a distinct queued item
+**Watch for:** Do not hold the mutex and busy-wait for a flag that another thread needs that mutex to change. Do not rely on a notification as a stored item. A nonzero pthread result terminates this small demonstration process; a production owner needs cleanup and cancellation policies.
+
+**Check:** What lets the consumer proceed after pthread_cond_wait returns?
+
+1. The protected ready predicate is true
+2. Any wakeup, even when ready remains false
 
 <details><summary>Answer</summary>
 
-The predicate may still be false. A wake is permission to re-evaluate state under the mutex.
+The protected ready predicate is true. A condition wait reacquires the mutex; the loop must test the actual predicate again.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/coordination-1/main.c, change WORK_CAP from 4 to 2. Repeat the terminal run and compare received= and sum=. Which condition can force the producer to wait while the work completed stays the same?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/coordination-1/main.c. Change payload = 21 to payload = 12; run edited source: wait_entered=1 result=24. Keep both while loops and all synchronization. Explain why the ready flag, not waiting, permits the worker to consume.
 
 ### References and help
 
