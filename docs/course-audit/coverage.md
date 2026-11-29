@@ -1,0 +1,80 @@
+# Curriculum audit coverage — source inventory
+
+This report is mechanically reconciled against the current tree. An inventory item may be a sentence, code measurement, label, link, state, or native-source entry; counts are not a measure of learning mastery. Independent approval and current-head CI are tracked on each GitHub PR, not implied by this report.
+
+| Part | Chapter ledgers | Reading routes | Distinct chapter-ledger routes | Current items |
+|---|---:|---:|---:|---:|
+| 1. Learn the language | 5 | 26 | 37 | 2121 |
+| 2. Understand memory and practical C | 5 | 27 | 39 | 2197 |
+| 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
+| 4. Build data structures in C | 5 | 28 | 38 | 2372 |
+| 5. Build TinyDB | 5 | 27 | 38 | 1954 |
+| 6. Make the database faster and more reliable | 5 | 32 | 42 | 2210 |
+| 7. Writing portable C | 4 | 27 | 36 | 2570 |
+| 8. Concurrency in C | 4 | 14 | 22 | 1431 |
+| 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
+| **Total** | **44** | **227** | **325** | **19545** |
+
+Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
+
+| Chapter | Routes in ledger | Current items |
+|---|---:|---:|
+| [1. Your first C program](chapter-01.json) | 8 | 392 |
+| [2. Values, types, and expressions](chapter-02.json) | 7 | 326 |
+| [3. Decisions and repetition](chapter-03.json) | 7 | 368 |
+| [4. Functions and program structure](chapter-04.json) | 8 | 407 |
+| [5. Arrays and strings](chapter-05.json) | 7 | 628 |
+| [6. Pointers](chapter-06.json) | 7 | 395 |
+| [7. Dynamic memory and ownership](chapter-07.json) | 8 | 433 |
+| [8. Structured data](chapter-08.json) | 8 | 456 |
+| [9. Building larger programs](chapter-09.json) | 7 | 343 |
+| [10. Files, bytes, and reliable C](chapter-10.json) | 9 | 570 |
+| [11. Correctness and Big O](chapter-11.json) | 10 | 642 |
+| [12. Searching](chapter-12.json) | 8 | 359 |
+| [13. Sorting](chapter-13.json) | 11 | 645 |
+| [14. Recursion and divide and conquer](chapter-14.json) | 7 | 355 |
+| [15. Problem-solving strategies](chapter-15.json) | 7 | 399 |
+| [16. Dynamic arrays and linked lists](chapter-16.json) | 7 | 438 |
+| [17. Stacks and queues](chapter-17.json) | 7 | 431 |
+| [18. Hash tables](chapter-18.json) | 8 | 434 |
+| [19. Trees, heaps, and ordered data](chapter-19.json) | 8 | 487 |
+| [20. Graphs](chapter-20.json) | 8 | 582 |
+| [21. A database from first principles](chapter-21.json) | 7 | 366 |
+| [22. Rows and in-memory tables](chapter-22.json) | 8 | 434 |
+| [23. Tokenizing and parsing commands](chapter-23.json) | 7 | 336 |
+| [24. Query execution](chapter-24.json) | 8 | 447 |
+| [25. Persistent storage](chapter-25.json) | 8 | 371 |
+| [26. Organizing pages](chapter-26.json) | 8 | 393 |
+| [27. B+ tree indexes](chapter-27.json) | 8 | 440 |
+| [28. Choosing an execution plan](chapter-28.json) | 8 | 381 |
+| [29. Transactions and recovery](chapter-29.json) | 8 | 400 |
+| [30. Final project: ship your database](chapter-30.json) | 10 | 596 |
+| [31. How C has evolved](chapter-31.json) | 5 | 288 |
+| [32. What C guarantees](chapter-32.json) | 13 | 833 |
+| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 710 |
+| [34. TinyDB portability audit](chapter-34.json) | 7 | 739 |
+| [35. Threads, lifetimes, and shared state](chapter-35.json) | 5 | 250 |
+| [36. Locks and coordination](chapter-36.json) | 5 | 372 |
+| [37. Atomics and the C memory model](chapter-37.json) | 6 | 290 |
+| [38. Build a concurrent storage service](chapter-38.json) | 6 | 519 |
+| [39. Multiple clients, one safe writer](chapter-39.json) | 5 | 391 |
+| [40. Concurrent readers and isolation](chapter-40.json) | 5 | 327 |
+| [41. Snapshots and versioned records](chapter-41.json) | 5 | 335 |
+| [42. Recovery and maintenance](chapter-42.json) | 5 | 657 |
+| [43. Richer queries](chapter-43.json) | 5 | 254 |
+| [44. Performance and reliability](chapter-44.json) | 5 | 326 |
+
+## Other audited surfaces
+
+- [Architecture pilot](architecture-pilot.json): 1188 current items across 6 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
+- [Manual and reference navigation](shared-manual-navigation.json): 5080 current items across 184 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+
+These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.
+
+## Remaining epic scope
+
+- Reconcile the landing, all nine part overviews and hub navigation, setup, command workspace, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
+- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
+- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the continuous learner-owned TinyDB milestones described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
+
+Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.

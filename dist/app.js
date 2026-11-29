@@ -247,7 +247,7 @@
     else if(parts[0]==='course'||parts[0]==='lab'||parts[0]==='part'){renderMap();showView('curriculum');}
     else if(parts[0]==='capstone')showView('capstone');
     else if(parts[0]==='workspace'){showView('workspace');window.commandWorkspace?.init();}
-    else if(parts[0]==='manual'&&window.cManuals){$('preview-content').innerHTML=cManuals.render(parts[1]);showView('preview');}
+    else if(parts[0]==='manual'&&window.cManuals){$('preview-content').innerHTML=cManuals.render(parts[1]);cManuals.restoreIndex?.();showView('preview');}
     else if(parts[0]==='reference'&&window.cManuals){$('preview-content').innerHTML=cManuals.reference(parts[1]);showView('preview');}
     else if(parts[0]==='setup')showView('setup');
     else if(parts[0]==='linux'){showView('linux');try{if(!window.browserLinux.show(parts[1]||'',parts[2]?decodeURIComponent(parts[2]):'',parts[3]==='practice'))notFound();}catch(_){notFound();}}

@@ -7,7 +7,11 @@
   const online=link=>`<a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.title)} (online, internet required, new tab)</a>`;
   function render(key){
     const all=pages();
-    if(!key)return `<a href="#/chapter/first-program/6">← Finding and reading C documentation</a><article class="manual-reader"><h1 tabindex="-1">C manual pages</h1><p>These ${Object.keys(all).length} included Linux manual entries work after you download the course for offline use. Search by function name or a word in its description.</p><label for="manual-search">Find a manual page</label><input id="manual-search" type="search" placeholder="For example: printf, fgets, allocate" autocomplete="off"><p id="manual-count" role="status">${Object.keys(all).length} entries</p><ul id="manual-index">${Object.entries(all).map(([id,p])=>`<li data-manual-search="${escape((id+' '+p.summary).toLowerCase())}"><a href="#/manual/${id}">${escape(p.name)}(${escape(p.section)})</a><p>${escape(p.summary)}</p></li>`).join('')}</ul><p><a href="manuals/NOTICE.md">Sources and licences</a></p></article>`;
+    if(!key||key==='3'){
+      const section=key==='3'?'3':'all';
+      const count=Object.values(all).filter(p=>section==='all'||p.section===section).length;
+      return `<a href="#/chapter/first-program/6">← Finding and reading C documentation</a><article class="manual-reader"><h1 tabindex="-1">C manual pages</h1><p>These ${Object.keys(all).length} included Linux manual entries work offline after the course is saved. Section 3 describes C library functions; section 2 covers Linux system calls and section 7 gives general guidance. Search by function name, description, or a notation such as printf(3).</p><div class="manual-search-controls"><label for="manual-section-filter">Manual section<select id="manual-section-filter"><option value="all"${section==='all'?' selected':''}>All included sections</option><option value="3"${section==='3'?' selected':''}>3 — C library functions</option><option value="2">2 — Linux system calls</option><option value="7">7 — Overview and conventions</option></select></label><label for="manual-search">Find a manual page<input id="manual-search" type="search" placeholder="For example: printf, fgets, allocate" autocomplete="off"></label></div><p id="manual-count" role="status">${count} entries</p><ul id="manual-index">${Object.entries(all).map(([id,p])=>`<li data-manual-key="${escape(id)}" data-manual-section="${escape(p.section)}" data-manual-search="${escape((id+' '+p.summary).toLowerCase())}"${section!=='all'&&p.section!==section?' hidden':''}><a href="#/manual/${id}">${escape(p.name)}(${escape(p.section)})</a><p>${escape(p.summary)}</p></li>`).join('')}</ul><p><a href="manuals/NOTICE.md">Sources and licences</a></p></article>`;
+    }
     const p=all[key];if(!p)return '<h1 tabindex="-1">Manual page not included</h1><p><a href="#/manual">Search the included C manual pages →</a></p>';
     return `<a href="#/manual">← C manual pages</a><article class="manual-reader"><h1 tabindex="-1">${escape(p.name)}(${escape(p.section)})</h1><p class="manual-scope">Included Linux manual. C17 is the teaching baseline; check STANDARDS for ISO C, POSIX and Linux extensions. These pages describe Linux/glibc; an extension may be unavailable in the inline compiler or Browser Linux’s musl library.</p>${p.html}<footer aria-label="Manual source and licence"><p>Source: Linux man-pages 6.16 · <a href="manuals/source/${escape(key)}" download>Original source and copyright notice</a> · <a href="manuals/NOTICE.md">Licences and provenance</a></p></footer></article>`;
   }
@@ -21,7 +25,38 @@
     }
     return `<article class="manual-reader"><a href="#/manual">C manual pages →</a><h1 tabindex="-1">Course notes: ${escape(link.title)}</h1><p>${escape(link.note)}</p><p>These excerpts are included with the course and work offline. Choose a lesson title to see its associated source, prepared input, and output.</p><details class="supplementary-references"><summary>Optional further reading (online)</summary><p>${online(link)}</p></details>${related.map(({chapter,topic,content})=>`<section><h2><a href="#/chapter/${chapter.id}/${topic.id}">${escape(topic.title)}</a></h2><p>${content.explanation}</p><p>${content.pitfall}</p><details><summary>Documentation question and answer</summary><p>${escape(lessonReferences.chapters[chapter.id].exercise.question)}</p><p>${escape(lessonReferences.chapters[chapter.id].exercise.answer)}</p></details></section>`).join('')}</article>`;
   }
-  document.addEventListener('input',e=>{if(e.target.id!=='manual-search')return;const query=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('[data-manual-search]').forEach(li=>{li.hidden=!li.dataset.manualSearch.includes(query);if(!li.hidden)n++;});document.getElementById('manual-count').textContent=n+' entries';});
+  function filterIndex(){
+    const search=document.getElementById('manual-search'),section=document.getElementById('manual-section-filter');
+    if(!search||!section)return;
+    const query=search.value.trim().toLowerCase();
+    const notation=query.match(/^([a-z0-9_]+)\s*\(([237])\)$/)||query.match(/^([a-z0-9_]+)\.([237])$/);
+    const command=query.match(/^man\s+([237])\s+([a-z0-9_]+)$/);
+    const key=notation?notation[1]+'.'+notation[2]:command?command[2]+'.'+command[1]:null;
+    let n=0;
+    document.querySelectorAll('[data-manual-search]').forEach(li=>{
+      const sectionMatches=section.value==='all'||li.dataset.manualSection===section.value;
+      const textMatches=key?li.dataset.manualKey===key:li.dataset.manualSearch.includes(query);
+      li.hidden=!(sectionMatches&&textMatches);
+      if(!li.hidden)n++;
+    });
+    document.getElementById('manual-count').textContent=n===0?'No included entries match. Try another name or choose All included sections.':n===1?'1 entry':n+' entries';
+    // Keep a filter with this history entry, not every visit from the header.
+    if(location.hash==='#/manual'||location.hash==='#/manual/3'){
+      try{history.replaceState({...history.state,manualFilter:{route:location.hash,section:section.value,query:search.value}},'');}catch(_){}
+    }
+  }
+  function restoreIndex(){
+    const search=document.getElementById('manual-search'),section=document.getElementById('manual-section-filter');
+    if(!search||!section)return;
+    const saved=history.state?.manualFilter;
+    if(saved?.route===location.hash){
+      if(['all','2','3','7'].includes(saved.section))section.value=saved.section;
+      if(typeof saved.query==='string')search.value=saved.query;
+    }
+    filterIndex();
+  }
+  document.addEventListener('input',event=>{if(event.target.id==='manual-search')filterIndex();});
+  document.addEventListener('change',event=>{if(event.target.id==='manual-section-filter')filterIndex();});
   const helpKey='c-foundry:help-practice:v1';
   function savedHelp(){try{return JSON.parse(localStorage.getItem(helpKey))||{};}catch(_){return {};}}
   function saveHelp(){const state=savedHelp();for(const id of ['help-prediction','help-failure','help-transfer']){const el=document.getElementById(id);if(el)state[id]=el.value;}try{localStorage.setItem(helpKey,JSON.stringify(state));}catch(_){}}
@@ -97,5 +132,5 @@
     evidence.textContent = result + ' ' + explanation;
   });
 
-  window.cManuals={entry,href,render,reference,practice,transfer};
+  window.cManuals={entry,href,render,reference,practice,transfer,refreshIndex:filterIndex,restoreIndex};
 })();

@@ -11,6 +11,9 @@
  function restore(){let saved;try{saved=JSON.parse(sessionStorage.getItem(key));}catch{return;}if(saved?.hash!==location.hash)return;
   window.cFoundryApp?.restore(saved.app);window.commandWorkspace?.restore(saved.workspace);const nodes=[...document.querySelectorAll('main details')];for(const[i,open]of saved.details||[])if(nodes[i])nodes[i].open=open;
   for(const[id,value,checked]of saved.controls||[]){const el=document.getElementById(id);if(el&&el.type!=='checkbox'){el.value=value;if(el.type==='radio')el.checked=checked;}}
+  // Restored filter values do not dispatch input/change events. Reconcile only
+  // the manual index's derived result list and count after restoring controls.
+  window.cManuals?.refreshIndex?.();
   for(const el of document.querySelectorAll('main input[type=radio]'))el.checked=(saved.checks||[]).some(([name,value])=>el.name===name&&el.value===value);for(const[id,text]of saved.feedback||[]){const el=document.getElementById(id);if(el)el.textContent=text;}
   requestAnimationFrame(()=>scrollTo(...saved.scroll));sessionStorage.removeItem(key);
  }

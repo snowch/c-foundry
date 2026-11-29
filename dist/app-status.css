@@ -176,3 +176,11 @@ header button.lab-header-runner > :is(#runner-summary, #code-runner-summary, #ru
   text-align: left;
   white-space: nowrap;
 }
+
+/* Keep the offline manual link available alongside runner, status and theme controls. */
+#manual-header-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box;white-space:nowrap;color:var(--ink);text-decoration:none;border-radius:8px;font-size:max(14px,1em);line-height:1.4}
+#manual-header-link:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+#manual-header-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.manual-search-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.manual-search-controls label{flex:1 1 16rem;min-width:0}
+.manual-search-controls input,.manual-search-controls select{display:block;width:100%;min-height:44px;box-sizing:border-box}
