@@ -6,143 +6,46 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A release suite should combine targeted regressions, generated input, and failure-boundary tests while stating what remains untested.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. The inline C17 runner executes independent test modules and expected data; it does not implement a continuous integrated database.
 
-This fixture checks all 25 prefixes of a transaction log, every too-short row length, and 256 deterministic bounded parser inputs. It preserves the distinction between format validation, recovery semantics, and parser robustness. Add concurrency schedule tests in Browser Linux. ThreadSanitizer is optional external tooling; no finite run proves all schedules, all storage reorderings, or production reliability.
+The small main calls three separately named checks. test_recovery.c uses two independently written 24-byte fixtures: commits42 and17; every prefix has a known expected value, and the mismatch transaction preserves base9. test_codec.c checks every length0..39 with a full sentinel ID, name bytes and score, plus an independent valid full row and a rejected full row with missing ID. test_parser.c uses 128 generated ordinary SELECT statements and 128 incomplete statements without the required semicolon; compare each accepted complete Statement with explicit expected fields and each rejected output with the full sentinel. Named valid INSERT and semantic rejection distinguish parsing from validation. This is deterministic contract testing, not autonomous fuzzing, integrated database recovery or proof of all failure modes.
 
 ### main.c
 
 ```c
-#include <limits.h>
+#include "checks.h"
+int main(void) {
+    if (!test_recovery() || !test_codec() || !test_parser()) return 1;
+    return 0;
+}
+```
+
+### checks.h
+
+```c
+#ifndef CHECKS_H
+#define CHECKS_H
 #include <stdbool.h>
+bool test_recovery(void);
+bool test_codec(void);
+bool test_parser(void);
+#endif
+```
+
+### test_recovery.c
+
+```c
+#include "checks.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
 uint32_t get32(const unsigned char *in) {
   uint32_t value = 0;
   for (unsigned i = 0; i < 4; ++i)
     value |= (uint32_t)in[i] << (8 * i);
   return value;
 }
-bool encode_row(unsigned char *out, const Row *row) {
-  if (!row->id || !memchr(row->name, 0, 32) || !row->name[0])
-    return false;
-  memset(out, 0, ROW_BYTES);
-  put32(out, row->id);
-  memcpy(out + 4, row->name, strlen(row->name));
-  put32(out + 36, row->score);
-  return true;
-}
-bool decode_row(const unsigned char *in, size_t n, Row *out) {
-  if (n != ROW_BYTES || get32(in) == 0 || !memchr(in + 4, 0, 32) || in[4] == 0)
-    return false;
-  Row row = {0};
-  row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
-  row.score = get32(in + 36);
-  *out = row;
-  return true;
-}
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
 enum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };
-void log_record(unsigned char *out, unsigned kind, unsigned tx,
-                uint32_t value) {
-  memset(out, 0, LOG_BYTES);
-  out[0] = (unsigned char)kind;
-  out[1] = (unsigned char)tx;
-  put32(out + 4, value);
-}
 uint32_t recover(const unsigned char *log, size_t length, uint32_t base) {
   unsigned active = 0;
   uint32_t pending = base;
@@ -170,6 +73,94 @@ uint32_t recover(const unsigned char *log, size_t length, uint32_t base) {
   }
   return base;
 }
+
+bool test_recovery(void) {
+    /* Independent encoded fixtures: not generated by the decoder helpers. */
+    static const unsigned char fixtures[2][24]={
+        {1,1,0,0,0,0,0,0, 2,1,0,0,42,0,0,0, 3,1,0,0,0,0,0,0},
+        {1,2,0,0,0,0,0,0, 2,2,0,0,17,0,0,0, 3,2,0,0,0,0,0,0}
+    };
+    static const uint32_t values[]={42,17};
+    unsigned count=0;
+    for(unsigned i=0;i<2;++i)
+        for(size_t cut=0;cut<=sizeof fixtures[i];++cut) {
+            uint32_t expected=cut==sizeof fixtures[i]?values[i]:0;
+            uint32_t actual=recover(fixtures[i],cut,0);
+            if(actual!=expected) {
+                fprintf(stderr,"replay fixture %u prefix %zu mismatch\n",i,cut);
+                return false;
+            }
+            ++count;
+        }
+    const unsigned char unmatched[]={1,1,0,0,0,0,0,0, 2,1,0,0,42,0,0,0, 3,2,0,0,0,0,0,0};
+    if(recover(unmatched,sizeof unmatched,9)!=9) return false;
+    printf("recovery_prefixes=%u unmatched_commit_preserved=1\n",count);
+    return true;
+}
+```
+
+### test_codec.c
+
+```c
+#include "checks.h"
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+enum { ROW_BYTES=40 };
+typedef struct { uint32_t id; char name[32]; uint32_t score; } Row;
+static uint32_t get32(const unsigned char *in) {
+  uint32_t value = 0;
+  for (unsigned i = 0; i < 4; ++i)
+    value |= (uint32_t)in[i] << (8 * i);
+  return value;
+}
+bool decode_row(const unsigned char *in, size_t n, Row *out) {
+  if (n != ROW_BYTES || get32(in) == 0 || !memchr(in + 4, 0, 32) || in[4] == 0)
+    return false;
+  Row row = {0};
+  row.id = get32(in);
+  memcpy(row.name, in + 4, 32);
+  row.score = get32(in + 36);
+  *out = row;
+  return true;
+}
+
+static bool same(const Row *a,const Row *b) {
+    return a->id==b->id && a->score==b->score &&
+           memcmp(a->name,b->name,sizeof a->name)==0;
+}
+bool test_codec(void) {
+    const unsigned char bytes[ROW_BYTES]={7,0,0,0,'A','d','a',0,[36]=55};
+    const Row sentinel={9,"Keep",99}, expected={7,"Ada",55};
+    unsigned count=0;
+    for(size_t n=0;n<ROW_BYTES;++n) {
+        Row out=sentinel;
+        if(decode_row(bytes,n,&out) || !same(&out,&sentinel)) {
+            fprintf(stderr,"row prefix %zu mismatch\n",n);
+            return false;
+        }
+        ++count;
+    }
+    Row out=sentinel;
+    if(!decode_row(bytes,ROW_BYTES,&out) || !same(&out,&expected)) return false;
+    const unsigned char absent_id[ROW_BYTES]={0,0,0,0,'A','d','a',0,[36]=55};
+    out=sentinel;
+    if(decode_row(absent_id,ROW_BYTES,&out) || !same(&out,&sentinel)) return false;
+    printf("short_records=%u valid_record=1 missing_id_preserved=1\n",count);
+    return true;
+}
+```
+
+### test_parser.c
+
+```c
+#include "checks.h"
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+typedef struct { uint32_t id; char name[32]; uint32_t score; } Row;
 typedef enum {
   END,
   WORD,
@@ -306,47 +297,59 @@ bool validate(const Statement *s) {
   return s->kind != INSERT_STMT || (s->row.id > 0 && s->row.name[0] != 0);
 }
 
-int main(void) {
-  unsigned char log[24];
-  log_record(log, BEGIN_REC, 1, 0);
-  log_record(log + 8, SET_REC, 1, 42);
-  log_record(log + 16, COMMIT_REC, 1, 0);
-  for (size_t cut = 0; cut <= 24; ++cut)
-    if (recover(log, cut, 0) != (cut == 24 ? 42u : 0u))
-      return 1;
-  unsigned char record[ROW_BYTES] = {0};
-  for (size_t n = 0; n < ROW_BYTES; ++n) {
-    Row out = {9, "Keep", 0};
-    if (decode_row(record, n, &out) || out.id != 9)
-      return 1;
-  }
-  uint32_t seed = 23;
-  char input[17];
-  const char alphabet[] = "SELECT 0123(),;xyz";
-  for (unsigned trial = 0; trial < 256; ++trial) {
-    for (size_t i = 0; i < 16; ++i) {
-      seed = seed * 1664525u + 1013904223u;
-      input[i] = alphabet[(seed >> 24) % (sizeof alphabet - 1)];
+
+static bool same(const Statement *a,const Statement *b) {
+    return a->kind==b->kind && a->row.id==b->row.id &&
+           memcmp(a->row.name,b->row.name,sizeof a->row.name)==0 &&
+           a->row.score==b->row.score && a->filtered==b->filtered && a->key==b->key;
+}
+bool test_parser(void) {
+    const Statement sentinel={.kind=INSERT_STMT,.row={9,"Keep",99},.filtered=true,.key=8};
+    unsigned accepted=0,rejected=0;
+    for(unsigned i=1;i<=128;++i) {
+        char good[64], incomplete[64];
+        int a=snprintf(good,sizeof good,"SELECT * FROM people WHERE id = %u;",i);
+        int b=snprintf(incomplete,sizeof incomplete,"SELECT * FROM people WHERE id = %u",i);
+        if(a<0 || b<0 || (size_t)a>=sizeof good || (size_t)b>=sizeof incomplete) return false;
+        Statement out=sentinel,expected={.kind=SELECT_STMT,.filtered=true,.key=i};
+        if(!parse(good,&out) || !validate(&out) || !same(&out,&expected)) return false;
+        ++accepted;
+        out=sentinel;
+        if(parse(incomplete,&out) || !same(&out,&sentinel)) return false;
+        ++rejected;
     }
-    input[trial % 16] = 0;
-    Statement s = {0};
-    if (parse(input, &s))
-      (void)validate(&s);
-  }
-  puts("recovery_prefixes=25 parser_cases=256 short_records=40");
-  return 0;
+    Statement out=sentinel;
+    const Statement wanted={.kind=INSERT_STMT,.row={7,"Ada",55}};
+    if(!parse("INSERT INTO people VALUES (7, 'Ada', 55);",&out) ||
+       !validate(&out) || out.kind!=wanted.kind || out.row.id!=wanted.row.id ||
+       strcmp(out.row.name,wanted.row.name)!=0 || out.row.score!=wanted.row.score ||
+       out.filtered || out.key!=0) return false;
+    out=sentinel;
+    if(!parse("INSERT INTO people VALUES (0, 'Ada', 55);",&out) || validate(&out)) return false;
+    printf("parser_accepted=%u parser_rejected=%u insert_validated=1 semantic_rejection=1\n",accepted,rejected);
+    return true;
 }
 ```
 
 Output:
 
 ```text
-recovery_prefixes=25 parser_cases=256 short_records=40
+recovery_prefixes=50 unmatched_commit_preserved=1
+short_records=40 valid_record=1 missing_id_preserved=1
+parser_accepted=128 parser_rejected=128 insert_validated=1 semantic_rejection=1
 ```
 
-The pass line follows independent boundary expectations and decoder output-preservation checks. The fixed seeds make the generated corpus reproducible.
+The runner reaches each line only after its checks: 50 log prefixes and an unmatched commit preserving the base; 40 short records plus valid and missing-ID full rows; 128 generated accepts and 128 generated rejects, plus the two named INSERT validation cases. The encoded fixtures and expected results are separate. Compare actual values, not just a pass string.
 
-**Watch for:** A green suite is evidence under stated limits, not a reason to omit format, isolation, resource, or host-guarantee documentation.
+**Release checks and what they establish**
+
+| Code file | Checks | Independent expectation |
+| --- | --- | --- |
+| test_recovery.c | 50 prefixes + unmatched commit | 0 before byte24; complete42 or17; base9 on unmatched |
+| test_codec.c | 40 short + valid and missing-ID full rows | All sentinel fields preserved on rejection; full valid row |
+| test_parser.c | 128 valid / 128 incomplete + named INSERT cases | All accepted statement fields and rejected prior state; schema validation separate |
+
+**Watch for:** A green suite covers only the stated grammar, formats and modeled recovery cases; actual process interruption, integration, storage durability, resource use, all schedules and platform guarantees require separate evidence.
 
 **Check:** What should happen to a newly discovered failing input?
 
@@ -359,9 +362,9 @@ Minimize it and retain it as a deterministic regression. A preserved fixture pre
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/reliability/3). In main.c, change the SET_REC value and the matching complete-prefix expected value from 42 to 17. Run code and compare recovery_prefixes=, parser_cases=, and short_records=. Which prefix checks the changed committed payload while the other fixtures remain independent?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/reliability/3). Keep both original recovery fixtures. In test_parser.c change i<=128 to i<=64 to run a smaller independently checked SELECT/incomplete pair family; expect parser_accepted=64 parser_rejected=64 with the other outputs unchanged. Inspect test_recovery.c: predict the first complete prefix for the 42 and 17 fixtures, and explain why a matching COMMIT matters. Add an independently specified fixture rather than replacing existing regressions.
 
-**Extend the example:** In Browser Linux, make check-examples CC=clang repeats the fixtures with a second compiler. Use these results to design and document your project’s release suite. Sanitizer builds are optional external tooling and are not required by this browser course.
+**Extend the example:** In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 42 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.
 
 ### References and help
 

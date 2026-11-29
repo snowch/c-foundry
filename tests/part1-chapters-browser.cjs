@@ -1917,6 +1917,17 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'reliability': {
+    practices:[], reliabilityWorkshop:true,
+    starters:[null,
+      'individual_allocations=8 pooled_allocations=1 row_sum=360\nallocation_failure_cases=9 all_released=1\nmodeled_page_reads=2\ndirty_evictions=1 backing1=99 reload=99',
+      'recovery_prefixes=50 unmatched_commit_preserved=1\nshort_records=40 valid_record=1 missing_id_preserved=1\nparser_accepted=128 parser_rejected=128 insert_validated=1 semantic_rejection=1'],
+    variants:{
+      2:[{edits:[['unsigned last=1','unsigned last=3']],output:'individual_allocations=8 pooled_allocations=1 row_sum=360\nallocation_failure_cases=9 all_released=1\nmodeled_page_reads=3\ndirty_evictions=1 backing1=99 reload=99'}],
+      3:[{file:'test_parser.c',edits:[['i<=128','i<=64']],output:'recovery_prefixes=50 unmatched_commit_preserved=1\nshort_records=40 valid_record=1 missing_id_preserved=1\nparser_accepted=64 parser_rejected=64 insert_validated=1 semantic_rejection=1'}]
+    },
+    tables:{2:['Separate row allocations','Contiguous row pool','Allocation failure','Page accesses 1,2,1','Dirty page eviction and reload'],3:['test_recovery.c','test_codec.c','test_parser.c']}
+  },
   'richer-queries': {
     practices:[],
     richerQueriesWorkshop:true,
@@ -2202,7 +2213,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop || cases.maintenanceWorkshop || cases.richerQueriesWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop || cases.joinedThreadsWorkshop || cases.coordinationWorkshop || cases.atomicsWorkshop || cases.concurrentStorageWorkshop || cases.multiClientWorkshop || cases.isolationWorkshop || cases.snapshotsWorkshop || cases.maintenanceWorkshop || cases.richerQueriesWorkshop || cases.reliabilityWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2678,6 +2689,25 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.reliabilityWorkshop) {
+      await page.goto(url+'#/chapter/reliability/1');
+      assert.match(await page.locator('.topic-content').textContent(),/observed_busy_attempts/);
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=reliability-1 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/examples/reliability-1/main.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      await page.goto(url+'#/chapter/reliability/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/observed busy attempts/);
+      assert.match(await practice.textContent(),/controlled failure returns/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=9');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=9');
     }
     if (cases.richerQueriesWorkshop) {
       await page.goto(url+'#/chapter/richer-queries/2');
