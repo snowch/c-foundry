@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1263865,
-  "sha256": "9431af21fd7c7e4f537f30a4e2226082952ff88a2d97acfe25aa8b276df99dfd",
+  "bytes": 1264878,
+  "sha256": "96a3d1adcafb94fb0f3759fbce97ea8a3938ce1e424769067e381b4b3ca31c7a",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 3919,
-      "sha256": "2f769a5febd19dd8f59b7e529b910d9a3035a891c62bf055c2bb5f949506b2dd"
+      "bytes": 4253,
+      "sha256": "a14a2d3fdf0ac3ab8f5c0c9a27417042e9af1898489b851d9af31f181334c6ed"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 2164,
-      "sha256": "45d1b0eeea07a5668b0cf18011954d489341f90d165bb5f57a3094d58ffff357"
+      "bytes": 2825,
+      "sha256": "a16e4b174cfb930de624b7066aeea7ece72660d8c265b525688342f9be416d26"
     },
     {
       "path": "native/architecture/branch.c",
@@ -731,8 +731,8 @@
     },
     {
       "path": "native/architecture/driver.c",
-      "bytes": 953,
-      "sha256": "f2f7e96c8d9a8addc995613d14e9fac4a958354c41ab684c1223560267e0c346"
+      "bytes": 2201,
+      "sha256": "aad47551edde621b37be871358bdea53d6e271f67333b1567522100664547fc6"
     },
     {
       "path": "native/architecture/pointer.c",
@@ -743,6 +743,11 @@
       "path": "native/architecture/stride.c",
       "bytes": 183,
       "sha256": "8bda3e1c79c03def89fd10757405ce03c804859c194418a0da80ead12abf7e01"
+    },
+    {
+      "path": "native/architecture/width.c",
+      "bytes": 201,
+      "sha256": "c971b2538266bfafc86940d77390a4f9081982831d110c88f9a10de52a7e58f8"
     },
     {
       "path": "native/chapters/allocation/README.md",
@@ -4501,8 +4506,8 @@
     },
     {
       "path": "tools/check_machine_pilot.py",
-      "bytes": 4298,
-      "sha256": "477aff4dd08a06607c40193ad374dcfe24b43ca27fe351a95ba327de873bb9a0"
+      "bytes": 4914,
+      "sha256": "992e9944e2260c421fc7a4a4fcc13df4a90b4fd1505598481a398271fe32c010"
     },
     {
       "path": "tools/check_native.py",

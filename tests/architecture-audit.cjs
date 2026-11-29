@@ -52,6 +52,12 @@ function inventory(source=architectureSource){
       add(route,source,field+'/cell '+cell.dataset.machineArrayCell+'/phase',cell.dataset.phase);
      }
     }
+    if(id==='width'){
+     add(route,source,field+'/input bits',[...model.querySelectorAll('[data-machine-width-bit]')].map(cell=>cell.textContent).join(''));
+     add(route,source,field+'/upper bits',model.querySelector('[data-machine-width-extension]').textContent);
+     add(route,source,field+'/low bits',model.querySelector('[data-machine-width-low]').textContent);
+     add(route,source,field+'/width caption',model.querySelector('[data-machine-width-caption]').textContent);
+    }
     add(route,source,field+'/what',model.querySelector('[data-machine-what]').textContent);
     add(route,source,field+'/why',model.querySelector('[data-machine-why]').textContent);
     [...model.querySelectorAll('[data-machine-value]')].forEach((el,i)=>add(route,source,field+'/'+machine.labels[id][i],el.textContent));
@@ -64,7 +70,7 @@ function inventory(source=architectureSource){
   const form=model.querySelector('form'),feedback=()=>model.querySelector('.machine-feedback').textContent;
   const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   submit();add(route,source,'feedback/incorrect',feedback());
-  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:[['offset','12'],['result','44']])form.elements[name].value=value;
+  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:id==='stride'?[['offset','12'],['result','44']]:[['signed','-1'],['unsigned','255']])form.elements[name].value=value;
   submit();add(route,source,'feedback/correct',feedback());
   add(route,source,'progress/after-transfer',model.querySelector('[data-machine-progress]').textContent);
   const storage=w.Storage.prototype.setItem;
@@ -90,7 +96,7 @@ function inventory(source=architectureSource){
  for(let i=0;i<=Object.keys(machine.slices).length;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / '+Object.keys(machine.slices).length+' machine transfer checks passed (separate from C lesson completion)');
  walk('/course','dist/index.html',d.querySelector('.machine-path-card'));
  walk('/course','dist/index.html',d.querySelector('#course-drawer a[href="#/architecture"]'));
- for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/driver.c','native/architecture/README.md','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
+ for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','tools/check_machine_pilot.py','docs/architecture-coverage.md']){
   fs.readFileSync(source,'utf8').split('\n').forEach((line,i)=>add('/architecture',source,'line '+(i+1),line));
  }
  dom.window.close();
@@ -103,7 +109,7 @@ else {
  const recorded=JSON.parse(fs.readFileSync(path,'utf8'));
  assert.deepEqual(data,recorded,'Machine audit inventory changed: review each changed item before updating ledger');
  // Re-render and execute the actual interactive paths with mutated source.
- for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales']]){
+ for(const [before,after] of [['Correct. Load −2','Unreviewed correct feedback. Load −2'],['Memory int → EAX','Unreviewed data movement'],['The zero flag is 0','Unreviewed branch explanation'],['Transfer previously checked.','Unreviewed restored feedback.'],['How the machine executes this','Unreviewed embedded-only label'],['Memory at effective address → EAX','Unreviewed stride movement'],['Correct. Index 3 scales','Unreviewed stride transfer. Index 3 scales'],['Sign extension copies bit 7','Unreviewed sign extension'],['Correct. The signed value is −1','Unreviewed signed feedback']]){
   assert.ok(architectureSource.includes(before));
   const changed=inventory(architectureSource.replaceAll(before,after));
   assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);

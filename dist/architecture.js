@@ -5,7 +5,7 @@
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false};
+  const checked={pointer:false,branch:false,stride:false,width:false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -60,6 +60,16 @@
       sourceFacts:'On the recorded System V AMD64 target, RDI holds the base address, RSI the size_t element index, and EAX the returned int. Here sizeof(int) is 4 bytes. The indexed movl instruction uses base + index × 4 to address and load the element in one instruction. The modeled offset and effective address are derived values, not separate registers or extra instructions. The base 0x1000 is illustrative; another target may use different width or addressing instructions.',
       transfer:{question:'Independent transfer: what byte offset from the base and returned value does this valid call use on the recorded four-byte-int target?',snippet:'const int values[] = {11, 22, 33, 44};\nint result = read_index(values, 3);',fields:[['offset','Byte offset'],['result','Returned value']],expected:['12','44'],correct:'Correct. Index 3 scales by four bytes to offset 12, so the illustrative effective address is 0x100c and the loaded int is 44. The native driver independently checks the value.',incorrect:'Not yet. C pointer arithmetic advances by elements, not bytes; on this target multiply the index by four, then read that element.'},
       application:'A row or index scan visits contiguous elements by their stride. The compiler can combine scaling and a load in one instruction; this does not measure cache hits or memory latency.'
+    },
+    width:{
+      title:'Integer width: the same byte, signed or unsigned',anchor:'values/5',
+      prereq:'Know integer ranges and safe conversions. Review Chapter 2, lessons 4 and 5; the model requires no assembly knowledge.',
+      sourceIntro:'The two complete C functions receive already-valid int8_t or uint8_t values and return int. The native driver constructs separate in-range values and uses memcpy to check their byte representations. It does not convert 255 to int8_t.',
+      inputs:[['s00','00 · signed'],['u00','00 · unsigned'],['s7f','7f · signed'],['u7f','7f · unsigned'],['s80','80 · signed'],['u80','80 · unsigned'],['sff','ff · signed (transfer)'],['uff','ff · unsigned (transfer)']],
+      sourceFacts:'In C17 the exact-width int8_t type, when provided, has eight bits, no padding and two’s-complement representation; uint8_t is unsigned. Both ranges fit int, so a conversion to int preserves the value; integer promotions in arithmetic also promote either type to int. Plain char signedness and general int width are implementation-defined. On this recorded target CHAR_BIT is 8 and int is 32 bits. The low byte of the first integer argument is DIL; movsbl sign-extends it into EAX, whereas movzbl fills the upper 24 bits with zeros. An upper bit pattern is not a separate C value or overflow event. A conversion outside a signed type’s range in C17 is implementation-defined (or may raise an implementation-defined signal); no such conversion or signed overflow is executed.',
+      related:[['values/4','Review conversions and casts'],['files-bytes/2','Read bytes and file encodings']],
+      transfer:{question:'Independent transfer: the two valid byte objects have the same bits 11111111. What int does each function return?',snippet:'int8_t s = -1;\nuint8_t u = 255;\nint a = widen_signed(s);\nint b = widen_unsigned(u);',fields:[['signed','Signed return'],['unsigned','Unsigned return']],expected:['-1','255'],correct:'Correct. The signed value is −1 and its sign extension is 0xffffffff; the unsigned value is 255 and zero extension is 0x000000ff. The native driver checks these valid values.',incorrect:'Not yet. The eight bits are identical but the argument types interpret them differently. Sign extension copies the high bit; zero extension fills with zeros.'},
+      application:'A database file byte or encoded field has a specified signedness and width. Decode that representation according to its format; a raw byte alone does not tell you its intended numeric meaning.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -91,13 +101,28 @@
       {active:1,what:'Return to the caller.',why:'EAX holds the loaded signed int according to the recorded ABI. Array contents remain unchanged.',state:['0x1000',index,4,offset,address,value,'caller',value]}
     ];
   }
-  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value']};
-  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps};
+  function widthValues(input){
+    const signed=input[0]==='s',byte=parseInt(input.slice(1),16),signedValue=byte<128?byte:byte-256;
+    const value=signed?signedValue:byte;
+    return {signed,byte,signedValue,value,hex:'0x'+byte.toString(16).padStart(2,'0'),bits:byte.toString(2).padStart(8,'0'),extended:'0x'+(value>>>0).toString(16).padStart(8,'0')};
+  }
+  function widthSteps(input){
+    const v=widthValues(input),first=v.signed?1:4;
+    const base=[v.hex,v.signedValue,v.byte,v.signed?'int8_t: '+v.value:'uint8_t: '+v.value];
+    return [
+      {active:-1,what:'Before execution',why:'DIL contains the same eight argument bits for either valid C value. EAX is not yet assigned by this function.',state:[...base,'not yet assigned',listing('width',first),'not returned']},
+      {active:first,what:v.signed?'Sign-extend DIL into the 32-bit EAX result.':'Zero-extend DIL into the 32-bit EAX result.',why:v.signed?'Copy the input high bit into every upper bit; the signed mathematical value is preserved.':'Fill every upper bit with zero; the unsigned byte value is representable as int.',state:[...base,v.extended,listing('width',first+1),'not returned']},
+      {active:first+1,what:'Return to the caller.',why:'The returned C int preserves the input value. The two routines are separate calls; the other listing is not executed in this model.',state:[...base,v.extended,'caller',v.value]}
+    ];
+  }
+  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
     branch:['EDI → comparison input','EDI and constant 3 → ZF','ZF → next instruction','Chosen constant → EAX','Return address → caller; EAX → result'],
-    stride:['Base + index × element bytes → predicted address','Memory at effective address → EAX','Return address → caller; EAX → result']
+    stride:['Base + index × element bytes → predicted address','Memory at effective address → EAX','Return address → caller; EAX → result'],
+    width:['Valid C argument → DIL','DIL → extended EAX bits','Return address → caller; EAX → result']
   };
   const disclaimer='Instruction-by-instruction model of the recorded x86-64 listing, not a trace of an edited program, physical memory or measured execution.';
   const learnerCommand='python3 tools/check_machine_pilot.py --compiler gcc';
@@ -113,13 +138,13 @@
       if(checked[id]&&feedback.textContent==='Predict both fields, then check.')feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function evidenceMarkup(id){
     const l=evidence.listings[id];
     return '<details class="machine-evidence"><summary>Full recorded compiler listing and command</summary>'+paragraph(evidence.version+' · '+evidence.target+' · '+evidence.abi+'. Run this recorded command from native/architecture on that toolchain:')+code(l.command)+code(l.assembly)+paragraph('Compiler directives and labels are not extra executed instructions. The full listing is retained for context.')+'</details>'+
-      '<details class="machine-evidence"><summary>Complete native C driver and verified output</summary>'+paragraph(evidence.driverPath)+code(evidence.driver)+code(evidence.output)+paragraph('In Browser Linux, from the repository root run:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('Inspect the actual -O0 and -O2 assembly and object files under .build/machine-pilot; the guest target may differ from the recorded listing. Integer register values are shown as signed interpretations, not raw bit patterns. No performance result is implied.')+'</details>';
+      '<details class="machine-evidence"><summary>Complete native C driver and verified output</summary>'+paragraph(evidence.driverPath)+code(evidence.driver)+code(evidence.output)+paragraph('In Browser Linux, from the repository root run:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('Inspect the actual -O0 and -O2 assembly and object files under .build/machine-pilot; the guest target may differ from the recorded listing. Register interpretations are labeled; raw bit patterns are shown separately where relevant. No performance result is implied.')+'</details>';
   }
   function transferMarkup(id){
     mergeSavedChecks();
@@ -137,6 +162,20 @@
     return index===0?'Predicted target: index '+target+'. Each illustrated int occupies four bytes; no load has executed.':
       'Read target: index '+target+'. The load copies the int into EAX; all four array elements remain unchanged.';
   }
+  function widthCaption(input,index){
+    const v=widthValues(input);
+    return index===0?'Input byte has eight bits. EAX has not been assigned.':
+      (v.signed?'Sign extension copies bit 7 into the upper 24 bits.':'Zero extension fills the upper 24 bits with zeros.')+' The low eight bits stay unchanged.';
+  }
+  function widthExtension(input,index){
+    if(index===0)return 'not yet assigned';
+    const v=widthValues(input),upper=v.signed&&v.byte>=128?'11111111':'00000000';
+    return [upper,upper,upper].join(' ');
+  }
+  function widthFigure(input,index){
+    const v=widthValues(input);
+    return '<figure class="machine-width-bits" aria-label="Input byte and 32-bit extension"><p>Input DIL, bits 7 to 0</p><div class="machine-width-cells">'+v.bits.split('').map((bit,i)=>'<span data-machine-width-bit="'+(7-i)+'">'+bit+'</span>').join('')+'</div><p>Result EAX, upper 24 bits</p><code data-machine-width-extension>'+widthExtension(input,index)+'</code><p>Result EAX, low 8 bits: <code data-machine-width-low>'+(index===0?'not yet assigned':v.bits)+'</code></p><figcaption data-machine-width-caption>'+widthCaption(input,index)+'</figcaption></figure>';
+  }
   function model(id,embedded=false){
     const slice=slices[id],l=evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
     const optionList=slice.inputs.map(([v,text])=>'<option value="'+esc(v)+'">'+esc(text)+'</option>').join('');
@@ -144,11 +183,11 @@
     const states=labels[id].map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
     return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How the machine executes this':esc(slice.title))+'</h2>'+
       (embedded?'<p><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/'+id+'">Follow this machine lesson</a></p>':'')+
-      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+paragraph('Predict the resulting register and memory or branch state before stepping. For the transfer input, make your own prediction before selecting it.')+'<p class="supporting">'+esc(disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
-      '<div class="machine-code-pair"><section><h3>Complete C function</h3>'+code(l.source)+'</section><section><h3>Recorded instructions · '+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="Complete recorded instruction sequence" tabindex="0">'+instructionList+'</ol>'+
+      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+(slice.related?'<p>'+slice.related.map(([route,label])=>'<a href="#/chapter/'+route+'">'+esc(label)+'</a>').join(' · ')+'</p>':'')+paragraph('Predict the resulting register and memory or branch state before stepping. For the transfer input, make your own prediction before selecting it.')+'<p class="supporting">'+esc(disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
+      '<div class="machine-code-pair"><section><h3>'+(id==='width'?'Complete C functions':'Complete C function')+'</h3>'+code(l.source)+'</section><section><h3>Recorded instructions · '+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="Complete recorded instruction sequence" tabindex="0">'+instructionList+'</ol>'+
       '<div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous instruction</button><button type="button" data-machine-move="1" aria-disabled="false">Next instruction</button></div></section></div>'+
       '<p class="machine-step" aria-live="polite">Before first instruction · step 0 of '+(initialSteps.length-1)+'</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
-      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):'')+'<h3>Architectural state at this step</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+      '<p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(flow[id][0])+'</span></p>'+(id==='stride'?strideMemory(slice.inputs[0][0],0):id==='width'?widthFigure(slice.inputs[0][0],0):'')+'<h3>Architectural state at this step</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
   }
   function render(id){
     if(!id) return routeNav()+'<p class="eyebrow">C Foundry · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+
@@ -182,6 +221,13 @@
         cell.dataset.target=String(target);cell.dataset.phase=target?(index===0?'prediction':'read'):'none';
       });
       host.querySelector('[data-machine-array-caption]').textContent=strideCaption(Number(input),index);
+    }
+    if(id==='width'){
+      const v=widthValues(input);
+      host.querySelectorAll('[data-machine-width-bit]').forEach((cell,i)=>cell.textContent=v.bits[i]);
+      host.querySelector('[data-machine-width-extension]').textContent=widthExtension(input,index);
+      host.querySelector('[data-machine-width-low]').textContent=index===0?'not yet assigned':v.bits;
+      host.querySelector('[data-machine-width-caption]').textContent=widthCaption(input,index);
     }
     host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=s.state[i]);
     host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));

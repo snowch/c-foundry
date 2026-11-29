@@ -31,10 +31,11 @@ version = query('--version').splitlines()[0]
 print('Compiler:',version)
 print('Target:',target)
 binary = build/'driver'
-run(strict+['-O2','pointer.c','branch.c','stride.c','driver.c','-o',str(binary)])
+run(strict+['-O2','pointer.c','branch.c','stride.c','width.c','driver.c','-o',str(binary)])
 observed = subprocess.check_output([str(binary)],text=True)
 macros=subprocess.check_output(compiler+['-dM','-E','-x','c','-'],input='',cwd=source,text=True)
 int_bytes=int(re.search(r'^#define __SIZEOF_INT__ (\d+)$',macros,re.M)[1])
+char_bits=int(re.search(r'^#define __CHAR_BIT__ (\d+)$',macros,re.M)[1])
 expected = ('pointer: cell=11 return=11\n'
             'pointer transfer: cell=-1 return=-1\n'
             'branch: x=3 return=7\n'
@@ -42,11 +43,17 @@ expected = ('pointer: cell=11 return=11\n'
             'branch transfer: x=0 return=11\n'
             f'stride: int_bytes={int_bytes} index=0 value=11\n'
             f'stride: int_bytes={int_bytes} index=2 value=33\n'
-            f'stride transfer: int_bytes={int_bytes} index=3 value=44\n')
+            f'stride transfer: int_bytes={int_bytes} index=3 value=44\n'
+            f'width: char_bits={char_bits} int_bits={char_bits*int_bytes}\n'
+            'width: byte=00 signed=0 unsigned=0\n'
+            'width: byte=7f signed=127 unsigned=127\n'
+            'width: byte=80 signed=-128 unsigned=128\n'
+            'width: byte=ff signed=-1 unsigned=255\n'
+            'width: complete byte cases=256\n')
 assert observed==expected,(observed,expected)
 print(observed,end='')
 
-for name in ('pointer','branch','stride'):
+for name in ('pointer','branch','stride','width'):
     for level in ('-O0','-O2'):
         output = build/f'{name}.{level[1:]}.s'
         run(strict+[level,'-S',name+'.c','-o',str(output)])
@@ -56,14 +63,15 @@ print('Object files and linked executable:',build.relative_to(root))
 print('PASS native C results; inspect the files for this compiler/target, not a fixed instruction count.')
 
 if args.record:
-    if target!='x86_64-linux-gnu' or 'gcc' not in version.lower() or int_bytes!=4:
+    if target!='x86_64-linux-gnu' or 'gcc' not in version.lower() or int_bytes!=4 or char_bits!=8:
         parser.error('Record the pilot evidence only on the stated x86-64 Linux GCC target.')
     recorded={}
-    configurations={'pointer':['-O2'],'branch':['-O1','-fno-if-conversion','-fno-if-conversion2'],'stride':['-O2']}
+    configurations={'pointer':['-O2'],'branch':['-O1','-fno-if-conversion','-fno-if-conversion2'],'stride':['-O2'],'width':['-O2']}
     required={
         'pointer':['movl (%rdi), %eax','addl $1, %eax','movl %eax, (%rdi)','ret'],
         'branch':['cmpl $3, %edi','je .L3','movl $11, %eax','ret','.L3:','movl $7, %eax','ret'],
-        'stride':['movl (%rdi,%rsi,4), %eax','ret']
+        'stride':['movl (%rdi,%rsi,4), %eax','ret'],
+        'width':['widen_signed:','movsbl %dil, %eax','ret','widen_unsigned:','movzbl %dil, %eax','ret']
     }
     for name,flags in configurations.items():
         output=build/f'{name}.recorded.s'
@@ -73,7 +81,7 @@ if args.record:
         instructions=[]
         for line in asm.splitlines():
             clean=' '.join(line.strip().split())
-            if clean.startswith(('movl ','addl ','cmpl ','je ')) or clean=='ret' or clean=='.L3:':
+            if clean.startswith(('movl ','addl ','cmpl ','je ','movsbl ','movzbl ')) or clean in ('ret','.L3:','widen_signed:','widen_unsigned:'):
                 instructions.append(clean)
         assert instructions==required[name],(name,instructions)
         code=(source/(name+'.c')).read_text()

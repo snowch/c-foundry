@@ -39,3 +39,10 @@
 .machine-array-cells [data-phase=prediction]{border:2px dashed var(--accent);padding:7px 5px}
 .machine-array-cells [data-phase=read]{border:2px solid var(--accent);padding:7px 5px;background:var(--accent-soft)}
 .machine-stride-array figcaption{margin-block:8px;color:var(--muted)}
+
+.machine-width-bits{margin:12px 0;min-width:0}
+.machine-width-cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.machine-width-cells span{display:grid;place-items:center;min-height:36px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font:600 1rem var(--mono)}
+.machine-width-cells span:first-child{border:2px solid var(--accent);background:var(--accent-soft)}
+.machine-width-bits code{white-space:normal;overflow-wrap:anywhere}
+.machine-width-bits figcaption{margin-block:8px;color:var(--muted)}
