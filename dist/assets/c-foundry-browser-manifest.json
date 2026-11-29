@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1268112,
-  "sha256": "f42d6908379ed7d317dd624b6d425aa5fa3683e12af7386b8c8206d364d8b2ff",
+  "bytes": 1268423,
+  "sha256": "2120aeb51bf830b2062ba32bcce6606a4285ca71cf183e47c3c3e4a7bd81362e",
   "files": [
     {
       "path": "LICENSE",
@@ -611,8 +611,8 @@
     },
     {
       "path": "docs/browser-linux.md",
-      "bytes": 8703,
-      "sha256": "cb3e5f84b201e1b3bf99b9c8b21c8ce51b875a00d11cf7594d1ad4bac775a0fa"
+      "bytes": 8866,
+      "sha256": "ecca05b4a37334bbadf79598abf424496192784128e2081fd39d85390229b262"
     },
     {
       "path": "docs/clarity-review-2026-11-27.json",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 3914,
-      "sha256": "555f501148f9c87bb1460a6a8ffb63b146b9c07522f32c5de8e53f4e56aacdc6"
+      "bytes": 4140,
+      "sha256": "f4cc041df59bd75467df46b4b114341237b4cced5083850e82811e5527e5f8cd"
     },
     {
       "path": "native/architecture/branch.c",
@@ -4521,8 +4521,8 @@
     },
     {
       "path": "tools/check_machine_build.py",
-      "bytes": 5870,
-      "sha256": "9f01882a66135cc4905780445ae19dffb08962af1f405ea8e888520fd9da77da"
+      "bytes": 6355,
+      "sha256": "a333957617f1787f85b33881fdd4daee66eed6504889ec3e9c3aafd2fdb320a1"
     },
     {
       "path": "tools/check_machine_pilot.py",

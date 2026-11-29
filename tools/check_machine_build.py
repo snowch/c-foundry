@@ -38,6 +38,8 @@ def select_line(text, token):
     return '\n'.join(lines)
 
 print('Compiler:', version, 'Target:', target)
+if 'clang' in version.lower():
+    print('Clang: -Wno-gnu-line-marker only for compiler-generated .i; strict source preprocessing and all other warnings retained.')
 cases = {}
 for label, base in [('starter', 4), ('edited', 9)]:
     define = [] if label == 'starter' else ['-DBASE=9']
@@ -46,7 +48,11 @@ for label, base in [('starter', 4), ('edited', 9)]:
     # Both actual translation units undergo preprocessing, compilation and assembly.
     for name, code, flags in [(main, 'build-main.c', define), (rows, 'build-rows.c', [])]:
         compile_with(*flags, '-E', code, '-o', artifact(name + '.i'))
-        compile_with('-S', artifact(name + '.i'), '-o', artifact(name + '.s'))
+        # Clang 19 diagnoses its own generated GNU line markers under
+        # -Wpedantic -Werror. Keep the source preprocessing strict; suppress
+        # only that marker diagnostic while consuming the generated .i.
+        marker_flags = ['-Wno-gnu-line-marker'] if 'clang' in version.lower() else []
+        compile_with(*marker_flags, '-S', artifact(name + '.i'), '-o', artifact(name + '.s'))
         run(compiler + ['-c', artifact(name + '.s'), '-o', artifact(name + '.o')])
     preprocessed = Path(artifact(main + '.i')).read_text()
     assert f'printf("%d\\n", {base} + row_count());' in preprocessed

@@ -10190,7 +10190,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Inspect the actual full .i, .s, .o and linked files under .build/machine-build. The guest is 32-bit x86; its relocation and interpreter can differ. The inline runner compiles C to Wasm, not this ELF file.",
+      "replacement": "Inspect the actual full .i, .s, .o and linked files under .build/machine-build. The checker suppresses only Clang’s GNU line-marker warning when compiling its own generated .i; source preprocessing remains strict. The guest is 32-bit x86; its relocation and interpreter can differ. The inline runner compiles C to Wasm, not this ELF file.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -11460,7 +11460,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Inspect the actual full .i, .s, .o and linked files under .build/machine-build. The guest is 32-bit x86; its relocation and interpreter can differ. The inline runner compiles C to Wasm, not this ELF file.",
+      "replacement": "Inspect the actual full .i, .s, .o and linked files under .build/machine-build. The checker suppresses only Clang’s GNU line-marker warning when compiling its own generated .i; source preprocessing remains strict. The guest is 32-bit x86; its relocation and interpreter can differ. The inline runner compiles C to Wasm, not this ELF file.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -37530,7 +37530,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "diagnostics live under .build/machine-build. The recorded GCC x86-64 output is",
+      "replacement": "diagnostics live under .build/machine-build. Clang’s generated GNU line",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -37540,7 +37540,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "not a promise about the guest's ELF relocation type, ABI or loader path.",
+      "replacement": "markers can produce a pedantic diagnostic when its .i is compiled; the",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -37550,13 +37550,43 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "An ELF loader maps the linked program and its dependencies before runtime",
+      "replacement": "checker suppresses only -Wgnu-line-marker for that generated intermediate,",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture",
       "source": "native/architecture/README.md",
       "field": "line 75",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "not the source preprocessing or other diagnostics. The recorded GCC x86-64 output is",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "native/architecture/README.md",
+      "field": "line 76",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "not a promise about the guest's ELF relocation type, ABI or loader path.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "native/architecture/README.md",
+      "field": "line 77",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "An ELF loader maps the linked program and its dependencies before runtime",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "native/architecture/README.md",
+      "field": "line 78",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -38100,7 +38130,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "cases = {}",
+      "replacement": "if 'clang' in version.lower():",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38110,7 +38140,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "for label, base in [('starter', 4), ('edited', 9)]:",
+      "replacement": "print('Clang: -Wno-gnu-line-marker only for compiler-generated .i; strict source preprocessing and all other warnings retained.')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38120,7 +38150,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "define = [] if label == 'starter' else ['-DBASE=9']",
+      "replacement": "cases = {}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38130,7 +38160,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "main = f'{label}-main'",
+      "replacement": "for label, base in [('starter', 4), ('edited', 9)]:",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38140,7 +38170,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "rows = f'{label}-rows'",
+      "replacement": "define = [] if label == 'starter' else ['-DBASE=9']",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38150,7 +38180,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "# Both actual translation units undergo preprocessing, compilation and assembly.",
+      "replacement": "main = f'{label}-main'",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38160,7 +38190,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "for name, code, flags in [(main, 'build-main.c', define), (rows, 'build-rows.c', [])]:",
+      "replacement": "rows = f'{label}-rows'",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38170,7 +38200,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "compile_with(*flags, '-E', code, '-o', artifact(name + '.i'))",
+      "replacement": "# Both actual translation units undergo preprocessing, compilation and assembly.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38180,7 +38210,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "compile_with('-S', artifact(name + '.i'), '-o', artifact(name + '.s'))",
+      "replacement": "for name, code, flags in [(main, 'build-main.c', define), (rows, 'build-rows.c', [])]:",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38190,7 +38220,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "run(compiler + ['-c', artifact(name + '.s'), '-o', artifact(name + '.o')])",
+      "replacement": "compile_with(*flags, '-E', code, '-o', artifact(name + '.i'))",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38200,7 +38230,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "preprocessed = Path(artifact(main + '.i')).read_text()",
+      "replacement": "# Clang 19 diagnoses its own generated GNU line markers under",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38210,7 +38240,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert f'printf(\"%d\\\\n\", {base} + row_count());' in preprocessed",
+      "replacement": "# -Wpedantic -Werror. Keep the source preprocessing strict; suppress",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38220,7 +38250,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "declaration = select_line(preprocessed, 'int row_count(void);')",
+      "replacement": "# only that marker diagnostic while consuming the generated .i.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38230,7 +38260,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "call = select_line(preprocessed, 'printf(\"%d')",
+      "replacement": "marker_flags = ['-Wno-gnu-line-marker'] if 'clang' in version.lower() else []",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38240,7 +38270,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "rows_preprocessed = Path(artifact(rows + '.i')).read_text()",
+      "replacement": "compile_with(*marker_flags, '-S', artifact(name + '.i'), '-o', artifact(name + '.s'))",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38250,7 +38280,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert 'int row_count(void);' in rows_preprocessed and 'return 3;' in rows_preprocessed",
+      "replacement": "run(compiler + ['-c', artifact(name + '.s'), '-o', artifact(name + '.o')])",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38260,7 +38290,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "asm = Path(artifact(main + '.s')).read_text()",
+      "replacement": "preprocessed = Path(artifact(main + '.i')).read_text()",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38270,7 +38300,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "rows_asm = Path(artifact(rows + '.s')).read_text()",
+      "replacement": "assert f'printf(\"%d\\\\n\", {base} + row_count());' in preprocessed",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38280,7 +38310,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "main_symbols = run(['nm', '-u', artifact(main + '.o')]).stdout",
+      "replacement": "declaration = select_line(preprocessed, 'int row_count(void);')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38290,7 +38320,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "rows_symbols = run(['nm', '--defined-only', artifact(rows + '.o')]).stdout",
+      "replacement": "call = select_line(preprocessed, 'printf(\"%d')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38300,7 +38330,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "undefined = select_line(main_symbols, 'row_count')",
+      "replacement": "rows_preprocessed = Path(artifact(rows + '.i')).read_text()",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38310,7 +38340,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "defined = select_line(rows_symbols, 'row_count')",
+      "replacement": "assert 'int row_count(void);' in rows_preprocessed and 'return 3;' in rows_preprocessed",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38320,7 +38350,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert undefined.split() == ['U', 'row_count']",
+      "replacement": "asm = Path(artifact(main + '.s')).read_text()",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38330,7 +38360,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert defined.split()[-2:] == ['T', 'row_count']",
+      "replacement": "rows_asm = Path(artifact(rows + '.s')).read_text()",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38340,7 +38370,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "relocation = select_line(run(['readelf', '-r', artifact(main + '.o')]).stdout, 'row_count')",
+      "replacement": "main_symbols = run(['nm', '-u', artifact(main + '.o')]).stdout",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38350,7 +38380,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "# Link the two actual relocatable objects and observe the executable output.",
+      "replacement": "rows_symbols = run(['nm', '--defined-only', artifact(rows + '.o')]).stdout",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38360,7 +38390,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "run(compiler + [artifact(main + '.o'), artifact(rows + '.o'), '-o', artifact(label)])",
+      "replacement": "undefined = select_line(main_symbols, 'row_count')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38370,7 +38400,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "actual = run([artifact(label)]).stdout",
+      "replacement": "defined = select_line(rows_symbols, 'row_count')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38380,7 +38410,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert actual == f'{base + 3}\\n'",
+      "replacement": "assert undefined.split() == ['U', 'row_count']",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38390,7 +38420,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "resolved = select_line(run(['nm', '--defined-only', artifact(label)]).stdout, 'row_count')",
+      "replacement": "assert defined.split()[-2:] == ['T', 'row_count']",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38400,7 +38430,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "elf_type = select_line(run(['readelf', '-h', artifact(label)]).stdout, 'Type:')",
+      "replacement": "relocation = select_line(run(['readelf', '-r', artifact(main + '.o')]).stdout, 'row_count')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38410,7 +38440,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "program_headers = run(['readelf', '-l', artifact(label)]).stdout",
+      "replacement": "# Link the two actual relocatable objects and observe the executable output.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38420,7 +38450,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "interpreter = next((line.strip() for line in program_headers.splitlines() if 'Requesting program interpreter' in line), '(no interpreter entry)')",
+      "replacement": "run(compiler + [artifact(main + '.o'), artifact(rows + '.o'), '-o', artifact(label)])",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38430,7 +38460,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert resolved.split()[-2:] == ['T', 'row_count']",
+      "replacement": "actual = run([artifact(label)]).stdout",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38440,7 +38470,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "# A missing provider is a link error, not a runnable C program.",
+      "replacement": "assert actual == f'{base + 3}\\n'",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38450,7 +38480,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "missing = build / f'{label}-missing'",
+      "replacement": "resolved = select_line(run(['nm', '--defined-only', artifact(label)]).stdout, 'row_count')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38460,7 +38490,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if missing.exists():",
+      "replacement": "elf_type = select_line(run(['readelf', '-h', artifact(label)]).stdout, 'Type:')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38470,7 +38500,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "missing.unlink()",
+      "replacement": "program_headers = run(['readelf', '-l', artifact(label)]).stdout",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38480,7 +38510,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "bad = run(compiler + [artifact(main + '.o'), '-o', str(missing)], expect=False)",
+      "replacement": "interpreter = next((line.strip() for line in program_headers.splitlines() if 'Requesting program interpreter' in line), '(no interpreter entry)')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38490,7 +38520,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "assert bad.returncode != 0 and 'row_count' in bad.stderr and not missing.exists()",
+      "replacement": "assert resolved.split()[-2:] == ['T', 'row_count']",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38500,7 +38530,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "diagnostic = select_line(bad.stderr, 'row_count')",
+      "replacement": "# A missing provider is a link error, not a runnable C program.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38510,7 +38540,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if 'undefined reference' in diagnostic:",
+      "replacement": "missing = build / f'{label}-missing'",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38520,7 +38550,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "diagnostic = diagnostic[diagnostic.index('undefined reference'):]",
+      "replacement": "if missing.exists():",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38530,7 +38560,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "cases[label] = {'base': base, 'preprocessed': declaration + '\\n' + call,",
+      "replacement": "missing.unlink()",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38540,7 +38570,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'rowsPreprocessed': rows_preprocessed.strip(),",
+      "replacement": "bad = run(compiler + [artifact(main + '.o'), '-o', str(missing)], expect=False)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38550,7 +38580,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'mainAssembly': asm, 'rowsAssembly': rows_asm,",
+      "replacement": "assert bad.returncode != 0 and 'row_count' in bad.stderr and not missing.exists()",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38560,7 +38590,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'undefined': undefined, 'defined': defined,",
+      "replacement": "diagnostic = select_line(bad.stderr, 'row_count')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38570,7 +38600,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'relocation': relocation, 'resolved': resolved,",
+      "replacement": "if 'undefined reference' in diagnostic:",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38580,7 +38610,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'output': actual, 'missingDiagnostic': diagnostic, 'elfType': elf_type,",
+      "replacement": "diagnostic = diagnostic[diagnostic.index('undefined reference'):]",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38590,7 +38620,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'interpreter': interpreter}",
+      "replacement": "cases[label] = {'base': base, 'preprocessed': declaration + '\\n' + call,",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38600,7 +38630,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "print(label, 'preprocessed:', declaration, call)",
+      "replacement": "'rowsPreprocessed': rows_preprocessed.strip(),",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38610,7 +38640,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "print(undefined, '|', defined, '| relocation:', relocation)",
+      "replacement": "'mainAssembly': asm, 'rowsAssembly': rows_asm,",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38620,7 +38650,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "print('linked:', resolved, '| stdout:', actual.strip(), '| omitted provider: nonzero link exit, no executable')",
+      "replacement": "'undefined': undefined, 'defined': defined,",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38630,7 +38660,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "print(elf_type, interpreter)",
+      "replacement": "'relocation': relocation, 'resolved': resolved,",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38640,7 +38670,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "print('Actual full artifacts:', build.relative_to(root), main, rows)",
+      "replacement": "'output': actual, 'missingDiagnostic': diagnostic, 'elfType': elf_type,",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38650,7 +38680,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "print('PASS both actual C outputs and missing-provider link errors')",
+      "replacement": "'interpreter': interpreter}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38660,7 +38690,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if args.record:",
+      "replacement": "print(label, 'preprocessed:', declaration, call)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38670,7 +38700,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if target != 'x86_64-linux-gnu' or 'gcc' not in version.lower():",
+      "replacement": "print(undefined, '|', defined, '| relocation:', relocation)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38680,7 +38710,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "parser.error('Record this evidence with the specified x86-64 Linux GCC toolchain.')",
+      "replacement": "print('linked:', resolved, '| stdout:', actual.strip(), '| omitted provider: nonzero link exit, no executable')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38690,7 +38720,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "paths = ['build-main.c', 'build-rows.c', 'build.h']",
+      "replacement": "print(elf_type, interpreter)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38700,7 +38730,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "sources = [{'path': f'native/architecture/{p}', 'text': (source / p).read_text(),",
+      "replacement": "print('Actual full artifacts:', build.relative_to(root), main, rows)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38710,7 +38740,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'sha256': hashlib.sha256((source / p).read_bytes()).hexdigest()} for p in paths]",
+      "replacement": "print('PASS both actual C outputs and missing-provider link errors')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38720,7 +38750,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "# The displayed artifact extracts are recorded verbatim; path-dependent",
+      "replacement": "if args.record:",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38730,7 +38760,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "# diagnostic prefixes remain available in the actual compiler invocation.",
+      "replacement": "if target != 'x86_64-linux-gnu' or 'gcc' not in version.lower():",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38740,7 +38770,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "data = {'target': target, 'version': version, 'flags': ' '.join(strict),",
+      "replacement": "parser.error('Record this evidence with the specified x86-64 Linux GCC toolchain.')",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -38750,13 +38780,73 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'sources': sources, 'cases': cases}",
+      "replacement": "paths = ['build-main.c', 'build-rows.c', 'build.h']",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture",
       "source": "tools/check_machine_build.py",
       "field": "line 107",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "sources = [{'path': f'native/architecture/{p}', 'text': (source / p).read_text(),",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "tools/check_machine_build.py",
+      "field": "line 108",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "'sha256': hashlib.sha256((source / p).read_bytes()).hexdigest()} for p in paths]",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "tools/check_machine_build.py",
+      "field": "line 109",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "# The displayed artifact extracts are recorded verbatim; path-dependent",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "tools/check_machine_build.py",
+      "field": "line 110",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "# diagnostic prefixes remain available in the actual compiler invocation.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "tools/check_machine_build.py",
+      "field": "line 111",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "data = {'target': target, 'version': version, 'flags': ' '.join(strict),",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "tools/check_machine_build.py",
+      "field": "line 112",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "'sources': sources, 'cases': cases}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "tools/check_machine_build.py",
+      "field": "line 113",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,

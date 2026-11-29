@@ -69,7 +69,10 @@ undefined and defined symbols and relocation, links the objects, inspects the
 ELF type/interpreter and runs the program. It checks the default BASE=4 output
 7 and the edited macro BASE=9 output 12. Omitting the provider object must fail
 at link time and create no runnable program. Full artifacts and actual
-diagnostics live under .build/machine-build. The recorded GCC x86-64 output is
+diagnostics live under .build/machine-build. Clang’s generated GNU line
+markers can produce a pedantic diagnostic when its .i is compiled; the
+checker suppresses only -Wgnu-line-marker for that generated intermediate,
+not the source preprocessing or other diagnostics. The recorded GCC x86-64 output is
 not a promise about the guest's ELF relocation type, ABI or loader path.
 An ELF loader maps the linked program and its dependencies before runtime
 startup calls main; the stage model is not a trace of the loader or CPU.

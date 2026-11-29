@@ -18,7 +18,7 @@ Baseline: `88964e850be6bf096f764e3b430441177efa9aed` (shared course hubs, correc
 - Fresh isolated Chromium session against the actual public course on 2026-11-29 UTC: immutable release `8463369455d70ceee33f84e0bfea16312cee15a9432fc76ade8cc09ac83c63fa`. Chose App status → Save offline copy, saw “Up to date. Downloaded and ready to use offline.”, disabled the network, reloaded, opened Browser Linux and started a fresh guest. Actual GCC `make example EXAMPLE=threads-1` reported `PASS Concurrency versus parallelism` followed by a separate successful command marker. This tested the live current release, not yet the proposed setup copy; no existing learner session was used. Repeat independently with `node tests/live-offline-smoke.cjs` (optional live network test, not required CI).
 - Local route test uses the actual built app and four viewport widths/two themes; checks linked routes, status/action and guest controls without silently starting a runtime, and offline reading/manual routes and intact drafts. The existing required full guest test separately covers actual runtime, editable sources and offline archive restoration. Physical mobile devices and educational effectiveness remain unverified.
 
-The required guest regression now attempts an oversized upload (one byte above 32 MiB), uploads a renamed archive in a fresh guest, verifies the actual fixed-name restore fails, and then uploads the intended archive under the required exact name and checks recovered work. This verifies the documented recovery boundary; this workstream does not change guest upload or restore selection semantics.
+The required guest regression now attempts an oversized upload (one byte above 32 MiB), uploads a renamed archive in a fresh guest, verifies the actual fixed-name restore fails, and then uploads the intended archive under the required exact name and checks recovered work. This verifies the documented recovery boundary; this workstream does not change guest restore selection or archive naming semantics.
 
 Independent reviewer reproduction on the prior exact #64 runtime: a fresh
 guest accepted renamed `c-foundry-work (1).tar.gz` but the exact required
@@ -28,3 +28,17 @@ learner marker was absent. Uploading the same bytes as
 exited 0. The actual upload control also rejected 32 MiB + one byte with
 “Choose a file no larger than 32 MB.” The limit is 32 MiB as implemented.
 See the [numbered review finding](https://github.com/snowch/c-foundry/pull/64#issuecomment-7251723833).
+
+The first complete local guest regression exposed a repeated-upload race: the
+old identical success status could satisfy the second upload wait before its
+copy completed. A focused real guest re-run with the same exported edited
+counter archive waited for the file input to clear and proved the exact
+nonempty guest path before restoring; it recovered the edited counter and
+printed “C self-hosted source!”. The narrow runtime correction now publishes
+“Uploading files to Linux…” synchronously, temporarily disables the upload
+input during each transfer, and resets/enables it afterward. The actual
+guest regression observes fresh pending/completion/error statuses for every
+upload, verifies the exact archive exists inside the guest, then restores and
+runs the previously edited program. Learner instructions additionally check
+the exact path at the terminal prompt before restoring. No automatic archive
+selection or unlimited recovery is introduced.

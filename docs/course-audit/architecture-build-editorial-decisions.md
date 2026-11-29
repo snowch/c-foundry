@@ -2,7 +2,7 @@
 
 This is the fifth bounded machine-path slice. The immediate baseline for the
 before/after ledger is corrected setup head
-`bd3203be9f500202bbeacbcbdb177262fb710adf`. Chapter 1 adds only a compact
+`51475400552224ece38b4f891d0c7266a7a82957`. Chapter 1 adds only a compact
 follow-up link; the complete interactive model is at
 `#/chapter/larger-programs/1` and `#/architecture/build`.
 
@@ -39,3 +39,14 @@ follow-up link; the complete interactive model is at
   earlier width and stride baselines remain checked. These mechanical
   counts are not separate independently reviewed sentences or proof of
   learner mastery. Physical-device and hardware timing claims are excluded.
+
+## Corrected native CI finding
+
+The prior exact head cb37c3aecdf7b7d51343e3b18dd8175c622e80af passed
+GCC14.3 in native hosted CI, but Debian Clang19.1.7 rejected its own generated
+GNU # line markers under -Wpedantic -Werror, specifically -Wgnu-line-marker.
+Keep real line metadata, strict original C preprocessing and every other
+warning. Suppress only that specific Clang diagnostic when consuming the
+compiler-generated .i file. GCC recording is unaffected. This is a narrow
+intermediate-file toolchain accommodation, not a weakening of C source
+validation or a change to the examples. Exact new hosted CI remains required.
