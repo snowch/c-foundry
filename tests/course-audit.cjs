@@ -372,6 +372,15 @@ function collect(chapterId, revision, overrides = {}) {
             }
           }
         }
+        if (chapterId === 'hardening-tinydb') {
+          const tool = 'tools/check_reader_compatibility.py';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', tool], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, tool) || fs.existsSync(tool);
+          if (exists) for (const [index, line] of sourceText(tool).split('\n').entries()) {
+            if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
         if (chapterId === 'portable-c') {
           const tool = 'tools/check_portability.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
@@ -703,5 +712,9 @@ if (mode === '--diff') {
   const changedCoordination = mutate(fs.readFileSync(coordinationTool, 'utf8'), 'PASS full producer wait: close', 'unreviewed producer diagnostic');
   assert.throws(() => reconcile(collect('coordination', undefined, { [coordinationTool]: changedCoordination }),
     'coordination', coordinationAudit), /tools\/check_coordination\.py line/);
+  const readerTool = 'tools/check_reader_compatibility.py';
+  const changedReader = mutate(fs.readFileSync(readerTool, 'utf8'), 'noncanonical-padding', 'unreviewed fixture label');
+  assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [readerTool]: changedReader }),
+    'hardening-tinydb', hardeningAudit), /tools\/check_reader_compatibility\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

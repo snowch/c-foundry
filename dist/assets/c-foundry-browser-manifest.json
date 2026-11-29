@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1188171,
-  "sha256": "af4a659b281cd99b5fd9e2e65a37398c67e51f86dc4c3a38bece62bc8197431f",
+  "bytes": 1190618,
+  "sha256": "664be56cf7a850a01b70d4dc3645f93298f49731ff676a053d9d8048f2c3aa85",
   "files": [
     {
       "path": "LICENSE",
@@ -626,8 +626,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 86351,
-      "sha256": "56da727414146785c3c33db7c8428f328522907322dfe23a27aea597226dd0a0"
+      "bytes": 86384,
+      "sha256": "d2b09ad695ffc304bf0c2ba5d318e09f44dc98fb1babaf3c92b4e0f6c443e215"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -791,8 +791,8 @@
     },
     {
       "path": "native/chapters/hardening-tinydb/README.md",
-      "bytes": 44513,
-      "sha256": "8f4c6caf17ec33db4b5699d6216f75fb593bc9b40dd66d595fd2b5c11fcfa827"
+      "bytes": 46168,
+      "sha256": "41c307244cc4b5d2d6398770c7742f8538239c53e32d564f1993f20d245458ac"
     },
     {
       "path": "native/chapters/hash-tables/README.md",
@@ -1931,8 +1931,8 @@
     },
     {
       "path": "native/examples/hardening-tinydb-1/README.md",
-      "bytes": 4690,
-      "sha256": "d9a8c1e553a74b19ddb4e13886b97e5494798617e75db0f6dd6ce0509f9b5d7a"
+      "bytes": 4979,
+      "sha256": "d94a8b5442cbcaa46f60b4d8ef8331e396eab7c5c2ade93325e2ac48abe29b4a"
     },
     {
       "path": "native/examples/hardening-tinydb-1/main.c",
@@ -1941,8 +1941,8 @@
     },
     {
       "path": "native/examples/hardening-tinydb-2/README.md",
-      "bytes": 8238,
-      "sha256": "89fac80a1cea12d76426276629aafca31b308794a9fce6271265804f87345541"
+      "bytes": 9310,
+      "sha256": "e25da707acececc025c6599e41bae7294a894bc31ff77a251a483be0fe493186"
     },
     {
       "path": "native/examples/hardening-tinydb-2/codec.c",
@@ -4121,8 +4121,8 @@
     },
     {
       "path": "native/portability/README.md",
-      "bytes": 8274,
-      "sha256": "6c94cc2430ce776adca1de78d85e73720e202f9924c1656366c374fb1831cabe"
+      "bytes": 9270,
+      "sha256": "740cf5492a17a2d92cbd2c6e6200969d555300004aca1435c5d9834828630ee8"
     },
     {
       "path": "native/portability/codec.c",
@@ -4143,6 +4143,11 @@
       "path": "native/portability/portable.h",
       "bytes": 1249,
       "sha256": "54ee9be0fab383b7116f5db82f3f8aebe09aca2623b97c704b8ee87c1b25ef0a"
+    },
+    {
+      "path": "native/portability/reader-check.c",
+      "bytes": 1161,
+      "sha256": "98262912de4e593f734751ca6d312b63691feb18d72cd8e39b2ffec17df9da0c"
     },
     {
       "path": "native/portability/tests.c",
@@ -4253,6 +4258,11 @@
       "path": "tools/check_portability.py",
       "bytes": 10606,
       "sha256": "608677cfb4ec36447151ae85f6647e08705da1f1ebe0e0bb03e96406d9fa0c58"
+    },
+    {
+      "path": "tools/check_reader_compatibility.py",
+      "bytes": 2741,
+      "sha256": "189cc94bbc6d2101b61af2e22432349bbcc01a9721587e10bb29bed8a980ace7"
     },
     {
       "path": "tools/check_release_fixture.py",

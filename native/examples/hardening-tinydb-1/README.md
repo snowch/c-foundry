@@ -8,7 +8,7 @@ An assumption audit checks where input sizes, arithmetic ranges, alignment, and 
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without requesting memory or dereferencing a pointer. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.
+For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without allocating or accessing an array. The bytes parameter must point to a live, writable size_t output object. The helper writes that object through *bytes on success, and leaves it unchanged on rejection. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.
 
 ### main.c
 
@@ -69,7 +69,7 @@ Before multiplying. An overflowed size may request a small allocation and later 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/1). Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0 (the output now holds a valid byte count, not 77). Change count to SIZE_MAX / sizeof(int) + 1 to test the first rejected count. No large allocation is attempted.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/1). Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0; the output object now holds 8 * sizeof(int), not 77. Then use SIZE_MAX / sizeof(int) + 1: oversize_rejected=1 output_preserved=1, so the sentinel stays 77. In both cases the later lines stay zero_rejected=1 output_preserved=1 and last_fits=1 exact_product=1. No array is allocated or accessed.
 
 ### References and help
 
