@@ -8,152 +8,148 @@ Compilers provide complementary diagnostics. Keep the same language baseline and
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The example exercises a bounded decoded record with explicit byte assembly and a typed output. Run it with CC=gcc and CC=clang, both with strict warnings. Agreement is useful evidence, not proof of freedom from undefined behavior: both compilers can compile the same invalid source without a diagnostic when the language does not require one. The new portability workflow uses Linux GCC and Clang, macOS Clang, and Windows MSVC in C17 mode. Each host consumes and produces the same known database bytes, and a second job on every host reads artifacts from all producers. This checks the audited slice, not every POSIX, threaded, or Linux-specific example in the course.
+Strict GCC and Clang builds use the same C17 flags and independently specified one-row fixture. main.c constructs a 48-byte expected sequence: eight header bytes followed by the 40-byte row; unspecified initializer positions are zero. It checks every encoded byte and all logical decoded fields. An encode/decode round trip alone can hide a shared format error. Compiler agreement and strict diagnostics are useful evidence, not a proof.
 
 ### main.c
 
 ```c
+#include "portable.h"
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    PortTable source, copy;
+    memset(&source, 0, sizeof source); memset(&copy, 0, sizeof copy);
+    source.count = 1;
+    source.rows[0].id = 7;
+    strcpy(source.rows[0].name, "Ada");
+    source.rows[0].score = 90;
+    const unsigned char expected[48] = {
+        [0]=0x54,[1]=0x44,[2]=0x42,[3]=0x31,[4]=1,[5]=40,[6]=1,
+        [8]=7,[12]=0x41,[13]=0x64,[14]=0x61,[44]=90
+    };
+    unsigned char bytes[PORT_BYTES]; size_t size = 0;
+    if (!port_encode(&source, bytes, sizeof bytes, &size)) return 1;
+    bool exact = size == sizeof expected && memcmp(bytes, expected, sizeof expected) == 0;
+    if (!port_decode(bytes, size, &copy)) return 1;
+    bool same = copy.count == source.count && copy.rows[0].id == source.rows[0].id &&
+        strcmp(copy.rows[0].name, source.rows[0].name) == 0 &&
+        copy.rows[0].score == source.rows[0].score;
+    printf("bytes=%zu exact_fixture=%d logical_roundtrip=%d\n", size, exact, same);
+    return 0;
+}
+```
+
+### portable.h
+
+```c
+#ifndef CF_PORTABLE_H
+#define CF_PORTABLE_H
 #include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
+#if !defined(UINT32_MAX) || CHAR_BIT != 8
+#error "TDB1 requires uint32_t and eight-bit bytes"
+#endif
+
+_Static_assert('A' == 0x41 && 'a' == 0x61 && '0' == 0x30, "This target requires ASCII-compatible execution characters");
+
+enum { PORT_CAPACITY = 8, PORT_BYTES = 8 + PORT_CAPACITY * 40 };
+typedef struct { uint32_t id; char name[32]; uint32_t score; } PortRow;
+typedef struct { PortRow rows[PORT_CAPACITY]; size_t count; } PortTable;
+/* Decode commits only on success. Encode preserves output and length on failure.
+ * Pointers designate live, suitably sized, nonoverlapping objects. */
+bool port_decode(const unsigned char *bytes, size_t size, PortTable *out);
+bool port_encode(const PortTable *table, unsigned char *bytes, size_t capacity, size_t *size);
+/* Host boundary: restricted ASCII basename, binary streams, exclusive new file.
+ * No overwrite, replacement, locking, fsync, or crash-durability promise. */
+bool port_name(const char *name);
+bool port_read(const char *name, unsigned char *bytes, size_t capacity, size_t *size);
+bool port_write_new(const char *name, const unsigned char *bytes, size_t size);
+#endif
+```
+
+### codec.c
+
+```c
+/* Portable core: no filesystem, process, locale, or native-layout dependency. */
+#include "portable.h"
 #include <string.h>
 
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
+static uint32_t get32(const unsigned char *bytes) {
+    uint32_t value = 0;
+    for (unsigned i = 0; i < 4; ++i) value |= (uint32_t)bytes[i] << (8 * i);
+    return value;
 }
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
+static void put32(unsigned char *bytes, uint32_t value) {
+    for (unsigned i = 0; i < 4; ++i) bytes[i] = (unsigned char)(value >> (8 * i));
 }
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
+static bool name_ok(const char name[32]) {
+    const unsigned char *p = (const unsigned char *)name;
+    const char *end = memchr(name, 0, 32);
+    if (!end || end == name) return false;
+    size_t n = (size_t)(end - name);
+    for (size_t i = n; i < 32; ++i) if (p[i] != 0) return false;
+    for (size_t i = 0; i < n;) {
+        unsigned char ch = p[i];
+        if (ch < 32 || ch == 127) return false;
+        if (ch < 128) { ++i; continue; }
+        size_t width = ch >= 0xc2 && ch <= 0xdf ? 2 : ch >= 0xe0 && ch <= 0xef ? 3 : ch >= 0xf0 && ch <= 0xf4 ? 4 : 0;
+        if (!width || width > n - i) return false;
+        for (size_t j = 1; j < width; ++j) if ((p[i+j] & 0xc0) != 0x80) return false;
+        if ((ch == 0xe0 && p[i+1] < 0xa0) || (ch == 0xed && p[i+1] >= 0xa0) ||
+            (ch == 0xf0 && p[i+1] < 0x90) || (ch == 0xf4 && p[i+1] >= 0x90)) return false;
+        i += width;
+    }
+    return true;
 }
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
+static bool table_ok(const PortTable *table) {
+    if (table->count > PORT_CAPACITY) return false;
+    for (size_t i = 0; i < table->count; ++i) {
+        if (!table->rows[i].id || !name_ok(table->rows[i].name)) return false;
+        for (size_t j = 0; j < i; ++j) if (table->rows[j].id == table->rows[i].id) return false;
+    }
+    return true;
 }
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
+bool port_encode(const PortTable *table, unsigned char *bytes, size_t capacity, size_t *size) {
+    if (!table_ok(table)) return false;
+    size_t n = 8 + table->count * 40;
+    if (capacity < n) return false;
+    unsigned char next[PORT_BYTES] = {0x54, 0x44, 0x42, 0x31, 1, 40, 0, 0};
+    next[6] = (unsigned char)table->count;
+    for (size_t i = 0; i < table->count; ++i) {
+        unsigned char *row = next + 8 + i * 40;
+        put32(row, table->rows[i].id);
+        memcpy(row + 4, table->rows[i].name, 32);
+        put32(row + 36, table->rows[i].score);
+    }
+    memcpy(bytes, next, n); *size = n;
+    return true;
 }
-enum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };
-void put32(unsigned char *out, uint32_t value) {
-  for (unsigned i = 0; i < 4; ++i)
-    out[i] = (unsigned char)(value >> (8 * i));
-}
-uint32_t get32(const unsigned char *in) {
-  uint32_t value = 0;
-  for (unsigned i = 0; i < 4; ++i)
-    value |= (uint32_t)in[i] << (8 * i);
-  return value;
-}
-bool encode_row(unsigned char *out, const Row *row) {
-  if (!row->id || !memchr(row->name, 0, 32) || !row->name[0])
-    return false;
-  memset(out, 0, ROW_BYTES);
-  put32(out, row->id);
-  memcpy(out + 4, row->name, strlen(row->name));
-  put32(out + 36, row->score);
-  return true;
-}
-bool decode_row(const unsigned char *in, size_t n, Row *out) {
-  if (n != ROW_BYTES || get32(in) == 0 || !memchr(in + 4, 0, 32) || in[4] == 0)
-    return false;
-  Row row = {0};
-  row.id = get32(in);
-  memcpy(row.name, in + 4, 32);
-  row.score = get32(in + 36);
-  *out = row;
-  return true;
-}
-bool save(FILE *f, const Table *table) {
-  unsigned char header[HEADER_BYTES] = {0x54, 0x44,      0x42, 0x31,
-                                        1,    ROW_BYTES, 0,    0};
-  if (table->count > TABLE_CAP)
-    return false;
-  header[6] = (unsigned char)table->count;
-  if (fwrite(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  for (size_t i = 0; i < table->count; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    if (!encode_row(bytes, &table->rows[i]) ||
-        fwrite(bytes, 1, sizeof bytes, f) != sizeof bytes)
-      return false;
-  }
-  return fflush(f) == 0;
-}
-bool load(FILE *f, Table *out) {
-  unsigned char header[HEADER_BYTES];
-  if (fread(header, 1, sizeof header, f) != sizeof header)
-    return false;
-  if (memcmp(header, (const unsigned char[]){0x54, 0x44, 0x42, 0x31}, 4) || header[4] != 1 || header[5] != ROW_BYTES ||
-      header[6] > TABLE_CAP || header[7] != 0)
-    return false;
-  Table table = {.count = 0};
-  for (unsigned i = 0; i < header[6]; ++i) {
-    unsigned char bytes[ROW_BYTES];
-    Row row;
-    if (fread(bytes, 1, sizeof bytes, f) != sizeof bytes ||
-        !decode_row(bytes, sizeof bytes, &row) || insert_row(&table, row) != OK)
-      return false;
-  }
-  if (fgetc(f) != EOF || ferror(f))
-    return false;
-  *out = table;
-  return true;
-}
-
-int main(void) {
-  unsigned char bytes[ROW_BYTES];
-  Row source = {7, "Ada", 90}, copy = {0};
-  if (!encode_row(bytes, &source) || !decode_row(bytes, sizeof bytes, &copy) ||
-      copy.id != 7 || strcmp(copy.name, "Ada"))
-    return 1;
-  puts("strict compiler fixture passed");
-  return 0;
+bool port_decode(const unsigned char *bytes, size_t size, PortTable *out) {
+    static const unsigned char magic[] = {0x54, 0x44, 0x42, 0x31};
+    if (size < 8 || memcmp(bytes, magic, 4) != 0 || bytes[4] != 1 || bytes[5] != 40 ||
+        bytes[6] > PORT_CAPACITY || bytes[7] != 0 || size != 8 + (size_t)bytes[6] * 40) return false;
+    PortTable next; memset(&next, 0, sizeof next); next.count = bytes[6];
+    for (size_t i = 0; i < next.count; ++i) {
+        const unsigned char *row = bytes + 8 + i * 40;
+        next.rows[i].id = get32(row);
+        memcpy(next.rows[i].name, row + 4, 32);
+        next.rows[i].score = get32(row + 36);
+    }
+    if (!table_ok(&next)) return false;
+    *out = next; return true;
 }
 ```
 
 Output:
 
 ```text
-strict compiler fixture passed
+bytes=48 exact_fixture=1 logical_roundtrip=1
 ```
 
-The repository commands compile with C17, warnings, and warnings-as-errors, then check the documented output.
+The score occupies the four little-endian octets at offsets 44–47. expected is a literal, not generated by the codec. If the source score changes without updating the fixture, the full logical round trip still matches but the independent byte comparison fails. This is an intentional safe test of the oracle.
 
 **Watch for:** Suppressing a warning globally just to make a second compiler pass may hide a real contract problem.
 
@@ -168,7 +164,7 @@ No. Undiagnosed undefined behavior remains possible.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/3). With the starter unchanged, run python3 tools/check_portability.py --compiler gcc at ~/work/c-foundry in Browser Linux, then repeat with --compiler clang. Compare the completion messages. Which compilers ran inside Browser Linux, and which additional operating systems are tested by the repository’s separate Actions matrix?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/3). In main.c change only source.rows[0].score from 90 to 95; Run code: bytes=48 exact_fixture=0 logical_roundtrip=1. Then update only [44]=90 to [44]=95 in the independent expected array: both comparisons are 1. In Browser Linux run make example EXAMPLE=hardening-tinydb-3 CC=gcc and repeat CC=clang with the original fixture. Compare actual diagnostics and output.
 
 ### References and help
 

@@ -759,8 +759,7 @@ function learningFigure(model, id, cls='concept-diagram') {
     },
     "routes": [
       "persistence/2",
-      "portable-c/2",
-      "hardening-tinydb/2"
+      "portable-c/2"
     ],
     "note": "Illustrative uint32_t field in a format requiring 8-bit bytes. This is not the complete row or file header."
   },

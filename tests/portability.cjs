@@ -10,4 +10,10 @@ go('/chapter/hardening-tinydb/5');assert.equal($('#preview-content .chapter-prac
 go('/chapter/hardening-tinydb/practice');assert($('.practice-content [data-copy-command="make check-portability"]'));assert($('.practice-content a[href$="native/portability/README.md"]'));
 const workflow=fs.readFileSync('.github/workflows/pages.yml','utf8');for(const name of ['linux-gcc','linux-clang','macos-clang','windows-msvc'])assert(workflow.includes('id: '+name));assert(workflow.includes('needs: [test-and-package, native, portable-exchange]'));assert(workflow.includes('--incoming .build/portability/incoming'));
 assert(fs.readFileSync('native/chapters/hardening-tinydb/README.md','utf8').includes('make check-portability'));
+for(const topic of [2,3,4,5])for(const file of ['portable.h','codec.c']){
+  const canonical=fs.readFileSync('native/portability/'+file,'utf8');
+  assert.equal(w.authoredLessons.content['hardening-tinydb'].topics[String(topic)].files[file],canonical);
+  assert.equal(fs.readFileSync('native/examples/hardening-tinydb-'+topic+'/'+file,'utf8'),canonical);
+}
+
 console.log('PASS practical portability syllabus, nine portable C lessons, questions, audit command/files, completion and cross-host producer/consumer workflow');dom.window.close();

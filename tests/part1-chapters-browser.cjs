@@ -1917,6 +1917,19 @@ const chapters = {
     },
     tables:{3:['0','8','16','23','24']}
   },
+  'hardening-tinydb': {
+    practices:[],
+    hardeningWorkshop:true,
+    starters:['oversize_rejected=1 output_preserved=1\nzero_rejected=1 output_preserved=1\nlast_fits=1 exact_product=1',null,'bytes=48 exact_fixture=1 logical_roundtrip=1','short_rejected=1 output_preserved=1','rows=2 bytes=88 score=90 readback=1'],
+    variants:{
+      1:[{edits:[['count = SIZE_MAX','count = 8']],output:'oversize_rejected=0 output_preserved=0\nzero_rejected=1 output_preserved=1\nlast_fits=1 exact_product=1'},
+         {edits:[['count = SIZE_MAX','count = SIZE_MAX / sizeof(int) + 1']],output:'oversize_rejected=1 output_preserved=1\nzero_rejected=1 output_preserved=1\nlast_fits=1 exact_product=1'}],
+      3:[{edits:[['score = 90','score = 95']],output:'bytes=48 exact_fixture=0 logical_roundtrip=1'},
+         {edits:[['score = 90','score = 95'],['[44]=90','[44]=95']],output:'bytes=48 exact_fixture=1 logical_roundtrip=1'}],
+      4:[{edits:[['bytes[3]','bytes[7]']],output:'short_rejected=1 output_preserved=1'}],
+      5:[{edits:[['table.rows[0].score = 90','table.rows[0].score = 95']],output:'rows=2 bytes=88 score=95 readback=1'}]
+    }
+  },
   'portable-c': {
     practices:[],
     portabilityWorkshop:true,
@@ -2106,7 +2119,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop || cases.guaranteesWorkshop || cases.portabilityWorkshop || cases.hardeningWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2582,6 +2595,39 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.hardeningWorkshop) {
+      await page.goto(url+'#/chapter/hardening-tinydb/2');
+      assert.deepEqual(await page.locator('.lesson-table tbody tr').evaluateAll(rows=>rows.map(row=>Array.from(row.cells).map(cell=>cell.textContent))),[
+        ['Canonical 0–8 rows','Accept','Accept'],
+        ['Canonical 9–128 rows','Accept','Reject; preserve'],
+        ['Nonzero byte after name NUL','Accept visible name','Reject; preserve'],
+        ['Malformed UTF-8','Reject','Reject; preserve'],
+        ['Unsupported version','Reject','Reject; preserve']
+      ]);
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=hardening-tinydb-2 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      for (const file of ['main.c','portable.h','codec.c']) {
+        const path='native/examples/hardening-tinydb-2/'+file;
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      }
+      assert.equal(await page.getByRole('button',{name:'Run edited source in Linux'}).count(),1);
+      await page.goto(url+'#/chapter/hardening-tinydb/5');
+      const artifact=page.getByRole('link',{name:'Download the shared two-row TDB1 fixture'});
+      const result=await page.request.get(await artifact.evaluate(el=>el.href));
+      assert.equal(result.status(),200);
+      assert.deepEqual(await result.body(),fs.readFileSync('dist/assets/tinydb-sample.tdb'));
+      await page.goto(url+'#/chapter/hardening-tinydb/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/python3 tools\/check_release_fixture\.py \.build\/files\/hardening-tinydb-5\/audit-output\.tdb/);
+      assert.match(await practice.textContent(),/python3 tools\/check_reader_compatibility\.py --compiler gcc/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-portability');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-portability');
     }
     if (cases.portabilityWorkshop) {
       for (const topic of [1,4,9]) {

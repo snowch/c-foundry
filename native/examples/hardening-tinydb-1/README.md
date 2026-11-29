@@ -8,34 +8,45 @@ An assumption audit checks where input sizes, arithmetic ranges, alignment, and 
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-For an array allocation, validate count≤SIZE_MAX/element_size before multiplication. Also define a zero-element policy and who owns the result. The fixture rejects an impossible int-array size without attempting memory exhaustion. Similar checks belong in page offsets, slot lengths, result buffers, and log record counts. Include sizeof(long), size_t and printf formats, char signedness, execution character set, eight-bit-byte requirements, optional exact-width types, and alignment in the audit. Record each as guaranteed by C17, required of supported targets, validated at an input boundary, or delegated to a host adapter. A compiler accepting the source does not discharge the remaining assumptions.
+For a nonzero element width, count <= SIZE_MAX / width ensures the product fits size_t. The helper below uses sizeof(int), which is never zero. This example rejects count zero by policy; it checks the largest representable product without allocating or accessing an array. The bytes parameter must point to a live, writable size_t output object. The helper writes that object through *bytes on success, and leaves it unchanged on rejection. Successful size arithmetic does not promise allocation success. A real owner must check allocation and release on every completed ownership path.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
+bool int_array_bytes(size_t count, size_t *bytes) {
+    if (!count || count > SIZE_MAX / sizeof(int)) return false;
+    *bytes = count * sizeof(int);
+    return true;
+}
 int main(void) {
-  size_t count = SIZE_MAX;
-  bool rejected = count > SIZE_MAX / sizeof(int);
-  printf("oversize_rejected=%d\n", rejected);
-  return 0;
+    _Static_assert(sizeof(int) > 1, "fixture requires multi-byte int");
+    size_t count = SIZE_MAX, bytes = 77;
+    bool accepted = int_array_bytes(count, &bytes);
+    printf("oversize_rejected=%d output_preserved=%d\n", !accepted, bytes == 77);
+    bytes = 77;
+    bool zero = int_array_bytes(0, &bytes);
+    printf("zero_rejected=%d output_preserved=%d\n", !zero, bytes == 77);
+    size_t last = SIZE_MAX / sizeof(int);
+    bool fits = int_array_bytes(last, &bytes);
+    printf("last_fits=%d exact_product=%d\n", fits, bytes == last * sizeof(int));
+    return 0;
 }
 ```
 
 Output:
 
 ```text
-oversize_rejected=1
+oversize_rejected=1 output_preserved=1
+zero_rejected=1 output_preserved=1
+last_fits=1 exact_product=1
 ```
 
-On the supported targets sizeof(int)>1, so the requested count cannot fit a byte size. The operating system is not asked to perform a huge allocation.
+The SIZE_MAX count fails the division bound, leaving bytes at 77. Reset the sentinel and reject zero by policy. The last mathematically fitting count multiplies safely. None of these calls allocates memory.
 
 ### Check the count before multiplying
 
@@ -58,7 +69,7 @@ Before multiplying. An overflowed size may request a small allocation and later 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/1). In main.c, change count from SIZE_MAX to 8. Run code and compare oversize_rejected=. Which part of the division-based bound lets the smaller request pass without first multiplying?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/hardening-tinydb/1). Change the first count from SIZE_MAX to 8. Run code: oversize_rejected=0 output_preserved=0; the output object now holds 8 * sizeof(int), not 77. Then use SIZE_MAX / sizeof(int) + 1: oversize_rejected=1 output_preserved=1, so the sentinel stays 77. In both cases the later lines stay zero_rejected=1 output_preserved=1 and last_fits=1 exact_product=1. No array is allocated or accessed.
 
 ### References and help
 
