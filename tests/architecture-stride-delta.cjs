@@ -1,7 +1,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const baseline='c17fca288ff378a931932fbd3120fc48304d2fa9';
 const ledgerPath='docs/course-audit/architecture-pilot.json',deltaPath='docs/course-audit/architecture-stride-delta.json';
-const current=JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
+// The subsequent width delta pins the formerly current stride inventory.
+const widthDelta='docs/course-audit/architecture-width-delta.json';
+const current=fs.existsSync(widthDelta)?JSON.parse(fs.readFileSync(widthDelta,'utf8')).items.filter(row=>row.original!==null).map(row=>({...row,replacement:row.original})):JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
 const key=row=>JSON.stringify([row.route,row.source,row.field]);
 const currentMap=new Map(current.map(row=>[key(row),row.replacement]));
 const status=row=>row.original===null?'add':row.replacement===null?'remove':row.original===row.replacement?'pass':'rewrite';
