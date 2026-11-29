@@ -31,5 +31,5 @@ for(const id of Object.keys(m.slices).filter(id=>id!=='pipeline'))w.localStorage
 const form=host.querySelector('form'),submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true})),answers={second:'2',combine:'6',ready:'8',sum:'22'};
 for(const [k,v] of Object.entries(answers))form.elements[k].value=v;
 for(const [k,v] of Object.entries(answers)){form.elements[k].value=String(Number(v)+1);submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:pipeline'),null);form.elements[k].value=v;}
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/10 \/ 10/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/11 \/ 11/);
 dom.window.close();console.log('PASS actual pipeline source/listing evidence, 44 independent cycle states, schedule and ready values, transfer and boundaries');

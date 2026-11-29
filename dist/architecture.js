@@ -6,7 +6,7 @@
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false};
+  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -131,6 +131,16 @@
       related:[['control-flow/3','Review for and while loops'],['values/5','Review integer conversions'],['execution/1','Review table scans']],
       transfer:{question:'Independent transfer: four independent ready input values feed two accumulators. Under the exact model above, predict when the second accumulator’s first addition can issue, when the combine can issue, when the combine result becomes ready, and the final C sum.',snippet:'const uint32_t values[] = {7, 2, 9, 4};\n// in-order: even += 7; odd += 2; even += 9; odd += 4;\n// then result = even + odd; both start at zero',fields:[['second','Cycle odd += 2 can issue'],['combine','Cycle combine can issue'],['ready','Cycle result ready'],['sum','Final modulo sum']],expected:['2','6','8','22'],correct:'Correct. Issue even at 1 and odd at 2, then even at 3 and odd at 4. Their last results are ready at 5 and 6; combine can issue at 6 and is ready at 8. The sum is 22.',incorrect:'Not yet. One add can issue each cycle if its input accumulator is ready. Add results become ready two cycles after issue. Track both chains and wait for both before the combine.'},
       application:'Latency is the time from an operation’s issue until its result becomes usable; throughput is how frequently independent operations can start or finish. Splitting a reduction can expose independent work, but extra operations, loads, branches, compiler transformations and actual hardware determine real performance. A TinyDB scan or aggregation may use multiple partial sums; modulo integer arithmetic is associative, whereas floating-point rounding and overflow rules require separate reasoning. No modeled cycle count predicts native timing.'
+    },
+    virtual:{
+      title:'Virtual addresses: pages, mappings and permissions',anchor:'allocation/1',
+      prereq:'Know pointer targets, array bounds and allocation lifetime. Review Chapters 6 and 7; the cache-line model is useful but not required.',
+      sourceIntro:'The complete C example copies four initialized local array elements into checked allocated storage, changes the allocated last element and sums both arrays. The pointer object has automatic storage duration; the allocation lasts until free. Predict both sums before testing the original and an edited FIRST value.',
+      sourceFacts:'A typical operating system gives each process a virtual address space. An address names a byte in that space. A page is a range of virtual addresses; a page table describes mappings to physical frames and access permissions. A cache line is a unit of cache storage, and a TinyDB page is a database-format unit. They have different purposes. malloc manages allocations within the process; it need not request a new OS mapping for each object. The C example neither prints addresses nor observes page tables, physical placement, residency or timing.',
+      inputs:[['read47','Read virtual byte 47'],['read48','Read virtual byte 48'],['write52','Write virtual byte 52'],['read64','Read virtual byte 64']],
+      related:[['pointers/1','Review pointer and object'],['pointers/3','Review byte stride'],['files-bytes/1','Review file streams']],
+      transfer:{question:'Independent transfer: now use 32-byte pages, VPN 5 mapped to frame 12 (read/write) and VPN 6 to frame 3 (read only). For reads at decimal addresses 191 and 192, predict the two offsets and modeled physical byte addresses. Would a write to 192 complete?',snippet:'Page size = 32 bytes\nVPN 5 → frame 12, read/write\nVPN 6 → frame 3, read only\nread 191; read 192; write 192',fields:[['offset1','Offset at 191'],['address1','Physical address for 191'],['offset2','Offset at 192'],['address2','Physical address for 192'],['write','Write at 192',['completes','denied']]],expected:['31','415','0','96','denied'],correct:'Correct. 191 = 5 × 32 + 31, and 12 × 32 + 31 = 415. 192 = 6 × 32 + 0, so frame 3 gives 96. The read-only mapping denies the write; it has no completed physical access.',incorrect:'Not yet. Divide each address by 32 for the VPN and keep its remainder. Look up the frame, multiply by 32 and add the unchanged offset for an allowed access. Check the permission before completing a write.'},
+      application:'A TinyDB buffer contains C objects or bytes with a lifetime controlled by the application. Its logical database page number is distinct from a virtual page number and a physical frame. A modeled translation fault may lead the OS to establish a mapping, reject an access or terminate a process depending on the cause. This introductory single-level table omits real multi-level walks, translation caches (TLBs), demand paging and timing.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -314,8 +324,26 @@
     }
     return states;
   }
-  const labels={pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
-  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps};
+  function virtualSteps(input){
+    const match=/^(read|write)(\d+)$/.exec(input);
+    const operation=match[1],address=Number(match[2]),vpn=Math.floor(address/16),offset=address%16;
+    const mapping={2:{frame:9,permission:'read/write'},3:{frame:4,permission:'read only'}}[vpn];
+    const allowed=!!mapping&&(operation==='read'||mapping.permission==='read/write');
+    const frame=mapping?mapping.frame:'unmapped',permission=mapping?mapping.permission:'no mapping';
+    const result=allowed?String(mapping.frame*16+offset):'no completed access';
+    const base=[address,operation];
+    return [
+      {active:-1,what:'Before translation.',why:'The supplied virtual address and access type are known. The model has not yet split the address.',flow:'Virtual byte request → translation',state:[...base,'—','—','—','—','—']},
+      {active:0,what:'Divide the virtual address by 16 and keep the remainder.',why:'The quotient selects a virtual page; the offset identifies a byte within it.',flow:'Virtual byte address → VPN and offset',state:[...base,vpn,offset,'—','—','—']},
+      {active:1,what:mapping?'Find the selected page in the table.':'No entry maps this virtual page.',why:mapping?'The table defines which physical frame backs this modeled virtual page.':'An unmapped page cannot supply a physical frame.',flow:'VPN → page table lookup',state:[...base,vpn,offset,frame,'—','—']},
+      {active:2,what:allowed?'The access is permitted.':'The access cannot proceed.',why:allowed?'This mapping permits the selected operation.':mapping?'A read-only mapping does not permit a write.':'No mapping is present to authorize the access.',flow:'Mapping and operation → permission check',state:[...base,vpn,offset,frame,permission,'—']},
+      {active:3,what:allowed?'Combine frame base with the unchanged offset.':'Report a modeled fault; no physical access completes.',why:allowed?'Multiply the frame number by 16 and add the offset. Adjacent virtual pages need not use adjacent frames.':'The OS would handle the cause of the fault; this arithmetic model does not simulate OS recovery.',flow:allowed?'Frame × 16 + offset → physical byte address':'Mapping or permission failure → fault',state:[...base,vpn,offset,frame,permission,result]}
+    ];
+  }
+  const virtualSource="#include <stdio.h>\n#include <stdlib.h>\n\n#ifndef FIRST\n#define FIRST 1\n#endif\n\nint main(void) {\n    int local[4] = {FIRST, 2, 3, 4};\n    int *allocated = malloc(sizeof local);\n    if (!allocated) return 1;\n\n    for (size_t i = 0; i < 4; ++i) {\n        allocated[i] = local[i];\n    }\n    allocated[3] = 5;\n\n    int local_sum = 0, allocated_sum = 0;\n    for (size_t i = 0; i < 4; ++i) {\n        local_sum += local[i];\n        allocated_sum += allocated[i];\n    }\n    printf(\"local=%d allocated=%d\\n\", local_sum, allocated_sum);\n    free(allocated);\n    return 0;\n}\n";
+  const virtualStages=["Split virtual address into VPN and offset","Look up virtual page","Check access permission","Finish allowed translation or report fault"];
+  const labels={virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
@@ -339,7 +367,7 @@
       if(checked[id]&&feedback.textContent===transferPrompt(id))feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function buildArtifacts(){
@@ -417,8 +445,43 @@
     host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
     host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
   }
+  function virtualModel(embedded){
+    const slice=slices.virtual,initial=virtualSteps(slice.inputs[0][0])[0];
+    const options=slice.inputs.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('');
+    const state=labels.virtual.map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
+    return '<section class="machine-model" data-machine-model="virtual" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How virtual addresses reach memory':'Translate a modeled virtual byte address')+'</h2>'+paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+
+      '<p><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/locality">Review cache lines</a> · <a href="#/chapter/pointers/1">Review pointer targets</a> · <a href="#/chapter/pointers/3">Review byte stride</a></p>'+
+      '<p>The following arithmetic model uses deliberately small 16-byte pages. All numbers are decimal. VPN = address divided by 16, rounded down. Offset = remainder. For an allowed access, physical address = frame × 16 + offset. The table has exactly two mappings; entries other than 2 and 3 are absent. Real page sizes vary. This is a deterministic illustration, independent of the actual C program and its compiler.</p>'+
+      '<p>Predict the VPN, offset, frame, permission and result before selecting Next stage. Compare reads at 47 and 48, then a denied write and an unmapped read.</p><label class="machine-input">Model input<select data-machine-input>'+options+'</select></label>'+
+      '<div class="machine-code-pair"><section><h3>Complete original C source (read-only)</h3>'+code(virtualSource)+'</section><section><h3>Translation stages</h3><ol class="machine-instructions" aria-label="Complete translation stages" tabindex="0">'+virtualStages.map(stage=>'<li>'+esc(stage)+'</li>').join('')+'</ol><div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous stage</button><button type="button" data-machine-move="1" aria-disabled="false">Next stage</button></div></section></div>'+
+      '<p class="machine-step" aria-live="polite">Before translation · step 0 of 4</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div><p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(initial.flow)+'</span></p>'+
+      '<figure class="machine-virtual" aria-label="Illustrative page table"><table><thead><tr><th scope="col">Virtual page</th><th scope="col">Physical frame</th><th scope="col">Permission</th></tr></thead><tbody><tr data-virtual-page="2" data-target="false"><th scope="row">2</th><td>9</td><td>Read/write</td></tr><tr data-virtual-page="3" data-target="false"><th scope="row">3</th><td>4</td><td>Read only</td></tr></tbody></table><figcaption data-virtual-caption>Before lookup: no table entry selected.</figcaption></figure>'+
+      '<h3>Modeled translation state</h3><dl class="machine-state">'+state+'</dl>'+paragraph(slice.application)+
+      '<details class="machine-evidence"><summary>Actual C results and compiler experiment</summary>'+paragraph('Predict both sums before opening the observed results below.')+
+      paragraph('In Chapter 7, lesson 1, copy this complete C source into main.c in the editor after saving any draft. Predict both sums, Run code, change #define FIRST 1 to #define FIRST 20, predict again and run. Restore starter in Editor tools; Undo replacement can recover your previous edit. The result demonstrates object contents and lifetime, not actual physical memory or page-table behavior.')+
+      '<p><a href="#/chapter/allocation/1">Open the Chapter 7 editor</a> · <a href="#/linux">Open Browser Linux</a></p>'+paragraph('In native Linux or Browser Linux, run from the course root:')+code('python3 tools/check_machine_virtual.py --compiler gcc\npython3 tools/check_machine_virtual.py --compiler clang')+'<details><summary>Compare with observed output</summary>'+paragraph('Recorded GCC 14.2.0 (Debian 14.2.0-19), x86_64-linux-gnu, -std=c17 -Wall -Wextra -Wpedantic -Werror at -O0 and -O2. The host checker observed these outputs at both levels:')+code('FIRST=1: local=10 allocated=11\nFIRST=20: local=29 allocated=30\nFIRST=0: local=9 allocated=10\nFIRST=-2: local=7 allocated=8')+'</details></details>'+transferMarkup('virtual')+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+  }
+  function updateVirtual(host,index){
+    const input=host.querySelector('[data-machine-input]').value,all=virtualSteps(input);
+    index=Math.max(0,Math.min(all.length-1,index));
+    const step=all[index];host.dataset.step=String(index);
+    host.querySelectorAll('.machine-instructions li').forEach((element,i)=>{
+      if(i===step.active)element.setAttribute('aria-current','step');else element.removeAttribute('aria-current');
+    });
+    const selected=index>=2?step.state[2]:null;
+    host.querySelectorAll('[data-virtual-page]').forEach(row=>row.dataset.target=String(Number(row.dataset.virtualPage)===selected));
+    host.querySelector('[data-virtual-caption]').textContent=index<2?'Before lookup: no table entry selected.':selected===2||selected===3?'Selected virtual page '+selected+'.':'No table entry for virtual page '+selected+'.';
+    host.querySelector('.machine-step').textContent=index===0?'Before translation · step 0 of 4':'Translation stage '+index+' of 4';
+    host.querySelector('[data-machine-what]').textContent=step.what;
+    host.querySelector('[data-machine-why]').textContent=step.why;
+    host.querySelector('[data-machine-flow]').textContent=step.flow;
+    host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
+    host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));
+    host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
+  }
   function model(id,embedded=false){
     if(id==='pipeline')return pipelineModel(embedded);
+    if(id==='virtual')return virtualModel(embedded);
     const build=id==='build',call=id==='call',loop=id==='loop',layout=id==='layout',locality=id==='locality',slice=slices[id],l=locality?{instructions:localityAccesses(slice.inputs[0][0])}:build?{instructions:buildStages}:call?callEvidence:loop?loopEvidence:layout?layoutEvidence:evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
     const sourceMarkup=locality?'<p>Separate complete header, traversal functions and driver:</p>'+localityEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):layout?'<p>Separate complete header, functions and driver:</p>'+layoutEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):loop?'<p>Separate complete function and driver:</p>'+loopEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):call?'<p>Separate complete C files and driver:</p>'+callEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):build?'<p>These are separate files; do not combine them into one C source.</p>'+buildEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):code(l.source);
     const optionList=slice.inputs.map(([v,text])=>'<option value="'+esc(v)+'">'+esc(text)+'</option>').join('');
@@ -450,6 +513,7 @@
   function update(host,index){
     const id=host.dataset.machineModel,input=host.querySelector('[data-machine-input]').value;
     if(id==='pipeline'){updatePipeline(host,index);return;}
+    if(id==='virtual'){updateVirtual(host,index);return;}
     const all=steps(id,input);index=Math.max(0,Math.min(all.length-1,index));
     const s=all[index];host.dataset.step=String(index);
     host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{

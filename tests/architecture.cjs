@@ -83,7 +83,7 @@ for(const [id,cases] of Object.entries(fixtures)){
  const [chapter,topic]=m.slices[id].anchor.split('/');assert.match(m.embedded({id:chapter},{id:topic}),/How the machine executes this/);
  assert.equal(m.embedded({id:chapter},{id:'999'}),'');
 }
-assert.match(m.render(),/4 \/ 10 machine transfer checks passed/);
+assert.match(m.render(),/4 \/ 11 machine transfer checks passed/);
 for(const id of ['pointer','branch','stride','width'])assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:'+id),'true');
 assert.equal(m.render('missing'),null);
 console.log('PASS recorded source SHA, full listings, all sixteen input paths and complete independent state oracles, boundaries, transfer checks and local progress');
