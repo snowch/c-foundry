@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1270050,
-  "sha256": "7630c8c69a5e6c9758242e94a36de558c661f9197a909c0a5b9357f6a249cfe6",
+  "bytes": 1270899,
+  "sha256": "d7222a5e33e179a638a99b415610a9cdb84fb82c8beec89fe0edba00ede31177",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 5066,
-      "sha256": "9b43686fcb77de279ec6d5ababaac1b30cc33943ed4e63dea59c3d4fb701a8e1"
+      "bytes": 5329,
+      "sha256": "d7115a6dd19aa04745b92599577fc83a971c02fa1666e846f3683b30100cc50c"
     },
     {
       "path": "docs/browser-examples.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 4631,
-      "sha256": "8211590011d4a4ad8b05ca5a625b393fd43b95a061b1412ea2fc5cbd5fa151a7"
+      "bytes": 5087,
+      "sha256": "a6093e45a4195547b0f779da1a6d2b7083cc0288c7c6bbc92f31a757cb3fef1e"
     },
     {
       "path": "native/architecture/branch.c",
@@ -768,6 +768,16 @@
       "path": "native/architecture/driver.c",
       "bytes": 2201,
       "sha256": "aad47551edde621b37be871358bdea53d6e271f67333b1567522100664547fc6"
+    },
+    {
+      "path": "native/architecture/loop-driver.c",
+      "bytes": 293,
+      "sha256": "75168f9e648f46f303244098d6019daf185517977b1cc2e3fcfe831c2ae75183"
+    },
+    {
+      "path": "native/architecture/loop.c",
+      "bytes": 185,
+      "sha256": "d10ede1dea4e424914b643a6b4b953153c96335d314ba21111feaca17c0149de"
     },
     {
       "path": "native/architecture/pointer.c",
@@ -4548,6 +4558,11 @@
       "path": "tools/check_machine_call.py",
       "bytes": 3561,
       "sha256": "dabaaabef938e4169b410ddeabede387f4b59acec1ba6515fca7d68ba4bd3c3d"
+    },
+    {
+      "path": "tools/check_machine_loop.py",
+      "bytes": 2840,
+      "sha256": "6f1edcb10a375bfe361652b67ff9bde4b394a9862c238aff7ecf8c306ef5f879"
     },
     {
       "path": "tools/check_machine_pilot.py",

@@ -41,6 +41,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    await send('cd /root/work/c-foundry && python3 tools/check_machine_call.py --compiler gcc && python3 tools/check_machine_call.py --compiler clang && echo __CALL_ARTIFACTS_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__CALL_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    console.log('PASS actual guest GCC/Clang separate calls and return values at two optimization levels');
+   await send('cd /root/work/c-foundry && python3 tools/check_machine_loop.py --compiler gcc && python3 tools/check_machine_loop.py --compiler clang && echo __LOOP_ARTIFACTS_PASSED__');
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__LOOP_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
+   console.log('PASS actual guest GCC/Clang bounded loop outputs at three optimization levels');
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    await send('cd /root/work/c-foundry && make debug-gdb LAB=basics GDB_STATIC=1');
