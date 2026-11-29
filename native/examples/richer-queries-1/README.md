@@ -6,101 +6,96 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The fixture supports one exact prepared query shape, deliberately not a general SQL preparer. It binds tenant and ID as unsigned values and executes a composite-key binary search. The same lookup serves an indexed join from orders to customers, preserving one output per matching order. Adding these capabilities to the earlier SQL grammar is an assembly exercise with new parser and validation tests.
+The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented.
 
 ### main.c
 
 ```c
-#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-  unsigned tenant, id;
-  const char *name;
-} Customer;
-int compare_key(const Customer *a, unsigned tenant, unsigned id) {
-  if (a->tenant != tenant)
-    return (a->tenant > tenant) - (a->tenant < tenant);
-  return (a->id > id) - (a->id < id);
+typedef struct { unsigned tenant,id; const char *name; } Customer;
+int compare_key(const Customer *a,unsigned tenant,unsigned id){
+    if(a->tenant!=tenant)return(a->tenant>tenant)-(a->tenant<tenant);
+    return(a->id>id)-(a->id<id);
 }
-const Customer *lookup_customer(const Customer *rows, size_t n, unsigned tenant,
-                                unsigned id) {
-  size_t lo = 0, hi = n;
-  while (lo < hi) {
-    size_t mid = lo + (hi - lo) / 2;
-    if (compare_key(&rows[mid], tenant, id) < 0)
-      lo = mid + 1;
-    else
-      hi = mid;
-  }
-  return lo < n && compare_key(&rows[lo], tenant, id) == 0 ? &rows[lo] : NULL;
+const Customer *lookup_customer(const Customer *rows,size_t n,unsigned tenant,unsigned id){
+    size_t lo=0,hi=n;
+    while(lo<hi){
+        size_t mid=lo+(hi-lo)/2;
+        if(compare_key(&rows[mid],tenant,id)<0)lo=mid+1;else hi=mid;
+    }
+    return lo<n&&compare_key(&rows[lo],tenant,id)==0?&rows[lo]:NULL;
 }
-typedef struct {
-  bool prepared, bound;
-  unsigned tenant, id;
-} Prepared;
-bool prepare(Prepared *p, const char *sql) {
-  *p = (Prepared){0};
-  if (strcmp(sql, "SELECT name FROM people WHERE tenant = ? AND id = ?;") != 0)
-    return false;
-  p->prepared = true;
-  return true;
+typedef struct { bool prepared,bound; unsigned tenant,id; } Prepared;
+bool prepare(Prepared *p,const char *sql){
+    *p=(Prepared){0};
+    if(strcmp(sql,"SELECT name FROM people WHERE tenant = ? AND id = ?;")!=0)return false;
+    p->prepared=true;return true;
 }
-bool bind(Prepared *p, unsigned tenant, unsigned id) {
-  if (!p->prepared || !tenant || !id)
-    return false;
-  p->tenant = tenant;
-  p->id = id;
-  p->bound = true;
-  return true;
+bool bind(Prepared *p,unsigned tenant,unsigned id){
+    if(!p->prepared||!tenant||!id)return false;
+    p->tenant=tenant;p->id=id;p->bound=true;return true;
 }
-const Customer *execute_prepared(const Prepared *p, const Customer *rows,
-                                 size_t n) {
-  return p->prepared && p->bound ? lookup_customer(rows, n, p->tenant, p->id)
-                                 : NULL;
+const Customer *execute_prepared(const Prepared *p,const Customer *rows,size_t n){
+    return p->prepared&&p->bound?lookup_customer(rows,n,p->tenant,p->id):NULL;
 }
-
-int main(void) {
-  Customer customers[] = {{1, 1, "Ada"}, {1, 2, "Grace"}, {2, 1, "Ken"}};
-  Prepared p;
-  if (!prepare(&p, "SELECT name FROM people WHERE tenant = ? AND id = ?;") ||
-      !bind(&p, 1, 2))
-    return 1;
-  const Customer *row = execute_prepared(&p, customers, 3);
-  if (!row)
-    return 1;
-  printf("prepared=%s\n", row->name);
-  struct Order {
-    unsigned tenant, person, total;
-  } orders[] = {{1, 1, 20}, {1, 1, 30}, {2, 1, 40}};
-  for (size_t i = 0; i < 3; ++i) {
-    row = lookup_customer(customers, 3, orders[i].tenant, orders[i].person);
-    if (row)
-      printf("join=%s:%u\n", row->name, orders[i].total);
-  }
-  return 0;
+int main(void){
+    const Customer customers[]={{1,1,"Ada"},{1,2,"Grace"},{2,1,"Ken"}};
+    Prepared p;
+    if(!prepare(&p,"SELECT name FROM people WHERE tenant = ? AND id = ?;"))return 1;
+    bool unbound=!execute_prepared(&p,customers,3);
+    if(!bind(&p,1,2))return 1;
+    Prepared before=p;
+    bool invalid=!bind(&p,0,1)&&p.prepared==before.prepared&&p.bound==before.bound&&
+        p.tenant==before.tenant&&p.id==before.id;
+    Prepared wrong=p;
+    bool shape=!prepare(&wrong,"SELECT name FROM people;")&&!wrong.prepared&&!wrong.bound&&wrong.tenant==0&&wrong.id==0;
+    const Customer *row=execute_prepared(&p,customers,3);
+    if(!row)return 1;
+    printf("unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\n",unbound,invalid,shape);
+    printf("prepared=%s\n",row->name);
+    struct Order{unsigned order,tenant,person,total;} orders[]={{100,1,1,20},{101,1,1,30},{102,2,1,40},{103,2,2,50}};
+    size_t matches=0;
+    for(size_t i=0;i<4;++i){
+        row=lookup_customer(customers,3,orders[i].tenant,orders[i].person);
+        if(row){
+            ++matches;
+            printf("join=%u:%u:%u:%s:%u\n",orders[i].order,row->tenant,row->id,row->name,orders[i].total);
+        }
+    }
+    printf("matches=%zu missing=%zu\n",matches,4-matches);
+    return 0;
 }
 ```
 
 Output:
 
 ```text
+unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1
 prepared=Grace
-join=Ada:20
-join=Ada:30
-join=Ken:40
+join=100:1:1:Ada:20
+join=101:1:1:Ada:30
+join=102:2:1:Ken:40
+matches=3 missing=1
 ```
 
-The original bind(&p, 1, 2) selects Grace using tenant 1 and ID 2. The join uses its own order keys, so two orders for Ada produce two join rows independently of the prepared lookup.
+The first flags check unbound execution and failed preparation/binding policies. The prepared result is Grace; each join line prints order:tenant:customer-id:name:total. Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2.
 
-**Watch for:** A composite index on (tenant,id) does not directly provide global ordering by id alone.
+**Actual inner join results and missing order**
+
+| Order ID | Composite lookup key | Result |
+| --- | --- | --- |
+| 100 | (1,1) | Ada / 20 |
+| 101 | (1,1) | Ada / 30 |
+| 102 | (2,1) | Ken / 40 |
+| 103 | (2,2) | No matched row |
+
+**Watch for:** A composite key lookup is not an authorization or general SQL parser. An invalid bind leaves the old valid binding in this model, so always check the returned status; don't execute as if a rejected new parameter was bound.
 
 **Check:** Why bind values instead of appending them into SQL text?
 
@@ -113,7 +108,7 @@ To keep data separate from the prepared syntax. Typed binding retains the query 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1). In main.c, change bind(&p, 1, 2) to bind(&p, 2, 1). Run code and compare prepared= with all join= lines. Which row changes when the known query’s two bound values change?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1). Change bind(&p,1,2) to bind(&p,2,1). Run code: prepared=Ken, with all flags and all three join lines unchanged. Then restore the starter. Explain why the binding change affects only the prepared lookup and why tenant is part of the key.
 
 ### References and help
 
