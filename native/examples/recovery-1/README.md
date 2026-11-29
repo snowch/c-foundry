@@ -4,123 +4,113 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 29.1 Atomicity, consistency, isolation, and durability
 
-Atomicity, consistency, isolation, and durability describe different obligations. Name which ones an implementation actually provides.
+ACID distinguishes atomicity, consistency, isolation and durability; each has its own contract.
 
-Also editable and runnable inline in the browser course.
+Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-The copy-on-begin transaction model keeps uncommitted changes in a private working table, providing an all-or-nothing publication step for this single-threaded fixture. Table operations enforce schema consistency. It provides neither concurrent isolation nor crash durability by itself; those need synchronization and a persistence protocol. A process-local struct assignment is not a durable commit.
-
-### A private working copy can commit or roll back
-
-Illustrative transaction: live score 10 is separate from tentative score 42.
-
-The live table starts with a score of 10. Begin copies it into a private working table. Editing changes the working score to 42 while live remains 10. Commit publishes the working table, making live 42. Rollback discards the working changes and leaves live 10.
-
-An in-process, single-writer model. Publication alone provides neither crash durability nor concurrent isolation.
+Atomicity means changes take effect together or not at all; consistency means correct transactions preserve required invariants; isolation constrains concurrent observations/interference; durability means acknowledged committed changes survive failures covered by the storage contract. Here begin copies the live table to working, update edits only working, commit publishes both rows, and rollback makes the private copy inactive. The database tracks one borrowed writer handle. Schema operations are checked; callers must use the API, keep both objects alive and unmoved during admission, and serialize all access. No threads, SQL transaction syntax or persistence is implemented. Struct assignment is a single logical publication in this sequential model, not a C atomic or durable operation.
 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#include "tx.h"
+#include <inttypes.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-enum { TABLE_CAP = 8 };
-typedef struct {
-  uint32_t id;
-  char name[32];
-  uint32_t score;
-} Row;
-typedef struct {
-  Row rows[TABLE_CAP];
-  size_t count;
-} Table;
-typedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;
-int find_row(const Table *t, uint32_t id) {
-  for (size_t i = 0; i < t->count; ++i)
-    if (t->rows[i].id == id)
-      return (int)i;
-  return -1;
-}
-Status insert_row(Table *t, Row row) {
-  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)
-    return INVALID;
-  if (find_row(t, row.id) >= 0)
-    return DUPLICATE;
-  if (t->count == TABLE_CAP)
-    return FULL;
-  t->rows[t->count++] = row;
-  return OK;
-}
-Status update_score(Table *t, uint32_t id, uint32_t score) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  t->rows[i].score = score;
-  return OK;
-}
-Status delete_row(Table *t, uint32_t id) {
-  int i = find_row(t, id);
-  if (i < 0)
-    return MISSING;
-  for (size_t j = (size_t)i + 1; j < t->count; ++j)
-    t->rows[j - 1] = t->rows[j];
-  --t->count;
-  return OK;
-}
-void display(const Table *t) {
-  for (size_t i = 0; i < t->count; ++i)
-    printf("%u | %s | %u\n", (unsigned)t->rows[i].id, t->rows[i].name,
-           (unsigned)t->rows[i].score);
-}
-typedef struct {
-  Table working;
-  Table *live;
-  bool active;
-} Transaction;
-bool begin(Transaction *tx, Table *live) {
-  if (tx->active)
-    return false;
-  tx->working = *live;
-  tx->live = live;
-  tx->active = true;
-  return true;
-}
-bool commit(Transaction *tx) {
-  if (!tx->active)
-    return false;
-  *tx->live = tx->working;
-  tx->active = false;
-  return true;
-}
-void rollback(Transaction *tx) {
-  tx->active = false;
-  tx->live = NULL;
-}
 
 int main(void) {
-  Table live = {.count = 0};
-  insert_row(&live, (Row){1, "Ada", 90});
-  Transaction tx = {.active = false};
-  begin(&tx, &live);
-  update_score(&tx.working, 1, 1);
+  Database db={.live={.count=0}};
+  if(!insert_row(&db.live,(Row){1,"Ada",90})||!insert_row(&db.live,(Row){2,"Grace",80}))return 1;
+  Transaction tx={.active=false};
+  if(!begin(&tx,&db)||!update(&tx,1,1)||!update(&tx,2,2))return 1;
+  printf("working=%" PRIu32 ",%" PRIu32 " live=%" PRIu32 ",%" PRIu32 "\n",
+         tx.working.rows[0].score,tx.working.rows[1].score,db.live.rows[0].score,db.live.rows[1].score);
   rollback(&tx);
-  printf("after_rollback=%u\n", (unsigned)live.rows[0].score);
+  printf("after_rollback=%" PRIu32 ",%" PRIu32 "\n",db.live.rows[0].score,db.live.rows[1].score);
+  if(!begin(&tx,&db)||!update(&tx,1,95)||!update(&tx,2,85)||!commit(&tx))return 1;
+  printf("after_commit=%" PRIu32 ",%" PRIu32 "\n",db.live.rows[0].score,db.live.rows[1].score);
   return 0;
 }
 ```
 
+### tx.h
+
+```c
+#ifndef TX_H
+#define TX_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+enum { TABLE_CAP=8 };
+typedef struct { uint32_t id;char name[32];uint32_t score; } Row;
+typedef struct { Row rows[TABLE_CAP];size_t count; } Table;
+typedef struct Transaction Transaction;
+typedef struct { Table live;Transaction *writer; } Database;
+struct Transaction { Table working;Database *db;bool active; };
+bool insert_row(Table *t,Row row);
+bool begin(Transaction *tx,Database *db);
+bool update(Transaction *tx,uint32_t id,uint32_t score);
+bool commit(Transaction *tx);
+void rollback(Transaction *tx);
+#endif
+```
+
+### tx.c
+
+```c
+#include "tx.h"
+#include <string.h>
+
+bool insert_row(Table *t,Row row) {
+  if(!row.id||!row.name[0]||!memchr(row.name,0,sizeof row.name)||t->count>=TABLE_CAP)return false;
+  for(size_t i=0;i<t->count;++i)if(t->rows[i].id==row.id)return false;
+  t->rows[t->count++]=row;return true;
+}
+bool begin(Transaction *tx,Database *db) {
+  if(tx->active||db->writer)return false;
+  tx->working=db->live;tx->db=db;tx->active=true;
+  db->writer=tx;return true;
+}
+static bool owns(const Transaction *tx) {
+  return tx->active&&tx->db&&tx->db->writer==tx;
+}
+bool update(Transaction *tx,uint32_t id,uint32_t score) {
+  if(!owns(tx))return false;
+  for(size_t i=0;i<tx->working.count;++i)if(tx->working.rows[i].id==id){
+    tx->working.rows[i].score=score;return true;
+  }
+  return false;
+}
+bool commit(Transaction *tx) {
+  if(!owns(tx))return false;
+  tx->db->live=tx->working;
+  tx->db->writer=NULL;tx->db=NULL;tx->active=false;
+  return true;
+}
+void rollback(Transaction *tx) {
+  if(owns(tx))tx->db->writer=NULL;
+  tx->db=NULL;tx->active=false;
+}
+```
+
+**Predict before running:** Which two working values change before rollback, and which two live values stay visible?
+
 Output:
 
 ```text
-after_rollback=90
+working=1,2 live=90,80
+after_rollback=90,80
+after_commit=95,85
 ```
 
-The tentative score one was never copied into live state. Rollback discards the transaction’s publication ability.
+Two tentative updates change working scores to 1 and 2 while live stays 90 and 80. Rollback clears ownership without publishing or promising erased bytes. A second transaction changes both scores to 95 and 85 and commits; the live rows now contain both changes.
+
+**Original two-row transaction boundaries**
+
+| Boundary | Working scores | Live scores |
+| --- | --- | --- |
+| First tentative edit | 1, 2 | 90, 80 |
+| Rollback | inactive copy | 90, 80 |
+| Second commit | inactive copy | 95, 85 |
 
 **Watch for:** Passing a rollback test does not establish the other ACID properties.
 
@@ -135,7 +125,9 @@ No. Process memory can disappear without a persistent recovery protocol.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/1). In main.c, change the tentative score from 1 to 50, leaving rollback(&tx) unchanged. Run code and compare after_rollback=. Which state did update_score edit, and which state does the printed value come from?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/1). Change update(&tx,1,1) to update(&tx,1,50). Predict working=50,2 live=90,80 and unchanged rollback/second commit. Restore; replace the first rollback(&tx); with if(!commit(&tx))return 1; and rename after_rollback= to after_first_commit=. Both tentative scores become visible together; the later transaction still commits 95,85.
+
+**Extend the example:** Use the independent transaction fixture to check all logical row fields, rejected lifecycle transitions and a failed update that leaves the transaction active rather than auto-aborting.
 
 ### References and help
 

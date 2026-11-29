@@ -921,9 +921,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "recovery/1",
-      "recovery/2",
-      "recovery/3",
       "multi-client/2"
     ],
     "note": "An in-process, single-writer model. Publication alone provides neither crash durability nor concurrent isolation."
@@ -982,12 +979,69 @@ function learningFigure(model, id, cls='concept-diagram') {
       }
     ],
     "routes": [
-      "recovery/4",
-      "recovery/5",
       "ship/3",
       "maintenance/1"
     ],
     "note": "These are logical records, not their byte encoding. Checksums and host write ordering require separate mechanisms."
+  },
+  "redo-prefix": {
+    "title": "Replay complete SET commits and ignore the unfinished transaction",
+    "caption": "Original log: committed value 10, then tentative value 99.",
+    "description": "The original 40-byte log contains BEGIN1, SET10, COMMIT1, then BEGIN2 and SET99 without COMMIT2. Full replay returns 10 with open transaction status. A prefix of 19 bytes contains only a partial COMMIT1, so returns 0 with short tail.",
+    "kind": "lanes",
+    "data": [
+      {
+        "label": "Complete transaction · keep",
+        "cards": [
+          {
+            "label": "Begin",
+            "value": "BEGIN",
+            "detail": "",
+            "state": "normal"
+          },
+          {
+            "label": "Tentative change",
+            "value": "SET 10",
+            "detail": "",
+            "state": "normal"
+          },
+          {
+            "label": "Boundary",
+            "value": "COMMIT",
+            "detail": "",
+            "state": "active"
+          }
+        ]
+      },
+      {
+        "label": "Incomplete transaction · ignore",
+        "cards": [
+          {
+            "label": "Begin",
+            "value": "BEGIN",
+            "detail": "",
+            "state": "normal"
+          },
+          {
+            "label": "Tentative change",
+            "value": "SET 99",
+            "detail": "",
+            "state": "normal"
+          },
+          {
+            "label": "Tail",
+            "value": "no complete COMMIT",
+            "detail": "",
+            "state": "boundary"
+          }
+        ]
+      }
+    ],
+    "routes": [
+      "recovery/5"
+    ],
+    "note": "In-memory prefix replay of absolute SET records; no physical crash, storage ordering or durability guarantee.",
+    "placement": "after-example"
   },
   "portable-boundary": {
     "title": "Keep the portable rules behind an explicit host boundary",

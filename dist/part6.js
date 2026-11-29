@@ -838,7 +838,7 @@ window.PART_SIX = {
     }
   },
   "recovery": {
-    "intro": "Separate transaction visibility from durable acknowledgement. Model interrupted log prefixes and preserve committed state.",
+    "intro": "Separate a transaction’s private working state from logical publication, enforce single-writer admission in a sequential model, then replay complete matching log commits. ACID names distinct guarantees; struct copies are not thread-safe atomic operations or durable commits. The native POSIX sync/readback demonstration and portable in-memory prefix model do not certify crash or power-loss durability.",
     "outcomes": [
       "Apply transaction changes atomically to a single-writer in-memory state.",
       "Explain write-ahead ordering and durable commit records.",
@@ -846,11 +846,11 @@ window.PART_SIX = {
     ],
     "topics": {
       "1": {
-        "intro": "Atomicity, consistency, isolation, and durability describe different obligations. Name which ones an implementation actually provides.",
-        "explanation": "The copy-on-begin transaction model keeps uncommitted changes in a private working table, providing an all-or-nothing publication step for this single-threaded fixture. Table operations enforce schema consistency. It provides neither concurrent isolation nor crash durability by itself; those need synchronization and a persistence protocol. A process-local struct assignment is not a durable commit.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\ntypedef struct {\n  Table working;\n  Table *live;\n  bool active;\n} Transaction;\nbool begin(Transaction *tx, Table *live) {\n  if (tx->active)\n    return false;\n  tx->working = *live;\n  tx->live = live;\n  tx->active = true;\n  return true;\n}\nbool commit(Transaction *tx) {\n  if (!tx->active)\n    return false;\n  *tx->live = tx->working;\n  tx->active = false;\n  return true;\n}\nvoid rollback(Transaction *tx) {\n  tx->active = false;\n  tx->live = NULL;\n}\n\nint main(void) {\n  Table live = {.count = 0};\n  insert_row(&live, (Row){1, \"Ada\", 90});\n  Transaction tx = {.active = false};\n  begin(&tx, &live);\n  update_score(&tx.working, 1, 1);\n  rollback(&tx);\n  printf(\"after_rollback=%u\\n\", (unsigned)live.rows[0].score);\n  return 0;\n}\n",
-        "expected": "after_rollback=90",
-        "walkthrough": "The tentative score one was never copied into live state. Rollback discards the transaction’s publication ability.",
+        "intro": "ACID distinguishes atomicity, consistency, isolation and durability; each has its own contract.",
+        "explanation": "Atomicity means changes take effect together or not at all; consistency means correct transactions preserve required invariants; isolation constrains concurrent observations/interference; durability means acknowledged committed changes survive failures covered by the storage contract. Here begin copies the live table to working, update edits only working, commit publishes both rows, and rollback makes the private copy inactive. The database tracks one borrowed writer handle. Schema operations are checked; callers must use the API, keep both objects alive and unmoved during admission, and serialize all access. No threads, SQL transaction syntax or persistence is implemented. Struct assignment is a single logical publication in this sequential model, not a C atomic or durable operation.",
+        "code": "#include \"tx.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  Database db={.live={.count=0}};\n  if(!insert_row(&db.live,(Row){1,\"Ada\",90})||!insert_row(&db.live,(Row){2,\"Grace\",80}))return 1;\n  Transaction tx={.active=false};\n  if(!begin(&tx,&db)||!update(&tx,1,1)||!update(&tx,2,2))return 1;\n  printf(\"working=%\" PRIu32 \",%\" PRIu32 \" live=%\" PRIu32 \",%\" PRIu32 \"\\n\",\n         tx.working.rows[0].score,tx.working.rows[1].score,db.live.rows[0].score,db.live.rows[1].score);\n  rollback(&tx);\n  printf(\"after_rollback=%\" PRIu32 \",%\" PRIu32 \"\\n\",db.live.rows[0].score,db.live.rows[1].score);\n  if(!begin(&tx,&db)||!update(&tx,1,95)||!update(&tx,2,85)||!commit(&tx))return 1;\n  printf(\"after_commit=%\" PRIu32 \",%\" PRIu32 \"\\n\",db.live.rows[0].score,db.live.rows[1].score);\n  return 0;\n}\n",
+        "expected": "working=1,2 live=90,80\nafter_rollback=90,80\nafter_commit=95,85",
+        "walkthrough": "Two tentative updates change working scores to 1 and 2 while live stays 90 and 80. Rollback clears ownership without publishing or promising erased bytes. A second transaction changes both scores to 95 and 85 and commits; the live rows now contain both changes.",
         "pitfall": "Passing a rollback test does not establish the other ACID properties.",
         "question": "Does this memory-only rollback guarantee durability?",
         "choices": [
@@ -859,17 +859,52 @@ window.PART_SIX = {
         ],
         "answer": 0,
         "why": "Process memory can disappear without a persistent recovery protocol.",
-        "tryit": "In main.c, change the tentative score from 1 to 50, leaving rollback(&tx) unchanged. Run code and compare after_rollback=. Which state did update_score edit, and which state does the printed value come from?",
+        "tryit": "Change update(&tx,1,1) to update(&tx,1,50). Predict working=50,2 live=90,80 and unchanged rollback/second commit. Restore; replace the first rollback(&tx); with if(!commit(&tx))return 1; and rename after_rollback= to after_first_commit=. Both tentative scores become visible together; the later transaction still commits 95,85.",
         "input": "",
         "runtime": "native",
-        "browser": {}
+        "browser": {
+          "note": "Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft."
+        },
+        "extension": "Use the independent transaction fixture to check all logical row fields, rejected lifecycle transitions and a failed update that leaves the transaction active rather than auto-aborting.",
+        "prediction": "Which two working values change before rollback, and which two live values stay visible?",
+        "exampleTable": {
+          "caption": "Original two-row transaction boundaries",
+          "headings": [
+            "Boundary",
+            "Working scores",
+            "Live scores"
+          ],
+          "rows": [
+            [
+              "First tentative edit",
+              "1, 2",
+              "90, 80"
+            ],
+            [
+              "Rollback",
+              "inactive copy",
+              "90, 80"
+            ],
+            [
+              "Second commit",
+              "inactive copy",
+              "95, 85"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include \"tx.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  Database db={.live={.count=0}};\n  if(!insert_row(&db.live,(Row){1,\"Ada\",90})||!insert_row(&db.live,(Row){2,\"Grace\",80}))return 1;\n  Transaction tx={.active=false};\n  if(!begin(&tx,&db)||!update(&tx,1,1)||!update(&tx,2,2))return 1;\n  printf(\"working=%\" PRIu32 \",%\" PRIu32 \" live=%\" PRIu32 \",%\" PRIu32 \"\\n\",\n         tx.working.rows[0].score,tx.working.rows[1].score,db.live.rows[0].score,db.live.rows[1].score);\n  rollback(&tx);\n  printf(\"after_rollback=%\" PRIu32 \",%\" PRIu32 \"\\n\",db.live.rows[0].score,db.live.rows[1].score);\n  if(!begin(&tx,&db)||!update(&tx,1,95)||!update(&tx,2,85)||!commit(&tx))return 1;\n  printf(\"after_commit=%\" PRIu32 \",%\" PRIu32 \"\\n\",db.live.rows[0].score,db.live.rows[1].score);\n  return 0;\n}\n",
+          "tx.h": "#ifndef TX_H\n#define TX_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\nenum { TABLE_CAP=8 };\ntypedef struct { uint32_t id;char name[32];uint32_t score; } Row;\ntypedef struct { Row rows[TABLE_CAP];size_t count; } Table;\ntypedef struct Transaction Transaction;\ntypedef struct { Table live;Transaction *writer; } Database;\nstruct Transaction { Table working;Database *db;bool active; };\nbool insert_row(Table *t,Row row);\nbool begin(Transaction *tx,Database *db);\nbool update(Transaction *tx,uint32_t id,uint32_t score);\nbool commit(Transaction *tx);\nvoid rollback(Transaction *tx);\n#endif\n",
+          "tx.c": "#include \"tx.h\"\n#include <string.h>\n\nbool insert_row(Table *t,Row row) {\n  if(!row.id||!row.name[0]||!memchr(row.name,0,sizeof row.name)||t->count>=TABLE_CAP)return false;\n  for(size_t i=0;i<t->count;++i)if(t->rows[i].id==row.id)return false;\n  t->rows[t->count++]=row;return true;\n}\nbool begin(Transaction *tx,Database *db) {\n  if(tx->active||db->writer)return false;\n  tx->working=db->live;tx->db=db;tx->active=true;\n  db->writer=tx;return true;\n}\nstatic bool owns(const Transaction *tx) {\n  return tx->active&&tx->db&&tx->db->writer==tx;\n}\nbool update(Transaction *tx,uint32_t id,uint32_t score) {\n  if(!owns(tx))return false;\n  for(size_t i=0;i<tx->working.count;++i)if(tx->working.rows[i].id==id){\n    tx->working.rows[i].score=score;return true;\n  }\n  return false;\n}\nbool commit(Transaction *tx) {\n  if(!owns(tx))return false;\n  tx->db->live=tx->working;\n  tx->db->writer=NULL;tx->db=NULL;tx->active=false;\n  return true;\n}\nvoid rollback(Transaction *tx) {\n  if(owns(tx))tx->db->writer=NULL;\n  tx->db=NULL;tx->active=false;\n}\n"
+        },
+        "legacySingleFile": true
       },
       "2": {
-        "intro": "A single-writer transaction model serializes mutations and simplifies conflict handling. The restriction must be enforced by the caller or service.",
-        "explanation": "begin refuses to start another transaction using the same active handle, but the model has no global lock. A real multi-client service must route all writers through one owner or protect admission with synchronization. Readers also need a contract about whether they see committed state or a working copy.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\ntypedef struct {\n  Table working;\n  Table *live;\n  bool active;\n} Transaction;\nbool begin(Transaction *tx, Table *live) {\n  if (tx->active)\n    return false;\n  tx->working = *live;\n  tx->live = live;\n  tx->active = true;\n  return true;\n}\nbool commit(Transaction *tx) {\n  if (!tx->active)\n    return false;\n  *tx->live = tx->working;\n  tx->active = false;\n  return true;\n}\nvoid rollback(Transaction *tx) {\n  tx->active = false;\n  tx->live = NULL;\n}\n\nint main(void) {\n  Table live = {.count = 0};\n  Transaction tx = {.active = false};\n  bool first = begin(&tx, &live), nested = begin(&tx, &live);\n  printf(\"first=%d nested=%d live_rows=%zu\\n\", first, nested, live.count);\n  rollback(&tx);\n  return 0;\n}\n",
-        "expected": "first=1 nested=0 live_rows=0",
-        "walkthrough": "The active flag protects one handle’s lifecycle. It does not prevent a second unrelated handle from writing the same live table.",
+        "intro": "A single-writer policy admits at most one active mutation owner per database, across the entire transaction lifecycle.",
+        "explanation": "begin rejects an already active handle and rejects another handle while db.writer is occupied. The pointer identifies the admitted writer. commit and rollback release it; rollback of an inactive nonowner cannot release another writer. This is sequential admission, not a mutex or thread-safe global registry. A real concurrent service needs synchronization over all accesses and a reader-visibility policy. Without database-level admission, two separate handles could copy the same old live state and later publish competing copies even if individual calls were sequential.",
+        "code": "#include \"tx.h\"\n#include <stdio.h>\n\nint main(void) {\n  Database db={.live={.count=0}};\n  Transaction first={.active=false},second={.active=false};\n  bool admitted=begin(&first,&db);\n  bool nested=begin(&first,&db);\n  bool overlap=begin(&second,&db);\n  printf(\"first=%d nested=%d competing=%d live_rows=%zu\\n\",\n         admitted,nested,overlap,db.live.count);\n  rollback(&first);\n  bool next=begin(&second,&db);\n  printf(\"after_release=%d\\n\",next);\n  rollback(&second);\n  return 0;\n}\n",
+        "expected": "first=1 nested=0 competing=0 live_rows=0\nafter_release=1",
+        "walkthrough": "First begin admits the first handle. Nested begin on that same handle and begin from the second handle both reject. Rollback of the owner releases the database and the next begin succeeds.",
         "pitfall": "A comment saying single writer does not synchronize multiple clients.",
         "question": "What must the surrounding service enforce?",
         "choices": [
@@ -878,17 +913,62 @@ window.PART_SIX = {
         ],
         "answer": 1,
         "why": "The same live state must not be concurrently mutated through independent handles.",
-        "tryit": "In main.c, replace the declarations of first and nested with separate calls, inserting rollback(&tx) between them. Run code and compare first= and nested=. Why can the second begin succeed once the model has no active transaction?",
+        "tryit": "Insert rollback(&first); immediately before bool overlap=begin(&second,&db);. Rename competing= to after_early_release=. Predict that the second handle starts now (1); the later begin on already active second returns 0. Explain why the subsequent rollback of inactive first cannot release second.",
         "input": "",
         "runtime": "native",
-        "browser": {}
+        "browser": {
+          "note": "Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft."
+        },
+        "extension": "Restore. Use the independent fixture to verify two-handle ownership, wrong-state commit, repeated rollback and a new writer admitted after the owner finishes. There is no simultaneous thread execution.",
+        "prediction": "Can a different handle begin while the first owns the database?",
+        "files": {
+          "main.c": "#include \"tx.h\"\n#include <stdio.h>\n\nint main(void) {\n  Database db={.live={.count=0}};\n  Transaction first={.active=false},second={.active=false};\n  bool admitted=begin(&first,&db);\n  bool nested=begin(&first,&db);\n  bool overlap=begin(&second,&db);\n  printf(\"first=%d nested=%d competing=%d live_rows=%zu\\n\",\n         admitted,nested,overlap,db.live.count);\n  rollback(&first);\n  bool next=begin(&second,&db);\n  printf(\"after_release=%d\\n\",next);\n  rollback(&second);\n  return 0;\n}\n",
+          "tx.h": "#ifndef TX_H\n#define TX_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\nenum { TABLE_CAP=8 };\ntypedef struct { uint32_t id;char name[32];uint32_t score; } Row;\ntypedef struct { Row rows[TABLE_CAP];size_t count; } Table;\ntypedef struct Transaction Transaction;\ntypedef struct { Table live;Transaction *writer; } Database;\nstruct Transaction { Table working;Database *db;bool active; };\nbool insert_row(Table *t,Row row);\nbool begin(Transaction *tx,Database *db);\nbool update(Transaction *tx,uint32_t id,uint32_t score);\nbool commit(Transaction *tx);\nvoid rollback(Transaction *tx);\n#endif\n",
+          "tx.c": "#include \"tx.h\"\n#include <string.h>\n\nbool insert_row(Table *t,Row row) {\n  if(!row.id||!row.name[0]||!memchr(row.name,0,sizeof row.name)||t->count>=TABLE_CAP)return false;\n  for(size_t i=0;i<t->count;++i)if(t->rows[i].id==row.id)return false;\n  t->rows[t->count++]=row;return true;\n}\nbool begin(Transaction *tx,Database *db) {\n  if(tx->active||db->writer)return false;\n  tx->working=db->live;tx->db=db;tx->active=true;\n  db->writer=tx;return true;\n}\nstatic bool owns(const Transaction *tx) {\n  return tx->active&&tx->db&&tx->db->writer==tx;\n}\nbool update(Transaction *tx,uint32_t id,uint32_t score) {\n  if(!owns(tx))return false;\n  for(size_t i=0;i<tx->working.count;++i)if(tx->working.rows[i].id==id){\n    tx->working.rows[i].score=score;return true;\n  }\n  return false;\n}\nbool commit(Transaction *tx) {\n  if(!owns(tx))return false;\n  tx->db->live=tx->working;\n  tx->db->writer=NULL;tx->db=NULL;tx->active=false;\n  return true;\n}\nvoid rollback(Transaction *tx) {\n  if(owns(tx))tx->db->writer=NULL;\n  tx->db=NULL;tx->active=false;\n}\n"
+        },
+        "legacySingleFile": true,
+        "exampleTable": {
+          "caption": "Original sequential writer admission",
+          "headings": [
+            "Operation",
+            "Result",
+            "Database owner"
+          ],
+          "rows": [
+            [
+              "First begin",
+              "true",
+              "first"
+            ],
+            [
+              "Repeated begin",
+              "false",
+              "first"
+            ],
+            [
+              "Competing second",
+              "false",
+              "first"
+            ],
+            [
+              "Rollback first",
+              "released",
+              "none"
+            ],
+            [
+              "Begin second",
+              "true",
+              "second"
+            ]
+          ]
+        }
       },
       "3": {
-        "intro": "BEGIN establishes a working state, COMMIT publishes it under the model’s contract, and ROLLBACK discards it. Repeated or out-of-order commands need defined failures.",
-        "explanation": "The fixture commits one score update and then rolls back another. In this bounded single-threaded model, readers of live state see only the committed value. A production commit must also handle log failures and durable acknowledgement; copying the table here teaches state transition semantics only.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { TABLE_CAP = 8 };\ntypedef struct {\n  uint32_t id;\n  char name[32];\n  uint32_t score;\n} Row;\ntypedef struct {\n  Row rows[TABLE_CAP];\n  size_t count;\n} Table;\ntypedef enum { OK, DUPLICATE, FULL, INVALID, MISSING } Status;\nint find_row(const Table *t, uint32_t id) {\n  for (size_t i = 0; i < t->count; ++i)\n    if (t->rows[i].id == id)\n      return (int)i;\n  return -1;\n}\nStatus insert_row(Table *t, Row row) {\n  if (row.id == 0 || !memchr(row.name, 0, sizeof row.name) || row.name[0] == 0)\n    return INVALID;\n  if (find_row(t, row.id) >= 0)\n    return DUPLICATE;\n  if (t->count == TABLE_CAP)\n    return FULL;\n  t->rows[t->count++] = row;\n  return OK;\n}\nStatus update_score(Table *t, uint32_t id, uint32_t score) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  t->rows[i].score = score;\n  return OK;\n}\nStatus delete_row(Table *t, uint32_t id) {\n  int i = find_row(t, id);\n  if (i < 0)\n    return MISSING;\n  for (size_t j = (size_t)i + 1; j < t->count; ++j)\n    t->rows[j - 1] = t->rows[j];\n  --t->count;\n  return OK;\n}\nvoid display(const Table *t) {\n  for (size_t i = 0; i < t->count; ++i)\n    printf(\"%u | %s | %u\\n\", (unsigned)t->rows[i].id, t->rows[i].name,\n           (unsigned)t->rows[i].score);\n}\ntypedef struct {\n  Table working;\n  Table *live;\n  bool active;\n} Transaction;\nbool begin(Transaction *tx, Table *live) {\n  if (tx->active)\n    return false;\n  tx->working = *live;\n  tx->live = live;\n  tx->active = true;\n  return true;\n}\nbool commit(Transaction *tx) {\n  if (!tx->active)\n    return false;\n  *tx->live = tx->working;\n  tx->active = false;\n  return true;\n}\nvoid rollback(Transaction *tx) {\n  tx->active = false;\n  tx->live = NULL;\n}\n\nint main(void) {\n  Table live = {.count = 0};\n  insert_row(&live, (Row){1, \"Ada\", 90});\n  Transaction tx = {.active = false};\n  begin(&tx, &live);\n  update_score(&tx.working, 1, 95);\n  commit(&tx);\n  begin(&tx, &live);\n  update_score(&tx.working, 1, 0);\n  rollback(&tx);\n  printf(\"committed_score=%u invalid_commit=%d\\n\", (unsigned)live.rows[0].score,\n         !commit(&tx));\n  return 0;\n}\n",
-        "expected": "committed_score=95 invalid_commit=1",
-        "walkthrough": "The committed 95 survives the later rollback. Committing an inactive transaction fails.",
+        "intro": "Begin admits a working transaction; commit publishes it; rollback ends it without publication. Specify wrong-state behavior.",
+        "explanation": "An initialized inactive handle can begin only if the database has no writer. commit succeeds only for the active owner, publishes working, releases ownership and clears its database pointer. rollback is an idempotent inactive reset, not a failure status. update rejects missing IDs or nonowners without changing working; a failed update does not automatically abort. The example checks each transition and shows live vs working sequentially. No log write, durable acknowledgement or concurrent isolation is implemented.",
+        "code": "#include \"tx.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  Database db={.live={.count=0}};\n  if(!insert_row(&db.live,(Row){1,\"Ada\",90})||!insert_row(&db.live,(Row){2,\"Grace\",80}))return 1;\n  Transaction tx={.active=false};\n  bool idle_commit=!commit(&tx);\n  if(!begin(&tx,&db)||!update(&tx,1,95)||!commit(&tx))return 1;\n  printf(\"after_commit=%\" PRIu32 \"\\n\",db.live.rows[0].score);\n  if(!begin(&tx,&db)||!update(&tx,1,0))return 1;\n  printf(\"working=%\" PRIu32 \" live=%\" PRIu32 \"\\n\",tx.working.rows[0].score,db.live.rows[0].score);\n  rollback(&tx);rollback(&tx);\n  bool invalid=!commit(&tx);\n  printf(\"committed_score=%\" PRIu32 \" invalid_commit=%d idle_commit=%d\\n\",db.live.rows[0].score,invalid,idle_commit);\n  return 0;\n}\n",
+        "expected": "after_commit=95\nworking=0 live=95\ncommitted_score=95 invalid_commit=1 idle_commit=1",
+        "walkthrough": "A commit before begin is rejected. First transaction publishes 95. A second working score becomes 0 while live remains 95; two rollbacks are harmless and a subsequent commit rejects. Prints are separate from the lifecycle calls.",
         "pitfall": "A failed durable commit must not be reported as successful merely because the working copy is valid.",
         "question": "In the original program, a score of 95 is committed and a later tentative zero is rolled back. Which score remains live?",
         "choices": [
@@ -897,17 +977,52 @@ window.PART_SIX = {
         ],
         "answer": 0,
         "why": "Rollback never publishes its private working table.",
-        "tryit": "In main.c, change the first transaction’s score from 95 to 50 and leave the second rollback in place. Run code and compare committed_score= and invalid_commit=. Which boundary made 50 observable in live?",
+        "tryit": "Change update(&tx,1,95) to update(&tx,1,50). Predict after_commit=50, working=0 live=50 and final committed_score=50 with both invalid indicators 1.",
         "input": "",
         "runtime": "native",
-        "browser": {}
+        "browser": {
+          "note": "Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft."
+        },
+        "extension": "Restore. Replace the first combined checked begin/update/commit line with if(!begin(&tx,&db))return 1; then bool missing=!update(&tx,99,1); then printf(\"missing=%d active=%d\\n\",missing,tx.active); and then if(!update(&tx,1,95)||!commit(&tx))return 1;. Expect missing=1 active=1, followed by the original outputs. The independent fixture checks all fields.",
+        "prediction": "Which value remains visible after the second transaction rolls back?",
+        "files": {
+          "main.c": "#include \"tx.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  Database db={.live={.count=0}};\n  if(!insert_row(&db.live,(Row){1,\"Ada\",90})||!insert_row(&db.live,(Row){2,\"Grace\",80}))return 1;\n  Transaction tx={.active=false};\n  bool idle_commit=!commit(&tx);\n  if(!begin(&tx,&db)||!update(&tx,1,95)||!commit(&tx))return 1;\n  printf(\"after_commit=%\" PRIu32 \"\\n\",db.live.rows[0].score);\n  if(!begin(&tx,&db)||!update(&tx,1,0))return 1;\n  printf(\"working=%\" PRIu32 \" live=%\" PRIu32 \"\\n\",tx.working.rows[0].score,db.live.rows[0].score);\n  rollback(&tx);rollback(&tx);\n  bool invalid=!commit(&tx);\n  printf(\"committed_score=%\" PRIu32 \" invalid_commit=%d idle_commit=%d\\n\",db.live.rows[0].score,invalid,idle_commit);\n  return 0;\n}\n",
+          "tx.h": "#ifndef TX_H\n#define TX_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\nenum { TABLE_CAP=8 };\ntypedef struct { uint32_t id;char name[32];uint32_t score; } Row;\ntypedef struct { Row rows[TABLE_CAP];size_t count; } Table;\ntypedef struct Transaction Transaction;\ntypedef struct { Table live;Transaction *writer; } Database;\nstruct Transaction { Table working;Database *db;bool active; };\nbool insert_row(Table *t,Row row);\nbool begin(Transaction *tx,Database *db);\nbool update(Transaction *tx,uint32_t id,uint32_t score);\nbool commit(Transaction *tx);\nvoid rollback(Transaction *tx);\n#endif\n",
+          "tx.c": "#include \"tx.h\"\n#include <string.h>\n\nbool insert_row(Table *t,Row row) {\n  if(!row.id||!row.name[0]||!memchr(row.name,0,sizeof row.name)||t->count>=TABLE_CAP)return false;\n  for(size_t i=0;i<t->count;++i)if(t->rows[i].id==row.id)return false;\n  t->rows[t->count++]=row;return true;\n}\nbool begin(Transaction *tx,Database *db) {\n  if(tx->active||db->writer)return false;\n  tx->working=db->live;tx->db=db;tx->active=true;\n  db->writer=tx;return true;\n}\nstatic bool owns(const Transaction *tx) {\n  return tx->active&&tx->db&&tx->db->writer==tx;\n}\nbool update(Transaction *tx,uint32_t id,uint32_t score) {\n  if(!owns(tx))return false;\n  for(size_t i=0;i<tx->working.count;++i)if(tx->working.rows[i].id==id){\n    tx->working.rows[i].score=score;return true;\n  }\n  return false;\n}\nbool commit(Transaction *tx) {\n  if(!owns(tx))return false;\n  tx->db->live=tx->working;\n  tx->db->writer=NULL;tx->db=NULL;tx->active=false;\n  return true;\n}\nvoid rollback(Transaction *tx) {\n  if(owns(tx))tx->db->writer=NULL;\n  tx->db=NULL;tx->active=false;\n}\n"
+        },
+        "legacySingleFile": true,
+        "exampleTable": {
+          "caption": "Original publication and lifecycle",
+          "headings": [
+            "Stage",
+            "Working Ada score",
+            "Live Ada score"
+          ],
+          "rows": [
+            [
+              "First commit",
+              "inactive copy",
+              "95"
+            ],
+            [
+              "Second tentative update",
+              "0",
+              "95"
+            ],
+            [
+              "Repeated rollback",
+              "inactive copy",
+              "95"
+            ]
+          ]
+        }
       },
       "4": {
-        "intro": "Write-ahead logging records enough information for recovery before acknowledging a durable commit or persisting dependent data pages.",
-        "explanation": "The one-value redo log uses eight-byte BEGIN, SET, and COMMIT records with transaction IDs. In this POSIX fixture, the program checks the write, flushes the library buffer, calls fsync on the temporary file and then runs recovery over the same prepared bytes. A database also needs a recovery-visible log path, error handling and an ordering contract for log and data files.",
-        "code": "#define _POSIX_C_SOURCE 200809L\n#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n\nenum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };\nvoid put32(unsigned char *out, uint32_t value) {\n  for (unsigned i = 0; i < 4; ++i)\n    out[i] = (unsigned char)(value >> (8 * i));\n}\nuint32_t get32(const unsigned char *in) {\n  uint32_t value = 0;\n  for (unsigned i = 0; i < 4; ++i)\n    value |= (uint32_t)in[i] << (8 * i);\n  return value;\n}\nenum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };\nvoid log_record(unsigned char *out, unsigned kind, unsigned tx,\n                uint32_t value) {\n  memset(out, 0, LOG_BYTES);\n  out[0] = (unsigned char)kind;\n  out[1] = (unsigned char)tx;\n  put32(out + 4, value);\n}\nuint32_t recover(const unsigned char *log, size_t length, uint32_t base) {\n  unsigned active = 0;\n  uint32_t pending = base;\n  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;\n       at += LOG_BYTES) {\n    const unsigned char *r = log + at;\n    if (!r[1] || r[2] || r[3])\n      break;\n    if (r[0] == BEGIN_REC) {\n      if (active)\n        break;\n      active = r[1];\n      pending = base;\n    } else if (r[0] == SET_REC) {\n      if (active != r[1])\n        break;\n      pending = get32(r + 4);\n    } else if (r[0] == COMMIT_REC) {\n      if (active != r[1])\n        break;\n      base = pending;\n      active = 0;\n    } else\n      break;\n  }\n  return base;\n}\n\nint main(void) {\n  FILE *f = tmpfile();\n  if (!f)\n    return 1;\n  unsigned char bytes[24];\n  log_record(bytes, BEGIN_REC, 1, 0);\n  log_record(bytes + 8, SET_REC, 1, 42);\n  log_record(bytes + 16, COMMIT_REC, 1, 0);\n  bool ok = fwrite(bytes, 1, sizeof bytes, f) == sizeof bytes &&\n            fflush(f) == 0 && fsync(fileno(f)) == 0;\n  if (!ok) {\n    fclose(f);\n    return 1;\n  }\n  printf(\"sync_calls_succeeded value=%u\\n\",\n         (unsigned)recover(bytes, sizeof bytes, 0));\n  if (fclose(f) != 0)\n    return 1;\n  return 0;\n}\n",
-        "expected": "sync_calls_succeeded value=42",
-        "walkthrough": "The prepared log decodes to 42. The success line follows the checked sync call. The fixture uses a temporary file and runs no crash or power-loss test.",
+        "intro": "A write-ahead protocol requires dependent log records to be durable before dependent data pages, and synchronization of the matching commit before durable acknowledgement.",
+        "explanation": "The redo record is eight bytes: kind at 0, nonzero ID at 1, reserved zero bytes 2–3, and little-endian uint32_t at 4–7. BEGIN/COMMIT have zero payload; encoder checks kind/ID and field policy. POSIX sync_log calls fwrite, fflush (C buffered output to host) and fsync(fileno(f)) in that order; fileno obtains the stream’s descriptor. Failure short-circuits later calls. The starter writes 24 bytes to a temporary stream and checks exact readback, EOF, replay and fclose before its success line. This checks actual readback bytes on the supported host/guest, not persistent named recovery after a crash or physical durability. A real protocol must specify persistent path, log/data ordering, failures and acknowledgements; no data page is written here.",
+        "code": "#include \"wal.h\"\n#include \"sync.h\"\n#include <inttypes.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  FILE *f=tmpfile();\n  if(!f)return 1;\n  unsigned char bytes[24],readback[24];\n  if(!log_record(bytes,BEGIN_REC,1,0)||!log_record(bytes+8,SET_REC,1,42)||\n     !log_record(bytes+16,COMMIT_REC,1,0)||\n     !sync_log(f,bytes,sizeof bytes,&posix_ops)||\n     fseek(f,0,SEEK_SET)!=0||\n     fread(readback,1,sizeof readback,f)!=sizeof readback||\n     fgetc(f)!=EOF||ferror(f)) {fclose(f);return 1;}\n  Replay r=recover(readback,sizeof readback,0);\n  bool equal=memcmp(bytes,readback,sizeof bytes)==0;\n  if(fclose(f)!=0||!equal||r.status!=REPLAY_OK)return 1;\n  printf(\"sync_calls_succeeded readback=%d value=%\" PRIu32 \"\\n\",equal,r.value);\n  return 0;\n}\n",
+        "expected": "sync_calls_succeeded readback=1 value=42",
+        "walkthrough": "BEGIN, SET42, COMMIT encode 24 bytes. All write/flush/sync calls must succeed before seeking back and reading those same bytes. Recovery receives the readback array, not the original encoding buffer; successful close and equal bytes precede the success line.",
         "pitfall": "fflush alone moves bytes to the operating-system interface; it is not equivalent to a platform durable-sync operation.",
         "question": "When may a durable commit be acknowledged under this protocol?",
         "choices": [
@@ -916,16 +1031,55 @@ window.PART_SIX = {
         ],
         "answer": 1,
         "why": "Recovery must be able to find a durable commit record before success is promised.",
-        "tryit": "In native/examples/recovery-4/main.c, change the value argument of the SET_REC log_record call from 42 to 17. Repeat the terminal command. Find sync_calls_succeeded and value=17. Which code checks the write, flush, and sync before the recovery result is printed?",
+        "tryit": "Open native/examples/recovery-4/main.c in Browser Linux, change SET_REC,1,42 to SET_REC,1,17, and Run edited source in Linux. Predict sync_calls_succeeded readback=1 value=17, conditional on successful calls.",
         "input": "",
-        "runtime": "native"
+        "runtime": "native",
+        "extension": "Run the native contract: injected write/flush/sync failures stop the sequence without successful acknowledgement; an independent named temporary fixture is closed, reopened, read and replayed. These are controlled tests, not a physical crash simulation.",
+        "prediction": "Which buffer does recover receive after the stream checks?",
+        "files": {
+          "main.c": "#include \"wal.h\"\n#include \"sync.h\"\n#include <inttypes.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n  FILE *f=tmpfile();\n  if(!f)return 1;\n  unsigned char bytes[24],readback[24];\n  if(!log_record(bytes,BEGIN_REC,1,0)||!log_record(bytes+8,SET_REC,1,42)||\n     !log_record(bytes+16,COMMIT_REC,1,0)||\n     !sync_log(f,bytes,sizeof bytes,&posix_ops)||\n     fseek(f,0,SEEK_SET)!=0||\n     fread(readback,1,sizeof readback,f)!=sizeof readback||\n     fgetc(f)!=EOF||ferror(f)) {fclose(f);return 1;}\n  Replay r=recover(readback,sizeof readback,0);\n  bool equal=memcmp(bytes,readback,sizeof bytes)==0;\n  if(fclose(f)!=0||!equal||r.status!=REPLAY_OK)return 1;\n  printf(\"sync_calls_succeeded readback=%d value=%\" PRIu32 \"\\n\",equal,r.value);\n  return 0;\n}\n",
+          "wal.h": "#ifndef WAL_H\n#define WAL_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <limits.h>\n_Static_assert(CHAR_BIT==8,\"log requires eight-bit bytes\");\nenum { BEGIN_REC=1,SET_REC=2,COMMIT_REC=3,LOG_BYTES=8 };\ntypedef enum { REPLAY_OK,SHORT_TAIL,OPEN_TX,INVALID_RECORD } ReplayStatus;\ntypedef struct { uint32_t value;size_t stop;ReplayStatus status; } Replay;\nbool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value);\nReplay recover(const unsigned char *log,size_t length,uint32_t base);\nconst char *replay_name(ReplayStatus status);\n#endif\n",
+          "wal.c": "#include \"wal.h\"\n#include <string.h>\n\nstatic void put32(unsigned char *out,uint32_t value) {\n  for(unsigned i=0;i<4;++i)out[i]=(unsigned char)(value>>(8*i));\n}\nstatic uint32_t get32(const unsigned char *in) {\n  uint32_t value=0;\n  for(unsigned i=0;i<4;++i)value|=(uint32_t)in[i]<<(8*i);\n  return value;\n}\nbool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value) {\n  if(kind<BEGIN_REC||kind>COMMIT_REC||!tx||tx>255||\n     (kind!=SET_REC&&value!=0))return false;\n  unsigned char bytes[LOG_BYTES]={0};\n  bytes[0]=(unsigned char)kind;bytes[1]=(unsigned char)tx;put32(bytes+4,value);\n  memcpy(out,bytes,LOG_BYTES);\n  return true;\n}\nReplay recover(const unsigned char *log,size_t length,uint32_t base) {\n  unsigned active=0;uint32_t pending=base;\n  size_t at=0;\n  while(length-at>=LOG_BYTES){\n    const unsigned char *r=log+at;\n    uint32_t value=get32(r+4);\n    if(!r[1]||r[2]||r[3]||(r[0]!=SET_REC&&value!=0))\n      return (Replay){base,at,INVALID_RECORD};\n    if(r[0]==BEGIN_REC){\n      if(active)return (Replay){base,at,INVALID_RECORD};\n      active=r[1];pending=base;\n    }else if(r[0]==SET_REC){\n      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};\n      pending=value;\n    }else if(r[0]==COMMIT_REC){\n      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};\n      base=pending;active=0;\n    }else return (Replay){base,at,INVALID_RECORD};\n    at+=LOG_BYTES;\n  }\n  return (Replay){base,at,at!=length?SHORT_TAIL:active?OPEN_TX:REPLAY_OK};\n}\nconst char *replay_name(ReplayStatus status) {\n  const char *names[]={\"ok\",\"short tail\",\"open transaction\",\"invalid record\"};\n  return names[status];\n}\n",
+          "sync.h": "#ifndef SYNC_H\n#define SYNC_H\n#include <stdbool.h>\n#include <stdio.h>\n#include <stddef.h>\ntypedef struct {\n  bool (*write)(FILE*,const unsigned char*,size_t);\n  bool (*flush)(FILE*);\n  bool (*sync)(FILE*);\n} SyncOps;\nextern const SyncOps posix_ops;\nbool sync_log(FILE *f,const unsigned char *bytes,size_t n,const SyncOps *ops);\n#endif\n",
+          "sync.c": "#define _POSIX_C_SOURCE 200809L\n#include \"sync.h\"\n#include <unistd.h>\n\nstatic bool write_all(FILE *f,const unsigned char *data,size_t n) {return fwrite(data,1,n,f)==n;}\nstatic bool flush_all(FILE *f) {return fflush(f)==0;}\nstatic bool sync_file(FILE *f) {return fsync(fileno(f))==0;}\nconst SyncOps posix_ops={write_all,flush_all,sync_file};\nbool sync_log(FILE *f,const unsigned char *bytes,size_t n,const SyncOps *ops) {\n  return ops->write(f,bytes,n)&&ops->flush(f)&&ops->sync(f);\n}\n"
+        },
+        "exampleTable": {
+          "caption": "Actual checked temporary-stream path",
+          "headings": [
+            "Stage",
+            "Bytes or state",
+            "Check"
+          ],
+          "rows": [
+            [
+              "Encode",
+              "24 bytes",
+              "three valid records"
+            ],
+            [
+              "Write / flush / sync",
+              "temporary stream",
+              "all return success"
+            ],
+            [
+              "Seek / read",
+              "readback array",
+              "24 equal bytes and EOF"
+            ],
+            [
+              "Replay / close",
+              "value 42",
+              "status ok and successful close"
+            ]
+          ]
+        }
       },
       "5": {
-        "intro": "Recovery should apply committed transactions and ignore an incomplete final transaction. Test every interruption boundary rather than only whole-record cuts.",
-        "explanation": "The bounded redo model scans complete eight-byte records, retains tentative state until a matching COMMIT, and stops at invalid structure. A short tail is ignored. SET stores the final value rather than an increment, making replay idempotent for the same log and base. This format has no checksum, so it cannot reliably detect every bit flip that still forms a valid record.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };\nvoid put32(unsigned char *out, uint32_t value) {\n  for (unsigned i = 0; i < 4; ++i)\n    out[i] = (unsigned char)(value >> (8 * i));\n}\nuint32_t get32(const unsigned char *in) {\n  uint32_t value = 0;\n  for (unsigned i = 0; i < 4; ++i)\n    value |= (uint32_t)in[i] << (8 * i);\n  return value;\n}\nenum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };\nvoid log_record(unsigned char *out, unsigned kind, unsigned tx,\n                uint32_t value) {\n  memset(out, 0, LOG_BYTES);\n  out[0] = (unsigned char)kind;\n  out[1] = (unsigned char)tx;\n  put32(out + 4, value);\n}\nuint32_t recover(const unsigned char *log, size_t length, uint32_t base) {\n  unsigned active = 0;\n  uint32_t pending = base;\n  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;\n       at += LOG_BYTES) {\n    const unsigned char *r = log + at;\n    if (!r[1] || r[2] || r[3])\n      break;\n    if (r[0] == BEGIN_REC) {\n      if (active)\n        break;\n      active = r[1];\n      pending = base;\n    } else if (r[0] == SET_REC) {\n      if (active != r[1])\n        break;\n      pending = get32(r + 4);\n    } else if (r[0] == COMMIT_REC) {\n      if (active != r[1])\n        break;\n      base = pending;\n      active = 0;\n    } else\n      break;\n  }\n  return base;\n}\n\nint main(void) {\n  unsigned char log[40];\n  log_record(log, BEGIN_REC, 1, 0);\n  log_record(log + 8, SET_REC, 1, 10);\n  log_record(log + 16, COMMIT_REC, 1, 0);\n  log_record(log + 24, BEGIN_REC, 2, 0);\n  log_record(log + 32, SET_REC, 2, 99);\n  printf(\"committed=%u torn=%u\\n\", (unsigned)recover(log, sizeof log, 0),\n         (unsigned)recover(log, 19, 0));\n  return 0;\n}\n",
-        "expected": "committed=10 torn=0",
-        "walkthrough": "The complete first transaction publishes ten. The later uncommitted 99 is ignored. Cutting the first COMMIT record at byte nineteen leaves no committed change.",
+        "intro": "Replay only complete valid transactions. A short final record or unfinished transaction does not publish tentative changes in this model.",
+        "explanation": "recover reads complete eight-byte records from a valid initialized input range. BEGIN opens one transaction, SET replaces pending, matching COMMIT publishes to base. Invalid kind, ID, reserved bytes, illegal BEGIN/COMMIT payload or mismatched lifecycle stops at that record with invalid status. A partial final record reports short tail; exact end with active transaction reports open transaction; a complete committed end reports ok. stop is the start of the unprocessed record or the processed length at exact end. Replay of absolute SET history against the same base is deterministic/idempotent for this bounded model, not general increment/interleaving recovery. There is no checksum or physical crash simulation.",
+        "code": "#include \"wal.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  unsigned char log[40];\n  if(!log_record(log,BEGIN_REC,1,0)||!log_record(log+8,SET_REC,1,10)||\n     !log_record(log+16,COMMIT_REC,1,0)||!log_record(log+24,BEGIN_REC,2,0)||\n     !log_record(log+32,SET_REC,2,99))return 1;\n  Replay all=recover(log,sizeof log,0);\n  size_t prefix=19;\n  if(prefix>sizeof log){puts(\"invalid prefix\");return 0;}\n  Replay r=recover(log,prefix,0);\n  printf(\"committed=%\" PRIu32 \" status=%s stop=%zu\\n\",all.value,replay_name(all.status),all.stop);\n  printf(\"prefix=%zu value=%\" PRIu32 \" status=%s stop=%zu\\n\",prefix,r.value,replay_name(r.status),r.stop);\n  return 0;\n}\n",
+        "expected": "committed=10 status=open transaction stop=40\nprefix=19 value=0 status=short tail stop=16",
+        "walkthrough": "Bytes [0,24) contain BEGIN1, SET10, COMMIT1. The next sixteen contain BEGIN2 and SET99 with no COMMIT, so value remains 10 and status open transaction. Prefix length 19 ends after only three bytes of the first COMMIT; no commit was applied, value 0, stop16.",
         "pitfall": "Ignoring a torn tail is not a general policy for silently skipping corruption in the middle of a log.",
         "question": "In the redo-log model, is a SET record alone enough to publish a transaction?",
         "choices": [
@@ -934,42 +1088,100 @@ window.PART_SIX = {
         ],
         "answer": 0,
         "why": "Tentative state remains separate until the commit boundary.",
-        "tryit": "In main.c, change recover(log, 19, 0) to recover(log, 24, 0) and rename torn= to prefix24=. Run code and compare both values. Which complete record at byte 24 makes the first transaction eligible for replay?",
+        "tryit": "Change prefix=19 to prefix=24. Predict value=10 status=ok stop=24. Identify COMMIT occupying offsets 16–23. Repeat independently for 23,25 and40; inspect status as well as value.",
         "input": "",
         "runtime": "native",
-        "browser": {},
-        "extension": "Copy the prepared log into a separate fixture with a second commit and a third torn transaction. Record expected visible values independently before testing the byte prefixes."
+        "browser": {
+          "note": "Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft."
+        },
+        "extension": "Use the independent prefix fixture with all byte prefixes of two committed transactions and an incomplete third. Invalid full records report their stopping offsets and retain only earlier committed values. This models a byte prefix, not torn sectors or reordered writes.",
+        "prediction": "What first prefix length publishes value 10?",
+        "exampleTable": {
+          "caption": "Original first transaction’s visibility boundary",
+          "headings": [
+            "Prefix bytes",
+            "Recover value",
+            "Status"
+          ],
+          "rows": [
+            [
+              "19",
+              "0",
+              "short tail"
+            ],
+            [
+              "23",
+              "0",
+              "short tail"
+            ],
+            [
+              "24",
+              "10",
+              "ok"
+            ],
+            [
+              "25",
+              "10",
+              "short tail"
+            ],
+            [
+              "40",
+              "10",
+              "open transaction"
+            ]
+          ]
+        },
+        "files": {
+          "main.c": "#include \"wal.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  unsigned char log[40];\n  if(!log_record(log,BEGIN_REC,1,0)||!log_record(log+8,SET_REC,1,10)||\n     !log_record(log+16,COMMIT_REC,1,0)||!log_record(log+24,BEGIN_REC,2,0)||\n     !log_record(log+32,SET_REC,2,99))return 1;\n  Replay all=recover(log,sizeof log,0);\n  size_t prefix=19;\n  if(prefix>sizeof log){puts(\"invalid prefix\");return 0;}\n  Replay r=recover(log,prefix,0);\n  printf(\"committed=%\" PRIu32 \" status=%s stop=%zu\\n\",all.value,replay_name(all.status),all.stop);\n  printf(\"prefix=%zu value=%\" PRIu32 \" status=%s stop=%zu\\n\",prefix,r.value,replay_name(r.status),r.stop);\n  return 0;\n}\n",
+          "wal.h": "#ifndef WAL_H\n#define WAL_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <limits.h>\n_Static_assert(CHAR_BIT==8,\"log requires eight-bit bytes\");\nenum { BEGIN_REC=1,SET_REC=2,COMMIT_REC=3,LOG_BYTES=8 };\ntypedef enum { REPLAY_OK,SHORT_TAIL,OPEN_TX,INVALID_RECORD } ReplayStatus;\ntypedef struct { uint32_t value;size_t stop;ReplayStatus status; } Replay;\nbool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value);\nReplay recover(const unsigned char *log,size_t length,uint32_t base);\nconst char *replay_name(ReplayStatus status);\n#endif\n",
+          "wal.c": "#include \"wal.h\"\n#include <string.h>\n\nstatic void put32(unsigned char *out,uint32_t value) {\n  for(unsigned i=0;i<4;++i)out[i]=(unsigned char)(value>>(8*i));\n}\nstatic uint32_t get32(const unsigned char *in) {\n  uint32_t value=0;\n  for(unsigned i=0;i<4;++i)value|=(uint32_t)in[i]<<(8*i);\n  return value;\n}\nbool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value) {\n  if(kind<BEGIN_REC||kind>COMMIT_REC||!tx||tx>255||\n     (kind!=SET_REC&&value!=0))return false;\n  unsigned char bytes[LOG_BYTES]={0};\n  bytes[0]=(unsigned char)kind;bytes[1]=(unsigned char)tx;put32(bytes+4,value);\n  memcpy(out,bytes,LOG_BYTES);\n  return true;\n}\nReplay recover(const unsigned char *log,size_t length,uint32_t base) {\n  unsigned active=0;uint32_t pending=base;\n  size_t at=0;\n  while(length-at>=LOG_BYTES){\n    const unsigned char *r=log+at;\n    uint32_t value=get32(r+4);\n    if(!r[1]||r[2]||r[3]||(r[0]!=SET_REC&&value!=0))\n      return (Replay){base,at,INVALID_RECORD};\n    if(r[0]==BEGIN_REC){\n      if(active)return (Replay){base,at,INVALID_RECORD};\n      active=r[1];pending=base;\n    }else if(r[0]==SET_REC){\n      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};\n      pending=value;\n    }else if(r[0]==COMMIT_REC){\n      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};\n      base=pending;active=0;\n    }else return (Replay){base,at,INVALID_RECORD};\n    at+=LOG_BYTES;\n  }\n  return (Replay){base,at,at!=length?SHORT_TAIL:active?OPEN_TX:REPLAY_OK};\n}\nconst char *replay_name(ReplayStatus status) {\n  const char *names[]={\"ok\",\"short tail\",\"open transaction\",\"invalid record\"};\n  return names[status];\n}\n"
+        },
+        "legacySingleFile": true
       },
       "6": {
-        "intro": "Browser persistence APIs have their own atomicity and completion contracts. A native filesystem protocol cannot simply be assumed to transfer to browser storage.",
-        "explanation": "The executable model illustrates a complete versus interrupted commit boundary. In a browser host, IndexedDB transactions or OPFS operations need an explicit integration layer, quota/error handling, and documented acknowledgement rules. localStorage lesson marks and downloadable files are useful product features but are not a write-ahead-log durability mechanism for the C program. Inline lesson runs keep program files temporary. The command workspace saves files between successful runs through its browser storage layer; that file transfer does not implement a C write-ahead log or prove recovery after power loss.",
-        "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nenum { ROW_BYTES = 40, HEADER_BYTES = 8, PAGE_BYTES = 128 };\nvoid put32(unsigned char *out, uint32_t value) {\n  for (unsigned i = 0; i < 4; ++i)\n    out[i] = (unsigned char)(value >> (8 * i));\n}\nuint32_t get32(const unsigned char *in) {\n  uint32_t value = 0;\n  for (unsigned i = 0; i < 4; ++i)\n    value |= (uint32_t)in[i] << (8 * i);\n  return value;\n}\nenum { BEGIN_REC = 1, SET_REC = 2, COMMIT_REC = 3, LOG_BYTES = 8 };\nvoid log_record(unsigned char *out, unsigned kind, unsigned tx,\n                uint32_t value) {\n  memset(out, 0, LOG_BYTES);\n  out[0] = (unsigned char)kind;\n  out[1] = (unsigned char)tx;\n  put32(out + 4, value);\n}\nuint32_t recover(const unsigned char *log, size_t length, uint32_t base) {\n  unsigned active = 0;\n  uint32_t pending = base;\n  for (size_t at = 0; at <= length && length - at >= LOG_BYTES;\n       at += LOG_BYTES) {\n    const unsigned char *r = log + at;\n    if (!r[1] || r[2] || r[3])\n      break;\n    if (r[0] == BEGIN_REC) {\n      if (active)\n        break;\n      active = r[1];\n      pending = base;\n    } else if (r[0] == SET_REC) {\n      if (active != r[1])\n        break;\n      pending = get32(r + 4);\n    } else if (r[0] == COMMIT_REC) {\n      if (active != r[1])\n        break;\n      base = pending;\n      active = 0;\n    } else\n      break;\n  }\n  return base;\n}\n\nint main(void) {\n  unsigned char log[24];\n  log_record(log, BEGIN_REC, 1, 0);\n  log_record(log + 8, SET_REC, 1, 7);\n  log_record(log + 16, COMMIT_REC, 1, 0);\n  printf(\"before_commit=%u after_commit=%u\\n\", (unsigned)recover(log, 16, 0),\n         (unsigned)recover(log, 24, 0));\n  return 0;\n}\n",
-        "expected": "before_commit=0 after_commit=7",
-        "walkthrough": "The boundary model is portable C, but the host mechanism that persists and acknowledges those bytes is environment-specific.",
+        "intro": "A portable log replay algorithm is distinct from a browser host’s storage, completion and failure rules.",
+        "explanation": "This program replays a prepared in-memory byte array with and without its COMMIT; it makes no file write or IndexedDB/OPFS call. A host adapter must define storage ownership, successful completion, quota/error handling, restart recovery and acknowledgement before claiming durability. Lesson marks, editor drafts, inline temporary files, the browser-backed command workspace, Browser Linux guest files and exported copies are separate product data/lifetimes. Prior workspace transfer does not implement a C WAL or prove physical power-loss recovery.",
+        "code": "#include \"wal.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  unsigned char log[24];\n  if(!log_record(log,BEGIN_REC,1,0)||!log_record(log+8,SET_REC,1,7)||\n     !log_record(log+16,COMMIT_REC,1,0))return 1;\n  size_t prefix=16;\n  if(prefix>sizeof log){puts(\"invalid prefix\");return 0;}\n  Replay before=recover(log,prefix,0),after=recover(log,sizeof log,0);\n  printf(\"prefix=%zu value=%\" PRIu32 \" status=%s after_commit=%\" PRIu32 \" status=%s\\n\",\n         prefix,before.value,replay_name(before.status),after.value,replay_name(after.status));\n  return 0;\n}\n",
+        "expected": "prefix=16 value=0 status=open transaction after_commit=7 status=ok",
+        "walkthrough": "BEGIN and SET7 fill the first sixteen bytes but do not publish; all 24 bytes include COMMIT and publish 7. Both replays use only memory. No browser storage is tested.",
         "pitfall": "Do not label a successful browser download or a saved editor draft as an atomic database transaction.",
-        "question": "Does localStorage progress persistence make the C filesystem durable?",
+        "question": "Does saving lesson progress in localStorage make a C program’s log durable?",
         "choices": [
           "Yes",
           "No"
         ],
         "answer": 1,
-        "why": "The two stores have different owners, data, and failure contracts.",
-        "tryit": "In main.c, change the value 7 in the SET_REC call to 12. Run code and compare before_commit= and after_commit=. This replays a prepared log in memory. Which prefix contains the record that publishes the change?",
+        "why": "Lesson progress is unrelated to the C log and its host persistence protocol.",
+        "tryit": "Change SET_REC,1,7 to SET_REC,1,12. Predict prefix value 0 and after_commit=12. Restore and choose prefix 15,16,23,24 in separate runs; only the complete commit publishes.",
         "input": "",
         "runtime": "native",
-        "browser": {}
+        "browser": {
+          "note": "Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft."
+        },
+        "extension": "Design a host adapter naming file/log owner, acknowledgement boundary, quota errors, restart and export behavior. Do not claim a guarantee until it is implemented and verified under that host’s failure contract.",
+        "prediction": "Before the COMMIT record is complete, can a changed tentative value become visible?",
+        "files": {
+          "main.c": "#include \"wal.h\"\n#include <inttypes.h>\n#include <stdio.h>\n\nint main(void) {\n  unsigned char log[24];\n  if(!log_record(log,BEGIN_REC,1,0)||!log_record(log+8,SET_REC,1,7)||\n     !log_record(log+16,COMMIT_REC,1,0))return 1;\n  size_t prefix=16;\n  if(prefix>sizeof log){puts(\"invalid prefix\");return 0;}\n  Replay before=recover(log,prefix,0),after=recover(log,sizeof log,0);\n  printf(\"prefix=%zu value=%\" PRIu32 \" status=%s after_commit=%\" PRIu32 \" status=%s\\n\",\n         prefix,before.value,replay_name(before.status),after.value,replay_name(after.status));\n  return 0;\n}\n",
+          "wal.h": "#ifndef WAL_H\n#define WAL_H\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <limits.h>\n_Static_assert(CHAR_BIT==8,\"log requires eight-bit bytes\");\nenum { BEGIN_REC=1,SET_REC=2,COMMIT_REC=3,LOG_BYTES=8 };\ntypedef enum { REPLAY_OK,SHORT_TAIL,OPEN_TX,INVALID_RECORD } ReplayStatus;\ntypedef struct { uint32_t value;size_t stop;ReplayStatus status; } Replay;\nbool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value);\nReplay recover(const unsigned char *log,size_t length,uint32_t base);\nconst char *replay_name(ReplayStatus status);\n#endif\n",
+          "wal.c": "#include \"wal.h\"\n#include <string.h>\n\nstatic void put32(unsigned char *out,uint32_t value) {\n  for(unsigned i=0;i<4;++i)out[i]=(unsigned char)(value>>(8*i));\n}\nstatic uint32_t get32(const unsigned char *in) {\n  uint32_t value=0;\n  for(unsigned i=0;i<4;++i)value|=(uint32_t)in[i]<<(8*i);\n  return value;\n}\nbool log_record(unsigned char *out,unsigned kind,unsigned tx,uint32_t value) {\n  if(kind<BEGIN_REC||kind>COMMIT_REC||!tx||tx>255||\n     (kind!=SET_REC&&value!=0))return false;\n  unsigned char bytes[LOG_BYTES]={0};\n  bytes[0]=(unsigned char)kind;bytes[1]=(unsigned char)tx;put32(bytes+4,value);\n  memcpy(out,bytes,LOG_BYTES);\n  return true;\n}\nReplay recover(const unsigned char *log,size_t length,uint32_t base) {\n  unsigned active=0;uint32_t pending=base;\n  size_t at=0;\n  while(length-at>=LOG_BYTES){\n    const unsigned char *r=log+at;\n    uint32_t value=get32(r+4);\n    if(!r[1]||r[2]||r[3]||(r[0]!=SET_REC&&value!=0))\n      return (Replay){base,at,INVALID_RECORD};\n    if(r[0]==BEGIN_REC){\n      if(active)return (Replay){base,at,INVALID_RECORD};\n      active=r[1];pending=base;\n    }else if(r[0]==SET_REC){\n      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};\n      pending=value;\n    }else if(r[0]==COMMIT_REC){\n      if(active!=r[1])return (Replay){base,at,INVALID_RECORD};\n      base=pending;active=0;\n    }else return (Replay){base,at,INVALID_RECORD};\n    at+=LOG_BYTES;\n  }\n  return (Replay){base,at,at!=length?SHORT_TAIL:active?OPEN_TX:REPLAY_OK};\n}\nconst char *replay_name(ReplayStatus status) {\n  const char *names[]={\"ok\",\"short tail\",\"open transaction\",\"invalid record\"};\n  return names[status];\n}\n"
+        },
+        "legacySingleFile": true
       }
     },
     "practicePlan": {
-      "goal": "Recover committed changes after simulated interruptions.",
+      "goal": "Validate in-memory transaction lifecycle and committed redo prefixes; design host persistence separately.",
       "tasks": [
-        "Specify a browser host persistence adapter and list its transaction, quota, crash, and export guarantees before implementing it.",
-        "List expected values for all 25 prefixes of the 24-byte log, then add a second committed transaction and a torn third one."
+        "Choose Open Browser Linux below and run make check-examples PART=6. Inspect native/chapters/recovery/tx-contract.c, native/chapters/recovery/wal-contract.c and native/chapters/recovery/sync-contract.c in the source editor. These check exclusive sequential writer admission, full row fields, independent log bytes and every prefix, POSIX call failure order and controlled named-file readback. Look for PASS transaction contract, PASS sync contract; failures=3 readback=1 and PASS WAL contract; prefixes=73.",
+        "To run the WAL fixture inline below, replace only main.c with native/chapters/recovery/wal-contract.c, leaving wal.h/wal.c intact. Run code and expect WAL contract passed; prefixes=73, then Reset. Compare independently expected values/statuses at each byte boundary including two commits and partial third.",
+        "Specify a proposed browser host adapter with storage owner, acknowledgement, quota/error handling, restart, crash and export limits; do not infer any of those guarantees from the portable in-memory test."
       ],
       "checks": [
-        "Check only complete matching commits change the recovered value. Keep browser-host persistence design separate from this in-memory replay test."
+        "Verify full logical state across lifecycle rejection and both row updates, distinct log invalid/incomplete statuses and earlier committed values.",
+        "A successful synchronization/readback test is not certification of physical durability or a real WAL-before-data protocol."
       ],
-      "example": "recovery-6"
+      "example": "recovery-6",
+      "command": "make check-examples PART=6",
+      "workspace": "native/chapters/recovery"
     }
   },
   "ship": {
