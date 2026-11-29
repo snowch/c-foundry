@@ -449,7 +449,7 @@ pre.memory-stream{background:var(--soft);color:var(--ink);font:18px/1.6 var(--mo
 #run-diagnostics { margin-block:16px; } #run-diagnostics summary { min-height:44px; cursor:pointer; }
 .manual-reader { max-width:85ch; margin:24px auto; overflow-wrap:anywhere; }
 .manual-reader h2 { font-size:22px; margin-top:32px; } .manual-reader h3 { font-size:20px; }
-.manual-reader pre { white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.65 var(--mono); padding:16px; background:var(--soft); }
+.manual-reader pre { white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.5 var(--mono); padding:16px; margin-block:12px 16px; background:var(--soft); }
 .manual-reader table { display:block; max-width:100%; overflow-x:auto; font-size:16px; }
 .manual-reader table td,.manual-reader table th { padding:6px; }
 .manual-reader .Bd,.manual-reader .Bl { margin-inline:0; } .manual-reader .manual-scope { padding:16px; border-left:3px solid var(--accent); background:var(--soft); }
@@ -475,7 +475,7 @@ pre.memory-stream{background:var(--soft);color:var(--ink);font:18px/1.6 var(--mo
 .help-manual-toolbar { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px; }
 .help-manual-toolbar strong { font-size:18px; }.help-manual select { display:block;width:100%;max-width:100%;font:inherit;padding:10px;margin-block:8px 16px; }
 .help-manual .manual-reader { margin:12px 0;max-width:100%; }.help-manual h2 { font-size:22px; }
-.help-manual pre { white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:16px/1.65 var(--mono); }
+.help-manual pre { white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:16px/1.5 var(--mono);margin-block:12px 16px; }
 .help-answer-fields { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-block:16px; }
 .help-answer-fields input,.help-answer-fields select,.help-transfer input { display:block;width:100%;font:inherit;min-height:44px;padding:10px;margin-top:6px; }
 .help-transfer input { max-width:280px; }.help-linux-extension { margin-top:20px;padding-top:16px;border-top:1px solid var(--line); }

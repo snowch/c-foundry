@@ -37,3 +37,15 @@ reconciliation checks current content and the decision rationale/disposition,
 with an optional pinned-baseline comparison when that Git history is present.
 Exact-commit independent review and actual browser/CI evidence are recorded
 on the PR, not inferred from reconciled counts.
+
+### Manual code and block spacing
+
+The browser presentation normalizes mandoc's redundant newline/BR/newline
+sequences inside preformatted blocks and removes empty paragraph and
+block-adjacent spacers. Code uses a 1.5 line-height and consistent block
+margins in the standalone and lesson-embedded manual. Literal blank lines,
+indentation, inline markup, links and non-whitespace text remain intact;
+the imported HTML bundle, source archive and terminal manual copies are
+unchanged. `tests/manuals.cjs` reconciles all 96 entries (491 preformatted
+blocks and 870 redundant code breaks); `tests/manual-navigation-browser.cjs`
+measures consecutive code lines in both readers and checks responsive layout.

@@ -1,4 +1,18 @@
 const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs');
+async function checkCodeSpacing(block){
+ const metrics=await block.evaluate(pre=>{
+  function lineY(text){
+   const walker=document.createTreeWalker(pre,NodeFilter.SHOW_TEXT);let node;
+   while(node=walker.nextNode()){
+    const index=node.data.indexOf(text);if(index<0)continue;
+    const range=document.createRange();range.setStart(node,index);range.setEnd(node,index+1);return range.getBoundingClientRect().y;
+   }
+   throw new Error('Missing example line: '+text);
+  }
+  return {br:pre.querySelectorAll('br').length,lineHeight:parseFloat(getComputedStyle(pre).lineHeight),gap:lineY('va_list ap;')-lineY('char *p = NULL;')};
+ });
+ assert.equal(metrics.br,0);assert.ok(Math.abs(metrics.gap-metrics.lineHeight)<1,JSON.stringify(metrics));
+}
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath()),headless:true});
  try{
@@ -14,7 +28,8 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    assert.equal(await page.locator('#manual-count').textContent(),'81 entries');
    await page.locator('#manual-search').fill('printf(3)');assert.equal(await page.locator('#manual-count').textContent(),'1 entry');
    await page.locator('#manual-index li:not([hidden]) a').tap();assert.match(await page.locator('.manual-reader h1').textContent(),/printf\(3\)/);
-   if(width===390){fs.mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/manual-header-'+theme+'.png'});}
+   const code=page.locator('.manual-reader pre').filter({hasText:'Determine required size'});await checkCodeSpacing(code);
+   if(width===390){fs.mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/manual-header-'+theme+'.png'});await code.screenshot({path:'test-results/manual-printf-code-'+theme+'.png'});}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await page.goBack();assert.equal(await page.locator('#manual-section-filter').inputValue(),'3');assert.equal(await page.locator('#manual-search').inputValue(),'printf(3)');assert.equal(await page.locator('#manual-count').textContent(),'1 entry');
    await page.goBack();assert.equal(await page.locator('#editor').inputValue(),draft);
@@ -35,6 +50,10 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   await page.reload();assert.equal(await page.locator('#editor').inputValue(),draft);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),true);
   // A new header entry starts at section 3, not the previous history entry.
   await manual.tap();assert.equal(await page.locator('#manual-section-filter').inputValue(),'3');assert.equal(await page.locator('#manual-search').inputValue(),'');
-  assert.deepEqual(errors,[]);await context.close();console.log('PASS header manual lookup via keyboard/touch, mobile/desktop both themes, offline service-worker lookup and preserved editor draft/completion');
+  await page.setViewportSize({width:390,height:900});
+  await page.goto(url+'#/chapter/first-program/6');await page.locator('#help-open-manual').tap();await page.locator('#help-manual-section').selectOption('EXAMPLES');
+  await checkCodeSpacing(page.locator('#help-manual-content pre').filter({hasText:'Determine required size'}));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual(errors,[]);await context.close();console.log('PASS header manual lookup via keyboard/touch, mobile/desktop both themes, standalone and embedded code spacing, offline service-worker lookup and preserved editor draft/completion');
  }finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
