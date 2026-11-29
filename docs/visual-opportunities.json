@@ -2241,7 +2241,7 @@
     },
     {
       "id": "pages/6",
-      "title": "Inspecting a database file visually",
+      "title": "Inspecting a validated in-memory page",
       "url": "https://snowch.github.io/c-foundry/#/chapter/pages/6",
       "decision": "Keep prose / worked evidence",
       "passage": "The example prints each slot’s logical status and byte interval. This is a textual visualization that follows the same metadata used by the reader. A full inspector should validate ranges, overlaps, reserved values, and expected page size before rendering them; it must not trust corrupt offsets just because it is a diagnostic tool.",

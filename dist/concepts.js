@@ -783,9 +783,9 @@ function learningFigure(model, id, cls='concept-diagram') {
     "placement": "after-example"
   },
   "slots": {
-    "title": "A slot is an indirection to record bytes",
-    "caption": "Moving a live record changes its offset, not necessarily its slot number.",
-    "description": "Before compaction, live slot 0 points to record A at illustrative byte offset 96. After compaction moves A to offset 72, slot 0 is updated to point to the same record at 72. A locator using the page ID and live slot 0 can still find A. Deleting and reusing that slot is a separate identity problem.",
+    "title": "The same slot resolves to the relocated Ken payload",
+    "caption": "Original slot 1 remains slot 1 after deleting Ada and compacting.",
+    "description": "In the original one-page fixture, slot 1 identifies Ken at offsets 58–60. With Ada deleted, compaction moves Ken to offsets 61–63 and updates slot 1. The stored offset changes, while the slot remains a locator. Re-resolve its borrowed pointer after compaction.",
     "kind": "lanes",
     "data": [
       {
@@ -793,14 +793,14 @@ function learningFigure(model, id, cls='concept-diagram') {
         "cards": [
           {
             "label": "Live directory entry",
-            "value": "slot 0 → offset 96",
+            "value": "slot 1 → offset 58",
             "detail": "",
             "state": "normal"
           },
           {
             "label": "Payload",
-            "value": "record A",
-            "detail": "at byte 96",
+            "value": "Ken",
+            "detail": "bytes [58,61)",
             "state": "normal"
           }
         ]
@@ -810,25 +810,24 @@ function learningFigure(model, id, cls='concept-diagram') {
         "cards": [
           {
             "label": "Updated directory entry",
-            "value": "slot 0 → offset 72",
+            "value": "slot 1 → offset 61",
             "detail": "",
             "state": "normal"
           },
           {
             "label": "Same payload",
-            "value": "record A",
-            "detail": "now at byte 72",
+            "value": "Ken",
+            "detail": "bytes [61,64)",
             "state": "normal"
           }
         ]
       }
     ],
     "routes": [
-      "pages/1",
-      "pages/3",
-      "pages/4"
+      "pages/3"
     ],
-    "note": "Offsets are illustrative. Slot reuse can make an old locator refer to a different record."
+    "note": "These offsets match the starter and its documented compaction edit. The model does not reuse deleted slots.",
+    "placement": "after-example"
   },
   "cache": {
     "title": "A cache lookup has a hit path and a miss path",
@@ -858,7 +857,6 @@ function learningFigure(model, id, cls='concept-diagram') {
       ]
     },
     "routes": [
-      "pages/5",
       "reliability/2"
     ],
     "note": "A hit is not a durability guarantee. Dirty eviction and concurrency need additional protocols."
