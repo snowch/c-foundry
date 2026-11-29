@@ -14,7 +14,7 @@ Choose a valid access path using a simple stated cost estimate, then distinguish
 
 A scan visits table pages. An index can narrow candidates, but matching rows may still require data-page fetches.
 
-The toy estimate counts one unit per page fetch: scan costs table_pages, index costs index_levels + data_pages. The original assumes a cold cache, one descent, a distinct data page per matched row, and no extra index-leaf traversal. The separate data_pages field allows a clustered alternative. Real caches, repeated access, random/sequential cost and CPU work are omitted. The code checks range and unsigned addition, chooses index only when strictly less than scan, and chooses scan on a tie. Both paths must produce the same query result; this example does not execute them.
+The toy estimate counts one unit per page fetch: scan costs table_pages, index costs index_levels + data_pages. The original assumes a cold cache, one descent, a distinct data page per matched row, and no extra index-leaf traversal. The separate data_pages field allows a clustered alternative. Real caches, repeated access, random/sequential cost and CPU work are omitted. The code checks range and unsigned addition, chooses index only when strictly less than scan, and chooses scan on a tie. Both paths must produce the same query result; this example does not execute them. In this non-covering model, positive matches require at least one distinct data page; zero matches requires zero matched data pages.
 
 ### main.c
 
@@ -28,7 +28,8 @@ typedef struct {
   size_t table_pages,index_levels,matches,data_pages;
 } Estimate;
 bool index_cost(Estimate e,size_t *out) {
-  if (e.data_pages>e.table_pages || e.data_pages>e.matches ||
+  if ((e.matches>0 && e.data_pages==0) ||
+      e.data_pages>e.table_pages || e.data_pages>e.matches ||
       e.data_pages>SIZE_MAX-e.index_levels) return false;
   *out=e.index_levels+e.data_pages;
   return true;
@@ -83,7 +84,7 @@ Yes, especially for many scattered matches. Lookup and row-fetch costs can excee
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/planning/1). Change wide_matches from 98 to 20. Predict index cost 23 and wide=index. Repeat for 96, 97 and 98 to find the tie at 97 where cost 100 chooses scan.
 
-**Extend the example:** Restore. Keep wide_matches=98 but replace .data_pages=wide_matches with .data_pages=10. Predict cost 13 and index. Clustering can change the page estimate without changing matching row count. In real indexes leaf traversal and repeated pages may also matter.
+**Extend the example:** Restore. Keep wide_matches=98 but replace .data_pages=wide_matches with .data_pages=10. Predict cost 13 and index. Clustering can change the page estimate without changing matching row count. In real indexes leaf traversal and repeated pages may also matter. In a separate restored run, setting .data_pages=0 with 98 matches reports invalid estimate; a covering-index path would need a different stated model.
 
 ### References and help
 
@@ -287,7 +288,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 EXPLAIN describes an access path and the estimates behind it. Execution statistics are separate and may require actually running a query.
 
-The toy planner compares index_levels + data_pages with table_pages and prints the chosen plan, supplied matches, selected estimate and both alternatives. It assumes a cold cache and distinct data page per match in this fixture. It never accesses rows or measures time. Real EXPLAIN and EXPLAIN ANALYZE behavior depends on the product; an executing mode for mutating statements can change data unless an explicit policy prevents it. A plain plan inspection should not execute the change. This code implements no SQL EXPLAIN grammar.
+The toy planner compares index_levels + data_pages with table_pages and prints the chosen plan, supplied matches, selected estimate and both alternatives. It assumes a cold cache and distinct data page per match in this fixture. It never accesses rows or measures time. Real EXPLAIN and EXPLAIN ANALYZE behavior depends on the product; an executing mode for mutating statements can change data unless an explicit policy prevents it. A plain plan inspection should not execute the change. This code implements no SQL EXPLAIN grammar. In this non-covering model, positive matches require at least one distinct data page; zero matches requires zero matched data pages.
 
 ### main.c
 
@@ -301,7 +302,8 @@ typedef struct {
   size_t table_pages,index_levels,matches,data_pages;
 } Estimate;
 bool index_cost(Estimate e,size_t *out) {
-  if (e.data_pages>e.table_pages || e.data_pages>e.matches ||
+  if ((e.matches>0 && e.data_pages==0) ||
+      e.data_pages>e.table_pages || e.data_pages>e.matches ||
       e.data_pages>SIZE_MAX-e.index_levels) return false;
   *out=e.index_levels+e.data_pages;
   return true;
@@ -688,8 +690,8 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 Compare equivalent access results and complete join pairs, separating estimated and observed logical work.
 
 1. Choose Open Browser Linux below and run make check-examples PART=6. Read native/chapters/planning/access-contract.c and native/chapters/planning/join-contract.c in the source editor. The first compares scan/index result keys and modeled page events, the second independently enumerates all matching input pairs including duplicates. Expect PASS access contract; cases=21504 and PASS join contract; cases=4096.
-2. To run the join fixture inline, replace only main.c on this workshop with native/chapters/planning/join-contract.c contents, leave join helpers unchanged, Run code and expect join contract passed; cases=4096, then Reset. Add duplicate inner rows, missing keys, and empty inputs; compare every output pair and keep construction and probe comparisons separate.
-3. Explain how a cold page estimate differs from the modeled access counts; build a separate access-path scenario and compare complete results before comparing work.
+2. To run the join fixture inline, replace only main.c on this workshop with native/chapters/planning/join-contract.c contents, leave join helpers unchanged, Run code and expect join contract passed; cases=4096, then Reset. From the restored original main, add {1,20} as a fourth Order (expect four matches, including two Ada 20 lines). Reset; add {99,40} as a fourth Order instead (expect three matches and no emitted 99 row). Reset; keep both valid array declarations but replace only size_t n=sizeof people/sizeof people[0] with size_t n=0 (pairs=0 matches=0 equal=1, although the index still builds). Reset; set m=0 in the same declaration (pairs=0 matches=0 equal=1, no index build). Restore after each independent scenario.
+3. Return to lesson 5, Measuring page reads and comparisons. Reset its starter, change threshold=7 to threshold=5 and run. Both complete ordered key lists must be 5 6 7 8 with same=1. Compare scan predicate_tests=8, index rows=4, modeled_reads=2 versus 1, and their separate metadata comparisons. Explain why these actual logical counters differ from the cold-page estimates in lesson 1. Reset before trying another threshold.
 
 ### Check your work
 

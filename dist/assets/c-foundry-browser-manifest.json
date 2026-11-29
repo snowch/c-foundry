@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1155766,
-  "sha256": "8d230d1b4e1f889aaf2dc3afa10762b26397e86eee268c6a0ec82aabb2768204",
+  "bytes": 1156106,
+  "sha256": "2d8e3770f0a8933e5ce7a5097765fabef9ff85b9a4eb0608421b96badf2ac8e4",
   "files": [
     {
       "path": "LICENSE",
@@ -866,8 +866,8 @@
     },
     {
       "path": "native/chapters/planning/README.md",
-      "bytes": 31681,
-      "sha256": "a2f7eba90ad0cba5939fdd5b512326098d5113a2a7b68d861b29116695eaaefe"
+      "bytes": 32811,
+      "sha256": "1dce3ea8886e3740a32ca30ee9abed6587e37bf98d4e7399abb982c5f9f37f8f"
     },
     {
       "path": "native/chapters/planning/access-contract.c",
@@ -2541,8 +2541,8 @@
     },
     {
       "path": "native/examples/planning-1.c",
-      "bytes": 967,
-      "sha256": "828e78e49f410f23c3569809893464ac37c910f410b0be40ee76ec1ea3df9a48"
+      "bytes": 1009,
+      "sha256": "e99d8fd43edbed31ba40543df42b430da648456a389cd836c1754b71374a17ee"
     },
     {
       "path": "native/examples/planning-2.c",
@@ -2556,8 +2556,8 @@
     },
     {
       "path": "native/examples/planning-4.c",
-      "bytes": 938,
-      "sha256": "77fc3eda15bb727abd28ffc9911a950cbdecaa9ea1f0d313ea1d3addc19029b7"
+      "bytes": 980,
+      "sha256": "618ec7bf0bf10add80f6788671b65a315cd68ea072188bbfc39e4097c89e9d91"
     },
     {
       "path": "native/examples/planning-5/README.md",

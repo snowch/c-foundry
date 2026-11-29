@@ -7,7 +7,8 @@ typedef struct {
   size_t table_pages,index_levels,matches,data_pages;
 } Estimate;
 bool index_cost(Estimate e,size_t *out) {
-  if (e.data_pages>e.table_pages || e.data_pages>e.matches ||
+  if ((e.matches>0 && e.data_pages==0) ||
+      e.data_pages>e.table_pages || e.data_pages>e.matches ||
       e.data_pages>SIZE_MAX-e.index_levels) return false;
   *out=e.index_levels+e.data_pages;
   return true;

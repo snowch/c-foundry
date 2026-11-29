@@ -1822,7 +1822,9 @@ const chapters = {
         { edits:[['wide_matches=98','wide_matches=20']], output:'narrow=index narrow_index_pages=4 wide=index wide_index_pages=23 scan_pages=100' },
         ...[[96,'index',99],[97,'scan',100],[98,'scan',101]].map(([n,plan,cost])=>({restoreBefore:true,edits:[['wide_matches=98','wide_matches='+n]],output:'narrow=index narrow_index_pages=4 wide='+plan+' wide_index_pages='+cost+' scan_pages=100'})),
         { restoreBefore:true, edits:[['.data_pages=wide_matches','.data_pages=10']],output:'narrow=index narrow_index_pages=4 wide=index wide_index_pages=13 scan_pages=100' },
-        { restoreBefore:true, edits:[['.index_levels=3,.matches=wide_matches','.index_levels=SIZE_MAX,.matches=wide_matches']],output:'invalid estimate' }
+        { restoreBefore:true, edits:[['.index_levels=3,.matches=wide_matches','.index_levels=SIZE_MAX,.matches=wide_matches']],output:'invalid estimate' },
+        { restoreBefore:true, edits:[['.data_pages=wide_matches','.data_pages=0']],output:'invalid estimate' },
+        { restoreBefore:true, edits:[['wide_matches=98','wide_matches=0']],output:'narrow=index narrow_index_pages=4 wide=index wide_index_pages=3 scan_pages=100' }
       ],
       2: [
         { edits:[['matches=10','matches=100']], output:'selectivity=0.10 percentage=10.00 expected_rows=100\nuniform_estimate=1.60 observed=4\njoint_independent=0.3125 joint_actual=0.5000' },
@@ -1839,7 +1841,8 @@ const chapters = {
       ],
       4: [
         { edits:[['matches=2','matches=99']],output:'PLAN scan estimated_matches=99 estimated_pages=100 scan_estimate=100 index_estimate=102' },
-        { restoreBefore:true, edits:[['matches=2','matches=97']],output:'PLAN scan estimated_matches=97 estimated_pages=100 scan_estimate=100 index_estimate=100' }
+        { restoreBefore:true, edits:[['matches=2','matches=97']],output:'PLAN scan estimated_matches=97 estimated_pages=100 scan_estimate=100 index_estimate=100' },
+        { restoreBefore:true, edits:[['matches=2','matches=0']],output:'PLAN index estimated_matches=0 estimated_pages=3 scan_estimate=100 index_estimate=3' }
       ],
       5: [
         { edits:[['threshold=7','threshold=5']],output:'scan keys=5 6 7 8\nrows=8 predicate_tests=8 index_comparisons=0 emitted=4 requests=8 hits=6 modeled_reads=2\nindex keys=5 6 7 8\nrows=4 predicate_tests=0 index_comparisons=3 emitted=4 requests=4 hits=3 modeled_reads=1\nsame=1' },
@@ -2428,6 +2431,22 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.locator('#inline-editor-host #editor').waitFor();
       await editor.fill(fixture);
       await run('join contract passed; cases=4096');
+      const editorTools=page.locator('#editor-tools');
+      if (!await editorTools.evaluate(element=>element.open)) await editorTools.locator('summary').click();
+      await page.locator('#reset-button').click();
+      const starter=await editor.inputValue();
+      assert.equal(starter,await page.evaluate(()=>authoredLessons.content.planning.topics['6'].code));
+      for (const variant of [
+        { edits:[['{1,30}}','{1,30},{1,20}}']],output:'Ada 20\nAda 30\nAda 20\nGrace 50\npairs=8 matches=4 index_probes=10 build_comparisons=5 equal=1' },
+        { edits:[['{1,30}}','{1,30},{99,40}}']],output:'Ada 20\nAda 30\nGrace 50\npairs=8 matches=3 index_probes=10 build_comparisons=4 equal=1' },
+        { edits:[['size_t n=sizeof people/sizeof people[0]','size_t n=0']],output:'pairs=0 matches=0 index_probes=0 build_comparisons=3 equal=1' },
+        { edits:[['m=sizeof orders/sizeof orders[0]','m=0']],output:'pairs=0 matches=0 index_probes=0 build_comparisons=0 equal=1' }
+      ]) {
+        await editor.fill(edited(starter,variant.edits));
+        await run(variant.output);
+        await page.locator('#reset-button').click();
+        assert.equal(await editor.inputValue(),starter);
+      }
     }
     if (cases.recoveryWorkshop) {
       await page.goto(url+'#/chapter/recovery/4');
