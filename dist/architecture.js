@@ -1,0 +1,153 @@
+/* The models describe the recorded compiler listing, not a runtime trace. */
+(() => {
+  const evidence = window.MACHINE_EVIDENCE;
+  const esc = value => String(value).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const storageKey = 'c-foundry:machine-transfers:v1';
+  const checked = (() => {
+    try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');return {pointer:saved?.pointer===true,branch:saved?.branch===true}; }
+    catch (_) { return {pointer:false,branch:false}; }
+  })();
+  const introduction = {
+    title:'C and the machine that executes it',
+    deck:'C describes operations in its abstract machine. A compiler can choose different instructions that preserve the required behavior. Learn the architectural state those instructions change, then connect it to the C source.',
+    concepts:[
+      ['Register','A named architectural storage location in a processor, such as EAX. A C variable does not necessarily have its own register or fixed address.'],
+      ['Memory and address','Memory is addressed in bytes; an address identifies a location in the process address space. The pointer is valid and the int is four bytes on this recorded target. The model address is illustrative, not a physical RAM address.'],
+      ['Instruction and program counter','An instruction is an operation defined by the instruction set. The program counter identifies where execution continues; a branch or return can change it. We show the next instruction, not a measured timeline.'],
+      ['ISA, ABI and implementation','The instruction set architecture (ISA) defines visible instructions and registers. An ABI specifies conventions such as argument and result locations. Microarchitecture implements those rules, for example with caches, pipelines and out-of-order execution; this model does not simulate those mechanisms.']
+    ],
+    build:[
+      ['C source','The original valid program and declarations. Preprocessing handles includes and macros.'],
+      ['Assembly','A compiler listing names instructions and operands for the selected ISA; flags and target can change it.'],
+      ['Object file and linker','An assembler encodes instructions and data into an object, with symbols and relocations as needed. The linker combines objects and resolves references into an executable.'],
+      ['Loader and execution','A native loader maps the program and dependencies. The CPU executes instructions. The inline runner instead compiles C to WebAssembly; Browser Linux emulates x86. Neither demonstrates physical host instruction timing.']
+    ],
+    companion:{label:'Optional deeper C-based reading: Systems From Scratch, Reading a Listing',url:'https://snowch.github.io/computer-systems/reading-a-listing/',note:'Its ch02 assumes ch00 setup and uses the same C function compiled for RISC-V and AArch64. The local x86-64 model and C examples are self-contained; the companion is not required.'}
+  };
+  const slices={
+    pointer:{
+      title:'Pointer: address, load, add, store',anchor:'pointers/1',
+      prereq:'Know a live int object, its address, dereference and assignment. Review Chapter 6, lesson 1 before stepping.',
+      sourceIntro:'The complete function increments a live writable int, with a representable result, and returns the new value. The driver supplies the object and checks the stored and returned values.',
+      inputs:[['10','10 (worked example)'],['-2','−2 (transfer example)']],
+      sourceFacts:'The recorded System V AMD64 ABI passes the pointer in RDI and returns int in EAX. The model uses illustrative virtual address 0x1000. The x86-64 movl instructions transfer four bytes; int is 32 bits on this target.',
+      transfer:{question:'Independent transfer: what are cell and result after this call?',snippet:'int cell = -2;\nint result = increment_and_return(&cell);',fields:[['cell','Stored cell'],['result','Returned result']],expected:['-1','-1'],correct:'Correct. Load −2, add one in EAX, store −1, then return −1. The native driver independently checks both values.',incorrect:'Not yet. Add changes EAX first; the object changes only at the store. Use the −2 model and check both final values.'},
+      application:'When a TinyDB row pointer reaches a score field, loading, computing and storing are distinct architectural actions. A pointer is an address, not a copied row.'
+    },
+    branch:{
+      title:'Branch: compare, next instruction, return',anchor:'control-flow/1',
+      prereq:'Know if/else and an integer comparison. Review Chapter 3, lesson 1 before stepping.',
+      sourceIntro:'The complete function returns 7 only when x equals 3, otherwise 11. The actual recorded listing uses GCC flags that preserve a conditional branch; another legal build may use different instructions.',
+      inputs:[['3','3 (branch taken)'],['4','4 (not taken)'],['0','0 (transfer example)']],
+      sourceFacts:'The recorded System V AMD64 ABI passes int in EDI and returns int in EAX. cmpl sets condition flags, and je branches on equality using the zero flag. The label .L3 identifies a location; it is not an executed instruction.',
+      transfer:{question:'Independent transfer: does je take the branch, and what result is returned?',snippet:'int result = branch_choice(0);',fields:[['branch','Branch taken?',['yes','no']],['result','Returned result']],expected:['no','11'],correct:'Correct. 0 is not equal to 3, so the zero flag is clear, je falls through, and EAX receives 11. The native driver checks this result.',incorrect:'Not yet. Equality determines the zero flag, then je chooses the next instruction. Use the 0 model and check the return value.'},
+      application:'A database predicate may change the control path for a row. A C comparison does not guarantee a physical branch; the compiler can implement the same result differently.'
+    }
+  };
+  const listing=(id,index)=>evidence.listings[id].instructions[index];
+  function pointerSteps(input){
+    const old=Number(input),next=old+1;
+    return [
+      {active:-1,what:'Before execution',why:'RDI contains the address of the live int. EAX has no result from this function yet.',state:['0x1000','not yet assigned',old,listing('pointer',0),'not returned']},
+      {active:0,what:'Load four bytes from the addressed object into EAX.',why:'The pointer locates the existing int. Loading copies the value; it does not change the object.',state:['0x1000',old,old,listing('pointer',1),'not returned']},
+      {active:1,what:'Add one to EAX.',why:'The representable result is computed in a register. Memory still contains the previous value.',state:['0x1000',next,old,listing('pointer',2),'not returned']},
+      {active:2,what:'Store EAX into the addressed int.',why:'The architectural memory value changes. This does not imply a physical DRAM write or measured cache event.',state:['0x1000',next,next,listing('pointer',3),'not returned']},
+      {active:3,what:'Return to the caller.',why:'The ABI returns the int in EAX; the return address restores the caller’s control path. Stack details are omitted.',state:['0x1000',next,next,'caller',next]}
+    ];
+  }
+  function branchSteps(input){
+    const x=Number(input),equal=x===3,result=equal?7:11,move=equal?5:2,ret=equal?6:3;
+    return [
+      {active:-1,what:'Before execution',why:'EDI holds the supplied argument; no comparison result or return value has been computed yet.',state:[x,'not yet assigned','not yet set',listing('branch',0),'not returned']},
+      {active:0,what:'Compare EDI with the constant 3.',why:'cmpl sets architectural condition flags for the difference; it does not change EDI.',state:[x,'not yet assigned',equal?1:0,listing('branch',1),'not returned']},
+      {active:1,what:equal?'Take je to label .L3.':'Do not take je; continue with the next instruction.',why:equal?'The zero flag is 1 because the values are equal.':'The zero flag is 0 because the values differ.',state:[x,'not yet assigned',equal?1:0,listing('branch',move),'not returned']},
+      {active:move,what:'Put the chosen return constant into EAX.',why:'Only the selected path executes. The other return constant is in the listing but is not executed in this model.',state:[x,result,equal?1:0,listing('branch',ret),'not returned']},
+      {active:ret,what:'Return to the caller.',why:'EAX contains the integer result according to the recorded ABI.',state:[x,result,equal?1:0,'caller',result]}
+    ];
+  }
+  const labels={pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value']};
+  const steps=(id,input)=>id==='pointer'?pointerSteps(input):branchSteps(input);
+  const disclaimer='Instruction-by-instruction model of the recorded x86-64 listing, not a trace of an edited program, physical memory or measured execution.';
+  const learnerCommand='python3 tools/check_machine_pilot.py --compiler gcc';
+  const progressText=()=> (Number(checked.pointer)+Number(checked.branch))+' / 2 machine transfer checks passed (separate from C lesson completion)';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a></nav>';
+  const paragraph=value=>'<p>'+esc(value)+'</p>';
+  const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
+  function evidenceMarkup(id){
+    const l=evidence.listings[id];
+    return '<details class="machine-evidence"><summary>Full recorded compiler listing and command</summary>'+paragraph(evidence.version+' · '+evidence.target+' · '+evidence.abi+'. Run this recorded command from native/architecture on that toolchain:')+code(l.command)+code(l.assembly)+paragraph('Compiler directives and labels are not extra executed instructions. The full listing is retained for context.')+'</details>'+
+      '<details class="machine-evidence"><summary>Complete native C driver and verified output</summary>'+paragraph(evidence.driverPath)+code(evidence.driver)+code(evidence.output)+paragraph('In Browser Linux, from the repository root run:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('Inspect the actual -O0 and -O2 assembly and object files under .build/machine-pilot; the guest target may differ from the recorded listing. Integer register values are shown as signed interpretations, not raw bit patterns. No performance result is implied.')+'</details>';
+  }
+  function transferMarkup(id){
+    const t=slices[id].transfer;
+    const fields=t.fields.map(([name,label,options])=>'<label>'+esc(label)+(options?'<select name="'+name+'"><option value="">Choose</option>'+options.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select>':'<input name="'+name+'" type="number" step="1" inputmode="numeric">')+'</label>').join('');
+    return '<section class="machine-transfer"><h3>Independent transfer check</h3>'+paragraph(t.question)+code(t.snippet)+'<form data-machine-transfer="'+id+'">'+fields+'<button type="submit">Check transfer</button></form><p class="machine-feedback" role="status">'+(checked[id]?'Transfer previously checked.':'Predict both fields, then check.')+'</p></section>';
+  }
+  function model(id,embedded=false){
+    const slice=slices[id],l=evidence.listings[id],initial=steps(id,slice.inputs[0][0])[0];
+    const optionList=slice.inputs.map(([v,text])=>'<option value="'+esc(v)+'">'+esc(text)+'</option>').join('');
+    const instructionList=l.instructions.map(i=>'<li><code>'+esc(i)+'</code></li>').join('');
+    const states=labels[id].map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
+    return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How the machine executes this':esc(slice.title))+'</h2>'+
+      (embedded?'<p><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/'+id+'">Follow this machine lesson</a></p>':'')+
+      paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+'<p class="supporting">'+esc(disclaimer)+'</p><label class="machine-input">Model input<select data-machine-input>'+optionList+'</select></label>'+
+      '<div class="machine-code-pair"><section><h3>Complete C function</h3>'+code(l.source)+'</section><section><h3>Recorded instructions · '+esc(evidence.target)+'</h3><ol class="machine-instructions" aria-label="Complete recorded instruction sequence" tabindex="0">'+instructionList+'</ol>'+
+      '<div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous instruction</button><button type="button" data-machine-move="1" aria-disabled="false">Next instruction</button></div></section></div>'+
+      '<p class="machine-step" aria-live="polite">Before first instruction · step 0 of 4</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div>'+
+      '<h3>Architectural state at this step</h3><dl class="machine-state">'+states+'</dl>'+paragraph(slice.application)+evidenceMarkup(id)+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+  }
+  function render(id){
+    if(!id) return routeNav()+'<p class="eyebrow">C Foundry · Machine execution path</p><h1 tabindex="-1">'+esc(introduction.title)+'</h1><p class="lesson-deck">'+esc(introduction.deck)+'</p>'+
+      '<h2>Machine concepts</h2><dl class="machine-concepts">'+introduction.concepts.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl><h2>From C source to execution</h2><ol class="machine-build">'+introduction.build.map(([a,b])=>'<li><strong>'+esc(a)+'</strong>'+paragraph(b)+'</li>').join('')+'</ol>'+
+      '<h2>Follow the instructions</h2><p data-machine-progress>'+esc(progressText())+'</p><ol class="machine-path-list">'+Object.entries(slices).map(([key,s])=>'<li><a href="#/architecture/'+key+'">'+esc(s.title)+'</a>'+paragraph(s.prereq)+'</li>').join('')+'</ol>'+
+      '<h2>Use an actual compiler</h2>'+paragraph('Local Linux or Browser Linux, from the repository root:')+code(learnerCommand)+'<p><a href="#/linux">Open Browser Linux</a></p>'+paragraph('The driver checks valid C results and writes actual assembly at two optimization levels. See the full source/listing in each machine lesson. The recorded examples are one actual host toolchain, not a universal ISA or optimizer promise.')+
+      '<p><a href="'+esc(introduction.companion.url)+'">'+esc(introduction.companion.label)+'</a> · '+esc(introduction.companion.note)+'</p><p><a href="#/course">Return to the full C course map</a></p>';
+    if(!slices[id])return null;
+    const s=slices[id];
+    return routeNav()+'<p class="eyebrow">Machine execution · '+(id==='pointer'?'1 of 2':'2 of 2')+'</p><h1 tabindex="-1">'+esc(s.title)+'</h1><p>'+esc(s.prereq)+' <a href="#/chapter/'+s.anchor+'">Review the C lesson</a>.</p>'+model(id)+
+      '<nav class="page-navigation">'+(id==='pointer'?'<a href="#/architecture">← Machine introduction</a><a href="#/architecture/branch">Next: Branch →</a>':'<a href="#/architecture/pointer">← Pointer</a><a href="#/course">Full course map →</a>')+'</nav>';
+  }
+  function embedded(chapter,topic){
+    const key=Object.keys(slices).find(id=>slices[id].anchor===chapter.id+'/'+topic.id);
+    return key?model(key,true):'';
+  }
+  function update(host,index){
+    const id=host.dataset.machineModel,input=host.querySelector('[data-machine-input]').value;
+    const all=steps(id,input);index=Math.max(0,Math.min(all.length-1,index));
+    const s=all[index];host.dataset.step=String(index);
+    host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{
+      if(i===s.active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+    });
+    host.querySelector('.machine-step').textContent=index===0?'Before first instruction · step 0 of 4':'Instruction step '+index+' of '+(all.length-1);
+    host.querySelector('[data-machine-what]').textContent=s.what;
+    host.querySelector('[data-machine-why]').textContent=s.why;
+    host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=s.state[i]);
+    host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));
+    host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-machine-move]');
+    if(button){const host=button.closest('[data-machine-model]');if(host)update(host,Number(host.dataset.step)+Number(button.dataset.machineMove));}
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.matches('[data-machine-input]'))update(event.target.closest('[data-machine-model]'),0);
+  });
+  document.addEventListener('submit',event=>{
+    const form=event.target.closest('[data-machine-transfer]');
+    if(!form)return;
+    event.preventDefault();
+    const id=form.dataset.machineTransfer,t=slices[id].transfer;
+    const values=t.fields.map(([name])=>form.elements[name].value.trim());
+    const same=t.expected.every((want,i)=>want===values[i]);
+    let message=same?t.correct:t.incorrect;
+    if(same){
+      checked[id]=true;
+      try{localStorage.setItem(storageKey,JSON.stringify(checked));}
+      catch(_){message+=' The check passed in this session; progress could not be saved.';}
+      document.querySelectorAll('[data-machine-progress]').forEach(el=>el.textContent=progressText());
+    }
+    form.parentElement.querySelector('.machine-feedback').textContent=message;
+  });
+  window.cMachine={render,embedded,steps,labels,slices,introduction,progressText,modelDisclaimer:disclaimer,learnerCommand};
+})();

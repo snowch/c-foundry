@@ -1,0 +1,39 @@
+# Machine execution pilot — C Foundry
+
+Read the C Foundry machine route and both linked C lessons before inspecting
+the native artifacts. The pointer and branch programs are valid C17 under
+their stated preconditions. The complete driver is in driver.c.
+
+From the repository root in local Linux or Browser Linux:
+
+```sh
+python3 tools/check_machine_pilot.py --compiler gcc
+```
+
+This command builds and runs the actual C program, then saves assembly at -O0
+and -O2, object files and the linked executable under .build/machine-pilot.
+Read the assembly for your toolchain; its instruction count and layout need
+not match the recorded host. GCC/Clang and different targets can emit
+different equivalent sequences. The page's recorded listing was created by
+GCC (Debian 14.2.0-19) 14.2.0, target x86_64-linux-gnu, System V AMD64 ABI.
+The branch recording deliberately disables GCC if-conversion at -O1; a build
+with different flags may implement the same C branch without a branch instruction.
+Browser Linux is emulated x86; the inline compiler produces Wasm. Neither
+is evidence of physical host x86-64 timings.
+
+For optional native investigation, inspect the actual files:
+
+```sh
+cat .build/machine-pilot/pointer.O0.s
+cat .build/machine-pilot/pointer.O2.s
+cat .build/machine-pilot/branch.O0.s
+cat .build/machine-pilot/branch.O2.s
+nm .build/machine-pilot/pointer.o
+objdump -d .build/machine-pilot/driver
+```
+
+Their actual symbols/instructions depend on the selected compiler and target.
+A listing is not a runtime trace. The interactive models use illustrative
+virtual addresses and architectural register values, not physical RAM
+addresses, cache state or instruction timings. The fixture driver independently
+checks the C outputs for both transfer questions.
