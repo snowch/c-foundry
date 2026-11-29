@@ -20,5 +20,25 @@ const quota=await setup(quotaStorage);quotaDB.transaction=()=>{throw Error('quot
 // Editing is explicit; a pending edit blocks commands and editor handoff.
 first.$('files').querySelector('button').click();first.$('text').value='unsaved';first.$('text').dispatchEvent(new first.w.Event('input'));first.$('download').click();assert.equal(await first.downloaded().text(),'unsaved');await run(first,'files');assert.match(first.$('status').textContent,/Save or close/);await assert.rejects(first.w.commandWorkspace.acceptSource('other'),/Save or close/);first.$('close-file').click();
 const rejected=await setup(new IDBFactory());const prior=rejected.$('files').textContent;await run(rejected,'tinydb rejected.db');const beforeFiles=rejected.worker().request.files;await done(rejected,[...beforeFiles,beforeFiles[0]]);assert.match(rejected.$('status').textContent,/files could not be accepted/);assert.equal(rejected.$('files').textContent,prior);assert.equal(rejected.$('command').getAttribute('aria-label'),'Command');assert.equal(rejected.$('leave').hidden,true);assert.equal(rejected.$('run').disabled,false);
+// Deterministic acknowledgement delay: actual fake IndexedDB commit of A,
+// later input B while the completion callback is held, then release.
+const delayedFactory=new IDBFactory();let delayedDB;
+const delayedStore={open(...args){const req=delayedFactory.open(...args);req.addEventListener('success',()=>delayedDB=req.result);return req;}};
+const delayed=await setup(delayedStore),realTransaction=delayedDB.transaction.bind(delayedDB);let finish;
+delayedDB.transaction=(...args)=>{const tx=realTransaction(...args);if(args[1]==='readwrite')Object.defineProperty(tx,'oncomplete',{configurable:true,set(handler){tx.addEventListener('complete',event=>{finish=()=>handler.call(tx,event);});}});return tx;};
+delayed.$('files').querySelector('button').click();delayed.$('text').value='draft A';delayed.$('text').dispatchEvent(new delayed.w.Event('input'));
+const pendingSave=delayed.$('save').onclick();for(let i=0;i<100&&!finish;i++)await wait();assert.equal(typeof finish,'function');
+assert.ok(delayed.$('text').disabled&&delayed.$('save').disabled&&delayed.$('close-file').disabled&&delayed.$('run').disabled&&delayed.$('files').querySelector('button').disabled);assert.equal(delayed.$('download').disabled,false);assert.equal(delayed.$('stop').hidden,true);
+assert.throws(()=>delayed.w.commandWorkspace.saveForRestart(),/save or export/);
+// Defensive programmatic input despite the UI lock.
+delayed.$('text').value='draft B';delayed.$('text').dispatchEvent(new delayed.w.Event('input'));
+const savedA=await setup(delayedFactory);savedA.$('files').querySelector('button').click();assert.equal(savedA.$('text').value,'draft A');savedA.dom.window.close();
+delayedDB.transaction=realTransaction;finish();await pendingSave;
+assert.equal(delayed.$('text').disabled,false);assert.equal(delayed.$('save').disabled,false);assert.equal(delayed.$('text').value,'draft B');assert.match(delayed.$('status').textContent,/Newer file edits/);
+delayed.$('download').click();assert.equal(await delayed.downloaded().text(),'draft B');assert.throws(()=>delayed.w.commandWorkspace.saveForRestart(),/save or export/);
+delayed.w.confirm=()=>false;delayed.$('close-file').click();assert.equal(delayed.$('file-editor').hidden,false);assert.equal(delayed.$('text').value,'draft B');
+await delayed.$('save').onclick();assert.match(delayed.$('status').textContent,/saved in this browser/);const savedB=await setup(delayedFactory);savedB.$('files').querySelector('button').click();assert.equal(savedB.$('text').value,'draft B');savedB.dom.window.close();
+delayedDB.transaction=()=>{throw Error('fixture quota');};delayed.$('text').value='draft C';delayed.$('text').dispatchEvent(new delayed.w.Event('input'));await delayed.$('save').onclick();
+assert.equal(delayed.$('text').disabled,false);assert.equal(delayed.$('run').disabled,false);assert.match(delayed.$('status').textContent,/in this session/);delayed.$('download').click();assert.equal(await delayed.downloaded().text(),'draft C');delayed.dom.window.close();
 for(const ui of [first,second,third,noStorage,quota,rejected])ui.dom.window.close();console.log('PASS workspace IndexedDB reload, unique draft copies, arguments, nonzero commit, cross-tab conflict, Stop, storage failure, explicit edits and independent lesson state');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,6 +1,6 @@
 # Command workspace contextual review (#13)
 
-Immediate audit baseline: `db9bf7afe5d20db145e141727116c5ee6bbca9ed` (function-call
+Immediate audit baseline: `502fbefcd1a65d5ab667f509de033694d62d37ab` (function-call
 slice). Scope covers the actual command workspace route, authored command model
 and worker messages, storage/confirmation states, and retained file bytes. It
 does not claim arbitrary learner programs or output are authored or reviewed.
@@ -19,3 +19,5 @@ general runtime dialogs, Browser Linux launch/file/terminal states beyond the
 already reviewed recovery panel, capstone and optional TSan routes remain
 separate. Counts are mechanical fields, not independent sentence-review
 counts or proof of learner mastery.
+
+Review correction: the old asynchronous save could report saved after a later editor input. Saving now temporarily disables editing, selection, mutation and commands, keeps Download available, and uses an edit revision plus text/name comparison before clearing dirty. Newer input stays dirty and downloadable even if delivered unexpectedly during the lock. Failure and completion release the controls; restart is guarded during save and while newer edits are unsaved.

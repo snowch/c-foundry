@@ -12800,7 +12800,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13240,7 +13240,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "For input 7, what does plus_one return in EAX, and what does double_next return?",
+      "replacement": "Independent ABI transfer: use the recorded -O2 call path with a different illustrative entry stack pointer. Predict the nested call and return, not merely the C result.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13250,7 +13250,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "int result = double_next(7);",
+      "replacement": "double_next(5)\nEntry RSP = 12296 (0x3008); EDI = 5.\nOuter continuation is live at 12296.\nPrevious EAX contents are unspecified here.\nsubq $8, %rsp; call plus_one; ...; ret",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13260,7 +13260,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Callee result",
+      "replacement": "RSP after nested call (decimal bytes)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13270,7 +13270,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "callee",
+      "replacement": "callrsp",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13280,7 +13280,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Caller result",
+      "replacement": "RSP immediately after plus_one ret (decimal bytes)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13290,13 +13290,213 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "caller",
+      "replacement": "retrsp",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture/call",
       "source": "dist/architecture.js",
-      "field": "root/section[4]/section[15]/form[3]/button[2]/#text[0]",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Next instruction after plus_one ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "resume",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addq $8, %rsp",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addq $8, %rsp",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer continuation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer continuation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Which return slot remains live?",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "live",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "nested only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "nested only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "both",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "both",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[4]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "neither",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[4]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "neither",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/call",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/button[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -13320,7 +13520,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Predict both fields, then check.",
+      "replacement": "Predict all fields, then check.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -13860,7 +14060,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -14300,7 +14500,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "For input 7, what does plus_one return in EAX, and what does double_next return?",
+      "replacement": "Independent ABI transfer: use the recorded -O2 call path with a different illustrative entry stack pointer. Predict the nested call and return, not merely the C result.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -14310,7 +14510,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "int result = double_next(7);",
+      "replacement": "double_next(5)\nEntry RSP = 12296 (0x3008); EDI = 5.\nOuter continuation is live at 12296.\nPrevious EAX contents are unspecified here.\nsubq $8, %rsp; call plus_one; ...; ret",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -14320,7 +14520,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Callee result",
+      "replacement": "RSP after nested call (decimal bytes)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -14330,7 +14530,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "callee",
+      "replacement": "callrsp",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -14340,7 +14540,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Caller result",
+      "replacement": "RSP immediately after plus_one ret (decimal bytes)",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -14350,13 +14550,213 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "caller",
+      "replacement": "retrsp",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/chapter/functions/2",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/button[2]/#text[0]",
+      "field": "root/section[16]/form[3]/label[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Next instruction after plus_one ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "resume",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addq $8, %rsp",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addq $8, %rsp",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer continuation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer continuation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Which return slot remains live?",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "live",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "outer only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "nested only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "nested only",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "both",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "both",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[4]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "neither",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[4]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "neither",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/functions/2",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/button[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -14380,7 +14780,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Predict both fields, then check.",
+      "replacement": "Predict all fields, then check.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -15490,7 +15890,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "For count 4, how many body additions execute in the recorded model and what int is returned?",
+      "replacement": "Independent comparison transfer: predict ZF and the next executed instruction after jne in each of these unfamiliar valid count-5 states of the recorded GCC x86-64 -O1 loop.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -15500,7 +15900,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "int result = sum_indices(4);",
+      "replacement": "cmpl %eax, %edi\njne .L3\n.L1: movl %edx, %eax\n\nCase A: EDI = 5, incremented EAX = 4, EDX = 6.\nCase B: EDI = 5, incremented EAX = 5, EDX = 10.\nPrevious flags do not determine the new comparison.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -15510,7 +15910,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Body additions",
+      "replacement": "Case A: ZF after cmpl",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -15520,7 +15920,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "iterations",
+      "replacement": "zfback",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -15530,23 +15930,203 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Returned int",
+      "replacement": "Case A: next executed instruction",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture/loop",
       "source": "dist/architecture.js",
-      "field": "root/section[4]/section[15]/form[3]/label[1]/input[1]@name",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "result",
+      "replacement": "nextback",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture/loop",
       "source": "dist/architecture.js",
-      "field": "root/section[4]/section[15]/form[3]/button[2]/#text[0]",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[1]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Case B: ZF after cmpl",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[2]/input[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "zfexit",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Case B: next executed instruction",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "nextexit",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/label[3]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/loop",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/section[15]/form[3]/button[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -15570,7 +16150,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Predict both fields, then check.",
+      "replacement": "Predict all fields, then check.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16470,7 +17050,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "For count 4, how many body additions execute in the recorded model and what int is returned?",
+      "replacement": "Independent comparison transfer: predict ZF and the next executed instruction after jne in each of these unfamiliar valid count-5 states of the recorded GCC x86-64 -O1 loop.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16480,7 +17060,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "int result = sum_indices(4);",
+      "replacement": "cmpl %eax, %edi\njne .L3\n.L1: movl %edx, %eax\n\nCase A: EDI = 5, incremented EAX = 4, EDX = 6.\nCase B: EDI = 5, incremented EAX = 5, EDX = 10.\nPrevious flags do not determine the new comparison.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16490,7 +17070,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Body additions",
+      "replacement": "Case A: ZF after cmpl",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16500,7 +17080,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "iterations",
+      "replacement": "zfback",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -16510,23 +17090,203 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Returned int",
+      "replacement": "Case A: next executed instruction",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/chapter/control-flow/3",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[1]/input[1]@name",
+      "field": "root/section[16]/form[3]/label[1]/select[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "result",
+      "replacement": "nextback",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/chapter/control-flow/3",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/button[2]/#text[0]",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[1]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Case B: ZF after cmpl",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[2]/input[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "zfexit",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Case B: next executed instruction",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]@name",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "nextexit",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[0]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Choose",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[1]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[1]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "addl %eax, %edx",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "movl %edx, %eax",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[3]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/label[3]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "ret",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/control-flow/3",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/section[16]/form[3]/button[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -16550,7 +17310,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Predict both fields, then check.",
+      "replacement": "Predict all fields, then check.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -41020,7 +41780,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -42060,7 +42820,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -43100,7 +43860,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -44110,7 +44870,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Not yet. Add one in plus_one, then double that result in double_next.",
+      "replacement": "Not yet. Subtract eight for alignment, then eight for the nested return address. Nested ret consumes only that address and resumes the instruction after call. The outer return remains live.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -44120,7 +44880,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. The callee returns 8; the caller doubles it to 16. The actual native driver checks both levels of optimization.",
+      "replacement": "Correct. Entry 12296 minus eight aligns RSP at 12288. The nested call pushes its continuation at 12280; ret restores RSP to 12288 and resumes addq $8, %rsp. The outer return slot at 12296 stays live; the nested slot is no longer live, not necessarily erased.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -44140,7 +44900,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. The callee returns 8; the caller doubles it to 16. The actual native driver checks both levels of optimization. The check passed in this session; progress could not be saved.",
+      "replacement": "Correct. Entry 12296 minus eight aligns RSP at 12288. The nested call pushes its continuation at 12280; ret restores RSP to 12288 and resumes addq $8, %rsp. The outer return slot at 12296 stays live; the nested slot is no longer live, not necessarily erased. The check passed in this session; progress could not be saved.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -44210,7 +44970,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -45250,7 +46010,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -46290,7 +47050,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The earlier caller has already supplied the return address; EDI holds the input. Addresses are illustrative virtual addresses, not physical memory.",
+      "replacement": "The earlier caller has already supplied the return address; EDI holds the input; the prior EAX contents are unspecified, not an empty register. Addresses are illustrative virtual addresses, not physical memory.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -47300,7 +48060,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Not yet. Add one in plus_one, then double that result in double_next.",
+      "replacement": "Not yet. Subtract eight for alignment, then eight for the nested return address. Nested ret consumes only that address and resumes the instruction after call. The outer return remains live.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -47310,7 +48070,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. The callee returns 8; the caller doubles it to 16. The actual native driver checks both levels of optimization.",
+      "replacement": "Correct. Entry 12296 minus eight aligns RSP at 12288. The nested call pushes its continuation at 12280; ret restores RSP to 12288 and resumes addq $8, %rsp. The outer return slot at 12296 stays live; the nested slot is no longer live, not necessarily erased.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -47330,7 +48090,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. The callee returns 8; the caller doubles it to 16. The actual native driver checks both levels of optimization. The check passed in this session; progress could not be saved.",
+      "replacement": "Correct. Entry 12296 minus eight aligns RSP at 12288. The nested call pushes its continuation at 12280; ret restores RSP to 12288 and resumes addq $8, %rsp. The outer return slot at 12296 stays live; the nested slot is no longer live, not necessarily erased. The check passed in this session; progress could not be saved.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -54570,7 +55330,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Not yet. Count visits from index zero while index < 4. Include zero as a visit even though adding it does not change the sum.",
+      "replacement": "Not yet. cmpl sets ZF from whether its operands are equal; previous add flags are overwritten. jne takes the backedge only when ZF is zero. For equality, follow the common return path through movl.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -54580,7 +55340,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. Indexes 0, 1, 2 and 3 enter the body. The sum is 6; the final comparison exits the loop.",
+      "replacement": "Correct. Case A compares 5 minus 4: unequal, ZF 0; jne takes .L3 and executes addl %eax, %edx. Case B compares 5 minus 5: equal, ZF 1; jne falls through .L1 to movl %edx, %eax. The labels themselves are not executed instructions.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -54600,7 +55360,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. Indexes 0, 1, 2 and 3 enter the body. The sum is 6; the final comparison exits the loop. The check passed in this session; progress could not be saved.",
+      "replacement": "Correct. Case A compares 5 minus 4: unequal, ZF 0; jne takes .L3 and executes addl %eax, %edx. Case B compares 5 minus 5: equal, ZF 1; jne falls through .L1 to movl %edx, %eax. The labels themselves are not executed instructions. The check passed in this session; progress could not be saved.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -61840,7 +62600,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Not yet. Count visits from index zero while index < 4. Include zero as a visit even though adding it does not change the sum.",
+      "replacement": "Not yet. cmpl sets ZF from whether its operands are equal; previous add flags are overwritten. jne takes the backedge only when ZF is zero. For equality, follow the common return path through movl.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -61850,7 +62610,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. Indexes 0, 1, 2 and 3 enter the body. The sum is 6; the final comparison exits the loop.",
+      "replacement": "Correct. Case A compares 5 minus 4: unequal, ZF 0; jne takes .L3 and executes addl %eax, %edx. Case B compares 5 minus 5: equal, ZF 1; jne falls through .L1 to movl %edx, %eax. The labels themselves are not executed instructions.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -61870,7 +62630,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Correct. Indexes 0, 1, 2 and 3 enter the body. The sum is 6; the final comparison exits the loop. The check passed in this session; progress could not be saved.",
+      "replacement": "Correct. Case A compares 5 minus 4: unequal, ZF 0; jne takes .L3 and executes addl %eax, %edx. Case B compares 5 minus 5: equal, ZF 1; jne falls through .L1 to movl %edx, %eax. The labels themselves are not executed instructions. The check passed in this session; progress could not be saved.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {

@@ -21,5 +21,9 @@ for(const n of [0,1,3,4]){
 assert.match(m.embedded({id:'control-flow'},{id:'3'}),/How the machine executes this/);
 for(const id of ['pointer','branch','stride','width','build','call'])w.localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');
 const form=host.querySelector('form');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);
-form.elements.iterations.value='4';form.elements.result.value='6';form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(m.progressText(),/7 \/ 7/);
+const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+const answers={zfback:'0',nextback:'addl %eax, %edx',zfexit:'1',nextexit:'movl %edx, %eax'};
+for(const [name,value] of Object.entries(answers))form.elements[name].value=value;
+for(const [name,wrong] of [['zfback','1'],['nextback','movl %edx, %eax'],['zfexit','0'],['nextexit','ret']]){form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:loop'),null);form.elements[name].value=answers[name];}
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/7 \/ 7/);
 dom.window.close();console.log('PASS actual recorded listings and independent complete four loop traces, zero/one/repeated paths, flags, next instruction and transfer');
