@@ -4,157 +4,199 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 36.2 Producer–consumer queues
 
-A bounded producer–consumer queue turns overload into backpressure rather than unbounded memory growth.
+Add a bounded ring queue now that the single item handoff is understood. A producer may wait for space; a consumer may wait for an item. Closing changes both predicates.
 
-This four-slot queue carries eight requests, so a producer may wait for space. Every successful enqueue has one corresponding dequeue, and close rejects later offers while allowing already queued work to drain. FIFO is defined by queue admission order, not by when producer threads started. The example uses one producer and consumer to make the basic contract easy to verify.
+queue.h defines the four slots, live head/count, closed flag, mutex and two conditions. queue.c contains the actual enqueue, dequeue, close and lifetime operations. Under lock, offer waits while full and open, rejects every closed queue, and signals ready after adding. take waits while empty and open, returns false without writing output if empty and closed, otherwise removes the head and signals space. Close marks closed and broadcasts both conditions even if close is repeated. Already queued items remain available. Initialize before use and destroy after all users join. main.c uses one producer and one consumer, checks every actual received ID against 1 through 8, not merely count and sum. A separate closed-nonempty fixture tests rejection, draining, and output retention.
 
 ### main.c
 
 ```c
 #define _POSIX_C_SOURCE 200809L
-#include <limits.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
+#include "queue.h"
 #include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-#define CHECK(call)                                                            \
-  do {                                                                         \
-    int error = (call);                                                        \
-    if (error) {                                                               \
-      fprintf(stderr, "thread error %d\n", error);                             \
-      exit(1);                                                                 \
-    }                                                                          \
-  } while (0)
-enum { WORK_CAP = 4, WORK_ITEMS = 8 };
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+enum { WORK_ITEMS = 8 };
 typedef struct {
-  int data[WORK_CAP];
-  size_t head, count;
-  bool closed;
-  pthread_mutex_t lock;
-  pthread_cond_t ready, space;
-} WorkQueue;
-bool offer_work(WorkQueue *q, int value) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (q->count == WORK_CAP && !q->closed)
-    CHECK(pthread_cond_wait(&q->space, &q->lock));
-  if (q->closed) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  q->data[(q->head + q->count) % WORK_CAP] = value;
-  ++q->count;
-  CHECK(pthread_cond_signal(&q->ready));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-bool take_work(WorkQueue *q, int *out) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  while (!q->count && !q->closed)
-    CHECK(pthread_cond_wait(&q->ready, &q->lock));
-  if (!q->count) {
-    CHECK(pthread_mutex_unlock(&q->lock));
-    return false;
-  }
-  *out = q->data[q->head];
-  q->head = (q->head + 1) % WORK_CAP;
-  --q->count;
-  CHECK(pthread_cond_signal(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-  return true;
-}
-void close_work(WorkQueue *q) {
-  CHECK(pthread_mutex_lock(&q->lock));
-  q->closed = true;
-  CHECK(pthread_cond_broadcast(&q->ready));
-  CHECK(pthread_cond_broadcast(&q->space));
-  CHECK(pthread_mutex_unlock(&q->lock));
-}
-typedef struct {
-  WorkQueue *queue;
-  unsigned received;
-  long sum;
+    WorkQueue *queue;
+    int ids[WORK_ITEMS];
+    size_t count;
+    long sum;
 } Work;
+
 void *produce(void *arg) {
-  Work *w = arg;
-  for (int i = 1; i <= WORK_ITEMS; ++i)
-    if (!offer_work(w->queue, i))
-      return NULL;
-  close_work(w->queue);
-  return NULL;
+    Work *w = arg;
+    for (int i = 1; i <= WORK_ITEMS; ++i)
+        if (!offer_work(w->queue, i)) return NULL;
+    close_work(w->queue);
+    return NULL;
 }
 void *consume(void *arg) {
-  Work *w = arg;
-  int value;
-  while (take_work(w->queue, &value)) {
-    ++w->received;
-    w->sum += value;
-  }
-  return NULL;
+    Work *w = arg;
+    int value;
+    while (take_work(w->queue, &value)) {
+        if (w->count == WORK_ITEMS) exit(1);
+        w->ids[w->count++] = value;
+        w->sum += value;
+    }
+    return NULL;
 }
-void run_queue(unsigned *count, long *sum) {
-  WorkQueue q = {.lock = PTHREAD_MUTEX_INITIALIZER,
-                 .ready = PTHREAD_COND_INITIALIZER,
-                 .space = PTHREAD_COND_INITIALIZER};
-  Work work = {&q, 0, 0};
-  pthread_t producer, consumer;
-  CHECK(pthread_create(&consumer, NULL, consume, &work));
-  CHECK(pthread_create(&producer, NULL, produce, &work));
-  CHECK(pthread_join(producer, NULL));
-  CHECK(pthread_join(consumer, NULL));
-  *count = work.received;
-  *sum = work.sum;
-  CHECK(pthread_cond_destroy(&q.ready));
-  CHECK(pthread_cond_destroy(&q.space));
-  CHECK(pthread_mutex_destroy(&q.lock));
-}
-
 int main(void) {
-  unsigned count;
-  long sum;
-  run_queue(&count, &sum);
-  if (count != WORK_ITEMS || sum != 36)
-    return 1;
-  printf("capacity=%d received_count=%u\n", WORK_CAP, count);
-  return 0;
+    WorkQueue q; init_work(&q);
+    Work work = {.queue = &q};
+    pthread_t producer, consumer;
+    CHECK(pthread_create(&consumer, NULL, consume, &work));
+    CHECK(pthread_create(&producer, NULL, produce, &work));
+    CHECK(pthread_join(producer, NULL));
+    CHECK(pthread_join(consumer, NULL));
+    bool fifo = work.count == WORK_ITEMS;
+    printf("ids=");
+    for (size_t i = 0; i < work.count; ++i) {
+        printf("%s%d", i ? "," : "", work.ids[i]);
+        if (work.ids[i] != (int)i + 1) fifo = false;
+    }
+    printf("\ncapacity=%d received=%zu fifo=%d sum=%ld\n", WORK_CAP, work.count, fifo, work.sum);
+    destroy_work(&q);
+
+    init_work(&q);
+    if (!offer_work(&q, 11)) return 1;
+    close_work(&q); close_work(&q);
+    bool rejected = !offer_work(&q, 22);
+    int out = 77;
+    bool drained = take_work(&q, &out) && out == 11;
+    out = 77;
+    bool empty_preserved = !take_work(&q, &out) && out == 77;
+    printf("closed_offer_rejected=%d drained=%d empty_preserved=%d\n", rejected, drained, empty_preserved);
+    destroy_work(&q);
+    return 0;
+}
+```
+
+### queue.h
+
+```c
+#ifndef CF_WORK_QUEUE_H
+#define CF_WORK_QUEUE_H
+#include <pthread.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { WORK_CAP = 4 };
+_Static_assert(WORK_CAP > 0, "queue capacity must be positive");
+typedef struct {
+    int data[WORK_CAP];
+    size_t head, count;
+    bool closed;
+    pthread_mutex_t lock;
+    pthread_cond_t ready, space;
+} WorkQueue;
+
+void init_work(WorkQueue *q);
+bool offer_work(WorkQueue *q, int value);
+bool take_work(WorkQueue *q, int *out);
+void close_work(WorkQueue *q);
+void destroy_work(WorkQueue *q);
+#endif
+```
+
+### queue.c
+
+```c
+#include "queue.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define CHECK(call) do { \
+    int error = (call); \
+    if (error) { fprintf(stderr, "thread error %d\n", error); exit(1); } \
+} while (0)
+
+void init_work(WorkQueue *q) {
+    q->head = q->count = 0; q->closed = false;
+    CHECK(pthread_mutex_init(&q->lock, NULL));
+    CHECK(pthread_cond_init(&q->ready, NULL));
+    CHECK(pthread_cond_init(&q->space, NULL));
+}
+bool offer_work(WorkQueue *q, int value) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (q->count == WORK_CAP && !q->closed)
+        CHECK(pthread_cond_wait(&q->space, &q->lock));
+    if (q->closed) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    q->data[(q->head + q->count) % WORK_CAP] = value;
+    ++q->count;
+    CHECK(pthread_cond_signal(&q->ready));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+bool take_work(WorkQueue *q, int *out) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    while (!q->count && !q->closed)
+        CHECK(pthread_cond_wait(&q->ready, &q->lock));
+    if (!q->count) {
+        CHECK(pthread_mutex_unlock(&q->lock));
+        return false;
+    }
+    *out = q->data[q->head];
+    q->head = (q->head + 1) % WORK_CAP;
+    --q->count;
+    CHECK(pthread_cond_signal(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+    return true;
+}
+void close_work(WorkQueue *q) {
+    CHECK(pthread_mutex_lock(&q->lock));
+    q->closed = true;
+    CHECK(pthread_cond_broadcast(&q->ready));
+    CHECK(pthread_cond_broadcast(&q->space));
+    CHECK(pthread_mutex_unlock(&q->lock));
+}
+void destroy_work(WorkQueue *q) {
+    CHECK(pthread_cond_destroy(&q->ready));
+    CHECK(pthread_cond_destroy(&q->space));
+    CHECK(pthread_mutex_destroy(&q->lock));
 }
 ```
 
 Output:
 
 ```text
-capacity=4 received_count=8
+ids=1,2,3,4,5,6,7,8
+capacity=4 received=8 fifo=1 sum=36
+closed_offer_rejected=1 drained=1 empty_preserved=1
 ```
 
-Reusing slots lets this four-slot queue drain eight requests. The fixture checks the total and count from a fixed sequence of offered values.
+The producer admits eight values in order and closes. The consumer records each value until closed-and-empty. Main joins both, prints all eight IDs and verifies FIFO, then tests an independently initialized one-item queue: close twice, reject another offer, drain 11 and reject an empty take while retaining 77. Whether either thread had to wait in the first run depends on scheduling.
 
-### Wake, reacquire, then test the queue again
+### Choose a queue action from the protected state
 
-Why can a woken consumer still need to wait?
+Why may a wakeup return to waiting, or finish without an item?
 
-Why can a woken consumer still need to wait? Nodes: count > 0?, Wait (release mutex), Reacquire (mutex locked), Take item (under mutex). Connections: count > 0? leads to Wait (No); Wait leads to Reacquire (wake); Reacquire leads to count > 0? (recheck); count > 0? leads to Take item (Yes). The empty-and-closed case exits instead of waiting. A producer changes the predicate while holding the same mutex.. The actual take_work predicate is !count && !closed. pthread_cond_wait releases the mutex while waiting and reacquires it before returning. A notification is not a stored item; always recheck in a while loop.
+Queue state, offer_work, take_work. Open empty: admit item and signal ready; wait on ready, reacquire, recheck. Open with items and space: admit and signal ready; take head and signal space. Open full: wait on space, reacquire, recheck; take head and signal space. Closed nonempty: reject offer; take head and signal space. Closed empty: reject offer; return false and preserve output. close_work broadcasts both conditions.
 
-The actual take_work predicate is !count && !closed. pthread_cond_wait releases the mutex while waiting and reacquires it before returning. A notification is not a stored item; always recheck in a while loop. Illustration of the supplied example; edits do not update this picture.
+A wait releases the queue mutex and reacquires it before returning. A notification is not an item or free slot. close_work marks closed and broadcasts both conditions. Only ready and space while open can require a wait. This is a state model, not a scheduling trace.
 
-**Watch for:** Count and sum alone are not a complete exactly-once proof for arbitrary inputs; production tests should track each request ID.
+**Watch for:** A notification may arrive before a waiter begins or may wake a thread whose predicate is still false. The state under lock is the source of truth. Equal count and sum alone do not prove all IDs arrived once and in order. The queue itself is not a starvation or cancellation guarantee.
 
-**Check:** Under the bounded queue’s blocking-admission policy, what happens when the queue fills?
+**Check:** What does taking from an empty closed queue do?
 
-1. The oldest request is silently overwritten
-2. The producer waits for space or closure
+1. Return false and leave the caller output unchanged
+2. Wait forever for another producer
 
 <details><summary>Answer</summary>
 
-The producer waits for space or closure. Blocking admission preserves accepted work instead of dropping it.
+Return false and leave the caller output unchanged. The actual wait condition requires the queue to be open. Close wakes all waiters and permits existing items to drain.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In native/examples/coordination-2/main.c, change WORK_CAP from 4 to 3. Repeat the terminal run and read capacity= and received_count=. How could repeated and missing request IDs escape the fixture’s count and sum checks?
+**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/coordination-2/queue.h, change WORK_CAP = 4 to 3 and run edited source. Expect capacity=3, the same ordered IDs, fifo=1, sum=36, and all shutdown flags 1. Try capacity=1 separately; don't use zero capacity. Explain why a full open queue waits and a closed full queue rejects.
 
 ### References and help
 

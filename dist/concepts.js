@@ -3177,70 +3177,51 @@ function learningFigure(model, id, cls='concept-diagram') {
     "focus": true
   },
   "model-coordination-2": {
-    "title": "Wake, reacquire, then test the queue again",
-    "caption": "Why can a woken consumer still need to wait?",
-    "description": "Why can a woken consumer still need to wait? Nodes: count > 0?, Wait (release mutex), Reacquire (mutex locked), Take item (under mutex). Connections: count > 0? leads to Wait (No); Wait leads to Reacquire (wake); Reacquire leads to count > 0? (recheck); count > 0? leads to Take item (Yes). The empty-and-closed case exits instead of waiting. A producer changes the predicate while holding the same mutex.. The actual take_work predicate is !count && !closed. pthread_cond_wait releases the mutex while waiting and reacquires it before returning. A notification is not a stored item; always recheck in a while loop.",
-    "note": "The actual take_work predicate is !count && !closed. pthread_cond_wait releases the mutex while waiting and reacquires it before returning. A notification is not a stored item; always recheck in a while loop. Illustration of the supplied example; edits do not update this picture.",
+    "title": "Choose a queue action from the protected state",
+    "caption": "Why may a wakeup return to waiting, or finish without an item?",
+    "description": "Queue state, offer_work, take_work. Open empty: admit item and signal ready; wait on ready, reacquire, recheck. Open with items and space: admit and signal ready; take head and signal space. Open full: wait on space, reacquire, recheck; take head and signal space. Closed nonempty: reject offer; take head and signal space. Closed empty: reject offer; return false and preserve output. close_work broadcasts both conditions.",
+    "note": "A wait releases the queue mutex and reacquires it before returning. A notification is not an item or free slot. close_work marks closed and broadcasts both conditions. Only ready and space while open can require a wait. This is a state model, not a scheduling trace.",
     "kind": "learning-model",
     "data": {
-      "title": "Wake, reacquire, then test the queue again",
-      "question": "Why can a woken consumer still need to wait?",
-      "kind": "graph",
-      "nodes": [
-        {
-          "id": "test",
-          "label": "count > 0?",
-          "x": 50,
-          "y": 15
-        },
-        {
-          "id": "wait",
-          "label": "Wait",
-          "x": 16,
-          "y": 54,
-          "detail": "release mutex"
-        },
-        {
-          "id": "lock",
-          "label": "Reacquire",
-          "x": 50,
-          "y": 88,
-          "detail": "mutex locked"
-        },
-        {
-          "id": "use",
-          "label": "Take item",
-          "x": 84,
-          "y": 54,
-          "detail": "under mutex"
-        }
+      "title": "Choose a queue action from the protected state",
+      "question": "Why may a wakeup return to waiting, or finish without an item?",
+      "kind": "table",
+      "headings": [
+        "Queue state under lock",
+        "offer_work",
+        "take_work"
       ],
-      "edges": [
-        {
-          "from": "test",
-          "to": "wait",
-          "label": "No"
-        },
-        {
-          "from": "wait",
-          "to": "lock",
-          "label": "wake"
-        },
-        {
-          "from": "lock",
-          "to": "test",
-          "label": "recheck"
-        },
-        {
-          "from": "test",
-          "to": "use",
-          "label": "Yes"
-        }
+      "rows": [
+        [
+          "Open, empty",
+          "admit item; signal ready",
+          "wait on ready; reacquire and recheck"
+        ],
+        [
+          "Open, some items and space",
+          "admit item; signal ready",
+          "take head; signal space"
+        ],
+        [
+          "Open, full",
+          "wait on space; reacquire and recheck",
+          "take head; signal space"
+        ],
+        [
+          "Closed, not empty",
+          "reject",
+          "take head; signal space"
+        ],
+        [
+          "Closed, empty",
+          "reject",
+          "return false; keep output"
+        ]
       ],
-      "legend": "The empty-and-closed case exits instead of waiting. A producer changes the predicate while holding the same mutex.",
-      "height": 360,
-      "note": "The actual take_work predicate is !count && !closed. pthread_cond_wait releases the mutex while waiting and reacquires it before returning. A notification is not a stored item; always recheck in a while loop.",
-      "description": "Why can a woken consumer still need to wait? Nodes: count > 0?, Wait (release mutex), Reacquire (mutex locked), Take item (under mutex). Connections: count > 0? leads to Wait (No); Wait leads to Reacquire (wake); Reacquire leads to count > 0? (recheck); count > 0? leads to Take item (Yes). The empty-and-closed case exits instead of waiting. A producer changes the predicate while holding the same mutex.. The actual take_work predicate is !count && !closed. pthread_cond_wait releases the mutex while waiting and reacquires it before returning. A notification is not a stored item; always recheck in a while loop."
+      "label": "Actual predicates and permitted actions",
+      "links": [],
+      "note": "A wait releases the queue mutex and reacquires it before returning. A notification is not an item or free slot. close_work marks closed and broadcasts both conditions. Only ready and space while open can require a wait.",
+      "description": "Queue state, offer_work, take_work. Open empty: admit item and signal ready; wait on ready, reacquire, recheck. Open with items and space: admit and signal ready; take head and signal space. Open full: wait on space, reacquire, recheck; take head and signal space. Closed nonempty: reject offer; take head and signal space. Closed empty: reject offer; return false and preserve output. close_work broadcasts both conditions."
     },
     "routes": [
       "coordination/2"

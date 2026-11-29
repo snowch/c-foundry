@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -342,6 +342,18 @@ function collect(chapterId, revision, overrides = {}) {
           const tool = 'tools/standards.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
+        if (chapterId === 'coordination') {
+          const tool = 'tools/check_coordination.py';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', tool], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, tool) || fs.existsSync(tool);
+          if (exists) {
+            collectNativeWorkspace(route, 'native/coordination-checks');
+            for (const [index, line] of sourceText(tool).split('\n').entries()) {
+              if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+            }
           }
         }
         if (chapterId === 'hardening-tinydb') {
@@ -695,6 +707,11 @@ if (mode === '--diff') {
   const changedReadme = mutate(fs.readFileSync(portableReadme, 'utf8'), 'The independent checker accepts only the original Ada90/Grace80 fixture.', 'Unreviewed checker claim.');
   assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [portableReadme]: changedReadme }),
     'hardening-tinydb', hardeningAudit), /native\/portability\/README\.md line/);
+  const coordinationAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-36.json', 'utf8'));
+  const coordinationTool = 'tools/check_coordination.py';
+  const changedCoordination = mutate(fs.readFileSync(coordinationTool, 'utf8'), 'PASS full producer wait: close', 'unreviewed producer diagnostic');
+  assert.throws(() => reconcile(collect('coordination', undefined, { [coordinationTool]: changedCoordination }),
+    'coordination', coordinationAudit), /tools\/check_coordination\.py line/);
   const readerTool = 'tools/check_reader_compatibility.py';
   const changedReader = mutate(fs.readFileSync(readerTool, 'utf8'), 'noncanonical-padding', 'unreviewed fixture label');
   assert.throws(() => reconcile(collect('hardening-tinydb', undefined, { [readerTool]: changedReader }),
