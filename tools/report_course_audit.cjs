@@ -21,6 +21,7 @@ for(const chapter of course.chapters){
 const machine=JSON.parse(fs.readFileSync('docs/course-audit/architecture-pilot.json','utf8'));
 const manual=JSON.parse(fs.readFileSync('docs/course-audit/shared-manual-navigation.json','utf8'));
 const manualCurrent=manual.items.filter(row=>row.replacement!==null);
+const hubs=JSON.parse(fs.readFileSync('docs/course-audit/shared-course-hubs.json','utf8')).items.filter(row=>row.replacement!==null);
 const countRoutes=rows=>new Set(rows.map(r=>r.route)).size;
 const total=parts.reduce((n,p)=>n+p.items,0),topics=parts.reduce((n,p)=>n+p.topics,0);
 const lines=[
@@ -44,11 +45,13 @@ const lines=[
  '- [Machine execution path](architecture-pilot.json): '+machine.items.length+' current items across '+countRoutes(machine.items)+' route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).',
  '- [Manual and reference navigation](shared-manual-navigation.json): '+manualCurrent.length+' current items across '+countRoutes(manualCurrent)+' route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.',
  '',
+ '- [Landing and part hubs](shared-course-hubs.json): '+hubs.length+' current fields across '+countRoutes(hubs)+' canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).',
+ '',
  'These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.',
  '',
  '## Remaining epic scope',
  '',
- '- Reconcile the landing, all nine part overviews and hub navigation, setup, command workspace, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
+ '- Reconcile shared header/drawer navigation, setup, command workspace, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
  '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
  '- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the continuous learner-owned TinyDB milestones described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
  '',

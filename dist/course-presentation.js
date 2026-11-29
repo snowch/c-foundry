@@ -34,15 +34,15 @@
     "<small>C17 programming</small>",
   );
   const summaries = [
-    "Write C programs using values, branches, loops, functions, arrays and strings.",
-    "Use pointers, manage allocated memory, structure data and work with files.",
-    "Measure algorithmic cost and implement searching, sorting and recursion.",
-    "Build lists, queues, hash tables, trees, heaps and graphs.",
-    "Define tables, parse commands, execute queries and save records.",
-    "Organise pages and indexes, plan queries and test recovery.",
-    "Make C programs and stored formats portable across compilers and platforms.",
-    "Coordinate threads with locks, condition variables and atomic operations.",
-    "Manage multiple clients, isolation, snapshots, queries and storage maintenance.",
+    "Write and run small C programs, read documentation, and explain values, branches, loops, functions, arrays and strings.",
+    "Trace pointers, manage allocated memory, organize structured data, and read and write files.",
+    "Compare how algorithms grow with input size, then implement searching, sorting and recursion.",
+    "Build and test lists, queues, hash tables, trees, heaps and graphs in C.",
+    "Build bounded TinyDB components for rows, parsing, query execution and persistence.",
+    "Extend the database models with pages, indexes, query planning and recovery checks.",
+    "Investigate C standards, numeric limits, compiler differences and portable file formats.",
+    "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
+    "Extend bounded database models for multiple clients, isolation, snapshots, queries and storage maintenance.",
   ];
   const courseParts = COURSE.parts.map((title, index) => {
     const chapters = COURSE.chapters
@@ -68,7 +68,7 @@
       href: "#/part/" + (index + 1),
       summary: summaries[index],
       requirement: index
-        ? "Builds on Part " + index + ": " + COURSE.parts[index - 1] + "."
+        ? "Assumes the material in Part " + index + ": " + COURSE.parts[index - 1] + "."
         : "No previous programming experience required.",
       chapters,
       lessons: chapters.flatMap((c) => c.lessons),
@@ -95,7 +95,7 @@
     choices = $("curriculum-view").querySelector(".course-outline"),
     art = cover.querySelector("figure");
   choices.innerHTML =
-    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">Work through the parts in order. Open a part to see its chapters and lessons.</p><div class="foundry-lab-grid" id="course-cards"></div>';
+    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">If you are new to C, start with Part 1 and work through the parts in order. Open a part to see its chapters, readings and practice links.</p><div class="foundry-lab-grid" id="course-cards"></div>';
   const partPage = document.createElement("section");
   partPage.id = "foundry-lab-page";
   $("curriculum-view").append(partPage);
@@ -151,7 +151,7 @@
       partPage.innerHTML = foundryHub.overview(part, done, last(), "#/course");
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);
-        section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice complete</span>':''}</a>`).join(' · ')+'</p>');
+        section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice marked complete</span>':''}</a>`).join(' · ')+'</p>');
       });
       const previous = courseParts[part.number - 2],
         next = courseParts[part.number];
@@ -191,7 +191,7 @@
         courseParts.filter((p) => p.lessons.every((l) => done(l.id))).length +
         " / " +
         courseParts.length +
-        " parts complete";
+        " parts with all lessons marked complete";
       const target = foundryHub.destination(
           courseParts.flatMap((p) => p.lessons),
           done,
@@ -206,7 +206,7 @@
       $("course-start-context").textContent =
         "This course has " +
         courseParts.length +
-        " parts. Each part contains chapters; each chapter contains lessons.";
+        " parts. Each part contains chapters and lessons. Reading marks track your own progress; practice checks and machine transfer checks are separate.";
       document.title = "C Foundry · All parts";
     }
   }
