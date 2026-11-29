@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1171678,
-  "sha256": "cca8b77a4898031aa7940464f979a88a99899897fca5bfb9a2f2ea89db3e7b90",
+  "bytes": 1174085,
+  "sha256": "804033fd2f4405a7d8d157a099eff8961be33d06cc597a0f9c60f2ff896c3441",
   "files": [
     {
       "path": "LICENSE",
@@ -961,8 +961,8 @@
     },
     {
       "path": "native/chapters/standards-evolution/README.md",
-      "bytes": 12267,
-      "sha256": "fdedd25250855090a54ab8b3adce806469b64f309b6054672b299f23008df4a6"
+      "bytes": 15212,
+      "sha256": "22a177a208e8e6f15b4e4aa74d87508d647cfb4bb7a2645289aa4b6f343c794f"
     },
     {
       "path": "native/chapters/strategies/README.md",
@@ -3226,33 +3226,33 @@
     },
     {
       "path": "native/examples/standards-evolution-1/README.md",
-      "bytes": 3508,
-      "sha256": "4e42997203630fedd03c92b3914e8a7fc2a860f01163463974f40803b71822c5"
+      "bytes": 4185,
+      "sha256": "9f2c77ed56a0aaa8ffeb7b29c82d93adb01710b7703d74c7ab47e1b1325811b9"
     },
     {
       "path": "native/examples/standards-evolution-1/main.c",
-      "bytes": 286,
-      "sha256": "2911d60d23f94a13a339b939f554797586c49b73c0939d2c53f0008d8bae85fe"
+      "bytes": 262,
+      "sha256": "6c3d034396a4c3bd1b4482ad4fe7b67e2f5f7ad2f18643db5ceab6a65447b321"
     },
     {
       "path": "native/examples/standards-evolution-2/README.md",
-      "bytes": 3741,
-      "sha256": "7d334f7bba6163b16bc072800da5d60bf6b5a3117f3f4db34aa2d64259903bc2"
+      "bytes": 4627,
+      "sha256": "ed7669589c456d00712e95e16e764283f674b66536a3aa50ea27d2a6ea686e61"
     },
     {
       "path": "native/examples/standards-evolution-2/main.c",
-      "bytes": 419,
-      "sha256": "43462ddc1e2fa6c0b20a5a1f1934595ec461bc74d0bb17db70e29461c8cf5c6c"
+      "bytes": 583,
+      "sha256": "58e02859ed8ebad16f0d229da35c8e8ef05025172e61d2d1a606402440170aef"
     },
     {
       "path": "native/examples/standards-evolution-3/README.md",
-      "bytes": 4150,
-      "sha256": "efe728d4731a659be64987f8104cdaaaa11bb50a72501b15e3407ec7cadcf2ec"
+      "bytes": 4768,
+      "sha256": "a4ac5d0d03c33ea12d3073e2b6934d4acae03b4d0f6ccb30b975904e69c5c41e"
     },
     {
       "path": "native/examples/standards-evolution-3/main.c",
-      "bytes": 327,
-      "sha256": "0bd60238434aeb29b4b37d8782afe017f157cf6c2319c30df37e26337987296f"
+      "bytes": 273,
+      "sha256": "0eb7cc4053d49ebc999039616aa1d078302183b4994081d44942e859c1c35e52"
     },
     {
       "path": "native/examples/strategies-1.c",
@@ -3331,8 +3331,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 47712,
-      "sha256": "8fbd9d03b5b1972f43a3c8d5415a051ef3e6ca5e5d69e3da09de8211951b4c55"
+      "bytes": 47806,
+      "sha256": "e44974b294198bd0c3ef861c5c50aa08de880a1ce1c2e4b768664234c72f9d5b"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4271,8 +4271,8 @@
     },
     {
       "path": "tools/standards.py",
-      "bytes": 1851,
-      "sha256": "901b0313c9920440f81a5156a27a26c0c3a25d11011b672a7c2bfc1a1be2bc7a"
+      "bytes": 3674,
+      "sha256": "d0ed7960bb1ffb9ebb0bbc5878e5621829d9e2ff62eb5e763c2f7fd2ddccc56a"
     },
     {
       "path": "tools/sync_part1.cjs",

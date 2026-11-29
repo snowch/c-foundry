@@ -1418,7 +1418,7 @@
     {
       "name": "C89/C90, C99, C11, C17, and C23",
       "input": "",
-      "expected": "C17_or_later=1 C11_or_later=1",
+      "expected": "revision=201710 C17_or_later=1 C11_or_later=1",
       "sources": [
         "standards-evolution-1/main.c"
       ]
@@ -1428,7 +1428,7 @@
     {
       "name": "Language standards versus compiler extensions",
       "input": "",
-      "expected": "wide_at_least64=1",
+      "expected": "branch=uint64_fallback storage_bits=64 threshold=64 pass=1 preserves_uint64=1",
       "sources": [
         "standards-evolution-2/main.c"
       ]
@@ -1438,7 +1438,7 @@
     {
       "name": "Choosing a baseline and checking feature support",
       "input": "",
-      "expected": "mode=C17 fallback_selected",
+      "expected": "revision=201710 branch=revision_below_202311",
       "sources": [
         "standards-evolution-3/main.c"
       ]

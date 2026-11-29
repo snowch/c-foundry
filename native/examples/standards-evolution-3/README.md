@@ -8,7 +8,7 @@ Feature detection should test the facility you need. A standard-version test alo
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The example selects a conservative C17 fallback at the course’s default language mode. A separate compile probe can attempt a C23-only facility under -std=c23 and report whether that compiler/library combination accepts it. Treat a failed probe as a result to handle, not permission to silently change the project’s semantics.
+This checks whether the claimed macro is at least 202311L; a provisional older C2x macro can coexist with implemented C23 features. Neither branch uses a C23 feature. An actual probe compiles a small source using the exact facility, then links and runs it where relevant. The standards-matrix command reports these stages and diagnostics separately; unsupported optional features do not imply the entire compiler is unusable. A fallback must preserve the actual needed contract.
 
 ### Select a facility using evidence from the actual toolchain
 
@@ -19,31 +19,28 @@ Start with a required facility and the chosen C language baseline. Compile and, 
 ### main.c
 
 ```c
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-int main(void) {
-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
-  puts("mode=C23 feature_probe_required");
+#ifdef __STDC_VERSION__
+#define REVISION __STDC_VERSION__
 #else
-  puts("mode=C17 fallback_selected");
+#define REVISION 0L
 #endif
+int main(void) {
+  printf("revision=%ld branch=%s\n",(long)REVISION,
+         REVISION>=202311L?"revision_at_least_202311":"revision_below_202311");
   return 0;
 }
 ```
 
+**Predict before running:** Does the macro branch itself compile or link any C23 facility?
+
 Output:
 
 ```text
-mode=C17 fallback_selected
+revision=201710 branch=revision_below_202311
 ```
 
-The checked example is intentionally compiled as C17. The standards-matrix command performs newer-mode experiments without making this page depend on full C23 support.
+The C17 runner prints revision 201710 and below-202311 branch. This does not compile a newer facility. The separate standards-matrix uses actual source probes such as typeof_unqual and uint64_t and distinguishes compile, link, run and diagnostics.
 
 **Watch for:** Do not use an unchecked newer feature merely because a compiler accepts the language-mode flag.
 
@@ -58,7 +55,9 @@ A compile/link probe of that actual facility. Language and library support can v
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/3). In main.c, change the fallback message from mode=C17 fallback_selected to mode=pre-C23 fallback_selected. Run code. Which condition selects the fallback? Use make standards-matrix at ~/work/c-foundry in Browser Linux to see accepted modes separately from feature support.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/3). Run the starter, then run make standards-matrix in Browser Linux. Choose typeof_unqual under C17 and the available C23/C2x mode. Compare the actual compile/link/run stages and diagnostic from an unsupported configuration; do not infer support from a flag or macro alone.
+
+**Extend the example:** Use the explicit PROBES dictionary in tools/standards.py as positive and negative source templates. Record one working facility and one rejected mode/facility combination; preserve the diagnostic. A build may define a capability macro only after the relevant probe succeeds, with a separately tested fallback.
 
 ### References and help
 

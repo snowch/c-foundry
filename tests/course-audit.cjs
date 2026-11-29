@@ -33,7 +33,8 @@ const ledgers = [
   ['bplus-trees', '27'],
   ['planning', '28'],
   ['recovery', '29'],
-  ['ship', '30']
+  ['ship', '30'],
+  ['standards-evolution', '31']
 ];
 const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -337,6 +338,12 @@ function collect(chapterId, revision, overrides = {}) {
             add(route, source, field, element.textContent.trim(), element.matches('pre,a,button') ? 'literal' : 'prose');
           }
         }
+        if (chapterId === 'standards-evolution') {
+          const tool = 'tools/standards.py';
+          for (const [index, line] of sourceText(tool).split('\n').entries()) {
+            if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
+          }
+        }
         if (chapterId === 'ship') {
           const exists = path => revision
             ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', path], { encoding: 'utf8' }).trim()
@@ -630,5 +637,11 @@ if (mode === '--diff') {
     assert.throws(() => reconcile(collect('ship', undefined, { [checker]: changed }),
       'ship', shipAudit), /check_release_fixture\.py output\.line/);
   }
+  const standardsTool = 'tools/standards.py';
+  const standardsAudit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-31.json', 'utf8'));
+  const standardsSource = fs.readFileSync(standardsTool, 'utf8');
+  const changedProbe = mutate(standardsSource, "print('    diagnostic:', line)", "print('    unreviewed diagnostic:', line)");
+  assert.throws(() => reconcile(collect('standards-evolution', undefined, { [standardsTool]: changedProbe }),
+    'standards-evolution', standardsAudit), /tools\/standards\.py line/);
   console.log('PASS chapter audit mutation checks');
 }

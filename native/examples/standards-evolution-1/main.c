@@ -1,13 +1,11 @@
-#include <limits.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
+#ifdef __STDC_VERSION__
+#define REVISION __STDC_VERSION__
+#else
+#define REVISION 0L
+#endif
 int main(void) {
-  printf("C17_or_later=%d C11_or_later=%d\n", __STDC_VERSION__ >= 201710L,
-         __STDC_VERSION__ >= 201112L);
+  printf("revision=%ld C17_or_later=%d C11_or_later=%d\n",
+         (long)REVISION,REVISION>=201710L,REVISION>=201112L);
   return 0;
 }

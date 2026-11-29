@@ -1916,6 +1916,21 @@ const chapters = {
       4: [{ edits:[['limit=32','limit=128']],output:'rows=8 absent_scan_comparisons=8 found=0\nrows=32 absent_scan_comparisons=32 found=0\nrows=128 absent_scan_comparisons=128 found=0' }]
     },
     tables:{3:['0','8','16','23','24']}
+  },
+  'standards-evolution': {
+    practices: [],
+    standardsWorkshop: true,
+    starters:[
+      'revision=201710 C17_or_later=1 C11_or_later=1',
+      'branch=uint64_fallback storage_bits=64 threshold=64 pass=1 preserves_uint64=1',
+      'revision=201710 branch=revision_below_202311'
+    ],
+    variants:{
+      1:[],
+      2:[{edits:[['threshold=64','threshold=128']],output:'branch=uint64_fallback storage_bits=64 threshold=128 pass=0 preserves_uint64=1'}],
+      3:[]
+    },
+    tables:{1:['C90','C99','C11','C17','C23']}
   }
 };
 
@@ -2050,7 +2065,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop || cases.executionWorkshop || cases.persistenceNative || cases.pageWorkshop || cases.bplusWorkshop || cases.planningWorkshop || cases.recoveryWorkshop || cases.shipNative || cases.standardsWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2526,6 +2541,45 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=6');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=6');
+    }
+    if (cases.standardsWorkshop) {
+      await page.goto(url+'#/chapter/standards-evolution/2');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const starter=await page.evaluate(()=>authoredLessons.content['standards-evolution'].topics['2'].code);
+      const enabled=edited(starter,[['FORCE_PORTABLE 1','FORCE_PORTABLE 0']]);
+      await editor.fill(enabled);
+      async function observeWidth(threshold) {
+        await page.locator('#run-button').click();
+        await page.waitForFunction(()=>!document.querySelector('#editor').readOnly);
+        assert.equal(await page.locator('#engine-status').textContent(),'Run finished');
+        const result=await page.locator('#output').textContent();
+        const m=/^branch=(extension|uint64_fallback) storage_bits=(\d+) threshold=(\d+) pass=([01]) preserves_uint64=1$/.exec(result);
+        assert.ok(m,result);
+        const width=Number(m[2]);
+        assert.equal(Number(m[3]),threshold);
+        assert.equal(Number(m[4]),Number(width>=threshold));
+        assert.equal(width,m[1]==='extension'?128:64);
+        return width;
+      }
+      const width=await observeWidth(64);
+      await editor.fill(edited(enabled,[['threshold=64','threshold=128']]));
+      assert.equal(await observeWidth(128),width);
+      console.log('Observed inline optional wide storage bits='+width);
+      await page.locator('.native-alternative > summary').click();
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make example EXAMPLE=standards-evolution-2 RUN_ONLY=1');
+      const tools=page.locator('#linux-source-tools');
+      if (!await tools.evaluate(element=>element.open)) await tools.locator(':scope > summary').click();
+      const path='native/examples/standards-evolution-2/main.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      await page.locator('#linux-source-file').selectOption(path);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(path,'utf8'));
+      await page.goto(url+'#/chapter/standards-evolution/practice');
+      const practice=page.locator('.practice-content');
+      assert.match(await practice.textContent(),/cat tools\/standards\.py/);
+      assert.equal(await practice.locator('.launch-command').textContent(),'make standards-matrix');
+      await practice.getByRole('link',{name:'Open Browser Linux'}).click();
+      assert.equal(await page.locator('#linux-command').textContent(),'make standards-matrix');
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
