@@ -1,5 +1,7 @@
 # Course audit
 
+[Current complete chapter inventory and remaining shared/architecture scope](coverage.md). This report is reconciled against the actual curriculum and ledgers; it does not imply independent approval or epic completion.
+
 Review one chapter at a time against its source revision. Chapter 1 follows the sentence-level maintainer review and the interaction guidance for full source, manual controls, and modeled state. [Issue #13](https://github.com/snowch/c-foundry/issues/13) · [Chapter 1 review](https://github.com/snowch/c-foundry/issues/13#issuecomment-7242737266) · [Interaction guidance](https://github.com/snowch/c-foundry/issues/13#issuecomment-7243735634)
 
 ## Chapter 1 · Your first C program

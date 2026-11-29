@@ -1,0 +1,61 @@
+// Reconcile the chapter ledger index against the actual curriculum, not a count
+// pasted into the README. Separate authored coverage from independent review.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context={window:{}};vm.runInNewContext(fs.readFileSync('dist/course.js','utf8'),context);
+const course=context.window.COURSE;
+const parts=course.parts.map(title=>({title,chapters:0,topics:0,routes:new Set(),items:0}));
+const allRoutes=new Set(),chapters=[];
+for(const chapter of course.chapters){
+ const file='chapter-'+String(chapter.number).padStart(2,'0')+'.json';
+ const ledger=JSON.parse(fs.readFileSync('docs/course-audit/'+file,'utf8'));
+ assert.equal(ledger.chapter,chapter.number);assert.equal(ledger.part,chapter.part+1);
+ const routes=Object.keys(ledger.routes),root='#/chapter/'+chapter.id;
+ assert.ok(routes.includes(root),root+' missing overview');
+ for(const topic of chapter.topics)assert.ok(routes.includes(root+'/'+topic.id),root+'/'+topic.id);
+ for(const lab of chapter.labs)assert.ok(routes.includes('#/lesson/'+lab),lab+' missing graded route');
+ assert.equal(ledger.reviewedItems,Object.values(ledger.routes).reduce((n,r)=>n+r.reviewedItems,0));
+ const part=parts[chapter.part];part.chapters++;part.topics+=chapter.topics.length;part.items+=ledger.reviewedItems;
+ routes.forEach(route=>{part.routes.add(route);allRoutes.add(route);});
+ chapters.push({chapter,file,items:ledger.reviewedItems,routes:routes.length});
+}
+const machine=JSON.parse(fs.readFileSync('docs/course-audit/architecture-pilot.json','utf8'));
+const manual=JSON.parse(fs.readFileSync('docs/course-audit/shared-manual-navigation.json','utf8'));
+const manualCurrent=manual.items.filter(row=>row.replacement!==null);
+const countRoutes=rows=>new Set(rows.map(r=>r.route)).size;
+const total=parts.reduce((n,p)=>n+p.items,0),topics=parts.reduce((n,p)=>n+p.topics,0);
+const lines=[
+ '# Curriculum audit coverage — source inventory',
+ '',
+ 'This report is mechanically reconciled against the current tree. An inventory item may be a sentence, code measurement, label, link, state, or native-source entry; counts are not a measure of learning mastery. Independent approval and current-head CI are tracked on each GitHub PR, not implied by this report.',
+ '',
+ '| Part | Chapter ledgers | Reading routes | Distinct chapter-ledger routes | Current items |',
+ '|---|---:|---:|---:|---:|',
+ ...parts.map((p,i)=>'| '+(i+1)+'. '+p.title+' | '+p.chapters+' | '+p.topics+' | '+p.routes.size+' | '+p.items+' |'),
+ '| **Total** | **'+chapters.length+'** | **'+topics+'** | **'+allRoutes.size+'** | **'+total+'** |',
+ '',
+ 'Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.',
+ '',
+ '| Chapter | Routes in ledger | Current items |',
+ '|---|---:|---:|',
+ ...chapters.map(r=>'| ['+r.chapter.number+'. '+r.chapter.title+']('+r.file+') | '+r.routes+' | '+r.items+' |'),
+ '',
+ '## Other audited surfaces',
+ '',
+ '- [Architecture pilot](architecture-pilot.json): '+machine.items.length+' current items across '+countRoutes(machine.items)+' route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).',
+ '- [Manual and reference navigation](shared-manual-navigation.json): '+manualCurrent.length+' current items across '+countRoutes(manualCurrent)+' route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten.',
+ '',
+ 'These counts are separate from the chapter totals because the same reading content or control can appear in more than one surface.',
+ '',
+ '## Remaining epic scope',
+ '',
+ '- Reconcile the landing, all nine part overviews and hub navigation, setup, command workspace, Browser Linux (launch variants, source and terminal controls), capstone, optional TSan reading, and shared dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
+ '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
+ '- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the continuous learner-owned TinyDB milestones described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
+ '',
+ 'Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.',
+ ''
+];
+const rendered=lines.join('\n'),path='docs/course-audit/coverage.md';
+if(process.argv.includes('--write'))fs.writeFileSync(path,rendered);
+else assert.equal(fs.readFileSync(path,'utf8'),rendered,'Coverage report is stale');
+console.log('PASS audit coverage: '+chapters.length+' chapters, '+topics+' readings, '+allRoutes.size+' chapter routes, '+total+' chapter items');

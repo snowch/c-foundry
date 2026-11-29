@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1259486,
-  "sha256": "6691e3857eecab4a415a1d439fadd5a2e0ede849f0dd98e0cc74332924107767",
+  "bytes": 1261465,
+  "sha256": "79bee2d94d989e32c2ed7019175c31b0a27b9c4f2786fd3a0c4ff9a0f477c83b",
   "files": [
     {
       "path": "LICENSE",
@@ -4583,6 +4583,11 @@
       "path": "tools/project.py",
       "bytes": 1512,
       "sha256": "5d8c0bba9f61f67fd829cda39928dea61a897245b2b80e23f1ecc2f9e3be1cd8"
+    },
+    {
+      "path": "tools/report_course_audit.cjs",
+      "bytes": 5238,
+      "sha256": "fc28d782225ab812a8a3070b5d31109ad706228c8681e91f32c5389cee3b4dc8"
     },
     {
       "path": "tools/standards.py",
