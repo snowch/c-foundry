@@ -1,5 +1,5 @@
 {
-  "baseline": "3ba71156460ea1312534b3c313129f568f598a04",
+  "baseline": "a25734e8ae27bad07f968f858c2b816afe323690",
   "scope": "Exact prior machine-route inventory compared with the current loop extension, including deterministic state and shared navigation changes.",
   "items": [
     {"route":"/architecture","source":"dist/architecture.js","field":"root/nav[0]@aria-label","original":"Machine execution path","replacement":"Machine execution path","disposition":"pass","rationale":"Retain existing audited source, state or label."},

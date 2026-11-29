@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
-const baseline='3ba71156460ea1312534b3c313129f568f598a04';
+const baseline='a25734e8ae27bad07f968f858c2b816afe323690';
 const ledgerPath='docs/course-audit/architecture-pilot.json',deltaPath='docs/course-audit/architecture-loop-delta.json';
 const current=JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
 const key=row=>JSON.stringify([row.route,row.source,row.field]);

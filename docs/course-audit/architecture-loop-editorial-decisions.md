@@ -1,5 +1,7 @@
 # Loop control, backedge and accumulation (#13)
 
+Immediate exact baseline: corrected workspace head `a25734e8ae27bad07f968f858c2b816afe323690`.
+
 This seventh machine slice is embedded in control-flow/3 and on the
 standalone machine path. The original C loop remains editable and independent;
 the new model describes only the recorded complete GCC x86-64 -O1 function.
