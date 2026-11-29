@@ -1623,6 +1623,49 @@ const chapters = {
       ]
     },
     tables: { 3: ['Invalid row','Valid existing ID','Valid new ID, full table','Valid new ID, spare capacity'] }
+  },
+  parsing: {
+    practices: [],
+    parsingWorkshop: true,
+    starters: [
+      '[0,6) WORD(SELECT)\n[7,8) STAR\n[9,13) WORD(FROM)\n[14,20) WORD(people)\n[20,21) SEMI\n[21,21) END\nwords=3 numbers=0 strings=0 punctuation=2',
+      "string=[Ada Lovelace] bytes=12\nstring=[O'Brien] bytes=7\nunterminated=1",
+      'valid=1 second_rejected=1 trailing=1\nretained_insert=1 id=1 name=Ada score=90',
+      'select=1 filtered=1 id=7\ninsert=1 id=1 name=Ada score=90',
+      'accepted\nschema expected=valid kind, positive inserted ID and terminated nonempty name\ngrammar offset=39 expected=RP\nrows=1 first=2 | Grace | 80'
+    ],
+    variants: {
+      1: [
+        { edits: [['SELECT * FROM people;', 'SELECT * FROM people WHERE id = 7;']], output:'[0,6) WORD(SELECT)\n[7,8) STAR\n[9,13) WORD(FROM)\n[14,20) WORD(people)\n[21,26) WORD(WHERE)\n[27,29) WORD(id)\n[30,31) EQUAL\n[32,33) NUMBER(7)\n[33,34) SEMI\n[34,34) END\nwords=5 numbers=1 strings=0 punctuation=3' },
+        { restoreBefore:true, edits: [['SELECT * FROM people;', 'abcdefghijklmnopqrstuvwxyzABCDE']], output:'[0,31) WORD(abcdefghijklmnopqrstuvwxyzABCDE)\n[31,31) END\nwords=1 numbers=0 strings=0 punctuation=0' },
+        { restoreBefore:true, edits: [['SELECT * FROM people;', 'abcdefghijklmnopqrstuvwxyzABCDEF']], output:'[0,31) BAD\nwords=0 numbers=0 strings=0 punctuation=0' },
+        { restoreBefore:true, edits: [['SELECT * FROM people;', '4294967295']], output:'[0,10) NUMBER(4294967295)\n[10,10) END\nwords=0 numbers=1 strings=0 punctuation=0' },
+        { restoreBefore:true, edits: [['SELECT * FROM people;', '4294967296']], output:'[0,9) BAD\nwords=0 numbers=0 strings=0 punctuation=0' },
+        { restoreBefore:true, edits: [['SELECT * FROM people;', '?']], output:'[0,1) BAD\nwords=0 numbers=0 strings=0 punctuation=0' }
+      ],
+      2: [
+        { edits: [["'Ada Lovelace'", "''"]], output:"string=[] bytes=0\nstring=[O'Brien] bytes=7\nunterminated=1" },
+        { restoreBefore:true, edits: [["'Ada Lovelace'", "'abcdefghijklmnopqrstuvwxyzABCDE'"]], output:"string=[abcdefghijklmnopqrstuvwxyzABCDE] bytes=31\nstring=[O'Brien] bytes=7\nunterminated=1" },
+        { restoreBefore:true, edits: [["'Ada Lovelace'", "'abcdefghijklmnopqrstuvwxyzABCDEF'"]], output:'BAD\nunterminated=1' },
+        { restoreBefore:true, edits: [["'Ada Lovelace'", "'abcdefghijklmnopqrstuvwxyzABCD'''"]], output:"string=[abcdefghijklmnopqrstuvwxyzABCD'] bytes=31\nstring=[O'Brien] bytes=7\nunterminated=1" }
+      ],
+      3: [
+        { edits: [['"SELECT * FROM people", &s', '"SELECT * FROM people;", &s']], output:'valid=1 second_rejected=0 trailing=1\nretained_insert=0 id=0 name= score=0' },
+        { restoreBefore:true, edits: [['90);", &s', '90); \\t", &s']], output:'valid=1 second_rejected=1 trailing=1\nretained_insert=1 id=1 name=Ada score=90' }
+      ],
+      4: [
+        { edits: [['id = 7', 'id = 3']], output:'select=1 filtered=1 id=3\ninsert=1 id=1 name=Ada score=90' },
+        { edits: [[' WHERE id = 7', '']], output:'select=1 filtered=0 id=0\ninsert=1 id=1 name=Ada score=90' },
+        { restoreBefore:true, edits: [['id = 7', 'id = 0'], ["'Ada'", "'O''Brien'"]], output:"select=1 filtered=1 id=0\ninsert=1 id=1 name=O'Brien score=90" }
+      ],
+      5: [
+        { edits: [["(0, 'Ada', 90)", "(1, 'Ada', 90)"]], output:'accepted\naccepted\ngrammar offset=39 expected=RP\nrows=2 first=2 | Grace | 80' },
+        { restoreBefore:true, edits: [["(0, 'Ada', 90)", "(1, '', 90)"]], output:'accepted\nschema expected=valid kind, positive inserted ID and terminated nonempty name\ngrammar offset=39 expected=RP\nrows=1 first=2 | Grace | 80' },
+        { restoreBefore:true, edits: [["(0, 'Ada', 90)", "(4294967296, 'Ada', 90)"]], output:'accepted\nlexical offset=27 expected=NUMBER\ngrammar offset=39 expected=RP\nrows=1 first=2 | Grace | 80' },
+        { restoreBefore:true, edits: [["(0, 'Ada', 90)", "(2, 'Ada', 90)"]], output:'accepted\nexecution expected=new key\ngrammar offset=39 expected=RP\nrows=1 first=2 | Grace | 80' }
+      ]
+    },
+    tables: {4:['INSERT','SELECT without WHERE','SELECT with WHERE'],5:['Grace, ID 2','Ada, ID 0','Missing )']}
   }
 };
 
@@ -1757,7 +1800,7 @@ async function verifyChapter(browser, url, chapter, cases) {
 
     await page.goto(url + '#/chapter/' + chapter);
     const practiceRoutes = cases.practices.map(id => '#/lesson/' + id);
-    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop) {
+    if (cases.nativeProject || cases.searchExplorer || cases.insertionWorkshop || cases.sortingWorkshop || cases.recursionWorkshop || cases.strategyWorkshop || cases.listWorkshop || cases.queueWorkshop || cases.hashWorkshop || cases.schedulerWorkshop || cases.graphWorkshop || cases.databaseWorkshop || cases.tablesWorkshop || cases.parsingWorkshop) {
       practiceRoutes.push('#/chapter/' + chapter + '/practice');
     }
     assert.deepEqual(await page.locator('.practice-list a').evaluateAll(links => links.map(link => link.hash)), practiceRoutes);
@@ -2028,6 +2071,15 @@ async function verifyChapter(browser, url, chapter, cases) {
       await editor.fill(source.slice(0, main) + tablesWorkshopFixture);
       await run('verified=8192');
     }
+    if (cases.parsingWorkshop) {
+      await page.goto(url + '#/chapter/' + chapter + '/practice');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      await page.getByRole('button', { name: 'parser.c', exact: true }).click();
+      assert.match(await editor.inputValue(), /bool parse\(/);
+      await page.getByRole('button', { name: 'main.c', exact: true }).click();
+      await editor.fill(fs.readFileSync('native/chapters/parsing/contract.c','utf8'));
+      await run('parser contract passed');
+    }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
       await page.locator('#practice-editor-host #editor').waitFor();
@@ -2058,6 +2110,95 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.locator('#check-button').click();
       await page.waitForFunction(() => document.querySelector('#engine-status').textContent === 'Practice checks finished');
       assert.equal(await page.locator('#test-count').textContent(), reference.cases + '/' + reference.cases);
+    }
+    if (cases.parsingWorkshop) {
+      const legacy = '#include <stdio.h>\nint main(void) { puts("my existing single-file draft"); return 0; }\n';
+      await page.evaluate(({ legacy }) => {
+        const key='c-foundry-v1', state=JSON.parse(localStorage.getItem(key));
+        const id='example-parsing-1';
+        state.drafts[id]=legacy;
+        delete state.fileDrafts[id];
+        delete state.multiFileDrafts[id];
+        delete state.replacements[id];
+        localStorage.setItem(key, JSON.stringify(state));
+      }, { legacy });
+      await page.goto(url + '#/chapter/parsing/1');
+      await page.reload();
+      await editor.waitFor();
+      assert.equal(await editor.inputValue(), legacy);
+      assert.equal(await page.locator('#source-files').isVisible(), false);
+      await run('my existing single-file draft');
+      const tools = page.locator('#editor-tools');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#reset-button').click();
+      await page.getByRole('button', { name:'lexer.c', exact:true }).waitFor();
+      await run(cases.starters[0]);
+      await editor.fill('#include <stdio.h>\nint main(void) { puts("new draft without lexer include"); return 0; }\n');
+      await page.reload();
+      await page.getByRole('button', { name:'lexer.c', exact:true }).waitFor();
+      await run('new draft without lexer include');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#undo-replace-button').click();
+      assert.equal(await editor.inputValue(), legacy);
+      assert.equal(await page.locator('#source-files').isVisible(), false);
+      await run('my existing single-file draft');
+
+      // Repeat with the full original lexer (not a trivial standalone test).
+      const fullLegacy = fs.readFileSync('tests/fixtures/parsing-1-legacy.c','utf8');
+      const unrelated = '/* unrelated saved source */';
+      await page.evaluate(({ fullLegacy, unrelated }) => {
+        const key='c-foundry-v1', state=JSON.parse(localStorage.getItem(key));
+        const id='example-parsing-1';
+        state.drafts[id]=fullLegacy;
+        state.drafts['example-functions-1']=unrelated;
+        delete state.fileDrafts[id]; delete state.multiFileDrafts[id];
+        localStorage.setItem(key,JSON.stringify(state));
+      }, { fullLegacy, unrelated });
+      await page.reload();
+      assert.equal(await editor.inputValue(), fullLegacy);
+      const second = await context.newPage();
+      second.on('pageerror', error => errors.push(error.message));
+      await second.goto(url+'#/chapter/parsing/1');
+      const secondEditor=second.locator('#editor'), secondTools=second.locator('#editor-tools');
+      await secondEditor.waitFor();
+      assert.equal(await secondEditor.inputValue(),fullLegacy);
+      if (!await secondTools.evaluate(element=>element.open)) await secondTools.locator('summary').click();
+      await second.locator('#reset-button').click();
+      await second.getByRole('button',{name:'lexer.c',exact:true}).waitFor();
+      const newMain=await secondEditor.inputValue();
+      await secondEditor.fill(newMain+'\n/* new layout B */\n');
+      const editedLegacy=fullLegacy+'\n/* legacy A remains standalone */\n';
+      await editor.fill(editedLegacy);
+      await page.reload();
+      assert.equal(await editor.inputValue(),editedLegacy);
+      assert.equal(await page.locator('#source-files').isVisible(),false);
+      await run('words=3 numbers=0 punctuation=2');
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('c-foundry-v1')).drafts['example-functions-1']),unrelated);
+      // A stale new-layout edit must not inherit the newer legacy main either.
+      await secondEditor.fill(newMain+'\n/* new layout B wins coherent bundle */\n');
+      await page.reload();
+      await page.getByRole('button',{name:'lexer.c',exact:true}).waitFor();
+      assert.equal(await editor.inputValue(),newMain+'\n/* new layout B wins coherent bundle */\n');
+      await run(cases.starters[0]);
+      // Concurrent edits within the same layout preserve different source files.
+      await second.reload();
+      await secondEditor.waitFor();
+      const latestMain=newMain+'\n/* main B same layout */\n';
+      await secondEditor.fill(latestMain);
+      await page.getByRole('button',{name:'lexer.h',exact:true}).click();
+      const editedHeader=(await editor.inputValue())+'\n/* header A */\n';
+      await editor.fill(editedHeader);
+      await second.getByRole('button',{name:'lexer.c',exact:true}).click();
+      const editedLexer=(await secondEditor.inputValue())+'\n/* lexer B */\n';
+      await secondEditor.fill(editedLexer);
+      await page.reload();
+      assert.equal(await editor.inputValue(),latestMain);
+      await page.getByRole('button',{name:'lexer.h',exact:true}).click();
+      assert.equal(await editor.inputValue(),editedHeader);
+      await page.getByRole('button',{name:'lexer.c',exact:true}).click();
+      assert.equal(await editor.inputValue(),editedLexer);
+      await run(cases.starters[0]);
+      await second.close();
     }
     assert.deepEqual(errors, []);
     console.log('PASS ' + chapter + ' browser starters, edits, restored examples, models and graded practices');

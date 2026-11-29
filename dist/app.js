@@ -8,10 +8,11 @@
       return saved&&typeof saved==='object'?saved:null;
     }catch(_){return null;}
   }
-  let state={drafts:{},fileDrafts:{},inputs:{},replacements:{},completed:[],selected:'hello',
+  let state={drafts:{},fileDrafts:{},multiFileDrafts:{},inputs:{},replacements:{},completed:[],selected:'hello',
     ...(readSaved('sessionStorage')||readSaved('localStorage'))};
   if(!state.drafts||typeof state.drafts!=='object')state.drafts={};
   if(!state.fileDrafts||typeof state.fileDrafts!=='object')state.fileDrafts={};
+  if(!state.multiFileDrafts||typeof state.multiFileDrafts!=='object')state.multiFileDrafts={};
   if(!state.inputs||typeof state.inputs!=='object')state.inputs={};
   state.results??={};state.predictions??={};
   if(!state.replacements||typeof state.replacements!=='object')state.replacements={};
@@ -24,11 +25,36 @@
   let baseline=JSON.parse(JSON.stringify(state));
   function save(){
     const latest=readSaved('sessionStorage')||readSaved('localStorage');
-    if(latest){for(const field of ['drafts','fileDrafts','inputs','replacements','results','predictions']){
-      const merged={...(latest[field]||{})},own=state[field]||{},before=baseline[field]||{};
-      for(const id of new Set([...Object.keys(own),...Object.keys(before)]))if(JSON.stringify(own[id])!==JSON.stringify(before[id])){if(own[id]===undefined)delete merged[id];else merged[id]=own[id];}
-      state[field]=merged;
-    }state.completed=[...new Set([...(latest.completed||[]),...state.completed])].filter(id=>LESSONS.some(l=>l.id===id&&!l.isExample));}
+    const active=LESSONS[selected],wasLegacy=legacyDraft(active);
+    if(latest){
+      const sourceFields=['drafts','fileDrafts','multiFileDrafts'];
+      const wholeSource=new Set();
+      for(const l of LESSONS.filter(item=>item.legacySingleFile)){
+        const changed=sourceFields.some(field=>JSON.stringify(state[field]?.[l.id])!==JSON.stringify(baseline[field]?.[l.id]));
+        const cleared=sourceFields.every(field=>state[field]?.[l.id]===undefined);
+        // A layout switch or Reset must reconcile the entire source bundle.
+        // Within the same layout, preserve independent edits to main and helper files.
+        if(changed&&(cleared||legacyDraft(l,state)!==legacyDraft(l,latest)))wholeSource.add(l.id);
+      }
+      for(const field of [...sourceFields,'inputs','replacements','results','predictions']){
+        const merged={...(latest[field]||{})},own=state[field]||{},before=baseline[field]||{};
+        const ids=new Set([...Object.keys(own),...Object.keys(before),...(sourceFields.includes(field)?wholeSource:[])]);
+        for(const id of ids)if((sourceFields.includes(field)&&wholeSource.has(id))||JSON.stringify(own[id])!==JSON.stringify(before[id])){
+          if(field==='fileDrafts'&&!wholeSource.has(id)&&LESSONS.some(l=>l.id===id&&l.legacySingleFile)&&own[id]!==undefined){
+            const files={...(merged[id]||{})},local=own[id],prior=before[id]||{};
+            for(const name of new Set([...Object.keys(local),...Object.keys(prior)]))if(JSON.stringify(local[name])!==JSON.stringify(prior[name])){
+              if(local[name]===undefined)delete files[name];else files[name]=local[name];
+            }
+            merged[id]=files;
+          }else if(own[id]===undefined)delete merged[id];else merged[id]=own[id];
+        }
+        state[field]=merged;
+      }
+      state.completed=[...new Set([...(latest.completed||[]),...state.completed])].filter(id=>LESSONS.some(l=>l.id===id&&!l.isExample));
+    }
+    // If a different tab changed the layout and this tab had no source edit,
+    // adopt its source and tabs together before this editor can accept another edit.
+    if(wasLegacy!==legacyDraft(active))renderSourceTabs();
     const value=JSON.stringify(state);
     let warning='';
     try{
@@ -136,12 +162,21 @@
   }
   function lines(){$('line-numbers').textContent=Array.from({length:$('editor').value.split('\n').length},(_,i)=>i+1).join('\n');$('line-numbers').scrollTop=$('editor').scrollTop;}
   function showView(next){view=next;['lab','curriculum','capstone','preview','complexity','setup','workspace','linux'].forEach(v=>$(v+'-view').hidden=v!==next);document.querySelectorAll('[data-view]').forEach(b=>{const readingTopic=next==='preview'&&!!document.querySelector('#preview-content .topic-content');const active=(b.dataset.view==='lab'&&(next==='lab'||readingTopic))||(b.dataset.view==='curriculum'&&(next==='curriculum'||(!readingTopic&&['preview','complexity','setup'].includes(next))));b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});const cliNav=document.querySelector('.topbar a[href="#/workspace"]');cliNav?.classList.toggle('active',next==='workspace');cliNav?.setAttribute('aria-current',next==='workspace'?'page':'false');const linuxNav=$('linux-nav');linuxNav?.classList.toggle('active',next==='linux');linuxNav?.setAttribute('aria-current',next==='linux'?'page':'false');nav();}
-  function sourceFiles(){const l=LESSONS[selected];return Object.fromEntries(Object.entries(l.files||{'main.c':l.code}).map(([name,code])=>[name,name==='main.c'?(state.drafts[l.id]??code):(state.fileDrafts[l.id]?.[name]??code)]));}
+  function legacyDraft(l,record=state){return !!(l?.legacySingleFile&&typeof record.drafts?.[l.id]==='string'&&!record.multiFileDrafts?.[l.id]&&!Object.keys(record.fileDrafts?.[l.id]||{}).length);}
+  function sourceFiles(){const l=LESSONS[selected];if(legacyDraft(l))return {'main.c':state.drafts[l.id]};return Object.fromEntries(Object.entries(l.files||{'main.c':l.code}).map(([name,code])=>[name,name==='main.c'?(state.drafts[l.id]??code):(state.fileDrafts[l.id]?.[name]??code)]));}
   function showFile(name){
     activeFile=name;$('editor').value=sourceFiles()[name];$('editor').scrollTop=0;
     $('editor-file-name').textContent=name;$('editor').setAttribute('aria-label',name+' source code');
     $('download-button').title='Download '+name;
     document.querySelectorAll('[data-source-file]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sourceFile===name)));lines();
+  }
+  function renderSourceTabs(){
+    const l=LESSONS[selected],names=Object.keys(sourceFiles());
+    $('lesson-hint').textContent=legacyDraft(l)?'Your earlier single-file draft is preserved. Reset loads the current file tabs; Undo replacement restores this draft. '+l.hint:l.hint;
+    $('source-files').hidden=names.length===1;
+    $('source-files').innerHTML=names.map(name=>`<button data-source-file="${escape(name)}" aria-pressed="false">${escape(name)}</button>`).join('');
+    $('workspace-button').hidden=names.length>1;
+    showFile('main.c');
   }
   function select(index){
     selected=index;const l=LESSONS[index];state.selected=l.id;
@@ -153,11 +188,7 @@
     $('lesson-body').innerHTML=l.body;$('lesson-detail').innerHTML=l.detail;$('lesson-task').innerHTML=l.task;$('lesson-hint').textContent=l.hint;
     $('sample-input').textContent=l.input||'(no input)';$('expected-output').textContent=l.tests[0].expected;
     $('lesson-status').textContent=state.completed.includes(l.id)?'✓ Output checked':'';
-    const names=Object.keys(l.files||{'main.c':l.code});
-    $('source-files').hidden=names.length===1;
-    $('source-files').innerHTML=names.map(name=>`<button data-source-file="${escape(name)}" aria-pressed="false">${escape(name)}</button>`).join('');
-    $('workspace-button').hidden=names.length>1;
-    showFile('main.c');$('stdin').value=state.inputs[l.id]??l.input;
+    renderSourceTabs();$('stdin').value=state.inputs[l.id]??l.input;
     $('undo-replace-button').hidden=!state.replacements[l.id];
     $('input-dot').textContent=$('stdin').value?'•':'';$('lesson-counter').innerHTML=`<a href="#/chapter/${chapter.id}">Chapter ${chapter.number}: ${escape(chapter.title)}</a>`;
     updateExerciseNavigation();
@@ -302,7 +333,7 @@
   }
 
   $('source-files').onclick=event=>{const button=event.target.closest('[data-source-file]');if(button&&!busy)showFile(button.dataset.sourceFile);};
-  $('editor').addEventListener('input',()=>{const id=LESSONS[selected].id;if(activeFile==='main.c')state.drafts[id]=$('editor').value;else{state.fileDrafts[id]??={};state.fileDrafts[id][activeFile]=$('editor').value;}lines();save();draftChanged();});
+  $('editor').addEventListener('input',()=>{const l=LESSONS[selected],id=l.id;if(l.legacySingleFile&&!legacyDraft(l))state.multiFileDrafts[id]=true;if(activeFile==='main.c')state.drafts[id]=$('editor').value;else{state.fileDrafts[id]??={};state.fileDrafts[id][activeFile]=$('editor').value;}lines();save();draftChanged();});
   $('editor').addEventListener('scroll',()=>{$('line-numbers').scrollTop=$('editor').scrollTop;});
   $('stdin').oninput=()=>{state.inputs[LESSONS[selected].id]=$('stdin').value;$('input-dot').textContent=$('stdin').value?'•':'';save();draftChanged();};
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&(view==='lab'||inlineActive)){e.preventDefault();run(e.shiftKey);}});
@@ -340,6 +371,7 @@
     rememberDraft(id);
     delete state.drafts[id];
     delete state.fileDrafts[id];
+    delete state.multiFileDrafts[id];
     delete state.inputs[id];
     refreshDraft();
     toast('Starter files and input restored. Use Undo replacement to recover the draft.');
@@ -349,6 +381,7 @@
     if(!snapshot)return;
     const {'main.c':main,...other}=snapshot.files;
     state.drafts[id]=main;state.fileDrafts[id]=other;state.inputs[id]=snapshot.input;
+    if(LESSONS[selected].legacySingleFile){if(Object.keys(other).length)state.multiFileDrafts[id]=true;else delete state.multiFileDrafts[id];}
     delete state.replacements[id];
     refreshDraft();
     $('reset-button').focus();

@@ -874,35 +874,59 @@
     {
       "name": "Tokens, keywords, identifiers, and literals",
       "input": "",
-      "expected": "words=3 numbers=0 punctuation=2"
+      "expected": "[0,6) WORD(SELECT)\n[7,8) STAR\n[9,13) WORD(FROM)\n[14,20) WORD(people)\n[20,21) SEMI\n[21,21) END\nwords=3 numbers=0 strings=0 punctuation=2",
+      "sources": [
+        "parsing-1/main.c",
+        "parsing-1/lexer.c"
+      ]
     }
   ],
   "parsing-2": [
     {
       "name": "Whitespace, quoted strings, and malformed input",
       "input": "",
-      "expected": "Ada Lovelace\nO'Brien\nunterminated=1"
+      "expected": "string=[Ada Lovelace] bytes=12\nstring=[O'Brien] bytes=7\nunterminated=1",
+      "sources": [
+        "parsing-2/main.c",
+        "parsing-2/lexer.c"
+      ]
     }
   ],
   "parsing-3": [
     {
       "name": "A small SQL grammar",
       "input": "",
-      "expected": "valid=1 missing_semicolon=1 trailing=1"
+      "expected": "valid=1 second_rejected=1 trailing=1\nretained_insert=1 id=1 name=Ada score=90",
+      "sources": [
+        "parsing-3/main.c",
+        "parsing-3/lexer.c",
+        "parsing-3/parser.c"
+      ]
     }
   ],
   "parsing-4": [
     {
       "name": "Building a statement representation",
       "input": "",
-      "expected": "select=1 filtered=1 id=7"
+      "expected": "select=1 filtered=1 id=7\ninsert=1 id=1 name=Ada score=90",
+      "sources": [
+        "parsing-4/main.c",
+        "parsing-4/lexer.c",
+        "parsing-4/parser.c"
+      ]
     }
   ],
   "parsing-5": [
     {
       "name": "Clear syntax and validation errors",
       "input": "",
-      "expected": "parsed=1 value_rejected=1\nsyntax_rejected=1"
+      "expected": "accepted\nschema expected=valid kind, positive inserted ID and terminated nonempty name\ngrammar offset=39 expected=RP\nrows=1 first=2 | Grace | 80",
+      "sources": [
+        "parsing-5/main.c",
+        "parsing-5/lexer.c",
+        "parsing-5/table.c",
+        "parsing-5/parser.c"
+      ]
     }
   ],
   "execution-1": [

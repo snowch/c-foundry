@@ -1,32 +1,10 @@
-#include <limits.h>
-#include <stdbool.h>
+#include "lexer.h"
 #include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-typedef enum {
-  END,
-  WORD,
-  NUMBER,
-  STRING,
-  SEMI,
-  LP,
-  RP,
-  COMMA,
-  STAR,
-  EQUAL,
-  BAD
-} Token;
-typedef struct {
-  const char *p;
-  char text[32];
-  uint32_t number;
-} Lexer;
 Token next(Lexer *l) {
   while (*l->p == ' ' || *l->p == '\t' || *l->p == '\n' || *l->p == '\r')
     ++l->p;
+  l->start = l->p;
   unsigned char ch = (unsigned char)*l->p;
   l->text[0] = 0;
   if (!ch)
@@ -90,19 +68,8 @@ Token next(Lexer *l) {
     return BAD;
   }
 }
-bool keyword(Lexer *l, const char *word) {
-  return next(l) == WORD && strcmp(l->text, word) == 0;
-}
-
-int main(void) {
-  Lexer l = {"  'Ada Lovelace'  'O''Brien'", {0}, 0};
-  if (next(&l) != STRING)
-    return 1;
-  puts(l.text);
-  if (next(&l) != STRING)
-    return 1;
-  puts(l.text);
-  Lexer bad = {"'unfinished", {0}, 0};
-  printf("unterminated=%d\n", next(&bad) == BAD);
-  return 0;
+const char *token_name(Token t) {
+  const char *names[] = {"END", "WORD", "NUMBER", "STRING", "SEMI", "LP",
+                         "RP", "COMMA", "STAR", "EQUAL", "BAD"};
+  return names[t];
 }
