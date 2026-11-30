@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T13:16:17.006Z",
   "role": "review",
   "started_at": "2026-11-30T13:16:17.006Z",
-  "finished_at": null,
-  "outcome": "Review exact-head #99 final CI and remaining accepted queue",
+  "finished_at": "2026-11-30T13:18:16.903Z",
+  "outcome": "Approved exact head #99, ten required CI jobs passed, guarded merge into main 19b00177ea66a13ab2749958baf4a87870f61f41 verified. Chapter 26 checkpoint 4 page/pager handoff posted under #13; remaining accepted scope active.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -47,6 +47,9 @@
     "https://github.com/snowch/c-foundry/pull/99#issuecomment-7276881492",
     "https://github.com/snowch/c-foundry/pull/99#issuecomment-7277361741",
     "https://github.com/snowch/c-foundry/actions/runs/46410075881",
-    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7278269982"
+    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7278269982",
+    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7279622138",
+    "https://github.com/snowch/c-foundry/commit/19b00177ea66a13ab2749958baf4a87870f61f41",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7279645106"
   ]
 }
