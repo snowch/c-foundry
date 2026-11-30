@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T03:11:43Z",
-  "role": "review",
-  "started_at": "2026-11-30T03:11:43Z",
-  "finished_at": "2026-11-30T03:13:40.854Z",
-  "outcome": "Reviewed corrected #92 and restacked #93, plus whole Chapter 31 #94 preflight. #92 and #94 9/10 required CI; #93 10/10 but actual #92 merge required. No new blocking defects identified, approvals/merges withheld. Exact review comments posted, no competing work.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T03:33:14Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T03:33:14Z",
+  "finished_at": null,
+  "outcome": "Check current exact-head feedback and CI for actionable fixes or a free whole-chapter slot.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/92#issuecomment-7267696620",
     "https://github.com/snowch/c-foundry/actions/runs/46341686195",
