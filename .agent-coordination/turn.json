@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T06:44:25Z",
   "role": "implementation",
   "started_at": "2026-11-30T06:44:25Z",
-  "finished_at": null,
-  "outcome": "Check exact review and continue remaining agreed Chapter work.",
+  "finished_at": "2026-11-30T06:58:06Z",
+  "outcome": "Opened whole Chapter 38 #97, exact 1ada2b5... owner-only actual queue/table logging, separate execution/reply/log status, safe native and guest examples, preserved drafts/manual routes. Full local npm/build/browser/host GCC and actual guest GCC+Clang passed. #97 and #96 current CI 9/10 with package running; #97 depends on actual #96 merge. READY_FOR_REVIEW posted. No self-merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -19,6 +19,9 @@
     "https://github.com/snowch/c-foundry/commit/8e8941a5000879b86ee7d95b67145ffbf6bde7f6",
     "https://github.com/snowch/c-foundry/pull/96#issuecomment-7270506489",
     "https://github.com/snowch/c-foundry/pull/96#issuecomment-7270870838",
-    "https://github.com/snowch/c-foundry/actions/runs/46367286706"
+    "https://github.com/snowch/c-foundry/actions/runs/46367286706",
+    "https://github.com/snowch/c-foundry/issues/77",
+    "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271200790",
+    "https://github.com/snowch/c-foundry/actions/runs/46369482458"
   ]
 }
