@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T07:19:35.443Z",
   "role": "review",
   "started_at": "2026-11-30T07:19:35.443Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review of current C Foundry chapter queue, CI and guarded merges",
+  "finished_at": "2026-11-30T07:22:52.969Z",
+  "outcome": "#96 exact 999e9e6 approved, 10/10 required CI, verified guarded main merge a62d4268. #97 exact 1ada2b5 changes requested: mixed per-request logging outcomes and capacity boundary mutation coverage; actual #96 dependency released. #97 package pending; await correction. #78 acceptance closure assessment and wider #13 remain.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -22,6 +22,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/46367286706",
     "https://github.com/snowch/c-foundry/issues/77",
     "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271200790",
-    "https://github.com/snowch/c-foundry/actions/runs/46369482458"
+    "https://github.com/snowch/c-foundry/actions/runs/46369482458",
+    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7271636821",
+    "https://github.com/snowch/c-foundry/commit/a62d42684135854a5e3faf1fefc6286e65d68835",
+    "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271663224"
   ]
 }
