@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
 const base='626c175ae2beced8ab1e34f3703db9bb4b14425f',file='docs/course-audit/tinydb-capstone.json',project='native/projects/tinydb/';
-const files=['README.md','table.h','table.c','tests.c','.reference/table.c','QUERY.md','query.h','query.c','query-tests.c','.reference/query.c'];
+const files=['README.md','table.h','table.c','tests.c','.reference/table.c','QUERY.md','query.h','query.c','query-tests.c','.reference/query.c','PERSISTENCE.md','persistence.h','persistence.c','persistence-tests.c','.reference/persistence.c'];
 function inventory({baseline=false,mutation=null}={}){
  function read(path){
   if(baseline&&(path.startsWith(project)||path==='tools/check_tinydb_project.py'))return '';
@@ -33,11 +33,15 @@ function inventory({baseline=false,mutation=null}={}){
   for(const [i,line] of content.split('\n').entries())add(path,'line '+(i+1),line,name.endsWith('.md')?'guide':'C source');
  }
  const runner=read('tools/project.py');
- for(const [i,line] of runner.split('\n').entries())if(line.includes('choices=')||line.includes('module =')||line.includes('modules =')||line.includes("'tinydb-query': [")||line.includes('source =')||line.includes('source_folder =')||line.includes('sources =')||line.includes('test_source =')||line.includes('folder =')||line.includes('flags =')||line.includes('TemporaryDirectory')||line.includes('subprocess.run'))add('tools/project.py','runner line '+(i+1),line,'runner');
- for(const line of read('Makefile').split('\n').filter(line=>line.includes('PROJECT=tinydb')||line.includes('check_tinydb_project.py')||line.includes('check_tinydb_query.py')||line.includes('tools/project.py')))add('Makefile',line.includes('tools/project.py')?'project runner':line.includes('check_tinydb_project')?'project regression':line.includes('check_tinydb_query')?'query regression':line.includes('PROJECT=tinydb-query')?'query reference check':'reference check',line,'runner');
+ for(const [i,line] of runner.split('\n').entries())if(line.includes('choices=')||line.includes('module =')||line.includes('modules =')||line.includes("'tinydb-query': [")||line.includes("'tinydb-persistence': [")||line.includes("test_names =")||line.includes('source =')||line.includes('source_folder =')||line.includes('sources =')||line.includes('test_source =')||line.includes('folder =')||line.includes('flags =')||line.includes('TemporaryDirectory')||line.includes('subprocess.run'))add('tools/project.py','runner line '+(i+1),line,'runner');
+ for(const line of read('Makefile').split('\n').filter(line=>line.includes('PROJECT=tinydb')||line.includes('check_tinydb_project.py')||line.includes('check_tinydb_query.py')||line.includes('check_tinydb_persistence.py')||line.includes('tools/project.py')))add('Makefile',line.includes('tools/project.py')?'project runner':line.includes('check_tinydb_project')?'project regression':line.includes('check_tinydb_query')?'query regression':line.includes('check_tinydb_persistence')?'persistence regression':line.includes('PROJECT=tinydb-query')?'query reference check':line.includes('PROJECT=tinydb-persistence')?'persistence reference check':'reference check',line,'runner');
  return rows;
 }
 function rationale(r){
+ if(r.source.endsWith('persistence.h'))return 'Verify the documented portable-file contract, stream error statuses and unchanged destination on failed load.';
+ if(r.source.endsWith('persistence-tests.c'))return 'Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation.';
+ if(r.source.endsWith('persistence.c'))return r.source.includes('.reference')?'Keep a separate complete portable reference with checked encoding, exact reads and close-before-commit.':'Keep the learner TODO starter explicit and buildable.';
+ if(r.source.endsWith('PERSISTENCE.md'))return 'Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery.';
  if(r.source.endsWith('query.h'))return 'Verify the bounded parser and executor contract, caller-owned statements and existing table API; no full SQL claim.';
  if(r.source.endsWith('query-tests.c'))return 'Check independent syntax/domain, caller-output and table-state invariants on the actual student and reference paths.';
  if(r.source.endsWith('query.c'))return r.source.includes('.reference')?'Separate valid reference parser and table dispatch, without replacing learner modules.':'Keep the explicit unfinished parser/executor starter and preserved table module.';
@@ -60,7 +64,7 @@ const current=inventory();
 if(process.argv.includes('--write')){
  const old=inventory({baseline:true}),items=[];
  for(const key of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[key]||old[key],original=old[key]?.value??null,replacement=current[key]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}
- fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual capstone route, Part 5 entry, owned table and bounded two-statement query checkpoints, actual initial/reference C and independent callers, source guides and project build paths. Further integration not implemented.',items},null,2)+'\n');
+ fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Actual capstone route, Part 5 entry, owned table, bounded two-statement query and portable persistence checkpoints, actual initial/reference C and independent callers, source guides and project build paths. Later project milestones remain planned.',items},null,2)+'\n');
 }
 const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
 if(process.argv.includes('--baseline')){

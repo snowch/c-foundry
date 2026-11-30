@@ -22,7 +22,7 @@ Type help for commands.
 <section id="capstone-view" hidden>
 <a href="#/part/5">← Part 5: Build TinyDB</a>
 <h1 tabindex="-1">Build your TinyDB project</h1>
-<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
+<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements and portable save/load using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
 <div class="capstone-grid">
 <div>
 <h2>From a command to a row — road map</h2>
@@ -40,7 +40,7 @@ Type help for commands.
 <h2>Project checkpoints and related readings</h2>
 <div><section><h3>1. Own in-memory rows — available</h3><p>Implement and test insert, find, update and delete in the starter below. Revisit <a href="#/chapter/tables/1">row structures</a> and <a href="#/chapter/tables/3">duplicate IDs and capacity limits</a>.</p></section></div>
 <div><section><h3>2. Parse and execute two statements — available</h3><p>After checkpoint 1 passes, implement the bounded INSERT and SELECT parser and dispatch below. Revisit <a href="#/chapter/parsing">parsing</a> and <a href="#/chapter/execution">query execution</a> as prerequisites. UPDATE and DELETE syntax remain later work.</p></section></div>
-<div><section><h3>3. Persist rows and pages — planned integration</h3><p>Learn <a href="#/chapter/persistence/2">serialization without dumping raw structs</a> and <a href="#/chapter/persistence/4">pager design</a>.</p></section></div>
+<div><section><h3>3. Save and load portable rows — available</h3><p>Implement the flat TDB3 save/load module below after <a href="#/chapter/persistence/2">serialization without dumping raw structs</a>. Pager integration remains later work.</p></section></div>
 <div><section><h3>4. Find rows by key — planned integration</h3><p>Compare <a href="#/chapter/planning/1">scans and index lookups</a>, and study <a href="#/chapter/bplus-trees">B+ tree indexes</a>.</p></section></div>
 <div><section><h3>5. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
 </div>
@@ -102,6 +102,49 @@ export_file ~/work/c-foundry/native/projects/tinydb/query.c</pre>
 <pre>cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c
 cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c</pre>
 <p>Check both source files and rerun both checkpoints. Do not unpack the original bundle over your work or replace new tests/tools with an old archive. Reading marks and inline drafts are not guest backups.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-three">
+<h2 id="tinydb-checkpoint-three">Checkpoint 3: save and load portable rows</h2>
+<p>Keep your completed table.c and query.c. Add persistence.c in the same project. Review <a href="#/chapter/persistence">persistent storage</a>, including its separate TDB1 format and pager examples. The new TDB3 flat format preserves insertion order.</p>
+<h3>1. Inspect the byte contract</h3>
+<table class="lesson-table"><caption>TDB3 version 1 (eight-bit bytes)</caption><thead><tr><th scope="col">Field</th><th scope="col">Bytes</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><th scope="row">Magic</th><td>4</td><td>54 44 42 33 hexadecimal</td></tr>
+<tr><th scope="row">Version</th><td>1</td><td>01 hexadecimal</td></tr>
+<tr><th scope="row">Row count</th><td>1</td><td>0–16</td></tr>
+<tr><th scope="row">Each row ID</th><td>4</td><td>Big-endian unsigned, positive and representable as int</td></tr>
+<tr><th scope="row">Score</th><td>1</td><td>0–100</td></tr>
+<tr><th scope="row">Name length</th><td>1</td><td>1–31 byte count</td></tr>
+<tr><th scope="row">Name</th><td>Length bytes</td><td>Nonzero bytes; append the terminator in C memory</td></tr>
+</tbody></table>
+<p>Predict all 15 bytes for one row (258, Lin, 10). In <a href="#/linux">Browser Linux</a> inspect a valid small file in a new scratch directory:</p>
+<pre>scratch=$(mktemp -d)
+printf '\124\104\102\063\001\001\000\000\001\002\012\003Lin' &gt; "$scratch/row.tdb"
+od -An -tx1 "$scratch/row.tdb"</pre>
+<details><summary>Compare fixture bytes</summary><p>54 44 42 33 01 01 00 00 01 02 0a 03 4c 69 6e. The first six bytes form the header. The ID is 258 = 0x00000102, followed by score 10, name length 3 and the three name bytes.</p></details>
+<p>Independent prediction: for another one-row file, ID 513, score 42 and name Bo, what are the eight bytes after its header? If the last byte is missing, what should happen to an already populated load destination?</p>
+<details><summary>Compare persistence prediction</summary><p>00 00 02 01 2a 02 42 6f. The truncated file returns FILE_FORMAT and the destination retains every prior logical row and its count.</p></details>
+<h3>2. Run the cumulative project</h3>
+<p>Read <code>native/projects/tinydb/PERSISTENCE.md</code> and <code>persistence.h</code> in the prepared repository. In Browser Linux run:</p>
+<pre>cd ~/work/c-foundry
+make project PROJECT=tinydb
+make project PROJECT=tinydb-query
+make project PROJECT=tinydb-persistence</pre>
+<p>The first two should pass with your completed modules. The untouched persistence starter compiles and fails its first save check. Preserve any existing edits. Edit only persistence.c for this checkpoint:</p>
+<pre>nano native/projects/tinydb/persistence.c</pre>
+<p>Save valid named fields with the specified order and lengths, check every write and close. C streams and the OS may buffer data. Success means the stream accepted the bytes and closed, and does not establish physical durability. Save failures may leave partial file bytes. Load into a temporary table through db_insert. Validate magic/version/count, exact reads, field limits, names, duplicate IDs, trailing bytes and close before replacing the destination. Distinguish FILE_INVALID, FILE_FORMAT and FILE_IO according to the header contract.</p>
+<pre>make project PROJECT=tinydb-persistence</pre>
+<p>The successful line begins “PASS TinyDB checkpoint 3”. The caller tests use all three actual modules, compare exact bytes, verify empty/full and nonempty files and check every truncated prefix, malformed fields, stream errors and unchanged destination. The checkpoint does not add SQL grammar, pages, indexes or transactions.</p>
+<details><summary>Separate checkpoint 3 references</summary><p>After attempting your solution, compile the three separate reference modules with the same caller. This does not replace learner source.</p><pre>make project PROJECT=tinydb-persistence REFERENCE=1</pre></details>
+<h3>3. Keep all three learner modules</h3>
+<p>Before stopping Browser Linux, export your work archive and verify the download. Also separately export the learner files, especially before updating the prepared bundle:</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c
+export_file ~/work/c-foundry/native/projects/tinydb/persistence.c</pre>
+<p>Restore an intended same-version archive into a fresh guest with the <a href="#/setup">setup and recovery guide</a>. To migrate to a newer prepared bundle, upload each intended saved module under its exact name. Inspect each upload and destination first. If the destination already contains edits, stop. Use the new persistence starter if your earlier course did not include it. Only to replace untouched starters deliberately, copy with confirmation:</p>
+<pre>cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c
+cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c
+cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c</pre>
+<p>Verify each actual module and rerun all three project checks. Keep all backups until recovery is verified. The inline Wasm runner uses temporary files; the separate command workspace uses its own saved files. Neither backs up this Linux project.</p>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>

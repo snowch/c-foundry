@@ -123,6 +123,21 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    const queryText=await fs.readFile(await queryFile.path(),'utf8');
    assert.equal(queryText,(await fs.readFile('native/projects/tinydb/.reference/query.c','utf8'))+'\n/* query verification edit */\n');
    console.log('PASS actual guest checkpoint 2 starter/reference, edited student using existing table and separate query download');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-persistence CC=${cc} >/tmp/persistence-${cc}-starter.log 2>&1; result=$?; cat /tmp/persistence-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_save(&source, "saved.tdb") == FILE_OK' /tmp/persistence-${cc}-starter.log && make project PROJECT=tinydb-persistence REFERENCE=1 CC=${cc}) && echo __PERSISTENCE_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PERSISTENCE_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+   }
+   await send("scratch=$(mktemp -d) && printf '\\124\\104\\102\\063\\001\\001\\000\\000\\001\\002\\012\\003Lin' > \"$scratch/row.tdb\" && od -An -tx1 \"$scratch/row.tdb\" && echo __PERSISTENCE_BYTES__");
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__PERSISTENCE_BYTES__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000});
+   assert.match(await output(),/54 44 42 33 01 01 00 00 01 02 0a 03 4c 69 6e/);
+   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/persistence.c native/projects/tinydb/persistence.c && printf '\\n/* persistence verification edit */\\n' >> native/projects/tinydb/persistence.c && make project PROJECT=tinydb-persistence CC=gcc && echo __PERSISTENCE_EDIT_PASSED__");
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__PERSISTENCE_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
+   const persistenceDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/persistence.c');
+   const persistenceFile=await persistenceDownload;assert.equal(persistenceFile.suggestedFilename(),'persistence.c');
+   assert.equal(await fs.readFile(await persistenceFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/persistence.c','utf8'))+'\n/* persistence verification edit */\n');
+   console.log('PASS actual guest checkpoint 3 starter/reference, independent bytes, edited student with both prior modules and separate persistence download');
+
 
 
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
@@ -217,9 +232,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   if(kind==='c'){
-   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
-   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:120000});
-   console.log('PASS both edited TinyDB learner modules survived actual fresh offline guest recovery and pass both contracts');
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
+   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:240000});
+   console.log('PASS all three edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
   }
 
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);

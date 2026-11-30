@@ -8,17 +8,19 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
-parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query'])
+parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence'])
 parser.add_argument('--compiler', default='gcc')
 parser.add_argument('--reference', action='store_true')
 parser.add_argument('--sanitize', action='store_true')
 args = parser.parse_args()
-folder = root / 'native/projects' / ('tinydb' if args.project == 'tinydb-query' else args.project)
+folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence') else args.project)
 modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],
-           'tinydb-query': ['table.c', 'query.c']}[args.project]
+           'tinydb-query': ['table.c', 'query.c'],
+           'tinydb-persistence': ['table.c', 'query.c', 'persistence.c']}[args.project]
 source_folder = folder / '.reference' if args.reference else folder
 sources = [str(source_folder / module) for module in modules]
-test_source = folder / ('query-tests.c' if args.project == 'tinydb-query' else 'tests.c')
+test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c'}
+test_source = folder / test_names.get(args.project, 'tests.c')
 build = root / '.build/projects' / args.project / ('reference' if args.reference else 'student')
 build.mkdir(parents=True, exist_ok=True)
 binary = build / ('sanitized' if args.sanitize else 'tests')

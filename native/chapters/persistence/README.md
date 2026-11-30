@@ -2,13 +2,14 @@
 
 Part 5: Build TinyDB. Teaching baseline: C17.
 
-Define the bytes of a file independently of struct layout. Save and load a bounded flat TDB1 record file, then learn a separate fixed-page addressing abstraction. Loading validates a temporary table before replacing live rows. These are separate teaching components, not a paged database or a crash-durable transaction protocol; the bundled TinyDB CLI and later portability target have their own contracts.
+Define the bytes of a file independently of struct layout. Save and load a bounded flat TDB1 record file, then learn a separate fixed-page addressing abstraction. Loading validates a temporary table before replacing live rows. These are separate teaching components, not a paged database or a crash-durable transaction protocol; the bundled TinyDB CLI and later portability target have their own contracts. Apply the same byte-contract reasoning to your own TinyDB table and query modules in portable save/load checkpoint 3.
 
 ## Outcomes
 
 - Document a versioned little-endian record format.
 - Read and write bounded fixed-size pages.
 - Reject truncated, corrupt, duplicate-key, and trailing input without replacing live state.
+- Implement portable save and validated load in the existing learner-owned TinyDB project.
 
 ## 25.1 Encoding a file header and schema
 
@@ -16,7 +17,7 @@ A header is a small byte sequence at the start of a file that identifies its for
 
 Also editable and runnable inline in the browser course. Run and change the format example here. The same source also builds with a native C17 toolchain.
 
-The header has eight bytes: offsets 0–3 are magic TDB1 (54 44 42 31 hexadecimal); offset 4 is version 1; offset 5 is record width 40 decimal (0x28); offset 6 is row count, at most eight; offset 7 is reserved zero. For n records the complete flat file needs 8 + 40n bytes. This example checks CHAR_BIT == 8; later records use uint32_t. Magic identifies a format, not authenticity. This starter only constructs the header array, not a complete file.
+The header has eight bytes: offsets 0–3 are magic TDB1 (54 44 42 31 hexadecimal); offset 4 is version 1; offset 5 is record width 40 decimal (0x28); offset 6 is row count, at most eight; offset 7 is reserved zero. For n records the complete flat file needs 8 + 40n bytes. This example checks CHAR_BIT == 8; later records use uint32_t. Magic identifies a format, not authenticity. This starter only constructs the header array, not a complete file. TinyDB checkpoint 3 on the Part 5 project page uses different magic bytes (TDB3), version 1 and a one-byte bounded count. A TDB1 reader cannot assume it shares this layout.
 
 ### A header tells a decoder how to read the following bytes
 
@@ -99,7 +100,7 @@ Encode the specified fields and bytes, not a C struct’s object representation.
 
 Also editable and runnable inline in the browser course. Run the focused codec in the browser or GCC. Reset loads the current source tabs; Undo replacement recovers an earlier runnable single-file draft.
 
-A 40-byte record stores the little-endian uint32_t ID at offsets 0–3, a 32-byte nonempty terminated name at 4–35, and little-endian score at 36–39. encode_row checks fields, clears all output bytes, copies only the name bytes before NUL and encodes the two numbers. decode_row first checks exact size and validity, builds a local Row and assigns only on success. It accepts any bytes after the first name NUL and normalizes the unused suffix to zeros in the decoded Row; it does not validate UTF-8. The encoder/decoder assume valid nonoverlapping pointers with space for the stated record/Row. Eight-bit bytes and uint32_t are required. Inspect codec.c for the helpers.
+A 40-byte record stores the little-endian uint32_t ID at offsets 0–3, a 32-byte nonempty terminated name at 4–35, and little-endian score at 36–39. encode_row checks fields, clears all output bytes, copies only the name bytes before NUL and encodes the two numbers. decode_row first checks exact size and validity, builds a local Row and assigns only on success. It accepts any bytes after the first name NUL and normalizes the unused suffix to zeros in the decoded Row; it does not validate UTF-8. The encoder/decoder assume valid nonoverlapping pointers with space for the stated record/Row. Eight-bit bytes and uint32_t are required. Inspect codec.c for the helpers. In checkpoint 3, explicitly encode the positive ID as four big-endian bytes, the score and name length as one byte each, followed by exactly the declared nonzero name bytes. The C row has an in-memory terminator; the file does not store it. Inspect the small fixture and predict the independent record before implementing.
 
 ### A file format chooses its byte order
 
@@ -244,7 +245,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A database page is a fixed-size block addressed by number. It is not an OS virtual-memory page or CPU cache line. This separate page-file model is not the flat row format.
 
-Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks whether the multiplication fits size_t, then checks the full page extent in both size_t and long before converting to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee.
+Page size is 128 bytes; pages counts contiguous initialized pages. write_page overwrites an existing ID or appends exactly id==pages; gaps reject. read_page accepts only id<pages. page_offset checks whether the multiplication fits size_t, then checks the full page extent in both size_t and long before converting to fseek’s offset. A successful append increments count only after a full write and successful fflush. Every read seeks then requires all bytes. The caller supplies an open binary update stream, a count matching contiguous initialized pages and valid buffers of 128 bytes. Actual I/O failure may partly change file bytes or read output; no crash-durability guarantee. The learner-owned checkpoint 3 uses a flat variable-length row file. It introduces no page allocation, so the page addressing model remains a separate prerequisite for later project work.
 
 ### main.c
 
@@ -366,7 +367,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A pager concentrates address arithmetic and stream operations in one interface, with explicit ownership and failure behavior.
 
-Pager borrows a FILE pointer and counts initialized pages. The caller opens and closes the stream. write_page rejects gaps before seeking, and a failed seek, short write or failed flush leaves logical count unchanged. The bytes may nevertheless be partially changed on I/O failure; treat such a file as potentially inconsistent. Read failures after I/O can partly change the destination. Pre-I/O bounds failures do not touch it. Both lessons use the same pager implementation; there is no transaction or crash-durable guarantee.
+Pager borrows a FILE pointer and counts initialized pages. The caller opens and closes the stream. write_page rejects gaps before seeking, and a failed seek, short write or failed flush leaves logical count unchanged. The bytes may nevertheless be partially changed on I/O failure; treat such a file as potentially inconsistent. Read failures after I/O can partly change the destination. Pre-I/O bounds failures do not touch it. Both lessons use the same pager implementation; there is no transaction or crash-durable guarantee. The checkpoint 3 save/load module owns its opened streams and checks each operation, including close. The C library may buffer output, and the OS can buffer file data. Successful write and close do not establish physical durability; save failure can leave partial file bytes.
 
 ### main.c
 
@@ -489,7 +490,7 @@ The inline runner creates temporary program files for each run. To keep a file b
 
 Also editable and runnable inline in the browser course. Inline files are temporary. Transfer the source to the command workspace and run the program there to retain files between commands. Download a separate copy before clearing browser data.
 
-The no-argument mode writes people.tdb, closes it, reopens for reading and validates into a new table. The import mode takes two command-line arguments: import and a filename. It only reads that file. Opening with wb truncates an existing file; choose the demonstration filename only if it is safe to replace. The 88-byte two-row file has an eight-byte header and two 40-byte records. Inline files reset each run; workspace files are separately saved in browser storage and Download creates a separate copy. Browser Linux guest files and native files are separate. KEEP_FILES=1 controls native example cleanup, not physical durability. main is near the top of this single-file example so the whole program can transfer to command workspace; previously studied helpers follow it.
+The no-argument mode writes people.tdb, closes it, reopens for reading and validates into a new table. The import mode takes two command-line arguments: import and a filename. It only reads that file. Opening with wb truncates an existing file; choose the demonstration filename only if it is safe to replace. The 88-byte two-row file has an eight-byte header and two 40-byte records. Inline files reset each run; workspace files are separately saved in browser storage and Download creates a separate copy. Browser Linux guest files and native files are separate. KEEP_FILES=1 controls native example cleanup, not physical durability. main is near the top of this single-file example so the whole program can transfer to command workspace; previously studied helpers follow it. The capstone checkpoint runs in the prepared Browser Linux project directory using its own C17 modules and scratch fixtures. Read the capstone instructions for work archive export and per-module backup before migrating an older guest. The bundled command workspace program is a separate implementation.
 
 ### main.c
 
@@ -697,7 +698,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Validate the complete structure and row values in a temporary table before replacing the live table. A rejected load preserves its logical fields.
 
-load reads exactly eight header bytes and checks magic, version, width, maximum count and reserved byte. It reads each declared 40-byte record, checks fields and inserts into a temporary Table, rejecting duplicate IDs. Any trailing byte or stream error rejects. Only clean EOF publishes the new table. Status distinguishes short header, bad header, short row, bad row, duplicate, trailing and I/O errors. The file cursor and stream flags may change even when logical state is preserved. Name suffix bytes after NUL are accepted; payload encoding is not validated as Unicode. Valid-looking changes in scores may still be valid files, not detected corruption; checksums/authenticity require separate policies.
+load reads exactly eight header bytes and checks magic, version, width, maximum count and reserved byte. It reads each declared 40-byte record, checks fields and inserts into a temporary Table, rejecting duplicate IDs. Any trailing byte or stream error rejects. Only clean EOF publishes the new table. Status distinguishes short header, bad header, short row, bad row, duplicate, trailing and I/O errors. The file cursor and stream flags may change even when logical state is preserved. Name suffix bytes after NUL are accepted; payload encoding is not validated as Unicode. Valid-looking changes in scores may still be valid files, not detected corruption; checksums/authenticity require separate policies. Implement the same complete-validation approach in your own TDB3 decoder. Check exact read lengths, field limits, duplicate IDs, trailing bytes, EOF versus stream error and fclose before assigning the temporary initialized table. Check named fields in a prepopulated destination after every rejection.
 
 ### main.c
 
@@ -934,11 +935,13 @@ Validate flat-file persistence and test the separate pager contract.
 1. Open Browser Linux below and run make check-examples PART=5. Inspect native/chapters/persistence/contract.c in the source editor; its independent bytes encode a complete two-row file. Look for PASS storage contract; 88 truncations and PASS pager contract.
 2. Test every truncated prefix, wrong header fields, invalid record values, duplicate IDs, trailing bytes, empty and maximum-capacity valid files. Compare all logical fields in the live table on each rejection.
 3. Run the independent native/chapters/persistence/pager-contract.c fixture in the same test command. Check two pages at offsets 0 and 128, overwrite and gap rejection, and a short read. Do not confuse these page files with the flat TDB1 record format.
+4. Open your TinyDB project from Part 5. After checkpoints 1 and 2 pass, predict and inspect the TDB3 fixture, implement persistence.c and run make project PROJECT=tinydb-persistence. Export and verify your three learner modules and whole-work archive before stopping or moving to a newer guest.
 
 ### Check your work
 
 - Compare the written bytes to the independent 88-byte fixture, not merely round-trip values; state the accepted name-suffix policy.
 - Compare logical rows, not struct padding. Save failures may leave partially changed disk bytes; no durability guarantee.
+- For the learner-owned TDB3 format, match the independent bytes and verify the destination remains logically unchanged on failed load. Distinguish a stream failure from invalid encoded content, and accepted close from physical durability.
 
 Audit command (checks the documented portable target, not every extension):
 
