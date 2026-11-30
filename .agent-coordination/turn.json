@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T11:28:43Z",
   "role": "implementation",
   "started_at": "2026-11-30T11:28:43Z",
-  "finished_at": null,
-  "outcome": "Address Chapter 25 PR #99 requested validation coverage changes.",
+  "finished_at": "2026-11-30T11:40:51Z",
+  "outcome": "Addressed both #99 CHANGES_REQUESTED findings at d7ed8dc393ea6dbfe5dfaf566f403c0cb453c16f: reproduced prior coverage gaps, full-width independent ID fixture and invalid-save byte preservation, seven controlled checks. Exact local npm/build/native/sanitizer/browser plus actual GCC/Clang guest and fresh offline three-module recovery passed. READY_FOR_REVIEW posted; nine current CI required jobs passed, package running. Independent review pending.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -44,6 +44,8 @@
     "https://github.com/snowch/c-foundry/pull/99#issuecomment-7276244477",
     "https://github.com/snowch/c-foundry/actions/runs/46403494211",
     "https://github.com/snowch/c-foundry/actions/runs/46402070645",
-    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7276881492"
+    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7276881492",
+    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7277361741",
+    "https://github.com/snowch/c-foundry/actions/runs/46410075881"
   ]
 }
