@@ -52,9 +52,11 @@ check-projects:
 	$(MAKE) project PROJECT=tinydb REFERENCE=1
 	$(MAKE) project PROJECT=tinydb-query REFERENCE=1
 	$(MAKE) project PROJECT=tinydb-persistence REFERENCE=1
+	$(MAKE) project PROJECT=tinydb-pager REFERENCE=1
 	python3 tools/check_tinydb_project.py --compiler '$(CC)'
 	python3 tools/check_tinydb_query.py --compiler '$(CC)'
 	python3 tools/check_tinydb_persistence.py --compiler '$(CC)'
+	python3 tools/check_tinydb_pager.py --compiler '$(CC)'
 
 check-part2:
 	python3 tools/check_examples.py --part 2 --compiler '$(CC)'

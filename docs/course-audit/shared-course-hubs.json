@@ -20636,7 +20636,7 @@
       "field": "part/section[0]/p[6]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoints 1–3",
+      "replacement": "Your TinyDB project: checkpoints 1–4",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -20645,7 +20645,34 @@
       "field": "part/section[0]/p[6]/#text[1]",
       "kind": "interface",
       "original": null,
-      "replacement": "— implement an owned table, two parsed statements and portable save/load.",
+      "replacement": "— implement an owned table, two parsed statements, portable save/load and packed pages.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/6",
+      "field": "part/section[0]/p[6]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/6",
+      "field": "part/section[0]/p[6]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Continue your TinyDB project: checkpoint 4",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/6",
+      "field": "part/section[0]/p[6]/#text[1]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "— pack the loaded table and use page/slot locators.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     }

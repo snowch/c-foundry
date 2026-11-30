@@ -8,7 +8,7 @@ Logical deletion removes a record but its former bytes may remain allocated. Com
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-page_delete sets a live length to zero without changing count or free_end. The unused allocated bytes cause fragmentation. compact validates metadata, builds a fresh page containing only live payloads from the high end and publishes it after copying; it preserves directory count and live slot indexes. It reclaims payload bytes, not slot indexes. It does not promise secure erasure. Logical access to a deleted slot rejects, and future slot reuse would require a generation or lifetime policy.
+page_delete sets a live length to zero without changing count or free_end. The unused allocated bytes cause fragmentation. compact validates metadata, builds a fresh page containing only live payloads from the high end and publishes it after copying; it preserves directory count and live slot indexes. It reclaims payload bytes, not slot indexes. It does not promise secure erasure. Logical access to a deleted slot rejects, and future slot reuse would require a generation or lifetime policy. The separate checkpoint 4 packer does not implement deletion or compaction. Here the mutable original example preserves live slots while moving bytes; those offsets are resolved again before access.
 
 ### main.c
 
