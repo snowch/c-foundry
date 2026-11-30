@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-11-30T23:30:35.000Z",
   "role": "implementation",
   "started_at": "2026-11-30T23:30:35.000Z",
-  "heartbeat_at": "2026-11-30T23:39:16.000Z",
-  "expires_at": "2026-11-30T23:59:16.000Z",
+  "heartbeat_at": "2026-11-30T23:43:50.000Z",
+  "expires_at": "2026-12-01T00:03:50.000Z",
   "finished_at": null,
   "outcome": "Address independent review findings on PR #103.",
   "handoffs": [
