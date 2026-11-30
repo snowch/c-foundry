@@ -1,29 +1,19 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T05:57:51Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T05:57:51Z",
-  "finished_at": "2026-11-30T05:58:14Z",
-  "outcome": "No material change: #95 corrected head b39bb659... remains 9/10 CI, package running; no new findings. #96 old head 3ecc8b98... remains 10/10, awaiting actual #95 merge before requested restack. No competing work, no retries. #77/#78 open.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T06:16:04Z",
+  "role": "review",
+  "started_at": "2026-11-30T06:16:04Z",
+  "finished_at": null,
+  "outcome": "Review corrected SIMD chapter #95 and dependent #96; verify exact-head CI and merge gates.",
   "handoffs": [
-    "https://github.com/snowch/c-foundry/pull/92#issuecomment-7268655852",
-    "https://github.com/snowch/c-foundry/actions/runs/46341686195",
-    "https://github.com/snowch/c-foundry/pull/93#issuecomment-7268664509",
-    "https://github.com/snowch/c-foundry/actions/runs/46341695247",
-    "https://github.com/snowch/c-foundry/pull/94#issuecomment-7268670482",
-    "https://github.com/snowch/c-foundry/actions/runs/46343491744",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7268683805",
-    "https://github.com/snowch/c-foundry/pull/95#issuecomment-7269144341",
-    "https://github.com/snowch/c-foundry/actions/runs/46355346269",
+    "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
-    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7269382845",
-    "https://github.com/snowch/c-foundry/actions/runs/46357139864",
     "https://github.com/snowch/c-foundry/pull/95#issuecomment-7269536702",
-    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7269537204",
     "https://github.com/snowch/c-foundry/pull/95#issuecomment-7269831759",
     "https://github.com/snowch/c-foundry/actions/runs/46360204152",
-    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7269537204"
+    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7269537204",
+    "https://github.com/snowch/c-foundry/actions/runs/46357139864"
   ]
 }
