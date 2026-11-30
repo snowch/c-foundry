@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T11:18:56.069Z",
   "role": "review",
   "started_at": "2026-11-30T11:18:56.069Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review of TinyDB persistent storage PR #99 and current queue.",
+  "finished_at": "2026-11-30T11:20:22.095Z",
+  "outcome": "PR #99 exact 315edb4d73a853b361cd333fb77d70a8b3680074 CHANGES_REQUESTED: independent full-width ID encoder oracle and invalid-save preservation gaps. Native and eight portability jobs passed; package guest recovery pending. No merge. #13/#50/#76–78 closed; agreed remaining scope continues.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -43,6 +43,7 @@
     "https://github.com/snowch/c-foundry/pull/99",
     "https://github.com/snowch/c-foundry/pull/99#issuecomment-7276244477",
     "https://github.com/snowch/c-foundry/actions/runs/46403494211",
-    "https://github.com/snowch/c-foundry/actions/runs/46402070645"
+    "https://github.com/snowch/c-foundry/actions/runs/46402070645",
+    "https://github.com/snowch/c-foundry/pull/99#issuecomment-7276881492"
   ]
 }
