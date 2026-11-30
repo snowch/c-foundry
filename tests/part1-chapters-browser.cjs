@@ -3204,6 +3204,8 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(source,fs.readFileSync('native/demos/storage-log.c','utf8'));
       assert.match(await extension.textContent(),/python3 tools\/check_storage_log\.py --compiler gcc/);
       assert.match(await extension.textContent(),/predict which request IDs/i);
+      assert.match(await extension.textContent(),/mixed-capacity prediction, compare capacities 25, 26, 32 and 33/);
+      assert.match(await extension.textContent(),/each request’s logged bit/);
       for(const width of [320,390,768]){
         await page.setViewportSize({width,height:900});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

@@ -11,9 +11,9 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 5. Build TinyDB | 5 | 27 | 38 | 1987 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2210 |
 | 7. Writing portable C | 4 | 27 | 36 | 2673 |
-| 8. Concurrency in C | 4 | 14 | 22 | 1495 |
+| 8. Concurrency in C | 4 | 14 | 22 | 1501 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **20311** |
+| **Total** | **44** | **227** | **325** | **20317** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -56,7 +56,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [35. Threads, lifetimes, and shared state](chapter-35.json) | 5 | 258 |
 | [36. Locks and coordination](chapter-36.json) | 5 | 375 |
 | [37. Atomics and the C memory model](chapter-37.json) | 6 | 292 |
-| [38. Build a concurrent storage service](chapter-38.json) | 6 | 570 |
+| [38. Build a concurrent storage service](chapter-38.json) | 6 | 576 |
 | [39. Multiple clients, one safe writer](chapter-39.json) | 5 | 391 |
 | [40. Concurrent readers and isolation](chapter-40.json) | 5 | 327 |
 | [41. Snapshots and versioned records](chapter-41.json) | 5 | 335 |

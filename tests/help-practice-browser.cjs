@@ -214,6 +214,13 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
   assert.match(transcript,/capacity=64 Grace=80: rows=2 records=4; replies=OK,DUPLICATE,OK,DUPLICATE/);
   assert.match(transcript,/capacity=4 Grace=88: rows=2 records=0; replies=OK,DUPLICATE,OK,DUPLICATE/);
+  assert.match(transcript,/capacity=25 Grace=80: rows=2 records=0; replies=OK,DUPLICATE,OK,DUPLICATE; logged=0000/);
+  assert.match(transcript,/capacity=26 Grace=80: rows=2 records=2; replies=OK,DUPLICATE,OK,DUPLICATE; logged=1010/);
+  assert.match(transcript,/capacity=32 Grace=80: rows=2 records=2; replies=OK,DUPLICATE,OK,DUPLICATE; logged=1010/);
+  assert.match(transcript,/capacity=33 Grace=80: rows=2 records=4; replies=OK,DUPLICATE,OK,DUPLICATE; logged=1111/);
+  assert.match(transcript,/detected uniform logging acknowledgement/);
+  assert.match(transcript,/detected equal-length boundary at 25/);
+  assert.match(transcript,/detected equal-length boundary at 32/);
   assert.match(transcript,/detected bad execution acknowledgement/);
   assert.match(transcript,/detected bad logging acknowledgement/);
   assert.match(transcript,/PASS copied admission, actual table results, owner-only log and independent acknowledgements/);

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1331978,
-  "sha256": "c6a4032e5ef0e3762376799240aaa4610e90e7423640fe9216c541e250ab6482",
+  "bytes": 1332888,
+  "sha256": "eda19f5442faa17357780b0c9cde194f0efe21c79b8290edd85ea78cbc92e6a9",
   "files": [
     {
       "path": "LICENSE",
@@ -901,8 +901,8 @@
     },
     {
       "path": "native/chapters/concurrent-storage/README.md",
-      "bytes": 43609,
-      "sha256": "d7d3afd7c020637971a0743cf9240e5ab81c87229e2b6e434571d6c3edde6987"
+      "bytes": 44445,
+      "sha256": "fe723b6adc346112a6a6fb2274315b5e96632487eca15427deb3b52638667124"
     },
     {
       "path": "native/chapters/control-flow/README.md",
@@ -1751,8 +1751,8 @@
     },
     {
       "path": "native/examples/concurrent-storage-3/README.md",
-      "bytes": 16821,
-      "sha256": "2ca968b147f2720863953364e6d3096005a2c2185af644b9f18ff803c5b16e06"
+      "bytes": 17461,
+      "sha256": "5f8e0b5a1791e3be06b857803128fc74c03d657c1d692ad257004a85dbc98506"
     },
     {
       "path": "native/examples/concurrent-storage-3/main.c",
@@ -4826,8 +4826,8 @@
     },
     {
       "path": "tools/check_storage_log.py",
-      "bytes": 3596,
-      "sha256": "3b49ba69dbc2e2c7a0d6da0cd7a9ad3b8b3e54203e2a224b0fb9248db6b4ba41"
+      "bytes": 4858,
+      "sha256": "0ad52a7bf99c46b258d600d33883e283656f80a4677ca6f0cb665398b9239b6f"
     },
     {
       "path": "tools/check_structures.py",
