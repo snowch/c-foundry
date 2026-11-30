@@ -197,6 +197,18 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/PASS documented C17 sizing and POSIX feature exposure/);
  }
  console.log('PASS actual guest GCC/Clang Chapter 31 standards and feature exposure');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_manual_locale.py --compiler ${cc} && echo __MANUAL_LOCALE_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__MANUAL_LOCALE_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/C locale value=12.5: radix=\. \| reading=12.50 \| count=13/);
+  assert.match(transcript,/C locale value=0.25: radix=\. \| reading=0.25 \| count=12/);
+  assert.match(transcript,/C locale value=1000.5: radix=\. \| reading=1000.50 \| count=15/);
+  assert.match(transcript,/de_DE.UTF-8: (?:requested locale unavailable|observed)/);
+  assert.match(transcript,/PASS C locale formatting, bounded result count and observed optional locale availability/);
+ }
+ console.log('PASS actual guest GCC/Clang Chapter 33 C locale and optional named-locale observations');
+
 
 
 

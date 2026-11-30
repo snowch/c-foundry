@@ -3365,6 +3365,69 @@ async function verifyChapter(browser, url, chapter, cases) {
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-portability');
     }
+    if (chapter === 'portable-c') {
+      await page.goto(url+'#/chapter/portable-c/7');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const draft=await editor.inputValue()+'\n// retained locale lesson draft';
+      await editor.fill(draft);
+      const tools=page.locator('#editor-tools');
+      if(!await tools.evaluate(node=>node.open))await tools.locator('summary').click();
+      const downloadPromise=page.waitForEvent('download');
+      await page.locator('#download-button').click();
+      const exported=fs.readFileSync(await (await downloadPromise).path(),'utf8');
+      assert.equal(exported,draft);
+      const extension=page.locator('.topic-extension');
+      if(!await extension.evaluate(node=>node.open))await extension.locator('summary').click();
+      const source=await extension.locator('pre code').textContent();
+      assert.equal(source,fs.readFileSync('native/demos/manual-locale.c','utf8'));
+      for(const [value,expected] of [['12.5','radix=.\nreading=12.50\ncount=13'],['0.25','radix=.\nreading=0.25\ncount=12'],['1000.5','radix=.\nreading=1000.50\ncount=15']]){
+        await editor.fill(edited(source,[['const double value = 12.5;','const double value = '+value+';']]));
+        await run(expected);
+      }
+      await page.reload();
+      assert.equal(await editor.inputValue(),edited(source,[['const double value = 12.5;','const double value = 1000.5;']]));
+      await editor.fill(exported);
+      await page.evaluate(()=>navigator.serviceWorker.ready);
+      await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
+      await context.setOffline(true);
+      try {
+        await page.locator('.topic-content a[href="#/manual/printf.3/EXAMPLES"]').click();
+        assert.match(await page.locator('#EXAMPLES').locator('..').textContent(),/pi = %.5f/);
+        await page.goBack();
+        await page.locator('.topic-content a[href="#/manual/printf.3/SEE_ALSO"]').click();
+        await page.locator('#SEE_ALSO').locator('..').locator('a[href="#/manual/setlocale.3"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(),/setlocale/);
+        await page.locator('#SEE_ALSO').locator('..').locator('a[href="#/manual/localeconv.3"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(),/localeconv/);
+        for(const [href,section,expected] of [
+          ['#/manual/setlocale.3/DESCRIPTION','DESCRIPTION',/LC_NUMERIC/],
+          ['#/manual/localeconv.3/SYNOPSIS','SYNOPSIS',/locale.h[\s\S]*struct lconv/],
+          ['#/manual/localeconv.3/RETURN_VALUE','RETURN_VALUE',/may be overwritten/],
+          ['#/manual/printf.3/ATTRIBUTES','ATTRIBUTES',/MT-Safe locale/],
+          ['#/manual/setlocale.3/ATTRIBUTES','ATTRIBUTES',/MT-Unsafe const:locale env/],
+          ['#/manual/localeconv.3/ATTRIBUTES','ATTRIBUTES',/MT-Unsafe race:localeconv locale/]
+        ]){
+          await page.goto(url+'#/chapter/portable-c/7');
+          await page.locator('.topic-content a[href="'+href+'"]').click();
+          assert.match(await page.locator('#'+section).locator('..').textContent(),expected);
+        }
+        await page.goto(url+'#/chapter/portable-c/7');
+        await page.locator('.topic-content a[href="#/reference/manual-attributes"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(),/Course notes: attributes/);
+        await page.goto(url+'#/chapter/portable-c/7');
+        await page.reload();
+        assert.equal(await editor.inputValue(),exported);
+        await page.locator('.topic-extension summary').click();
+        for(const width of [320,390,768]){
+          await page.setViewportSize({width,height:900});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        }
+        await page.locator('.topic-extension').screenshot({path:'test-results/locale-manual-768.png'});
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({width:390,height:900});
+      }
+    }
     if (cases.guaranteesWorkshop) {
       for (const topic of [8,9,10]) {
         await page.goto(url+'#/chapter/c-guarantees/'+topic);
