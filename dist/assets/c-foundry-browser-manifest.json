@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1309967,
-  "sha256": "0194e125a626455166694c7ee22ede2c930d13d685d54fb833efd06e14822c16",
+  "bytes": 1313511,
+  "sha256": "ac2e996f7a9cb06caef8e55f0c259f500f7995397d827ef645ffddd19f890566",
   "files": [
     {
       "path": "LICENSE",
@@ -1106,8 +1106,8 @@
     },
     {
       "path": "native/chapters/standards-evolution/README.md",
-      "bytes": 15212,
-      "sha256": "22a177a208e8e6f15b4e4aa74d87508d647cfb4bb7a2645289aa4b6f343c794f"
+      "bytes": 19866,
+      "sha256": "a81f529aaed4a65d015d2f8ba827c2830645f5d6e3b10ea09cf69ed34ebb4c48"
     },
     {
       "path": "native/chapters/strategies/README.md",
@@ -1248,6 +1248,11 @@
       "path": "native/demos/manual-errors.c",
       "bytes": 870,
       "sha256": "d0bf080d98d60f67b60b109d28d89a9294d491b6a64978add7b47e00a462d42b"
+    },
+    {
+      "path": "native/demos/manual-standards.c",
+      "bytes": 365,
+      "sha256": "597ede2874758d7c6f85d346b6b63154e9d761263aa6ec9a6160238c6f9a3c2f"
     },
     {
       "path": "native/demos/math-link.c",
@@ -3631,8 +3636,8 @@
     },
     {
       "path": "native/examples/standards-evolution-1/README.md",
-      "bytes": 4185,
-      "sha256": "9f2c77ed56a0aaa8ffeb7b29c82d93adb01710b7703d74c7ab47e1b1325811b9"
+      "bytes": 5211,
+      "sha256": "7d6809aa4b341660660a001bb20dbcfd4332f046536b325d9d32a5a60dd26826"
     },
     {
       "path": "native/examples/standards-evolution-1/main.c",
@@ -3641,8 +3646,8 @@
     },
     {
       "path": "native/examples/standards-evolution-2/README.md",
-      "bytes": 4627,
-      "sha256": "ed7669589c456d00712e95e16e764283f674b66536a3aa50ea27d2a6ea686e61"
+      "bytes": 5445,
+      "sha256": "580d3688e590f25d14bf68891f02df89f890cfec343eca0ea7ff495fd6d81ae9"
     },
     {
       "path": "native/examples/standards-evolution-2/main.c",
@@ -3651,8 +3656,8 @@
     },
     {
       "path": "native/examples/standards-evolution-3/README.md",
-      "bytes": 4768,
-      "sha256": "a4ac5d0d03c33ea12d3073e2b6934d4acae03b4d0f6ccb30b975904e69c5c41e"
+      "bytes": 6705,
+      "sha256": "3b05d01d25a21641dc6bc3e5ef094c49f02701907a75bbbfdff63cd6c180ba57"
     },
     {
       "path": "native/examples/standards-evolution-3/main.c",
@@ -4738,6 +4743,11 @@
       "path": "tools/check_manual_literacy.py",
       "bytes": 1619,
       "sha256": "b0a6f4beb889b110c6f0597584f78b6fbb1820da7f7f0aeb15a9bfbad1c14a17"
+    },
+    {
+      "path": "tools/check_manual_standards.py",
+      "bytes": 2368,
+      "sha256": "fcc899e3f9e44ae89b73929fc1cb27ae96000faafd889979aec42561375ac56a"
     },
     {
       "path": "tools/check_math_link.py",

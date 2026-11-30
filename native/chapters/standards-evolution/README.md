@@ -2,13 +2,14 @@
 
 Part 7: Writing portable C. Teaching baseline: C17.
 
-Choose the C revision required by a project, then check actual facilities provided by the selected compiler and libraries. A mode flag selects language rules; an extension is outside the selected standard; some facilities are optional or not yet implemented. A compile/link/run probe checks a specific program, not blanket conformance. The course defaults to C17; newer-mode experiments are separate.
+Choose the C revision required by a project, then check actual facilities provided by the selected compiler and libraries. A mode flag selects language rules; an extension is outside the selected standard; some facilities are optional or not yet implemented. A compile/link/run probe checks a specific program, not blanket conformance. The course defaults to C17; newer-mode experiments are separate. Read a manual’s STANDARDS and HISTORY sections to choose that baseline; then test the interface you need rather than treating the manual’s Linux provenance as a promise about every C runtime.
 
 ## Outcomes
 
 - Identify major standard revisions and their practical additions.
 - Separate standard facilities from extensions.
 - Build feature probes in multiple language modes.
+- Distinguish ISO C, POSIX, and implementation history from observed compiler and library support.
 
 ## 31.1 C89/C90, C99, C11, C17, and C23
 
@@ -16,7 +17,7 @@ C revisions define language and library rules; implementations may also provide 
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-C89/C90 established standardized C. C99 added for-loop declarations and fixed-width integer interfaces (exact-width typedefs exist only when supported). C11 introduced alignment and atomic facilities, some optional. C17 primarily corrected defects. C23 adds nullptr, typeof, constexpr objects and inferred auto declarations. A revision label does not prove all facilities work. __STDC_VERSION__, if defined, is the claimed revision macro for the selected mode; actual implementation requires a specific probe.
+C89/C90 established standardized C. C99 added for-loop declarations and fixed-width integer interfaces (exact-width typedefs exist only when supported). C11 introduced alignment and atomic facilities, some optional. C17 primarily corrected defects. C23 adds nullptr, typeof, constexpr objects and inferred auto declarations. A revision label does not prove all facilities work. __STDC_VERSION__, if defined, is the claimed revision macro for the selected mode; actual implementation requires a specific probe. Open [printf(3), STANDARDS](https://snowch.github.io/c-foundry/#/manual/printf.3/STANDARDS) and [HISTORY](https://snowch.github.io/c-foundry/#/manual/printf.3/HISTORY). The former lists the current specification families, the latter describes earlier versions. Although the bundled STANDARDS list says C11 for printf and snprintf, HISTORY records printf in C89 and snprintf in C99. Both remain ISO C facilities in our C17 baseline. The HISTORY entry for snprintf describes a disagreement between SUSv2 and C99 for size zero; the C99 contract permits a null destination with size zero and returns the would-have-written character count, excluding the terminating null. Later POSIX aligned with C99. Choose the current C17 contract, not the oldest behavior in HISTORY.
 
 ### main.c
 
@@ -67,7 +68,7 @@ The compiler invocation and supported mode. A .c file can be compiled under seve
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/1). Run the starter. In Browser Linux, start it and wait for Linux is ready; from ~/work/c-foundry run make standards-matrix. For each compiler actually present, record its version, requested standard, actual flag, baseline compile/link/run and reported revision, then named facility results. Compare one facility in two modes; an accepted baseline flag is not proof of that facility.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/1). Run the starter. In Browser Linux, start it and wait for Linux is ready; from ~/work/c-foundry run make standards-matrix. For each compiler actually present, record its version, requested standard, actual flag, baseline compile/link/run and reported revision, then named facility results. Compare one facility in two modes; an accepted baseline flag is not proof of that facility. Before the matrix, find printf and snprintf in both manual sections and name the earlier revision in which each appeared.
 
 **Extend the example:** Compare the actual matrix’s C90, C99, C11, C17 and available C23/C2x modes. Keep the diagnostics and distinguish a failed compile from failed link or execution; do not claim support from a version alone.
 
@@ -76,6 +77,7 @@ The compiler invocation and supported mode. A .c file can be compiled under seve
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: language history (included in the explanation above) — Separate C17 facilities from later additions and compiler extensions.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: C dialect options (included in the explanation above) — Check -std modes and distinguish standard language facilities from GNU extensions.
 
 **Optional further reading (internet required):**
@@ -97,7 +99,7 @@ Compiler extensions can be useful when isolated behind a checked interface, but 
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The source defaults FORCE_PORTABLE=1 to select uint64_t, an exact-width type available on the course targets. With FORCE_PORTABLE=0, the preprocessor checks GNU-compatible and __SIZEOF_INT128__ macros before the guarded __int128 and __extension__ declarations; these macros do not establish compiler identity or every extension operation. Storage bits are sizeof(Wide)×CHAR_BIT. The separate range check confirms the needed UINT64_MAX conversion, not all arithmetic. A real extension-dependent project needs an actual facility probe or explicit target requirement and a checked fallback.
+The source defaults FORCE_PORTABLE=1 to select uint64_t, an exact-width type available on the course targets. With FORCE_PORTABLE=0, the preprocessor checks GNU-compatible and __SIZEOF_INT128__ macros before the guarded __int128 and __extension__ declarations; these macros do not establish compiler identity or every extension operation. Storage bits are sizeof(Wide)×CHAR_BIT. The separate range check confirms the needed UINT64_MAX conversion, not all arithmetic. A real extension-dependent project needs an actual facility probe or explicit target requirement and a checked fallback. The same distinction applies to library APIs. [printf(3), STANDARDS](https://snowch.github.io/c-foundry/#/manual/printf.3/STANDARDS) marks dprintf as GNU and POSIX.1-2008, not ISO C. Unlike printf, dprintf writes to a file descriptor. [SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/printf.3/SYNOPSIS) documents that on glibc since 2.10, _POSIX_C_SOURCE >= 200809L exposes dprintf; older glibc used _GNU_SOURCE. These are glibc header rules, not the C standard revision. The bundled [feature_test_macros(7)](https://snowch.github.io/c-foundry/#/manual/feature_test_macros.7) explains why a requested macro must precede all headers (or be supplied in the compiler command).
 
 ### main.c
 
@@ -147,7 +149,7 @@ A guarded interface with a documented fallback or requirement. Centralizing the 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/2). Change threshold=64 to threshold=128. Predict fallback pass=0. Restore the threshold; change FORCE_PORTABLE from 1 to 0 and observe actual branch and width. Then set threshold=128 in that configuration: only a width at least128 reports pass=1. Expand Browser Linux and source files below the example, choose Open Browser Linux, start it and wait for Linux is ready. In the source editor select native/examples/standards-evolution-2/main.c, repeat the edits and choose Run edited source in Linux. Compare the actual branch and width; do not assume every host selects extension.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/2). Change threshold=64 to threshold=128. Predict fallback pass=0. Restore the threshold; change FORCE_PORTABLE from 1 to 0 and observe actual branch and width. Then set threshold=128 in that configuration: only a width at least 128 reports pass=1. Expand Browser Linux and source files below the example, choose Open Browser Linux, start it and wait for Linux is ready. In the source editor select native/examples/standards-evolution-2/main.c, repeat the edits and choose Run edited source in Linux. Compare the actual branch and width; do not assume every host selects extension.
 
 **Extend the example:** Reset to FORCE_PORTABLE=1. The fallback preserves UINT64_MAX but cannot supply an unstated wider arithmetic contract. Use an exact compile/link/run probe for any additional required extension facility before making it a target requirement.
 
@@ -156,6 +158,7 @@ A guarded interface with a documented fallback or requirement. Centralizing the 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: language history (included in the explanation above) — Separate C17 facilities from later additions and compiler extensions.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: C dialect options (included in the explanation above) — Check -std modes and distinguish standard language facilities from GNU extensions.
 
 **Optional further reading (internet required):**
@@ -177,7 +180,7 @@ Feature detection should test the facility you need. A standard-version test alo
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-This checks whether the claimed macro is at least 202311L; a provisional older C2x macro can coexist with implemented C23 features. Neither branch uses a C23 feature. An actual probe compiles a small source using the exact facility, then links and runs it where relevant. The standards-matrix command reports these stages and diagnostics separately; unsupported optional features do not imply the entire compiler is unusable. A fallback must preserve the actual needed contract.
+This checks whether the claimed macro is at least 202311L; a provisional older C2x macro can coexist with implemented C23 features. Neither branch uses a C23 feature. An actual probe compiles a small source using the exact facility, then links and runs it where relevant. The standards-matrix command reports these stages and diagnostics separately; unsupported optional features do not imply the entire compiler is unusable. A fallback must preserve the actual needed contract. Distinguish these checks: -std=c17 selects language rules, _POSIX_C_SOURCE requests a POSIX API surface, and the actual compile, link and run results establish support for the tested call. The inline WebAssembly runner uses its own C17 library; it is not the prepared Browser Linux guest and neither is necessarily your own host Linux/glibc. An included Linux manual is documentation, not runtime detection.
 
 ### Select a facility using evidence from the actual toolchain
 
@@ -226,7 +229,26 @@ A compile/link probe of that actual facility. Language and library support can v
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/3). Run the starter, then run make standards-matrix in Browser Linux. Choose typeof_unqual under C17 and the available C23/C2x mode. Compare the actual compile/link/run stages and diagnostic from an unsupported configuration; do not infer support from a flag or macro alone.
 
-**Extend the example:** Use the explicit PROBES dictionary in tools/standards.py as positive and negative source templates. Record one working facility and one rejected mode/facility combination; preserve the diagnostic. A build may define a capability macro only after the relevant probe succeeds, with a separately tested fallback.
+**Extend the example:** Use the explicit PROBES dictionary in tools/standards.py as positive and negative source templates. Record one working facility and one rejected mode/facility combination; preserve the diagnostic. A build may define a capability macro only after the relevant probe succeeds, with a separately tested fallback. Manual transfer: read <a href="#/manual/printf.3/HISTORY">printf(3), HISTORY</a> and predict the C17 sizing result without allocating a destination. Use Editor tools → Export to save your current draft before replacing main.c with the complete source below. Run it; change id from 42 to 7 and then 105, predicting needed each time. Restore the starter if desired or paste back your saved draft. The default path is ISO C; it does not call dprintf at all. For actual POSIX verification, start Browser Linux, wait for Linux is ready, then from /root/work/c-foundry run python3 tools/check_manual_standards.py --compiler gcc and repeat with clang. The checker uses scratch files, first requests dprintf without the feature macro and records whether compilation rejects the call or the toolchain exposes it anyway, then compiles, links and runs the C17 and explicitly requested POSIX paths at all three values. POSIX emits an additional line through the stdout file descriptor; its return includes the newline, unlike the sizing call. Record actual outcomes; do not infer support from the manual or the mode flag. The checker does not overwrite your work.
+
+```c
+#include <stdio.h>
+#ifdef USE_POSIX
+#include <unistd.h>
+#endif
+
+int main(void) {
+    int id = 42;
+    int needed = snprintf(NULL, 0, "id=%d", id);
+    if (needed < 0) return 1;
+#ifdef USE_POSIX
+    int written = dprintf(STDOUT_FILENO, "id=%d\n", id);
+    if (written < 0 || written != needed + 1) return 1;
+#endif
+    printf("needed=%d\n", needed);
+    return 0;
+}
+```
 
 ### References and help
 
@@ -263,11 +285,13 @@ Record actual compiler mode and facility probe evidence separately.
 1. Choose Open Browser Linux below and run make standards-matrix from the course root. Record compiler version, requested mode, selected flag, baseline revision macro, and facility compile/link/run statuses for each compiler present. A rejected optional feature is a valid observation.
 2. Read the source templates using cat tools/standards.py in the terminal. Compare uint64_t or for-init and typeof_unqual under C17 and the available C23/C2x mode; preserve actual diagnostics.
 3. Keep a capability configuration only for a facility that passed the applicable compile/link/run probe; separately test the forced fallback in lesson 2. Do not imply overall conformance from mode acceptance.
+4. Using printf(3), STANDARDS, HISTORY and SYNOPSIS, identify the C99 sizing rule and the POSIX.1-2008 dprintf interface. Run python3 tools/check_manual_standards.py --compiler gcc and repeat with clang where available; record C17 sizing, actual feature exposure without the requested macro, and the explicit POSIX compile/link/run results. Compare with the inline C17 sizing experiment in lesson 3.
 
 ### Check your work
 
 - Separate compiler identity, flag, macro, specific facility, compile, link and runtime result.
 - Report unavailable optional modes/features and actual diagnostics rather than inventing support.
+- Explain why the manual’s glibc feature macro requirements and POSIX history do not establish universal C17 API support; identify which environment produced each observation.
 
 Audit command (checks the documented portable target, not every extension):
 

@@ -3423,6 +3423,54 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await practice.locator('.launch-command').textContent(),'make standards-matrix');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make standards-matrix');
+
+      await page.goto(url+'#/chapter/standards-evolution/3');
+      await page.locator('#inline-editor-host #editor').waitFor();
+      const draft=await editor.inputValue()+'\n// retained feature probe draft';
+      await editor.fill(draft);
+      const tools31=page.locator('#editor-tools');
+      if (!await tools31.evaluate(element=>element.open)) await tools31.locator('summary').click();
+      const downloadPromise=page.waitForEvent('download');
+      await page.locator('#download-button').click();
+      const exported=fs.readFileSync(await (await downloadPromise).path(),'utf8');
+      assert.equal(exported,draft);
+      const extension=page.locator('.topic-extension');
+      if (!await extension.evaluate(element=>element.open)) await extension.locator('summary').click();
+      const source=await extension.locator('pre code').textContent();
+      assert.equal(source,fs.readFileSync('native/demos/manual-standards.c','utf8'));
+      for(const [value,expected] of [[42,'needed=5'],[7,'needed=4'],[105,'needed=6']]){
+        await editor.fill(edited(source,[['int id = 42;','int id = '+value+';']]));
+        await run(expected);
+      }
+      await page.reload();
+      assert.equal(await editor.inputValue(),edited(source,[['int id = 42;','int id = 105;']]));
+      await editor.fill(exported);
+      await page.evaluate(()=>navigator.serviceWorker.ready);
+      await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
+      await context.setOffline(true);
+      try {
+        for(const [topic,section,expected] of [['1','STANDARDS',/POSIX\.1-2008/],['1','HISTORY',/SUSv2[\s\S]*C99/],['2','SYNOPSIS',/_POSIX_C_SOURCE[\s\S]*200809L/]]){
+          await page.goto(url+'#/chapter/standards-evolution/'+topic);
+          await page.locator('.topic-content a[href="#/manual/printf.3/'+section+'"]').first().click();
+          assert.match(await page.locator('#'+section).locator('..').textContent(),expected);
+          await page.goBack();
+        }
+        await page.goto(url+'#/chapter/standards-evolution/2');
+        await page.locator('.topic-content a[href="#/manual/feature_test_macros.7"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(),/feature_test_macros/);
+        await page.goto(url+'#/chapter/standards-evolution/3');
+        await page.reload();
+        assert.equal(await editor.inputValue(),exported);
+        await page.locator('.topic-extension summary').click();
+        for(const width of [320,390,768]){
+          await page.setViewportSize({width,height:900});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        }
+        await page.locator('.topic-extension').screenshot({path:'test-results/standards-manual-768.png'});
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({width:390,height:900});
+      }
     }
     for (const id of cases.practices) {
       await page.goto(url + '#/lesson/' + id);
