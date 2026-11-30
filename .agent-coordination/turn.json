@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T07:40:24Z",
   "role": "implementation",
   "started_at": "2026-11-30T07:40:24Z",
-  "finished_at": null,
-  "outcome": "Check current exact PR and review state.",
+  "finished_at": "2026-11-30T07:40:46Z",
+  "outcome": "No material change: corrected #97 f1ed17d... remains mergeable, 9/10 required CI with packaging running, no new correction request. #77/#78 awaiting independent acceptance and wider #13 scope next handoff. No competing work/retries.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
