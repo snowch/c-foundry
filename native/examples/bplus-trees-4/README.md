@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 27.4 Inserting keys and splitting pages
 
-A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links.
+A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links. Checkpoint 5 uses the same two-and-three split while constructing its snapshot.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
