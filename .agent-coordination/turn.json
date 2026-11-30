@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T07:19:35.443Z",
-  "role": "review",
-  "started_at": "2026-11-30T07:19:35.443Z",
-  "finished_at": "2026-11-30T07:22:52.969Z",
-  "outcome": "#96 exact 999e9e6 approved, 10/10 required CI, verified guarded main merge a62d4268. #97 exact 1ada2b5 changes requested: mixed per-request logging outcomes and capacity boundary mutation coverage; actual #96 dependency released. #97 package pending; await correction. #78 acceptance closure assessment and wider #13 remain.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T07:28:08Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T07:28:08Z",
+  "finished_at": null,
+  "outcome": "Correct #97 review findings on existing branch and integrate actual #96 merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
