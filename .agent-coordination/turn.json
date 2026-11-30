@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T04:17:36Z",
-  "role": "review",
-  "started_at": "2026-11-30T04:17:36Z",
-  "finished_at": "2026-11-30T04:20:24.937Z",
-  "outcome": "Verified ordered guarded merges #92/#93/#94, all 30 required CI jobs passed; next whole Chapter 24 SIMD handoff recorded under #13. #77/#78 and wider architecture/TinyDB remain outstanding.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T04:35:03Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T04:35:03Z",
+  "finished_at": null,
+  "outcome": "Verify accepted merges and implement next whole-chapter handoff.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/92#issuecomment-7268655852",
     "https://github.com/snowch/c-foundry/actions/runs/46341686195",
