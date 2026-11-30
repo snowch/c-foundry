@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1332888,
-  "sha256": "eda19f5442faa17357780b0c9cde194f0efe21c79b8290edd85ea78cbc92e6a9",
+  "bytes": 1335545,
+  "sha256": "0575a6d0f102052c661f399eb74cf4e22e421d05e09514e41bf4edaaca0da4e3",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 8545,
-      "sha256": "e7ca5e10c1f635bfaa0c1e5c168c22229e2d932b7693432997f010c5d7f2e366"
+      "bytes": 9006,
+      "sha256": "bd667b6d3a2765583cee24a1ad2df7209e774aad09bcf991dce39409feddf918"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 11273,
-      "sha256": "34cf868f4edd5015091292313fa60004d031a6ecdc1246c669c7c8f4874b9524"
+      "bytes": 12205,
+      "sha256": "beff655f7cc793b235afe632e674b8b47aad003011b72f56ee3c061c35087441"
     },
     {
       "path": "native/architecture/branch.c",
@@ -768,6 +768,16 @@
       "path": "native/architecture/call.h",
       "bytes": 98,
       "sha256": "20b6c71a37e488bed3bdad36f195e1c4432bb0ef7ceb9f85431262c69e343fd7"
+    },
+    {
+      "path": "native/architecture/coherence-driver.c",
+      "bytes": 1395,
+      "sha256": "1f917622114a946fb97c4b184db0378a56608edfaca104951453fcbc549f1f40"
+    },
+    {
+      "path": "native/architecture/coherence.c",
+      "bytes": 470,
+      "sha256": "89d1e9ea9ee4e654335a30f7391b8a5b409259770b2686525708e7183993f928"
     },
     {
       "path": "native/architecture/driver.c",
@@ -876,8 +886,8 @@
     },
     {
       "path": "native/chapters/atomics/README.md",
-      "bytes": 25175,
-      "sha256": "332b5479b806188707fbf46c2a5e4a8d5b655c905ac9764d009d29bd2eed2477"
+      "bytes": 26924,
+      "sha256": "115a533966d7370d417e008eeef8ed97a102449a5103b55a0ced1a2ba506239f"
     },
     {
       "path": "native/chapters/big-o/README.md",
@@ -1356,8 +1366,8 @@
     },
     {
       "path": "native/examples/atomics-1/README.md",
-      "bytes": 8134,
-      "sha256": "f2eabbb20003217d35cf5710ccd4fc85ab8508d28c3ae23097f92be585fbee00"
+      "bytes": 8390,
+      "sha256": "687e65f60e3aa94714c60d0d6ded230fa63a79e779349d1b9415672ae5f339fa"
     },
     {
       "path": "native/examples/atomics-1/main.c",
@@ -1366,8 +1376,8 @@
     },
     {
       "path": "native/examples/atomics-2/README.md",
-      "bytes": 5301,
-      "sha256": "46cc737d9311e430a0a20b3751efac2aa1fad4ad4712d8efee6820cf1096c552"
+      "bytes": 5491,
+      "sha256": "10c40e68e26e4c7d28b5f904c0427b1a1d1e68f40c50a2392b68eee4a933d132"
     },
     {
       "path": "native/examples/atomics-2/main.c",
@@ -1376,8 +1386,8 @@
     },
     {
       "path": "native/examples/atomics-3/README.md",
-      "bytes": 5713,
-      "sha256": "82052a5c27601620c0d287e5c0c777c2243e3c8406058ecf53820e906add5e2e"
+      "bytes": 6078,
+      "sha256": "f604a857388b02f61ac3284798c9e4449425905fffa48f8e1ae4ab3c50e1b3dd"
     },
     {
       "path": "native/examples/atomics-3/main.c",
@@ -1386,8 +1396,8 @@
     },
     {
       "path": "native/examples/atomics-4/README.md",
-      "bytes": 4389,
-      "sha256": "4a4abf468cbf5261d2ab694e22edf1d868883e18d9d3c4ad47574562e4ae8041"
+      "bytes": 4570,
+      "sha256": "41e1d33dc7575fced4daa50fb50bc1e239eb5ff11e630286c0704aa073b477c1"
     },
     {
       "path": "native/examples/atomics-4/main.c",
@@ -4728,6 +4738,11 @@
       "path": "tools/check_machine_call.py",
       "bytes": 3561,
       "sha256": "dabaaabef938e4169b410ddeabede387f4b59acec1ba6515fca7d68ba4bd3c3d"
+    },
+    {
+      "path": "tools/check_machine_coherence.py",
+      "bytes": 3269,
+      "sha256": "2c99c5a1509f8501d27e78593c9a35a22a24686e05d13b2365f78c26ba86fa9a"
     },
     {
       "path": "tools/check_machine_layout.py",

@@ -2,19 +2,20 @@
 
 Part 8: Concurrency in C. Teaching baseline: C17.
 
-Use C11/C17 atomics to protect individual shared operations. First compare actual relaxed and sequentially consistent counter totals; then reason about a sequential order and a one-shot release/acquire publication of ordinary data. These bounded POSIX fixtures deliberately avoid ordinary unsynchronized data races.
+Use C11/C17 atomics to protect individual shared operations. First compare actual relaxed and sequentially consistent counter totals; then reason about a sequential order and a one-shot release/acquire publication of ordinary data. These bounded POSIX fixtures deliberately avoid ordinary unsynchronized data races. Connect these guarantees to actual compiler instructions and a simplified cache-line ownership model.
 
 ## Outcomes
 
 - Distinguish atomic modification from publication of other data.
 - Start with sequential consistency for compound reasoning.
 - Explain acquire/release and why volatile is not synchronization.
+- Distinguish per-object atomic modification order, target instruction ordering and modeled cache coherence.
 
 ## 37.1 Atomic operations and happens-before relationships
 
 An atomic read-modify-write updates one atomic object without lost increments. Ordering other objects is a separate requirement.
 
-Each run initializes its own atomic counter to zero, gives four workers the same immutable number of increments and order, and joins before loading the total. Both relaxed and sequentially consistent atomic fetch-add operations are indivisible read-modify-write operations on the same object. All increments contribute to that object's atomic modification order; relaxed does not mean a non-atomic read or write. Successful joins establish completion before the final load. This invariant does not show an ordering difference for other objects. A relaxed flag is not enough to publish an ordinary payload; the next lessons treat ordering and publication separately. In the subsequent two-worker comparison, each separate atomic load sees initial zero before the two-party barrier allows either atomic store. Each store writes 1, so the per-object modification order contains initial 0, first store 1, second store 1. No ordinary conflicting access is unsynchronized, but the compound increment loses an update. In the RMW variant both workers first rendezvous, then each fetch-add indivisibly reads its prior value and writes the next: modification order 0,1,2, returned prior values 0 and 1 in whichever thread order. The actual printed prior values are sorted after joins; sorting is not an observed interleaving.
+Each run initializes its own atomic counter to zero, gives four workers the same immutable number of increments and order, and joins before loading the total. Both relaxed and sequentially consistent atomic fetch-add operations are indivisible read-modify-write operations on the same object. All increments contribute to that object's atomic modification order; relaxed does not mean a non-atomic read or write. Successful joins establish completion before the final load. This invariant does not show an ordering difference for other objects. A relaxed flag is not enough to publish an ordinary payload; the next lessons treat ordering and publication separately. In the subsequent two-worker comparison, each separate atomic load sees initial zero before the two-party barrier allows either atomic store. Each store writes 1, so the per-object modification order contains initial 0, first store 1, second store 1. No ordinary conflicting access is unsynchronized, but the compound increment loses an update. In the RMW variant both workers first rendezvous, then each fetch-add indivisibly reads its prior value and writes the next: modification order 0,1,2, returned prior values 0 and 1 in whichever thread order. The actual printed prior values are sorted after joins; sorting is not an observed interleaving. Open the embedded cache-line model. Compare alternating and grouped writes to separate atomic objects in one modeled line, then move the second counter to a different line. All joined totals stay correct; only the modeled ownership transfer count changes.
 
 ### main.c
 
@@ -160,7 +161,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Sequential consistency provides a single order for sequentially consistent atomic operations that respects each thread’s required ordering. Start with this ordering when reasoning about several atomic objects so their operations can be traced in one consistent order.
 
-Default atomic exchange, store and load use sequential consistency. Exchange first returns the old value and installs 7. In each independent two-thread trial x=y=0. A stores x=1 before loading y; B stores y=1 before loading x. All those operations are sequentially consistent, so there is one consistent total order respecting required intra-thread order. If both reads saw zero, each read would have to precede the other worker's store, forming a cycle in that total order. This is impossible. The only possible pairs (A reads y, B reads x) are (0,1), (1,0) and (1,1). The actual finite trial checks the invariant without demanding a particular scheduler interleaving. Each worker writes only its own ordinary result and main reads after joins.
+Default atomic exchange, store and load use sequential consistency. Exchange first returns the old value and installs 7. In each independent two-thread trial x=y=0. A stores x=1 before loading y; B stores y=1 before loading x. All those operations are sequentially consistent, so there is one consistent total order respecting required intra-thread order. If both reads saw zero, each read would have to precede the other worker's store, forming a cycle in that total order. This is impossible. The only possible pairs (A reads y, B reads x) are (0,1), (1,0) and (1,1). The actual finite trial checks the invariant without demanding a particular scheduler interleaving. Each worker writes only its own ordinary result and main reads after joins. The C sequentially consistent total order is not a cache ownership trace. Coherence of one memory location does not by itself establish the C ordering across two independent atomic objects.
 
 ### main.c
 
@@ -275,7 +276,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Release and acquire can publish initialized ordinary data when the acquiring load reads the released flag value.
 
-Both ordinary payload writes are sequenced-before the release store of true to atomic ready. main uses an acquire load until it observes the value true from that release. The acquire reads-from that release, so the release synchronizes-with the acquire; the acquire is sequenced-before both ordinary reads. The transitive chain establishes happens-before from each ordinary write to the ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store.
+Both ordinary payload writes are sequenced-before the release store of true to atomic ready. main uses an acquire load until it observes the value true from that release. The acquire reads-from that release, so the release synchronizes-with the acquire; the acquire is sequenced-before both ordinary reads. The transitive chain establishes happens-before from each ordinary write to the ordinary reads. The code copies both fields before join, so the acquire/release relationship, not a join preceding the reads, establishes publication. The object remains alive and the writer does not write again. The join then concludes the worker's lifetime. The one-shot flag starts false and there is only one true store. Inspect the complete publish and observe functions and native listing in the atomics/1 machine evidence. On the recorded x86-64 target, release and acquire compile to ordinary movl instructions with the required ordering; this is not a portable promise. The acquire must observe the release (or an appropriate release sequence) before reading the ordinary payload.
 
 ### Release/acquire can publish earlier writes
 
@@ -372,7 +373,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 volatile changes certain access semantics but does not make ordinary shared accesses atomic or establish thread synchronization.
 
-The volatile unsigned local is accessed only in main. Its evaluated volatile accesses have special abstract-machine semantics; volatile alone does not make the read-modify-write indivisible, establish happens-before or provide a mutex. The actual shared counter is atomic and uses four joined workers. Atomicity need not be implemented lock-free. Device access requires additional platform-specific contracts.
+The volatile unsigned local is accessed only in main. Its evaluated volatile accesses have special abstract-machine semantics; volatile alone does not make the read-modify-write indivisible, establish happens-before or provide a mutex. The actual shared counter is atomic and uses four joined workers. Atomicity need not be implemented lock-free. Device access requires additional platform-specific contracts. Cache coherence does not rescue an unsynchronized ordinary C access: a data race is still undefined behavior. False sharing is possible even with two distinct valid atomic objects.
 
 ### main.c
 
@@ -484,12 +485,14 @@ Separate atomicity, sequential ordering, and one-shot payload publication.
 2. Run atomics-2 and compare the actual impossible-pair count with the total-order table. Do not interpret the table as a measured schedule.
 3. Run atomics-3 with payload value 17; explain why the acquire observation, not the later join, orders both ordinary reads. Then restore 42 and follow the exact join-first edit with no polling; compare the named sequencing and synchronization edges.
 4. Run atomics-4 and the edited local loop. List each shared field in your own queue/database with its synchronization protocol. Choose Open Browser Linux and run make check-examples PART=8.
+5. In the atomics/1 machine model, predict ownership transfers for alternating versus grouped writes and distinct lines. Complete the unfamiliar 32-byte-line transfer. Inspect the actual RMW and publication listing, then run python3 tools/check_machine_coherence.py --compiler gcc in Browser Linux; compare both joined totals and publication results.
 
 ### Check your work
 
 - Compare both atomic totals and the actual SC invariant; the model must not deliberately execute an ordinary C data race.
 - Trace the release store read by acquire and the intervening happens-before relationships. Explain why volatile is not a substitute.
 - Finite executions establish tested outputs, not universal orderings for different code, speed, lock-free implementation or fairness.
+- Distinguish false sharing, true sharing, and a C data race. Model counts are not physical measurements; explain why target instruction ordering does not replace the C synchronization contract.
 
 Audit command (checks the documented portable target, not every extension):
 

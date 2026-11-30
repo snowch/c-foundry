@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window;
-for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
 const m=w.cMachine,main=w.document.querySelector('main');
 main.innerHTML=m.render('virtual');
 const host=main.querySelector('[data-machine-model]'),select=host.querySelector('[data-machine-input]');
@@ -55,7 +55,7 @@ for(const [k,v] of Object.entries(answers)){
 }
 submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);
 assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:virtual'),'true');
-assert.match(m.progressText(),/1 \/ 12/);
+assert.match(m.progressText(),/1 \/ 13/);
 const code=fs.readFileSync('dist/architecture.js','utf8');
 for(const [before,after] of [
  ['mapping.frame*16+offset','vpn*16+offset'],

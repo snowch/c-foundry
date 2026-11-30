@@ -70,6 +70,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     assert.match(await output(),/threshold=100: backend=[^\r\n]+; tail=4; multi-tail=6/);
    }
    console.log('PASS actual guest GCC/Clang SIMD filter checker on the selected backend, original and edited ordered C results');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && python3 tools/check_machine_coherence.py --compiler ${cc} && echo __COHERENCE_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__COHERENCE_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+    assert.match(await output(),/totals=3,3 before=0 after=42/);
+    assert.match(await output(),/totals=5,5 before=0 after=17/);
+   }
+   console.log('PASS actual guest GCC/Clang atomic RMW and publication original/edited results');
+
 
 
    // Run lab in Linux uses RUN_ONLY=1 and prints stdout. The normal

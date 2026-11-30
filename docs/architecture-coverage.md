@@ -25,6 +25,7 @@ C Foundry teaches the local mechanisms; companion courses are optional.
 | allocation/1 (prerequisites pointers/1, pointers/3, original allocation/1 example) | Virtual addresses, pages, frames and permissions | Actual checked C17 copy of automatic and allocated arrays, original and literal edits at -O0/-O2; separate 16-byte-page model, noncontiguous frames, permitted read/write and denied/unmapped access, novel 32-byte-page transfer. | Distinguish C buffer lifetime, cache line and logical database page from virtual mappings. | Implemented; #90 independently approved, exact CI passed and merged at ed6cc6e |
 
 | execution/2 (prerequisites values/5, pointers/3, execution/1) | Independent SIMD lane comparisons, unsigned ordering, masks, stable indices and bounded scalar tail | Actual x86-64 GCC SSE2 listing and original/edited C results, forced portable fallback, high-bit/equality/empty/short/full/tail and two-batch oracles, defined wrong-result controls including missing batch base; separate four-lane model and independent transfer. | Separate score column, row indexes and logical count; no speedup claim. | Implemented; #95 independently approved, exact CI passed and merged at 8e8941a5 |
+| atomics/1 (prerequisites threads, execution/1, atomics/3 publication follow-up) | Atomic RMW, coherence and false sharing vs data races | Actual x86-64 GCC RMW/release/acquire listing and joined original/edited C totals; simplified private-cache ownership model and independent novel transfer | Per-worker counters and valid one-shot publication; no physical placement or performance claim. | Implemented; independent review and hosted CI pending |
 
 Recorded evidence: `dist/machine-evidence.js` contains actual source SHA-256,
 full compiler listing, GCC version, target, command and independently executed
@@ -42,5 +43,5 @@ Pilot #50 passed exact-head independent review and hosted CI and is merged. Stri
 Linux is emulated, and the web runner targets Wasm. Native machine performance
 is not measured by this pilot. Follow-up coverage: deeper cache hierarchies and controlled native locality measurements,
 multi-level page tables, demand paging and TLB, deeper pipeline stages, branch speculation and out-of-order execution, OS process/syscall/I/O,
-atomics/coherence/NUMA, deeper SIMD and measured native performance linked to C and
+deeper coherence protocols, NUMA, deeper SIMD and measured native performance linked to C and
 TinyDB lessons. Do not count this pilot as completion of those topics.
