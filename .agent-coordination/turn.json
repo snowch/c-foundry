@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T07:28:08Z",
   "role": "implementation",
   "started_at": "2026-11-30T07:28:08Z",
-  "finished_at": null,
-  "outcome": "Correct #97 review findings on existing branch and integrate actual #96 merge.",
+  "finished_at": "2026-11-30T07:35:52Z",
+  "outcome": "Verified #96 merged a62d4268...; fixed #97 mixed per-request logging and exact capacity boundary coverage on existing branch, actual old <= blind spot reproduced. Exact f1ed17d... full local npm/build/browser/native GCC and actual guest GCC+Clang passed. CI 9/10 package running, READY_FOR_REVIEW posted. No new PR or merge. CLI auth lapse handled via GitHub connector.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -25,6 +25,8 @@
     "https://github.com/snowch/c-foundry/actions/runs/46369482458",
     "https://github.com/snowch/c-foundry/pull/96#issuecomment-7271636821",
     "https://github.com/snowch/c-foundry/commit/a62d42684135854a5e3faf1fefc6286e65d68835",
-    "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271663224"
+    "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271663224",
+    "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271906600",
+    "https://github.com/snowch/c-foundry/actions/runs/46374185231"
   ]
 }
