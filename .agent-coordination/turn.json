@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T16:11:22Z",
+  "status": "RUNNING",
+  "run_id": "review-manual-2026-11-30T16:32:01Z",
   "role": "review",
-  "started_at": "2026-11-30T16:11:22Z",
-  "finished_at": "2026-11-30T16:13:30.732Z",
-  "outcome": "PR #100 verified merged into main 2a201161b158269aa73f993bc65117c0276fe9e7; independent approval exact dba7a96161dbaa582ae94432e1fbac0f55814261; CI 46440078400 success, ten required jobs passed. Chapter 27 B+ tree checkpoint 5 whole-chapter handoff posted under #13; no competing work.",
+  "started_at": "2026-11-30T16:32:01Z",
+  "finished_at": null,
+  "outcome": "Owner-requested navigation issue specification",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
