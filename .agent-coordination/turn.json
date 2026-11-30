@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T05:46:04Z",
   "role": "implementation",
   "started_at": "2026-11-30T05:46:04Z",
-  "finished_at": null,
-  "outcome": "Check corrected #95 and dependent #96; act on new review feedback or verified merges.",
+  "finished_at": "2026-11-30T05:46:30Z",
+  "outcome": "No material change: corrected #95 b39bb659... has 9/10 required CI passed, package running; no new review request. #96 3ecc8b98... 10/10 but review requires restack after actual corrected #95 merge. No competing work or retries; await CI and independent review. #77/#78 still open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/92#issuecomment-7268655852",
     "https://github.com/snowch/c-foundry/actions/runs/46341686195",
