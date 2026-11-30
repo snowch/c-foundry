@@ -8,12 +8,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2344 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
-| 5. Build TinyDB | 5 | 27 | 38 | 1987 |
+| 5. Build TinyDB | 5 | 27 | 38 | 2013 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2210 |
 | 7. Writing portable C | 4 | 27 | 36 | 2673 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1523 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **20339** |
+| **Total** | **44** | **227** | **325** | **20365** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -43,7 +43,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [22. Rows and in-memory tables](chapter-22.json) | 8 | 434 |
 | [23. Tokenizing and parsing commands](chapter-23.json) | 7 | 336 |
 | [24. Query execution](chapter-24.json) | 8 | 480 |
-| [25. Persistent storage](chapter-25.json) | 8 | 371 |
+| [25. Persistent storage](chapter-25.json) | 8 | 397 |
 | [26. Organizing pages](chapter-26.json) | 8 | 393 |
 | [27. B+ tree indexes](chapter-27.json) | 8 | 440 |
 | [28. Choosing an execution plan](chapter-28.json) | 8 | 381 |
@@ -77,7 +77,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Course navigation and breadcrumbs](shared-navigation.json): 18308 current fields across 597 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
-- [TinyDB capstone / checkpoints 1–2](tinydb-capstone.json): 781 current fields across the actual capstone route, Part 5 project entry, editable table/query starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
+- [TinyDB capstone / checkpoints 1–3](tinydb-capstone.json): 1277 current fields across the actual capstone route, Part 5 project entry, editable table/query/persistence starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
 - [Optional ThreadSanitizer reading](shared-tsan.json): 112 current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).
 
@@ -87,6 +87,6 @@ These counts are separate from the chapter totals because the same reading conte
 
 - Reconcile Browser Linux (launch variants, source and terminal controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
-- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table and bounded INSERT/SELECT checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
+- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT and portable persistence checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 
 Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.

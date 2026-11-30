@@ -8,7 +8,7 @@ A header is a small byte sequence at the start of a file that identifies its for
 
 Also editable and runnable inline in the browser course. Run and change the format example here. The same source also builds with a native C17 toolchain.
 
-The header has eight bytes: offsets 0–3 are magic TDB1 (54 44 42 31 hexadecimal); offset 4 is version 1; offset 5 is record width 40 decimal (0x28); offset 6 is row count, at most eight; offset 7 is reserved zero. For n records the complete flat file needs 8 + 40n bytes. This example checks CHAR_BIT == 8; later records use uint32_t. Magic identifies a format, not authenticity. This starter only constructs the header array, not a complete file.
+The header has eight bytes: offsets 0–3 are magic TDB1 (54 44 42 31 hexadecimal); offset 4 is version 1; offset 5 is record width 40 decimal (0x28); offset 6 is row count, at most eight; offset 7 is reserved zero. For n records the complete flat file needs 8 + 40n bytes. This example checks CHAR_BIT == 8; later records use uint32_t. Magic identifies a format, not authenticity. This starter only constructs the header array, not a complete file. TinyDB checkpoint 3 on the Part 5 project page uses different magic bytes (TDB3), version 1 and a one-byte bounded count. A TDB1 reader cannot assume it shares this layout.
 
 ### A header tells a decoder how to read the following bytes
 

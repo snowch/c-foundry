@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 A pager concentrates address arithmetic and stream operations in one interface, with explicit ownership and failure behavior.
 
-Pager borrows a FILE pointer and counts initialized pages. The caller opens and closes the stream. write_page rejects gaps before seeking, and a failed seek, short write or failed flush leaves logical count unchanged. The bytes may nevertheless be partially changed on I/O failure; treat such a file as potentially inconsistent. Read failures after I/O can partly change the destination. Pre-I/O bounds failures do not touch it. Both lessons use the same pager implementation; there is no transaction or crash-durable guarantee.
+Pager borrows a FILE pointer and counts initialized pages. The caller opens and closes the stream. write_page rejects gaps before seeking, and a failed seek, short write or failed flush leaves logical count unchanged. The bytes may nevertheless be partially changed on I/O failure; treat such a file as potentially inconsistent. Read failures after I/O can partly change the destination. Pre-I/O bounds failures do not touch it. Both lessons use the same pager implementation; there is no transaction or crash-durable guarantee. The checkpoint 3 save/load module owns its opened streams and checks each operation, including close. The C library may buffer output, and the OS can buffer file data. Successful write and close do not establish physical durability; save failure can leave partial file bytes.
 
 ### main.c
 
