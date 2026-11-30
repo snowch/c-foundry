@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 2,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T21:56:39.000Z",
   "role": "implementation",
   "started_at": "2026-11-30T21:56:39.000Z",
-  "heartbeat_at": "2026-11-30T21:56:39.000Z",
-  "expires_at": "2026-11-30T22:16:39.000Z",
-  "finished_at": null,
-  "outcome": "Check current reviews and advance the approved curriculum queue if dependencies permit.",
+  "heartbeat_at": "2026-11-30T21:59:19.000Z",
+  "expires_at": null,
+  "finished_at": "2026-11-30T21:59:19.000Z",
+  "outcome": "Reconciled reopened #76 acceptance against main. Local GCC original/edited Part 7, POSIX and persistence checks passed; hosted browser/guest evidence verified. Posted bounded Part 7 recovery-transfer gap and handoff. PR #102 current head 2387e85 has all ten CI jobs passing and awaits independent review/merge. Verified existing older Chapter 27 branch; integrated checkpoint waits for current main after #102.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -76,7 +76,11 @@
     "https://github.com/snowch/c-foundry/pull/102#issuecomment-7288396137",
     "https://github.com/snowch/c-foundry/actions/runs/46488271275",
     "https://github.com/snowch/c-foundry/commit/9e168aa509bb0af3b0da578d0ddec17435a49c1b",
-    "https://github.com/snowch/c-foundry/actions/runs/46488271275/job/142205654512"
+    "https://github.com/snowch/c-foundry/actions/runs/46488271275/job/142205654512",
+    "https://github.com/snowch/c-foundry/issues/76",
+    "https://github.com/snowch/c-foundry/issues/76#issuecomment-7293176997",
+    "https://github.com/snowch/c-foundry/actions/runs/46488271275/job/142205654796",
+    "https://github.com/snowch/c-foundry/tree/course/issue-13-chapter-27"
   ],
   "recovery_history": [
     {
