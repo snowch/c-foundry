@@ -17459,7 +17459,7 @@
       "field": "#/capstone/section[17]/p[11]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "What does the directory do? It picks the candidate leaf. Why keep leaf links? An ordered scan can continue from that leaf without routing each later key through the directory.",
+      "replacement": "What does the directory do? It picks the candidate leaf. Why keep leaf links? An ordered scan can continue from that leaf without routing each later key through the directory. Directory and leaf visits happen inside the index. To copy a matching row, the pager validates the whole packed snapshot and resolves the locator. Counting index visits alone leaves out that work.",
       "disposition": "add",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -18278,7 +18278,7 @@
       "field": "line 58",
       "kind": "guide",
       "original": null,
-      "replacement": "The directory is scanned in this bounded project. It models the chapter's",
+      "replacement": "The directory is scanned in this bounded project. Directory and leaf visits",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18287,7 +18287,7 @@
       "field": "line 59",
       "kind": "guide",
       "original": null,
-      "replacement": "separator routing, splitting and leaf order. The mutable chapter examples",
+      "replacement": "happen inside the index. Each call to `db_pager_get` validates the entire",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18296,7 +18296,7 @@
       "field": "line 60",
       "kind": "guide",
       "original": null,
-      "replacement": "also demonstrate deletion, borrowing and merging. TDB3 is still the only",
+      "replacement": "packed snapshot and resolves a locator before copying the row. Counting index",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18305,7 +18305,7 @@
       "field": "line 61",
       "kind": "guide",
       "original": null,
-      "replacement": "portable file format. This project does not measure disk I/O, cache hits or",
+      "replacement": "visits alone leaves out that work. The mutable chapter examples",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18314,7 +18314,7 @@
       "field": "line 62",
       "kind": "guide",
       "original": null,
-      "replacement": "physical performance.",
+      "replacement": "also demonstrate deletion, borrowing and merging. TDB3 is still the only",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18323,7 +18323,7 @@
       "field": "line 64",
       "kind": "guide",
       "original": null,
-      "replacement": "Run from the prepared repository root:",
+      "replacement": "physical performance.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18332,16 +18332,7 @@
       "field": "line 66",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 67",
-      "kind": "guide",
-      "original": null,
-      "replacement": "make project PROJECT=tinydb",
+      "replacement": "Run from the prepared repository root:",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18350,7 +18341,7 @@
       "field": "line 68",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-query",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18359,7 +18350,7 @@
       "field": "line 69",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-persistence",
+      "replacement": "make project PROJECT=tinydb",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18368,7 +18359,7 @@
       "field": "line 70",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-pager",
+      "replacement": "make project PROJECT=tinydb-query",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18377,7 +18368,7 @@
       "field": "line 71",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-index",
+      "replacement": "make project PROJECT=tinydb-persistence",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18386,7 +18377,7 @@
       "field": "line 72",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "make project PROJECT=tinydb-pager",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18395,16 +18386,7 @@
       "field": "line 74",
       "kind": "guide",
       "original": null,
-      "replacement": "The untouched index starter compiles and fails its empty-build check.",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 75",
-      "kind": "guide",
-      "original": null,
-      "replacement": "Edit `native/projects/tinydb/index.c`, leaving the caller and your earlier",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18413,7 +18395,7 @@
       "field": "line 76",
       "kind": "guide",
       "original": null,
-      "replacement": "four files in place. The final line begins PASS TinyDB checkpoint 5.",
+      "replacement": "The untouched index starter compiles and fails its empty-build check.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18422,7 +18404,7 @@
       "field": "line 77",
       "kind": "guide",
       "original": null,
-      "replacement": "The caller compares complete rows with independent linear searches and",
+      "replacement": "Edit `native/projects/tinydb/index.c`, leaving the caller and your earlier",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18431,7 +18413,7 @@
       "field": "line 78",
       "kind": "guide",
       "original": null,
-      "replacement": "key order, uses literal minima and locators, checks boundary keys and",
+      "replacement": "four files in place. The final line begins PASS TinyDB checkpoint 5.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18440,7 +18422,7 @@
       "field": "line 79",
       "kind": "guide",
       "original": null,
-      "replacement": "copy ownership, and covers empty, single and maximum snapshots. The",
+      "replacement": "The caller compares complete rows with independent linear searches and",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18449,7 +18431,7 @@
       "field": "line 80",
       "kind": "guide",
       "original": null,
-      "replacement": "mixed insertion fixture uses multiple slots on some pages. After your",
+      "replacement": "key order, uses literal minima and locators, checks boundary keys and",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18458,7 +18440,7 @@
       "field": "line 81",
       "kind": "guide",
       "original": null,
-      "replacement": "attempt, use the separate reference files:",
+      "replacement": "copy ownership, and covers empty, single and maximum snapshots. The",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18467,16 +18449,7 @@
       "field": "line 83",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 84",
-      "kind": "guide",
-      "original": null,
-      "replacement": "make project PROJECT=tinydb-index REFERENCE=1",
+      "replacement": "attempt, use the separate reference files:",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18485,7 +18458,7 @@
       "field": "line 85",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18494,16 +18467,7 @@
       "field": "line 87",
       "kind": "guide",
       "original": null,
-      "replacement": "This compiles all five references against the same caller without",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 88",
-      "kind": "guide",
-      "original": null,
-      "replacement": "overwriting learner source. Both modes run fixtures in temporary",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18512,7 +18476,7 @@
       "field": "line 89",
       "kind": "guide",
       "original": null,
-      "replacement": "directories. Supported native compilers can add `SANITIZE=1`. Browser",
+      "replacement": "This compiles all five references against the same caller without",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18521,7 +18485,7 @@
       "field": "line 90",
       "kind": "guide",
       "original": null,
-      "replacement": "Linux runs the compiler in an emulated guest. Inline Wasm and the bundled",
+      "replacement": "overwriting learner source. Both modes run fixtures in temporary",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18530,7 +18494,7 @@
       "field": "line 91",
       "kind": "guide",
       "original": null,
-      "replacement": "command-workspace TinyDB have their own files.",
+      "replacement": "directories. Supported native compilers can add `SANITIZE=1`. Browser",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18539,7 +18503,7 @@
       "field": "line 93",
       "kind": "guide",
       "original": null,
-      "replacement": "## Keep all five modules",
+      "replacement": "command-workspace TinyDB have their own files.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18548,16 +18512,7 @@
       "field": "line 95",
       "kind": "guide",
       "original": null,
-      "replacement": "In Browser Linux, use `nano native/projects/tinydb/index.c` from the",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 96",
-      "kind": "guide",
-      "original": null,
-      "replacement": "prepared root. Ctrl+O then Enter saves. Ctrl+X exits. Export the whole work",
+      "replacement": "## Keep all five modules",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18566,7 +18521,7 @@
       "field": "line 97",
       "kind": "guide",
       "original": null,
-      "replacement": "archive and verify the download before stopping. Also keep separate files:",
+      "replacement": "In Browser Linux, use `nano native/projects/tinydb/index.c` from the",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18575,16 +18530,7 @@
       "field": "line 99",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 100",
-      "kind": "guide",
-      "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "replacement": "archive and verify the download before stopping. Also keep separate files:",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18593,7 +18539,7 @@
       "field": "line 101",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18602,7 +18548,7 @@
       "field": "line 102",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18611,7 +18557,7 @@
       "field": "line 103",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/pager.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18620,7 +18566,7 @@
       "field": "line 104",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/index.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18629,7 +18575,7 @@
       "field": "line 105",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/pager.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18638,16 +18584,7 @@
       "field": "line 107",
       "kind": "guide",
       "original": null,
-      "replacement": "Restore a same-version archive into a fresh guest. To migrate to a newer",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 108",
-      "kind": "guide",
-      "original": null,
-      "replacement": "prepared bundle, upload only the intended module files using their exact",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18656,7 +18593,7 @@
       "field": "line 109",
       "kind": "guide",
       "original": null,
-      "replacement": "names. Inspect uploads and destination files before copying. If a",
+      "replacement": "Restore a same-version archive into a fresh guest. To migrate to a newer",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18665,7 +18602,7 @@
       "field": "line 110",
       "kind": "guide",
       "original": null,
-      "replacement": "destination has edits, reconcile them before copying. Keep the new index",
+      "replacement": "prepared bundle, upload only the intended module files using their exact",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18674,7 +18611,7 @@
       "field": "line 111",
       "kind": "guide",
       "original": null,
-      "replacement": "starter if you had no `index.c` to export.",
+      "replacement": "names. Inspect uploads and destination files before copying. If a",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18683,16 +18620,7 @@
       "field": "line 113",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 114",
-      "kind": "guide",
-      "original": null,
-      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
+      "replacement": "starter if you had no `index.c` to export.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18701,7 +18629,7 @@
       "field": "line 115",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18710,7 +18638,7 @@
       "field": "line 116",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18719,7 +18647,7 @@
       "field": "line 117",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c",
+      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18728,7 +18656,7 @@
       "field": "line 118",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/index.c ~/work/c-foundry/native/projects/tinydb/index.c",
+      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18737,7 +18665,7 @@
       "field": "line 119",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18746,16 +18674,7 @@
       "field": "line 121",
       "kind": "guide",
       "original": null,
-      "replacement": "Verify all five files and run all five contracts before relying on the",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 122",
-      "kind": "guide",
-      "original": null,
-      "replacement": "recovered copy. Keep your backups until verification.",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22115,6 +22034,105 @@
       "replacement": "python3 tools/check_tinydb_index.py --compiler '$(CC)'",
       "disposition": "add",
       "rationale": "Verify the actual make/runner path and keep reference and student builds separate; never replace the learner source."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 63",
+      "kind": "guide",
+      "original": null,
+      "replacement": "portable file format. This project does not measure disk I/O, cache hits or",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 73",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-index",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 82",
+      "kind": "guide",
+      "original": null,
+      "replacement": "mixed insertion fixture uses multiple slots on some pages. After your",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 86",
+      "kind": "guide",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-index REFERENCE=1",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 92",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Linux runs the compiler in an emulated guest. Inline Wasm and the bundled",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 98",
+      "kind": "guide",
+      "original": null,
+      "replacement": "prepared root. Ctrl+O then Enter saves. Ctrl+X exits. Export the whole work",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 106",
+      "kind": "guide",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/index.c",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 112",
+      "kind": "guide",
+      "original": null,
+      "replacement": "destination has edits, reconcile them before copying. Keep the new index",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 120",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cp -i ~/index.c ~/work/c-foundry/native/projects/tinydb/index.c",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 123",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Verify all five files and run all five contracts before relying on the",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 124",
+      "kind": "guide",
+      "original": null,
+      "replacement": "recovered copy. Keep your backups until verification.",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     }
   ]
 }

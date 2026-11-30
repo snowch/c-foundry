@@ -55,8 +55,10 @@ from the index. Use a successfully built index as immutable and rebuild
 it from a fresh snapshot after source changes. Integer references and
 owned arrays allow a complete index to be copied by value.
 
-The directory is scanned in this bounded project. It models the chapter's
-separator routing, splitting and leaf order. The mutable chapter examples
+The directory is scanned in this bounded project. Directory and leaf visits
+happen inside the index. Each call to `db_pager_get` validates the entire
+packed snapshot and resolves a locator before copying the row. Counting index
+visits alone leaves out that work. The mutable chapter examples
 also demonstrate deletion, borrowing and merging. TDB3 is still the only
 portable file format. This project does not measure disk I/O, cache hits or
 physical performance.

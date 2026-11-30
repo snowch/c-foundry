@@ -203,7 +203,7 @@ cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c</pre>
 </tbody></table>
 <p>The range [20, 50] yields 20, 30, 35, 40, 45, 50. Lookup of 30 enters the second leaf and reads page 0, slot 0. Leaf order follows key order and page order follows insertion.</p>
 </details>
-<p>What does the directory do? It picks the candidate leaf. Why keep leaf links? An ordered scan can continue from that leaf without routing each later key through the directory.</p>
+<p>What does the directory do? It picks the candidate leaf. Why keep leaf links? An ordered scan can continue from that leaf without routing each later key through the directory. Directory and leaf visits happen inside the index. To copy a matching row, the pager validates the whole packed snapshot and resolves the locator. Counting index visits alone leaves out that work.</p>
 <p>Try [21, 45] on the same snapshot. Predict the starting leaf, matching keys, and locator of the last row. What changes if you use Chapter 27's half-open interval?</p>
 <details><summary>Compare range prediction</summary><p>Routing 21 starts at minimum 5. That leaf contributes no row. The links reach 30, 35, 40, and 45, ending at page 7, slot 0. A half-open range with upper bound 45 ends after 40.</p></details>
 <h3>2. Build the continuing project</h3>
