@@ -15,13 +15,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const a=await prev.boundingBox(),b=await next.boundingBox();
    assert.ok(a.height>=44&&b.height>=44&&b.x>a.x+a.width);
-   for(const [input,n,final,mask] of [['six',5,'0, 2, 4, 5',5],['edit',5,'4',0],['high',4,'1, 2, 4',6],['short',4,'0, 2',null],['empty',1,'none',null]]){
+   for(const [input,n,final,mask] of [['six',5,'0, 2, 4, 5',5],['edit',5,'4',0],['multi',6,'0, 2, 5, 6, 8',5],['high',4,'1, 2, 4',6],['short',4,'0, 2',null],['empty',1,'none',null]]){
     await model.locator('[data-machine-input]').selectOption(input);
     await expect(model.locator('[data-machine-value="4"]')).toHaveText('none');
     await next.click();
-    if(mask!==null)await expect(model.locator('[data-simd-caption]')).toHaveText('Vector mask = '+mask+' (decimal).');
+    if(mask!==null)await expect(model.locator('[data-simd-caption]')).toHaveText('Batch base = 0; vector mask = '+mask+' (decimal).');
     else await expect(model.locator('[data-simd-caption]')).toHaveText('No active vector batch.');
-    for(let i=1;i<n;i++)await next.click();
+    for(let i=1;i<n;i++){await next.click();if(input==='multi'&&i===2){await expect(model.locator('[data-simd-caption]')).toHaveText('Batch base = 4; vector mask = 6 (decimal).');await expect(model.locator('[data-machine-value="6"]')).toHaveText('4');}if(input==='multi'&&i===3)await expect(model.locator('[data-machine-value="4"]')).toHaveText('0, 2, 5, 6');}
     await expect(model.locator('[data-machine-value="4"]')).toHaveText(final);
     await expect(next).toHaveAttribute('aria-disabled','true');
     await prev.click();await expect(model).toHaveAttribute('data-step',String(n-1));
