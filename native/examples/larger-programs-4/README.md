@@ -8,7 +8,7 @@ A function pointer identifies a function of a compatible type. A callback is a f
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-`qsort` calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type.
+`qsort` calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type. Open [qsort(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/qsort.3/SYNOPSIS). The standard-library header is stdlib.h, and the comparison callback receives two const void pointers and returns int. Match the documented function-pointer type rather than casting an incompatible function. The [DESCRIPTION](https://snowch.github.io/c-foundry/#/manual/qsort.3/DESCRIPTION) section explains the negative, zero and positive contract.
 
 ### main.c
 

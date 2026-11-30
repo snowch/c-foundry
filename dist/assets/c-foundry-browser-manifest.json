@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1306379,
-  "sha256": "1db890b6cba2249c09b305a751b9262db4ae6f7dacf7f838ede075127a72c171",
+  "bytes": 1309967,
+  "sha256": "0194e125a626455166694c7ee22ede2c930d13d685d54fb833efd06e14822c16",
   "files": [
     {
       "path": "LICENSE",
@@ -951,8 +951,8 @@
     },
     {
       "path": "native/chapters/larger-programs/README.md",
-      "bytes": 22156,
-      "sha256": "a767a1e9b08c196fc2cd743610a5ca93c3b7b9172b3b6a7ad05bb21300ca6474"
+      "bytes": 26503,
+      "sha256": "50c46f00503f078faaf1b94452a8e5414692247b429f9e91bda53aab3048d8d8"
     },
     {
       "path": "native/chapters/lists/README.md",
@@ -1248,6 +1248,11 @@
       "path": "native/demos/manual-errors.c",
       "bytes": 870,
       "sha256": "d0bf080d98d60f67b60b109d28d89a9294d491b6a64978add7b47e00a462d42b"
+    },
+    {
+      "path": "native/demos/math-link.c",
+      "bytes": 152,
+      "sha256": "46a69e79587375d96f424333fa756bdaf68535bb34cc1b165fdc7c1daa54762d"
     },
     {
       "path": "native/demos/queue.c",
@@ -2306,8 +2311,8 @@
     },
     {
       "path": "native/examples/larger-programs-1/README.md",
-      "bytes": 4150,
-      "sha256": "72881feacf3ca4d1ad794b4bc4d82ce1a93f2d8b58873d3f042aa8ce7985267a"
+      "bytes": 6533,
+      "sha256": "c8484956e596169c95648f0f24d29529abfdfba1f96171b85e1be43b9f9fa105"
     },
     {
       "path": "native/examples/larger-programs-1/main.c",
@@ -2326,8 +2331,8 @@
     },
     {
       "path": "native/examples/larger-programs-2/README.md",
-      "bytes": 4538,
-      "sha256": "3a7894004e502b561eac0cd4d122d7e8aebbd085beb3e526c93e2291bfaaba33"
+      "bytes": 4907,
+      "sha256": "258e2d505328737847df26ebed06b3d9157d06345ea8b743101c5768cd9ebb0d"
     },
     {
       "path": "native/examples/larger-programs-2/counter.c",
@@ -2346,8 +2351,8 @@
     },
     {
       "path": "native/examples/larger-programs-3/README.md",
-      "bytes": 4106,
-      "sha256": "d23e9d4ace8a30facda3a587543ce258050bd73077a03a3943006a924dc14585"
+      "bytes": 4667,
+      "sha256": "e02fa1f73f8f2d39f8b54da8b492252cd890bd9767d7b31ca6138a4e025ffd34"
     },
     {
       "path": "native/examples/larger-programs-3/main.c",
@@ -2361,8 +2366,8 @@
     },
     {
       "path": "native/examples/larger-programs-4/README.md",
-      "bytes": 3894,
-      "sha256": "842f2b97686aba06a0d44ef17dd6dca83b6eb64feb07928f3e8af261f09fab2c"
+      "bytes": 4333,
+      "sha256": "529657428db8f3938ab8a64f44b0f029b7588672a4ac0e2b49d564aa2fe9ccc5"
     },
     {
       "path": "native/examples/larger-programs-4/main.c",
@@ -2371,8 +2376,8 @@
     },
     {
       "path": "native/examples/larger-programs-5/README.md",
-      "bytes": 5129,
-      "sha256": "951d0e9159f2e6b4180c402a2faa7132e7ca1aa2fd40ab300ea40751220d8431"
+      "bytes": 5504,
+      "sha256": "5df129e0e7961c3c9b5ddd7cc86c1dcc2d4e3fe2c179ebbe6d1c82919708d20f"
     },
     {
       "path": "native/examples/larger-programs-5/main.c",
@@ -4733,6 +4738,11 @@
       "path": "tools/check_manual_literacy.py",
       "bytes": 1619,
       "sha256": "b0a6f4beb889b110c6f0597584f78b6fbb1820da7f7f0aeb15a9bfbad1c14a17"
+    },
+    {
+      "path": "tools/check_math_link.py",
+      "bytes": 2917,
+      "sha256": "79b6e8dd4540c239aabf114d52c6aa4279158b81b857e6f20333eeaa1515dce3"
     },
     {
       "path": "tools/check_native.py",

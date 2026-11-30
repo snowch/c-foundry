@@ -175,6 +175,18 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/PASS matched variadic forwarding, separate buffers and exact-capacity contract/);
  }
  console.log('PASS actual guest GCC/Clang Chapter 6 matched va_list forwarding and separate-buffer contract');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_math_link.py --compiler ${cc} && echo __MATH_LINK_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__MATH_LINK_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/missing math.h: compile failed/);
+  assert.match(transcript,/with math.h: compile succeeded/);
+  assert.match(transcript,/without -lm: link (?:failed|succeeded)/);
+  assert.match(transcript,/with -lm x=49.0: root=7.0/);
+  assert.match(transcript,/PASS header diagnostic, actual link outcome, documented library and edited results/);
+ }
+ console.log('PASS actual guest GCC/Clang Chapter 9 math header and library contract');
+
 
 
 
