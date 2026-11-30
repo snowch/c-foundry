@@ -2410,10 +2410,15 @@ async function verifyChapter(browser, url, chapter, cases) {
     if (chapter === 'pointers') {
       await page.goto(url + '#/chapter/pointers/5');
       const original = await editor.inputValue();
-      const draft = original + '\n// kept same-address swap draft';
+      const draft = edited(original, [['x = 10, y = 42', 'x = 3, y = 8']]) + '\n// kept same-address swap draft';
       await editor.fill(draft);
       const extension = page.locator('.topic-extension');
       if (!await extension.evaluate(element => element.open)) await extension.locator('summary').click();
+      assert.match(await page.locator('.topic-content p').filter({ hasText: 'Before editing or choosing Restore starter' }).textContent(), /^Before editing or choosing Restore starter, open Editor tools and choose Export/);
+      const instructions = await extension.locator(':scope > p').textContent();
+      assert.match(instructions, /^Before changing the swap or choosing Restore starter, open Editor tools and choose Export/);
+      assert.match(instructions, /Restoring the starter is optional before copying/);
+      assert.match(instructions, /paste your exported draft back/);
       const source = await extension.locator('pre code').textContent();
       assert.equal(source, fs.readFileSync('native/demos/format-forward.c', 'utf8'));
       const tools = page.locator('#editor-tools');
@@ -2421,8 +2426,18 @@ async function verifyChapter(browser, url, chapter, cases) {
       const downloadPromise = page.waitForEvent('download');
       await page.locator('#download-button').click();
       const download = await downloadPromise;
-      const exported = fs.readFileSync(await download.path(), 'utf8');
+      const savedPath = await download.path();
+      const exported = fs.readFileSync(savedPath, 'utf8');
       assert.equal(exported, draft);
+      // Following the preceding repair exercise is optional. Export happened first.
+      await page.locator('#reset-button').click();
+      assert.equal(await editor.inputValue(), original);
+      await editor.fill(edited(original, [['*b = saved;', '(void)saved;\n    *b = *a;']]));
+      await run('42 42 7');
+      await editor.fill(edited(await editor.inputValue(), [['(void)saved;\n    *b = *a;', '*b = saved;']]));
+      assert.equal(await editor.inputValue(), original);
+      await run(cases.starters[4]);
+      // Copy the complete optional example directly, with no second reset.
       await editor.fill(source);
       await run('count=5 capacity=8\nlabel=Ada=7');
       await editor.fill(edited(source, [['name[] = "Ada"', 'name[] = "Grace"']]));
@@ -2431,11 +2446,16 @@ async function verifyChapter(browser, url, chapter, cases) {
       await run('count=8 capacity=8\nlabel did not fit');
       await editor.fill(edited(source, [['name, 7', 'name, 123']]));
       await run('count=7 capacity=8\nlabel=Ada=123');
+      const replaced = await editor.inputValue();
+      await page.reload();
+      assert.equal(await editor.inputValue(), replaced);
+      assert.equal(fs.readFileSync(savedPath, 'utf8'), draft);
       if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
       await page.locator('#reset-button').click();
       assert.equal(await editor.inputValue(), original);
       await run(cases.starters[4]);
-      await editor.fill(exported);
+      await editor.fill(fs.readFileSync(savedPath, 'utf8'));
+      await run('8 3 7');
       await page.goto(url + '#/chapter/pointers/1');
       const unrelated = (await editor.inputValue()) + '\n// retained pointer draft';
       await editor.fill(unrelated);
