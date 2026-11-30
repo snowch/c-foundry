@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1358768,
-  "sha256": "8152327dccd3ebefe03b40b97971ac051220f518e3dc095d6f6dad9c91317709",
+  "bytes": 1359256,
+  "sha256": "437164e3944747ceb573a0159b7b0796d92ef835eff3c30553de8b6e184676c6",
   "files": [
     {
       "path": "LICENSE",
@@ -4636,8 +4636,8 @@
     },
     {
       "path": "native/projects/tinydb/INDEX.md",
-      "bytes": 6213,
-      "sha256": "6618a17cbee28d082629b42540e3ce0443e57520983d2e345d436762acb0e779"
+      "bytes": 6447,
+      "sha256": "0f121dc7c9550ef5aebed50c8f9cd98772d90159097dce97be23a8e51eee065a"
     },
     {
       "path": "native/projects/tinydb/PAGER.md",
@@ -4661,8 +4661,8 @@
     },
     {
       "path": "native/projects/tinydb/index-tests.c",
-      "bytes": 8608,
-      "sha256": "b830a3c2ba54dd281f2321ee3fb01f04001c772c20454795018154ab144ebecb"
+      "bytes": 10079,
+      "sha256": "b965801686f5a5c2336f3f93cae65e4d6ced910b08be0ef273286d7b4c291e84"
     },
     {
       "path": "native/projects/tinydb/index.c",
@@ -4931,8 +4931,8 @@
     },
     {
       "path": "tools/check_tinydb_index.py",
-      "bytes": 3816,
-      "sha256": "e4db3368d379d68c74e5032af70d3146f46feb8cc8d0b0c749667d91970d3875"
+      "bytes": 4378,
+      "sha256": "b099e1542062f8a0f44a5719870a4a25d31914eccf09f67a0862577c95698e99"
     },
     {
       "path": "tools/check_tinydb_pager.py",

@@ -78,7 +78,10 @@ Edit `native/projects/tinydb/index.c`, leaving the caller and your earlier
 four files in place. The final line begins PASS TinyDB checkpoint 5.
 The caller compares complete rows with independent linear searches and
 key order, uses literal minima and locators, checks boundary keys and
-copy ownership, and covers empty, single and maximum snapshots. The
+copy ownership, and covers empty, single and maximum snapshots. On targets
+that represent 65537, the caller checks full-width routing across two leaves,
+including keys whose low 16 bits collide. Zero and negative range lower bounds
+must return DB_INVALID with the previous count and row preserved. The
 mixed insertion fixture uses multiple slots on some pages. After your
 attempt, use the separate reference files:
 

@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-tinydb-index-') as temporary:
     assert all((project / name).read_text().startswith('/* Isolated student edit */') for name in modules)
 
     index = reference['index.c']
-    wrong_results = (
+    wrong_results = [
         ('route separator equality left', 'key >= index->root[child + 1].minimum',
          'key > index->root[child + 1].minimum', 'result == (expected ? DB_OK : DB_NOT_FOUND)'),
         ('erase slot identity', '{page, slot}', '{page, 0}', 'result == (expected ? DB_OK : DB_NOT_FOUND)'),
@@ -67,7 +67,15 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-tinydb-index-') as temporary:
         ('exclude upper endpoint', 'entry.key > hi', 'entry.key >= hi', 'count < actual.count'),
         ('publish before validating', '    DbTable decoded;',
          '    *out = (DbIndex){0};\n    DbTable decoded;', 'index.count == 3 && index.root[2].minimum == 45'),
-    )
+        ('accept nonpositive range lower bound', '!index || !out || lo <= 0 || hi < lo',
+         '!index || !out || hi < lo', 'db_index_range(&index, 0, 50, &result_set) == DB_INVALID'),
+    ]
+    if 'PASS full-width multi-leaf routing' in separate.stdout:
+        wrong_results.append(
+            ('narrow routing keys to 16 bits', 'key >= index->root[child + 1].minimum',
+             '((unsigned long)key & 0xffffUL) >= '
+             '((unsigned long)index->root[child + 1].minimum & 0xffffUL)',
+             'db_index_find(&index, 65537, &wide_row) == DB_OK'))
     for label, old, new, expected in wrong_results:
         assert index.count(old) == 1, old
         (project / 'index.c').write_text(index.replace(old, new))

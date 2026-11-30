@@ -190,6 +190,13 @@ int main(void) {
     CHECK(db_index_range(&index, 50, 20, &result_set) == DB_INVALID);
     CHECK(result_set.count == 1);
     equal_row(&result_set.rows[0], &sentinel);
+    CHECK(db_index_range(&index, 0, 50, &result_set) == DB_INVALID);
+    CHECK(result_set.count == 1);
+    equal_row(&result_set.rows[0], &sentinel);
+    CHECK(db_index_range(&index, -1, 50, &result_set) == DB_INVALID);
+    CHECK(result_set.count == 1);
+    equal_row(&result_set.rows[0], &sentinel);
+    puts("PASS nonpositive lower bounds preserve range output");
 
     const DbIndex copy = index;
     const int changed[] = {99, 30};
@@ -214,6 +221,34 @@ int main(void) {
     maximum(descending, full_name);
     maximum(mixed, "Short"); /* More than one row per page exercises slot != 0. */
     puts("PASS maximum 16 rows in ascending, descending and mixed order");
+
+#if INT_MAX >= 65537L
+    const int wide_query[] = {1, 2, 3, 4, 65537};
+    prepare(wide_query, 5, full_name, &source, &snapshot);
+    CHECK(db_index_build(&snapshot, &index) == DB_OK);
+    CHECK(index.count == 2);
+    CHECK(index.root[0].minimum == 1 && index.root[1].minimum == 3);
+    layout(&index, &source);
+    DbRow wide_row;
+    CHECK(db_index_find(&index, 65537, &wide_row) == DB_OK);
+    equal_row(&wide_row, &source.rows[4]);
+    range(&index, &source, 65537, 65537);
+    point(&index, &source, 1);
+    puts("PASS full-width multi-leaf routing");
+#endif
+#if INT_MAX >= 65538L
+    const int wide_separator[] = {1, 2, 65536, 65537, 65538};
+    prepare(wide_separator, 5, full_name, &source, &snapshot);
+    CHECK(db_index_build(&snapshot, &index) == DB_OK);
+    CHECK(index.count == 2);
+    CHECK(index.root[0].minimum == 1 && index.root[1].minimum == 65536);
+    layout(&index, &source);
+    point(&index, &source, 1);
+    point(&index, &source, 65536);
+    point(&index, &source, 65537);
+    range(&index, &source, 65536, 65538);
+    puts("PASS wide separator and low-bit collisions");
+#endif
     puts("PASS TinyDB checkpoint 5: bounded index, copied rows and inclusive ranges");
     return EXIT_SUCCESS;
 }

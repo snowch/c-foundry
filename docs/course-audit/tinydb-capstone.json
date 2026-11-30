@@ -18440,7 +18440,7 @@
       "field": "line 81",
       "kind": "guide",
       "original": null,
-      "replacement": "copy ownership, and covers empty, single and maximum snapshots. The",
+      "replacement": "copy ownership, and covers empty, single and maximum snapshots. On targets",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18449,7 +18449,7 @@
       "field": "line 83",
       "kind": "guide",
       "original": null,
-      "replacement": "attempt, use the separate reference files:",
+      "replacement": "including keys whose low 16 bits collide. Zero and negative range lower bounds",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18458,16 +18458,7 @@
       "field": "line 85",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 87",
-      "kind": "guide",
-      "original": null,
-      "replacement": "```",
+      "replacement": "mixed insertion fixture uses multiple slots on some pages. After your",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18476,7 +18467,7 @@
       "field": "line 89",
       "kind": "guide",
       "original": null,
-      "replacement": "This compiles all five references against the same caller without",
+      "replacement": "make project PROJECT=tinydb-index REFERENCE=1",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18485,16 +18476,7 @@
       "field": "line 90",
       "kind": "guide",
       "original": null,
-      "replacement": "overwriting learner source. Both modes run fixtures in temporary",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 91",
-      "kind": "guide",
-      "original": null,
-      "replacement": "directories. Supported native compilers can add `SANITIZE=1`. Browser",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18503,7 +18485,7 @@
       "field": "line 93",
       "kind": "guide",
       "original": null,
-      "replacement": "command-workspace TinyDB have their own files.",
+      "replacement": "overwriting learner source. Both modes run fixtures in temporary",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18512,25 +18494,7 @@
       "field": "line 95",
       "kind": "guide",
       "original": null,
-      "replacement": "## Keep all five modules",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 97",
-      "kind": "guide",
-      "original": null,
-      "replacement": "In Browser Linux, use `nano native/projects/tinydb/index.c` from the",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 99",
-      "kind": "guide",
-      "original": null,
-      "replacement": "archive and verify the download before stopping. Also keep separate files:",
+      "replacement": "Linux runs the compiler in an emulated guest. Inline Wasm and the bundled",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18539,7 +18503,7 @@
       "field": "line 101",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
+      "replacement": "prepared root. Ctrl+O then Enter saves. Ctrl+X exits. Export the whole work",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18548,16 +18512,7 @@
       "field": "line 102",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 103",
-      "kind": "guide",
-      "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "archive and verify the download before stopping. Also keep separate files:",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18566,7 +18521,7 @@
       "field": "line 104",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18575,7 +18530,7 @@
       "field": "line 105",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/pager.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18584,7 +18539,7 @@
       "field": "line 107",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18593,7 +18548,7 @@
       "field": "line 109",
       "kind": "guide",
       "original": null,
-      "replacement": "Restore a same-version archive into a fresh guest. To migrate to a newer",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/index.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18602,16 +18557,7 @@
       "field": "line 110",
       "kind": "guide",
       "original": null,
-      "replacement": "prepared bundle, upload only the intended module files using their exact",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 111",
-      "kind": "guide",
-      "original": null,
-      "replacement": "names. Inspect uploads and destination files before copying. If a",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18620,7 +18566,7 @@
       "field": "line 113",
       "kind": "guide",
       "original": null,
-      "replacement": "starter if you had no `index.c` to export.",
+      "replacement": "prepared bundle, upload only the intended module files using their exact",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18629,7 +18575,7 @@
       "field": "line 115",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
+      "replacement": "destination has edits, reconcile them before copying. Keep the new index",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18638,16 +18584,7 @@
       "field": "line 116",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
-      "disposition": "add",
-      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
-    },
-    {
-      "source": "native/projects/tinydb/INDEX.md",
-      "field": "line 117",
-      "kind": "guide",
-      "original": null,
-      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "starter if you had no `index.c` to export.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18656,7 +18593,7 @@
       "field": "line 118",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18665,7 +18602,7 @@
       "field": "line 119",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c",
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -18674,7 +18611,7 @@
       "field": "line 121",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -20780,7 +20717,7 @@
       "field": "line 194",
       "kind": "C source",
       "original": null,
-      "replacement": "const DbIndex copy = index;",
+      "replacement": "CHECK(result_set.count == 1);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20789,7 +20726,7 @@
       "field": "line 195",
       "kind": "C source",
       "original": null,
-      "replacement": "const int changed[] = {99, 30};",
+      "replacement": "equal_row(&result_set.rows[0], &sentinel);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20798,7 +20735,7 @@
       "field": "line 196",
       "kind": "C source",
       "original": null,
-      "replacement": "DbTable changed_table;",
+      "replacement": "CHECK(db_index_range(&index, -1, 50, &result_set) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20807,7 +20744,7 @@
       "field": "line 197",
       "kind": "C source",
       "original": null,
-      "replacement": "prepare(changed, 2, \"Changed\", &changed_table, &snapshot);",
+      "replacement": "CHECK(result_set.count == 1);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20816,7 +20753,7 @@
       "field": "line 198",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_index_build(&snapshot, &index) == DB_OK);",
+      "replacement": "equal_row(&result_set.rows[0], &sentinel);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20825,16 +20762,7 @@
       "field": "line 199",
       "kind": "C source",
       "original": null,
-      "replacement": "point(&index, &changed_table, 30);",
-      "disposition": "add",
-      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
-    },
-    {
-      "source": "native/projects/tinydb/index-tests.c",
-      "field": "line 200",
-      "kind": "C source",
-      "original": null,
-      "replacement": "point(&copy, &source, 30);",
+      "replacement": "puts(\"PASS nonpositive lower bounds preserve range output\");",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20843,7 +20771,7 @@
       "field": "line 201",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_index_find(&copy, 30, &result) == DB_OK);",
+      "replacement": "const DbIndex copy = index;",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20852,7 +20780,7 @@
       "field": "line 202",
       "kind": "C source",
       "original": null,
-      "replacement": "result.name[0] = 'Z';",
+      "replacement": "const int changed[] = {99, 30};",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20861,7 +20789,7 @@
       "field": "line 203",
       "kind": "C source",
       "original": null,
-      "replacement": "point(&copy, &source, 30);",
+      "replacement": "DbTable changed_table;",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20870,7 +20798,7 @@
       "field": "line 204",
       "kind": "C source",
       "original": null,
-      "replacement": "range(&copy, &source, 20, 50);",
+      "replacement": "prepare(changed, 2, \"Changed\", &changed_table, &snapshot);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20879,7 +20807,7 @@
       "field": "line 205",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS invalid build preserves index; copied rows and snapshot isolated after repack\");",
+      "replacement": "CHECK(db_index_build(&snapshot, &index) == DB_OK);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20888,7 +20816,7 @@
       "field": "line 207",
       "kind": "C source",
       "original": null,
-      "replacement": "int ascending[DB_CAPACITY], descending[DB_CAPACITY], mixed[DB_CAPACITY];",
+      "replacement": "point(&copy, &source, 30);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20897,7 +20825,7 @@
       "field": "line 208",
       "kind": "C source",
       "original": null,
-      "replacement": "for (int i = 0; i < DB_CAPACITY; ++i) {",
+      "replacement": "CHECK(db_index_find(&copy, 30, &result) == DB_OK);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20906,7 +20834,7 @@
       "field": "line 209",
       "kind": "C source",
       "original": null,
-      "replacement": "ascending[i] = i + 1;",
+      "replacement": "result.name[0] = 'Z';",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20915,7 +20843,7 @@
       "field": "line 210",
       "kind": "C source",
       "original": null,
-      "replacement": "descending[i] = DB_CAPACITY - i;",
+      "replacement": "point(&copy, &source, 30);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20924,7 +20852,7 @@
       "field": "line 211",
       "kind": "C source",
       "original": null,
-      "replacement": "mixed[i] = 1 + (i * 5 + 3) % DB_CAPACITY;",
+      "replacement": "range(&copy, &source, 20, 50);",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20933,16 +20861,7 @@
       "field": "line 212",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
-      "disposition": "add",
-      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
-    },
-    {
-      "source": "native/projects/tinydb/index-tests.c",
-      "field": "line 213",
-      "kind": "C source",
-      "original": null,
-      "replacement": "maximum(ascending, full_name);",
+      "replacement": "puts(\"PASS invalid build preserves index; copied rows and snapshot isolated after repack\");",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20951,7 +20870,7 @@
       "field": "line 214",
       "kind": "C source",
       "original": null,
-      "replacement": "maximum(descending, full_name);",
+      "replacement": "int ascending[DB_CAPACITY], descending[DB_CAPACITY], mixed[DB_CAPACITY];",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20960,7 +20879,7 @@
       "field": "line 215",
       "kind": "C source",
       "original": null,
-      "replacement": "maximum(mixed, \"Short\"); /* More than one row per page exercises slot != 0. */",
+      "replacement": "for (int i = 0; i < DB_CAPACITY; ++i) {",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20969,7 +20888,7 @@
       "field": "line 216",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS maximum 16 rows in ascending, descending and mixed order\");",
+      "replacement": "ascending[i] = i + 1;",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20978,7 +20897,7 @@
       "field": "line 217",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 5: bounded index, copied rows and inclusive ranges\");",
+      "replacement": "descending[i] = DB_CAPACITY - i;",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -20987,7 +20906,7 @@
       "field": "line 218",
       "kind": "C source",
       "original": null,
-      "replacement": "return EXIT_SUCCESS;",
+      "replacement": "mixed[i] = 1 + (i * 5 + 3) % DB_CAPACITY;",
       "disposition": "add",
       "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     },
@@ -22058,7 +21977,7 @@
       "field": "line 82",
       "kind": "guide",
       "original": null,
-      "replacement": "mixed insertion fixture uses multiple slots on some pages. After your",
+      "replacement": "that represent 65537, the caller checks full-width routing across two leaves,",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22067,7 +21986,7 @@
       "field": "line 86",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-index REFERENCE=1",
+      "replacement": "attempt, use the separate reference files:",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22076,7 +21995,7 @@
       "field": "line 92",
       "kind": "guide",
       "original": null,
-      "replacement": "Linux runs the compiler in an emulated guest. Inline Wasm and the bundled",
+      "replacement": "This compiles all five references against the same caller without",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22085,7 +22004,7 @@
       "field": "line 98",
       "kind": "guide",
       "original": null,
-      "replacement": "prepared root. Ctrl+O then Enter saves. Ctrl+X exits. Export the whole work",
+      "replacement": "## Keep all five modules",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22094,7 +22013,7 @@
       "field": "line 106",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/index.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22103,7 +22022,7 @@
       "field": "line 112",
       "kind": "guide",
       "original": null,
-      "replacement": "destination has edits, reconcile them before copying. Keep the new index",
+      "replacement": "Restore a same-version archive into a fresh guest. To migrate to a newer",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22112,7 +22031,7 @@
       "field": "line 120",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/index.c ~/work/c-foundry/native/projects/tinydb/index.c",
+      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22121,7 +22040,7 @@
       "field": "line 123",
       "kind": "guide",
       "original": null,
-      "replacement": "Verify all five files and run all five contracts before relying on the",
+      "replacement": "cp -i ~/index.c ~/work/c-foundry/native/projects/tinydb/index.c",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
     },
@@ -22130,9 +22049,423 @@
       "field": "line 124",
       "kind": "guide",
       "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 84",
+      "kind": "guide",
+      "original": null,
+      "replacement": "must return DB_INVALID with the previous count and row preserved. The",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 88",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 94",
+      "kind": "guide",
+      "original": null,
+      "replacement": "directories. Supported native compilers can add `SANITIZE=1`. Browser",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 96",
+      "kind": "guide",
+      "original": null,
+      "replacement": "command-workspace TinyDB have their own files.",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 100",
+      "kind": "guide",
+      "original": null,
+      "replacement": "In Browser Linux, use `nano native/projects/tinydb/index.c` from the",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 108",
+      "kind": "guide",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/pager.c",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 114",
+      "kind": "guide",
+      "original": null,
+      "replacement": "names. Inspect uploads and destination files before copying. If a",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 122",
+      "kind": "guide",
+      "original": null,
+      "replacement": "cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 126",
+      "kind": "guide",
+      "original": null,
+      "replacement": "Verify all five files and run all five contracts before relying on the",
+      "disposition": "add",
+      "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/INDEX.md",
+      "field": "line 127",
+      "kind": "guide",
+      "original": null,
       "replacement": "recovered copy. Keep your backups until verification.",
       "disposition": "add",
       "rationale": "Reconcile the actual five-module build, independent prediction and guest recovery with the C contract."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 193",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_index_range(&index, 0, 50, &result_set) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 206",
+      "kind": "C source",
+      "original": null,
+      "replacement": "point(&index, &changed_table, 30);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 220",
+      "kind": "C source",
+      "original": null,
+      "replacement": "maximum(ascending, full_name);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 221",
+      "kind": "C source",
+      "original": null,
+      "replacement": "maximum(descending, full_name);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 222",
+      "kind": "C source",
+      "original": null,
+      "replacement": "maximum(mixed, \"Short\"); /* More than one row per page exercises slot != 0. */",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 223",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS maximum 16 rows in ascending, descending and mixed order\");",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 225",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#if INT_MAX >= 65537L",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 226",
+      "kind": "C source",
+      "original": null,
+      "replacement": "const int wide_query[] = {1, 2, 3, 4, 65537};",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 227",
+      "kind": "C source",
+      "original": null,
+      "replacement": "prepare(wide_query, 5, full_name, &source, &snapshot);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 228",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_index_build(&snapshot, &index) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 229",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(index.count == 2);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 230",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(index.root[0].minimum == 1 && index.root[1].minimum == 3);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 231",
+      "kind": "C source",
+      "original": null,
+      "replacement": "layout(&index, &source);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 232",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbRow wide_row;",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 233",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_index_find(&index, 65537, &wide_row) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 234",
+      "kind": "C source",
+      "original": null,
+      "replacement": "equal_row(&wide_row, &source.rows[4]);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 235",
+      "kind": "C source",
+      "original": null,
+      "replacement": "range(&index, &source, 65537, 65537);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 236",
+      "kind": "C source",
+      "original": null,
+      "replacement": "point(&index, &source, 1);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 237",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS full-width multi-leaf routing\");",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 238",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 239",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#if INT_MAX >= 65538L",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 240",
+      "kind": "C source",
+      "original": null,
+      "replacement": "const int wide_separator[] = {1, 2, 65536, 65537, 65538};",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 241",
+      "kind": "C source",
+      "original": null,
+      "replacement": "prepare(wide_separator, 5, full_name, &source, &snapshot);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 242",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_index_build(&snapshot, &index) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 243",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(index.count == 2);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 244",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(index.root[0].minimum == 1 && index.root[1].minimum == 65536);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 245",
+      "kind": "C source",
+      "original": null,
+      "replacement": "layout(&index, &source);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 246",
+      "kind": "C source",
+      "original": null,
+      "replacement": "point(&index, &source, 1);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 247",
+      "kind": "C source",
+      "original": null,
+      "replacement": "point(&index, &source, 65536);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 248",
+      "kind": "C source",
+      "original": null,
+      "replacement": "point(&index, &source, 65537);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 249",
+      "kind": "C source",
+      "original": null,
+      "replacement": "range(&index, &source, 65536, 65538);",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 250",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS wide separator and low-bit collisions\");",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 251",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 252",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 5: bounded index, copied rows and inclusive ranges\");",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 253",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return EXIT_SUCCESS;",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
+    },
+    {
+      "source": "native/projects/tinydb/index-tests.c",
+      "field": "line 254",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check literal separators and locators, independent point/range comparisons, maximum values and unchanged output on failure."
     }
   ]
 }
