@@ -3196,6 +3196,63 @@ async function verifyChapter(browser, url, chapter, cases) {
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=8');
     }
+    if (chapter==='concurrent-storage') {
+      await page.goto(url+'#/chapter/concurrent-storage/3');
+      const extension=page.locator('.topic-extension');
+      if(!await extension.evaluate(node=>node.open))await extension.locator('summary').click();
+      const source=await extension.locator('pre code').textContent();
+      assert.equal(source,fs.readFileSync('native/demos/storage-log.c','utf8'));
+      assert.match(await extension.textContent(),/python3 tools\/check_storage_log\.py --compiler gcc/);
+      assert.match(await extension.textContent(),/predict which request IDs/i);
+      assert.match(await extension.textContent(),/mixed-capacity prediction, compare capacities 25, 26, 32 and 33/);
+      assert.match(await extension.textContent(),/each request’s logged bit/);
+      for(const width of [320,390,768]){
+        await page.setViewportSize({width,height:900});
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
+      await extension.screenshot({path:'test-results/storage-log-768.png'});
+      await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+      const sourceTools=page.locator('#linux-source-tools');
+      if(!await sourceTools.evaluate(node=>node.open))await sourceTools.locator('summary').click();
+      const path='native/demos/storage-log.c';
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+      const selection=page.locator('#linux-source-file'),nativeEditor=page.locator('#linux-source-code');
+      await selection.selectOption(path);
+      assert.equal(await nativeEditor.inputValue(),source);
+      const draft=source+'\n// retained synthetic source draft';
+      await nativeEditor.fill(draft);
+      const downloadPromise=page.waitForEvent('download');
+      await page.locator('#linux-source-download').click();
+      const exported=fs.readFileSync(await (await downloadPromise).path(),'utf8');
+      assert.equal(exported,draft);
+      await selection.selectOption('native/examples/concurrent-storage-3/queue.c');
+      assert.equal(await nativeEditor.inputValue(),fs.readFileSync('native/examples/concurrent-storage-3/queue.c','utf8'));
+      await selection.selectOption(path);
+      assert.equal(await nativeEditor.inputValue(),draft);
+      await page.evaluate(()=>navigator.serviceWorker.ready);
+      await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
+      await context.setOffline(true);
+      try {
+        await page.goto(url+'#/chapter/concurrent-storage/3');
+        await page.locator('.topic-extension summary').click();
+        await page.locator('.topic-content a[href="#/manual/printf.3/ATTRIBUTES"]').click();
+        assert.match(await page.locator('#ATTRIBUTES').locator('..').textContent(),/MT-Safe locale/);
+        await page.goto(url+'#/chapter/concurrent-storage/3');
+        await page.locator('.topic-extension summary').click();
+        await page.locator('.topic-content a[href="#/reference/manual-attributes"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(),/Course notes: attributes/);
+        await page.goto(url+'#/chapter/concurrent-storage/3');
+        await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
+        const offlineTools=page.locator('#linux-source-tools');
+        if(!await offlineTools.evaluate(node=>node.open))await offlineTools.locator('summary').click();
+        await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),path);
+        await page.locator('#linux-source-file').selectOption(path);
+        assert.equal(await page.locator('#linux-source-code').inputValue(),exported);
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({width:390,height:900});
+      }
+    }
     if (cases.atomicsWorkshop) {
       for (const topic of [1,2,3,4]) {
         await page.goto(url+'#/chapter/atomics/'+topic);

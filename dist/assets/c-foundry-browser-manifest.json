@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1323811,
-  "sha256": "8b58907834a32f257a4bc37c126aa8e987da63c821484c7bc78d31d31985fb08",
+  "bytes": 1332888,
+  "sha256": "eda19f5442faa17357780b0c9cde194f0efe21c79b8290edd85ea78cbc92e6a9",
   "files": [
     {
       "path": "LICENSE",
@@ -901,8 +901,8 @@
     },
     {
       "path": "native/chapters/concurrent-storage/README.md",
-      "bytes": 33261,
-      "sha256": "206bd23493dcfa41760aa77afa16569125264fcbdfc4ccae0dd50ff26164805b"
+      "bytes": 44445,
+      "sha256": "fe723b6adc346112a6a6fb2274315b5e96632487eca15427deb3b52638667124"
     },
     {
       "path": "native/chapters/control-flow/README.md",
@@ -1288,6 +1288,11 @@
       "path": "native/demos/standards.c",
       "bytes": 793,
       "sha256": "036a690fa208b0af25f3966a2a749053cf264f92826f6d6949bd58574622bb2b"
+    },
+    {
+      "path": "native/demos/storage-log.c",
+      "bytes": 4610,
+      "sha256": "7a0b7875a1aaa7cf4915a26fc9d366531098650bbd57d7bb94440c0b825d2727"
     },
     {
       "path": "native/demos/thread-attributes.c",
@@ -1716,8 +1721,8 @@
     },
     {
       "path": "native/examples/concurrent-storage-1/README.md",
-      "bytes": 3423,
-      "sha256": "176b015701bc5197faa5eff513a2e9b53714c042382719cf572f9f09a79af845"
+      "bytes": 4151,
+      "sha256": "7ac121be8e3e8731f4107db00348ae0019597e6d5fab7cb5ed64904cdbaad6e7"
     },
     {
       "path": "native/examples/concurrent-storage-1/main.c",
@@ -1726,8 +1731,8 @@
     },
     {
       "path": "native/examples/concurrent-storage-2/README.md",
-      "bytes": 8897,
-      "sha256": "3864c1d4fc6f63a2e9436ff238e8e685c79de21ea7710a9839f9c4bb0294b508"
+      "bytes": 9367,
+      "sha256": "a4d62f53984c1454a9bc82380a08f40749bef09297ccd8218be233cb55b5778b"
     },
     {
       "path": "native/examples/concurrent-storage-2/main.c",
@@ -1746,8 +1751,8 @@
     },
     {
       "path": "native/examples/concurrent-storage-3/README.md",
-      "bytes": 9167,
-      "sha256": "502be82c1ed9717aee4abcecc72dfbbbbee16a90a354b27d718bfb50a5ba1d33"
+      "bytes": 17461,
+      "sha256": "5f8e0b5a1791e3be06b857803128fc74c03d657c1d692ad257004a85dbc98506"
     },
     {
       "path": "native/examples/concurrent-storage-3/main.c",
@@ -1766,8 +1771,8 @@
     },
     {
       "path": "native/examples/concurrent-storage-4/README.md",
-      "bytes": 8905,
-      "sha256": "e770118e07c7a1e36d3318d679e1a77e882ab657bf9185abc624c6aacc688a2b"
+      "bytes": 9554,
+      "sha256": "7442ca576f332eaf5356d5cf58be754b02fcc421c7769de162c3568afeb3946b"
     },
     {
       "path": "native/examples/concurrent-storage-4/main.c",
@@ -4818,6 +4823,11 @@
       "path": "tools/check_release_fixture.py",
       "bytes": 768,
       "sha256": "e259dc6a3509d41b68d3d670c1181d172a87934312045a277fa49f6edd79789f"
+    },
+    {
+      "path": "tools/check_storage_log.py",
+      "bytes": 4858,
+      "sha256": "0ad52a7bf99c46b258d600d33883e283656f80a4677ca6f0cb665398b9239b6f"
     },
     {
       "path": "tools/check_structures.py",

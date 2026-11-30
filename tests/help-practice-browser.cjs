@@ -208,6 +208,25 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/PASS C locale formatting, bounded result count and observed optional locale availability/);
  }
  console.log('PASS actual guest GCC/Clang Chapter 33 C locale and optional named-locale observations');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_storage_log.py --compiler ${cc} && echo __STORAGE_LOG_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__STORAGE_LOG_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/capacity=64 Grace=80: rows=2 records=4; replies=OK,DUPLICATE,OK,DUPLICATE/);
+  assert.match(transcript,/capacity=4 Grace=88: rows=2 records=0; replies=OK,DUPLICATE,OK,DUPLICATE/);
+  assert.match(transcript,/capacity=25 Grace=80: rows=2 records=0; replies=OK,DUPLICATE,OK,DUPLICATE; logged=0000/);
+  assert.match(transcript,/capacity=26 Grace=80: rows=2 records=2; replies=OK,DUPLICATE,OK,DUPLICATE; logged=1010/);
+  assert.match(transcript,/capacity=32 Grace=80: rows=2 records=2; replies=OK,DUPLICATE,OK,DUPLICATE; logged=1010/);
+  assert.match(transcript,/capacity=33 Grace=80: rows=2 records=4; replies=OK,DUPLICATE,OK,DUPLICATE; logged=1111/);
+  assert.match(transcript,/detected uniform logging acknowledgement/);
+  assert.match(transcript,/detected equal-length boundary at 25/);
+  assert.match(transcript,/detected equal-length boundary at 32/);
+  assert.match(transcript,/detected bad execution acknowledgement/);
+  assert.match(transcript,/detected bad logging acknowledgement/);
+  assert.match(transcript,/PASS copied admission, actual table results, owner-only log and independent acknowledgements/);
+ }
+ console.log('PASS actual guest GCC/Clang Chapter 38 owner-only log and separate execution replies');
+
 
 
 

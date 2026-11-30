@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 C11 threads and POSIX threads are separate APIs with different names and availability rules. Choose an adapter boundary rather than mixing their handles.
 
-The ISO C threads.h facility is not guaranteed on every C17 implementation. The feature guard checks the declared absence; successful compilation, linking and execution of this exact native example establish actual support on the tested target. thrd_create/thrd_join use thrd_t and thrd_success; the standard worker returns int. POSIX uses pthread_t, zero success and a void * worker return. These handle types and entry-point signatures are not interchangeable.
+The ISO C threads.h facility is not guaranteed on every C17 implementation. The feature guard checks the declared absence; successful compilation, linking and execution of this exact native example establish actual support on the tested target. thrd_create/thrd_join use thrd_t and thrd_success; the standard worker returns int. POSIX uses pthread_t, zero success and a void * worker return. These handle types and entry-point signatures are not interchangeable. The [printf(3) ATTRIBUTES](https://snowch.github.io/c-foundry/#/manual/printf.3/ATTRIBUTES) row describes a Linux implementation contract (MT-Safe locale), not a C11 or POSIX thread-creation guarantee. The Part 8 [attributes(7) course note](https://snowch.github.io/c-foundry/#/reference/manual-attributes) explains separately owned buffers and a synchronized complete record. Review Chapter 33 [locale and encoding](https://snowch.github.io/c-foundry/#/chapter/portable-c/7); do not change global locale during worker execution. The optional owner-log experiment in lesson 3 uses actual POSIX queue and table sources and -pthread.
 
 ### main.c
 
@@ -62,7 +62,7 @@ No. They belong to distinct APIs and contracts.
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/concurrent-storage-1/main.c. Change return 42 to 17 in standard_worker. Run edited source: joined_result=17. Point to the result output parameter. Repeat the original native example with CC=gcc and CC=clang; report each actual result, not blanket API availability.
+**Try:** Edit the example in Browser Linux.  Save a copy of your current draft before restoring or editing, and paste it back when finished. In Browser Linux select native/examples/concurrent-storage-1/main.c. Change return 42 to 17 in standard_worker. Run edited source: joined_result=17. Point to the result output parameter. Repeat the original native example with CC=gcc and CC=clang; report each actual result, not blanket API availability.
 
 ### References and help
 
