@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T06:33:10Z",
   "role": "implementation",
   "started_at": "2026-11-30T06:33:10Z",
-  "finished_at": null,
-  "outcome": "Restack #96 onto actual #95 merge, regenerate and verify.",
+  "finished_at": "2026-11-30T06:39:30Z",
+  "outcome": "Verified #95 actually merged 8e8941a5...; updated existing #96 with normal main merge, reconciled archives and combined audits, corrected SIMD coverage status. Exact 999e9e6... full local npm/build/browser/native GCC and actual guest GCC/Clang both checkers passed. Fresh CI 9/10 package pending; READY_FOR_REVIEW posted. No new PR or merge. #77 and wider acceptance remaining.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -17,6 +17,8 @@
     "https://github.com/snowch/c-foundry/actions/runs/46357139864",
     "https://github.com/snowch/c-foundry/pull/95#issuecomment-7270499350",
     "https://github.com/snowch/c-foundry/commit/8e8941a5000879b86ee7d95b67145ffbf6bde7f6",
-    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7270506489"
+    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7270506489",
+    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7270870838",
+    "https://github.com/snowch/c-foundry/actions/runs/46367286706"
   ]
 }
