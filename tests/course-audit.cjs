@@ -140,7 +140,7 @@ function collect(chapterId, revision, overrides = {}) {
         } else if (typeof value === 'object' && value) {
           collectFields(route, source, value, field + '.');
         } else if (typeof value === 'string') {
-          const literal = ['output', 'expected', 'input', 'command', 'choices', 'hint'].some(
+          const literal = ['output', 'expected', 'input', 'command', 'choices', 'hint', 'extensionCode'].some(
             key => name === key || field.includes('.' + key + '.')) ||
             field.includes('.exampleTable.') || field.includes('.values.') ||
             (source === 'dist/concepts.js' && !firstChapter && field.includes('.data.'));

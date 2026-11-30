@@ -1,16 +1,17 @@
 window.PART_TWO = {
   "pointers": {
-    "intro": "Use an address to read or change an object. Follow the stored address as you redirect a pointer, step through array elements and apply const restrictions. This chapter builds on passing arguments by value, array bounds and object lifetime.",
+    "intro": "Use an address to read or change an object. Follow the stored address as you redirect a pointer, step through array elements and apply const restrictions. This chapter builds on passing arguments by value, array bounds and object lifetime. Return to the formatted-output manual to read pointer qualifiers, buffer ownership and a variadic forwarding signature.",
     "outcomes": [
       "Distinguish a pointer object, its value, and its live target.",
       "Pass addresses and pointer-to-pointer outputs deliberately.",
-      "Respect array endpoints, const declarations, and aliasing."
+      "Respect array endpoints, const declarations, and aliasing.",
+      "Explain the restrict access promise, separate input and output storage, and forward a matched va_list safely."
     ],
     "practice": "pointers",
     "topics": {
       "1": {
         "intro": "A pointer value can identify an object by its address. In this program, p holds an address and value holds an integer.",
-        "explanation": "The expression <code>&amp;value</code> obtains the address of value. <code>int *p = &amp;value;</code> initializes a pointer to int with that address. In an expression, <code>*p</code> accesses the object at the stored address. This is called dereferencing. A null pointer designates no object. Before accessing an object through a pointer, make sure the object is still alive and the access is within bounds.",
+        "explanation": "The expression <code>&amp;value</code> obtains the address of value. <code>int *p = &amp;value;</code> initializes a pointer to int with that address. In an expression, <code>*p</code> accesses the object at the stored address. This is called dereferencing. A null pointer designates no object. Before accessing an object through a pointer, make sure the object is still alive and the access is within bounds. In <a href=\"#/manual/printf.3/SYNOPSIS\">printf(3), SYNOPSIS</a>, a pointer parameter can designate an existing string or writable buffer. The Linux manual’s size-aware parameter annotations describe the interface and are not necessarily literal C17 declarations. Include stdio.h to obtain the actual declaration for this toolchain.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int value = 10;\n    int *p = &value;\n    *p = 42;\n    printf(\"value=%d\\n\", value);\n    p = NULL;\n    printf(\"null=%d\\n\", p == NULL);\n    return 0;\n}\n",
         "expected": "value=42\nnull=1",
         "walkthrough": "p first holds the address of value. The statement *p = 42; changes value through that address. The first printf reads value directly. Assigning NULL changes the value held in p. The integer is still alive and contains 42. The second printf reports 1 because p == NULL.",
@@ -107,7 +108,7 @@ window.PART_TWO = {
       },
       "2": {
         "intro": "Passing a pointer still passes a value: the callee receives a copy of an address. That copy can reach a caller-owned object, so writing through it can change that object.",
-        "explanation": "A caller is the function making a call. When main calls <code>swap(&amp;a, &amp;b)</code>, the two parameters receive copies of its integers’ addresses. Writing through the parameters reaches the caller’s integers. Start with that call, then trace how <code>point_to</code> uses the address of a pointer variable.",
+        "explanation": "A caller is the function making a call. When main calls <code>swap(&amp;a, &amp;b)</code>, the two parameters receive copies of its integers’ addresses. Writing through the parameters reaches the caller’s integers. Start with that call, then trace how <code>point_to</code> uses the address of a pointer variable. A formatted-output helper may receive the destination address and a separate format-string address by value. Writing through the destination changes the caller’s buffer, not the caller’s pointer object. An address copy does not copy or extend the lifetime of the object.",
         "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int saved = *a;\n    *a = *b;\n    *b = saved;\n}\n\nvoid point_to(int **destination, int *target) {\n    *destination = target;\n}\n\nint main(void) {\n    int a = 10, b = 42;\n    swap(&a, &b);\n    int *p = &a;\n    point_to(&p, &b);\n    printf(\"%d %d %d\\n\", a, b, *p);\n    return 0;\n}\n",
         "expected": "42 10 10",
         "walkthrough": "After swap, a contains 42 and b contains 10. p first points to a. In point_to(&amp;p, &amp;b), destination holds the address of p and target holds the address of b. destination has type int **. The assignment through destination stores an int * in main’s p. The third printed number comes from b and is 10. The two ints remain live, modifiable objects for these operations.",
@@ -128,7 +129,7 @@ window.PART_TWO = {
       },
       "3": {
         "intro": "Pointer arithmetic moves in elements of the pointed-to type. It is constrained by the array object involved; it is not permission to inspect arbitrary neighboring memory.",
-        "explanation": "The array values has three int elements. In most expressions, values becomes a pointer to its first element. Adding one to such a pointer advances by one int element. Pointer arithmetic can reach elements of that array and its one-past endpoint. Use the endpoint for comparison or subtraction within the same array. Dereferencing it is outside the array. Subtracting two pointers in that permitted range gives their distance in elements, as ptrdiff_t, if the result is representable. An array parameter such as int a[] is adjusted to a pointer, so pass its length separately.",
+        "explanation": "The array values has three int elements. In most expressions, values becomes a pointer to its first element. Adding one to such a pointer advances by one int element. Pointer arithmetic can reach elements of that array and its one-past endpoint. Use the endpoint for comparison or subtraction within the same array. Dereferencing it is outside the array. Subtracting two pointers in that permitted range gives their distance in elements, as ptrdiff_t, if the result is representable. An array parameter such as int a[] is adjusted to a pointer, so pass its length separately. When passing a char array to snprintf, supply its capacity explicitly, including space for the zero terminator. After adjustment to a pointer, sizeof the parameter gives the pointer size, not the available array capacity. Review <a href=\"#/chapter/arrays-strings/4\">Chapter 5’s return-count experiment</a> before forwarding formatted output.",
         "code": "#include <stdio.h>\n#include <stddef.h>\n\nint main(void) {\n    int values[] = {2, 4, 6};\n    int *p = values + 1;\n    int *end = values + 3;\n    printf(\"%d %d %td\\n\", *p, *(p + 1), end - values);\n    return 0;\n}\n",
         "expected": "4 6 3",
         "walkthrough": "p points to values[1], so *p reads 4. p + 1 points to values[2], so *(p + 1) reads 6. end is one position beyond the last element. The difference end - values is 3 elements, so %td prints 3.",
@@ -148,7 +149,7 @@ window.PART_TWO = {
       },
       "4": {
         "intro": "A pointer declaration can restrict redirecting the pointer, writing through it, or both. Ask those two questions for read and fixed.",
-        "explanation": "<code>const int *read</code> can be redirected, and access through it cannot modify the int. <code>int *const fixed</code> keeps its initial address and can write to a modifiable int. <code>const int *const</code> imposes both restrictions. A different permitted access path can still change a modifiable object. These restrictions leave object lifetime and allocation ownership separate.",
+        "explanation": "<code>const int *read</code> can be redirected, and access through it cannot modify the int. <code>int *const fixed</code> keeps its initial address and can write to a modifiable int. <code>const int *const</code> imposes both restrictions. A different permitted access path can still change a modifiable object. These restrictions leave object lifetime and allocation ownership separate. Read the const char *restrict format parameter in <a href=\"#/manual/printf.3/SYNOPSIS\">printf(3), SYNOPSIS</a>. const prevents modification through this path. restrict qualifies the pointer and expresses an access promise when the object reached through it is also modified during the relevant block. It neither performs a runtime check nor makes the pointed-to object const. Lesson 5 revisits that promise with separate buffers.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 10, b = 20;\n    const int *read = &a;\n    int *const fixed = &a;\n    *fixed = 11;\n    read = &b;\n    printf(\"%d %d\\n\", a, *read);\n    return 0;\n}\n",
         "expected": "11 20",
         "walkthrough": "fixed points to a and cannot be reassigned. *fixed = 11; changes a. read is redirected to b, which contains 20. The final printf displays 11 and 20. Trying to write through read or reassign fixed violates a type constraint that the compiler must diagnose.",
@@ -168,11 +169,11 @@ window.PART_TWO = {
       },
       "5": {
         "intro": "Swap two integers without losing an original value. Follow the three assignments, then implement the operation in the chapter practice.",
-        "explanation": "Save *a in an ordinary local int, assign *b into *a, then assign the saved int into *b. The saved value is a copy, so a later write through a cannot change it. This version also works when both pointers designate the same int. Aliasing means that multiple access paths can reach one object; do not assume different parameter names imply different storage.",
+        "explanation": "Save *a in an ordinary local int, assign *b into *a, then assign the saved int into *b. The saved value is a copy, so a later write through a cannot change it. This version also works when both pointers designate the same int. Aliasing means that multiple access paths can reach one object; do not assume different parameter names imply different storage. The restrict promise concerns access paths to objects that are modified during the block, not simply whether pointer values compare equal. If an object is accessed through a restricted pointer and also modified, the required accesses to it must be based on that restricted pointer. Read-only inputs may alias without violating this promise just because they share storage. Keep this swap unrestricted because it deliberately supports two paths to the same int. For the formatting extension below, use a separate writable destination and valid source and format strings; overlapping source and destination objects violate the documented snprintf/vsnprintf contract. See <a href=\"#/manual/printf.3/CAVEATS\">printf(3), CAVEATS</a>.",
         "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int saved = *a;\n    *a = *b;\n    *b = saved;\n}\n\nint main(void) {\n    int x = 10, y = 42;\n    swap(&x, &y);\n    int same = 7;\n    swap(&same, &same);\n    printf(\"%d %d %d\\n\", x, y, same);\n    return 0;\n}\n",
         "expected": "42 10 7",
         "walkthrough": "In the first call, saved receives 10. *a = *b; writes 42 to x. *b = saved; writes 10 to y. The second call passes the same address twice. Both parameters designate same, so each write stores the existing 7 in that one integer. Using two names to access the same object is a form of aliasing.",
-        "pitfall": "Overwriting *a before saving it loses the original value. Conversely, changing a rather than *a changes only a pointer copy.",
+        "pitfall": "Overwriting *a before saving it loses the original value. Conversely, changing a rather than *a changes only a pointer copy. Read <a href=\"#/manual/printf.3/DESCRIPTION\">DESCRIPTION</a> and <a href=\"#/manual/printf.3/RETURN_VALUE\">RETURN VALUE</a> for the formatting wrapper. It uses va_start with its last named parameter, forwards the initialized va_list to vsnprintf, then pairs the initialization with va_end. The display wrapper does the same for vprintf. The list is consumed by the called formatting function, so do not read or forward it again afterward. Review <a href=\"#/chapter/functions/5\">Chapter 4’s va_list and va_copy example</a> for independent traversals. The printf manual’s DESCRIPTION names stdarg(3); that separate page is not included in the offline inventory.",
         "question": "In swap, why does saved retain its value after *a = *b?",
         "choices": [
           "It stores its own int value",
@@ -184,7 +185,7 @@ window.PART_TWO = {
         "input": "",
         "runtime": "browser",
         "prediction": "What do x and y contain after the first write and before the second?",
-        "extension": "Change *b = saved; to *b = *a; and add (void)saved; before that line. Predict the duplicated value, then run. Restore *b = saved; to repair the swap.",
+        "extension": "Change *b = saved; to *b = *a; and add (void)saved; before that line. Predict the duplicated value, then run. Restore *b = saved; to repair the swap. Optional manual-based transfer: after restoring the original swap, open Editor tools and choose Export to save any draft. Copy the complete program below into main.c. The format_label helper has separate destination, capacity and format parameters followed by matched arguments. Read printf(3), SYNOPSIS and DESCRIPTION, then predict the original count and label. Choose Run code. Change only name from \"Ada\" to \"Grace\" and predict whether it fits. Then change name to \"Ada123\" and predict the exact-capacity outcome. Restore \"Ada\" and change the numeric argument from 7 to 123, predict and run. The program checks a negative count before conversion and rejects a count at least as large as capacity; only a complete label reaches display. Keep the format and name separate from label, and never make a mismatched variadic call. Restore starter and paste your exported draft back if you want to resume it.",
         "sourceTrace": {
           "title": "Follow both calls to swap",
           "scope": "These steps model the original starter. Run code to check your edits.",
@@ -304,10 +305,11 @@ window.PART_TWO = {
               ]
             }
           ]
-        }
+        },
+        "extensionCode": "#include <stdio.h>\n#include <stdarg.h>\n\nint format_label(char *restrict out, size_t capacity,\n                 const char *restrict format, ...) {\n    va_list args;\n    va_start(args, format);\n    int count = vsnprintf(out, capacity, format, args);\n    va_end(args);\n    return count;\n}\n\nint display(const char *format, ...) {\n    va_list args;\n    va_start(args, format);\n    int count = vprintf(format, args);\n    va_end(args);\n    return count;\n}\n\nint main(void) {\n    char label[8];\n    const char name[] = \"Ada\";\n    int count = format_label(label, sizeof label, \"%s=%d\", name, 7);\n    printf(\"count=%d capacity=%zu\\n\", count, sizeof label);\n    if (count < 0) {\n        puts(\"format failed\");\n        return 1;\n    }\n    if ((size_t)count >= sizeof label) {\n        puts(\"label did not fit\");\n        return 0;\n    }\n    if (display(\"label=%s\\n\", label) < 0) return 1;\n    return 0;\n}\n"
       }
     },
-    "practiceIntro": "Practise reading and changing caller-owned integers by implementing swap. Compare a call with two integers to a call that passes the same object twice."
+    "practiceIntro": "Practise reading and changing caller-owned integers by implementing swap. Compare a call with two integers to a call that passes the same object twice. Preserve support for the same-address swap. The separate formatting extension has its own non-overlap contract."
   },
   "allocation": {
     "intro": "Allocate storage, keep track of who releases it and handle failed requests. Use array bounds, pointer arguments and string terminators from the previous chapters to build growable buffers. Connect allocation lifetime and ownership to the process address space in the machine model.",

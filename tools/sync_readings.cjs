@@ -14,7 +14,7 @@ for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){
   const command=t.command||`make example EXAMPLE=${id}`;
   const location=native?`native/examples/${id}/`:`native/examples/${id}.c`;
   const browser=context.authoredLessons.canRun(t)?`[Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/${chapter.id}/${topic.id}). `:'Edit the example in Browser Linux.  ';
-  const extension=t.extension?`**Extend the example:** ${t.extension}\n\n`:'';
+  const extension=t.extension?`**Extend the example:** ${t.extension}\n\n`+(t.extensionCode?`\`\`\`c\n${t.extensionCode}\`\`\`\n\n`:''):'';
   const lab=t.lab?`## ${t.lab.title} (optional)\n\nRun in the Browser Linux terminal with GDB; the browser CLI does not provide GDB. Starter checks initially fail on purpose. Guide and editable source: \`${t.lab.workspace}\`.\n\n\`\`\`sh\n${t.lab.command}\n\`\`\`\n\n`+t.lab.steps.map(step=>`### ${step.title}\n\n${step.body}\n\n\`\`\`text\n${step.command}\n\`\`\`\n\n`).join('')+`<details><summary>Hint and separate reference</summary>\n\n${t.lab.hint}\n\n</details>\n\n`:'';
   const resources=context.lessonReferences.getView(chapter,topic,t);
   const diagram=context.conceptDiagrams.get(chapter.id,topic.id);

@@ -2,19 +2,20 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Use an address to read or change an object. Follow the stored address as you redirect a pointer, step through array elements and apply const restrictions. This chapter builds on passing arguments by value, array bounds and object lifetime.
+Use an address to read or change an object. Follow the stored address as you redirect a pointer, step through array elements and apply const restrictions. This chapter builds on passing arguments by value, array bounds and object lifetime. Return to the formatted-output manual to read pointer qualifiers, buffer ownership and a variadic forwarding signature.
 
 ## Outcomes
 
 - Distinguish a pointer object, its value, and its live target.
 - Pass addresses and pointer-to-pointer outputs deliberately.
 - Respect array endpoints, const declarations, and aliasing.
+- Explain the restrict access promise, separate input and output storage, and forward a matched va_list safely.
 
 ## 6.1 Addresses, dereferencing, and null pointers
 
 A pointer value can identify an object by its address. In this program, p holds an address and value holds an integer.
 
-The expression `&value` obtains the address of value. `int *p = &value;` initializes a pointer to int with that address. In an expression, `*p` accesses the object at the stored address. This is called dereferencing. A null pointer designates no object. Before accessing an object through a pointer, make sure the object is still alive and the access is within bounds.
+The expression `&value` obtains the address of value. `int *p = &value;` initializes a pointer to int with that address. In an expression, `*p` accesses the object at the stored address. This is called dereferencing. A null pointer designates no object. Before accessing an object through a pointer, make sure the object is still alive and the access is within bounds. In [printf(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/printf.3/SYNOPSIS), a pointer parameter can designate an existing string or writable buffer. The Linux manual’s size-aware parameter annotations describe the interface and are not necessarily literal C17 declarations. Include stdio.h to obtain the actual declaration for this toolchain.
 
 ### main.c
 
@@ -74,6 +75,7 @@ p first holds the address of value. The statement *p = 42; changes value through
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: pointers (included in the explanation above) — Check pointer declarations, null pointers, and valid pointer operations.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: object lifetime (included in the explanation above) — Check when an object exists and when access through a pointer becomes invalid.
 
 **Optional further reading (internet required):**
@@ -93,7 +95,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Passing a pointer still passes a value: the callee receives a copy of an address. That copy can reach a caller-owned object, so writing through it can change that object.
 
-A caller is the function making a call. When main calls `swap(&a, &b)`, the two parameters receive copies of its integers’ addresses. Writing through the parameters reaches the caller’s integers. Start with that call, then trace how `point_to` uses the address of a pointer variable.
+A caller is the function making a call. When main calls `swap(&a, &b)`, the two parameters receive copies of its integers’ addresses. Writing through the parameters reaches the caller’s integers. Start with that call, then trace how `point_to` uses the address of a pointer variable. A formatted-output helper may receive the destination address and a separate format-string address by value. Writing through the destination changes the caller’s buffer, not the caller’s pointer object. An address copy does not copy or extend the lifetime of the object.
 
 ### main.c
 
@@ -178,7 +180,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Pointer arithmetic moves in elements of the pointed-to type. It is constrained by the array object involved; it is not permission to inspect arbitrary neighboring memory.
 
-The array values has three int elements. In most expressions, values becomes a pointer to its first element. Adding one to such a pointer advances by one int element. Pointer arithmetic can reach elements of that array and its one-past endpoint. Use the endpoint for comparison or subtraction within the same array. Dereferencing it is outside the array. Subtracting two pointers in that permitted range gives their distance in elements, as ptrdiff_t, if the result is representable. An array parameter such as int a[] is adjusted to a pointer, so pass its length separately.
+The array values has three int elements. In most expressions, values becomes a pointer to its first element. Adding one to such a pointer advances by one int element. Pointer arithmetic can reach elements of that array and its one-past endpoint. Use the endpoint for comparison or subtraction within the same array. Dereferencing it is outside the array. Subtracting two pointers in that permitted range gives their distance in elements, as ptrdiff_t, if the result is representable. An array parameter such as int a[] is adjusted to a pointer, so pass its length separately. When passing a char array to snprintf, supply its capacity explicitly, including space for the zero terminator. After adjustment to a pointer, sizeof the parameter gives the pointer size, not the available array capacity. Review [Chapter 5’s return-count experiment](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/4) before forwarding formatted output.
 
 ### main.c
 
@@ -260,7 +262,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A pointer declaration can restrict redirecting the pointer, writing through it, or both. Ask those two questions for read and fixed.
 
-`const int *read` can be redirected, and access through it cannot modify the int. `int *const fixed` keeps its initial address and can write to a modifiable int. `const int *const` imposes both restrictions. A different permitted access path can still change a modifiable object. These restrictions leave object lifetime and allocation ownership separate.
+`const int *read` can be redirected, and access through it cannot modify the int. `int *const fixed` keeps its initial address and can write to a modifiable int. `const int *const` imposes both restrictions. A different permitted access path can still change a modifiable object. These restrictions leave object lifetime and allocation ownership separate. Read the const char *restrict format parameter in [printf(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/printf.3/SYNOPSIS). const prevents modification through this path. restrict qualifies the pointer and expresses an access promise when the object reached through it is also modified during the relevant block. It neither performs a runtime check nor makes the pointed-to object const. Lesson 5 revisits that promise with separate buffers.
 
 ### main.c
 
@@ -318,6 +320,7 @@ read = &b;. The pointer may change, but this access path does not permit modifyi
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: pointers (included in the explanation above) — Check pointer declarations, null pointers, and valid pointer operations.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: object lifetime (included in the explanation above) — Check when an object exists and when access through a pointer becomes invalid.
 
 **Optional further reading (internet required):**
@@ -337,7 +340,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Swap two integers without losing an original value. Follow the three assignments, then implement the operation in the chapter practice.
 
-Save *a in an ordinary local int, assign *b into *a, then assign the saved int into *b. The saved value is a copy, so a later write through a cannot change it. This version also works when both pointers designate the same int. Aliasing means that multiple access paths can reach one object; do not assume different parameter names imply different storage.
+Save *a in an ordinary local int, assign *b into *a, then assign the saved int into *b. The saved value is a copy, so a later write through a cannot change it. This version also works when both pointers designate the same int. Aliasing means that multiple access paths can reach one object; do not assume different parameter names imply different storage. The restrict promise concerns access paths to objects that are modified during the block, not simply whether pointer values compare equal. If an object is accessed through a restricted pointer and also modified, the required accesses to it must be based on that restricted pointer. Read-only inputs may alias without violating this promise just because they share storage. Keep this swap unrestricted because it deliberately supports two paths to the same int. For the formatting extension below, use a separate writable destination and valid source and format strings; overlapping source and destination objects violate the documented snprintf/vsnprintf contract. See [printf(3), CAVEATS](https://snowch.github.io/c-foundry/#/manual/printf.3/CAVEATS).
 
 ### main.c
 
@@ -382,7 +385,7 @@ In the first call, saved receives 10. *a = *b; writes 42 to x. *b = saved; write
 - Line 6. Write the saved 7 through b. The same object still contains 7. (x = 42, y = 10, same = 7, saved during this call = 7)
 - Line 14. Print all three integers. The two-object call exchanged values. The same-object call preserved 7. (x = 42, y = 10, same = 7, saved during this call = —)
 
-**Watch for:** Overwriting *a before saving it loses the original value. Conversely, changing a rather than *a changes only a pointer copy.
+**Watch for:** Overwriting *a before saving it loses the original value. Conversely, changing a rather than *a changes only a pointer copy. Read [DESCRIPTION](https://snowch.github.io/c-foundry/#/manual/printf.3/DESCRIPTION) and [RETURN VALUE](https://snowch.github.io/c-foundry/#/manual/printf.3/RETURN_VALUE) for the formatting wrapper. It uses va_start with its last named parameter, forwards the initialized va_list to vsnprintf, then pairs the initialization with va_end. The display wrapper does the same for vprintf. The list is consumed by the called formatting function, so do not read or forward it again afterward. Review [Chapter 4’s va_list and va_copy example](https://snowch.github.io/c-foundry/#/chapter/functions/5) for independent traversals. The printf manual’s DESCRIPTION names stdarg(3); that separate page is not included in the offline inventory.
 
 **Check:** In swap, why does saved retain its value after *a = *b?
 
@@ -397,13 +400,53 @@ It stores its own int value. The initializer copies the integer into a separate 
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/pointers/5). Set x to 3 and y to 8 in main.c. Keep same at 7. Predict x, y and same after both calls and choose Run code. Explain why the same-object call leaves 7 unchanged, then implement swap in the chapter practice.
 
-**Extend the example:** Change *b = saved; to *b = *a; and add (void)saved; before that line. Predict the duplicated value, then run. Restore *b = saved; to repair the swap.
+**Extend the example:** Change *b = saved; to *b = *a; and add (void)saved; before that line. Predict the duplicated value, then run. Restore *b = saved; to repair the swap. Optional manual-based transfer: after restoring the original swap, open Editor tools and choose Export to save any draft. Copy the complete program below into main.c. The format_label helper has separate destination, capacity and format parameters followed by matched arguments. Read printf(3), SYNOPSIS and DESCRIPTION, then predict the original count and label. Choose Run code. Change only name from "Ada" to "Grace" and predict whether it fits. Then change name to "Ada123" and predict the exact-capacity outcome. Restore "Ada" and change the numeric argument from 7 to 123, predict and run. The program checks a negative count before conversion and rejects a count at least as large as capacity; only a complete label reaches display. Keep the format and name separate from label, and never make a mismatched variadic call. Restore starter and paste your exported draft back if you want to resume it.
+
+```c
+#include <stdio.h>
+#include <stdarg.h>
+
+int format_label(char *restrict out, size_t capacity,
+                 const char *restrict format, ...) {
+    va_list args;
+    va_start(args, format);
+    int count = vsnprintf(out, capacity, format, args);
+    va_end(args);
+    return count;
+}
+
+int display(const char *format, ...) {
+    va_list args;
+    va_start(args, format);
+    int count = vprintf(format, args);
+    va_end(args);
+    return count;
+}
+
+int main(void) {
+    char label[8];
+    const char name[] = "Ada";
+    int count = format_label(label, sizeof label, "%s=%d", name, 7);
+    printf("count=%d capacity=%zu\n", count, sizeof label);
+    if (count < 0) {
+        puts("format failed");
+        return 1;
+    }
+    if ((size_t)count >= sizeof label) {
+        puts("label did not fit");
+        return 0;
+    }
+    if (display("label=%s\n", label) < 0) return 1;
+    return 0;
+}
+```
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: pointers (included in the explanation above) — Check pointer declarations, null pointers, and valid pointer operations.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: object lifetime (included in the explanation above) — Check when an object exists and when access through a pointer becomes invalid.
 
 **Optional further reading (internet required):**
@@ -421,7 +464,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
-Practise reading and changing caller-owned integers by implementing swap. Compare a call with two integers to a call that passes the same object twice.
+Practise reading and changing caller-owned integers by implementing swap. Compare a call with two integers to a call that passes the same object twice. Preserve support for the same-address swap. The separate formatting extension has its own non-overlap contract.
 
 ### Pointers & memory
 
