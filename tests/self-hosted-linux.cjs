@@ -63,6 +63,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__VIRTUAL_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    console.log('PASS actual guest GCC/Clang automatic and allocated arrays, original and literal edited outputs');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && python3 tools/check_machine_simd.py --compiler ${cc} && echo __SIMD_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__SIMD_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+    assert.match(await output(),/threshold=90: backend=[^\r\n]+; tail=0 2 4 5; multi-tail=0 2 5 6 8/);
+    assert.match(await output(),/threshold=100: backend=[^\r\n]+; tail=4; multi-tail=6/);
+   }
+   console.log('PASS actual guest GCC/Clang SIMD filter checker on the selected backend, original and edited ordered C results');
+
 
    // Run lab in Linux uses RUN_ONLY=1 and prints stdout. The normal
    // check target instead prints only PASS after comparing stdout internally.

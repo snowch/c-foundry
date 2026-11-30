@@ -8,7 +8,7 @@ ORDER BY determines result order; LIMIT keeps at most a requested number. Taking
 
 Also editable and runnable inline in the browser course. Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft.
 
-The direct C operator copies the count live rows into a disjoint bounded result array. qsort compares score ascending, then ID ascending to break ties; it does not rely on a stable sort. The output loop checks both limit and count. This fixture reserves eight slots regardless of count; a scalable copy needs O(n) additional row storage. ISO C does not specify qsort’s algorithm or stability. A valid top-k algorithm or appropriate index can reduce work while preserving results. The parser has no ORDER BY or LIMIT syntax yet.
+The direct C operator copies the count live rows into a disjoint bounded result array. qsort compares score ascending, then ID ascending to break ties; it does not rely on a stable sort. The output loop checks both limit and count. This fixture reserves eight slots regardless of count; a scalable copy needs O(n) additional row storage. ISO C does not specify qsort’s algorithm or stability. A valid top-k algorithm or appropriate index can reduce work while preserving results. The parser has no ORDER BY or LIMIT syntax yet. A SIMD filter mask does not implement ORDER BY or LIMIT. First select matching rows, then apply the specified ordering and limit; filling a lane batch does not change those semantics.
 
 ### main.c
 
@@ -145,7 +145,7 @@ Establish score order, then choose two rows. The limit applies to the ordered re
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/execution/4). Change limit from 2 to 3. Predict all three sorted rows and the unchanged stored order. Then set limit to 0, and to 4, in separate runs. Explain why a limit above count never reads a spare slot.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/execution/4). If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Change limit from 2 to 3. Predict all three sorted rows and the unchanged stored order. Then set limit to 0, and to 4, in separate runs. Explain why a limit above count never reads a spare slot.
 
 **Extend the example:** Restore the starter. Change only the count argument in qsort from t.count to limit. Here limit is 2 and count is 3. Predict Ada90, Ken90 instead of Grace80, Ada90. This intentionally sorts only the original prefix so it demonstrates why limiting before ordering can change membership. Restore before experimenting with any other limit.
 

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),{instructions,cases,trace,ranges,values}=require('./architecture-layout-oracle.cjs');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
-for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
+for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.LAYOUT_EVIDENCE,plain=x=>JSON.parse(JSON.stringify(x));
 for(const file of e.sources){const raw=fs.readFileSync(file.path);assert.equal(file.text,raw.toString());assert.equal(file.sha256,crypto.createHash('sha256').update(raw).digest('hex'));}
 assert.deepEqual(plain(e.instructions),instructions);
@@ -40,5 +40,5 @@ const form=host.querySelector('form'),submit=()=>form.dispatchEvent(new w.Event(
 const answers={stride:'12',offset:'44',address:'8236',result:'0'};
 for(const [name,v] of Object.entries(answers))form.elements[name].value=v;
 for(const [name,wrong] of [['stride','9'],['offset','40'],['address','8232'],['result','164']]){form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:layout'),null);form.elements[name].value=answers[name];}
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/8 \/ 11/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/8 \/ 12/);
 dom.window.close();console.log('PASS actual layout/listings and independent 24 field states, static byte ranges/padding, targets, boundary and novel transfer');

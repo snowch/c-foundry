@@ -757,16 +757,17 @@ window.PART_FIVE = {
     }
   },
   "execution": {
-    "intro": "Learn how a query scans, filters, projects, orders and summarizes rows. The first five examples are isolated direct C operators; the final example connects the supported single-statement INSERT and SELECT parser to the actual operators it implements.",
+    "intro": "Learn how a query scans, filters, projects, orders and summarizes rows. The first five examples are isolated direct C operators; the final example connects the supported single-statement INSERT and SELECT parser to the actual operators it implements. Connect the same logical scan and predicate to actual memory access order and optional scalar-versus-SIMD comparison; neither model changes the supported SQL grammar.",
     "outcomes": [
       "Scan and filter only initialized rows.",
       "Separate projection and ordering from storage mutation.",
-      "Evaluate aggregates with defined empty-input behavior."
+      "Evaluate aggregates with defined empty-input behavior.",
+      "Predict ordered row indices from independent unsigned lane comparisons and a bounded scalar tail."
     ],
     "topics": {
       "1": {
         "intro": "A table scan visits logical rows in storage order, not every reserved array slot.",
-        "explanation": "The loop starts at index zero and visits each index i < t.count exactly once. It uses constant cursor state and makes Θ(n) row visits for n logical rows, plus the formatting and output work. The table appends rows and preserves relative order after deletion; SQL without ORDER BY need not promise presentation order. Five spare slots in this fixture are not rows. table.c provides the familiar checked insertion operation.",
+        "explanation": "The loop starts at index zero and visits each index i < t.count exactly once. It uses constant cursor state and makes Θ(n) row visits for n logical rows, plus the formatting and output work. The table appends rows and preserves relative order after deletion; SQL without ORDER BY need not promise presentation order. Five spare slots in this fixture are not rows. table.c provides the familiar checked insertion operation. Storage order is the index order used by the filter model in the next lesson. Capacity is not a license to examine uninitialized or spare slots.",
         "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  size_t examined = 0, emitted = 0;\n  for (size_t i = 0; i < t.count; ++i) {\n    ++examined;\n    printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\",\n           t.rows[i].id, t.rows[i].name, t.rows[i].score);\n    ++emitted;\n  }\n  printf(\"examined=%zu emitted=%zu\\n\", examined, emitted);\n  return 0;\n}\n",
         "expected": "1 | Ada | 90\n2 | Grace | 80\n3 | Ken | 90\nexamined=3 emitted=3",
         "walkthrough": "The checked inserts store Ada, Grace and Ken at indexes 0, 1 and 2. Each inspection emits exactly one row. The count reports three logical rows, not the eight allocated slots.",
@@ -778,7 +779,7 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "Unused capacity is reserved storage, not query input.",
-        "tryit": "Swap the entire first and last checked insert_row calls. Predict the row order and both counters. Run and explain why IDs and contents are unchanged but presentation order changes.",
+        "tryit": "If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Swap the entire first and last checked insert_row calls. Predict the row order and both counters. Run and explain why IDs and contents are unchanged but presentation order changes.",
         "input": "",
         "runtime": "native",
         "extension": "Restore the starter. Remove all three checked insertion lines. Predict no row lines and examined=0 emitted=0. In a separate run fill all eight slots with distinct IDs and verify both counters equal eight.",
@@ -795,7 +796,7 @@ window.PART_FIVE = {
       },
       "2": {
         "intro": "A filter selects rows that satisfy a true/false predicate. The full scan still examines every rejected row.",
-        "explanation": "passes compares score with threshold. The loop increments examined once for every logical row before calling passes. Only a true predicate increments matched and emits the row’s name. This is a direct C filter plus name-only display, not a parsed SQL score predicate. There are no null fields or three-valued logic. A later index may reduce candidates but must preserve results.",
+        "explanation": "passes compares score with threshold. The loop increments examined once for every logical row before calling passes. Only a true predicate increments matched and emits the row’s name. This is a direct C filter plus name-only display, not a parsed SQL score predicate. There are no null fields or three-valued logic. A later index may reduce candidates but must preserve results. The separate SIMD machine lesson compares a contiguous uint32_t score column rather than loading full Row structs. It groups four initialized scores when a complete batch remains, packs match bits into a mask, emits increasing row indices (the current batch base plus the matching lane number) and uses the scalar predicate for the tail. The score column is not a claim that Row.score fields are contiguous. Run the original C filter and edits first; then predict the lane mask and transfer result in the machine model below. The actual native code uses SSE2 on x86-64 or portable C otherwise.",
         "code": "#include <stdbool.h>\n#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nbool passes(Row row, uint32_t threshold) {\n  return row.score >= threshold;\n}\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  uint32_t threshold = 90;\n  size_t examined = 0, matched = 0;\n  for (size_t i=0; i<t.count; ++i) {\n    ++examined;\n    if (passes(t.rows[i], threshold)) {\n      ++matched;\n      puts(t.rows[i].name);\n    }\n  }\n  printf(\"examined=%zu matched=%zu\\n\", examined, matched);\n  return 0;\n}\n",
         "expected": "Ada\nKen\nexamined=3 matched=2",
         "walkthrough": "Ada’s score 90 passes, Grace’s 80 fails, Ken’s 90 passes. Two matches come from three inspections; equality with threshold passes.",
@@ -807,10 +808,10 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "This operator must inspect the predicate for every scanned row.",
-        "tryit": "Change threshold from 90 to 80. Predict the three names and both counts. Run, then change threshold to 91 and compare the no-match result. Explain why examined remains three.",
+        "tryit": "If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Change threshold from 90 to 80. Predict the three names and both counts. Run, then change threshold to 91 and compare the no-match result. Explain why examined remains three.",
         "input": "",
         "runtime": "native",
-        "extension": "Restore the starter and remove all three checked insertion lines. The empty table visits no rows and matches none. Restore again and use threshold 90 to observe that equality passes.",
+        "extension": "Restore the starter and remove all three checked insertion lines. The empty table visits no rows and matches none. Restore again and use threshold 90 to observe that equality passes. In the machine lesson, predict and step through threshold 90 and 100; compare the two-full-batches-plus-tail case (predict both masks and the selected indices before stepping), unsigned high-bit case, short and empty input. In native Linux or Browser Linux run python3 tools/check_machine_simd.py --compiler gcc from the course root; repeat with clang if available. Record the actual backend. The guest may use the scalar fallback, not the recorded x86-64 listing.",
         "prediction": "At threshold 90, which rows satisfy the predicate and how many rows are inspected?",
         "exampleTable": {
           "caption": "Predicate outcomes for the original fixture",
@@ -853,7 +854,7 @@ window.PART_FIVE = {
       },
       "3": {
         "intro": "Projection chooses the result fields. It does not remove fields from storage.",
-        "explanation": "The display loop prints id and name for every live row. score remains stored in the same Row objects. This direct C operator demonstration does not extend the SELECT * grammar to accept column lists. Ordinary SQL SELECT without DISTINCT can preserve multiple result rows with identical projected values; DISTINCT is separate.",
+        "explanation": "The display loop prints id and name for every live row. score remains stored in the same Row objects. This direct C operator demonstration does not extend the SELECT * grammar to accept column lists. Ordinary SQL SELECT without DISTINCT can preserve multiple result rows with identical projected values; DISTINCT is separate. An ordered index list from a filter can select which stored rows to project. A row index refers to the current storage position, not the primary key; projection is a separate operation.",
         "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  for (size_t i=0; i<t.count; ++i)\n    printf(\"%\" PRIu32 \" | %s\\n\", t.rows[i].id, t.rows[i].name);\n  return 0;\n}\n",
         "expected": "1 | Ada\n2 | Grace\n3 | Ken",
         "walkthrough": "Each output line omits the score, but all three original scores remain in the table. Filtering chooses rows; projection chooses result columns.",
@@ -865,7 +866,7 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "It controls the result representation, not the underlying row schema.",
-        "tryit": "Replace t.rows[i].id in the printf argument with t.rows[i].score, keeping PRIu32 and the name argument. Predict the three output lines. Then add display(&t); before return 0 to verify the original IDs and all stored fields remain.",
+        "tryit": "If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Replace t.rows[i].id in the printf argument with t.rows[i].score, keeping PRIu32 and the name argument. Predict the three output lines. Then add display(&t); before return 0 to verify the original IDs and all stored fields remain.",
         "input": "",
         "runtime": "native",
         "extension": "Restore the starter. Replace the whole printf with printf(\"%\" PRIu32 \"\\n\", t.rows[i].score);. Predict 90, 80, 90 on three lines. Duplicate projected scores are retained. The example prints fields directly; a typed operator could instead return a bounded array of value records.",
@@ -907,7 +908,7 @@ window.PART_FIVE = {
       },
       "4": {
         "intro": "ORDER BY determines result order; LIMIT keeps at most a requested number. Taking a prefix before ordering may change which rows are returned.",
-        "explanation": "The direct C operator copies the count live rows into a disjoint bounded result array. qsort compares score ascending, then ID ascending to break ties; it does not rely on a stable sort. The output loop checks both limit and count. This fixture reserves eight slots regardless of count; a scalable copy needs O(n) additional row storage. ISO C does not specify qsort’s algorithm or stability. A valid top-k algorithm or appropriate index can reduce work while preserving results. The parser has no ORDER BY or LIMIT syntax yet.",
+        "explanation": "The direct C operator copies the count live rows into a disjoint bounded result array. qsort compares score ascending, then ID ascending to break ties; it does not rely on a stable sort. The output loop checks both limit and count. This fixture reserves eight slots regardless of count; a scalable copy needs O(n) additional row storage. ISO C does not specify qsort’s algorithm or stability. A valid top-k algorithm or appropriate index can reduce work while preserving results. The parser has no ORDER BY or LIMIT syntax yet. A SIMD filter mask does not implement ORDER BY or LIMIT. First select matching rows, then apply the specified ordering and limit; filling a lane batch does not change those semantics.",
         "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint by_score(const void *pa, const void *pb) {\n  const Row *a = pa, *b = pb;\n  if (a->score != b->score)\n    return (a->score > b->score) - (a->score < b->score);\n  return (a->id > b->id) - (a->id < b->id);\n}\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  size_t limit = 2;\n  Row result[TABLE_CAP];\n  memcpy(result, t.rows, t.count * sizeof result[0]);\n  qsort(result, t.count, sizeof result[0], by_score);\n  puts(\"result:\");\n  for (size_t i = 0; i < limit && i < t.count; ++i)\n    printf(\"%s %\" PRIu32 \"\\n\", result[i].name, result[i].score);\n  puts(\"stored:\");\n  display(&t);\n  return 0;\n}\n",
         "expected": "result:\nGrace 80\nAda 90\nstored:\n3 | Ken | 90\n1 | Ada | 90\n2 | Grace | 80",
         "walkthrough": "Storage order is Ken90, Ada90, Grace80. Sorted order is Grace80, Ada90, Ken90; ID 1 precedes ID 3 at the tied score. The first two sorted rows differ from the first two stored rows. The printed stored table proves sorting the copy leaves storage untouched.",
@@ -919,7 +920,7 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "The limit applies to the ordered result.",
-        "tryit": "Change limit from 2 to 3. Predict all three sorted rows and the unchanged stored order. Then set limit to 0, and to 4, in separate runs. Explain why a limit above count never reads a spare slot.",
+        "tryit": "If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Change limit from 2 to 3. Predict all three sorted rows and the unchanged stored order. Then set limit to 0, and to 4, in separate runs. Explain why a limit above count never reads a spare slot.",
         "input": "",
         "runtime": "native",
         "extension": "Restore the starter. Change only the count argument in qsort from t.count to limit. Here limit is 2 and count is 3. Predict Ada90, Ken90 instead of Grace80, Ada90. This intentionally sorts only the original prefix so it demonstrates why limiting before ordering can change membership. Restore before experimenting with any other limit.",
@@ -961,7 +962,7 @@ window.PART_FIVE = {
       },
       "5": {
         "intro": "An aggregate combines rows into a summary. Decide on the empty-input result before dividing.",
-        "explanation": "At most eight uint32_t scores sum to at most 8 × UINT32_MAX, which fits uint64_t. Accumulate in this wide type; convert sum to double before division to preserve a fractional result. The conditional divides only when count is nonzero. This direct C example chooses count=0, sum=0 and average=0.00 for empty input. Standard SQL COUNT(*) returns zero for an empty result, while SUM and AVG return NULL. This demo has no nullable fields or aggregate syntax.",
+        "explanation": "At most eight uint32_t scores sum to at most 8 × UINT32_MAX, which fits uint64_t. Accumulate in this wide type; convert sum to double before division to preserve a fractional result. The conditional divides only when count is nonzero. This direct C example chooses count=0, sum=0 and average=0.00 for empty input. Standard SQL COUNT(*) returns zero for an empty result, while SUM and AVG return NULL. This demo has no nullable fields or aggregate syntax. The previous SIMD filter finds selected indices; an aggregate may instead combine many values into one result. Distinguish independent comparisons from dependent accumulation and the separate pipeline model below.",
         "code": "#include <inttypes.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"table.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  if (insert_row(&t, (Row){1, \"Ada\", 90}) != OK) return 1;\n  if (insert_row(&t, (Row){2, \"Grace\", 80}) != OK) return 1;\n  if (insert_row(&t, (Row){3, \"Ken\", 90}) != OK) return 1;\n  uint64_t sum = 0;\n  for (size_t i=0; i<t.count; ++i) sum += t.rows[i].score;\n  double average = t.count ? (double)sum / (double)t.count : 0.0;\n  printf(\"count=%zu sum=%\" PRIu64 \" average=%.2f\\n\", t.count, sum, average);\n  return 0;\n}\n",
         "expected": "count=3 sum=260 average=86.67",
         "walkthrough": "The scores are 90, 80, 90; the running sum is 90, 170, 260. The mean is approximately 86.666…, printed as 86.67. A wide accumulator prevents wrapping on the bounded maximum sum.",
@@ -973,7 +974,7 @@ window.PART_FIVE = {
         ],
         "answer": 0,
         "why": "Empty input requires a separate result policy.",
-        "tryit": "Change Ken’s score from 90 to 100. Predict count, sum and average before running. Explain why count stays fixed. Restore and remove all three checked insertion lines to observe the explicit empty policy.",
+        "tryit": "If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Change Ken’s score from 90 to 100. Predict count, sum and average before running. Explain why count stays fixed. Restore and remove all three checked insertion lines to observe the explicit empty policy.",
         "input": "",
         "runtime": "native",
         "extension": "Restore the starter. Replace the three scores with UINT32_MAX (keep the three distinct IDs). Predict sum=12884901885 and average=4294967295.00. Verify that the 64-bit accumulator does not wrap.",
@@ -1015,7 +1016,7 @@ window.PART_FIVE = {
       },
       "6": {
         "intro": "Turn complete SQL into a typed Statement, validate its schema, then execute a table operation. Keep result collection separate from formatting.",
-        "explanation": "query calls parse then execute; execute validates its public typed input even if it came from somewhere other than parse. Invalid or unknown statement kinds are rejected. INSERT uses insert_row, which reports duplicate and full table separately. SELECT scans live rows and copies matches into a bounded Result; result publication takes place only on success. No mutation occurs for SELECT. Parsing, schema and execution errors retain the earlier stage, and rejection preserves both table and result. ORDER BY and LIMIT are standalone workshop helper operations, not yet recognized by the SQL grammar. Logical success does not guarantee delivery of printf output. Inspect executor.c for the new operator; parser.c, lexer.c and table.c are the previously studied components. The typed input Table and output Result obey their bounded count contracts; order_limit sorts a valid Result without changing the original table.",
+        "explanation": "query calls parse then execute; execute validates its public typed input even if it came from somewhere other than parse. Invalid or unknown statement kinds are rejected. INSERT uses insert_row, which reports duplicate and full table separately. SELECT scans live rows and copies matches into a bounded Result; result publication takes place only on success. No mutation occurs for SELECT. Parsing, schema and execution errors retain the earlier stage, and rejection preserves both table and result. ORDER BY and LIMIT are standalone workshop helper operations, not yet recognized by the SQL grammar. Logical success does not guarantee delivery of printf output. Inspect executor.c for the new operator; parser.c, lexer.c and table.c are the previously studied components. The typed input Table and output Result obey their bounded count contracts; order_limit sorts a valid Result without changing the original table. The separate machine filter is not a new parser or SQL operator implementation. Keep grammar validation, bounded result collection and publication unchanged; optimize only a defined operator after verifying equivalent results.",
         "code": "#include <inttypes.h>\n#include <stdio.h>\n#include \"executor.h\"\n\nint main(void) {\n  Table t = {.count = 0};\n  Result result = {.count = 0};\n  const char *sql[] = {\"INSERT INTO people VALUES (1, 'Ada', 90);\",\n                       \"SELECT * FROM people WHERE id = 1;\"};\n  for (size_t i = 0; i < sizeof sql / sizeof *sql; ++i) {\n    Error error = query(&t, sql[i], &result);\n    if (error.stage != ACCEPTED) {\n      printf(\"%s\", stage_name(error.stage));\n      if (error.stage == LEXICAL || error.stage == GRAMMAR) printf(\" offset=%zu\", error.offset);\n      printf(\" expected=%s\\n\", error.expected);\n      continue;\n    }\n    for (size_t j=0; j<result.count; ++j)\n      printf(\"%\" PRIu32 \" | %s | %\" PRIu32 \"\\n\", result.rows[j].id,\n             result.rows[j].name, result.rows[j].score);\n    printf(\"matched=%zu\\n\", result.count);\n  }\n  printf(\"rows=%zu\\n\", t.count);\n  return 0;\n}\n",
         "expected": "matched=0\n1 | Ada | 90\nmatched=1\nrows=1",
         "walkthrough": "The INSERT appends Ada and returns an empty result (matched=0). The SELECT with id=1 returns a copied Row and matched=1. rows=1 is the stored table’s count. The result can be inspected without interpreting printed output. A missing key produces matched=0 without removing the stored row.",
@@ -1027,7 +1028,7 @@ window.PART_FIVE = {
         ],
         "answer": 1,
         "why": "Malformed or invalid statements must leave stored state untouched.",
-        "tryit": "Change only the SELECT key from 1 to 2. Predict both matched counts and rows, then run. The valid SELECT returns no rows; storage still contains Ada.",
+        "tryit": "If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Change only the SELECT key from 1 to 2. Predict both matched counts and rows, then run. The valid SELECT returns no rows; storage still contains Ada.",
         "input": "",
         "runtime": "native",
         "extension": "Restore the starter. Insert an additional string immediately after the successful INSERT: \"INSERT INTO people VALUES (1, 'Other', 9);\", (the trailing comma separates array elements). Run and observe execution expected=new key, followed by the original Ada row and rows=1. Repeat independently with ID zero and an incomplete INSERT; observe schema and grammar instead. Compare all logical fields in the contract workshop.",
@@ -1075,14 +1076,16 @@ window.PART_FIVE = {
     "practicePlan": {
       "goal": "Extend the bounded typed SELECT result with one earlier operator.",
       "tasks": [
-        "First run the original INSERT and SELECT. Choose Open Browser Linux below and run make check-examples PART=5 to execute the independent native contract (look for PASS execution contract; order checks=720). In the Browser Linux source editor, select native/chapters/execution/contract.c to read or copy the fixture. To run the same fixture inline, replace only the main.c tab below with that file’s complete contents; leave the helper tabs unchanged. Run code and expect execution contract passed; order checks=720. Choose Reset to restore the original main before extending the grammar.",
+        "First run the original INSERT and SELECT. Choose Open Browser Linux below and run make check-examples PART=5 to execute the independent native contract (look for PASS execution contract; order checks=720). In the Browser Linux source editor, select native/chapters/execution/contract.c to read or copy the fixture. To run the same fixture inline, first export the current main.c draft, then replace only the main.c tab below with that file’s complete contents; leave the helper tabs unchanged. Run code and expect execution contract passed; order checks=720. Restore the original main if needed before extending the grammar; retain the saved draft and paste it back when finished.",
         "Add optional ordered and limit fields to Statement in parser.h. In parser.c, accept ORDER BY score LIMIT 2 (or another unsigned limit) after the optional WHERE and before the required semicolon. Validate that these new fields are meaningful only for SELECT. Preserve all existing grammar and rejection behavior.",
         "After collecting SELECT rows, call the supplied order_limit helper only for the ordered form. Preserve the original storage order. Keep result collection separate from output.",
-        "Test an empty table, fewer than two matches, ties, zero limit and a limit above the result count. Test no ORDER BY, malformed order/limit syntax, duplicate insertion and preserved state."
+        "Test an empty table, fewer than two matches, ties, zero limit and a limit above the result count. Test no ORDER BY, malformed order/limit syntax, duplicate insertion and preserved state.",
+        "Before changing the grammar, compare the machine lesson’s scalar and SIMD results, including high-bit unsigned scores and a partial tail. Explain why the selected indices remain in storage order and why this test does not implement a new SQL clause."
       ],
       "checks": [
         "Compare complete sorted result rows with an independent minimum-selection reference, including tie ID and original storage order.",
-        "The provided contract verifies current grammar, operators and state preservation; extend it to cover your newly accepted SQL syntax before marking this workshop complete."
+        "The provided contract verifies current grammar, operators and state preservation; extend it to cover your newly accepted SQL syntax before marking this workshop complete.",
+        "Verify identical selected indices and count on the actual supported compiler backend; distinguish the hypothetical lane model from a native measurement."
       ],
       "example": "execution-6",
       "command": "make check-examples PART=5",

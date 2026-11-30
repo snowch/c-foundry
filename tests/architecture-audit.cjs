@@ -3,7 +3,7 @@ const architectureSource=fs.readFileSync('dist/architecture.js','utf8');
 function inventory(source=architectureSource){
  const sourceText=source;
  const dom=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,d=w.document,rows=[];
- for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+ for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
  w.eval(source);w.eval(fs.readFileSync('dist/readings.js','utf8'));
  const machine=w.cMachine;
  function add(route,source,field,text,prerequisites='Read the linked C prerequisite before the model'){
@@ -78,6 +78,11 @@ function inventory(source=architectureSource){
      add(route,source,field+'/mapping caption',model.querySelector('[data-virtual-caption]').textContent);
      for(const row of model.querySelectorAll('[data-virtual-page]'))add(route,source,field+'/page '+row.dataset.virtualPage+'/selected',row.dataset.target);
     }
+    if(id==='simd'){
+     add(route,source,field+'/lane table',model.querySelector('[data-simd-lanes]').textContent);
+     add(route,source,field+'/caption',model.querySelector('[data-simd-caption]').textContent);
+     add(route,source,field+'/input',model.querySelector('[data-simd-input]').textContent);
+    }
     if(id==='pipeline'){
      add(route,source,field+'/operation schedule',[...model.querySelectorAll('.machine-pipeline tbody tr')].map(row=>row.textContent).join(' · '));
      add(route,source,field+'/caption',model.querySelector('[data-pipeline-caption]').textContent);
@@ -95,7 +100,7 @@ function inventory(source=architectureSource){
   const form=model.querySelector('form'),feedback=()=>model.querySelector('.machine-feedback').textContent;
   const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   submit();add(route,source,'feedback/incorrect',feedback());
-  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:id==='stride'?[['offset','12'],['result','44']]:id==='width'?[['signed','-1'],['unsigned','255']]:id==='build'?[['provider','rows.o'],['result','12']]:id==='call'?[['callrsp','12280'],['retrsp','12288'],['resume','addq $8, %rsp'],['live','outer only']]:id==='loop'?[['zfback','0'],['nextback','addl %eax, %edx'],['zfexit','1'],['nextexit','movl %edx, %eax']]:id==='layout'?[['stride','12'],['offset','44'],['address','8236'],['result','0']]:id==='virtual'?[['offset1','31'],['address1','415'],['offset2','0'],['address2','96'],['write','denied']]:id==='pipeline'?[['second','2'],['combine','6'],['ready','8'],['sum','22']]:[['coordinate','a[1][1]'],['offset','16'],['line','1'],['misses','2'],['sum','21']])form.elements[name].value=value;
+  for(const [name,value] of id==='pointer'?[['cell','-1'],['result','-1']]:id==='branch'?[['branch','no'],['result','11']]:id==='stride'?[['offset','12'],['result','44']]:id==='width'?[['signed','-1'],['unsigned','255']]:id==='build'?[['provider','rows.o'],['result','12']]:id==='call'?[['callrsp','12280'],['retrsp','12288'],['resume','addq $8, %rsp'],['live','outer only']]:id==='loop'?[['zfback','0'],['nextback','addl %eax, %edx'],['zfexit','1'],['nextexit','movl %edx, %eax']]:id==='layout'?[['stride','12'],['offset','44'],['address','8236'],['result','0']]:id==='simd'?[['mask','5'],['tail','3'],['count','3'],['last','5']]:id==='virtual'?[['offset1','31'],['address1','415'],['offset2','0'],['address2','96'],['write','denied']]:id==='pipeline'?[['second','2'],['combine','6'],['ready','8'],['sum','22']]:[['coordinate','a[1][1]'],['offset','16'],['line','1'],['misses','2'],['sum','21']])form.elements[name].value=value;
   submit();add(route,source,'feedback/correct',feedback());
   add(route,source,'progress/after-transfer',model.querySelector('[data-machine-progress]').textContent);
   const storage=w.Storage.prototype.setItem;
@@ -105,7 +110,7 @@ function inventory(source=architectureSource){
   holder.innerHTML=spec.render();add(route,source,'feedback/previously checked',holder.querySelector('.machine-feedback').textContent);
   // A second, independently initialized tab receives the other tab's write.
   const other=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),ow=other.window;
-  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/build-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/call-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/loop-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/layout-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/locality-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/pipeline-evidence.js','utf8'));ow.eval(sourceText);
+  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/build-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/call-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/loop-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/layout-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/locality-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/pipeline-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/simd-evidence.js','utf8'));ow.eval(sourceText);
 
   const area=ow.document.querySelector('main'),[chapter,topic]=s.anchor.split('/');
   area.innerHTML=spec.embedded?ow.cMachine.embedded({id:chapter},{id:topic}):ow.cMachine.render(id);
@@ -122,7 +127,7 @@ function inventory(source=architectureSource){
  for(let i=0;i<=Object.keys(machine.slices).length;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / '+Object.keys(machine.slices).length+' machine transfer checks passed (separate from C lesson completion)');
  walk('/course','dist/index.html',d.querySelector('.machine-path-card'));
  walk('/course','dist/index.html',d.querySelector('#course-drawer a[href="#/architecture"]'));
- for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','native/architecture/build-main.c','native/architecture/build-rows.c','native/architecture/build.h','tools/check_machine_build.py','native/architecture/call.h','native/architecture/call-caller.c','native/architecture/call-callee.c','native/architecture/call-driver.c','tools/check_machine_call.py','native/architecture/loop.c','native/architecture/loop-driver.c','tools/check_machine_loop.py','native/architecture/layout.h','native/architecture/layout.c','native/architecture/layout-driver.c','tools/check_machine_layout.py','native/architecture/locality.h','native/architecture/locality.c','native/architecture/locality-driver.c','tools/check_machine_locality.py','native/architecture/pipeline.h','native/architecture/pipeline.c','native/architecture/pipeline-driver.c','tools/check_machine_pipeline.py','tools/check_machine_pilot.py','native/architecture/virtual.c','tools/check_machine_virtual.py','docs/architecture-coverage.md']){
+ for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','native/architecture/build-main.c','native/architecture/build-rows.c','native/architecture/build.h','tools/check_machine_build.py','native/architecture/call.h','native/architecture/call-caller.c','native/architecture/call-callee.c','native/architecture/call-driver.c','tools/check_machine_call.py','native/architecture/loop.c','native/architecture/loop-driver.c','tools/check_machine_loop.py','native/architecture/layout.h','native/architecture/layout.c','native/architecture/layout-driver.c','tools/check_machine_layout.py','native/architecture/locality.h','native/architecture/locality.c','native/architecture/locality-driver.c','tools/check_machine_locality.py','native/architecture/pipeline.h','native/architecture/pipeline.c','native/architecture/pipeline-driver.c','tools/check_machine_pipeline.py','tools/check_machine_pilot.py','native/architecture/virtual.c','tools/check_machine_virtual.py','native/architecture/simd.h','native/architecture/simd.c','native/architecture/simd-driver.c','tools/check_machine_simd.py','docs/architecture-coverage.md']){
   fs.readFileSync(source,'utf8').split('\n').forEach((line,i)=>add('/architecture',source,'line '+(i+1),line));
  }
  dom.window.close();
