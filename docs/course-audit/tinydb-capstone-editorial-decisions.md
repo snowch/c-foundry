@@ -1,11 +1,11 @@
-# TinyDB capstone and checkpoints 1–3 — contextual decisions (#13)
+# TinyDB capstone and checkpoints 1–4 — contextual decisions (#13)
 
 The old capstone page was an isolated overview with a foundation button and
 a separate bundled demonstration. Part 5 now leads to the actual capstone URL.
 The SQL-to-row illustration is a conceptual path, not executable code or a C
-initializer; checkpoint 2 handles its displayed INSERT form. Checkpoints 1–3 are available as a continuous learner-owned
-starter: owned table, bounded INSERT/SELECT parser/executor and portable save/load. UPDATE/DELETE
-syntax, pager, index, cache-aware and
+initializer; checkpoint 2 handles its displayed INSERT form. Checkpoints 1–4 are available as a continuous learner-owned
+starter: owned table, bounded INSERT/SELECT parser/executor, portable save/load and bounded packed pages. UPDATE/DELETE
+syntax, pager cache/backing file, index, cache-aware and
 columnar/SIMD access, recovery, concurrency and network integration remain
 outstanding. Existing readings and workshop routes are preserved.
 
@@ -90,3 +90,22 @@ tests construct malformed table objects and verify preservation of the exact
 destination bytes before truncation. Controlled encoder checks cover upper
 ID byte loss, missing duplicate verification and invalid score acceptance.
 Nonterminated names are tested only against the correct bounded validator.
+
+## Checkpoint 4 continuation
+
+The learner pager encodes named row fields in 64 total bytes per page
+including count and two directory bytes per slot. It packs the actual TDB3
+loaded logical table after query and table operations, and independently
+decodes and validates all active pages before committing. Page IDs and slot
+IDs name live records in one packed snapshot, with caller-owned row copies
+and a logical encoded byte offset. Repacking can change the locator. The
+original compaction, inspector and cache exercises continue independently;
+this checkpoint introduces neither a backing page file nor cache eviction.
+
+The independent caller covers exact fit, one-byte-over, maximum page count,
+literal encoded pages and second-page lookup, invalid metadata and
+unchanged output. Controlled wrong-result checks detect page base, slot
+selection, exact fit, noncanonical bounded gap, partial destination
+commit and loss of upper ID bytes on supported targets. The previous three student contracts remain intact. Capstone adds
+the Part 6 entry and independent prediction, with four-module export and
+fresh guest recovery. Audit chain pins actual checkpoint 3 inventory.

@@ -8,7 +8,7 @@ A slot directory maps a slot number to the current offset and length; it can cha
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-Slot 0 holds Ada and slot 1 holds Ken. page_read resolves slot 1 and returns a borrowed pointer plus length. compact can relocate live payloads while retaining their directory indexes; the page validates all ranges before copying. Deleted slots are never reused in this model. A real multi-page locator includes the page ID; if slot reuse is introduced, a generation counter or lifetime policy is needed to stop an old locator naming a different record.
+Slot 0 holds Ada and slot 1 holds Ken. page_read resolves slot 1 and returns a borrowed pointer plus length. compact can relocate live payloads while retaining their directory indexes; the page validates all ranges before copying. Deleted slots are never reused in this model. A real multi-page locator includes the page ID; if slot reuse is introduced, a generation counter or lifetime policy is needed to stop an old locator naming a different record. A capstone append never moves an earlier record. The packed snapshot preserves insertion order and returns caller-owned copies. Repacking creates a new snapshot, so old locators must not be used as permanent row handles.
 
 ### main.c
 

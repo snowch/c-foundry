@@ -8,7 +8,7 @@ An inspector explains which byte ranges belong to logical records without trusti
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-validate_page checks count, free_end, offset before subtraction, length, live ranges above free_end and pairwise live overlap before the inspector indexes or adds offsets. It rejects invalid metadata rather than rendering it. The inspector prints half-open slot ranges and actual allocated bytes in hex, plus allocated/live totals. A deleted interval has zero live length; old allocated bytes can remain. An on-disk inspector would also need an explicitly encoded page layout and decoder; this example does not claim one.
+validate_page checks count, free_end, offset before subtraction, length, live ranges above free_end and pairwise live overlap before the inspector indexes or adds offsets. It rejects invalid metadata rather than rendering it. The inspector prints half-open slot ranges and actual allocated bytes in hex, plus allocated/live totals. A deleted interval has zero live length; old allocated bytes can remain. An on-disk inspector would also need an explicitly encoded page layout and decoder; this example does not claim one. Verify actual bytes in the checkpoint 4 independent caller: the two records of lengths 37 and 22 fit with five directory bytes. Decode only after validating count, offsets, lengths and overlap. A database page grouping is distinct from an OS page or CPU cache line.
 
 ### main.c
 

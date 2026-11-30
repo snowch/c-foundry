@@ -8,7 +8,7 @@ A page ID selects a page; a slot identifies a record within that page. This exam
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-Page contains a 64-byte payload array, eight offset/length pairs, count and free_end outside the payload. A serialized page would also need encoded metadata. The slot directory records a payload location; allocation moves from the high end. validate_page checks directory count, free_end, each offset before subtracting, length and live-range nonoverlap before any indexing by callers. page_read returns a borrowed pointer and length for a live slot only. Insert expects n readable source bytes and output pointers distinct from the page; the caller checks status before using them.
+Page contains a 64-byte payload array, eight offset/length pairs, count and free_end outside the payload. A serialized page would also need encoded metadata. The slot directory records a payload location; allocation moves from the high end. validate_page checks directory count, free_end, each offset before subtracting, length and live-range nonoverlap before any indexing by callers. page_read returns a borrowed pointer and length for a live slot only. Insert expects n readable source bytes and output pointers distinct from the page; the caller checks status before using them. In checkpoint 4, page IDs index a bounded array of encoded pages and slots index their validated directories. A locator belongs to this packed snapshot; a lookup copies a logical row and reports page ID times 64 plus the payload start.
 
 ### main.c
 

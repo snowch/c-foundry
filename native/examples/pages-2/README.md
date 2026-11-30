@@ -8,7 +8,7 @@ A fixed-width record reserves the same payload width each time. Variable length 
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-This model stores raw bytes from the end of a 64-byte array toward the beginning. Each insertion reserves one directory entry and n contiguous bytes. Zero length is not supported because zero marks deletion. A full directory, insufficient free area or invalid metadata rejects before change. Length counts bytes, not Unicode characters. PSIZE-free_end measures allocated payload, not the directory or complete page memory. After deletions the allocated bytes may exceed live bytes.
+This model stores raw bytes from the end of a 64-byte array toward the beginning. Each insertion reserves one directory entry and n contiguous bytes. Zero length is not supported because zero marks deletion. A full directory, insufficient free area or invalid metadata rejects before change. Length counts bytes, not Unicode characters. PSIZE-free_end measures allocated payload, not the directory or complete page memory. After deletions the allocated bytes may exceed live bytes. Unlike this example, the capstone page includes its count and two bytes per slot in the 64-byte budget. An ID, score and name length need six fixed payload bytes before the name. Check capacity including directory growth before writing.
 
 ### main.c
 

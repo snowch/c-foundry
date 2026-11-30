@@ -137,6 +137,19 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    const persistenceFile=await persistenceDownload;assert.equal(persistenceFile.suggestedFilename(),'persistence.c');
    assert.equal(await fs.readFile(await persistenceFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/persistence.c','utf8'))+'\n/* persistence verification edit */\n');
    console.log('PASS actual guest checkpoint 3 starter/reference, independent bytes, edited student with both prior modules and separate persistence download');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-pager CC=${cc} >/tmp/pager-${cc}-starter.log 2>&1; result=$?; cat /tmp/pager-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_pack_pages(&source, &pager) == PAGER_OK' /tmp/pager-${cc}-starter.log && make project PROJECT=tinydb-pager REFERENCE=1 CC=${cc}) && echo __PAGER_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PAGER_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+    assert.match(await output(),/PASS independent page\/slot offsets: 27, 5, 121/);
+   }
+   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/pager.c native/projects/tinydb/pager.c && printf '\\n/* pager verification edit */\\n' >> native/projects/tinydb/pager.c && make project PROJECT=tinydb-pager CC=gcc && echo __PAGER_EDIT_PASSED__");
+   await frame.waitForFunction(()=>/(?:^|[\r\n])__PAGER_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
+   const pagerDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/pager.c');
+   const pagerFile=await pagerDownload;assert.equal(pagerFile.suggestedFilename(),'pager.c');
+   assert.equal(await fs.readFile(await pagerFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/pager.c','utf8'))+'\n/* pager verification edit */\n');
+   console.log('PASS actual guest checkpoint 4 starter/reference, exact-fit and page-slot offsets, edited student with all prior modules and separate pager download');
+
 
 
 
@@ -232,9 +245,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   if(kind==='c'){
-   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
-   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:240000});
-   console.log('PASS all three edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && grep -Fq 'pager verification edit' native/projects/tinydb/pager.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && make project PROJECT=tinydb-pager CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
+   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:300000});
+   console.log('PASS all four edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
   }
 
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);

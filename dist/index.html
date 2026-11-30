@@ -22,7 +22,7 @@ Type help for commands.
 <section id="capstone-view" hidden>
 <a href="#/part/5">← Part 5: Build TinyDB</a>
 <h1 tabindex="-1">Build your TinyDB project</h1>
-<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements and portable save/load using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
+<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements, portable save/load and packed pages using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
 <div class="capstone-grid">
 <div>
 <h2>From a command to a row — road map</h2>
@@ -40,9 +40,10 @@ Type help for commands.
 <h2>Project checkpoints and related readings</h2>
 <div><section><h3>1. Own in-memory rows — available</h3><p>Implement and test insert, find, update and delete in the starter below. Revisit <a href="#/chapter/tables/1">row structures</a> and <a href="#/chapter/tables/3">duplicate IDs and capacity limits</a>.</p></section></div>
 <div><section><h3>2. Parse and execute two statements — available</h3><p>After checkpoint 1 passes, implement the bounded INSERT and SELECT parser and dispatch below. Revisit <a href="#/chapter/parsing">parsing</a> and <a href="#/chapter/execution">query execution</a> as prerequisites. UPDATE and DELETE syntax remain later work.</p></section></div>
-<div><section><h3>3. Save and load portable rows — available</h3><p>Implement the flat TDB3 save/load module below after <a href="#/chapter/persistence/2">serialization without dumping raw structs</a>. Pager integration remains later work.</p></section></div>
-<div><section><h3>4. Find rows by key — planned integration</h3><p>Compare <a href="#/chapter/planning/1">scans and index lookups</a>, and study <a href="#/chapter/bplus-trees">B+ tree indexes</a>.</p></section></div>
-<div><section><h3>5. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
+<div><section><h3>3. Save and load portable rows — available</h3><p>Implement the flat TDB3 save/load module below after <a href="#/chapter/persistence/2">serialization without dumping raw structs</a>. Continue to the separate in-memory pager below.</p></section></div>
+<div><section><h3>4. Organize packed pages — available</h3><p>After checkpoint 3, <a href="#/chapter/pages">organize loaded rows in bounded pages</a> and recover them through page/slot locators.</p></section></div>
+<div><section><h3>5. Find rows by key — planned integration</h3><p>Compare <a href="#/chapter/planning/1">scans and index lookups</a>, and study <a href="#/chapter/bplus-trees">B+ tree indexes</a>.</p></section></div>
+<div><section><h3>6. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
 </div>
 </div>
 <section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-one">
@@ -145,6 +146,49 @@ export_file ~/work/c-foundry/native/projects/tinydb/persistence.c</pre>
 cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c
 cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c</pre>
 <p>Verify each actual module and rerun all three project checks. Keep all backups until recovery is verified. The inline Wasm runner uses temporary files; the separate command workspace uses its own saved files. Neither backs up this Linux project.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-four">
+<h2 id="tinydb-checkpoint-four">Checkpoint 4: organize packed pages</h2>
+<p>Keep your table.c, query.c and persistence.c. The new pager.c packs actual logical rows from the loaded TDB3 table into an owned in-memory snapshot. Review <a href="#/chapter/pages">organizing pages</a>. TDB3 remains the portable file format. The new page size includes its directory, unlike the original chapter's 64-byte payload area plus metadata. A logical database page is distinct from an OS page and a CPU cache line.</p>
+<h3>1. Predict the page layout</h3>
+<p>Each page contains 64 bytes: one count byte, two directory bytes per live slot (offset and length), then free space and packed payload from the high end. Each record uses six fixed bytes (four big-endian ID, score and name length) plus its name bytes. Inspect the caller's independent two-row page fixture after predicting whether names of lengths 31 and 16 fit.</p>
+<table class="capstone-format-table"><caption>Actual exact-fit fixture: one 64-byte page</caption><thead><tr><th scope="col">Byte range (end excluded)</th><th scope="col">Meaning</th><th scope="col">Byte count</th></tr></thead><tbody>
+<tr><th scope="row">[0, 1)</th><td>Count 2</td><td>1</td></tr>
+<tr><th scope="row">[1, 3)</th><td>Slot 0: offset 27, length 37</td><td>2</td></tr>
+<tr><th scope="row">[3, 5)</th><td>Slot 1: offset 5, length 22</td><td>2</td></tr>
+<tr><th scope="row">[5, 27)</th><td>Second row payload, ID 7</td><td>22</td></tr>
+<tr><th scope="row">[27, 64)</th><td>First row payload, ID 258</td><td>37</td></tr>
+</tbody></table>
+<p>The 59 payload bytes and five directory bytes fill the page exactly; one more name byte would require a new page. Slot order follows insertion even though payload offsets descend. The independent caller checks all page bytes and the one-byte-over case. For page 1 slot 0, a seven-byte record starts at offset 57, so actual C computes its logical sequence offset as:</p>
+<pre>*offset = locator.page * DB_PAGE_BYTES + payload; /* 1 * 64 + 57 = 121 */</pre>
+<p>What: use validated directory offset and page ID to locate bytes. Why: slot ID identifies a logical record in its snapshot; it is not an offset by itself. This offset is into the modeled encoded page sequence, not a durable file offset, physical address, or measured hardware behavior.</p>
+<p>Independent prediction: assume active page ID 2 has two records with name lengths 10 and 20. Calculate both record lengths, page-relative offsets, free bytes and the logical offset of page 2 slot 1.</p>
+<details><summary>Compare pager prediction</summary><p>Record lengths 16 and 26. Offsets 48 and 22. The directory ends at 5, leaving 17 free bytes. Logical offset 2 × 64 + 22 = 150. Slot 1 is the directory entry at bytes 3 and 4, not the payload address.</p></details>
+<h3>2. Build the continuing project</h3>
+<p>Read <code>native/projects/tinydb/PAGER.md</code>, <code>pager.h</code> and independent <code>pager-tests.c</code> in <a href="#/linux">Browser Linux</a>. In the prepared terminal run the earlier and new contracts:</p>
+<pre>cd ~/work/c-foundry
+make project PROJECT=tinydb
+make project PROJECT=tinydb-query
+make project PROJECT=tinydb-persistence
+make project PROJECT=tinydb-pager</pre>
+<p>The first three should pass with your completed code. The untouched pager starter compiles and fails its empty pack check. Edit only the new module:</p>
+<pre>nano native/projects/tinydb/pager.c</pre>
+<p>Page append validates count, offsets, lengths and row fields before mutating. A valid nonfitting row returns PAGER_FULL; invalid metadata or input returns PAGER_INVALID. Failure preserves page bytes and slot. Pack into a separate initialized snapshot, retaining row order. Validate every page and global duplicate IDs/capacity before committing an unpacked table. Read a valid page/slot into a caller-owned copy and return its logical byte offset; failures preserve both outputs. Slots belong to this packed snapshot, so repacking can change locators. The original compaction lesson handles mutable slots separately; this checkpoint has no deletion or cache eviction.</p>
+<pre>make project PROJECT=tinydb-pager</pre>
+<p>Expected final line begins “PASS TinyDB checkpoint 4”. The independent caller uses all four actual modules, including query and TDB3 validated load, checks exact-fit and one-byte-over, independent page bytes, distinct second-page locators, maximum capacity, malformed metadata rejection and unchanged outputs. No page disk format or durability is introduced.</p>
+<details><summary>Separate checkpoint 4 references</summary><p>After attempting your solution, compile all four separate reference modules against the same caller. Learner source stays intact.</p><pre>make project PROJECT=tinydb-pager REFERENCE=1</pre></details>
+<h3>3. Keep all four learner modules</h3>
+<p>Before stopping Browser Linux, export the whole work archive and verify the download. Separately export each learner module before updating course versions:</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c
+export_file ~/work/c-foundry/native/projects/tinydb/persistence.c
+export_file ~/work/c-foundry/native/projects/tinydb/pager.c</pre>
+<p>Use the <a href="#/setup">setup and recovery guide</a> to restore a same-version archive only into a fresh guest. To migrate to a newer prepared bundle, upload only intended modules under exact names and inspect each upload and destination. Keep the new pager starter if your earlier bundle did not contain it. Stop if the destination already contains edits; copy only over untouched starters with confirmation:</p>
+<pre>cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c
+cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c
+cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c
+cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c</pre>
+<p>Verify all actual modules and rerun all four project checks. Keep backups until verification. Browser Linux is emulated and its work archive contains the learner project; inline Wasm and the bundled command workspace use separate files.</p>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>

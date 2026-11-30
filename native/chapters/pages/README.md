@@ -2,13 +2,14 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Store variable-length records in a bounded byte area, find them through a slot directory, reclaim contiguous payload space, and model database buffer-cache requests. This Page has 64 payload bytes plus separate metadata; it is not the earlier 128-byte page-file encoding, an OS page or a CPU cache line. Integrating these models would require a specified serialization and storage protocol.
+Store variable-length records in a bounded byte area, find them through a slot directory, reclaim contiguous payload space, and model database buffer-cache requests. This Page has 64 payload bytes plus separate metadata; it is not the earlier 128-byte page-file encoding, an OS page or a CPU cache line. Integrating these models would require a specified serialization and storage protocol. Apply these ideas to your own TinyDB checkpoint 4: a separate bounded packed snapshot that uses 64 total bytes per page, including the directory.
 
 ## Outcomes
 
 - Validate offsets before accessing page bytes.
 - Manage slotted-page insertion and deletion.
 - Distinguish cache hits, dirty eviction, and durable storage.
+- Pack loaded logical rows into your learner-owned pages and recover them through page/slot locators.
 
 ## 26.1 Page IDs, headers, and record offsets
 
@@ -16,7 +17,7 @@ A page ID selects a page; a slot identifies a record within that page. This exam
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-Page contains a 64-byte payload array, eight offset/length pairs, count and free_end outside the payload. A serialized page would also need encoded metadata. The slot directory records a payload location; allocation moves from the high end. validate_page checks directory count, free_end, each offset before subtracting, length and live-range nonoverlap before any indexing by callers. page_read returns a borrowed pointer and length for a live slot only. Insert expects n readable source bytes and output pointers distinct from the page; the caller checks status before using them.
+Page contains a 64-byte payload array, eight offset/length pairs, count and free_end outside the payload. A serialized page would also need encoded metadata. The slot directory records a payload location; allocation moves from the high end. validate_page checks directory count, free_end, each offset before subtracting, length and live-range nonoverlap before any indexing by callers. page_read returns a borrowed pointer and length for a live slot only. Insert expects n readable source bytes and output pointers distinct from the page; the caller checks status before using them. In checkpoint 4, page IDs index a bounded array of encoded pages and slots index their validated directories. A locator belongs to this packed snapshot; a lookup copies a logical row and reports page ID times 64 plus the payload start.
 
 ### main.c
 
@@ -187,7 +188,7 @@ A fixed-width record reserves the same payload width each time. Variable length 
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-This model stores raw bytes from the end of a 64-byte array toward the beginning. Each insertion reserves one directory entry and n contiguous bytes. Zero length is not supported because zero marks deletion. A full directory, insufficient free area or invalid metadata rejects before change. Length counts bytes, not Unicode characters. PSIZE-free_end measures allocated payload, not the directory or complete page memory. After deletions the allocated bytes may exceed live bytes.
+This model stores raw bytes from the end of a 64-byte array toward the beginning. Each insertion reserves one directory entry and n contiguous bytes. Zero length is not supported because zero marks deletion. A full directory, insufficient free area or invalid metadata rejects before change. Length counts bytes, not Unicode characters. PSIZE-free_end measures allocated payload, not the directory or complete page memory. After deletions the allocated bytes may exceed live bytes. Unlike this example, the capstone page includes its count and two bytes per slot in the 64-byte budget. An ID, score and name length need six fixed payload bytes before the name. Check capacity including directory growth before writing.
 
 ### main.c
 
@@ -358,7 +359,7 @@ A slot directory maps a slot number to the current offset and length; it can cha
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-Slot 0 holds Ada and slot 1 holds Ken. page_read resolves slot 1 and returns a borrowed pointer plus length. compact can relocate live payloads while retaining their directory indexes; the page validates all ranges before copying. Deleted slots are never reused in this model. A real multi-page locator includes the page ID; if slot reuse is introduced, a generation counter or lifetime policy is needed to stop an old locator naming a different record.
+Slot 0 holds Ada and slot 1 holds Ken. page_read resolves slot 1 and returns a borrowed pointer plus length. compact can relocate live payloads while retaining their directory indexes; the page validates all ranges before copying. Deleted slots are never reused in this model. A real multi-page locator includes the page ID; if slot reuse is introduced, a generation counter or lifetime policy is needed to stop an old locator naming a different record. A capstone append never moves an earlier record. The packed snapshot preserves insertion order and returns caller-owned copies. Repacking creates a new snapshot, so old locators must not be used as permanent row handles.
 
 ### main.c
 
@@ -540,7 +541,7 @@ Logical deletion removes a record but its former bytes may remain allocated. Com
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-page_delete sets a live length to zero without changing count or free_end. The unused allocated bytes cause fragmentation. compact validates metadata, builds a fresh page containing only live payloads from the high end and publishes it after copying; it preserves directory count and live slot indexes. It reclaims payload bytes, not slot indexes. It does not promise secure erasure. Logical access to a deleted slot rejects, and future slot reuse would require a generation or lifetime policy.
+page_delete sets a live length to zero without changing count or free_end. The unused allocated bytes cause fragmentation. compact validates metadata, builds a fresh page containing only live payloads from the high end and publishes it after copying; it preserves directory count and live slot indexes. It reclaims payload bytes, not slot indexes. It does not promise secure erasure. Logical access to a deleted slot rejects, and future slot reuse would require a generation or lifetime policy. The separate checkpoint 4 packer does not implement deletion or compaction. Here the mutable original example preserves live slots while moving bytes; those offsets are resolved again before access.
 
 ### main.c
 
@@ -713,7 +714,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A database buffer cache retains requested pages in memory. A hit reuses a resident frame; a miss may evict one. Dirty means modified relative to backing storage.
 
-The bounded model has two frames, eight integer-valued backing pages (IDs 0–7) and the most recently used frame index. A hit updates recent without a modeled read. A miss picks an unused frame or the other frame (least recently used). A dirty victim writes its modified value to the separate backing array before replacement, incrementing modeled writes; the new frame loads the backing value and increments modeled reads. Bounds and counter saturation reject before I/O-like state changes. This is an in-memory accounting model, not file I/O, durability or real failure simulation. A real cache needs checked writeback and a pinning policy; a returned Frame pointer only describes that resident record until a later fetch may replace it.
+The bounded model has two frames, eight integer-valued backing pages (IDs 0–7) and the most recently used frame index. A hit updates recent without a modeled read. A miss picks an unused frame or the other frame (least recently used). A dirty victim writes its modified value to the separate backing array before replacement, incrementing modeled writes; the new frame loads the backing value and increments modeled reads. Bounds and counter saturation reject before I/O-like state changes. This is an in-memory accounting model, not file I/O, durability or real failure simulation. A real cache needs checked writeback and a pinning policy; a returned Frame pointer only describes that resident record until a later fetch may replace it. The capstone uses an owned in-memory page array without eviction or a backing file. This original deterministic cache model explains why a frame can be reused and why a borrowed pointer into such a frame cannot be a long-lived row handle.
 
 ### main.c
 
@@ -832,7 +833,7 @@ An inspector explains which byte ranges belong to logical records without trusti
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
-validate_page checks count, free_end, offset before subtraction, length, live ranges above free_end and pairwise live overlap before the inspector indexes or adds offsets. It rejects invalid metadata rather than rendering it. The inspector prints half-open slot ranges and actual allocated bytes in hex, plus allocated/live totals. A deleted interval has zero live length; old allocated bytes can remain. An on-disk inspector would also need an explicitly encoded page layout and decoder; this example does not claim one.
+validate_page checks count, free_end, offset before subtraction, length, live ranges above free_end and pairwise live overlap before the inspector indexes or adds offsets. It rejects invalid metadata rather than rendering it. The inspector prints half-open slot ranges and actual allocated bytes in hex, plus allocated/live totals. A deleted interval has zero live length; old allocated bytes can remain. An on-disk inspector would also need an explicitly encoded page layout and decoder; this example does not claim one. Verify actual bytes in the checkpoint 4 independent caller: the two records of lengths 37 and 22 fit with five directory bytes. Decode only after validating count, offsets, lengths and overlap. A database page grouping is distinct from an OS page or CPU cache line.
 
 ### main.c
 
@@ -1009,11 +1010,13 @@ Locate, validate and manage records inside slotted storage pages.
 1. Run the current in-memory inspector and compare its half-open ranges, live/allocated totals and actual hex bytes.
 2. Choose Open Browser Linux below and run make check-examples PART=6. Inspect native/chapters/pages/contract.c in the source editor; it verifies independent payload, directory, boundary, rejection and compaction cases. To use the same page fixture inline, replace main.c with its contents while leaving page.h/page.c intact, Run code and expect page contract passed; operations=4096, then Reset. The native test command also prints PASS cache contract; sequences=4096 for the independent cache request/dirty-write fixture native/chapters/pages/cache-contract.c.
 3. Describe a possible explicit encoded page layout, including directory overhead; this model does not yet write it to disk. Explain the difference between slot stability and borrowed pointers.
+4. Open the continuing TinyDB project from Part 6. Use the independent page fixture to predict space and locators. Implement pager.c after the three prior checks and run make project PROJECT=tinydb-pager. Export all four edited modules and the whole-work archive before stopping or migrating.
 
 ### Check your work
 
 - Confirm full logical state and output arguments on rejected operations; validate bounds and overlap before inspection.
 - Confirm live payload bytes, stable slot IDs and reclaimed space after compaction. Empty/deleted and full-directory cases are distinct.
+- Explain why the exact-fit page uses 59 payload and five directory bytes, why the second-page locator has offset 121, and how every failed pack/read/unpack preserves its destination. Keep the existing TDB3 disk format separate.
 
 Audit command (checks the documented portable target, not every extension):
 
