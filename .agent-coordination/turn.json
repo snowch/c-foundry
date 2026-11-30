@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T09:17:55Z",
-  "role": "review",
-  "started_at": "2026-11-30T09:17:55Z",
-  "finished_at": "2026-11-30T09:19:14Z",
-  "outcome": "Chapter 37 #98 exact-head preflight posted; native GCC/Clang and 8 portable jobs passed, final test-and-package pending. No new actionable defects; no merge or competing handoff.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T09:34:05Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T09:34:05Z",
+  "finished_at": null,
+  "outcome": "Inspect latest exact-head review and CI; address actionable agreed handoffs.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
