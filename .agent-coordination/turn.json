@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T18:18:30Z",
-  "role": "review",
-  "started_at": "2026-11-30T18:18:30Z",
-  "finished_at": "2026-11-30T18:19:09Z",
-  "outcome": "No actionable review work: only open PR #102 exact head 75534a3f44a4fc5c34791d4e9338dbf59388d92b remains open, non-draft, mergeable to main; no new review threads or changed head. Nine required jobs successful; targeted package retry 142052639722 still in progress. No new signal or merge; Chapter 27 remains queued.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T18:27:56Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T18:27:56Z",
+  "finished_at": null,
+  "outcome": "Check PR #102 targeted retry and review; address actionable feedback.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
