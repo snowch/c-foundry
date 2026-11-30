@@ -96,3 +96,15 @@ shared manual/reference and navigation ledgers include the new route and
 native note. Learner drafts, existing error/return choices and explicit
 reading completion are unchanged. The runnable synchronized Part 8 and
 TinyDB transfer remain a follow-up under #77, not claimed complete here.
+
+### Manual cross-reference navigation (#78, Chapter 33)
+
+The licensed source, original citation text, source hashes, notice and native
+manual text remain unchanged. The imported HTML now provides 223 exact
+same-inventory SEE ALSO citation link wrappers where mandoc emitted plain
+bold name/section pairs; unbundled names (including printf(1)) remain citations.
+The shared reader explains the distinction. The inventory reconciles each
+rendered link label and exact route separately from the licensed prose and
+preserves the original baseline. Chapter 33 follows printf(3) → setlocale(3)
+→ localeconv(3) in the actual offline reader, checks their implementation
+attributes, and adapts a formatting example with bounded C-locale output.

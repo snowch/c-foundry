@@ -32,6 +32,14 @@ function inventory(manualSource,html,isBaseline=false,readingSource=restoreSourc
   const route='#/manual/'+id;render(route,w.cManuals.render(id));
   add(route,'dist/manual-pages.js','imported-description',page.summary,'imported-summary');
   add(route,'dist/manual-pages.js','imported-entry',id,'imported-reference');
+  // Reconcile actual rendered SEE ALSO navigation destinations and their
+  // original labels separately from the licensed prose body.
+  const citations=holder.querySelector('#SEE_ALSO')?.parentElement.querySelectorAll('a[href^="#/manual/"]')||[];
+  for(const [i,link] of [...citations].filter(a=>a.getAttribute('href').split('/').length===3).entries()){
+   add(route,'dist/manual-pages.js','see-also/'+i+'/label',link.textContent,'imported-cross-reference');
+   add(route,'dist/manual-pages.js','see-also/'+i+'/destination',link.getAttribute('href'),'imported-cross-reference');
+  }
+
  }
  for(const key of Object.keys(w.lessonReferences.catalog)){
   const route='#/reference/'+key;render(route,w.cManuals.reference(key));
@@ -103,7 +111,8 @@ const decisions={
  'search-controls':'Retain a clear search label and examples; support exact notation and ordinary description keywords.',
  'result-states':'Make an empty result actionable and count the actual visible entries; distinguish singular/plural and all-section vs section-3 defaults.',
  'history-and-restart':'Reconcile the derived visible index and count with restored filters on Back, same-entry reload and coordinated restart.',
- 'individual-scope':'Preserve the Linux/glibc C17/STANDARDS guidance and distinguish musl/inline availability, rather than promising host extensions everywhere.',
+ 'individual-scope':'Preserve the Linux/glibc C17/STANDARDS guidance and distinguish musl/inline availability; explain linked included and unlinked SEE ALSO citations.',
+ 'cross-reference-links':'Link exact included name and section in SEE ALSO; preserve licensed citation text and leave unbundled names unlinked.',
  'attribution':'Preserve the licensed source, copyright and provenance; imported material is not newly authored or rewritten.',
  'attributes-guide':'Distinguish the authored offline paraphrase and source from the imported manual inventory; teach implementation conditions, locale, caller ownership and non-atomic multi-call operations.',
  'reference-guidance':'Preserve offline course-note wrapper and clearly online optional destinations; repeated chapter excerpts are reconciled with their source, not newly reviewed sentences.',
@@ -113,6 +122,7 @@ const decisions={
 function decisionFor(row){
  const text=[row.original,row.replacement].filter(Boolean).join(' ');
  if(row.route==='#/reference/manual-attributes'||/reference\/manual-attributes|attributes\(7\)|Reading ATTRIBUTES/.test(text))return 'attributes-guide';
+ if(row.kind==='imported-cross-reference')return 'cross-reference-links';
  if(row.kind.startsWith('imported')||/Sources and licences|Licences and provenance|Original source and copyright notice|Manual source and licence|manuals\/(NOTICE|source)/.test(text))return 'attribution';
  if(row.route==='shared/header')return 'header-entry';
  if(row.route.includes('<missing>'))return 'missing-page';
@@ -139,7 +149,7 @@ function verifyDecisions(items){
  assert.equal(index.original,'These 96 included Linux manual entries work after you download the course for offline use. Search by function name or a word in its description.');
  assert.equal(index.replacement,'These 96 included Linux manual entries work offline after the course is saved. Section 3 describes C library functions; section 2 covers Linux system calls and section 7 gives general guidance. Search by function name, description, or a notation such as printf(3).');
  assert.equal(index.disposition,'rewrite');
- const scope='Included Linux manual. C17 is the teaching baseline; check STANDARDS for ISO C, POSIX and Linux extensions. These pages describe Linux/glibc; an extension may be unavailable in the inline compiler or Browser Linux’s musl library.';
+ const scope='Included Linux manual. C17 is the teaching baseline; check STANDARDS for ISO C, POSIX and Linux extensions. These pages describe Linux/glibc; an extension may be unavailable in the inline compiler or Browser Linux’s musl library. In SEE ALSO, the linked manual names are available offline. Unlinked names are citations, not available offline as navigation links; consult an installed manual or an online source for those references.';
  const routes=new Set(items.filter(r=>r.kind==='imported-reference').map(r=>r.route));
  assert.equal(routes.size,96);
  for(const route of routes)assert.ok(items.some(r=>r.route===route&&r.replacement===scope&&r.decision==='individual-scope'),route+' missing reviewed scope');

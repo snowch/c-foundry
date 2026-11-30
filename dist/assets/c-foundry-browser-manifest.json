@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1323299,
-  "sha256": "04f9642d406b306815018c65bd26612b241da10b8c4f24a1c458959cdeb74c50",
+  "bytes": 1323539,
+  "sha256": "00f83e10809acac64e658064173d2af3acf9d54d9ad3a20489dcde6dbfb13c77",
   "files": [
     {
       "path": "LICENSE",
@@ -4851,8 +4851,8 @@
     },
     {
       "path": "tools/import_manuals.py",
-      "bytes": 5799,
-      "sha256": "4558ac926311579bebdcfdc87ddd91425d7f57904c961b324144daf77f1740a4"
+      "bytes": 6431,
+      "sha256": "99c674429454366668158d3f0bd3733c039914532e669ce7ddfa3de8e8007809"
     },
     {
       "path": "tools/lab.py",

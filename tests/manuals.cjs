@@ -30,6 +30,14 @@ for(const record of manifest){
  }
  assert.ok([...rendered.querySelectorAll('p.Pp')].every(p=>p.textContent.trim()||[...p.children].some(e=>e.tagName!=='BR')),record.id);
 }
+// Actual SEE ALSO navigation: mandoc's bold .BR citations now link to
+// exact included section numbers without relinking unbundled destinations.
+for(const [source,target] of [['printf.3','setlocale.3'],['setlocale.3','localeconv.3']]){
+ const doc=new JSDOM(pages[source].html).window.document;
+ assert.ok(doc.querySelector('#SEE_ALSO').parentElement.querySelector('a[href="#/manual/'+target+'"]'));
+}
+const printfDoc=new JSDOM(pages['printf.3'].html).window.document;
+assert.ok(!printfDoc.querySelector('#SEE_ALSO').parentElement.querySelector('a[href="#/manual/printf.1"]'));
 assert.equal(preCount,491);assert.equal(removedBreaks,870);
 // A literal empty line and indentation have meaning; a prose line break is not a spacer.
 renderer.C_MANUAL_PAGES['fixture.3']={name:'fixture',section:'3',html:'<div class="manual-text"><pre>first\n\n    second\n<br/>\n    third</pre><p class="Pp">alpha<br/>beta</p></div>'};
