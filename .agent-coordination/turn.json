@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-manual-2026-11-30T16:32:01Z",
   "role": "review",
   "started_at": "2026-11-30T16:32:01Z",
-  "finished_at": null,
-  "outcome": "Owner-requested navigation issue specification",
+  "finished_at": "2026-11-30T16:32:41.735Z",
+  "outcome": "Created owner-requested expandable part navigation issue #101",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -60,6 +60,7 @@
     "https://github.com/snowch/c-foundry/pull/100#issuecomment-7282585480",
     "https://github.com/snowch/c-foundry/pull/100#issuecomment-7284286369",
     "https://github.com/snowch/c-foundry/commit/2a201161b158269aa73f993bc65117c0276fe9e7",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7284312605"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7284312605",
+    "https://github.com/snowch/c-foundry/issues/101"
   ]
 }
