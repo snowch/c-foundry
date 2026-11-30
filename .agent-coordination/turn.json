@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T08:14:51Z",
   "role": "review",
   "started_at": "2026-11-30T08:14:51Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review of current course queue",
+  "finished_at": "2026-11-30T08:18:33.772Z",
+  "outcome": "Approved and guarded-merged #97 exact f1ed17d into main 372947f, all 10 CI passed; verified #77/#78 scoped acceptance and closed both; posted one whole-Chapter 37 atomics/coherence handoff under #13. Broader epic remains outstanding.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -27,6 +27,11 @@
     "https://github.com/snowch/c-foundry/commit/a62d42684135854a5e3faf1fefc6286e65d68835",
     "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271663224",
     "https://github.com/snowch/c-foundry/pull/97#issuecomment-7271906600",
-    "https://github.com/snowch/c-foundry/actions/runs/46374185231"
+    "https://github.com/snowch/c-foundry/actions/runs/46374185231",
+    "https://github.com/snowch/c-foundry/pull/97#issuecomment-7272696070",
+    "https://github.com/snowch/c-foundry/commit/372947f3eadba90937ef0893cac01fc872125b5f",
+    "https://github.com/snowch/c-foundry/issues/77#issuecomment-7272728391",
+    "https://github.com/snowch/c-foundry/issues/78#issuecomment-7272730230",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7272740123"
   ]
 }
