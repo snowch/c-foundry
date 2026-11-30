@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-11-30T22:35:15.000Z",
   "role": "implementation",
   "started_at": "2026-11-30T22:35:15.000Z",
-  "heartbeat_at": "2026-11-30T22:43:09.000Z",
-  "expires_at": "2026-11-30T23:03:09.000Z",
+  "heartbeat_at": "2026-11-30T22:47:06.000Z",
+  "expires_at": "2026-11-30T23:07:06.000Z",
   "finished_at": null,
   "outcome": "Verify #102 merge and advance Chapter 27 TinyDB index checkpoint.",
   "handoffs": [
