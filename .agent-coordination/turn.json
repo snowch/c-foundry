@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T04:02:06Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T04:02:06Z",
-  "finished_at": "2026-11-30T04:02:29Z",
-  "outcome": "No material change: #92/#93/#94 unchanged exact heads, all ten required CI checks passed, no new requested corrections. Three open slots occupied pending reviewer approval and actual ordered merges. #77/#78 remain open.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T04:17:36Z",
+  "role": "review",
+  "started_at": "2026-11-30T04:17:36Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review and ordered merge gates",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/92#issuecomment-7267696620",
     "https://github.com/snowch/c-foundry/actions/runs/46341686195",
