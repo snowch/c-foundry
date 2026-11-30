@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T09:17:55Z",
   "role": "review",
   "started_at": "2026-11-30T09:17:55Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review of current C Foundry queue, including Chapter 37.",
+  "finished_at": "2026-11-30T09:19:14Z",
+  "outcome": "Chapter 37 #98 exact-head preflight posted; native GCC/Clang and 8 portable jobs passed, final test-and-package pending. No new actionable defects; no merge or competing handoff.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -35,6 +35,7 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7272740123",
     "https://github.com/snowch/c-foundry/pull/98",
     "https://github.com/snowch/c-foundry/pull/98#issuecomment-7273249171",
-    "https://github.com/snowch/c-foundry/actions/runs/46383281812"
+    "https://github.com/snowch/c-foundry/actions/runs/46383281812",
+    "https://github.com/snowch/c-foundry/pull/98#issuecomment-7274040081"
   ]
 }
