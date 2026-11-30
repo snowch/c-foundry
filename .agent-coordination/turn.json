@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T01:15:24Z",
   "role": "review",
   "started_at": "2026-11-30T01:15:24Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review and guarded integration of current chapter queue",
+  "finished_at": "2026-11-30T01:17:54.514Z",
+  "outcome": "Verified exact-head independent approvals and guarded merges #89 and #90 into main, 20/20 required checks. #91 preflight satisfactory, 9/10 checks, package pending; no premature approval or merge. No new work created.",
   "handoffs": [
-    "https://github.com/snowch/c-foundry/pull/91#issuecomment-7265711907",
-    "https://github.com/snowch/c-foundry/actions/runs/46331654278",
-    "https://github.com/snowch/c-foundry/pull/90#issuecomment-7265397004",
-    "https://github.com/snowch/c-foundry/actions/runs/46329350559",
-    "https://github.com/snowch/c-foundry/pull/89#issuecomment-7265104815",
+    "https://github.com/snowch/c-foundry/pull/89#issuecomment-7265995708",
     "https://github.com/snowch/c-foundry/actions/runs/46324235986",
-    "https://github.com/snowch/c-foundry/issues/78"
+    "https://github.com/snowch/c-foundry/pull/90#issuecomment-7266005112",
+    "https://github.com/snowch/c-foundry/actions/runs/46329350559",
+    "https://github.com/snowch/c-foundry/pull/91#issuecomment-7266014628",
+    "https://github.com/snowch/c-foundry/actions/runs/46331654278",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7266015125"
   ]
 }
