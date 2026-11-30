@@ -12,13 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 NATIVE = ROOT / 'native/architecture'
 FILES = ('simd.h', 'simd.c', 'simd-driver.c')
 ORACLE = {
-    90: ['', '0 2', '0 2', '0 2 4 5', '0 1 2 3 4 5', '', '1 2 4'],
-    100: ['', '', '', '4', '0 1 2 3 4 5', '', '1 2 4']
+    90: ['', '0 2', '0 2', '0 2 4 5', '0 1 2 3 4 5', '', '1 2 4', '0 2 5 6', '0 2 5 6 8'],
+    100: ['', '', '', '4', '0 1 2 3 4 5', '', '1 2 4', '6', '6']
 }
-NAMES = ['empty', 'short', 'full', 'tail', 'all', 'none', 'high']
+NAMES = ['empty', 'short', 'full', 'tail', 'all', 'none', 'high', 'two-full', 'multi-tail']
 
 
 def expected(threshold):
+    assert len(NAMES) == len(ORACLE[threshold])
     return ''.join(name + ' scalar:' + (' ' + indices if indices else '') +
                    ' | lanes:' + (' ' + indices if indices else '') + '\n'
                    for name, indices in zip(NAMES, ORACLE[threshold]))
@@ -56,7 +57,7 @@ def main():
                 assert backend == 'backend=x86-64 SSE2', backend
             assert run(original, edited, ['-DFORCE_SCALAR']) == 'backend=portable scalar\n' + expected(threshold)
             observed[str(threshold)] = result
-            print(f'{target} threshold={threshold}: {backend}; tail=' + ORACLE[threshold][3])
+            print(f'{target} threshold={threshold}: {backend}; tail=' + ORACLE[threshold][3] + '; multi-tail=' + ORACLE[threshold][8])
         subprocess.run(cc + flags + ['-S', 'simd.c', '-o', 'simd.s'], cwd=work, check=True)
         assembly = (work / 'simd.s').read_text()
         if target.startswith('x86_64'):
@@ -64,7 +65,8 @@ def main():
             for label, before, after in [
                 ('tail', 'for (; i < n; ++i)', 'for (; i < n && n - i >= 4; ++i)'),
                 ('unsigned', '_mm_set1_epi32(INT32_MIN)', '_mm_setzero_si128()'),
-                ('lane order', 'i + lane;', 'i + (3u - lane);')
+                ('lane order', 'i + lane;', 'i + (3u - lane);'),
+                ('batch base', 'i + lane;', 'lane;')
             ]:
                 assert original.count(before) == 1
                 result = run(original.replace(before, after), driver)
@@ -78,7 +80,7 @@ def main():
                                      'sha256': hashlib.sha256(texts[n].encode()).hexdigest()} for n in FILES],
                         'assembly': assembly, 'outputs': observed}
             (ROOT / 'dist/simd-evidence.js').write_text('window.SIMD_EVIDENCE = ' + json.dumps(evidence, indent=2) + ';\n')
-    print('PASS scalar and selected backend: empty, short, full, tail, all, none, equal, high-bit and edited results')
+    print('PASS scalar and selected backend: empty, short, full, tail, all, none, equal, high-bit, second batch and edited results')
 
 
 if __name__ == '__main__':

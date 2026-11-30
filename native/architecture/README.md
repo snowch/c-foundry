@@ -194,8 +194,10 @@ python3 tools/check_machine_simd.py --compiler clang
 
 The checker runs both original and literal edited threshold (90 and 100)
 cases, forces the portable fallback, and compares independent expected index
-lists, including high-bit scores. On x86-64 it checks the actual SSE2 listing
-and detects defined wrong tail, comparison and lane-order variants. A 32-bit
+lists, including high-bit scores, two full batches and two batches plus a tail. For the
+nine-value case at threshold 90, masks 5 and 6 select storage indices
+0, 2, 5, 6, followed by scalar tail index 8. On x86-64 it checks the actual SSE2 listing
+and detects defined wrong tail, comparison, lane-order and missing batch-base variants. A 32-bit
 guest uses portable scalar C; this does not verify its physical SIMD hardware.
 For your own edit, save the existing driver first, then change threshold to 100.
 Build the actual source in a scratch directory:

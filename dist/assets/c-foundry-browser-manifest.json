@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1323539,
-  "sha256": "00f83e10809acac64e658064173d2af3acf9d54d9ad3a20489dcde6dbfb13c77",
+  "bytes": 1323811,
+  "sha256": "8b58907834a32f257a4bc37c126aa8e987da63c821484c7bc78d31d31985fb08",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 8452,
-      "sha256": "86975c7a2baf24b48b9f5c4a083a5b50c610acc487eb1f3ab46600cda076925f"
+      "bytes": 8545,
+      "sha256": "e7ca5e10c1f635bfaa0c1e5c168c22229e2d932b7693432997f010c5d7f2e366"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 11084,
-      "sha256": "9d883062f088e12f9b751a5262a471d8dbc53e189076d9875fbc135164fbd8c9"
+      "bytes": 11273,
+      "sha256": "34cf868f4edd5015091292313fa60004d031a6ecdc1246c669c7c8f4874b9524"
     },
     {
       "path": "native/architecture/branch.c",
@@ -836,8 +836,8 @@
     },
     {
       "path": "native/architecture/simd-driver.c",
-      "bytes": 1027,
-      "sha256": "9ba0b6b041a2e6425bc18b3c146cba8b1a1fcf58c55f611ecbb59f180fbc9359"
+      "bytes": 1188,
+      "sha256": "3a82a38b2081f6f6c02eaf863092485dfbad45baf33a5f04b3bae6a0d16793a7"
     },
     {
       "path": "native/architecture/simd.c",
@@ -921,8 +921,8 @@
     },
     {
       "path": "native/chapters/execution/README.md",
-      "bytes": 46729,
-      "sha256": "3208930ab0e4868e20539ce5d2af6a0237be6825574469b103a4d234ceedf0ae"
+      "bytes": 46879,
+      "sha256": "befc47bbef51e7a962de2ab13b3cd96100a381cfefe9a7a9ade2432c8d1cd509"
     },
     {
       "path": "native/chapters/execution/contract.c",
@@ -1896,8 +1896,8 @@
     },
     {
       "path": "native/examples/execution-2/README.md",
-      "bytes": 6095,
-      "sha256": "5c1065d6edeb5bd12ff244f111414768cddc85664df722920d7cde1da0cec249"
+      "bytes": 6245,
+      "sha256": "f080c232555325a13f7b1c9d367b64e9e46e5ef41c53577b0d263e65d8f6aebd"
     },
     {
       "path": "native/examples/execution-2/main.c",
@@ -4751,8 +4751,8 @@
     },
     {
       "path": "tools/check_machine_simd.py",
-      "bytes": 4391,
-      "sha256": "4d531cf9d0e60df88f4c483ee77cba0461cf97b8de7c515b0166ab2f8682dd55"
+      "bytes": 4608,
+      "sha256": "7143467daf59761c12c4f8af99136e395e7a9058d8b080bda2011dd552a7620a"
     },
     {
       "path": "tools/check_machine_virtual.py",
