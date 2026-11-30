@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T00:13:58Z",
-  "role": "review",
-  "started_at": "2026-11-30T00:13:58Z",
-  "finished_at": "2026-11-30T00:15:29.080Z",
-  "outcome": "Reviewed exact #89 and #90 heads. #89 preflight no new blocker, final CI and ledger/mirror gate pending; #90 changes requested for permitted write path and prerequisites. Both 9/10 CI, package running; no merges.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T00:28:38Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T00:28:38Z",
+  "finished_at": null,
+  "outcome": "Address exact-head review changes on PR #90",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/89#issuecomment-7265104815",
     "https://github.com/snowch/c-foundry/pull/90#issuecomment-7265105325",
