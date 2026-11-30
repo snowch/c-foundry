@@ -165,6 +165,38 @@ int main(void) {
         CHECK(slot == 999 && memcmp(bad.pages[0].bytes, unchanged.bytes, DB_PAGE_BYTES) == 0);
     }
     DbPager bad = fixture;
+    /* Length stays 16, but an interior NUL must not truncate "A...". */
+    bad.pages[0].bytes[12] = 0;
+    reject_snapshot(&bad, &destination, &before);
+    puts("PASS embedded NUL rejected without truncating the encoded name");
+
+    /* Each page is individually valid, but the table's limit is global. */
+    DbPager excess = {.count = 3};
+    for (size_t page_id = 0; page_id < excess.count; ++page_id)
+        db_page_init(&excess.pages[page_id]);
+    for (int id = 1; id <= DB_CAPACITY; ++id) {
+        DbRow row = {.id = id, .score = id, .name = "A"};
+        size_t page_id = (size_t)(id - 1) / 7;
+        size_t expected_slot = (size_t)(id - 1) % 7;
+        CHECK(db_page_add(&excess.pages[page_id], &row, &slot) == PAGER_OK);
+        CHECK(slot == expected_slot);
+    }
+    CHECK(excess.pages[0].bytes[0] == 7 && excess.pages[1].bytes[0] == 7 &&
+          excess.pages[2].bytes[0] == 2);
+    DbTable at_limit;
+    db_init(&at_limit);
+    CHECK(db_unpack_pages(&excess, &at_limit) == PAGER_OK);
+    CHECK(at_limit.count == DB_CAPACITY);
+    for (size_t i = 0; i < at_limit.count; ++i)
+        CHECK(at_limit.rows[i].id == (int)i + 1);
+    get(&excess, (DbLocator){2,1}, 16, "A", 16, 178);
+    DbRow extra = {.id = 17, .score = 17, .name = "A"};
+    CHECK(db_page_add(&excess.pages[2], &extra, &slot) == PAGER_OK);
+    CHECK(slot == 2 && excess.pages[2].bytes[0] == 3);
+    reject_snapshot(&excess, &destination, &before);
+    puts("PASS total-row capacity: 7+7+2 accepted, 7+7+3 rejected");
+
+    bad = fixture;
     bad.count = DB_PAGE_LIMIT + 1;
     reject_snapshot(&bad, &destination, &before);
     bad = fixture;

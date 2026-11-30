@@ -104,8 +104,13 @@ this checkpoint introduces neither a backing page file nor cache eviction.
 
 The independent caller covers exact fit, one-byte-over, maximum page count,
 literal encoded pages and second-page lookup, invalid metadata and
-unchanged output. Controlled wrong-result checks detect page base, slot
-selection, exact fit, noncanonical bounded gap, partial destination
-commit and loss of upper ID bytes on supported targets. The previous three student contracts remain intact. Capstone adds
+unchanged output. A length-16 name with an interior NUL is rejected rather
+than silently truncated; independently valid pages with 7+7+2 distinct
+short rows are accepted, but 7+7+3 exceeds the global table capacity and
+is rejected with unchanged outputs. Controlled wrong-result checks detect
+page base, slot selection, exact fit, noncanonical bounded gap, embedded
+NUL acceptance, ignoring global DB_FULL, partial destination commit and
+loss of upper ID bytes on supported targets. The previous three student
+contracts remain intact. Capstone adds
 the Part 6 entry and independent prediction, with four-module export and
 fresh guest recovery. Audit chain pins actual checkpoint 3 inventory.

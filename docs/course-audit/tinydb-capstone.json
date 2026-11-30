@@ -15164,7 +15164,7 @@
       "field": "line 168",
       "kind": "C source",
       "original": null,
-      "replacement": "bad.count = DB_PAGE_LIMIT + 1;",
+      "replacement": "/* Length stays 16, but an interior NUL must not truncate \"A...\". */",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15173,7 +15173,7 @@
       "field": "line 169",
       "kind": "C source",
       "original": null,
-      "replacement": "reject_snapshot(&bad, &destination, &before);",
+      "replacement": "bad.pages[0].bytes[12] = 0;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15182,7 +15182,7 @@
       "field": "line 170",
       "kind": "C source",
       "original": null,
-      "replacement": "bad = fixture;",
+      "replacement": "reject_snapshot(&bad, &destination, &before);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15191,16 +15191,7 @@
       "field": "line 171",
       "kind": "C source",
       "original": null,
-      "replacement": "bad.pages[1].bytes[0] = 0;",
-      "disposition": "add",
-      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
-    },
-    {
-      "source": "native/projects/tinydb/pager-tests.c",
-      "field": "line 172",
-      "kind": "C source",
-      "original": null,
-      "replacement": "reject_snapshot(&bad, &destination, &before);",
+      "replacement": "puts(\"PASS embedded NUL rejected without truncating the encoded name\");",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15209,7 +15200,7 @@
       "field": "line 173",
       "kind": "C source",
       "original": null,
-      "replacement": "bad = fixture;",
+      "replacement": "/* Each page is individually valid, but the table's limit is global. */",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15218,7 +15209,7 @@
       "field": "line 174",
       "kind": "C source",
       "original": null,
-      "replacement": "memcpy(bad.pages[1].bytes + 57, exact + 27, 4); /* duplicate across pages */",
+      "replacement": "DbPager excess = {.count = 3};",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15227,7 +15218,7 @@
       "field": "line 175",
       "kind": "C source",
       "original": null,
-      "replacement": "reject_snapshot(&bad, &destination, &before);",
+      "replacement": "for (size_t page_id = 0; page_id < excess.count; ++page_id)",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15236,7 +15227,7 @@
       "field": "line 176",
       "kind": "C source",
       "original": null,
-      "replacement": "bad = fixture;",
+      "replacement": "db_page_init(&excess.pages[page_id]);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15245,7 +15236,7 @@
       "field": "line 177",
       "kind": "C source",
       "original": null,
-      "replacement": "/* A bounded record moved one byte earlier leaves a forbidden gap. */",
+      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id) {",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15254,7 +15245,7 @@
       "field": "line 178",
       "kind": "C source",
       "original": null,
-      "replacement": "memmove(bad.pages[1].bytes + 56, bad.pages[1].bytes + 57, 7);",
+      "replacement": "DbRow row = {.id = id, .score = id, .name = \"A\"};",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15263,7 +15254,7 @@
       "field": "line 179",
       "kind": "C source",
       "original": null,
-      "replacement": "bad.pages[1].bytes[1] = 56;",
+      "replacement": "size_t page_id = (size_t)(id - 1) / 7;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15272,7 +15263,16 @@
       "field": "line 180",
       "kind": "C source",
       "original": null,
-      "replacement": "reject_snapshot(&bad, &destination, &before);",
+      "replacement": "size_t expected_slot = (size_t)(id - 1) % 7;",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 181",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_page_add(&excess.pages[page_id], &row, &slot) == PAGER_OK);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15281,7 +15281,7 @@
       "field": "line 182",
       "kind": "C source",
       "original": null,
-      "replacement": "copy = (DbRow){.id = 99, .score = 19, .name = \"Keep\"};",
+      "replacement": "CHECK(slot == expected_slot);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15290,7 +15290,7 @@
       "field": "line 183",
       "kind": "C source",
       "original": null,
-      "replacement": "offset = 777;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15299,7 +15299,7 @@
       "field": "line 184",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pager_get(&fixture, (DbLocator){2,0}, &copy, &offset) == PAGER_INVALID);",
+      "replacement": "CHECK(excess.pages[0].bytes[0] == 7 && excess.pages[1].bytes[0] == 7 &&",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15308,7 +15308,7 @@
       "field": "line 185",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pager_get(&fixture, (DbLocator){0,2}, &copy, &offset) == PAGER_INVALID);",
+      "replacement": "excess.pages[2].bytes[0] == 2);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15317,7 +15317,16 @@
       "field": "line 186",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(copy.id == 99 && copy.score == 19 && strcmp(copy.name, \"Keep\") == 0 && offset == 777);",
+      "replacement": "DbTable at_limit;",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 187",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&at_limit);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15326,7 +15335,7 @@
       "field": "line 188",
       "kind": "C source",
       "original": null,
-      "replacement": "DbTable one;",
+      "replacement": "CHECK(db_unpack_pages(&excess, &at_limit) == PAGER_OK);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15335,7 +15344,7 @@
       "field": "line 189",
       "kind": "C source",
       "original": null,
-      "replacement": "db_init(&one);",
+      "replacement": "CHECK(at_limit.count == DB_CAPACITY);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15344,7 +15353,7 @@
       "field": "line 190",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&one, 258, \"1234567890123456789012345678901\", 10) == DB_OK);",
+      "replacement": "for (size_t i = 0; i < at_limit.count; ++i)",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15353,7 +15362,7 @@
       "field": "line 191",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&one, &pager) == PAGER_OK && pager.count == 1);",
+      "replacement": "CHECK(at_limit.rows[i].id == (int)i + 1);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15362,7 +15371,7 @@
       "field": "line 192",
       "kind": "C source",
       "original": null,
-      "replacement": "get(&pager, (DbLocator){0,0}, 258, \"1234567890123456789012345678901\", 10, 27);",
+      "replacement": "get(&excess, (DbLocator){2,1}, 16, \"A\", 16, 178);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15371,7 +15380,7 @@
       "field": "line 193",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&one, 7, \"ABCDEFGHIJKLMNOPQ\", 42) == DB_OK);",
+      "replacement": "DbRow extra = {.id = 17, .score = 17, .name = \"A\"};",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15380,7 +15389,7 @@
       "field": "line 194",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&one, &pager) == PAGER_OK && pager.count == 2);",
+      "replacement": "CHECK(db_page_add(&excess.pages[2], &extra, &slot) == PAGER_OK);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15389,7 +15398,7 @@
       "field": "line 195",
       "kind": "C source",
       "original": null,
-      "replacement": "get(&pager, (DbLocator){1,0}, 7, \"ABCDEFGHIJKLMNOPQ\", 42, 105);",
+      "replacement": "CHECK(slot == 2 && excess.pages[2].bytes[0] == 3);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15398,7 +15407,7 @@
       "field": "line 196",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_unpack_pages(&pager, &destination) == PAGER_OK);",
+      "replacement": "reject_snapshot(&excess, &destination, &before);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15407,7 +15416,7 @@
       "field": "line 197",
       "kind": "C source",
       "original": null,
-      "replacement": "equal_table(&one, &destination);",
+      "replacement": "puts(\"PASS total-row capacity: 7+7+2 accepted, 7+7+3 rejected\");",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15416,7 +15425,7 @@
       "field": "line 199",
       "kind": "C source",
       "original": null,
-      "replacement": "#if INT_MAX >= 0x01020304",
+      "replacement": "bad = fixture;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15425,7 +15434,7 @@
       "field": "line 200",
       "kind": "C source",
       "original": null,
-      "replacement": "const unsigned char wide_page[DB_PAGE_BYTES] = {",
+      "replacement": "bad.count = DB_PAGE_LIMIT + 1;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15434,7 +15443,7 @@
       "field": "line 201",
       "kind": "C source",
       "original": null,
-      "replacement": "1,56,8, [56] = 1,2,3,4,42,2,0xc3,0xa9",
+      "replacement": "reject_snapshot(&bad, &destination, &before);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15443,7 +15452,7 @@
       "field": "line 202",
       "kind": "C source",
       "original": null,
-      "replacement": "};",
+      "replacement": "bad = fixture;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15452,7 +15461,7 @@
       "field": "line 203",
       "kind": "C source",
       "original": null,
-      "replacement": "const unsigned char high_name[] = {0xc3,0xa9,0};",
+      "replacement": "bad.pages[1].bytes[0] = 0;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15461,7 +15470,7 @@
       "field": "line 204",
       "kind": "C source",
       "original": null,
-      "replacement": "db_init(&source);",
+      "replacement": "reject_snapshot(&bad, &destination, &before);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15470,7 +15479,7 @@
       "field": "line 205",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&source, 0x01020304, (const char *)high_name, 42) == DB_OK);",
+      "replacement": "bad = fixture;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15479,7 +15488,7 @@
       "field": "line 206",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&source, &pager) == PAGER_OK && pager.count == 1);",
+      "replacement": "memcpy(bad.pages[1].bytes + 57, exact + 27, 4); /* duplicate across pages */",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15488,7 +15497,7 @@
       "field": "line 207",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(memcmp(pager.pages[0].bytes, wide_page, sizeof wide_page) == 0);",
+      "replacement": "reject_snapshot(&bad, &destination, &before);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15497,7 +15506,7 @@
       "field": "line 208",
       "kind": "C source",
       "original": null,
-      "replacement": "DbPager wide = {.count = 1};",
+      "replacement": "bad = fixture;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15506,7 +15515,7 @@
       "field": "line 209",
       "kind": "C source",
       "original": null,
-      "replacement": "memcpy(wide.pages[0].bytes, wide_page, sizeof wide_page);",
+      "replacement": "/* A bounded record moved one byte earlier leaves a forbidden gap. */",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15515,7 +15524,7 @@
       "field": "line 210",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_unpack_pages(&wide, &destination) == PAGER_OK);",
+      "replacement": "memmove(bad.pages[1].bytes + 56, bad.pages[1].bytes + 57, 7);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15524,7 +15533,7 @@
       "field": "line 211",
       "kind": "C source",
       "original": null,
-      "replacement": "equal_table(&source, &destination);",
+      "replacement": "bad.pages[1].bytes[1] = 56;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15533,16 +15542,7 @@
       "field": "line 212",
       "kind": "C source",
       "original": null,
-      "replacement": "get(&wide, (DbLocator){0,0}, 0x01020304, (const char *)high_name, 42, 56);",
-      "disposition": "add",
-      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
-    },
-    {
-      "source": "native/projects/tinydb/pager-tests.c",
-      "field": "line 213",
-      "kind": "C source",
-      "original": null,
-      "replacement": "puts(\"PASS independent full-width page ID and high-bit name bytes\");",
+      "replacement": "reject_snapshot(&bad, &destination, &before);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15551,7 +15551,7 @@
       "field": "line 214",
       "kind": "C source",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "copy = (DbRow){.id = 99, .score = 19, .name = \"Keep\"};",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15560,7 +15560,7 @@
       "field": "line 215",
       "kind": "C source",
       "original": null,
-      "replacement": "db_init(&source);",
+      "replacement": "offset = 777;",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15569,7 +15569,7 @@
       "field": "line 216",
       "kind": "C source",
       "original": null,
-      "replacement": "for (int id = 1; id <= 7; ++id)",
+      "replacement": "CHECK(db_pager_get(&fixture, (DbLocator){2,0}, &copy, &offset) == PAGER_INVALID);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15578,7 +15578,7 @@
       "field": "line 217",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&source, id, \"A\", id) == DB_OK);",
+      "replacement": "CHECK(db_pager_get(&fixture, (DbLocator){0,2}, &copy, &offset) == PAGER_INVALID);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15587,16 +15587,7 @@
       "field": "line 218",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&source, &pager) == PAGER_OK && pager.count == 1);",
-      "disposition": "add",
-      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
-    },
-    {
-      "source": "native/projects/tinydb/pager-tests.c",
-      "field": "line 219",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(pager.pages[0].bytes[0] == 7 && pager.pages[0].bytes[13] == 15);",
+      "replacement": "CHECK(copy.id == 99 && copy.score == 19 && strcmp(copy.name, \"Keep\") == 0 && offset == 777);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15605,7 +15596,16 @@
       "field": "line 220",
       "kind": "C source",
       "original": null,
-      "replacement": "get(&pager, (DbLocator){0,6}, 7, \"A\", 7, 15);",
+      "replacement": "DbTable one;",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 221",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&one);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15614,7 +15614,7 @@
       "field": "line 222",
       "kind": "C source",
       "original": null,
-      "replacement": "db_init(&source);",
+      "replacement": "CHECK(db_insert(&one, 258, \"1234567890123456789012345678901\", 10) == DB_OK);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15623,7 +15623,7 @@
       "field": "line 223",
       "kind": "C source",
       "original": null,
-      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id)",
+      "replacement": "CHECK(db_pack_pages(&one, &pager) == PAGER_OK && pager.count == 1);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15632,7 +15632,7 @@
       "field": "line 224",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_insert(&source, id, \"1234567890123456789012345678901\", id) == DB_OK);",
+      "replacement": "get(&pager, (DbLocator){0,0}, 258, \"1234567890123456789012345678901\", 10, 27);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15641,7 +15641,7 @@
       "field": "line 225",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&source, &pager) == PAGER_OK && pager.count == DB_PAGE_LIMIT);",
+      "replacement": "CHECK(db_insert(&one, 7, \"ABCDEFGHIJKLMNOPQ\", 42) == DB_OK);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15650,7 +15650,7 @@
       "field": "line 226",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_unpack_pages(&pager, &destination) == PAGER_OK);",
+      "replacement": "CHECK(db_pack_pages(&one, &pager) == PAGER_OK && pager.count == 2);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15659,7 +15659,7 @@
       "field": "line 227",
       "kind": "C source",
       "original": null,
-      "replacement": "equal_table(&source, &destination);",
+      "replacement": "get(&pager, (DbLocator){1,0}, 7, \"ABCDEFGHIJKLMNOPQ\", 42, 105);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15668,7 +15668,7 @@
       "field": "line 228",
       "kind": "C source",
       "original": null,
-      "replacement": "get(&pager, (DbLocator){15,0}, 16, \"1234567890123456789012345678901\", 16, 987);",
+      "replacement": "CHECK(db_unpack_pages(&pager, &destination) == PAGER_OK);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15677,16 +15677,7 @@
       "field": "line 229",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(remove(\"rows.tdb\") == 0);",
-      "disposition": "add",
-      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
-    },
-    {
-      "source": "native/projects/tinydb/pager-tests.c",
-      "field": "line 230",
-      "kind": "C source",
-      "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 4: packed pages, stable locators, validation and cumulative modules\");",
+      "replacement": "equal_table(&one, &destination);",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
@@ -15695,13 +15686,292 @@
       "field": "line 231",
       "kind": "C source",
       "original": null,
-      "replacement": "return 0;",
+      "replacement": "#if INT_MAX >= 0x01020304",
       "disposition": "add",
       "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
     },
     {
       "source": "native/projects/tinydb/pager-tests.c",
       "field": "line 232",
+      "kind": "C source",
+      "original": null,
+      "replacement": "const unsigned char wide_page[DB_PAGE_BYTES] = {",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 233",
+      "kind": "C source",
+      "original": null,
+      "replacement": "1,56,8, [56] = 1,2,3,4,42,2,0xc3,0xa9",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 234",
+      "kind": "C source",
+      "original": null,
+      "replacement": "};",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 235",
+      "kind": "C source",
+      "original": null,
+      "replacement": "const unsigned char high_name[] = {0xc3,0xa9,0};",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 236",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 237",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, 0x01020304, (const char *)high_name, 42) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 238",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_pack_pages(&source, &pager) == PAGER_OK && pager.count == 1);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 239",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(memcmp(pager.pages[0].bytes, wide_page, sizeof wide_page) == 0);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 240",
+      "kind": "C source",
+      "original": null,
+      "replacement": "DbPager wide = {.count = 1};",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 241",
+      "kind": "C source",
+      "original": null,
+      "replacement": "memcpy(wide.pages[0].bytes, wide_page, sizeof wide_page);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 242",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_unpack_pages(&wide, &destination) == PAGER_OK);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 243",
+      "kind": "C source",
+      "original": null,
+      "replacement": "equal_table(&source, &destination);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 244",
+      "kind": "C source",
+      "original": null,
+      "replacement": "get(&wide, (DbLocator){0,0}, 0x01020304, (const char *)high_name, 42, 56);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 245",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS independent full-width page ID and high-bit name bytes\");",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 246",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 247",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 248",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (int id = 1; id <= 7; ++id)",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 249",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, id, \"A\", id) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 250",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_pack_pages(&source, &pager) == PAGER_OK && pager.count == 1);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 251",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(pager.pages[0].bytes[0] == 7 && pager.pages[0].bytes[13] == 15);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 252",
+      "kind": "C source",
+      "original": null,
+      "replacement": "get(&pager, (DbLocator){0,6}, 7, \"A\", 7, 15);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 254",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 255",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id)",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 256",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, id, \"1234567890123456789012345678901\", id) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 257",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_pack_pages(&source, &pager) == PAGER_OK && pager.count == DB_PAGE_LIMIT);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 258",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_unpack_pages(&pager, &destination) == PAGER_OK);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 259",
+      "kind": "C source",
+      "original": null,
+      "replacement": "equal_table(&source, &destination);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 260",
+      "kind": "C source",
+      "original": null,
+      "replacement": "get(&pager, (DbLocator){15,0}, 16, \"1234567890123456789012345678901\", 16, 987);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 261",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(remove(\"rows.tdb\") == 0);",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 262",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 4: packed pages, stable locators, validation and cumulative modules\");",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 263",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Inspect independent full-page byte literals, exact-fit/over boundary, actual prior modules, lookup and validation contracts."
+    },
+    {
+      "source": "native/projects/tinydb/pager-tests.c",
+      "field": "line 264",
       "kind": "C source",
       "original": null,
       "replacement": "}",

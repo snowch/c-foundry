@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1351424,
-  "sha256": "5d87b375d2b75c2f8ee58e9cc44f5249dd5a6508fffea7d0814e8a7c3fb783ba",
+  "bytes": 1351934,
+  "sha256": "4fe09680b04457e47fed344406eb9f4a4ab1738f6e580f5075b5fbf4876fa27b",
   "files": [
     {
       "path": "LICENSE",
@@ -4651,8 +4651,8 @@
     },
     {
       "path": "native/projects/tinydb/pager-tests.c",
-      "bytes": 10393,
-      "sha256": "e719806c12320d46e5193df454b6f984ae96255e95b85af1369ef08e89773345"
+      "bytes": 11913,
+      "sha256": "a246e4f87a1104214f1f61442ca80ff83deb1f68620784c6864bbe70a36f85eb"
     },
     {
       "path": "native/projects/tinydb/pager.c",
@@ -4906,8 +4906,8 @@
     },
     {
       "path": "tools/check_tinydb_pager.py",
-      "bytes": 4325,
-      "sha256": "0a335352f7271ff9a00488b6e4bda7306870f456a811c077a308d025f368f35d"
+      "bytes": 4885,
+      "sha256": "f12222932df1f6962b10f5c919c68d5881c44a22e4abd17634b335bca03c8c30"
     },
     {
       "path": "tools/check_tinydb_persistence.py",
