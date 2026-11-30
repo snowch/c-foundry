@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T06:16:04Z",
-  "role": "review",
-  "started_at": "2026-11-30T06:16:04Z",
-  "finished_at": "2026-11-30T06:18:11Z",
-  "outcome": "#95 independently approved exact b39bb65986d63a928f04067b3437e1b388eb0969, 10/10 required CI, actual guarded main merge verified 8e8941a5000879b86ee7d95b67145ffbf6bde7f6. #96 dependency merge handoff posted; old head 3ecc8b98 is nonmergeable and requires partner restack and fresh CI. #77/#78 remain open; no duplicate work.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T06:33:10Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T06:33:10Z",
+  "finished_at": null,
+  "outcome": "Restack #96 onto actual #95 merge, regenerate and verify.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
