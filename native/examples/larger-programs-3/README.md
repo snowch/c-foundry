@@ -8,7 +8,7 @@ The preprocessor handles directives before ordinary C compilation. This example 
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-`#ifndef SCALE_H` checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. `static` gives the function scale internal linkage.
+`#ifndef SCALE_H` checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. `static` gives the function scale internal linkage. Some Linux manual SYNOPSIS sections also list feature-test macros for a particular libc. For example, [sqrt(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/sqrt.3/SYNOPSIS) lists glibc conditions for sqrtf and sqrtl, not for the basic sqrt used in the earlier transfer. The referenced [feature_test_macros(7)](https://snowch.github.io/c-foundry/#/manual/feature_test_macros.7) is included. Such macros affect declarations exposed by headers; they do not supply a linked function body. Part 7 revisits portable feature detection and version contracts.
 
 ### scale.h
 

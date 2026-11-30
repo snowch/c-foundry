@@ -8,7 +8,7 @@ Linkage determines whether declarations refer to the same object or function. Sc
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-`extern int operations;` in counter.h lets other translation units name operations. counter.c defines that object once with `int operations = 0;`. At file scope, `static int private_count;` gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program.
+`extern int operations;` in counter.h lets other translation units name operations. counter.c defines that object once with `int operations = 0;`. At file scope, `static int private_count;` gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program. An external function declaration permits compilation of a call but the implementation must be supplied during linking. In the sqrt transfer, the math.h declaration and the actual provider of sqrt are distinct. A missing declaration is a compile problem; an unresolved symbol after a successful compile is a link problem. Read the actual diagnostic to distinguish them.
 
 ### counter.h
 

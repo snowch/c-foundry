@@ -2474,6 +2474,80 @@ async function verifyChapter(browser, url, chapter, cases) {
         await page.setViewportSize({ width: 390, height: 900 });
       }
     }
+    if (chapter === 'larger-programs') {
+      await page.goto(url + '#/chapter/larger-programs/1');
+      await page.getByRole('button', { name: 'main.c', exact: true }).click();
+      const original = await editor.inputValue();
+      const unrelated = await page.evaluate(() => authoredLessons.content['larger-programs'].topics['1'].files['operations.c']);
+      await page.getByRole('button', { name: 'operations.c', exact: true }).click();
+      const otherDraft = unrelated + '\n// retained operations draft';
+      await editor.fill(otherDraft);
+      await page.getByRole('button', { name: 'main.c', exact: true }).click();
+      const draft = original + '\n// retained caller draft';
+      await editor.fill(draft);
+      const extension = page.locator('.topic-extension');
+      if (!await extension.evaluate(element => element.open)) await extension.locator('summary').click();
+      const source = await extension.locator('pre code').textContent();
+      assert.equal(source, fs.readFileSync('native/demos/math-link.c', 'utf8'));
+      const tools = page.locator('#editor-tools');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#download-button').click();
+      const download = await downloadPromise;
+      const exported = fs.readFileSync(await download.path(), 'utf8');
+      assert.equal(exported, draft);
+      await editor.fill(source);
+      await run('root=9.0');
+      await editor.fill(edited(source, [['x = 81.0', 'x = 49.0']]));
+      await run('root=7.0');
+      await editor.fill(edited(source, [['x = 81.0', 'x = 0.0']]));
+      await run('root=0.0');
+      // Restore only the copied caller source; another editable file remains learner-owned.
+      await editor.fill(exported);
+      await page.getByRole('button', { name: 'operations.c', exact: true }).click();
+      assert.equal(await editor.inputValue(), otherDraft);
+      await page.getByRole('button', { name: 'main.c', exact: true }).click();
+      assert.equal(await editor.inputValue(), exported);
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 120000 });
+      await context.setOffline(true);
+      try {
+        for (const [route, href, section, expected] of [
+          ['1', '#/manual/printf.3/LIBRARY', 'LIBRARY', /Standard C library/],
+          ['1', '#/manual/sqrt.3/LIBRARY', 'LIBRARY', /Math library[\s\S]*-lm/],
+          ['1', '#/manual/sqrt.3/SYNOPSIS', 'SYNOPSIS', /math\.h[\s\S]*double\s+sqrt/],
+          ['3', '#/manual/sqrt.3/SYNOPSIS', 'SYNOPSIS', /sqrtf[\s\S]*sqrtl/],
+          ['4', '#/manual/qsort.3/SYNOPSIS', 'SYNOPSIS', /stdlib\.h/],
+          ['4', '#/manual/qsort.3/DESCRIPTION', 'DESCRIPTION', /less\s+than,\s+equal\s+to,\s+or\s+greater\s+than/]
+        ]) {
+          await page.goto(url + '#/chapter/larger-programs/' + route);
+          await page.locator('.topic-content a[href="' + href + '"]').click();
+          assert.match(await page.locator('#' + section).locator('..').textContent(), expected);
+          await page.goBack();
+        }
+        await page.goto(url + '#/chapter/larger-programs/3');
+        await page.locator('a[href="#/manual/feature_test_macros.7"]').click();
+        assert.match(await page.locator('.manual-reader h1').textContent(), /feature_test_macros/);
+        await page.goBack();
+        await page.goto(url + '#/chapter/larger-programs/1');
+        await page.reload();
+        await page.getByRole('button', { name: 'main.c', exact: true }).click();
+        assert.equal(await editor.inputValue(), exported);
+        const optional = page.locator('.topic-extension');
+        await optional.locator('summary').click();
+        assert.equal(await optional.locator('pre code').textContent(), source);
+        for (const width of [320, 390, 768]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+        await optional.screenshot({ path: 'test-results/larger-programs-math-link-768.png' });
+        await page.getByRole('button', { name: 'operations.c', exact: true }).click();
+        assert.equal(await editor.inputValue(), otherDraft);
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({ width: 390, height: 900 });
+      }
+    }
     if (cases.nativeProject) {
       const command = 'make project PROJECT=' + cases.nativeProject;
       await page.goto(url + '#/chapter/' + chapter + '/practice');

@@ -2,13 +2,14 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Split a program into source files and headers. Build them together, control which names the files share, and state what functions own or return on failure. This chapter builds on prototypes, structs, pointers and ownership.
+Split a program into source files and headers. Build them together, control which names the files share, and state what functions own or return on failure. This chapter builds on prototypes, structs, pointers and ownership. Use LIBRARY and SYNOPSIS in a C manual to distinguish a declaration from its linked implementation.
 
 ## Outcomes
 
 - Separate header declarations from source definitions.
 - Explain internal/external linkage, include guards, and configuration.
 - Implement and test a small owned-record module across multiple files.
+- Read a documented header and library requirement and distinguish an actual compile diagnostic from a link diagnostic.
 
 ## 9.1 Header files and separate compilation
 
@@ -16,7 +17,7 @@ A header describes an interface that several source files can use. Compile the i
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-Preprocessing a source file and its included headers produces a translation unit. Compile each unit and link the results. Both main.c and operations.c include operations.h so the compiler can check the function declaration and definition against the same header. The declaration gives the name, parameter type and return type. The definition provides the function body.
+Preprocessing a source file and its included headers produces a translation unit. Compile each unit and link the results. Both main.c and operations.c include operations.h so the compiler can check the function declaration and definition against the same header. The declaration gives the name, parameter type and return type. The definition provides the function body. Compare [printf(3), LIBRARY](https://snowch.github.io/c-foundry/#/manual/printf.3/LIBRARY) (libc, -lc) with [sqrt(3), LIBRARY](https://snowch.github.io/c-foundry/#/manual/sqrt.3/LIBRARY) (libm, -lm). A usual C compiler driver already links the standard C runtime and libc. A native Linux toolchain may require an explicit extra library option such as -lm. Read [sqrt(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/sqrt.3/SYNOPSIS) for math.h and double sqrt(double x). Include the header to compile against its declaration; a header alone does not supply the external definition.
 
 ### operations.h
 
@@ -80,7 +81,19 @@ operations.h. The public header describes the interface; the implementation is a
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/larger-programs/1). Choose operations.c above the editor. In twice, change return value * 2; to return value * 3;. Predict Console, then choose Run code. Identify which file supplies the changed behavior.
 
-**Extend the example:** In the Browser Linux terminal, run cd ~/work/c-foundry/native/examples/larger-programs-1. Run gcc -std=c17 -c main.c -o /tmp/c-foundry-main.o to compile just the caller. Try gcc /tmp/c-foundry-main.o -o /tmp/c-foundry-twice and read the linker diagnostic. Run gcc -std=c17 /tmp/c-foundry-main.o operations.c -o /tmp/c-foundry-twice and then /tmp/c-foundry-twice. Explain what the second source file supplies.
+**Extend the example:** In the Browser Linux terminal, run cd ~/work/c-foundry/native/examples/larger-programs-1. Run gcc -std=c17 -c main.c -o /tmp/c-foundry-main.o to compile just the caller. Try gcc /tmp/c-foundry-main.o -o /tmp/c-foundry-twice and read the linker diagnostic. Run gcc -std=c17 /tmp/c-foundry-main.o operations.c -o /tmp/c-foundry-twice and then /tmp/c-foundry-twice. Explain what the second source file supplies. Optional documentation transfer: after testing the original multi-file example, open sqrt(3), LIBRARY and SYNOPSIS. Predict the output of the complete program below built from its declaration, then change x from 81.0 to 49.0 and to 0.0. In Browser Linux, from /root/work/c-foundry run python3 tools/check_math_link.py --compiler gcc, then repeat with clang. This checker uses isolated scratch files and strict C17 at -O0 with -fno-builtin-sqrt to keep a real external call. It first compiles a copy missing math.h (read the compiler diagnostic), then compiles with the header, links the object without -lm and reports the actual outcome, and finally links with -lm and checks all three outputs. A separate Linux libm may be needed; some toolchains resolve sqrt through default linkage. Observe the outcome rather than assume failure. To reproduce the documented working link in your own scratch directory, use work=$(mktemp -d), then cp native/demos/math-link.c "$work/main.c", then gcc -std=c17 -O0 -fno-builtin-sqrt -c "$work/main.c" -o "$work/main.o", then gcc "$work/main.o" -lm -o "$work/program", then "$work/program". The driver option follows the object that needs its symbol. The checker does not edit your course files. The inline browser runner chooses its own WebAssembly library/link options; it is not this Linux experiment.
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+    double x = 81.0;
+    double root = sqrt(x);
+    printf("root=%.1f\n", root);
+    return 0;
+}
+```
 
 ### References and help
 
@@ -108,7 +121,7 @@ Linkage determines whether declarations refer to the same object or function. Sc
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-`extern int operations;` in counter.h lets other translation units name operations. counter.c defines that object once with `int operations = 0;`. At file scope, `static int private_count;` gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program.
+`extern int operations;` in counter.h lets other translation units name operations. counter.c defines that object once with `int operations = 0;`. At file scope, `static int private_count;` gives private_count internal linkage. Other translation units can use read_private to obtain its value. Both counters have static storage duration and live for the whole program. An external function declaration permits compilation of a call but the implementation must be supplied during linking. In the sqrt transfer, the math.h declaration and the actual provider of sqrt are distinct. A missing declaration is a compile problem; an unresolved symbol after a successful compile is a link problem. Read the actual diagnostic to distinguish them.
 
 ### counter.h
 
@@ -208,7 +221,7 @@ The preprocessor handles directives before ordinary C compilation. This example 
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-`#ifndef SCALE_H` checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. `static` gives the function scale internal linkage.
+`#ifndef SCALE_H` checks whether the preprocessing macro SCALE_H exists. The first inclusion defines it and supplies the body. A later inclusion in the same translation unit skips that body. The inner guard supplies the default FACTOR only when there is no earlier definition. A macro gives a name to a preprocessing replacement. `static` gives the function scale internal linkage. Some Linux manual SYNOPSIS sections also list feature-test macros for a particular libc. For example, [sqrt(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/sqrt.3/SYNOPSIS) lists glibc conditions for sqrtf and sqrtl, not for the basic sqrt used in the earlier transfer. The referenced [feature_test_macros(7)](https://snowch.github.io/c-foundry/#/manual/feature_test_macros.7) is included. Such macros affect declarations exposed by headers; they do not supply a linked function body. Part 7 revisits portable feature detection and version contracts.
 
 ### scale.h
 
@@ -296,7 +309,7 @@ A function pointer identifies a function of a compatible type. A callback is a f
 
 Also editable and runnable inline in the browser course. Run here, or use Browser Linux for a full GCC build.
 
-`qsort` calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type.
+`qsort` calls the comparison function you supply. It passes each element’s address as a const void pointer. compare_ints converts each address to const int * because the elements are ints. A negative result places a before b, zero makes them compare equal, and a positive result places a after b. Pass the array’s element count and size to qsort, and use the required callback type. Open [qsort(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/qsort.3/SYNOPSIS). The standard-library header is stdlib.h, and the comparison callback receives two const void pointers and returns int. Match the documented function-pointer type rather than casting an incompatible function. The [DESCRIPTION](https://snowch.github.io/c-foundry/#/manual/qsort.3/DESCRIPTION) section explains the negative, zero and positive contract.
 
 ### main.c
 
@@ -380,7 +393,7 @@ A usable interface explains more than parameter types. State what it borrows, wh
 
 Also editable and runnable inline in the browser course. Run here, or use the native command below with your own C toolchain.
 
-A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it. This interface uses its own Status values, not errno. Check the returned status first; a nonzero errno left by an unrelated call would tell you nothing about copy_name. BAD_INPUT needs a corrected argument; NO_MEMORY can be propagated to a caller that owns the recovery decision. Do not retry either unconditionally. For a documented POSIX stream failure, save the actual error before cleanup as shown in [Text and binary file I/O](https://snowch.github.io/c-foundry/#/chapter/files-bytes/1).
+A contract states the inputs a caller provides and the results the function promises. copy_name borrows a valid terminated source and writes through the caller’s pointer slot. If out is NULL, it returns BAD_INPUT. For a valid output slot, it first stores NULL. A null source gives BAD_INPUT and a failed allocation gives NO_MEMORY. On OK, the slot points to a new allocation whose owner must free it. This interface uses its own Status values, not errno. Check the returned status first; a nonzero errno left by an unrelated call would tell you nothing about copy_name. BAD_INPUT needs a corrected argument; NO_MEMORY can be propagated to a caller that owns the recovery decision. Do not retry either unconditionally. For a documented POSIX stream failure, save the actual error before cleanup as shown in [Text and binary file I/O](https://snowch.github.io/c-foundry/#/chapter/files-bytes/1). A successful compile and link do not establish a function’s runtime contract. Use the manual’s DESCRIPTION and RETURN VALUE for a library function, and its documented failure conditions for the actual interface. The project below has an application contract written in its header; a caller uses its own Status values rather than importing a different API’s error rule.
 
 ### main.c
 
