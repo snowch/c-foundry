@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1331859,
-  "sha256": "f7d2ad8dd211b3904c96e92421847534e4898744b49af67e8905892356b80cad",
+  "bytes": 1331978,
+  "sha256": "c6a4032e5ef0e3762376799240aaa4610e90e7423640fe9216c541e250ab6482",
   "files": [
     {
       "path": "LICENSE",
@@ -901,8 +901,8 @@
     },
     {
       "path": "native/chapters/concurrent-storage/README.md",
-      "bytes": 43322,
-      "sha256": "1a1623305e7024a458c093f1deb3aa9eb8e50663c652c4493cb00285cd2a4e4e"
+      "bytes": 43609,
+      "sha256": "d7d3afd7c020637971a0743cf9240e5ab81c87229e2b6e434571d6c3edde6987"
     },
     {
       "path": "native/chapters/control-flow/README.md",
@@ -1751,8 +1751,8 @@
     },
     {
       "path": "native/examples/concurrent-storage-3/README.md",
-      "bytes": 16534,
-      "sha256": "af03fe21fb6f976538a861a1e739246e032454e11a45b4e2a698a3d737afc736"
+      "bytes": 16821,
+      "sha256": "2ca968b147f2720863953364e6d3096005a2c2185af644b9f18ff803c5b16e06"
     },
     {
       "path": "native/examples/concurrent-storage-3/main.c",

@@ -3233,11 +3233,11 @@ async function verifyChapter(browser, url, chapter, cases) {
       try {
         await page.goto(url+'#/chapter/concurrent-storage/3');
         await page.locator('.topic-extension summary').click();
-        await page.locator('.topic-extension a[href="#/manual/printf.3/ATTRIBUTES"]').click();
+        await page.locator('.topic-content a[href="#/manual/printf.3/ATTRIBUTES"]').click();
         assert.match(await page.locator('#ATTRIBUTES').locator('..').textContent(),/MT-Safe locale/);
         await page.goto(url+'#/chapter/concurrent-storage/3');
         await page.locator('.topic-extension summary').click();
-        await page.locator('.topic-extension a[href="#/reference/manual-attributes"]').click();
+        await page.locator('.topic-content a[href="#/reference/manual-attributes"]').click();
         assert.match(await page.locator('.manual-reader h1').textContent(),/Course notes: attributes/);
         await page.goto(url+'#/chapter/concurrent-storage/3');
         await page.locator('.native-example').getByRole('link',{name:'Open Browser Linux'}).click();
