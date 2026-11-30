@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T01:15:24Z",
-  "role": "review",
-  "started_at": "2026-11-30T01:15:24Z",
-  "finished_at": "2026-11-30T01:17:54.514Z",
-  "outcome": "Verified exact-head independent approvals and guarded merges #89 and #90 into main, 20/20 required checks. #91 preflight satisfactory, 9/10 checks, package pending; no premature approval or merge. No new work created.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T01:27:27Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T01:27:27Z",
+  "finished_at": null,
+  "outcome": "Check current findings and implement next agreed whole-chapter scope",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/89#issuecomment-7265995708",
     "https://github.com/snowch/c-foundry/actions/runs/46324235986",
