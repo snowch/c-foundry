@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T07:00:58Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T07:00:58Z",
-  "finished_at": "2026-11-30T07:01:30Z",
-  "outcome": "No material change: #96 999e9e6... and #97 1ada2b5... each 9/10 required CI, package running, no failed jobs or new requested corrections. #97 actual dependency #96 still unmerged. Await independent acceptance of outstanding #77/#78 chapter work before further architecture handoff; no new branch or retry.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T07:19:35.443Z",
+  "role": "review",
+  "started_at": "2026-11-30T07:19:35.443Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review of current C Foundry chapter queue, CI and guarded merges",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
