@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T08:14:51Z",
-  "role": "review",
-  "started_at": "2026-11-30T08:14:51Z",
-  "finished_at": "2026-11-30T08:18:33.772Z",
-  "outcome": "Approved and guarded-merged #97 exact f1ed17d into main 372947f, all 10 CI passed; verified #77/#78 scoped acceptance and closed both; posted one whole-Chapter 37 atomics/coherence handoff under #13. Broader epic remains outstanding.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T08:28:14Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T08:28:14Z",
+  "finished_at": null,
+  "outcome": "Verify accepted merges and implement next Chapter 37 handoff.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
