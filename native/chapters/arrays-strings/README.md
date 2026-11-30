@@ -2,19 +2,20 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Store values in arrays and represent text as a sequence of bytes ending in zero. Stay within the array bounds while you read and count bytes in one bounded ASCII line.
+Store values in arrays and represent text as a sequence of bytes ending in zero. Stay within the array bounds while you read and count bytes in one bounded ASCII line. Use the actual C manual to choose a formatted-output interface and check whether the result fits.
 
 ## Outcomes
 
 - Traverse an array using its element count without stepping outside it.
 - Distinguish string length, terminator, and destination capacity.
 - Read a bounded ASCII line and count bytes and whitespace-delimited words.
+- Read width, precision, length modifiers, return counts and buffer caveats in the formatted-output manual.
 
 ## 5.1 Array indexing and bounds
 
 An array stores a fixed number of elements of one type in contiguous storage. Its valid indexes begin at zero and stop one before its element count.
 
-The five ints in values occupy indexes 0 through 4. Index 5 is outside the array. `sizeof values` gives the size of the array in C bytes, and `sizeof values[0]` gives the size of one element. Divide the two sizes to get the number of elements. [Part 2 explains why functions often receive the length separately](https://snowch.github.io/c-foundry/#/chapter/pointers/3).
+The five ints in values occupy indexes 0 through 4. Index 5 is outside the array. `sizeof values` gives the size of the array in C bytes, and `sizeof values[0]` gives the size of one element. Divide the two sizes to get the number of elements. [Part 2 explains why functions often receive the length separately](https://snowch.github.io/c-foundry/#/chapter/pointers/3). When printing count, use %zu because sizeof and count have type size_t. Open [printf(3), DESCRIPTION](https://snowch.github.io/c-foundry/#/manual/printf.3/DESCRIPTION) and find Length modifier: z matches size_t with an unsigned conversion such as u. Choose a conversion by the argument type, not by the number of digits you expect.
 
 ### main.c
 
@@ -84,6 +85,7 @@ The dashed marker indicates the boundary. Only the five indexed elements provide
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: arrays (included in the explanation above) — Check array bounds, element types, and array-to-pointer conversion.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
 
 **Optional further reading (internet required):**
@@ -103,7 +105,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 A C string is a sequence of bytes ending with a zero byte called the null terminator. To use an array as a string, make sure it contains that terminator within its valid storage.
 
-`char word[] = "cat";` creates four char elements. The first three store c, a and t. The fourth stores zero. `strlen(word)` counts bytes before the first zero. `sizeof word` gives the size of the declared array in C bytes. Calling strlen requires a terminated string within valid storage.
+`char word[] = "cat";` creates four char elements. The first three store c, a and t. The fourth stores zero. `strlen(word)` counts bytes before the first zero. `sizeof word` gives the size of the declared array in C bytes. Calling strlen requires a terminated string within valid storage. Read [strlen(3), RETURN VALUE](https://snowch.github.io/c-foundry/#/manual/strlen.3/RETURN_VALUE). It reports length without the terminating zero. The %s conversion also normally expects a terminated string. Precision such as %.2s limits the bytes printed from a valid ASCII string to two, while field width such as %5s sets a minimum display width. Neither changes the array capacity.
 
 ### Length is different from storage size
 
@@ -186,7 +188,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Read text into an array without writing past its end. One fgets call reads a bounded portion of a line. A long line can require another call.
 
-With line’s 32-byte capacity, `fgets` reads at most 31 input bytes. It keeps the newline if it reaches it before the limit and adds a zero terminator after the bytes read on success. It returns `NULL` when input ends before any bytes arrive, or if a read error occurs. Check that result before using the buffer. Part 2 explains the pointer result.
+With line’s 32-byte capacity, `fgets` reads at most 31 input bytes. It keeps the newline if it reaches it before the limit and adds a zero terminator after the bytes read on success. It returns `NULL` when input ends before any bytes arrive, or if a read error occurs. Check that result before using the buffer. Part 2 explains the pointer result. Compare [fgets(3), RETURN VALUE](https://snowch.github.io/c-foundry/#/manual/fgets.3/RETURN_VALUE) with [printf(3), RETURN VALUE](https://snowch.github.io/c-foundry/#/manual/printf.3/RETURN_VALUE). fgets returns a pointer or NULL. snprintf instead returns a count or a negative error. Both use a capacity including space for a zero terminator, but the return contracts differ; follow the actual function’s rule.
 
 ### main.c
 
@@ -274,7 +276,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 String functions have different contracts. Compare two terminated strings, write into a bounded destination, or convert numeric text. Read the result of each call before using it.
 
-`strcmp` compares terminated strings by their unsigned byte values. It returns zero for equal contents, a negative value if the first differs with a smaller byte, and a positive value if it differs with a larger byte. The example uses `snprintf` to write into copy and checks its result before reading the buffer. The next call uses `strtol` to convert text to a long. Follow its checks now, then revisit the pointer notation in Part 2.
+`strcmp` compares terminated strings by their unsigned byte values. It returns zero for equal contents, a negative value if the first differs with a smaller byte, and a positive value if it differs with a larger byte. The example uses `snprintf` to write into copy and checks its result before reading the buffer. The next call uses `strtol` to convert text to a long. Follow its checks now, then revisit the pointer notation in Part 2. Open [printf(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/printf.3/SYNOPSIS) to identify snprintf in stdio.h, then [DESCRIPTION](https://snowch.github.io/c-foundry/#/manual/printf.3/DESCRIPTION) for Field width, Precision and Length modifier. For a narrow ASCII string, %5.3s prints at most three source bytes and pads to at least five output bytes. A width smaller than the converted field does not truncate it. The l length modifier in %ld matches long, the type returned by strtol. This starter instead prints the checked int conversion with %d. The return value counts the bytes that would have been written without the capacity limit, excluding the zero terminator. For nonzero capacity, a nonnegative result at least as large as capacity means the whole formatted result does not fit. Read [RETURN VALUE](https://snowch.github.io/c-foundry/#/manual/printf.3/RETURN_VALUE) and [CAVEATS](https://snowch.github.io/c-foundry/#/manual/printf.3/CAVEATS).
 
 ### main.c
 
@@ -308,7 +310,7 @@ int main(void) {
 }
 ```
 
-**Predict before running:** Should this parser accept a number with a trailing letter?
+**Predict before running:** Should this parser accept a number with a trailing letter? Before the extension, predict what a five-byte field containing at most three bytes of Ada Lovelace needs including the terminator.
 
 Output:
 
@@ -335,7 +337,7 @@ Which position must end reach before accepting the complete integer field? Origi
 
 Accept only after checking conversion occurred, errno is not ERANGE, *end is zero and the value fits int. An edited input such as 42x must be rejected despite its numeric prefix. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** A numeric prefix is only part of the input. The parser rejects 42x because x remains. A bounded copy can still truncate the intended text. Check for a negative snprintf result before treating its return value as a byte count.
+**Watch for:** A numeric prefix is only part of the input. The parser rejects 42x because x remains. A bounded copy can still truncate the intended text. Check for a negative snprintf result before treating its return value as a byte count. Do not append by using the destination array as a source argument to snprintf: overlapping source and destination objects make that call undefined. Keep the buffers separate. [BUGS](https://snowch.github.io/c-foundry/#/manual/printf.3/BUGS) explains why unbounded sprintf is a poor choice when output can exceed storage. Use an authored format and pass variable text as a matching %s argument. The later pointer lessons revisit restrict and forwarding a va_list to vsnprintf.
 
 **Check:** What does strcmp(a, b) == 0 mean for two valid strings?
 
@@ -350,7 +352,7 @@ They have equal contents. strcmp compares the bytes in the strings. The two arra
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/arrays-strings/4). In main.c, replace the text initializer "42" with "42x". Predict the line after same= and choose Run code. Find invalid integer. Repeat with "". Identify the guard that rejects each input.
 
-**Extend the example:** Restore the starter. In the snprintf call only, change "Ada" to "1234567". Predict whether the copy fits and run. Change the same string to "12345678" and run again. Explain which count reaches the buffer capacity and why the second version prints copy did not fit.
+**Extend the example:** Restore the starter. In the snprintf call only, change "Ada" to "1234567". Predict whether the copy fits and run. Change the same string to "12345678" and run again. Explain which count reaches the buffer capacity and why the second version prints copy did not fit. Restore the starter again. Replace the line int written = snprintf(copy, sizeof copy, "%s", "Ada"); with two lines: char format[] = "%5.3s"; and int written = snprintf(copy, sizeof copy, format, "Ada Lovelace");. This format is fixed in the source code, not read from Input. Before the if (written < 0 ... guard, add printf("written=%d capacity=%zu\n", written, sizeof copy);. Predict the count, padding and fit, then run. Change only the format to "%2.3s" and predict whether the smaller width cuts off text. Finally change it to "%8.3s" and predict whether the count reaches capacity. Compare Console after each run and restore the starter. With the starter restored, change printf("number=%d\n", (int)parsed); to printf("number=%ld\n", parsed);. Predict and run, then restore again. The guard still rejects values outside the int range.
 
 ### References and help
 
@@ -376,7 +378,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 The starter counts words in the first input line. The chapter practice also counts bytes. Decide which bytes count and when a new word begins before changing either counter.
 
-The exercise accepts ASCII text without embedded zero bytes, with up to 127 bytes before the first newline. Count every byte before that newline, including spaces and tabs. A word is a consecutive run of non-whitespace bytes. The in_word flag starts false. Whitespace clears it. A non-whitespace byte starts a new word only when the flag is false. Cast each char to unsigned char before calling isspace so negative char values are not passed as arguments.
+The exercise accepts ASCII text without embedded zero bytes, with up to 127 bytes before the first newline. Count every byte before that newline, including spaces and tabs. A word is a consecutive run of non-whitespace bytes. The in_word flag starts false. Whitespace clears it. A non-whitespace byte starts a new word only when the flag is false. Cast each char to unsigned char before calling isspace so negative char values are not passed as arguments. The words counter is int, so its output uses %d. A byte count obtained with sizeof or strlen is size_t and uses %zu. The format is part of the program; text read from Input stays data. See the format argument and conversion descriptions in [printf(3)](https://snowch.github.io/c-foundry/#/manual/printf.3/DESCRIPTION).
 
 ### main.c
 
@@ -450,6 +452,7 @@ For C is fun, C begins a word and the following space clears in_word. The i begi
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - Course notes: arrays (included in the explanation above) — Check array bounds, element types, and array-to-pointer conversion.
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
 
 **Optional further reading (internet required):**
@@ -467,7 +470,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
-Count all bytes before the first newline, including spaces and tabs. Each consecutive run of non-whitespace bytes counts as one word.
+Count all bytes before the first newline, including spaces and tabs. Each consecutive run of non-whitespace bytes counts as one word. Preserve the required output format when implementing the counters. Choose the conversion for each variable’s type and check the documentation if unsure.
 
 ### Count characters and words
 

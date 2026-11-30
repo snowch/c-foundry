@@ -951,6 +951,7 @@
   const overrides = {
     'values/2':['init','types'], 'values/3':['operators'], 'values/4':['conversions'], 'values/5':['limits','behavior'],
     'control-flow/3':['statements'], 'control-flow/4':['statements'],
+    'arrays-strings/3':['arrays','strings'], 'arrays-strings/4':['arrays','strtol','strcmp'],
     'functions/3':['storage','lifetime'], 'larger-programs/4':['functions','pointers'], 'larger-programs/5':['functions','lifetime'],
     'recursion/4':['recursion','big-o'], 'strategies/1':['backtracking'], 'strategies/2':['greedy'],
     'lists/1':['memory','big-o'], 'lists/4':['lifetime','pointers'],

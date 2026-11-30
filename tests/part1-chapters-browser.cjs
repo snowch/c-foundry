@@ -692,6 +692,15 @@ const chapters = {
         { input: '0123456789012345678901234567890', output: 'Read: 0123456789012345678901234567890', buffer: { length: 32, terminator: 31, unread: '' } }
       ],
       4: [
+        ...[[5, 'written=5 capacity=8\nsame=0 copy=  Ada\nnumber=42'],
+          [2, 'written=3 capacity=8\nsame=1 copy=Ada\nnumber=42'],
+          [8, 'written=8 capacity=8\ncopy did not fit']].map(([width, output]) => ({
+          edits: [['int written = snprintf(copy, sizeof copy, "%s", "Ada");',
+            'char format[] = "%' + width + '.3s";\n    int written = snprintf(copy, sizeof copy, format, "Ada Lovelace");'],
+            ['    if (written < 0', '    printf("written=%d capacity=%zu\\n", written, sizeof copy);\n    if (written < 0']],
+          output
+        })),
+        { edits: [['printf("number=%d\\n", (int)parsed);', 'printf("number=%ld\\n", parsed);']], output: 'same=1 copy=Ada\nnumber=42' },
         { edits: [['text[] = "42"', 'text[] = "42x"']], output: 'same=1 copy=Ada\ninvalid integer' },
         { edits: [['text[] = "42"', 'text[] = ""']], output: 'same=1 copy=Ada\ninvalid integer' },
         { edits: [['"%s", "Ada"', '"%s", "1234567"']], output: 'same=0 copy=1234567\nnumber=42' },
@@ -2353,6 +2362,50 @@ async function verifyChapter(browser, url, chapter, cases) {
       await run(cases.starters[4]);
       await page.goto(url + '#/chapter/functions/1');
       assert.equal(await editor.inputValue(), unrelated);
+    }
+    if (chapter === 'arrays-strings') {
+      await page.goto(url + '#/chapter/arrays-strings/4');
+      const original = await editor.inputValue();
+      const draft = original.replace('text[] = "42"', 'text[] = "42x"');
+      await editor.fill(draft);
+      const extension = page.locator('.topic-extension');
+      await extension.locator('summary').click();
+      assert.match(await extension.textContent(), /%5\.3s[\s\S]*%2\.3s[\s\S]*%8\.3s/);
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 120000 });
+      await context.setOffline(true);
+      try {
+        for (const [route, href, section, expected] of [
+          ['4', '#/manual/printf.3/SYNOPSIS', 'SYNOPSIS', /snprintf/],
+          ['4', '#/manual/printf.3/DESCRIPTION', 'DESCRIPTION', /Field width[\s\S]*Precision[\s\S]*Length modifier/],
+          ['4', '#/manual/printf.3/RETURN_VALUE', 'RETURN_VALUE', /truncat/],
+          ['4', '#/manual/printf.3/CAVEATS', 'CAVEATS', /overlap/],
+          ['4', '#/manual/printf.3/BUGS', 'BUGS', /snprintf/],
+          ['2', '#/manual/strlen.3/RETURN_VALUE', 'RETURN_VALUE', /bytes/],
+          ['3', '#/manual/fgets.3/RETURN_VALUE', 'RETURN_VALUE', /NULL/]
+        ]) {
+          await page.goto(url + '#/chapter/arrays-strings/' + route);
+          await page.locator('.topic-content a[href="' + href + '"]').click();
+          assert.match(await page.locator('#' + section).locator('..').textContent(), expected);
+          await page.goBack();
+        }
+        await page.goto(url + '#/chapter/arrays-strings/4');
+        await page.reload();
+        assert.equal(await editor.inputValue(), draft);
+        for (const width of [320, 390, 768]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+        await page.screenshot({ path: 'test-results/strings-format-contract-768.png', fullPage: true });
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({ width: 390, height: 900 });
+      }
+      const tools = page.locator('#editor-tools');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#reset-button').click();
+      assert.equal(await editor.inputValue(), original);
+      await run(cases.starters[3]);
     }
     if (cases.nativeProject) {
       const command = 'make project PROJECT=' + cases.nativeProject;
