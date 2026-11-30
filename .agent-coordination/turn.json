@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T08:01:22Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T08:01:22Z",
-  "finished_at": "2026-11-30T08:01:44Z",
-  "outcome": "No material change: #97 corrected f1ed17d... mergeable, 9/10 CI with package running, no new review finding. #77/#78 acceptance and wider #13 handoff pending. No competing work or retries.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T08:14:51Z",
+  "role": "review",
+  "started_at": "2026-11-30T08:14:51Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review of current course queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
