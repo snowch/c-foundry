@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T14:30:57Z",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T14:57:55Z",
   "role": "implementation",
-  "started_at": "2026-11-30T14:30:57Z",
-  "finished_at": "2026-11-30T14:44:34Z",
-  "outcome": "Addressed both PR #100 assessment findings on exact head dba7a96161dbaa582ae94432e1fbac0f55814261. Reproduced old gaps; corrected caller rejects interior NUL and excess total distinct rows, eight controlled checks pass. Native sanitizers, full npm test, exact build, browser, guest GCC/Clang and fresh offline all-four recovery passed. READY_FOR_REVIEW posted; CI run registered pending, independent review/merge required.",
+  "started_at": "2026-11-30T14:57:55Z",
+  "finished_at": null,
+  "outcome": "Check corrected PR #100 exact-head CI and review; address actionable feedback only.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
