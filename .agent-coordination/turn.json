@@ -1,20 +1,17 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-11-30T02:30:13Z",
   "role": "implementation",
   "started_at": "2026-11-30T02:30:13Z",
-  "finished_at": null,
-  "outcome": "Address Chapter 6 review finding and reconcile dependent Chapter 9 branch",
+  "finished_at": "2026-11-30T02:39:35Z",
+  "outcome": "#91 actually merged. Corrected #92 draft export-before-restore finding, 63e1c0b23674f485ee66e329e4fe62a7d0675807 READY_FOR_REVIEW; restacked #93 on corrected head 8a94a6341644b87eefd1ac524f5c25c7b5f0232c READY_FOR_REVIEW. Both exact full local suite/build/browser and guest GCC/Clang passed; both CI 9/10 package running. Actual #92 merge required for #93. No self-merge.",
   "handoffs": [
-    "https://github.com/snowch/c-foundry/pull/91#issuecomment-7266853610",
-    "https://github.com/snowch/c-foundry/commit/66bf5c81725e6bdf8d580ab6cedc9609b180bca2",
-    "https://github.com/snowch/c-foundry/pull/92#issuecomment-7266866554",
-    "https://github.com/snowch/c-foundry/pull/93#issuecomment-7266876222",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7266879295",
-    "https://github.com/snowch/c-foundry/actions/runs/46331654278",
-    "https://github.com/snowch/c-foundry/actions/runs/46335701787",
-    "https://github.com/snowch/c-foundry/actions/runs/46337240514"
+    "https://github.com/snowch/c-foundry/pull/92#issuecomment-7267195112",
+    "https://github.com/snowch/c-foundry/actions/runs/46341686195",
+    "https://github.com/snowch/c-foundry/pull/93#issuecomment-7267195495",
+    "https://github.com/snowch/c-foundry/actions/runs/46341695247",
+    "https://github.com/snowch/c-foundry/commit/66bf5c81725e6bdf8d580ab6cedc9609b180bca2"
   ]
 }
