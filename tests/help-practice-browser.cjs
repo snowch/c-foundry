@@ -157,6 +157,16 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/PASS Chapter 4 variadic contract, boundaries and safe negative controls/);
  }
  console.log('PASS actual guest GCC/Clang Chapter 4 variadic contract and transfer');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_format_contract.py --compiler ${cc} && echo __FORMAT_CONTRACT_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__FORMAT_CONTRACT_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/width5-precision3: written=5 capacity=8 \| same=0 copy=  Ada \| number=42/);
+  assert.match(transcript,/width8-precision3: written=8 capacity=8 \| copy did not fit/);
+  assert.match(transcript,/PASS documented format width, precision, length modifier and truncation contract/);
+ }
+ console.log('PASS actual guest GCC/Clang Chapter 5 format width, precision and truncation contract');
+
 
 
 
