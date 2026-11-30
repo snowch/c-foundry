@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T02:46:25Z",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T02:58:02Z",
   "role": "implementation",
-  "started_at": "2026-11-30T02:46:25Z",
-  "finished_at": "2026-11-30T02:55:27Z",
-  "outcome": "Opened whole Chapter 31 PR #94 with full local npm/build/browser/host GCC/actual guest GCC and Clang checks passed. Exact READY_FOR_REVIEW, current CI 8/10 pending native/package. #92/#93 remain exact-head 9/10 pending package, no new requests. Three slots occupied; reviewer to independently approve/merge in dependency order.",
+  "started_at": "2026-11-30T02:58:02Z",
+  "finished_at": null,
+  "outcome": "Check exact-head reviews and CI; address actionable feedback before new curriculum work.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/92#issuecomment-7267195112",
     "https://github.com/snowch/c-foundry/actions/runs/46341686195",
