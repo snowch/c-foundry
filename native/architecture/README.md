@@ -210,3 +210,23 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/simd.c nat
 
 The separate `#/architecture/simd` model illustrates logical lane/mask states,
 not timing or a live execution trace. No speedup is claimed.
+
+### Atomics and cache-line ownership
+
+Run the complete C17 driver and inspect the actual compiler listing in native
+Linux or Browser Linux:
+
+```sh
+python3 tools/check_machine_coherence.py --compiler gcc
+python3 tools/check_machine_coherence.py --compiler clang
+```
+
+The recorded x86-64 GCC listing uses lock xaddl for the relaxed RMW,
+and movl instructions for release and acquire. These target-specific choices
+do not imply that all atomics are lock-free or compile this way. The driver
+joins both workers before reading their separate initialized counters; its
+publication calls are sequential. The original Chapter 37 example tests
+release/acquire between threads. The checker also runs the original and
+literal edited versions of all four lessons, including join-first publication.
+The separate #/architecture/coherence model uses assumed addresses and a
+16-byte line size, not actual placement, scheduling or hardware timing.

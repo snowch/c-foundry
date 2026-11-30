@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),{inputs,oracle,visibleRows}=require('./architecture-pipeline-oracle.cjs');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
-for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
+for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.PIPELINE_EVIDENCE,plain=x=>JSON.parse(JSON.stringify(x));
 for(const file of e.sources){const raw=fs.readFileSync(file.path);assert.equal(file.text,raw.toString());assert.equal(file.sha256,crypto.createHash('sha256').update(raw).digest('hex'));}
 for(const level of ['-O0','-O2'])for(const [first,even,odd] of [[1,10,15],[20,29,34],[0,9,14],[4294967295,8,13]]){
@@ -31,5 +31,5 @@ for(const id of Object.keys(m.slices).filter(id=>id!=='pipeline'))w.localStorage
 const form=host.querySelector('form'),submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true})),answers={second:'2',combine:'6',ready:'8',sum:'22'};
 for(const [k,v] of Object.entries(answers))form.elements[k].value=v;
 for(const [k,v] of Object.entries(answers)){form.elements[k].value=String(Number(v)+1);submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:pipeline'),null);form.elements[k].value=v;}
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/12 \/ 12/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/13 \/ 13/);
 dom.window.close();console.log('PASS actual pipeline source/listing evidence, 44 independent cycle states, schedule and ready values, transfer and boundaries');

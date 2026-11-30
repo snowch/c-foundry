@@ -6,7 +6,7 @@
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false,simd:false};
+  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false,simd:false,coherence:false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -151,6 +151,16 @@
       related:[['values/5','Review integer conversions'],['pointers/3','Review element stride'],['execution/1','Review scan and locality']],
       transfer:{question:'Independent transfer: predict the first four-lane mask as a decimal integer (bit 0 is lane 0), the number of scalar tail comparisons, total selected count, and final selected index. The values are unsigned and threshold is 2147483648.',snippet:'uint32_t scores[] = {2147483648u, 2u, 4294967295u, 2147483647u, 0u, 2147483648u, 7u};\n// count = 7, threshold = 2147483648u',fields:[['mask','First mask (decimal)'],['tail','Scalar tail comparisons'],['count','Selected count'],['last','Last selected index']],expected:['5','3','3','5'],correct:'Correct. Lanes 0 and 2 pass, mask 1 + 4 = 5. The final three values are compared individually and only index 5 passes; the ordered result is 0, 2, 5.',incorrect:'Not yet. Compare unsigned values, including equality. Assign bit 0 to the first lane, bit 1 to the next, and so on. Only a complete batch of four is eligible; compare the remaining three separately.'},
       application:'A contiguous score column avoids loading other Row fields just to test a score; the indices can then fetch names or other columns. A row-oriented table cannot assume its score fields are contiguous; gather or materialize a column first. The vector comparison does not sort or change the logical number of examined rows. Mask handling, memory traffic, compiler transformations and target hardware determine performance; neither this model nor guest/Wasm execution measures speed.'
+    },
+    coherence:{
+      title:'Atomics: cache-line ownership and false sharing',anchor:'atomics/1',
+      prereq:'Run the original counter example. Review the scan/locality cache-line model and Chapter 35 thread joins.',
+      sourceIntro:'A cache line is a block of adjacent bytes held as a unit in a cache. Coherence is the mechanism that keeps cached copies of a given memory location consistent with the architecture’s rules. Two threads increment distinct initialized atomic counters and join before main reads either total.',
+      sourceFacts:'C guarantees an atomic modification order for each atomic object, not a particular instruction or cache protocol. The recorded x86-64 compiler uses lock xaddl for increment, ordinary movl stores for release publication, and a movl load followed by a conditional payload read for acquire. These choices use the target ordering rules; other targets may need different instructions or library calls. Atomic types need not be lock-free.',
+      inputs:[['same','Same line · alternating cores'],['separate','Different lines · alternating cores'],['grouped','Same line · grouped writes']],
+      related:[['atomics/3','Review release/acquire publication'],['execution/1','Review cache lines and locality']],
+      transfer:{question:'Independent transfer: assume 32-byte lines and two four-byte counters at byte addresses 64 and 88. Starting with neither line owned, cores 0, 0, 1, 1, 0 each increment their own counter. How many transfers between cores occur, and what are the joined totals? If the second counter instead begins at byte 96, how many transfers occur?',snippet:'Line size = 32 bytes; counters at 64 and 88\nCore sequence: 0, 0, 1, 1, 0\nAlternative: counters at 64 and 96',fields:[['same','Same-line transfers'],['a','Core 0 total'],['b','Core 1 total'],['separate','Separate-line transfers']],expected:['2','3','2','0'],correct:'Correct. Both 64 and 88 belong to line 2. Initial acquisition is not a transfer; changes 0 → 1 and 1 → 0 are two transfers. Counts are 3 and 2. Address 96 is line 3, so there are no transfers between cores.',incorrect:'Not yet. Divide addresses by the assumed line size. Count only an owner change from one core to the other on the same line; repeated writes by the current owner do not transfer ownership. Count each core’s increments separately.'},
+      application:'False sharing means distinct objects share a cache line and writes can cause coherence traffic; it is not a C data race. True sharing involves accessing the same object across cores. Per-worker counters in a database may be candidates for layout experiments, but this model does not measure speed, identify physical layout, or prove an optimal alignment.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -375,8 +385,25 @@
     add('Return the selected count.','The ordered index list identifies matching rows without modifying the input.','Selected indices → result',3,[],'finished',values.length);
     return rows;
   }
-  const labels={simd:['Logical count','Threshold','Examined','Vector mask (decimal)','Selected indices','Selected count','Current batch base index'],virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
-  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps,simd:simdSteps};
+  function coherenceInput(input){
+    return {addresses:input==='separate'?[0,16]:[0,4],sequence:input==='grouped'?[0,0,0,1,1,1]:[0,1,0,1,0,1]};
+  }
+  function coherenceSteps(input){
+    const {addresses,sequence}=coherenceInput(input),lines=addresses.map(a=>Math.floor(a/16)),owners=[null,null],counts=[0,0],rows=[];
+    let transfers=0;
+    const snapshot=(what,why,flow,active)=>rows.push({what,why,flow,active,state:[counts[0],counts[1],owners[0]===null?'none':'core '+owners[0],owners[1]===null?'none':'core '+owners[1],transfers]});
+    snapshot('Before writes','Both counters initialized to zero; no modeled line has a write owner.','No ownership yet',-1);
+    sequence.forEach((core,i)=>{
+      const line=lines[core],previous=owners[line];
+      if(previous!==null&&previous!==core)transfers++;
+      owners[line]=core;
+      counts[core]++;
+      snapshot('Core '+core+' increments counter '+core+' in line '+line+'.',previous===null?'Initial ownership acquisition, not a transfer.':previous===core?'This core already owns the line.':'Ownership changes from core '+previous+' to core '+core+'; the previous private copy loses write ownership.',previous!==null&&previous!==core?'Core '+previous+' → core '+core:'Core '+core+' owns line '+line,i);
+    });
+    return rows;
+  }
+  const labels={coherence:["Counter 0","Counter 1","Line 0 write owner","Line 1 write owner","Transfers between cores"],simd:['Logical count','Threshold','Examined','Vector mask (decimal)','Selected indices','Selected count','Current batch base index'],virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps,simd:simdSteps,coherence:coherenceSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
@@ -400,7 +427,7 @@
       if(checked[id]&&feedback.textContent===transferPrompt(id))feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function buildArtifacts(){
@@ -538,10 +565,35 @@
     host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
     host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
   }
+  function coherenceFigure(input,step){
+    const {addresses}=coherenceInput(input);
+    return '<table><thead><tr><th scope="col">Modeled line</th><th scope="col">Counters and values</th><th scope="col">Write owner</th></tr></thead><tbody>'+[0,1].map(line=>'<tr><th scope="row">'+(16*line)+'–'+(16*line+15)+'</th><td>'+esc(addresses.map((address,core)=>Math.floor(address/16)===line?'Counter '+core+': '+step.state[core]:null).filter(Boolean).join(' · ')||'No counter')+'</td><td>'+esc(step.state[2+line])+'</td></tr>').join('')+'</tbody></table>';
+  }
+  function coherenceModel(embedded){
+    const slice=slices.coherence,input=slice.inputs[0][0],initial=coherenceSteps(input)[0],e=window.COHERENCE_EVIDENCE;
+    const state=labels.coherence.map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
+    return '<section class="machine-model" data-machine-model="coherence" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How atomic counters may share a cache line':esc(slice.title))+'</h2>'+paragraph(slice.prereq)+paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+'<p>'+slice.related.map(([route,label])=>'<a href="#/chapter/'+route+'">'+esc(label)+'</a>').join(' · ')+'</p>'+
+      '<p>Hypothetical two private caches, 16-byte lines, four-byte counters at modeled aligned byte addresses 0 and 4 or 0 and 16. Only writes shown; a writer obtains exclusive write ownership, invalidating other write ownership. Ignore reads, eviction, other traffic, and protocol details. Initial acquisition does not count as a transfer. These are assumptions, not a physical measurement or a trace of the C driver. Predict totals and transfers before stepping.</p><label class="machine-input">Model input<select data-machine-input>'+slice.inputs.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')+'</select></label><p data-coherence-addresses>Counter 0: byte 0 · counter 1: byte 4</p>'+
+      '<div class="machine-code-pair"><section><h3>Complete original C files (read-only)</h3>'+e.sources.map(f=>'<h4>'+esc(f.path)+'</h4>'+code(f.text)).join('')+'</section><section><h3>Hypothetical write sequence</h3><ol class="machine-instructions" aria-label="Modeled writes" tabindex="0">'+coherenceInput(input).sequence.map(core=>'<li>Core '+core+' increments counter '+core+'</li>').join('')+'</ol><div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous write</button><button type="button" data-machine-move="1" aria-disabled="false">Next write</button></div></section></div>'+
+      '<p class="machine-step" aria-live="polite">Before writes · step 0 of 6</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div><p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(initial.flow)+'</span></p><figure class="machine-virtual" aria-label="Modeled cache lines"><div data-coherence-lines>'+coherenceFigure(input,initial)+'</div><figcaption>One write owner per modeled line. The table groups the counters by byte range.</figcaption></figure><h3>Modeled counters and line ownership</h3><dl class="machine-state">'+state+'</dl>'+paragraph(slice.application)+
+      '<details class="machine-evidence"><summary>Actual compiler listing and native C results</summary>'+paragraph(e.version+' · '+e.target+' · '+e.flags)+code(e.command)+code(e.assembly)+paragraph('Original and edited driver output:')+code(e.outputs)+paragraph('The driver tests actual joined totals. Its publication calls are sequential, illustrating the functions without claiming a measured concurrent schedule; the original atomics/3 example tests one-shot publication between threads. The driver does not force placement on particular cores or cache lines. Run the isolated checker in native Linux or Browser Linux. It does not modify draft files.')+code('python3 tools/check_machine_coherence.py --compiler gcc\npython3 tools/check_machine_coherence.py --compiler clang')+'<p><a href="#/linux">Open Browser Linux</a></p></details>'+transferMarkup('coherence')+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+  }
+  function updateCoherence(host,index){
+    const input=host.querySelector('[data-machine-input]').value,all=coherenceSteps(input),{addresses,sequence}=coherenceInput(input);
+    index=Math.max(0,Math.min(all.length-1,index));const step=all[index];host.dataset.step=String(index);
+    host.querySelector('[data-coherence-lines]').innerHTML=coherenceFigure(input,step);
+    host.querySelector('[data-coherence-addresses]').textContent='Counter 0: byte '+addresses[0]+' · counter 1: byte '+addresses[1];
+    host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{el.textContent='Core '+sequence[i]+' increments counter '+sequence[i];if(i===step.active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+    host.querySelector('.machine-step').textContent=(index===0?'Before writes':'Write '+index)+' · step '+index+' of '+(all.length-1);
+    host.querySelector('[data-machine-what]').textContent=step.what;host.querySelector('[data-machine-why]').textContent=step.why;host.querySelector('[data-machine-flow]').textContent=step.flow;
+    host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
+    host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
+  }
   function model(id,embedded=false){
     if(id==='pipeline')return pipelineModel(embedded);
     if(id==='virtual')return virtualModel(embedded);
     if(id==='simd')return simdModel(embedded);
+    if(id==='coherence')return coherenceModel(embedded);
     const build=id==='build',call=id==='call',loop=id==='loop',layout=id==='layout',locality=id==='locality',slice=slices[id],l=locality?{instructions:localityAccesses(slice.inputs[0][0])}:build?{instructions:buildStages}:call?callEvidence:loop?loopEvidence:layout?layoutEvidence:evidence.listings[id],initialSteps=steps(id,slice.inputs[0][0]),initial=initialSteps[0];
     const sourceMarkup=locality?'<p>Separate complete header, traversal functions and driver:</p>'+localityEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):layout?'<p>Separate complete header, functions and driver:</p>'+layoutEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):loop?'<p>Separate complete function and driver:</p>'+loopEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):call?'<p>Separate complete C files and driver:</p>'+callEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):build?'<p>These are separate files; do not combine them into one C source.</p>'+buildEvidence.sources.map(file=>'<h4>'+esc(file.path)+'</h4>'+code(file.text)).join(''):code(l.source);
     const optionList=slice.inputs.map(([v,text])=>'<option value="'+esc(v)+'">'+esc(text)+'</option>').join('');
@@ -575,6 +627,7 @@
     if(id==='pipeline'){updatePipeline(host,index);return;}
     if(id==='virtual'){updateVirtual(host,index);return;}
     if(id==='simd'){updateSimd(host,index);return;}
+    if(id==='coherence'){updateCoherence(host,index);return;}
     const all=steps(id,input);index=Math.max(0,Math.min(all.length-1,index));
     const s=all[index];host.dataset.step=String(index);
     host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{
