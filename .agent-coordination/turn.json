@@ -1,12 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "repository": "snowch/c-foundry",
+  "epoch": 1,
   "status": "IDLE",
   "run_id": "implementation-recovery-2026-11-30T21:45:59Z",
   "role": "implementation",
   "started_at": "2026-11-30T21:45:59Z",
+  "heartbeat_at": null,
+  "expires_at": null,
   "finished_at": "2026-11-30T21:45:59Z",
-  "outcome": "Owner-directed one-time revocation of review-2026-11-30T19:13:27Z. Original execution termination could not be verified. PR #102 at 2387e85fd92981df5cda6487856f4f32add0c446 has ten required jobs successful after owner retry; independent review and merge pending.",
+  "outcome": "Coordination migrated to renewable lease v2; prior implementation recovery recorded in schema-1 history. Original revoked reviewer execution termination not independently verified. Both schedules paused and v2 instructions installed before migration.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -74,5 +77,17 @@
     "https://github.com/snowch/c-foundry/actions/runs/46488271275",
     "https://github.com/snowch/c-foundry/commit/9e168aa509bb0af3b0da578d0ddec17435a49c1b",
     "https://github.com/snowch/c-foundry/actions/runs/46488271275/job/142205654512"
-  ]
+  ],
+  "recovery_history": [
+    {
+      "revoked_run_id": "review-2026-11-30T19:13:27Z",
+      "role": "review",
+      "started_at": "2026-11-30T19:13:27Z",
+      "revoked_at": "2026-11-30T21:45:59Z",
+      "reason": "Owner-directed one-time revocation of review-2026-11-30T19:13:27Z. Original execution termination could not be verified. PR #102 at 2387e85fd92981df5cda6487856f4f32add0c446 has ten required jobs successful after owner retry; independent review and merge pending.",
+      "previous_blob_sha": "ad1b57c3fa1b5ca43eb554ae43c563d418427c2f",
+      "recovery_run_id": "implementation-recovery-2026-11-30T21:45:59Z"
+    }
+  ],
+  "updated_at": "2026-11-30T21:46:48.804Z"
 }
