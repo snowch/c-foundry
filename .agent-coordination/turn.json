@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T15:10:26Z",
   "role": "review",
   "started_at": "2026-11-30T15:10:26Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review of PR #100 corrections and required CI.",
+  "finished_at": "2026-11-30T15:11:37.432Z",
+  "outcome": "PR #100 corrected head dba7a96161dbaa582ae94432e1fbac0f55814261: independently verified both assessment fixes and hosted native eight mutation checks; nine of ten required jobs green, package/guest recovery pending. No additional findings; exact-head review checkpoint posted, no approval or merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -56,6 +56,7 @@
     "https://github.com/snowch/c-foundry/actions/runs/46433260538",
     "https://github.com/snowch/c-foundry/pull/100#issuecomment-7281141366",
     "https://github.com/snowch/c-foundry/pull/100#issuecomment-7281853303",
-    "https://github.com/snowch/c-foundry/actions/runs/46440078400"
+    "https://github.com/snowch/c-foundry/actions/runs/46440078400",
+    "https://github.com/snowch/c-foundry/pull/100#issuecomment-7282585480"
   ]
 }
