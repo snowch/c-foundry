@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "review-2026-11-30T11:18:56.069Z",
-  "role": "review",
-  "started_at": "2026-11-30T11:18:56.069Z",
-  "finished_at": "2026-11-30T11:20:22.095Z",
-  "outcome": "PR #99 exact 315edb4d73a853b361cd333fb77d70a8b3680074 CHANGES_REQUESTED: independent full-width ID encoder oracle and invalid-save preservation gaps. Native and eight portability jobs passed; package guest recovery pending. No merge. #13/#50/#76–78 closed; agreed remaining scope continues.",
+  "status": "RUNNING",
+  "run_id": "implementation-2026-11-30T11:28:43Z",
+  "role": "implementation",
+  "started_at": "2026-11-30T11:28:43Z",
+  "finished_at": null,
+  "outcome": "Address Chapter 25 PR #99 requested validation coverage changes.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
