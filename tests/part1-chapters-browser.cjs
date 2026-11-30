@@ -2407,6 +2407,93 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.equal(await editor.inputValue(), original);
       await run(cases.starters[3]);
     }
+    if (chapter === 'pointers') {
+      await page.goto(url + '#/chapter/pointers/5');
+      const original = await editor.inputValue();
+      const draft = edited(original, [['x = 10, y = 42', 'x = 3, y = 8']]) + '\n// kept same-address swap draft';
+      await editor.fill(draft);
+      const extension = page.locator('.topic-extension');
+      if (!await extension.evaluate(element => element.open)) await extension.locator('summary').click();
+      assert.match(await page.locator('.topic-content p').filter({ hasText: 'Before editing or choosing Restore starter' }).textContent(), /^Before editing or choosing Restore starter, open Editor tools and choose Export/);
+      const instructions = await extension.locator(':scope > p').textContent();
+      assert.match(instructions, /^Before changing the swap or choosing Restore starter, open Editor tools and choose Export/);
+      assert.match(instructions, /Restoring the starter is optional before copying/);
+      assert.match(instructions, /paste your exported draft back/);
+      const source = await extension.locator('pre code').textContent();
+      assert.equal(source, fs.readFileSync('native/demos/format-forward.c', 'utf8'));
+      const tools = page.locator('#editor-tools');
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#download-button').click();
+      const download = await downloadPromise;
+      const savedPath = await download.path();
+      const exported = fs.readFileSync(savedPath, 'utf8');
+      assert.equal(exported, draft);
+      // Following the preceding repair exercise is optional. Export happened first.
+      await page.locator('#reset-button').click();
+      assert.equal(await editor.inputValue(), original);
+      await editor.fill(edited(original, [['*b = saved;', '(void)saved;\n    *b = *a;']]));
+      await run('42 42 7');
+      await editor.fill(edited(await editor.inputValue(), [['(void)saved;\n    *b = *a;', '*b = saved;']]));
+      assert.equal(await editor.inputValue(), original);
+      await run(cases.starters[4]);
+      // Copy the complete optional example directly, with no second reset.
+      await editor.fill(source);
+      await run('count=5 capacity=8\nlabel=Ada=7');
+      await editor.fill(edited(source, [['name[] = "Ada"', 'name[] = "Grace"']]));
+      await run('count=7 capacity=8\nlabel=Grace=7');
+      await editor.fill(edited(source, [['name[] = "Ada"', 'name[] = "Ada123"']]));
+      await run('count=8 capacity=8\nlabel did not fit');
+      await editor.fill(edited(source, [['name, 7', 'name, 123']]));
+      await run('count=7 capacity=8\nlabel=Ada=123');
+      const replaced = await editor.inputValue();
+      await page.reload();
+      assert.equal(await editor.inputValue(), replaced);
+      assert.equal(fs.readFileSync(savedPath, 'utf8'), draft);
+      if (!await tools.evaluate(element => element.open)) await tools.locator('summary').click();
+      await page.locator('#reset-button').click();
+      assert.equal(await editor.inputValue(), original);
+      await run(cases.starters[4]);
+      await editor.fill(fs.readFileSync(savedPath, 'utf8'));
+      await run('8 3 7');
+      await page.goto(url + '#/chapter/pointers/1');
+      const unrelated = (await editor.inputValue()) + '\n// retained pointer draft';
+      await editor.fill(unrelated);
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 120000 });
+      await context.setOffline(true);
+      try {
+        for (const [route, href, section, expected] of [
+          ['1', '#/manual/printf.3/SYNOPSIS', 'SYNOPSIS', /vsnprintf[\s\S]*va_list/],
+          ['4', '#/manual/printf.3/SYNOPSIS', 'SYNOPSIS', /restrict/],
+          ['5', '#/manual/printf.3/CAVEATS', 'CAVEATS', /overlap/],
+          ['5', '#/manual/printf.3/DESCRIPTION', 'DESCRIPTION', /va_list[\s\S]*va_end/],
+          ['5', '#/manual/printf.3/RETURN_VALUE', 'RETURN_VALUE', /truncat/]
+        ]) {
+          await page.goto(url + '#/chapter/pointers/' + route);
+          await page.locator('.topic-content a[href="' + href + '"]').click();
+          assert.match(await page.locator('#' + section).locator('..').textContent(), expected);
+          await page.goBack();
+        }
+        await page.goto(url + '#/chapter/pointers/5');
+        await page.reload();
+        assert.equal(await editor.inputValue(), exported);
+        assert.match(await page.locator('.topic-content').textContent(), /stdarg\(3\).*not included/);
+        const optional = page.locator('.topic-extension');
+        await optional.locator('summary').click();
+        assert.equal(await optional.locator('pre code').textContent(), source);
+        for (const width of [320, 390, 768]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+        await optional.screenshot({ path: 'test-results/pointers-format-forward-768.png' });
+        await page.goto(url + '#/chapter/pointers/1');
+        assert.equal(await editor.inputValue(), unrelated);
+      } finally {
+        await context.setOffline(false);
+        await page.setViewportSize({ width: 390, height: 900 });
+      }
+    }
     if (cases.nativeProject) {
       const command = 'make project PROJECT=' + cases.nativeProject;
       await page.goto(url + '#/chapter/' + chapter + '/practice');

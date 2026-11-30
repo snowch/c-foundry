@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1304067,
-  "sha256": "3d1230e0e29c75b3ee77eea948fb07bce9dbc769af6ec3ca51fe3d8f4dc0ccf5",
+  "bytes": 1306379,
+  "sha256": "1db890b6cba2249c09b305a751b9262db4ae6f7dacf7f838ede075127a72c171",
   "files": [
     {
       "path": "LICENSE",
@@ -1026,8 +1026,8 @@
     },
     {
       "path": "native/chapters/pointers/README.md",
-      "bytes": 21130,
-      "sha256": "968db06e04c22024dc08af7f6230a9d2cf5b4c8192e4fb2aaec5e0ff4dee0603"
+      "bytes": 27250,
+      "sha256": "df7efe70b00e0d2915180e8de965b16e2475527cb193aedf9fa33e1e5f532c7a"
     },
     {
       "path": "native/chapters/portable-c/README.md",
@@ -1233,6 +1233,11 @@
       "path": "native/demos/counter.c",
       "bytes": 1231,
       "sha256": "ed78e10765705b3d604585515c7f4459e97729c4bcb7274ca3e62e376c5ca45f"
+    },
+    {
+      "path": "native/demos/format-forward.c",
+      "bytes": 891,
+      "sha256": "c209326c01707ffcb2514d12d30c1c333a0a8c53a1c0e8cc734dba59ce56308f"
     },
     {
       "path": "native/demos/hello.c",
@@ -4670,6 +4675,11 @@
       "sha256": "b6069159880503b63513ea7be4232aa42d5036c6bb86527e5112402f816a9630"
     },
     {
+      "path": "tools/check_format_forward.py",
+      "bytes": 2343,
+      "sha256": "4b93524cb4cbae2bebafb3f9685b993b02acb72c1d118c4b2278d0b800eb2a04"
+    },
+    {
       "path": "tools/check_help.py",
       "bytes": 929,
       "sha256": "1ca8b6c99b97acf5474dae6e6e2b6a4588061cb1f826cf17352e3422ad28d0bf"
@@ -4861,8 +4871,8 @@
     },
     {
       "path": "tools/sync_readings.cjs",
-      "bytes": 8419,
-      "sha256": "dcc81779811bae58bcfc82981ac012f21e5318b6a1465e7c5d766d714e348eff"
+      "bytes": 8480,
+      "sha256": "aa9cee1298360b8aaba88417afe9bb077ee862a0fa3d490c662f63901d82c201"
     }
   ]
 }
