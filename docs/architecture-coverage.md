@@ -22,7 +22,7 @@ C Foundry teaches the local mechanisms; companion courses are optional.
 
 | execution/5 (prerequisites control-flow/3, values/5, execution/1) | Data dependencies, latency and throughput | Actual equivalent one/two accumulator C modulo sums, GCC x86-64 -O0/-O2 listings, empty/one/even/odd/wrap and edited output; hypothetical in-order single-issue two-cycle pipelined addition schedule, independent new four-value ready-cycle transfer. | Multiple partial sums during a row aggregation; no measured speedup. | Implemented; #81 independently approved, exact CI passed and merged at 2a320781 |
 
-| allocation/1 (prerequisites pointers/1, pointers/3, allocation lifetime) | Virtual addresses, pages, frames and permissions | Actual checked C17 copy of automatic and allocated arrays, original and literal edits at -O0/-O2; separate 16-byte-page model, noncontiguous frames and denied/unmapped access, novel 32-byte-page transfer. | Distinguish C buffer lifetime, cache line and logical database page from virtual mappings. | Implemented; independent review and exact hosted CI pending |
+| allocation/1 (prerequisites pointers/1, pointers/3, original allocation/1 example) | Virtual addresses, pages, frames and permissions | Actual checked C17 copy of automatic and allocated arrays, original and literal edits at -O0/-O2; separate 16-byte-page model, noncontiguous frames, permitted read/write and denied/unmapped access, novel 32-byte-page transfer. | Distinguish C buffer lifetime, cache line and logical database page from virtual mappings. | Implemented; independent review and exact hosted CI pending |
 
 Recorded evidence: `dist/machine-evidence.js` contains actual source SHA-256,
 full compiler listing, GCC version, target, command and independently executed

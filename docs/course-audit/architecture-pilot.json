@@ -920,7 +920,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Know pointer targets, array bounds and allocation lifetime. Review Chapters 6 and 7; the cache-line model is useful but not required.",
+      "replacement": "Review Chapter 6 lesson 1 (pointer targets), Chapter 6 lesson 3 (element stride and bounds), and run the original malloc example in Chapter 7 lesson 1. These are sufficient prerequisites. The cache-line model is optional.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -30070,7 +30070,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Know pointer targets, array bounds and allocation lifetime. Review Chapters 6 and 7; the cache-line model is useful but not required.",
+      "replacement": "Review Chapter 6 lesson 1 (pointer targets), Chapter 6 lesson 3 (element stride and bounds), and run the original malloc example in Chapter 7 lesson 1. These are sufficient prerequisites. The cache-line model is optional.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -30270,7 +30270,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Predict the VPN, offset, frame, permission and result before selecting Next stage. Compare reads at 47 and 48, then a denied write and an unmapped read.",
+      "replacement": "Predict the VPN, offset, frame, permission and result before selecting Next stage. Compare reads at 47 and 48, an allowed write at 46, a denied write at 52 and an unmapped read at 64. The write operation only tests whether this modeled byte-address translation is permitted. No C write or memory contents are simulated.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -30330,7 +30330,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "write52",
+      "replacement": "write46",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -30340,7 +30340,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Write virtual byte 52",
+      "replacement": "Write virtual byte 46",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -30350,13 +30350,33 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "read64",
+      "replacement": "write52",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture/virtual",
       "source": "dist/architecture.js",
       "field": "root/section[4]/label[6]/select[1]/option[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Write virtual byte 52",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/label[6]/select[1]/option[4]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "read64",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "root/section[4]/label[6]/select[1]/option[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31270,7 +31290,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "The complete C example copies four initialized local array elements into checked allocated storage, changes the allocated last element and sums both arrays. The pointer object has automatic storage duration; the allocation lasts until free. Predict both sums before testing the original and an edited FIRST value.",
+      "replacement": "Review Chapter 6 lesson 1 (pointer targets), Chapter 6 lesson 3 (element stride and bounds), and run the original malloc example in Chapter 7 lesson 1. These are sufficient prerequisites. The cache-line model is optional.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -31280,13 +31300,23 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
+      "replacement": "The complete C example copies four initialized local array elements into checked allocated storage, changes the allocated last element and sums both arrays. The pointer object has automatic storage duration; the allocation lasts until free. Predict both sums before testing the original and an edited FIRST value.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/p[3]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
       "replacement": "A typical operating system gives each process a virtual address space. An address names a byte in that space. A page is a range of virtual addresses; a page table describes mappings to physical frames and access permissions. A cache line is a unit of cache storage, and a TinyDB page is a database-format unit. They have different purposes. malloc manages allocations within the process; it need not request a new OS mapping for each object. The C example neither prints addresses nor observes page tables, physical placement, residency or timing.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[0]@href",
+      "field": "root/p[4]/a[0]@href",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31296,7 +31326,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[0]/#text[0]",
+      "field": "root/p[4]/a[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31306,7 +31336,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/#text[1]",
+      "field": "root/p[4]/#text[1]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31316,7 +31346,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[2]@href",
+      "field": "root/p[4]/a[2]@href",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31326,7 +31356,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[2]/#text[0]",
+      "field": "root/p[4]/a[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31336,7 +31366,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/#text[3]",
+      "field": "root/p[4]/#text[3]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31346,7 +31376,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[4]@href",
+      "field": "root/p[4]/a[4]@href",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31356,7 +31386,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[4]/#text[0]",
+      "field": "root/p[4]/a[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31366,7 +31396,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/#text[5]",
+      "field": "root/p[4]/#text[5]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31376,7 +31406,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[6]@href",
+      "field": "root/p[4]/a[6]@href",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31386,7 +31416,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[3]/a[6]/#text[0]",
+      "field": "root/p[4]/a[6]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31396,7 +31426,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[4]/#text[0]",
+      "field": "root/p[5]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31406,17 +31436,17 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[5]/#text[0]",
+      "field": "root/p[6]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Predict the VPN, offset, frame, permission and result before selecting Next stage. Compare reads at 47 and 48, then a denied write and an unmapped read.",
+      "replacement": "Predict the VPN, offset, frame, permission and result before selecting Next stage. Compare reads at 47 and 48, an allowed write at 46, a denied write at 52 and an unmapped read at 64. The write operation only tests whether this modeled byte-address translation is permitted. No C write or memory contents are simulated.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/#text[0]",
+      "field": "root/label[7]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31426,7 +31456,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[0]@value",
+      "field": "root/label[7]/select[1]/option[0]@value",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31436,7 +31466,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[0]/#text[0]",
+      "field": "root/label[7]/select[1]/option[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31446,7 +31476,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[1]@value",
+      "field": "root/label[7]/select[1]/option[1]@value",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31456,7 +31486,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[1]/#text[0]",
+      "field": "root/label[7]/select[1]/option[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31466,7 +31496,27 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[2]@value",
+      "field": "root/label[7]/select[1]/option[2]@value",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/label[7]/select[1]/option[2]/#text[0]",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Write virtual byte 46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "root/label[7]/select[1]/option[3]@value",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31476,7 +31526,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[2]/#text[0]",
+      "field": "root/label[7]/select[1]/option[3]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31486,7 +31536,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[3]@value",
+      "field": "root/label[7]/select[1]/option[4]@value",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31496,7 +31546,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/label[6]/select[1]/option[3]/#text[0]",
+      "field": "root/label[7]/select[1]/option[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31506,7 +31556,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[0]/h3[0]/#text[0]",
+      "field": "root/div[8]/section[0]/h3[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31516,7 +31566,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[0]/pre[1]/code[0]/#text[0]",
+      "field": "root/div[8]/section[0]/pre[1]/code[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31526,7 +31576,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/h3[0]/#text[0]",
+      "field": "root/div[8]/section[1]/h3[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31536,7 +31586,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/ol[1]@aria-label",
+      "field": "root/div[8]/section[1]/ol[1]@aria-label",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31546,7 +31596,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/ol[1]/li[0]/#text[0]",
+      "field": "root/div[8]/section[1]/ol[1]/li[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31556,7 +31606,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/ol[1]/li[1]/#text[0]",
+      "field": "root/div[8]/section[1]/ol[1]/li[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31566,7 +31616,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/ol[1]/li[2]/#text[0]",
+      "field": "root/div[8]/section[1]/ol[1]/li[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31576,7 +31626,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/ol[1]/li[3]/#text[0]",
+      "field": "root/div[8]/section[1]/ol[1]/li[3]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31586,7 +31636,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/div[2]/button[0]@aria-disabled",
+      "field": "root/div[8]/section[1]/div[2]/button[0]@aria-disabled",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31596,7 +31646,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/div[2]/button[0]/#text[0]",
+      "field": "root/div[8]/section[1]/div[2]/button[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31606,7 +31656,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/div[2]/button[1]@aria-disabled",
+      "field": "root/div[8]/section[1]/div[2]/button[1]@aria-disabled",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31616,7 +31666,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[7]/section[1]/div[2]/button[1]/#text[0]",
+      "field": "root/div[8]/section[1]/div[2]/button[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31626,7 +31676,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[8]@aria-live",
+      "field": "root/p[9]@aria-live",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31636,7 +31686,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[8]/#text[0]",
+      "field": "root/p[9]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31646,7 +31696,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[9]/dl[0]/dt[0]/#text[0]",
+      "field": "root/div[10]/dl[0]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31656,7 +31706,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[9]/dl[0]/dd[1]/#text[0]",
+      "field": "root/div[10]/dl[0]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31666,7 +31716,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[9]/dl[0]/dt[2]/#text[0]",
+      "field": "root/div[10]/dl[0]/dt[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31676,7 +31726,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/div[9]/dl[0]/dd[3]/#text[0]",
+      "field": "root/div[10]/dl[0]/dd[3]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31686,7 +31736,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[10]/strong[0]/#text[0]",
+      "field": "root/p[11]/strong[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31696,7 +31746,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[10]/span[1]/#text[0]",
+      "field": "root/p[11]/span[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31706,7 +31756,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]@aria-label",
+      "field": "root/figure[12]@aria-label",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31716,7 +31766,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/thead[0]/tr[0]/th[0]/#text[0]",
+      "field": "root/figure[12]/table[0]/thead[0]/tr[0]/th[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31726,7 +31776,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/thead[0]/tr[0]/th[1]/#text[0]",
+      "field": "root/figure[12]/table[0]/thead[0]/tr[0]/th[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31736,7 +31786,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/thead[0]/tr[0]/th[2]/#text[0]",
+      "field": "root/figure[12]/table[0]/thead[0]/tr[0]/th[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31746,7 +31796,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[0]@data-target",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[0]@data-target",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31756,7 +31806,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[0]/th[0]/#text[0]",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[0]/th[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31766,7 +31816,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[0]/td[1]/#text[0]",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[0]/td[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31776,7 +31826,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[0]/td[2]/#text[0]",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[0]/td[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31786,7 +31836,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[1]@data-target",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[1]@data-target",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31796,7 +31846,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[1]/th[0]/#text[0]",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[1]/th[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31806,7 +31856,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[1]/td[1]/#text[0]",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[1]/td[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31816,7 +31866,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/table[0]/tbody[1]/tr[1]/td[2]/#text[0]",
+      "field": "root/figure[12]/table[0]/tbody[1]/tr[1]/td[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31826,7 +31876,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/figure[11]/figcaption[1]/#text[0]",
+      "field": "root/figure[12]/figcaption[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31836,7 +31886,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/h3[12]/#text[0]",
+      "field": "root/h3[13]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31846,7 +31896,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[0]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[0]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31856,7 +31906,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[0]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[0]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31866,7 +31916,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[1]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[1]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31876,7 +31926,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[1]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[1]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31886,7 +31936,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[2]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[2]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31896,7 +31946,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[2]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[2]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31906,7 +31956,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[3]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[3]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31916,7 +31966,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[3]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[3]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31926,7 +31976,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[4]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[4]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31936,7 +31986,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[4]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[4]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31946,7 +31996,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[5]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[5]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31956,7 +32006,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[5]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[5]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31966,7 +32016,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[6]/dt[0]/#text[0]",
+      "field": "root/dl[14]/div[6]/dt[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31976,7 +32026,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/dl[13]/div[6]/dd[1]/#text[0]",
+      "field": "root/dl[14]/div[6]/dd[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31986,7 +32036,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[14]/#text[0]",
+      "field": "root/p[15]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -31996,7 +32046,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/summary[0]/#text[0]",
+      "field": "root/details[16]/summary[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32006,7 +32056,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[1]/#text[0]",
+      "field": "root/details[16]/p[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32016,7 +32066,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[2]/#text[0]",
+      "field": "root/details[16]/p[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32026,7 +32076,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[3]/a[0]@href",
+      "field": "root/details[16]/p[3]/a[0]@href",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32036,7 +32086,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[3]/a[0]/#text[0]",
+      "field": "root/details[16]/p[3]/a[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32046,7 +32096,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[3]/#text[1]",
+      "field": "root/details[16]/p[3]/#text[1]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32056,7 +32106,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[3]/a[2]@href",
+      "field": "root/details[16]/p[3]/a[2]@href",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32066,7 +32116,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[3]/a[2]/#text[0]",
+      "field": "root/details[16]/p[3]/a[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32076,7 +32126,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/p[4]/#text[0]",
+      "field": "root/details[16]/p[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32086,7 +32136,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/pre[5]/code[0]/#text[0]",
+      "field": "root/details[16]/pre[5]/code[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32096,7 +32146,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/details[6]/summary[0]/#text[0]",
+      "field": "root/details[16]/details[6]/summary[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32106,7 +32156,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/details[6]/p[1]/#text[0]",
+      "field": "root/details[16]/details[6]/p[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32116,7 +32166,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/details[15]/details[6]/pre[2]/code[0]/#text[0]",
+      "field": "root/details[16]/details[6]/pre[2]/code[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32126,7 +32176,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/h3[0]/#text[0]",
+      "field": "root/section[17]/h3[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32136,7 +32186,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/p[1]/#text[0]",
+      "field": "root/section[17]/p[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32146,7 +32196,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/pre[2]/code[0]/#text[0]",
+      "field": "root/section[17]/pre[2]/code[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32156,7 +32206,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[0]/#text[0]",
+      "field": "root/section[17]/form[3]/label[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32166,7 +32216,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[0]/input[1]@name",
+      "field": "root/section[17]/form[3]/label[0]/input[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32176,7 +32226,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[1]/#text[0]",
+      "field": "root/section[17]/form[3]/label[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32186,7 +32236,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[1]/input[1]@name",
+      "field": "root/section[17]/form[3]/label[1]/input[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32196,7 +32246,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[2]/#text[0]",
+      "field": "root/section[17]/form[3]/label[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32206,7 +32256,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[2]/input[1]@name",
+      "field": "root/section[17]/form[3]/label[2]/input[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32216,7 +32266,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[3]/#text[0]",
+      "field": "root/section[17]/form[3]/label[3]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32226,7 +32276,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[3]/input[1]@name",
+      "field": "root/section[17]/form[3]/label[3]/input[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32236,7 +32286,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/#text[0]",
+      "field": "root/section[17]/form[3]/label[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32246,7 +32296,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/select[1]@name",
+      "field": "root/section[17]/form[3]/label[4]/select[1]@name",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32256,7 +32306,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/select[1]/option[0]/#text[0]",
+      "field": "root/section[17]/form[3]/label[4]/select[1]/option[0]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32266,7 +32316,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/select[1]/option[1]@value",
+      "field": "root/section[17]/form[3]/label[4]/select[1]/option[1]@value",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32276,7 +32326,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/select[1]/option[1]/#text[0]",
+      "field": "root/section[17]/form[3]/label[4]/select[1]/option[1]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32286,7 +32336,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/select[1]/option[2]@value",
+      "field": "root/section[17]/form[3]/label[4]/select[1]/option[2]@value",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32296,7 +32346,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/label[4]/select[1]/option[2]/#text[0]",
+      "field": "root/section[17]/form[3]/label[4]/select[1]/option[2]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32306,7 +32356,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/form[3]/button[5]/#text[0]",
+      "field": "root/section[17]/form[3]/button[5]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32316,7 +32366,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/p[4]@role",
+      "field": "root/section[17]/p[4]@role",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32326,7 +32376,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/section[16]/p[4]/#text[0]",
+      "field": "root/section[17]/p[4]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -32336,7 +32386,7 @@
     {
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
-      "field": "root/p[17]/#text[0]",
+      "field": "root/p[18]/#text[0]",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -168597,6 +168647,856 @@
       "route": "/architecture/virtual",
       "source": "dist/architecture.js",
       "field": "input=read48/step=4/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "before translation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Virtual byte request → translation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before lookup: no table entry selected.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before translation.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The supplied virtual address and access type are known. The model has not yet split the address.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before translation · step 0 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=0/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Split virtual address into VPN and offset",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Virtual byte address → VPN and offset",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before lookup: no table entry selected.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Divide the virtual address by 16 and keep the remainder.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The quotient selects a virtual page; the offset identifies a byte within it.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 1 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=1/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Look up virtual page",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "VPN → page table lookup",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Selected virtual page 2.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Find the selected page in the table.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The table defines which physical frame backs this modeled virtual page.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "9",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 2 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=2/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Check access permission",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Mapping and operation → permission check",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Selected virtual page 2.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The access is permitted.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "This mapping permits the selected operation.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "9",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "read/write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 3 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=3/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Finish allowed translation or report fault",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Frame × 16 + offset → physical byte address",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Selected virtual page 2.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Combine frame base with the unchanged offset.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Multiply the frame number by 16 and add the offset. The mapping allows a write to this byte address; no memory update is simulated.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "9",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "read/write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "158",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 4 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/virtual",
+      "source": "dist/architecture.js",
+      "field": "input=write46/step=4/next disabled",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -172067,6 +172967,856 @@
       "route": "/chapter/allocation/1",
       "source": "dist/architecture.js (embedded)",
       "field": "input=read48/step=4/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "before translation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Virtual byte request → translation",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before lookup: no table entry selected.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before translation.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The supplied virtual address and access type are known. The model has not yet split the address.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before translation · step 0 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=0/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Split virtual address into VPN and offset",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Virtual byte address → VPN and offset",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Before lookup: no table entry selected.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Divide the virtual address by 16 and keep the remainder.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The quotient selects a virtual page; the offset identifies a byte within it.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 1 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=1/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Look up virtual page",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "VPN → page table lookup",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Selected virtual page 2.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Find the selected page in the table.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The table defines which physical frame backs this modeled virtual page.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "9",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 2 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=2/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Check access permission",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Mapping and operation → permission check",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Selected virtual page 2.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "The access is permitted.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "This mapping permits the selected operation.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "9",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "read/write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "—",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 3 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=3/next disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/highlight",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Finish allowed translation or report fault",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/movement",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Frame × 16 + offset → physical byte address",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/mapping caption",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Selected virtual page 2.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/page 2/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "true",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/page 3/selected",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/what",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Combine frame base with the unchanged offset.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/why",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Multiply the frame number by 16 and add the offset. The mapping allows a write to this byte address; no memory update is simulated.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Virtual byte address",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "46",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Operation",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Virtual page number",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "2",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Offset within page",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "14",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Physical frame",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "9",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Permission",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "read/write",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/Physical byte address / outcome",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "158",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/progress",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Translation stage 4 of 4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/previous disabled",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "false",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/allocation/1",
+      "source": "dist/architecture.js (embedded)",
+      "field": "input=write46/step=4/next disabled",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -176200,7 +177950,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Run `python3 tools/check_machine_virtual.py --compiler gcc` (or clang) from the course root. The checker compiles `virtual.c` with C17 at -O0 and -O2 and checks original and literal edited outputs in scratch files. The C example compares independent object contents and releases allocated storage. The course’s separate decimal 16-byte page model illustrates virtual-to-physical translation without reading actual page tables, residency or timing.",
+      "replacement": "Run `python3 tools/check_machine_virtual.py --compiler gcc` (or clang) from the course root. The checker compiles `virtual.c` with C17 at -O0 and -O2 and checks original and literal edited outputs in scratch files. The C example compares independent object contents and releases allocated storage. The course’s separate decimal 16-byte page model illustrates virtual-to-physical translation and permitted/denied byte accesses without performing memory updates or reading actual page tables, residency or timing. Review pointer targets (Chapter 6 lesson 1), element stride (Chapter 6 lesson 3) and the original malloc example in Chapter 7 lesson 1 before stepping.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -184150,7 +185900,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "| allocation/1 (prerequisites pointers/1, pointers/3, allocation lifetime) | Virtual addresses, pages, frames and permissions | Actual checked C17 copy of automatic and allocated arrays, original and literal edits at -O0/-O2; separate 16-byte-page model, noncontiguous frames and denied/unmapped access, novel 32-byte-page transfer. | Distinguish C buffer lifetime, cache line and logical database page from virtual mappings. | Implemented; independent review and exact hosted CI pending |",
+      "replacement": "| allocation/1 (prerequisites pointers/1, pointers/3, original allocation/1 example) | Virtual addresses, pages, frames and permissions | Actual checked C17 copy of automatic and allocated arrays, original and literal edits at -O0/-O2; separate 16-byte-page model, noncontiguous frames, permitted read/write and denied/unmapped access, novel 32-byte-page transfer. | Distinguish C buffer lifetime, cache line and logical database page from virtual mappings. | Implemented; independent review and exact hosted CI pending |",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {

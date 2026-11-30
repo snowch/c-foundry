@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1302037,
-  "sha256": "2afe6aaab68c703188e8047a9ca91231b50a64ee2446685a04af0569dd9f0afb",
+  "bytes": 1302103,
+  "sha256": "71bda1b4fb3da61f954da5dd5b417f11397e986a11fbabba10b750b260306aab",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 7797,
-      "sha256": "049e830fc406fd76a74365beacf694b690235362c93fcf5811ef2a4fcf829fb2"
+      "bytes": 7829,
+      "sha256": "d6e6184cbbe21d81857fce2b9eeab654a93e71f6d3c08694136cb864c3eb93a4"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 9226,
-      "sha256": "c65d529d3e1dc9a9c23106ab2b9139023f5fe2a202b5146c6ea823d6eb97e658"
+      "bytes": 9442,
+      "sha256": "36709c2b70fcac516c1a5d53b9d604a54b7481df47de1a3a0fa9dbec49d49283"
     },
     {
       "path": "native/architecture/branch.c",

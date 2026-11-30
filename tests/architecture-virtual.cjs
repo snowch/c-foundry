@@ -8,6 +8,7 @@ const prev=host.querySelector('[data-machine-move="-1"]'),next=host.querySelecto
 const cases=[
  ['read47',47,'read',2,15,9,'read/write','159'],
  ['read48',48,'read',3,0,4,'read only','64'],
+ ['write46',46,'write',2,14,9,'read/write','158'],
  ['write52',52,'write',3,4,4,'read only','no completed access'],
  ['read64',64,'read',4,0,'unmapped','no mapping','no completed access']
 ];
@@ -24,6 +25,8 @@ function checkModel(machine){
  }
 }
 checkModel(m);
+assert.deepEqual(Array.from(m.slices.virtual.inputs,([id])=>id),cases.map(c=>c[0]));
+assert.match(m.slices.virtual.prereq,/Chapter 6 lesson 1.*Chapter 6 lesson 3.*original malloc example in Chapter 7 lesson 1.*sufficient prerequisites/);
 const source=fs.readFileSync('native/architecture/virtual.c','utf8');
 assert.equal(host.querySelector('.machine-code-pair pre code').textContent,source);
 for(const c of cases){
@@ -56,7 +59,8 @@ assert.match(m.progressText(),/1 \/ 11/);
 const code=fs.readFileSync('dist/architecture.js','utf8');
 for(const [before,after] of [
  ['mapping.frame*16+offset','vpn*16+offset'],
- ["operation==='read'||mapping.permission==='read/write'","operation==='read'||mapping.permission==='read only'"]
+ ["operation==='read'||mapping.permission==='read/write'","operation==='read'||mapping.permission==='read only'"],
+ ["!!mapping&&(operation==='read'||mapping.permission==='read/write')","!!mapping&&operation==='read'"]
 ]){
  assert.ok(code.includes(before));w.eval(code.replace(before,after));assert.throws(()=>checkModel(w.cMachine));
 }

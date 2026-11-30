@@ -15,11 +15,20 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const a=await prev.boundingBox(),b=await next.boundingBox();
    assert.ok(a.height>=44&&b.height>=44&&b.x>a.x+a.width);
-   for(const [input,output] of [['read47','159'],['read48','64'],['write52','no completed access'],['read64','no completed access']]){
+   for(const [input,output] of [['read47','159'],['read48','64'],['write46','158'],['write52','no completed access'],['read64','no completed access']]){
     await model.locator('[data-machine-input]').selectOption(input);
     await expect(model.locator('[data-machine-value="6"]')).toHaveText('—');
     for(let i=0;i<4;i++)await next.tap();
     await expect(model.locator('[data-machine-value="6"]')).toHaveText(output);
+    if(input==='write46'){
+     await expect(model.locator('[data-virtual-page="2"]')).toHaveAttribute('data-target','true');
+     await expect(model.locator('[data-machine-value="2"]')).toHaveText('2');
+     await expect(model.locator('[data-machine-value="3"]')).toHaveText('14');
+     await expect(model.locator('[data-machine-value="4"]')).toHaveText('9');
+     await expect(model.locator('[data-machine-value="5"]')).toHaveText('read/write');
+     await expect(model.locator('[data-machine-why]')).toContainText('no memory update is simulated');
+     if(width===390)await model.locator('.machine-virtual').screenshot({path:'test-results/virtual-permitted-write-390.png'});
+    }
     await expect(next).toHaveAttribute('aria-disabled','true');await next.dispatchEvent('click');await expect(model).toHaveAttribute('data-step','4');
     await prev.focus();await page.keyboard.press('Enter');await expect(model.locator('[data-machine-value="6"]')).toHaveText('—');
    }
@@ -29,6 +38,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
   assert.equal(source,fs.readFileSync('native/architecture/virtual.c','utf8'));
   await page.goto(url+'#/chapter/allocation/1');
   await expect(model).toBeVisible();
+  await expect(model).toContainText('run the original malloc example in Chapter 7 lesson 1');
   const editor=page.locator('#editor'),original=await editor.inputValue(),draft=original+'\n// retained allocation draft';
   await editor.fill(draft);
   await page.locator('#editor-tools summary').click();

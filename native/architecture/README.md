@@ -172,4 +172,4 @@ physical native/guest timing.
 
 ## Virtual addresses and pages
 
-Run `python3 tools/check_machine_virtual.py --compiler gcc` (or clang) from the course root. The checker compiles `virtual.c` with C17 at -O0 and -O2 and checks original and literal edited outputs in scratch files. The C example compares independent object contents and releases allocated storage. The course’s separate decimal 16-byte page model illustrates virtual-to-physical translation without reading actual page tables, residency or timing.
+Run `python3 tools/check_machine_virtual.py --compiler gcc` (or clang) from the course root. The checker compiles `virtual.c` with C17 at -O0 and -O2 and checks original and literal edited outputs in scratch files. The C example compares independent object contents and releases allocated storage. The course’s separate decimal 16-byte page model illustrates virtual-to-physical translation and permitted/denied byte accesses without performing memory updates or reading actual page tables, residency or timing. Review pointer targets (Chapter 6 lesson 1), element stride (Chapter 6 lesson 3) and the original malloc example in Chapter 7 lesson 1 before stepping.
