@@ -173,3 +173,38 @@ physical native/guest timing.
 ## Virtual addresses and pages
 
 Run `python3 tools/check_machine_virtual.py --compiler gcc` (or clang) from the course root. The checker compiles `virtual.c` with C17 at -O0 and -O2 and checks original and literal edited outputs in scratch files. The C example compares independent object contents and releases allocated storage. The course’s separate decimal 16-byte page model illustrates virtual-to-physical translation and permitted/denied byte accesses without performing memory updates or reading actual page tables, residency or timing. Review pointer targets (Chapter 6 lesson 1), element stride (Chapter 6 lesson 3) and the original malloc example in Chapter 7 lesson 1 before stepping.
+
+## Stable selection with SIMD lanes (Chapter 24)
+
+`simd.h`, `simd.c` and `simd-driver.c` implement a score-column filter that
+returns storage indices, not IDs. Provide initialized input and a nonoverlapping
+output array with count entries. Empty input may use null pointers. The portable
+C reference and fallback never assume an ISA. The x86-64 SSE2 branch compares
+four unsigned scores by XOR-biasing the sign bit before a signed comparison;
+copying the valid bytes with memcpy avoids an alignment requirement at the
+source level. It emits selected indices in increasing lane order and compares
+the remaining scores individually.
+
+Run the actual compiler checker in native Linux or Browser Linux:
+
+```sh
+python3 tools/check_machine_simd.py --compiler gcc
+python3 tools/check_machine_simd.py --compiler clang
+```
+
+The checker runs both original and literal edited threshold (90 and 100)
+cases, forces the portable fallback, and compares independent expected index
+lists, including high-bit scores. On x86-64 it checks the actual SSE2 listing
+and detects defined wrong tail, comparison and lane-order variants. A 32-bit
+guest uses portable scalar C; this does not verify its physical SIMD hardware.
+For your own edit, save the existing driver first, then change threshold to 100.
+Build the actual source in a scratch directory:
+
+```sh
+work=$(mktemp -d)
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/simd.c native/architecture/simd-driver.c -o "$work/filter"
+"$work/filter"
+```
+
+The separate `#/architecture/simd` model illustrates logical lane/mask states,
+not timing or a live execution trace. No speedup is claimed.

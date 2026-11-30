@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),{instructions,trace}=require('./architecture-loop-oracle.cjs');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
-for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
+for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.LOOP_EVIDENCE;
 for(const file of e.sources){const raw=fs.readFileSync(file.path);assert.equal(file.text,raw.toString());assert.equal(file.sha256,crypto.createHash('sha256').update(raw).digest('hex'));}
 assert.deepEqual(JSON.parse(JSON.stringify(e.instructions)),instructions);
@@ -25,5 +25,5 @@ const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelabl
 const answers={zfback:'0',nextback:'addl %eax, %edx',zfexit:'1',nextexit:'movl %edx, %eax'};
 for(const [name,value] of Object.entries(answers))form.elements[name].value=value;
 for(const [name,wrong] of [['zfback','1'],['nextback','movl %edx, %eax'],['zfexit','0'],['nextexit','ret']]){form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:loop'),null);form.elements[name].value=answers[name];}
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/7 \/ 11/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/7 \/ 12/);
 dom.window.close();console.log('PASS actual recorded listings and independent complete four loop traces, zero/one/repeated paths, flags, next instruction and transfer');

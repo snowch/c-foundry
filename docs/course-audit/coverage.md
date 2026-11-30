@@ -8,12 +8,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2344 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
-| 5. Build TinyDB | 5 | 27 | 38 | 1954 |
+| 5. Build TinyDB | 5 | 27 | 38 | 1987 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2210 |
 | 7. Writing portable C | 4 | 27 | 36 | 2611 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1444 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **20165** |
+| **Total** | **44** | **227** | **325** | **20198** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -42,7 +42,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [21. A database from first principles](chapter-21.json) | 7 | 366 |
 | [22. Rows and in-memory tables](chapter-22.json) | 8 | 434 |
 | [23. Tokenizing and parsing commands](chapter-23.json) | 7 | 336 |
-| [24. Query execution](chapter-24.json) | 8 | 447 |
+| [24. Query execution](chapter-24.json) | 8 | 480 |
 | [25. Persistent storage](chapter-25.json) | 8 | 371 |
 | [26. Organizing pages](chapter-26.json) | 8 | 393 |
 | [27. B+ tree indexes](chapter-27.json) | 8 | 440 |
@@ -66,7 +66,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 ## Other audited surfaces
 
-- [Machine execution path](architecture-pilot.json): 18606 current items across 25 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
+- [Machine execution path](architecture-pilot.json): 19890 current items across 27 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 5468 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
 - [Landing and part hubs](shared-course-hubs.json): 2213 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
@@ -75,7 +75,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
-- [Course navigation and breadcrumbs](shared-navigation.json): 18294 current fields across 595 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
+- [Course navigation and breadcrumbs](shared-navigation.json): 18301 current fields across 596 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
 - [TinyDB capstone / checkpoints 1–2](tinydb-capstone.json): 781 current fields across the actual capstone route, Part 5 project entry, editable table/query starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 

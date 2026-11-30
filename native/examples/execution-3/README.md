@@ -8,7 +8,7 @@ Projection chooses the result fields. It does not remove fields from storage.
 
 Also editable and runnable inline in the browser course. Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft.
 
-The display loop prints id and name for every live row. score remains stored in the same Row objects. This direct C operator demonstration does not extend the SELECT * grammar to accept column lists. Ordinary SQL SELECT without DISTINCT can preserve multiple result rows with identical projected values; DISTINCT is separate.
+The display loop prints id and name for every live row. score remains stored in the same Row objects. This direct C operator demonstration does not extend the SELECT * grammar to accept column lists. Ordinary SQL SELECT without DISTINCT can preserve multiple result rows with identical projected values; DISTINCT is separate. An ordered index list from a filter can select which stored rows to project. A row index refers to the current storage position, not the primary key; projection is a separate operation.
 
 ### main.c
 
@@ -119,7 +119,7 @@ No. It controls the result representation, not the underlying row schema.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/execution/3). Replace t.rows[i].id in the printf argument with t.rows[i].score, keeping PRIu32 and the name argument. Predict the three output lines. Then add display(&t); before return 0 to verify the original IDs and all stored fields remain.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/execution/3). If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Replace t.rows[i].id in the printf argument with t.rows[i].score, keeping PRIu32 and the name argument. Predict the three output lines. Then add display(&t); before return 0 to verify the original IDs and all stored fields remain.
 
 **Extend the example:** Restore the starter. Replace the whole printf with printf("%" PRIu32 "\n", t.rows[i].score);. Predict 90, 80, 90 on three lines. Duplicate projected scores are retained. The example prints fields directly; a typed operator could instead return a bounded array of value records.
 

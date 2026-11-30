@@ -8,7 +8,7 @@ An aggregate combines rows into a summary. Decide on the empty-input result befo
 
 Also editable and runnable inline in the browser course. Run the named source files together inline or with GCC in Browser Linux. If you saved an earlier single-file draft, Reset loads the current tabs; Undo replacement restores your previous runnable draft.
 
-At most eight uint32_t scores sum to at most 8 × UINT32_MAX, which fits uint64_t. Accumulate in this wide type; convert sum to double before division to preserve a fractional result. The conditional divides only when count is nonzero. This direct C example chooses count=0, sum=0 and average=0.00 for empty input. Standard SQL COUNT(*) returns zero for an empty result, while SUM and AVG return NULL. This demo has no nullable fields or aggregate syntax.
+At most eight uint32_t scores sum to at most 8 × UINT32_MAX, which fits uint64_t. Accumulate in this wide type; convert sum to double before division to preserve a fractional result. The conditional divides only when count is nonzero. This direct C example chooses count=0, sum=0 and average=0.00 for empty input. Standard SQL COUNT(*) returns zero for an empty result, while SUM and AVG return NULL. This demo has no nullable fields or aggregate syntax. The previous SIMD filter finds selected indices; an aggregate may instead combine many values into one result. Distinguish independent comparisons from dependent accumulation and the separate pipeline model below.
 
 ### main.c
 
@@ -119,7 +119,7 @@ When the input count is nonzero. Empty input requires a separate result policy.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/execution/5). Change Ken’s score from 90 to 100. Predict count, sum and average before running. Explain why count stays fixed. Restore and remove all three checked insertion lines to observe the explicit empty policy.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/execution/5). If you have a draft, export the current source before restoring or editing; paste the saved draft back when finished. Change Ken’s score from 90 to 100. Predict count, sum and average before running. Explain why count stays fixed. Restore and remove all three checked insertion lines to observe the explicit empty policy.
 
 **Extend the example:** Restore the starter. Replace the three scores with UINT32_MAX (keep the three distinct IDs). Predict sum=12884901885 and average=4294967295.00. Verify that the 64-bit accumulator does not wrap.
 
