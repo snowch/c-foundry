@@ -6,7 +6,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 Separate portable data operations from the host that stores their bytes. A small interface makes dependencies and unsupported guarantees visible.
 
-core.c emits four fixed octets through a ByteSink callback. sink.h describes the signature and borrowed context; host.c implements a FILE adapter. main.c uses the interface with a temporary binary stream, checks flush, seek, every byte and close, then calls two limited sinks: capacity zero rejects without writing; capacity two writes a prefix and reports false. A false return means complete emission did not succeed, not that everything was rolled back. No callback or context ownership is transferred.
+core.c emits four fixed octets through a ByteSink callback. sink.h describes the signature and borrowed context; host.c implements a FILE adapter. main.c uses the interface with a temporary binary stream, checks flush, seek, every byte and close, then calls two limited sinks: capacity zero rejects without writing; capacity two writes a prefix and reports false. A false return means complete emission did not succeed, not that everything was rolled back. No callback or context ownership is transferred. Read the callback’s signature and return contract together. A portable adapter can choose its own diagnostic formatting, but the core’s byte sink does not depend on locale-specific output.
 
 ### Keep the portable rules behind an explicit host boundary
 
@@ -109,7 +109,7 @@ The platform adapter with a documented replacement contract. Replacement semanti
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/portable-c-4/main.c. Change partial capacity from 2 to 4 in its initializer. Run edited source in Linux. Expect short_rejected=0 short_bytes=4 prefix_ok=1; the zero-capacity case still rejects. Find the single callback invocation in core.c.
+**Try:** Edit the example in Browser Linux.  Save your current draft before restoring or editing, and paste it back when finished. In Browser Linux select native/examples/portable-c-4/main.c. Change partial capacity from 2 to 4 in its initializer. Run edited source in Linux. Expect short_rejected=0 short_bytes=4 prefix_ok=1; the zero-capacity case still rejects. Find the single callback invocation in core.c.
 
 **Extend the example:** Sketch separate POSIX and Win32 file-publication adapters. Document what each platform can establish about file contents and directory entries after successful synchronization.
 

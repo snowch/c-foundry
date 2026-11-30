@@ -2,7 +2,7 @@
 
 Part 7: Writing portable C. Teaching baseline: C17.
 
-Write a portable C17 data core and explicit host adapters. State byte width, encoding, line framing, numeric bounds, file modes and supported guarantees before using operating-system services. Compare the same independently specified fixture across toolchains; portability is a tested contract, not a claim about every C host.
+Write a portable C17 data core and explicit host adapters. State byte width, encoding, line framing, numeric bounds, file modes and supported guarantees before using operating-system services. Compare the same independently specified fixture across toolchains; portability is a tested contract, not a claim about every C host. Read manual contracts before choosing an API, and separate locale-dependent display from a portable stored representation.
 
 ## Outcomes
 
@@ -11,12 +11,13 @@ Write a portable C17 data core and explicit host adapters. State byte width, enc
 - Handle line endings, byte encodings, locale, bounded records, and numeric conversion.
 - Check stream errors and use stream positions without assuming text byte offsets.
 - Compile, link and execute specific capability probes; compare actual Linux, macOS and Windows fixture results, not platform-name guesses.
+- Adapt a documented formatting example, follow a numbered cross-reference and predict the C-locale result before running.
 
 ## 33.1 Standard library versus operating-system APIs
 
 Know which contract an API belongs to before calling it. Portable C is a language-and-library baseline, not a promise that every operating system offers the same services.
 
-ISO C includes streams (fopen, fread, fputs, fflush), string processing, allocation, time interfaces, and the limited signal() facility. POSIX provides additional process and clock APIs; Win32 has different process, handle and synchronization services. /proc is a Linux host interface, not a file format or an ISO C facility. tmpfile creates a temporary binary update stream; it can fail on any host. Reposition before changing from writing to reading. Put required OS-specific capabilities behind an explicit interface, not inside the parser.
+ISO C includes streams (fopen, fread, fputs, fflush), string processing, allocation, time interfaces, and the limited signal() facility. POSIX provides additional process and clock APIs; Win32 has different process, handle and synchronization services. /proc is a Linux host interface, not a file format or an ISO C facility. tmpfile creates a temporary binary update stream; it can fail on any host. Reposition before changing from writing to reading. Put required OS-specific capabilities behind an explicit interface, not inside the parser. Use the manual’s STANDARDS section to classify an interface, HISTORY to identify earlier versions, and SYNOPSIS to read the actual declaration. The Linux manual describes one implementation family; the inline C17 Wasm runtime and Browser Linux guest are distinct targets.
 
 ### Keep the portable rules behind an explicit host boundary
 
@@ -74,7 +75,7 @@ Reading Linux /proc to discover process state. The parser can operate on supplie
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  Open Browser Linux and select native/examples/portable-c-1/main.c in the source editor. Replace only the text portable in fputs with still portable and choose Run edited source in Linux. Expect still portable. Identify each ISO C call and the checks that prevent reading an unavailable line.
+**Try:** Edit the example in Browser Linux.  Save your current draft before restoring or editing, and paste it back when finished. Open Browser Linux and select native/examples/portable-c-1/main.c in the source editor. Replace only the text portable in fputs with still portable and choose Run edited source in Linux. Expect still portable. Identify each ISO C call and the checks that prevent reading an unavailable line.
 
 ### References and help
 
@@ -102,7 +103,7 @@ Fixed-width types simplify an external protocol only when their availability and
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-uint32_t exists only when an implementation supplies an exact-width unsigned type. This fixture requires it and CHAR_BIT == 8. For 0x01020304 the prescribed file octets are 04 03 02 01; the first byte is the least significant. The codec handles values and bytes, not native struct padding, alignment, order, or version compatibility.
+uint32_t exists only when an implementation supplies an exact-width unsigned type. This fixture requires it and CHAR_BIT == 8. For 0x01020304 the prescribed file octets are 04 03 02 01; the first byte is the least significant. The codec handles values and bytes, not native struct padding, alignment, order, or version compatibility. A formatted text example is not a byte encoding contract. The little-endian fixture explicitly fixes its bytes, independent of numeric locale or how printf displays a value.
 
 ### A file format chooses its byte order
 
@@ -175,13 +176,14 @@ No. Layout, padding, byte order, and other representation choices remain.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/2). In main.c change both 0x01020304 constants to 0x11223344. Run code. Expect bytes=68,51,34,17 value_ok=1 (hexadecimal 44 33 22 11). Explain why the encoder defines this order independently of host layout.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/2). Save your current draft before restoring or editing, and paste it back when finished. In main.c change both 0x01020304 constants to 0x11223344. Run code. Expect bytes=68,51,34,17 value_ok=1 (hexadecimal 44 33 22 11). Explain why the encoder defines this order independently of host layout.
 
 ### References and help
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
 - [Read stdio(3)](../../manuals/stdio.3.txt) (included) — stdio - standard input/output library functions
+- [Read printf(3)](../../manuals/printf.3.txt) (included) — Read conversion specifiers, required argument types, and the return value.
 - Course notes: fixed-width integers (included in the explanation above) — Check when exact-width types exist and which format macros match them.
 
 **Optional further reading (internet required):**
@@ -203,7 +205,7 @@ Probe the facility you need with the selected compiler and libraries. A platform
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-The source defaults CF_HAVE_MONOTONIC to zero and reports the monotonic service as unconfigured. tools/check_portability.py compiles and links a separately supplied clock_gettime(CLOCK_MONOTONIC, ...) program with the selected toolchain, then executes the successful probe and compiles and tests the configured example. A compile or link failure selects the explicit unavailable branch. A configured service may still return a runtime error. Defining _POSIX_C_SOURCE before headers requests POSIX declarations, not an implementation.
+The source defaults CF_HAVE_MONOTONIC to zero and reports the monotonic service as unconfigured. tools/check_portability.py compiles and links a separately supplied clock_gettime(CLOCK_MONOTONIC, ...) program with the selected toolchain, then executes the successful probe and compiles and tests the configured example. A compile or link failure selects the explicit unavailable branch. A configured service may still return a runtime error. Defining _POSIX_C_SOURCE before headers requests POSIX declarations, not an implementation. Feature-test macros request exposed declarations; compilation, linking and running a valid source establish evidence for that actual toolchain. A locale name is likewise a runtime capability, not guaranteed by a revision macro.
 
 ### Select a facility using evidence from the actual toolchain
 
@@ -254,7 +256,7 @@ Report that the required service is unavailable. A fallback may preserve a contr
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/3). Run the inline example (monotonic_configured=0). In Browser Linux run cd ~/work/c-foundry && make check-portability CC=gcc and repeat with CC=clang. Inspect the reported compile/link and execution evidence, or diagnostic if the probe fails. Inspect tools/check_portability.py for the exact probe. Compare the configured result with the conservative inline branch; do not infer capability from the compiler name.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/3). Save your current draft before restoring or editing, and paste it back when finished. Run the inline example (monotonic_configured=0). In Browser Linux run cd ~/work/c-foundry && make check-portability CC=gcc and repeat with CC=clang. Inspect the reported compile/link and execution evidence, or diagnostic if the probe fails. Inspect tools/check_portability.py for the exact probe. Compare the configured result with the conservative inline branch; do not infer capability from the compiler name.
 
 ### References and help
 
@@ -280,7 +282,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Separate portable data operations from the host that stores their bytes. A small interface makes dependencies and unsupported guarantees visible.
 
-core.c emits four fixed octets through a ByteSink callback. sink.h describes the signature and borrowed context; host.c implements a FILE adapter. main.c uses the interface with a temporary binary stream, checks flush, seek, every byte and close, then calls two limited sinks: capacity zero rejects without writing; capacity two writes a prefix and reports false. A false return means complete emission did not succeed, not that everything was rolled back. No callback or context ownership is transferred.
+core.c emits four fixed octets through a ByteSink callback. sink.h describes the signature and borrowed context; host.c implements a FILE adapter. main.c uses the interface with a temporary binary stream, checks flush, seek, every byte and close, then calls two limited sinks: capacity zero rejects without writing; capacity two writes a prefix and reports false. A false return means complete emission did not succeed, not that everything was rolled back. No callback or context ownership is transferred. Read the callback’s signature and return contract together. A portable adapter can choose its own diagnostic formatting, but the core’s byte sink does not depend on locale-specific output.
 
 ### Keep the portable rules behind an explicit host boundary
 
@@ -383,7 +385,7 @@ The platform adapter with a documented replacement contract. Replacement semanti
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/portable-c-4/main.c. Change partial capacity from 2 to 4 in its initializer. Run edited source in Linux. Expect short_rejected=0 short_bytes=4 prefix_ok=1; the zero-capacity case still rejects. Find the single callback invocation in core.c.
+**Try:** Edit the example in Browser Linux.  Save your current draft before restoring or editing, and paste it back when finished. In Browser Linux select native/examples/portable-c-4/main.c. Change partial capacity from 2 to 4 in its initializer. Run edited source in Linux. Expect short_rejected=0 short_bytes=4 prefix_ok=1; the zero-capacity case still rejects. Find the single callback invocation in core.c.
 
 **Extend the example:** Sketch separate POSIX and Win32 file-publication adapters. Document what each platform can establish about file contents and directory entries after successful synchronization.
 
@@ -413,7 +415,7 @@ Choose text mode for logical text and binary mode for specified bytes. Treat lin
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-Text mode may translate newline characters to the host representation; its saved position need not be a physical byte count. Binary mode preserves specified octets. The helper accepts an already complete field in writable storage with at least n+1 bytes; it removes one ending LF or CRLF, retains a lone CR and writes a terminating zero at the new end. It does not detect a truncated line.
+Text mode may translate newline characters to the host representation; its saved position need not be a physical byte count. Binary mode preserves specified octets. The helper accepts an already complete field in writable storage with at least n+1 bytes; it removes one ending LF or CRLF, retains a lone CR and writes a terminating zero at the new end. It does not detect a truncated line. The stored format’s line framing is explicit. Locale-specific display and platform text translation are separate concerns; do not infer a complete record from either.
 
 ### main.c
 
@@ -468,7 +470,7 @@ Binary mode, such as rb and wb. Binary mode avoids text-stream translations; the
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/5). Change lone from Ada\r to Ada with no ending; Run code and expect lone_cr=3. Separately use an empty string for lone; expect lone_cr=0. Explain why only a final LF (optionally preceded by CR) changes the length.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/5). Save your current draft before restoring or editing, and paste it back when finished. Change lone from Ada\r to Ada with no ending; Run code and expect lone_cr=3. Separately use an empty string for lone; expect lone_cr=0. Explain why only a final LF (optionally preceded by CR) changes the length.
 
 ### References and help
 
@@ -496,7 +498,7 @@ A path is interpreted by a host, not by the C language alone. Define filename po
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-Absolute path syntax, separators, case sensitivity, Unicode path APIs, reserved names, symlinks, and path length limits vary by filesystem and host configuration. Even Windows and macOS have configurable case behavior. strcmp comparing two names does not establish that the filesystem treats them as different files. The example constructs a bounded relative path for a documented Unix-like adapter and checks snprintf truncation; another adapter can use its host rules. The audit project uses an even narrower common ASCII basename policy, including Windows device-name exclusions, to make its supported set testable.
+Absolute path syntax, separators, case sensitivity, Unicode path APIs, reserved names, symlinks, and path length limits vary by filesystem and host configuration. Even Windows and macOS have configurable case behavior. strcmp comparing two names does not establish that the filesystem treats them as different files. The example constructs a bounded relative path for a documented Unix-like adapter and checks snprintf truncation; another adapter can use its host rules. The audit project uses an even narrower common ASCII basename policy, including Windows device-name exclusions, to make its supported set testable. The bounded snprintf result is a would-have-written count. The path policy does not depend on locale-specific formatting or case folding; keep that policy explicit even if a host accepts other names.
 
 ### main.c
 
@@ -541,7 +543,7 @@ No, filesystem case and identity rules are a separate contract. Names can compar
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/6). Change people.tdb to people-2.tdb in the first format_path call. Run code: path=data/people-2.tdb, truncated_rejected=1. The second call still preflights the original name against four bytes. Does this guarantee the host will accept the longer path? Explain.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/6). Save your current draft before restoring or editing, and paste it back when finished. Change people.tdb to people-2.tdb in the first format_path call. Run code: path=data/people-2.tdb, truncated_rejected=1. The second call still preflights the original name against four bytes. Does this guarantee the host will accept the longer path? Explain.
 
 ### References and help
 
@@ -570,7 +572,7 @@ Distinguish bytes, encoded characters, and locale-dependent classification. Make
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-A char may be signed, and passing a negative value other than EOF to isalpha, isspace, or toupper has undefined behavior. Convert a byte through unsigned char before classification. The C locale is available on hosted implementations, while installed locale names differ by host; a named UTF-8 locale is not universally present. This example sets the C locale and counts ASCII letters in a known UTF-8 byte sequence. Applying byte-wise ctype does not decode a multibyte character, perform Unicode case folding, or count user-perceived characters. UTF-8 validation and a byte-length limit are separate policies in the audit codec.
+A char may be signed, and passing a negative value other than EOF to isalpha, isspace, or toupper has undefined behavior. Convert a byte through unsigned char before classification. The C locale is available on hosted implementations, while installed locale names differ by host; a named UTF-8 locale is not universally present. This example sets the C locale and counts ASCII letters in a known UTF-8 byte sequence. Applying byte-wise ctype does not decode a multibyte character, perform Unicode case folding, or count user-perceived characters. UTF-8 validation and a byte-length limit are separate policies in the audit codec. Read [printf(3), EXAMPLES](https://snowch.github.io/c-foundry/#/manual/printf.3/EXAMPLES): the pi example uses %.5f to choose five digits after the radix; adapt the idea to a two-place display of a new reading. The date example also demonstrates that a format can depend on locale; its positional argument notation is not an ISO C17 guarantee. Follow [SEE ALSO](https://snowch.github.io/c-foundry/#/manual/printf.3/SEE_ALSO) to setlocale(3), then its SEE ALSO to localeconv(3). Section 3 means a library function, not Chapter 3. These two cross-references are included offline; external destinations or unavailable manual pages are labelled by the reader. Read [setlocale(3), DESCRIPTION](https://snowch.github.io/c-foundry/#/manual/setlocale.3/DESCRIPTION) for LC_NUMERIC and [localeconv(3), SYNOPSIS](https://snowch.github.io/c-foundry/#/manual/localeconv.3/SYNOPSIS) for locale.h and the struct lconv pointer. Read its [RETURN VALUE](https://snowch.github.io/c-foundry/#/manual/localeconv.3/RETURN_VALUE) before using decimal_point: the returned data may be overwritten, so do not modify it or retain it across later locale calls. The portable C locale uses a period; optional installed locale names and runtime behavior vary.
 
 ### main.c
 
@@ -606,7 +608,7 @@ Why are there 6 UTF-8 bytes but only 4 ASCII letters? Known UTF-8 sequence: Chlo
 
 The C-locale isalpha calls recognize C,h,l,o. The two UTF-8 bytes of é do not separately become Unicode letters. This byte-defined input is not a C-wide Unicode classifier. Illustration of the supplied example; edits do not update this picture.
 
-**Watch for:** Strlen counts bytes before a zero terminator, not Unicode characters. Setting a process-global locale also affects other library calls and needs coordination in threaded programs.
+**Watch for:** Strlen counts bytes before a zero terminator, not Unicode characters. Setting a process-global locale also affects other library calls and needs coordination in threaded programs. Compare [printf(3), ATTRIBUTES](https://snowch.github.io/c-foundry/#/manual/printf.3/ATTRIBUTES) (MT-Safe locale) with [setlocale(3), ATTRIBUTES](https://snowch.github.io/c-foundry/#/manual/setlocale.3/ATTRIBUTES) (MT-Unsafe const:locale env) and [localeconv(3), ATTRIBUTES](https://snowch.github.io/c-foundry/#/manual/localeconv.3/ATTRIBUTES) (MT-Unsafe race:localeconv locale). These are Linux documentation contracts, not ISO C guarantees. The extension is single-threaded and changes locale before formatting. Do not concurrently change the process-wide locale or use shared locale data without the required coordination; read the [offline attributes(7) course notes](https://snowch.github.io/c-foundry/#/reference/manual-attributes) and revisit this in Part 8.
 
 **Check:** What does casting to unsigned char before isalpha accomplish?
 
@@ -619,7 +621,33 @@ It makes any byte a valid classification argument. The cast satisfies the ctype 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/7). Replace the two bytes 0xc3, 0xa9 with 0x65; expect utf8_bytes=5 ascii_letters=5. Separately replace them with 0x20, 0x31 (space and digit); expect 6 bytes and 4 letters. Which definition of a letter is actually tested?
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/7). Save your current draft before restoring or editing, and paste it back when finished. Replace the two bytes 0xc3, 0xa9 with 0x65; expect utf8_bytes=5 ascii_letters=5. Separately replace them with 0x20, 0x31 (space and digit); expect 6 bytes and 4 letters. Which definition of a letter is actually tested?
+
+**Extend the example:** Manual transfer: adapt the example’s precision to a reading of 12.5. Predict the exact reading and the snprintf count (not including the terminating zero). Use Editor tools → Export to save the current draft before replacing main.c with the full source below. Run it, then change value from 12.5 to 0.25 and 1000.5, predicting the full text and count each time. The C locale uses a period; the result must fit the bounded buffer. Restore the original starter if desired or paste the saved draft back. In native Linux or Browser Linux run python3 tools/check_manual_locale.py --compiler gcc from the course root, and repeat with clang. This checker runs all three independent C-locale cases, checks the environment-selected C case and tries de_DE.UTF-8, which is optional. If unavailable, record that result; otherwise record the actual decimal point, display and byte count without assuming the same locale exists or behaves identically in the other runtime. The inline runner is a C17 Wasm environment, not the guest. The locale selection is local to this single program process; the checker does not modify course files or your environment. Keep database interchange formats independent of user display locale.
+
+```c
+#include <locale.h>
+#include <stdio.h>
+
+int main(void) {
+    /* Select a numeric locale before doing any work or starting threads. */
+    const char *requested = "C";
+    if (setlocale(LC_NUMERIC, requested) == NULL) {
+        puts("requested locale unavailable");
+        return 0;
+    }
+
+    const double value = 12.5;
+    char text[32];
+    int n = snprintf(text, sizeof text, "reading=%.2f", value);
+    if (n < 0 || (size_t)n >= sizeof text) return 1;
+
+    const struct lconv *format = localeconv();
+    printf("radix=%s\n", format->decimal_point);
+    printf("%s\ncount=%d\n", text, n);
+    return 0;
+}
+```
 
 ### References and help
 
@@ -646,7 +674,7 @@ Parse a bounded decimal field with a stated grammar, range checks, and full cons
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged.
+This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged. This decimal field accepts only ASCII digits and checks full consumption; it does not accept a locale-specific decimal separator. Keep this storage grammar distinct from a display format chosen in lesson 7.
 
 ### main.c
 
@@ -705,7 +733,7 @@ The conversion type may have a wider range than the destination. Conversion succ
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/8). Replace 4294967296 with 0000000001 in the second call; leave the length 10. Run code: overflow_rejected=0 retained=1; sign_rejected=1 sign_retained=7. For an empty span use length 0. Explain the difference between accepted leading zeros and rejected non-digits.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/portable-c/8). Save your current draft before restoring or editing, and paste it back when finished. Replace 4294967296 with 0000000001 in the second call; leave the length 10. Run code: overflow_rejected=0 retained=1; sign_rejected=1 sign_retained=7. For an empty span use length 0. Explain the difference between accepted leading zeros and rejected non-digits.
 
 ### References and help
 
@@ -730,7 +758,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Distinguish EOF from an I/O error, and treat a text-stream position as a saved cookie rather than an arithmetic byte offset.
 
-tmpfile creates a binary update stream in this fixture; fgetpos/fsetpos also provide portable saved-position operations for text streams. Keep fgetc's result in int; EOF can mean exhaustion or read error. After the loop, the lesson checks both feof and ferror before close. A text-mode position may encode stream state rather than a physical byte count, and fpos_t need not be an integer. The write/flush/seek sequence prepares this update stream for reading.
+tmpfile creates a binary update stream in this fixture; fgetpos/fsetpos also provide portable saved-position operations for text streams. Keep fgetc's result in int; EOF can mean exhaustion or read error. After the loop, the lesson checks both feof and ferror before close. A text-mode position may encode stream state rather than a physical byte count, and fpos_t need not be an integer. The write/flush/seek sequence prepares this update stream for reading. When adapting a manual example, identify the stream mode, each saved position and failure indicator before copying the code. A documented example does not remove the need to check I/O and close failures.
 
 ### main.c
 
@@ -775,7 +803,7 @@ Save and restore it with fgetpos/fsetpos. The position representation can carry 
 
 </details>
 
-**Try:** Edit the example in Browser Linux.  In Browser Linux select native/examples/portable-c-9/main.c. Change Ada\nGrace\n to Ada\nLinus, with no final newline. Run edited source in Linux. Expect revisited=1 clean_eof=1. Explain why both reads can still retrieve the final complete record before the EOF test.
+**Try:** Edit the example in Browser Linux.  Save your current draft before restoring or editing, and paste it back when finished. In Browser Linux select native/examples/portable-c-9/main.c. Change Ada\nGrace\n to Ada\nLinus, with no final newline. Run edited source in Linux. Expect revisited=1 clean_eof=1. Explain why both reads can still retrieve the final complete record before the EOF test.
 
 ### References and help
 
@@ -814,12 +842,14 @@ Build portable file and text interfaces in Browser Linux and interpret cross-pla
 2. Define filename, text-encoding, complete-record framing and error contracts. Compare the supplied byte codec, line strip and numeric parser against independent input/output examples.
 3. Run the existing zero- and partial-capacity sinks, then change the partial capacity to four. Explain why a false status does not imply rollback.
 4. Read the automated portable and portable-exchange jobs on GitHub Actions. Compare each producer's report and exact artifacts; distinguish local tests from other hosts.
+5. Follow printf(3), EXAMPLES and SEE ALSO to setlocale(3) and localeconv(3). Adapt the formatting example in lesson 7; predict the C-locale output and count, and run python3 tools/check_manual_locale.py --compiler gcc and repeat with clang. Record actual locale availability and contrast the formatted display with the byte/decimal storage grammar.
 
 ### Check your work
 
 - Reject numeric fields and incomplete output as specified and check preserved values separately. Explain a prefix write and the difference between string equality and filesystem identity.
 - Report actual compile/link and runtime results rather than assuming the service exists on a particular operating system.
 - At ~/work/c-foundry execute make check-portability CC=gcc and CC=clang; note which other producer/consumer fixtures CI verified.
+- Explain why MT-Safe locale does not permit concurrent locale changes, and why locale-dependent display is not a portable file format; distinguish observed named-locale behavior from the guaranteed C-locale case.
 
 Audit command (checks the documented portable target, not every extension):
 

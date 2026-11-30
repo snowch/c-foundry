@@ -201770,7 +201770,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "| execution/2 (prerequisites values/5, pointers/3, execution/1) | Independent SIMD lane comparisons, unsigned ordering, masks, stable indices and bounded scalar tail | Actual x86-64 GCC SSE2 listing and original/edited C results, forced portable fallback, high-bit/equality/empty/short/full/tail and two-batch oracles, defined wrong-result controls including missing batch base; separate four-lane model and independent transfer. | Separate score column, row indexes and logical count; no speedup claim. | Implemented; independent review and exact CI pending |",
+      "replacement": "| execution/2 (prerequisites values/5, pointers/3, execution/1) | Independent SIMD lane comparisons, unsigned ordering, masks, stable indices and bounded scalar tail | Actual x86-64 GCC SSE2 listing and original/edited C results, forced portable fallback, high-bit/equality/empty/short/full/tail and two-batch oracles, defined wrong-result controls including missing batch base; separate four-lane model and independent transfer. | Separate score column, row indexes and logical count; no speedup claim. | Implemented; #95 independently approved, exact CI passed and merged at 8e8941a5 |",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -201880,7 +201880,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Pilot #50 passed exact-head independent review and hosted CI and is merged. Stride #61 also merged after independent approval and hosted CI. Width #62 also merged after actual host/guest verification and exact hosted CI. Separate compilation #65 merged after exact hosted CI; call #66 and loop #68 also merged after independent review and exact CI; layout #69 also merged after independent review and exact CI; locality #72 passed independent review and exact CI and merged. The bounded dependency/latency slice #81 merged after independent review and all required CI. The virtual translation slice #90 merged after independent review and exact CI. The bounded SIMD filter slice is pending independent review and exact CI. Browser",
+      "replacement": "Pilot #50 passed exact-head independent review and hosted CI and is merged. Stride #61 also merged after independent approval and hosted CI. Width #62 also merged after actual host/guest verification and exact hosted CI. Separate compilation #65 merged after exact hosted CI; call #66 and loop #68 also merged after independent review and exact CI; layout #69 also merged after independent review and exact CI; locality #72 passed independent review and exact CI and merged. The bounded dependency/latency slice #81 merged after independent review and all required CI. The virtual translation slice #90 merged after independent review and exact CI. The bounded SIMD filter slice #95 merged after independent approval and all required exact-head CI. Browser",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
