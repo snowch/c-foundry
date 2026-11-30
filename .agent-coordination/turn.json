@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T14:15:49Z",
   "role": "review",
   "started_at": "2026-11-30T14:15:49Z",
-  "finished_at": null,
-  "outcome": "Independent exact-head review of Chapter 26 PR #100 and queue.",
+  "finished_at": "2026-11-30T14:17:40.492Z",
+  "outcome": "PR #100 exact head 29163dc466c1825d486ec17702daac57e712e22a reviewed; CHANGES_REQUESTED for embedded NUL and cross-page total-row capacity assessment gaps. Native logs verified; macOS cancelled, exchange skipped, package pending. No merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -53,6 +53,7 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7279645106",
     "https://github.com/snowch/c-foundry/pull/100",
     "https://github.com/snowch/c-foundry/pull/100#issuecomment-7280861011",
-    "https://github.com/snowch/c-foundry/actions/runs/46433260538"
+    "https://github.com/snowch/c-foundry/actions/runs/46433260538",
+    "https://github.com/snowch/c-foundry/pull/100#issuecomment-7281141366"
   ]
 }
