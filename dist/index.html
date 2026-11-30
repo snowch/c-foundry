@@ -107,7 +107,7 @@ cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c</pre>
 <h2 id="tinydb-checkpoint-three">Checkpoint 3: save and load portable rows</h2>
 <p>Keep your completed table.c and query.c. Add persistence.c in the same project. Review <a href="#/chapter/persistence">persistent storage</a>, including its separate TDB1 format and pager examples. The new TDB3 flat format preserves insertion order.</p>
 <h3>1. Inspect the byte contract</h3>
-<table class="lesson-table"><caption>TDB3 version 1 (eight-bit bytes)</caption><thead><tr><th scope="col">Field</th><th scope="col">Bytes</th><th scope="col">Meaning</th></tr></thead><tbody>
+<table class="capstone-format-table"><caption>TDB3 version 1 (eight-bit bytes)</caption><thead><tr><th scope="col">Field</th><th scope="col">Bytes</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><th scope="row">Magic</th><td>4</td><td>54 44 42 33 hexadecimal</td></tr>
 <tr><th scope="row">Version</th><td>1</td><td>01 hexadecimal</td></tr>
 <tr><th scope="row">Row count</th><td>1</td><td>0–16</td></tr>
