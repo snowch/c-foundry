@@ -2377,7 +2377,7 @@ async function verifyChapter(browser, url, chapter, cases) {
       try {
         for (const [route, href, section, expected] of [
           ['4', '#/manual/printf.3/SYNOPSIS', 'SYNOPSIS', /snprintf/],
-          ['4', '#/manual/printf.3/DESCRIPTION', 'DESCRIPTION', /Field width[\s\S]*Precision[\s\S]*Length modifier/],
+          ['4', '#/manual/printf.3/DESCRIPTION', 'DESCRIPTION', /Field\s+width[\s\S]*Precision[\s\S]*Length\s+modifier/],
           ['4', '#/manual/printf.3/RETURN_VALUE', 'RETURN_VALUE', /truncat/],
           ['4', '#/manual/printf.3/CAVEATS', 'CAVEATS', /overlap/],
           ['4', '#/manual/printf.3/BUGS', 'BUGS', /snprintf/],
