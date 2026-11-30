@@ -40,5 +40,5 @@ const form=host.querySelector('form'),submit=()=>form.dispatchEvent(new w.Event(
 const answers={stride:'12',offset:'44',address:'8236',result:'0'};
 for(const [name,v] of Object.entries(answers))form.elements[name].value=v;
 for(const [name,wrong] of [['stride','9'],['offset','40'],['address','8232'],['result','164']]){form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:layout'),null);form.elements[name].value=answers[name];}
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/8 \/ 10/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/8 \/ 11/);
 dom.window.close();console.log('PASS actual layout/listings and independent 24 field states, static byte ranges/padding, targets, boundary and novel transfer');

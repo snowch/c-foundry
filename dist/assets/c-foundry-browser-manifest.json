@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1300656,
-  "sha256": "6249a464a33a84577eb5b28e9a9e89de7b84fbc4d654617bd778b439c7b76f11",
+  "bytes": 1302103,
+  "sha256": "71bda1b4fb3da61f954da5dd5b417f11397e986a11fbabba10b750b260306aab",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 7175,
-      "sha256": "5fd9002ed67ad7f6ac3486f73c94e5e18b6fa3d43cc1d90f368d9abcd7d6ecd8"
+      "bytes": 7829,
+      "sha256": "d6e6184cbbe21d81857fce2b9eeab654a93e71f6d3c08694136cb864c3eb93a4"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 8743,
-      "sha256": "4e76a81f0909c9e27b23e59c3cc5a077a6f441502af97f82c93c416287da5beb"
+      "bytes": 9442,
+      "sha256": "36709c2b70fcac516c1a5d53b9d604a54b7481df47de1a3a0fa9dbec49d49283"
     },
     {
       "path": "native/architecture/branch.c",
@@ -840,14 +840,19 @@
       "sha256": "8bda3e1c79c03def89fd10757405ce03c804859c194418a0da80ead12abf7e01"
     },
     {
+      "path": "native/architecture/virtual.c",
+      "bytes": 562,
+      "sha256": "55d690a50e994b37a0e7a7ccf97b13e21b25c505f2a7b962e9d435fa45ec2a74"
+    },
+    {
       "path": "native/architecture/width.c",
       "bytes": 201,
       "sha256": "c971b2538266bfafc86940d77390a4f9081982831d110c88f9a10de52a7e58f8"
     },
     {
       "path": "native/chapters/allocation/README.md",
-      "bytes": 23732,
-      "sha256": "afc322f48f1d95b55edc2ab1faa59143d6ae115d7bd006c729c4650033926c3c"
+      "bytes": 25163,
+      "sha256": "af8c709388da0f3c07f36eb9f7e1e42dbcc63fd00cb6621027704d3e718fc701"
     },
     {
       "path": "native/chapters/arrays-strings/README.md",
@@ -4698,6 +4703,11 @@
       "path": "tools/check_machine_pipeline.py",
       "bytes": 4173,
       "sha256": "4e338010a3f47198f5682be367089ee4588a395b50a0b15407daff0675f0f871"
+    },
+    {
+      "path": "tools/check_machine_virtual.py",
+      "bytes": 1763,
+      "sha256": "6415710825780d771a2b06ad568e1baab4594ef04c18c1c58b6076f60de301b9"
     },
     {
       "path": "tools/check_manual_errors.py",

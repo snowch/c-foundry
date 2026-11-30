@@ -2,19 +2,20 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Allocate storage, keep track of who releases it and handle failed requests. Use array bounds, pointer arguments and string terminators from the previous chapters to build growable buffers.
+Allocate storage, keep track of who releases it and handle failed requests. Use array bounds, pointer arguments and string terminators from the previous chapters to build growable buffers. Connect allocation lifetime and ownership to the process address space in the machine model.
 
 ## Outcomes
 
 - Use malloc, calloc, realloc, and free with a clear owner.
 - Reject overflowing sizes and handle deterministic failure paths.
 - Build a growable array and understand the matching string-builder pattern.
+- Distinguish a C pointer and allocated object from a virtual page, physical frame and page-table mapping.
 
 ## 7.1 Stack storage and heap allocation
 
 An ordinary local array has automatic storage, so its lifetime ends when execution leaves its block. Use dynamic allocation when the lifetime needs to continue until an explicit release.
 
-`malloc` requests a number of bytes. It returns NULL on failure. Here `count * sizeof *values` computes space for count ints. The storage starts with indeterminate contents. The program checks for failure, writes each element before reading it and calls free after the final access. The owner is the code responsible for that release.
+`malloc` requests a number of bytes. It returns NULL on failure. Here `count * sizeof *values` computes space for count ints. The storage starts with indeterminate contents. The program checks for failure, writes each element before reading it and calls free after the final access. The owner is the code responsible for that release. The pointer variable and the allocated object have different lifetimes. On a typical OS, an address used by the process is virtual. An allocator may reuse existing mapped storage. [Follow virtual address translation](https://snowch.github.io/c-foundry/#/architecture/virtual) after the original example; the model maps invented addresses independently of this C program.
 
 ### Scope entry and object lifetime
 
@@ -94,7 +95,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Use calloc to allocate and zero the bytes of an array. Use realloc to request a new size and keep a live pointer until you know whether the request succeeded.
 
-For a nonzero size, `realloc` preserves the earlier contents up to the smaller of the old and new sizes on success. The returned pointer identifies the replacement allocation. Use that pointer for future access, even if the allocation stayed at the same address. On failure the original allocation stays live. Save the result in a temporary pointer to keep both outcomes usable.
+For a nonzero size, `realloc` preserves the earlier contents up to the smaller of the old and new sizes on success. The returned pointer identifies the replacement allocation. Use that pointer for future access, even if the allocation stayed at the same address. On failure the original allocation stays live. Save the result in a temporary pointer to keep both outcomes usable. Whether realloc returns a different address or the same one, C lifetime and ownership rules apply. A changed pointer value does not tell you which physical frame backs the replacement.
 
 ### main.c
 
@@ -182,7 +183,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Check that an array’s byte count fits in size_t before calling the allocator. A wrapped byte count can make the requested allocation smaller than the array.
 
-`SIZE_MAX` is the largest value of size_t. Divide it by `sizeof(int)` to get the largest int count that fits the byte calculation. Reject larger counts before multiplying. Handle a zero count according to the function’s contract. The helper returns NULL immediately when fail is true, giving a repeatable failure path without exhausting memory.
+`SIZE_MAX` is the largest value of size_t. Divide it by `sizeof(int)` to get the largest int count that fits the byte calculation. Reject larger counts before multiplying. Handle a zero count according to the function’s contract. The helper returns NULL immediately when fail is true, giving a repeatable failure path without exhausting memory. A size check prevents invalid arithmetic before a request. A successful allocation does not reveal physical page residency, and the simulated failure below does not measure memory pressure or trigger an actual OS fault.
 
 ### main.c
 
@@ -266,7 +267,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Ownership is a program convention explaining who releases an allocation. Copying a pointer does not copy the allocation or create another independent owner.
 
-A borrowed pointer lets a function access an object during a stated period. The caller keeps responsibility for that object. `copy_text` borrows source during the call. It returns a separate allocation on success and transfers responsibility for releasing the copy to the caller.
+A borrowed pointer lets a function access an object during a stated period. The caller keeps responsibility for that object. `copy_text` borrows source during the call. It returns a separate allocation on success and transfers responsibility for releasing the copy to the caller. Two pointer variables may name the same allocated object. Copying a pointer creates neither a second allocation nor a new page-table mapping.
 
 ### main.c
 
@@ -353,7 +354,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Length tells you how many elements are in use. Capacity tells you how many fit in the allocated buffer. A string also needs a byte for its zero terminator.
 
-This starter is a builder for a zero-terminated string. It begins with a null pointer, length zero and capacity zero. After initialization, `length + 1` fits within capacity. append receives the addresses of the pointer, length and capacity so it can update them. It borrows a separate zero-terminated suffix. Keep the suffix outside the builder’s storage because growing can end that storage’s lifetime and memcpy requires disjoint areas.
+This starter is a builder for a zero-terminated string. It begins with a null pointer, length zero and capacity zero. After initialization, `length + 1` fits within capacity. append receives the addresses of the pointer, length and capacity so it can update them. It borrows a separate zero-terminated suffix. Keep the suffix outside the builder’s storage because growing can end that storage’s lifetime and memcpy requires disjoint areas. Capacity is an application measure in bytes. The allocator and OS may use other units internally, including virtual pages. A cache line and a database-format page are separate concepts; an allocation can span one or more virtual pages.
 
 ### main.c
 
@@ -466,7 +467,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Chapter practice
 
-Allocate and release an array in the square-number exercise. Then practise growing an integer buffer while keeping length and capacity separate.
+Allocate and release an array in the square-number exercise. Then practise growing an integer buffer while keeping length and capacity separate. Keep length, capacity and lifetime separate from the OS mapping granularity.
 
 ### Allocate & release
 

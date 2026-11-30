@@ -25,5 +25,5 @@ const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelabl
 const answers={zfback:'0',nextback:'addl %eax, %edx',zfexit:'1',nextexit:'movl %edx, %eax'};
 for(const [name,value] of Object.entries(answers))form.elements[name].value=value;
 for(const [name,wrong] of [['zfback','1'],['nextback','movl %edx, %eax'],['zfexit','0'],['nextexit','ret']]){form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:loop'),null);form.elements[name].value=answers[name];}
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/7 \/ 10/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/7 \/ 11/);
 dom.window.close();console.log('PASS actual recorded listings and independent complete four loop traces, zero/one/repeated paths, flags, next instruction and transfer');

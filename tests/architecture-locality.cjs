@@ -39,5 +39,5 @@ for(const [name,value] of Object.entries(answer))form.elements[name].value=value
 for(const [name,wrong] of [['coordinate','a[0][2]'],['offset','12'],['line','0'],['misses','3'],['sum','20']]){
  form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:locality'),null);form.elements[name].value=answer[name];
 }
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/9 \/ 10/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/9 \/ 11/);
 dom.window.close();console.log('PASS actual locality source/listings and 52 independent source-access/cache states, stable matrix, boundaries and novel transfer');

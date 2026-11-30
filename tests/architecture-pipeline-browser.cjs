@@ -49,11 +49,11 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await model.getByRole('button',{name:'Previous cycle'}).click();await expect(model.locator('[data-pipeline-ready]').last()).toHaveText('—');
   await model.locator('.machine-evidence>summary').click();await expect(model.locator('.machine-evidence')).toContainText('nano native/architecture/pipeline-driver.c');await expect(model.locator('.machine-evidence')).toContainText('odd: one=34 two=34');
   const draft='// pipeline draft\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
-  await page.evaluate(()=>{for(const id of Object.keys(cMachine.slices).filter(id=>id!=='pipeline'))localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');});await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('9 / 10');
+  await page.evaluate(()=>{for(const id of Object.keys(cMachine.slices).filter(id=>id!=='pipeline'))localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');});await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('10 / 11');
   for(const [name,value] of Object.entries({second:'2',combine:'6',ready:'7',sum:'22'}))await model.locator('[name='+name+']').fill(value);
-  await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Not yet');await expect(model.locator('[data-machine-progress]')).toContainText('9 / 10');
+  await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Not yet');await expect(model.locator('[data-machine-progress]')).toContainText('10 / 11');
   await model.locator('[name=ready]').fill('8');await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Correct.');
-  await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});await context.setOffline(true);await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('10 / 10');await expect(page.locator('#editor')).toHaveValue(draft);
+  await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});await context.setOffline(true);await page.reload();await expect(model.locator('[data-machine-progress]')).toContainText('11 / 11');await expect(page.locator('#editor')).toHaveValue(draft);
   assert.deepEqual(errors,[]);await context.close();console.log('PASS actual pipeline schedules/ready states, stable diagram, responsive controls, independent transfer and offline draft');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
