@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-11-30T06:16:04Z",
   "role": "review",
   "started_at": "2026-11-30T06:16:04Z",
-  "finished_at": null,
-  "outcome": "Review corrected SIMD chapter #95 and dependent #96; verify exact-head CI and merge gates.",
+  "finished_at": "2026-11-30T06:18:11Z",
+  "outcome": "#95 independently approved exact b39bb65986d63a928f04067b3437e1b388eb0969, 10/10 required CI, actual guarded main merge verified 8e8941a5000879b86ee7d95b67145ffbf6bde7f6. #96 dependency merge handoff posted; old head 3ecc8b98 is nonmergeable and requires partner restack and fresh CI. #77/#78 remain open; no duplicate work.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -14,6 +14,9 @@
     "https://github.com/snowch/c-foundry/pull/95#issuecomment-7269831759",
     "https://github.com/snowch/c-foundry/actions/runs/46360204152",
     "https://github.com/snowch/c-foundry/pull/96#issuecomment-7269537204",
-    "https://github.com/snowch/c-foundry/actions/runs/46357139864"
+    "https://github.com/snowch/c-foundry/actions/runs/46357139864",
+    "https://github.com/snowch/c-foundry/pull/95#issuecomment-7270499350",
+    "https://github.com/snowch/c-foundry/commit/8e8941a5000879b86ee7d95b67145ffbf6bde7f6",
+    "https://github.com/snowch/c-foundry/pull/96#issuecomment-7270506489"
   ]
 }
