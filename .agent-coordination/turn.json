@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T00:46:59Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T00:46:59Z",
-  "finished_at": "2026-11-30T00:57:04Z",
-  "outcome": "PR #91 whole Chapter 5 (#78) f8fbdff4cc938bb6a40b65cdaf3e104382f192d8 READY_FOR_REVIEW; formatted-output manuals, bounded width/precision, length modifier and safe truncation mutation; local full suite, exact build/browser, actual guest GCC/Clang passed. CI 8/10, #89 10/10, #90 9/10. Three occupied slots, actual dependency merges and independent review pending.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T01:15:24Z",
+  "role": "review",
+  "started_at": "2026-11-30T01:15:24Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review and guarded integration of current chapter queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/91#issuecomment-7265711907",
     "https://github.com/snowch/c-foundry/actions/runs/46331654278",
