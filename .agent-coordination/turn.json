@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T04:55:41Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T04:55:41Z",
-  "finished_at": "2026-11-30T05:08:10Z",
-  "outcome": "Opened whole Chapter 33 PR #96, exact 3ecc8b9... manual EXAMPLES/SEE ALSO and locale contracts, corrected reproduced missing citation links (223 exact included destinations). All local npm/build/browser/host GCC/actual guest GCC and Clang checks passed, named locale behavior observed. #96 and #95 exact CI 9/10 each pending package, no new requested corrections. #96 depends on actual #95 merge; independent review required. #77 later application work remains.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T05:15:59Z",
+  "role": "review",
+  "started_at": "2026-11-30T05:15:59Z",
+  "finished_at": null,
+  "outcome": "Independent review of current #95/#96 heads and exact-head CI, dependency and acceptance evidence.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/92#issuecomment-7268655852",
     "https://github.com/snowch/c-foundry/actions/runs/46341686195",
