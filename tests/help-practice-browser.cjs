@@ -186,6 +186,18 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/PASS header diagnostic, actual link outcome, documented library and edited results/);
  }
  console.log('PASS actual guest GCC/Clang Chapter 9 math header and library contract');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_manual_standards.py --compiler ${cc} && echo __MANUAL_STANDARDS_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__MANUAL_STANDARDS_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/without requested feature macro: (?:compile rejected|compile\/link\/run passed)/);
+  assert.match(transcript,/C17 id=42: compile\/link\/run passed; needed=5/);
+  assert.match(transcript,/POSIX id=7: compile\/link\/run passed; id=7 \| needed=4/);
+  assert.match(transcript,/POSIX id=105: compile\/link\/run passed; id=105 \| needed=6/);
+  assert.match(transcript,/PASS documented C17 sizing and POSIX feature exposure/);
+ }
+ console.log('PASS actual guest GCC/Clang Chapter 31 standards and feature exposure');
+
 
 
 

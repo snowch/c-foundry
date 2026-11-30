@@ -8,7 +8,7 @@ Feature detection should test the facility you need. A standard-version test alo
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-This checks whether the claimed macro is at least 202311L; a provisional older C2x macro can coexist with implemented C23 features. Neither branch uses a C23 feature. An actual probe compiles a small source using the exact facility, then links and runs it where relevant. The standards-matrix command reports these stages and diagnostics separately; unsupported optional features do not imply the entire compiler is unusable. A fallback must preserve the actual needed contract.
+This checks whether the claimed macro is at least 202311L; a provisional older C2x macro can coexist with implemented C23 features. Neither branch uses a C23 feature. An actual probe compiles a small source using the exact facility, then links and runs it where relevant. The standards-matrix command reports these stages and diagnostics separately; unsupported optional features do not imply the entire compiler is unusable. A fallback must preserve the actual needed contract. Distinguish these checks: -std=c17 selects language rules, _POSIX_C_SOURCE requests a POSIX API surface, and the actual compile, link and run results establish support for the tested call. The inline WebAssembly runner uses its own C17 library; it is not the prepared Browser Linux guest and neither is necessarily your own host Linux/glibc. An included Linux manual is documentation, not runtime detection.
 
 ### Select a facility using evidence from the actual toolchain
 
@@ -57,7 +57,26 @@ A compile/link probe of that actual facility. Language and library support can v
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/standards-evolution/3). Run the starter, then run make standards-matrix in Browser Linux. Choose typeof_unqual under C17 and the available C23/C2x mode. Compare the actual compile/link/run stages and diagnostic from an unsupported configuration; do not infer support from a flag or macro alone.
 
-**Extend the example:** Use the explicit PROBES dictionary in tools/standards.py as positive and negative source templates. Record one working facility and one rejected mode/facility combination; preserve the diagnostic. A build may define a capability macro only after the relevant probe succeeds, with a separately tested fallback.
+**Extend the example:** Use the explicit PROBES dictionary in tools/standards.py as positive and negative source templates. Record one working facility and one rejected mode/facility combination; preserve the diagnostic. A build may define a capability macro only after the relevant probe succeeds, with a separately tested fallback. Manual transfer: read <a href="#/manual/printf.3/HISTORY">printf(3), HISTORY</a> and predict the C17 sizing result without allocating a destination. Use Editor tools → Export to save your current draft before replacing main.c with the complete source below. Run it; change id from 42 to 7 and then 105, predicting needed each time. Restore the starter if desired or paste back your saved draft. The default path is ISO C; it does not call dprintf at all. For actual POSIX verification, start Browser Linux, wait for Linux is ready, then from /root/work/c-foundry run python3 tools/check_manual_standards.py --compiler gcc and repeat with clang. The checker uses scratch files, first requests dprintf without the feature macro and records whether compilation rejects the call or the toolchain exposes it anyway, then compiles, links and runs the C17 and explicitly requested POSIX paths at all three values. POSIX emits an additional line through the stdout file descriptor; its return includes the newline, unlike the sizing call. Record actual outcomes; do not infer support from the manual or the mode flag. The checker does not overwrite your work.
+
+```c
+#include <stdio.h>
+#ifdef USE_POSIX
+#include <unistd.h>
+#endif
+
+int main(void) {
+    int id = 42;
+    int needed = snprintf(NULL, 0, "id=%d", id);
+    if (needed < 0) return 1;
+#ifdef USE_POSIX
+    int written = dprintf(STDOUT_FILENO, "id=%d\n", id);
+    if (written < 0 || written != needed + 1) return 1;
+#endif
+    printf("needed=%d\n", needed);
+    return 0;
+}
+```
 
 ### References and help
 
