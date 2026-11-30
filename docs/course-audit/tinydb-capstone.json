@@ -2159,7 +2159,7 @@
       "field": "#/capstone/section[13]/p[33]/#text[0]",
       "kind": "text",
       "original": null,
-      "replacement": "The successful line begins “PASS TinyDB checkpoint 3”. The caller tests use all three actual modules, compare exact bytes, verify empty/full and nonempty files and check every truncated prefix, malformed fields, stream errors and unchanged destination. The checkpoint does not add SQL grammar, pages, indexes or transactions.",
+      "replacement": "The successful line begins “PASS TinyDB checkpoint 3”. The caller tests use all three actual modules, compare exact bytes, verify empty/full and nonempty files and check every truncated prefix, malformed fields, stream errors and unchanged destination. A full-width ID fixture checks all four bytes when int can represent the value. Deliberately malformed table objects check that save rejects duplicate IDs, invalid scores and invalid names before changing existing file bytes. The checkpoint does not add SQL grammar, pages, indexes or transactions.",
       "disposition": "add",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -8306,7 +8306,7 @@
       "field": "line 86",
       "kind": "guide",
       "original": null,
-      "replacement": "full capacity and maximum name length. On Linux it checks actual stream",
+      "replacement": "full capacity and maximum name length. On targets that can represent ID",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8315,7 +8315,7 @@
       "field": "line 87",
       "kind": "guide",
       "original": null,
-      "replacement": "errors using a missing path, directory read and the system's /dev/full if",
+      "replacement": "0x01020304 as int, a separate save and load fixture checks all four ID bytes.",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8324,7 +8324,7 @@
       "field": "line 88",
       "kind": "guide",
       "original": null,
-      "replacement": "available, including buffered close and unbuffered write failures.",
+      "replacement": "The save caller deliberately constructs malformed table objects (unlike normal",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8333,7 +8333,7 @@
       "field": "line 89",
       "kind": "guide",
       "original": null,
-      "replacement": "The tests create only disposable scratch files. They do not simulate a",
+      "replacement": "db_insert usage): duplicate IDs, invalid scores, empty and fully nonterminated",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8342,7 +8342,16 @@
       "field": "line 90",
       "kind": "guide",
       "original": null,
-      "replacement": "power interruption. After your attempt, compare the separate reference:",
+      "replacement": "names, invalid count and zero ID. Every rejection must preserve the original",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 91",
+      "kind": "guide",
+      "original": null,
+      "replacement": "file bytes; do not open a file for truncating output before validating. On Linux it checks actual stream",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8351,7 +8360,7 @@
       "field": "line 92",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
+      "replacement": "errors using a missing path, directory read and the system's /dev/full if",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8360,7 +8369,7 @@
       "field": "line 93",
       "kind": "guide",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-persistence REFERENCE=1",
+      "replacement": "available, including buffered close and unbuffered write failures.",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8369,16 +8378,16 @@
       "field": "line 94",
       "kind": "guide",
       "original": null,
-      "replacement": "```",
+      "replacement": "The tests create only disposable scratch files. They do not simulate a",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 96",
+      "field": "line 95",
       "kind": "guide",
       "original": null,
-      "replacement": "This compiles all three separate reference modules and never replaces",
+      "replacement": "power interruption. After your attempt, compare the separate reference:",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8387,7 +8396,7 @@
       "field": "line 97",
       "kind": "guide",
       "original": null,
-      "replacement": "learner source. Use SANITIZE=1 on supported native hosts for executed-path",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8396,16 +8405,25 @@
       "field": "line 98",
       "kind": "guide",
       "original": null,
-      "replacement": "memory/undefined-behavior checks.",
+      "replacement": "make project PROJECT=tinydb-persistence REFERENCE=1",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 100",
+      "field": "line 99",
       "kind": "guide",
       "original": null,
-      "replacement": "## Preserve learner work",
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 101",
+      "kind": "guide",
+      "original": null,
+      "replacement": "This compiles all three separate reference modules and never replaces",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8414,7 +8432,7 @@
       "field": "line 102",
       "kind": "guide",
       "original": null,
-      "replacement": "In Browser Linux use nano native/projects/tinydb/persistence.c. Ctrl+O,",
+      "replacement": "learner source. Use SANITIZE=1 on supported native hosts for executed-path",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8423,16 +8441,7 @@
       "field": "line 103",
       "kind": "guide",
       "original": null,
-      "replacement": "Enter saves and Ctrl+X exits. The C compiler runs in the emulated Linux",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 104",
-      "kind": "guide",
-      "original": null,
-      "replacement": "guest; the inline Wasm runner has temporary files per run, and the bundled",
+      "replacement": "memory/undefined-behavior checks.",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8441,7 +8450,7 @@
       "field": "line 105",
       "kind": "guide",
       "original": null,
-      "replacement": "command-workspace TinyDB is a separate implementation.",
+      "replacement": "## Preserve learner work",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8450,7 +8459,7 @@
       "field": "line 107",
       "kind": "guide",
       "original": null,
-      "replacement": "Before stopping, export the entire work archive and verify the download.",
+      "replacement": "In Browser Linux use nano native/projects/tinydb/persistence.c. Ctrl+O,",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8459,7 +8468,16 @@
       "field": "line 108",
       "kind": "guide",
       "original": null,
-      "replacement": "Separately export your three learner modules before changing course versions:",
+      "replacement": "Enter saves and Ctrl+X exits. The C compiler runs in the emulated Linux",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 109",
+      "kind": "guide",
+      "original": null,
+      "replacement": "guest; the inline Wasm runner has temporary files per run, and the bundled",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8468,16 +8486,7 @@
       "field": "line 110",
       "kind": "guide",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 111",
-      "kind": "guide",
-      "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "replacement": "command-workspace TinyDB is a separate implementation.",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8486,7 +8495,7 @@
       "field": "line 112",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "Before stopping, export the entire work archive and verify the download.",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8495,85 +8504,13 @@
       "field": "line 113",
       "kind": "guide",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "Separately export your three learner modules before changing course versions:",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 114",
-      "kind": "guide",
-      "original": null,
-      "replacement": "```",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 116",
-      "kind": "guide",
-      "original": null,
-      "replacement": "If using an existing guest from an earlier course version, keep the prior",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 117",
-      "kind": "guide",
-      "original": null,
-      "replacement": "modules and export your work first. Use a fresh prepared guest for the new",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 118",
-      "kind": "guide",
-      "original": null,
-      "replacement": "bundle. For the intended course snapshot, restore the complete archive",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 119",
-      "kind": "guide",
-      "original": null,
-      "replacement": "only into a fresh session of that version using the setup guide. To migrate",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 120",
-      "kind": "guide",
-      "original": null,
-      "replacement": "to a newer prepared bundle, upload the intended modules separately under",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 121",
-      "kind": "guide",
-      "original": null,
-      "replacement": "their exact names, inspect each upload and destination and restore only",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 122",
-      "kind": "guide",
-      "original": null,
-      "replacement": "over untouched starters with confirmation:",
-      "disposition": "add",
-      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 124",
+      "field": "line 115",
       "kind": "guide",
       "original": null,
       "replacement": "```sh",
@@ -8582,34 +8519,34 @@
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 125",
+      "field": "line 116",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 126",
+      "field": "line 117",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 127",
+      "field": "line 118",
       "kind": "guide",
       "original": null,
-      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 128",
+      "field": "line 119",
       "kind": "guide",
       "original": null,
       "replacement": "```",
@@ -8618,10 +8555,82 @@
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 121",
+      "kind": "guide",
+      "original": null,
+      "replacement": "If using an existing guest from an earlier course version, keep the prior",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 122",
+      "kind": "guide",
+      "original": null,
+      "replacement": "modules and export your work first. Use a fresh prepared guest for the new",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 123",
+      "kind": "guide",
+      "original": null,
+      "replacement": "bundle. For the intended course snapshot, restore the complete archive",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 124",
+      "kind": "guide",
+      "original": null,
+      "replacement": "only into a fresh session of that version using the setup guide. To migrate",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 125",
+      "kind": "guide",
+      "original": null,
+      "replacement": "to a newer prepared bundle, upload the intended modules separately under",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 126",
+      "kind": "guide",
+      "original": null,
+      "replacement": "their exact names, inspect each upload and destination and restore only",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 127",
+      "kind": "guide",
+      "original": null,
+      "replacement": "over untouched starters with confirmation:",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 129",
+      "kind": "guide",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 130",
       "kind": "guide",
       "original": null,
-      "replacement": "If the third module did not yet exist in your earlier work, keep the",
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8630,7 +8639,7 @@
       "field": "line 131",
       "kind": "guide",
       "original": null,
-      "replacement": "new persistence starter. If the destination already contains edits, stop",
+      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8639,7 +8648,7 @@
       "field": "line 132",
       "kind": "guide",
       "original": null,
-      "replacement": "and reconcile them yourself. Verify each actual module and rerun all three",
+      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
@@ -8648,13 +8657,49 @@
       "field": "line 133",
       "kind": "guide",
       "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 135",
+      "kind": "guide",
+      "original": null,
+      "replacement": "If the third module did not yet exist in your earlier work, keep the",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 136",
+      "kind": "guide",
+      "original": null,
+      "replacement": "new persistence starter. If the destination already contains edits, stop",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 137",
+      "kind": "guide",
+      "original": null,
+      "replacement": "and reconcile them yourself. Verify each actual module and rerun all three",
+      "disposition": "add",
+      "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 138",
+      "kind": "guide",
+      "original": null,
       "replacement": "project checks. Never unpack the original course archive over learner work",
       "disposition": "add",
       "rationale": "Review exact byte format, prediction, stream boundary, cumulative caller and three-module backup/recovery."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 134",
+      "field": "line 139",
       "kind": "guide",
       "original": null,
       "replacement": "or replace newer tools with an old snapshot. Keep all backups until recovery",
@@ -8663,7 +8708,7 @@
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 135",
+      "field": "line 140",
       "kind": "guide",
       "original": null,
       "replacement": "is verified.",
@@ -9890,7 +9935,7 @@
       "field": "line 115",
       "kind": "C source",
       "original": null,
-      "replacement": "DbTable invalid = source;",
+      "replacement": "/* Deliberately malformed table objects test save's validation boundary.",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9899,7 +9944,7 @@
       "field": "line 116",
       "kind": "C source",
       "original": null,
-      "replacement": "invalid.count = DB_CAPACITY + 1;",
+      "replacement": "* Normal db_insert calls reject invalid fields and duplicate IDs. */",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9908,7 +9953,7 @@
       "field": "line 117",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
+      "replacement": "DbTable invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9917,7 +9962,7 @@
       "field": "line 118",
       "kind": "C source",
       "original": null,
-      "replacement": "check_bytes(expected, sizeof expected);",
+      "replacement": "invalid.count = DB_CAPACITY + 1;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9926,7 +9971,7 @@
       "field": "line 119",
       "kind": "C source",
       "original": null,
-      "replacement": "invalid = source;",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9935,7 +9980,7 @@
       "field": "line 120",
       "kind": "C source",
       "original": null,
-      "replacement": "invalid.rows[0].id = 0;",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9944,7 +9989,7 @@
       "field": "line 121",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9953,7 +9998,16 @@
       "field": "line 122",
       "kind": "C source",
       "original": null,
-      "replacement": "check_bytes(expected, sizeof expected);",
+      "replacement": "invalid.rows[0].id = 0;",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 123",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9962,7 +10016,7 @@
       "field": "line 124",
       "kind": "C source",
       "original": null,
-      "replacement": "/* Native Linux and the Linux guest expose these actual stream failures.",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9971,7 +10025,7 @@
       "field": "line 125",
       "kind": "C source",
       "original": null,
-      "replacement": "* Other hosts can still run the portable file contract above. */",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9980,7 +10034,7 @@
       "field": "line 126",
       "kind": "C source",
       "original": null,
-      "replacement": "#if defined(__linux__)",
+      "replacement": "invalid.rows[1].id = invalid.rows[0].id;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9989,7 +10043,7 @@
       "field": "line 127",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_load(&destination, \".\") == FILE_IO);",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -9998,7 +10052,7 @@
       "field": "line 128",
       "kind": "C source",
       "original": null,
-      "replacement": "equal(&destination, &before);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10007,7 +10061,7 @@
       "field": "line 129",
       "kind": "C source",
       "original": null,
-      "replacement": "FILE *full = fopen(\"/dev/full\", \"wb\");",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10016,7 +10070,7 @@
       "field": "line 130",
       "kind": "C source",
       "original": null,
-      "replacement": "if (full) {",
+      "replacement": "invalid.rows[0].score = 101;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10025,7 +10079,7 @@
       "field": "line 131",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(setvbuf(full, NULL, _IOFBF, BUFSIZ) == 0);",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10034,7 +10088,7 @@
       "field": "line 132",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 1);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10043,7 +10097,7 @@
       "field": "line 133",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(fclose(full) != 0);",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10052,7 +10106,7 @@
       "field": "line 134",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_save(&source, \"/dev/full\") == FILE_IO);",
+      "replacement": "invalid.rows[0].score = -1;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10061,7 +10115,7 @@
       "field": "line 135",
       "kind": "C source",
       "original": null,
-      "replacement": "full = fopen(\"/dev/full\", \"wb\");",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10070,7 +10124,7 @@
       "field": "line 136",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(full);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10079,7 +10133,7 @@
       "field": "line 137",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(setvbuf(full, NULL, _IONBF, 0) == 0);",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10088,7 +10142,7 @@
       "field": "line 138",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 0 && ferror(full));",
+      "replacement": "invalid.rows[0].name[0] = '\\0';",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10097,7 +10151,7 @@
       "field": "line 139",
       "kind": "C source",
       "original": null,
-      "replacement": "(void)fclose(full);",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10106,7 +10160,7 @@
       "field": "line 140",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS actual Linux unbuffered write failure\");",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10115,7 +10169,7 @@
       "field": "line 141",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS actual Linux buffered close failure and save failure\");",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10124,7 +10178,7 @@
       "field": "line 142",
       "kind": "C source",
       "original": null,
-      "replacement": "}",
+      "replacement": "memset(invalid.rows[0].name, 'X', sizeof invalid.rows[0].name);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10133,7 +10187,7 @@
       "field": "line 143",
       "kind": "C source",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10142,7 +10196,7 @@
       "field": "line 144",
       "kind": "C source",
       "original": null,
-      "replacement": "db_init(&source);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10151,16 +10205,7 @@
       "field": "line 145",
       "kind": "C source",
       "original": null,
-      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id)",
-      "disposition": "add",
-      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
-    },
-    {
-      "source": "native/projects/tinydb/persistence-tests.c",
-      "field": "line 146",
-      "kind": "C source",
-      "original": null,
-      "replacement": "CHECK(db_insert(&source, id, \"1234567890123456789012345678901\", 0) == DB_OK);",
+      "replacement": "puts(\"PASS invalid save inputs rejected before changing exact destination bytes\");",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10169,7 +10214,7 @@
       "field": "line 147",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_save(&source, \"saved.tdb\") == FILE_OK);",
+      "replacement": "/* Native Linux and the Linux guest expose these actual stream failures.",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10178,7 +10223,7 @@
       "field": "line 148",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(db_load(&destination, \"saved.tdb\") == FILE_OK);",
+      "replacement": "* Other hosts can still run the portable file contract above. */",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10187,7 +10232,7 @@
       "field": "line 149",
       "kind": "C source",
       "original": null,
-      "replacement": "equal(&source, &destination);",
+      "replacement": "#if defined(__linux__)",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10196,7 +10241,7 @@
       "field": "line 150",
       "kind": "C source",
       "original": null,
-      "replacement": "CHECK(remove(\"saved.tdb\") == 0 && remove(\"fixture.tdb\") == 0);",
+      "replacement": "CHECK(db_load(&destination, \".\") == FILE_IO);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10205,7 +10250,7 @@
       "field": "line 151",
       "kind": "C source",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 3: portable bytes, cumulative query/table, roundtrip, validation and unchanged destination\");",
+      "replacement": "equal(&destination, &before);",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
@@ -10214,13 +10259,409 @@
       "field": "line 152",
       "kind": "C source",
       "original": null,
-      "replacement": "return 0;",
+      "replacement": "FILE *full = fopen(\"/dev/full\", \"wb\");",
       "disposition": "add",
       "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
     },
     {
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 153",
+      "kind": "C source",
+      "original": null,
+      "replacement": "if (full) {",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 154",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(setvbuf(full, NULL, _IOFBF, BUFSIZ) == 0);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 155",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 1);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 156",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(fclose(full) != 0);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 157",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_save(&source, \"/dev/full\") == FILE_IO);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 158",
+      "kind": "C source",
+      "original": null,
+      "replacement": "full = fopen(\"/dev/full\", \"wb\");",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 159",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(full);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 160",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(setvbuf(full, NULL, _IONBF, 0) == 0);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 161",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 0 && ferror(full));",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 162",
+      "kind": "C source",
+      "original": null,
+      "replacement": "(void)fclose(full);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 163",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS actual Linux unbuffered write failure\");",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 164",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS actual Linux buffered close failure and save failure\");",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 165",
+      "kind": "C source",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 166",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 167",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#if INT_MAX >= 0x01020304",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 168",
+      "kind": "C source",
+      "original": null,
+      "replacement": "/* Every ID byte is nonzero. Compare the encoder to an independent",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 169",
+      "kind": "C source",
+      "original": null,
+      "replacement": "* fixture and separately decode those literal bytes into a live table. */",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 170",
+      "kind": "C source",
+      "original": null,
+      "replacement": "const unsigned char wide[] = {",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 171",
+      "kind": "C source",
+      "original": null,
+      "replacement": "0x54,0x44,0x42,0x33,1,1,",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 172",
+      "kind": "C source",
+      "original": null,
+      "replacement": "0x01,0x02,0x03,0x04,42,2,'B','o'",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 173",
+      "kind": "C source",
+      "original": null,
+      "replacement": "};",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 174",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 175",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, 0x01020304, \"Bo\", 42) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 176",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_save(&source, \"saved.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 177",
+      "kind": "C source",
+      "original": null,
+      "replacement": "check_bytes(wide, sizeof wide);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 178",
+      "kind": "C source",
+      "original": null,
+      "replacement": "put_file(wide, sizeof wide);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 179",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&destination);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 180",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&destination, 99, \"Keep\", 20) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 181",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_load(&destination, \"fixture.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 182",
+      "kind": "C source",
+      "original": null,
+      "replacement": "equal(&source, &destination);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 183",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(destination.count == 1 && destination.rows[0].id == 0x01020304 &&",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 184",
+      "kind": "C source",
+      "original": null,
+      "replacement": "destination.rows[0].score == 42 &&",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 185",
+      "kind": "C source",
+      "original": null,
+      "replacement": "strcmp(destination.rows[0].name, \"Bo\") == 0);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 186",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS independent full-width ID fixture: 01 02 03 04\");",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 187",
+      "kind": "C source",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 188",
+      "kind": "C source",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 189",
+      "kind": "C source",
+      "original": null,
+      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id)",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 190",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, id, \"1234567890123456789012345678901\", 0) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 191",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_save(&source, \"saved.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 192",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(db_load(&destination, \"saved.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 193",
+      "kind": "C source",
+      "original": null,
+      "replacement": "equal(&source, &destination);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 194",
+      "kind": "C source",
+      "original": null,
+      "replacement": "CHECK(remove(\"saved.tdb\") == 0 && remove(\"fixture.tdb\") == 0);",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 195",
+      "kind": "C source",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 3: portable bytes, cumulative query/table, roundtrip, validation and unchanged destination\");",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 196",
+      "kind": "C source",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Check independent byte oracle, bounded roundtrips, actual stream failures and complete validation with logical-state preservation."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 197",
       "kind": "C source",
       "original": null,
       "replacement": "}",

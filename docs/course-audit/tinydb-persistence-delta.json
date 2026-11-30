@@ -6743,7 +6743,7 @@
       "source": "dist/index.html",
       "field": "#/capstone/section[13]/p[33]/#text[0]",
       "original": null,
-      "replacement": "The successful line begins “PASS TinyDB checkpoint 3”. The caller tests use all three actual modules, compare exact bytes, verify empty/full and nonempty files and check every truncated prefix, malformed fields, stream errors and unchanged destination. The checkpoint does not add SQL grammar, pages, indexes or transactions.",
+      "replacement": "The successful line begins “PASS TinyDB checkpoint 3”. The caller tests use all three actual modules, compare exact bytes, verify empty/full and nonempty files and check every truncated prefix, malformed fields, stream errors and unchanged destination. A full-width ID fixture checks all four bytes when int can represent the value. Deliberately malformed table objects check that save rejects duplicate IDs, invalid scores and invalid names before changing existing file bytes. The checkpoint does not add SQL grammar, pages, indexes or transactions.",
       "disposition": "add",
       "rationale": "Describe available versus planned checkpoints, actual format, controls and explicit three-module backup without overwriting learner data."
     },
@@ -7463,7 +7463,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 86",
       "original": null,
-      "replacement": "full capacity and maximum name length. On Linux it checks actual stream",
+      "replacement": "full capacity and maximum name length. On targets that can represent ID",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7471,7 +7471,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 87",
       "original": null,
-      "replacement": "errors using a missing path, directory read and the system's /dev/full if",
+      "replacement": "0x01020304 as int, a separate save and load fixture checks all four ID bytes.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7479,7 +7479,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 88",
       "original": null,
-      "replacement": "available, including buffered close and unbuffered write failures.",
+      "replacement": "The save caller deliberately constructs malformed table objects (unlike normal",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7487,7 +7487,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 89",
       "original": null,
-      "replacement": "The tests create only disposable scratch files. They do not simulate a",
+      "replacement": "db_insert usage): duplicate IDs, invalid scores, empty and fully nonterminated",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7495,7 +7495,15 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 90",
       "original": null,
-      "replacement": "power interruption. After your attempt, compare the separate reference:",
+      "replacement": "names, invalid count and zero ID. Every rejection must preserve the original",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 91",
+      "original": null,
+      "replacement": "file bytes; do not open a file for truncating output before validating. On Linux it checks actual stream",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7503,7 +7511,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 92",
       "original": null,
-      "replacement": "```sh",
+      "replacement": "errors using a missing path, directory read and the system's /dev/full if",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7511,7 +7519,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 93",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-persistence REFERENCE=1",
+      "replacement": "available, including buffered close and unbuffered write failures.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7519,15 +7527,15 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 94",
       "original": null,
-      "replacement": "```",
+      "replacement": "The tests create only disposable scratch files. They do not simulate a",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 96",
+      "field": "line 95",
       "original": null,
-      "replacement": "This compiles all three separate reference modules and never replaces",
+      "replacement": "power interruption. After your attempt, compare the separate reference:",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7535,7 +7543,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 97",
       "original": null,
-      "replacement": "learner source. Use SANITIZE=1 on supported native hosts for executed-path",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7543,15 +7551,23 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 98",
       "original": null,
-      "replacement": "memory/undefined-behavior checks.",
+      "replacement": "make project PROJECT=tinydb-persistence REFERENCE=1",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 100",
+      "field": "line 99",
       "original": null,
-      "replacement": "## Preserve learner work",
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 101",
+      "original": null,
+      "replacement": "This compiles all three separate reference modules and never replaces",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7559,7 +7575,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 102",
       "original": null,
-      "replacement": "In Browser Linux use nano native/projects/tinydb/persistence.c. Ctrl+O,",
+      "replacement": "learner source. Use SANITIZE=1 on supported native hosts for executed-path",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7567,15 +7583,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 103",
       "original": null,
-      "replacement": "Enter saves and Ctrl+X exits. The C compiler runs in the emulated Linux",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 104",
-      "original": null,
-      "replacement": "guest; the inline Wasm runner has temporary files per run, and the bundled",
+      "replacement": "memory/undefined-behavior checks.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7583,7 +7591,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 105",
       "original": null,
-      "replacement": "command-workspace TinyDB is a separate implementation.",
+      "replacement": "## Preserve learner work",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7591,7 +7599,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 107",
       "original": null,
-      "replacement": "Before stopping, export the entire work archive and verify the download.",
+      "replacement": "In Browser Linux use nano native/projects/tinydb/persistence.c. Ctrl+O,",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7599,7 +7607,15 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 108",
       "original": null,
-      "replacement": "Separately export your three learner modules before changing course versions:",
+      "replacement": "Enter saves and Ctrl+X exits. The C compiler runs in the emulated Linux",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 109",
+      "original": null,
+      "replacement": "guest; the inline Wasm runner has temporary files per run, and the bundled",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7607,15 +7623,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 110",
       "original": null,
-      "replacement": "```sh",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 111",
-      "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
+      "replacement": "command-workspace TinyDB is a separate implementation.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7623,7 +7631,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 112",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "Before stopping, export the entire work archive and verify the download.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7631,77 +7639,13 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 113",
       "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "Separately export your three learner modules before changing course versions:",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 114",
-      "original": null,
-      "replacement": "```",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 116",
-      "original": null,
-      "replacement": "If using an existing guest from an earlier course version, keep the prior",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 117",
-      "original": null,
-      "replacement": "modules and export your work first. Use a fresh prepared guest for the new",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 118",
-      "original": null,
-      "replacement": "bundle. For the intended course snapshot, restore the complete archive",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 119",
-      "original": null,
-      "replacement": "only into a fresh session of that version using the setup guide. To migrate",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 120",
-      "original": null,
-      "replacement": "to a newer prepared bundle, upload the intended modules separately under",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 121",
-      "original": null,
-      "replacement": "their exact names, inspect each upload and destination and restore only",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 122",
-      "original": null,
-      "replacement": "over untouched starters with confirmation:",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 124",
+      "field": "line 115",
       "original": null,
       "replacement": "```sh",
       "disposition": "add",
@@ -7709,31 +7653,31 @@
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 125",
+      "field": "line 116",
       "original": null,
-      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 126",
+      "field": "line 117",
       "original": null,
-      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 127",
+      "field": "line 118",
       "original": null,
-      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 128",
+      "field": "line 119",
       "original": null,
       "replacement": "```",
       "disposition": "add",
@@ -7741,9 +7685,73 @@
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 121",
+      "original": null,
+      "replacement": "If using an existing guest from an earlier course version, keep the prior",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 122",
+      "original": null,
+      "replacement": "modules and export your work first. Use a fresh prepared guest for the new",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 123",
+      "original": null,
+      "replacement": "bundle. For the intended course snapshot, restore the complete archive",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 124",
+      "original": null,
+      "replacement": "only into a fresh session of that version using the setup guide. To migrate",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 125",
+      "original": null,
+      "replacement": "to a newer prepared bundle, upload the intended modules separately under",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 126",
+      "original": null,
+      "replacement": "their exact names, inspect each upload and destination and restore only",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 127",
+      "original": null,
+      "replacement": "over untouched starters with confirmation:",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 129",
+      "original": null,
+      "replacement": "```sh",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 130",
       "original": null,
-      "replacement": "If the third module did not yet exist in your earlier work, keep the",
+      "replacement": "cp -i ~/table.c ~/work/c-foundry/native/projects/tinydb/table.c",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7751,7 +7759,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 131",
       "original": null,
-      "replacement": "new persistence starter. If the destination already contains edits, stop",
+      "replacement": "cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7759,7 +7767,7 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 132",
       "original": null,
-      "replacement": "and reconcile them yourself. Verify each actual module and rerun all three",
+      "replacement": "cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -7767,13 +7775,45 @@
       "source": "native/projects/tinydb/PERSISTENCE.md",
       "field": "line 133",
       "original": null,
+      "replacement": "```",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 135",
+      "original": null,
+      "replacement": "If the third module did not yet exist in your earlier work, keep the",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 136",
+      "original": null,
+      "replacement": "new persistence starter. If the destination already contains edits, stop",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 137",
+      "original": null,
+      "replacement": "and reconcile them yourself. Verify each actual module and rerun all three",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/PERSISTENCE.md",
+      "field": "line 138",
+      "original": null,
       "replacement": "project checks. Never unpack the original course archive over learner work",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 134",
+      "field": "line 139",
       "original": null,
       "replacement": "or replace newer tools with an old snapshot. Keep all backups until recovery",
       "disposition": "add",
@@ -7781,7 +7821,7 @@
     },
     {
       "source": "native/projects/tinydb/PERSISTENCE.md",
-      "field": "line 135",
+      "field": "line 140",
       "original": null,
       "replacement": "is verified.",
       "disposition": "add",
@@ -8871,7 +8911,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 115",
       "original": null,
-      "replacement": "DbTable invalid = source;",
+      "replacement": "/* Deliberately malformed table objects test save's validation boundary.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8879,7 +8919,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 116",
       "original": null,
-      "replacement": "invalid.count = DB_CAPACITY + 1;",
+      "replacement": "* Normal db_insert calls reject invalid fields and duplicate IDs. */",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8887,7 +8927,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 117",
       "original": null,
-      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
+      "replacement": "DbTable invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8895,7 +8935,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 118",
       "original": null,
-      "replacement": "check_bytes(expected, sizeof expected);",
+      "replacement": "invalid.count = DB_CAPACITY + 1;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8903,7 +8943,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 119",
       "original": null,
-      "replacement": "invalid = source;",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8911,7 +8951,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 120",
       "original": null,
-      "replacement": "invalid.rows[0].id = 0;",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8919,7 +8959,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 121",
       "original": null,
-      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8927,7 +8967,15 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 122",
       "original": null,
-      "replacement": "check_bytes(expected, sizeof expected);",
+      "replacement": "invalid.rows[0].id = 0;",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 123",
+      "original": null,
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8935,7 +8983,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 124",
       "original": null,
-      "replacement": "/* Native Linux and the Linux guest expose these actual stream failures.",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8943,7 +8991,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 125",
       "original": null,
-      "replacement": "* Other hosts can still run the portable file contract above. */",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8951,7 +8999,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 126",
       "original": null,
-      "replacement": "#if defined(__linux__)",
+      "replacement": "invalid.rows[1].id = invalid.rows[0].id;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8959,7 +9007,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 127",
       "original": null,
-      "replacement": "CHECK(db_load(&destination, \".\") == FILE_IO);",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8967,7 +9015,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 128",
       "original": null,
-      "replacement": "equal(&destination, &before);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8975,7 +9023,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 129",
       "original": null,
-      "replacement": "FILE *full = fopen(\"/dev/full\", \"wb\");",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8983,7 +9031,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 130",
       "original": null,
-      "replacement": "if (full) {",
+      "replacement": "invalid.rows[0].score = 101;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8991,7 +9039,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 131",
       "original": null,
-      "replacement": "CHECK(setvbuf(full, NULL, _IOFBF, BUFSIZ) == 0);",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -8999,7 +9047,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 132",
       "original": null,
-      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 1);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9007,7 +9055,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 133",
       "original": null,
-      "replacement": "CHECK(fclose(full) != 0);",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9015,7 +9063,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 134",
       "original": null,
-      "replacement": "CHECK(db_save(&source, \"/dev/full\") == FILE_IO);",
+      "replacement": "invalid.rows[0].score = -1;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9023,7 +9071,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 135",
       "original": null,
-      "replacement": "full = fopen(\"/dev/full\", \"wb\");",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9031,7 +9079,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 136",
       "original": null,
-      "replacement": "CHECK(full);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9039,7 +9087,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 137",
       "original": null,
-      "replacement": "CHECK(setvbuf(full, NULL, _IONBF, 0) == 0);",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9047,7 +9095,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 138",
       "original": null,
-      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 0 && ferror(full));",
+      "replacement": "invalid.rows[0].name[0] = '\\0';",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9055,7 +9103,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 139",
       "original": null,
-      "replacement": "(void)fclose(full);",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9063,7 +9111,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 140",
       "original": null,
-      "replacement": "puts(\"PASS actual Linux unbuffered write failure\");",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9071,7 +9119,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 141",
       "original": null,
-      "replacement": "puts(\"PASS actual Linux buffered close failure and save failure\");",
+      "replacement": "invalid = source;",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9079,7 +9127,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 142",
       "original": null,
-      "replacement": "}",
+      "replacement": "memset(invalid.rows[0].name, 'X', sizeof invalid.rows[0].name);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9087,7 +9135,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 143",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "CHECK(db_save(&invalid, \"saved.tdb\") == FILE_INVALID);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9095,7 +9143,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 144",
       "original": null,
-      "replacement": "db_init(&source);",
+      "replacement": "check_bytes(expected, sizeof expected);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9103,15 +9151,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 145",
       "original": null,
-      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id)",
-      "disposition": "add",
-      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
-    },
-    {
-      "source": "native/projects/tinydb/persistence-tests.c",
-      "field": "line 146",
-      "original": null,
-      "replacement": "CHECK(db_insert(&source, id, \"1234567890123456789012345678901\", 0) == DB_OK);",
+      "replacement": "puts(\"PASS invalid save inputs rejected before changing exact destination bytes\");",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9119,7 +9159,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 147",
       "original": null,
-      "replacement": "CHECK(db_save(&source, \"saved.tdb\") == FILE_OK);",
+      "replacement": "/* Native Linux and the Linux guest expose these actual stream failures.",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9127,7 +9167,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 148",
       "original": null,
-      "replacement": "CHECK(db_load(&destination, \"saved.tdb\") == FILE_OK);",
+      "replacement": "* Other hosts can still run the portable file contract above. */",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9135,7 +9175,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 149",
       "original": null,
-      "replacement": "equal(&source, &destination);",
+      "replacement": "#if defined(__linux__)",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9143,7 +9183,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 150",
       "original": null,
-      "replacement": "CHECK(remove(\"saved.tdb\") == 0 && remove(\"fixture.tdb\") == 0);",
+      "replacement": "CHECK(db_load(&destination, \".\") == FILE_IO);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9151,7 +9191,7 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 151",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 3: portable bytes, cumulative query/table, roundtrip, validation and unchanged destination\");",
+      "replacement": "equal(&destination, &before);",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
@@ -9159,13 +9199,365 @@
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 152",
       "original": null,
-      "replacement": "return 0;",
+      "replacement": "FILE *full = fopen(\"/dev/full\", \"wb\");",
       "disposition": "add",
       "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
     },
     {
       "source": "native/projects/tinydb/persistence-tests.c",
       "field": "line 153",
+      "original": null,
+      "replacement": "if (full) {",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 154",
+      "original": null,
+      "replacement": "CHECK(setvbuf(full, NULL, _IOFBF, BUFSIZ) == 0);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 155",
+      "original": null,
+      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 1);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 156",
+      "original": null,
+      "replacement": "CHECK(fclose(full) != 0);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 157",
+      "original": null,
+      "replacement": "CHECK(db_save(&source, \"/dev/full\") == FILE_IO);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 158",
+      "original": null,
+      "replacement": "full = fopen(\"/dev/full\", \"wb\");",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 159",
+      "original": null,
+      "replacement": "CHECK(full);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 160",
+      "original": null,
+      "replacement": "CHECK(setvbuf(full, NULL, _IONBF, 0) == 0);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 161",
+      "original": null,
+      "replacement": "CHECK(fwrite(\"x\", 1, 1, full) == 0 && ferror(full));",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 162",
+      "original": null,
+      "replacement": "(void)fclose(full);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 163",
+      "original": null,
+      "replacement": "puts(\"PASS actual Linux unbuffered write failure\");",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 164",
+      "original": null,
+      "replacement": "puts(\"PASS actual Linux buffered close failure and save failure\");",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 165",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 166",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 167",
+      "original": null,
+      "replacement": "#if INT_MAX >= 0x01020304",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 168",
+      "original": null,
+      "replacement": "/* Every ID byte is nonzero. Compare the encoder to an independent",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 169",
+      "original": null,
+      "replacement": "* fixture and separately decode those literal bytes into a live table. */",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 170",
+      "original": null,
+      "replacement": "const unsigned char wide[] = {",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 171",
+      "original": null,
+      "replacement": "0x54,0x44,0x42,0x33,1,1,",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 172",
+      "original": null,
+      "replacement": "0x01,0x02,0x03,0x04,42,2,'B','o'",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 173",
+      "original": null,
+      "replacement": "};",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 174",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 175",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, 0x01020304, \"Bo\", 42) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 176",
+      "original": null,
+      "replacement": "CHECK(db_save(&source, \"saved.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 177",
+      "original": null,
+      "replacement": "check_bytes(wide, sizeof wide);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 178",
+      "original": null,
+      "replacement": "put_file(wide, sizeof wide);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 179",
+      "original": null,
+      "replacement": "db_init(&destination);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 180",
+      "original": null,
+      "replacement": "CHECK(db_insert(&destination, 99, \"Keep\", 20) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 181",
+      "original": null,
+      "replacement": "CHECK(db_load(&destination, \"fixture.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 182",
+      "original": null,
+      "replacement": "equal(&source, &destination);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 183",
+      "original": null,
+      "replacement": "CHECK(destination.count == 1 && destination.rows[0].id == 0x01020304 &&",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 184",
+      "original": null,
+      "replacement": "destination.rows[0].score == 42 &&",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 185",
+      "original": null,
+      "replacement": "strcmp(destination.rows[0].name, \"Bo\") == 0);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 186",
+      "original": null,
+      "replacement": "puts(\"PASS independent full-width ID fixture: 01 02 03 04\");",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 187",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 188",
+      "original": null,
+      "replacement": "db_init(&source);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 189",
+      "original": null,
+      "replacement": "for (int id = 1; id <= DB_CAPACITY; ++id)",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 190",
+      "original": null,
+      "replacement": "CHECK(db_insert(&source, id, \"1234567890123456789012345678901\", 0) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 191",
+      "original": null,
+      "replacement": "CHECK(db_save(&source, \"saved.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 192",
+      "original": null,
+      "replacement": "CHECK(db_load(&destination, \"saved.tdb\") == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 193",
+      "original": null,
+      "replacement": "equal(&source, &destination);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 194",
+      "original": null,
+      "replacement": "CHECK(remove(\"saved.tdb\") == 0 && remove(\"fixture.tdb\") == 0);",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 195",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 3: portable bytes, cumulative query/table, roundtrip, validation and unchanged destination\");",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 196",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Verify explicit byte encoding, bounded complete validation, real stream outcomes and unchanged destination through actual earlier modules."
+    },
+    {
+      "source": "native/projects/tinydb/persistence-tests.c",
+      "field": "line 197",
       "original": null,
       "replacement": "}",
       "disposition": "add",

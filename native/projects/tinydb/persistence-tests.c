@@ -112,6 +112,8 @@ int main(void) {
     equal(&destination, &before);
     CHECK(db_save(NULL, "saved.tdb") == FILE_INVALID);
     check_bytes(expected, sizeof expected);
+    /* Deliberately malformed table objects test save's validation boundary.
+     * Normal db_insert calls reject invalid fields and duplicate IDs. */
     DbTable invalid = source;
     invalid.count = DB_CAPACITY + 1;
     CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
@@ -120,6 +122,27 @@ int main(void) {
     invalid.rows[0].id = 0;
     CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
     check_bytes(expected, sizeof expected);
+    invalid = source;
+    invalid.rows[1].id = invalid.rows[0].id;
+    CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
+    check_bytes(expected, sizeof expected);
+    invalid = source;
+    invalid.rows[0].score = 101;
+    CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
+    check_bytes(expected, sizeof expected);
+    invalid = source;
+    invalid.rows[0].score = -1;
+    CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
+    check_bytes(expected, sizeof expected);
+    invalid = source;
+    invalid.rows[0].name[0] = '\0';
+    CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
+    check_bytes(expected, sizeof expected);
+    invalid = source;
+    memset(invalid.rows[0].name, 'X', sizeof invalid.rows[0].name);
+    CHECK(db_save(&invalid, "saved.tdb") == FILE_INVALID);
+    check_bytes(expected, sizeof expected);
+    puts("PASS invalid save inputs rejected before changing exact destination bytes");
 
     /* Native Linux and the Linux guest expose these actual stream failures.
      * Other hosts can still run the portable file contract above. */
@@ -140,6 +163,27 @@ int main(void) {
         puts("PASS actual Linux unbuffered write failure");
         puts("PASS actual Linux buffered close failure and save failure");
     }
+#endif
+#if INT_MAX >= 0x01020304
+    /* Every ID byte is nonzero. Compare the encoder to an independent
+     * fixture and separately decode those literal bytes into a live table. */
+    const unsigned char wide[] = {
+        0x54,0x44,0x42,0x33,1,1,
+        0x01,0x02,0x03,0x04,42,2,'B','o'
+    };
+    db_init(&source);
+    CHECK(db_insert(&source, 0x01020304, "Bo", 42) == DB_OK);
+    CHECK(db_save(&source, "saved.tdb") == FILE_OK);
+    check_bytes(wide, sizeof wide);
+    put_file(wide, sizeof wide);
+    db_init(&destination);
+    CHECK(db_insert(&destination, 99, "Keep", 20) == DB_OK);
+    CHECK(db_load(&destination, "fixture.tdb") == FILE_OK);
+    equal(&source, &destination);
+    CHECK(destination.count == 1 && destination.rows[0].id == 0x01020304 &&
+          destination.rows[0].score == 42 &&
+          strcmp(destination.rows[0].name, "Bo") == 0);
+    puts("PASS independent full-width ID fixture: 01 02 03 04");
 #endif
     db_init(&source);
     for (int id = 1; id <= DB_CAPACITY; ++id)

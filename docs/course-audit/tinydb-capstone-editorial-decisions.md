@@ -82,3 +82,11 @@ The capstone provides a novel byte prediction, actual inspection command,
 and three-module export and explicit fresh-guest recovery guidance.
 Accepted output and close do not establish durability. The exact delta
 preserves the preceding query inventory and the original historical ledger.
+
+
+Independent review added a full-width ID fixture (01 02 03 04) on supported
+int widths, checked separately for save and load. Explicit negative save
+tests construct malformed table objects and verify preservation of the exact
+destination bytes before truncation. Controlled encoder checks cover upper
+ID byte loss, missing duplicate verification and invalid score acceptance.
+Nonterminated names are tested only against the correct bounded validator.

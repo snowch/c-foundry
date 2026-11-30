@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1342125,
-  "sha256": "7e3430a20aea45691494bdaa5dc65a147e5a555b81e4f6437475b3da83d1a2b5",
+  "bytes": 1342966,
+  "sha256": "6b928112bd0d613bceb7dd037a606182e3b8a8e3959de5ebb4ed57adb3f471f1",
   "files": [
     {
       "path": "LICENSE",
@@ -4626,8 +4626,8 @@
     },
     {
       "path": "native/projects/tinydb/PERSISTENCE.md",
-      "bytes": 6337,
-      "sha256": "53255c79b681501e6b97315fce4bddb28fcdca715c3676e2410ae24dd88f52c0"
+      "bytes": 6755,
+      "sha256": "ecfd0c5fb11e230d2d0757438a8de6be120e46a2fb3f8aeb5dcf31fa31cb5028"
     },
     {
       "path": "native/projects/tinydb/QUERY.md",
@@ -4641,8 +4641,8 @@
     },
     {
       "path": "native/projects/tinydb/persistence-tests.c",
-      "bytes": 6158,
-      "sha256": "ccfed263bd5507c9ef27e6fd4844b93ca84fe62113ca3772143501521ad049ed"
+      "bytes": 8164,
+      "sha256": "c813ffb76535168e35acd76fd23297293d2f1719c66bc6150775d58092181799"
     },
     {
       "path": "native/projects/tinydb/persistence.c",
@@ -4881,8 +4881,8 @@
     },
     {
       "path": "tools/check_tinydb_persistence.py",
-      "bytes": 3368,
-      "sha256": "d3ddc6d43fdd4e283e3786eaee0b6985894a31a371d5709a6ce0fd364f773eda"
+      "bytes": 4592,
+      "sha256": "418547ef442a097bc6f86e3045a3ab2edc3d1d96e85e62c61b3f031db55511b2"
     },
     {
       "path": "tools/check_tinydb_project.py",

@@ -83,7 +83,12 @@ Implement TODOs in persistence.c, keeping the independent caller unchanged.
 The final success line begins PASS TinyDB checkpoint 3. It exercises
 empty and populated roundtrips, exact independent bytes, all truncated
 prefixes, bad fields, duplicate IDs, trailing bytes, unchanged destination,
-full capacity and maximum name length. On Linux it checks actual stream
+full capacity and maximum name length. On targets that can represent ID
+0x01020304 as int, a separate save and load fixture checks all four ID bytes.
+The save caller deliberately constructs malformed table objects (unlike normal
+db_insert usage): duplicate IDs, invalid scores, empty and fully nonterminated
+names, invalid count and zero ID. Every rejection must preserve the original
+file bytes; do not open a file for truncating output before validating. On Linux it checks actual stream
 errors using a missing path, directory read and the system's /dev/full if
 available, including buffered close and unbuffered write failures.
 The tests create only disposable scratch files. They do not simulate a
