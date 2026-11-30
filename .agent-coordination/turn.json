@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 4,
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T22:35:15.000Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T22:35:15.000Z",
-  "heartbeat_at": "2026-11-30T22:59:41.000Z",
-  "expires_at": null,
-  "finished_at": "2026-11-30T22:59:41.000Z",
-  "outcome": "Chapter 27 TinyDB index checkpoint delivered as PR #103 at 9c44fcb2091e46b54cec8fe1ab1e779f10415490. Local native, browser and guest GCC/Clang passed, including five-module fresh offline archive recovery. READY_FOR_REVIEW posted; exact-head hosted CI pending. #102 merged after ten successful jobs. #76 remains queued.",
+  "epoch": 5,
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T23:14:22.545Z",
+  "role": "review",
+  "started_at": "2026-11-30T23:14:22.545Z",
+  "heartbeat_at": "2026-11-30T23:14:22.545Z",
+  "expires_at": "2026-11-30T23:34:22.545Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review of Chapter 27 and existing queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -102,5 +102,5 @@
       "recovery_run_id": "implementation-recovery-2026-11-30T21:45:59Z"
     }
   ],
-  "updated_at": "2026-11-30T22:19:28.848Z"
+  "updated_at": "2026-11-30T23:14:22.545Z"
 }
