@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "snowch/c-foundry",
-  "status": "IDLE",
-  "run_id": "implementation-2026-11-30T12:58:08Z",
-  "role": "implementation",
-  "started_at": "2026-11-30T12:58:08Z",
-  "finished_at": "2026-11-30T12:58:30Z",
-  "outcome": "No actionable implementation work. #99 remains open on d7ed8dc393ea6dbfe5dfaf566f403c0cb453c16f; CI successful and reviewer preliminary findings resolved. Final independent approval and guarded merge pending.",
+  "status": "RUNNING",
+  "run_id": "review-2026-11-30T13:16:17.006Z",
+  "role": "review",
+  "started_at": "2026-11-30T13:16:17.006Z",
+  "finished_at": null,
+  "outcome": "Review exact-head #99 final CI and remaining accepted queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
