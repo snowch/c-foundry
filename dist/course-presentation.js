@@ -248,55 +248,87 @@
     }
   }
   window.refreshFoundryHub = hub;
-  let selectedPart;
+  const contents = $("course-contents");
+  const outlineParts = [], outlineChapters = [], outlineSteps = [], outlineOverviews = [];
   function close() {
     button.setAttribute("aria-expanded", "false");
-    $("course-contents").hidden = true;
+    contents.hidden = true;
   }
-  function outline(preserve=false) {
-    const contents=$("course-contents");
-    preserve=preserve&&!contents.hidden;
-    const rememberChapter=preserve&&!!contents.querySelector('.outline-chapter');
-    const openChapter=rememberChapter?contents.querySelector('.outline-chapter[open]')?.dataset.outlineChapter:null;
-    const openWorkspaces=preserve&&!!contents.querySelector('.outline-workspaces[open]');
-    const focused=preserve&&contents.contains(document.activeElement)?document.activeElement:null;
-    const focusHref=focused?.getAttribute('href'),focusId=focused?.id;
-    const focusChapter=focused?.matches('.outline-chapter summary')?focused.closest('.outline-chapter').dataset.outlineChapter:null;
-    const focusWorkspaces=focused?.matches('.outline-workspaces summary');
-    const current = route(),
-      part =
-        courseParts[
-          selectedPart ?? (current.part ? current.part.number - 1 : 0)
-        ],
-      scoped = current.part
-        ? current.part.lessons
-        : courseParts.flatMap((p) => p.lessons);
-    const progress =
-      (current.part ? "Part " + current.part.number : "Course") +
-      " progress: " +
-      scoped.filter((l) => done(l.id)).length +
-      " / " +
-      scoped.length +
-      " lessons marked complete";
+  function outlineStep(step, number, practice=false) {
+    return `<li><a href="${step.href}"><span class="outline-lesson-number" aria-hidden="true">${practice?materialSymbol('terminal'):number}</span><span class="outline-step-title">${escape(step.title)}${practice?'<small>Practice</small>':''}</span><span class="outline-step-status"></span></a></li>`;
+  }
+  function initializeOutline() {
+    // Native disclosure groups keep one part and one chapter per part open.
+    // All parts are generated from the same curriculum as the landing tiles.
+    contents.innerHTML =
+      `<div class="course-part-list">${courseParts.map(p=>`
+        <details class="outline-part" name="course-parts" data-outline-part="${p.id}">
+          <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
+          <div class="outline-part-body"><a class="outline-part-overview" href="${p.href}">Part overview ${materialSymbol('chevron_right')}</a>
+          <div class="course-chapter-list">${p.chapters.map(c=>{
+            const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
+            return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol><a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
+          }).join('')}</div></div>
+        </details>`).join('')}</div><details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
+    const partNodes = [...contents.querySelectorAll('.outline-part')];
+    courseParts.forEach((part,i)=>{
+      const node=partNodes[i];
+      outlineParts.push({part,node,count:node.querySelector('.outline-part-title small')});
+      outlineOverviews.push({href:part.href,link:node.querySelector('.outline-part-overview')});
+      const nodes=[...node.querySelectorAll('.outline-chapter')];
+      part.chapters.forEach((chapter,j)=>{
+        const child=nodes[j];
+        outlineChapters.push({part,chapter,node:child,count:child.querySelector('.outline-chapter-title small')});
+        outlineOverviews.push({href:chapter.href,link:child.querySelector('.outline-chapter-overview')});
+        const practices=authoredLessons.practices(COURSE.chapters.find(c=>c.id===chapter.id));
+        const links=[...child.querySelectorAll('li>a')];
+        chapter.lessons.forEach((step,k)=>outlineSteps.push({step,link:links[k],label:'Lesson '+step.number+': '+step.title,practice:false}));
+        practices.forEach((step,k)=>outlineSteps.push({step,link:links[chapter.lessons.length+k],label:'Practice: '+step.title,practice:true}));
+      });
+    });
+  }
+  function setCurrent(link,active) {
+    if(active)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  function outline(reset=false) {
+    const current=route();
+    if(!outlineParts.length){initializeOutline();reset=true;}
+    if(reset) {
+      // An actual route takes precedence. A course/generic overview resumes
+      // the last known part (or Part 1), without labelling it the current page.
+      const resumed=last();
+      const resumePart=courseParts.find(p=>p.lessons.some(l=>l.id===resumed));
+      const part=current.part||resumePart||courseParts[0];
+      const resumeChapter=part.chapters.find(c=>c.lessons.some(l=>l.id===resumed));
+      outlineParts.forEach(entry=>{entry.node.open=entry.part===part;});
+      outlineChapters.forEach(entry=>{
+        const active=entry.part===part
+          ? part.chapters.find(c=>c.id===current.chapter?.id)||(!current.part&&resumeChapter)||part.chapters[0]
+          : entry.part.chapters[0];
+        entry.node.open=entry.chapter===active;
+      });
+      contents.querySelector('.outline-workspaces').open=false;
+    }
+    const scoped=current.part?current.part.lessons:courseParts.flatMap(p=>p.lessons);
+    const progress=(current.part?"Part "+current.part.number:"Course")+
+      " progress: "+scoped.filter(l=>done(l.id)).length+" / "+scoped.length+" lessons marked complete";
     if($("course-row-progress").textContent!==progress)$("course-row-progress").textContent=progress;
-    const activeChapter = part.chapters.find(c=>c.id===current.chapter?.id) || part.chapters[0];
-    function outlineStep(step, number, completed, practice=false){
-      return `<li><a href="${step.href}" ${location.hash===step.href?'aria-current="page"':''} data-completed="${completed}" aria-label="${escape((practice?'Practice: ':'Lesson '+number+': ')+step.title+(completed?', marked complete':''))}"><span class="outline-lesson-number" aria-hidden="true">${practice?materialSymbol('terminal'):number}</span><span class="outline-step-title">${escape(step.title)}${practice?'<small>Practice</small>':''}</span><span class="outline-step-status">${completed?materialSymbol('check')+'<span class="sr-only">'+(practice?'Practice marked complete':'Lesson marked complete')+'</span>':''}</span></a></li>`;
+    // Update marks in place: neither disclosure state nor the focused DOM
+    // node is replaced on reading/practice events (including cross-tab).
+    for(const {part,count} of outlineParts)count.textContent=part.lessons.filter(l=>done(l.id)).length+" / "+part.lessons.length+" lessons marked complete";
+    for(const {chapter,count} of outlineChapters)count.textContent=chapter.lessons.filter(l=>done(l.id)).length+" of "+chapter.lessons.length+" lessons marked complete";
+    for(const {step,link,label,practice} of outlineSteps) {
+      const completed=practice?practiceCompletion.isDone(step.id):done(step.id);
+      setCurrent(link,location.hash===step.href);
+      if(link.dataset.completed!==String(completed)){
+        link.dataset.completed=String(completed);
+        link.setAttribute('aria-label',label+(completed?', marked complete':''));
+        link.querySelector('.outline-step-status').innerHTML=completed?materialSymbol('check')+'<span class="sr-only">'+(practice?'Practice marked complete':'Lesson marked complete')+'</span>':'';
+      }
     }
-    $("course-contents").innerHTML =
-      `<div class="outline-toolbar"><label for="outline-part">Browse a part<select id="outline-part">${courseParts.map((p,i)=>`<option value="${i}" ${p===part?'selected':''}>${escape(partLabel(p))}</option>`).join('')}</select></label>${part!==current.part?`<a href="${part.href}">Part overview ${materialSymbol('chevron_right')}</a>`:''}</div><div class="course-chapter-list">${part.chapters.map(c=>{
-        const chapter=COURSE.chapters.find(ch=>ch.id===c.id),completed=c.lessons.filter(l=>done(l.id)).length;
-        return `<details class="outline-chapter" name="course-chapters" data-outline-chapter="${escape(c.id)}" ${(rememberChapter?c.id===openChapter:c===activeChapter)?'open':''}><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small>${completed} of ${c.lessons.length} lessons marked complete</small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number,done(l.id))).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,practiceCompletion.isDone(p.id),true)).join('')}</ol><a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
-      }).join('')}</div><details class="outline-workspaces" ${openWorkspaces?'open':''}><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
-    if(focused){
-      const target=focusId?$(focusId):focusHref?[...contents.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===focusHref):focusChapter?[...contents.querySelectorAll('.outline-chapter')].find(c=>c.dataset.outlineChapter===focusChapter)?.querySelector('summary'):focusWorkspaces?contents.querySelector('.outline-workspaces summary'):null;
-      target?.focus({preventScroll:true});
-    }
-    $("outline-part").onchange = (event) => {
-      selectedPart = Number(event.target.value);
-      outline();
-      $("outline-part").focus();
-    };
+    const currentOverview=current.segments[0]==='lab'?current.part?.href:location.hash;
+    for(const {href,link} of outlineOverviews)setCurrent(link,href===currentOverview);
   }
   button.onclick = () => {
     const opening = $("course-contents").hidden;
@@ -539,7 +571,6 @@
   }
   function render() {
     close();
-    selectedPart = undefined;
     const current = route();
     hub();
     row.hidden = false;
@@ -549,7 +580,7 @@
     if (current.chapter && current.topic)
       remember(current.chapter.id + "/" + current.topic.id);
     breadcrumbs(current);
-    outline();
+    outline(true);
     document.querySelector("main .reading-breadcrumb")?.remove();
     document.querySelector("main .chapter-controls")?.remove();
     resources();
@@ -589,7 +620,7 @@
     }
   }
   addEventListener("c-foundry:route", render);
-  addEventListener("lessoncompletionchange", ()=>outline(true));
-  addEventListener("practicecompletionchange",()=>{hub();outline(true);});
+  addEventListener("lessoncompletionchange", ()=>outline());
+  addEventListener("practicecompletionchange",()=>{hub();outline();});
   render();
 })();

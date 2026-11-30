@@ -67,7 +67,7 @@ const { chromium, expect } = require("playwright/test"),
         expected.reduce((n, c) => n + c.topics.length, 0),
       );
       await page.locator("#course-menu-button").click();
-      await expect(page.locator("#outline-part")).toHaveValue(String(part));
+      await expect(page.locator(".outline-part[open]")).toHaveAttribute("data-outline-part",String(part+1));
       await page.keyboard.press("Escape");
       await expect(page.locator("#course-menu-button")).toBeFocused();
       await go("#/lab/" + (part + 1));
@@ -174,16 +174,17 @@ const { chromium, expect } = require("playwright/test"),
     await expect(page.locator("#course-contents")).toBeHidden();
     await expect(page.locator("#preview-content h1")).toBeFocused();
     await page.locator("#course-menu-button").click();
-    assert.equal(await page.locator('.outline-chapter[open]').count(),1);
+    assert.equal(await page.locator('.outline-part[open] .outline-chapter[open]').count(),1);
     assert.equal(await page.locator('#course-contents a[href="#/course"]').count(),0);
-    assert.equal(await page.locator('.outline-toolbar a').count(),0);
-    await expect(page.locator('.outline-chapter[open] summary')).toContainText('Your first C program');
-    await page.locator('.outline-chapter summary').nth(1).click();
-    assert.equal(await page.locator('.outline-chapter[open]').count(),1);
-    await expect(page.locator('.outline-chapter[open] summary')).toContainText('Values, types, and expressions');
-    await page.locator("#outline-part").selectOption("7");
-    await expect(page.locator('#outline-part')).toBeFocused();
-    await expect(page.locator('.outline-toolbar a')).toHaveAttribute('href','#/part/8');
+    await expect(page.locator('.outline-part[open] .outline-part-overview')).toHaveAttribute('href','#/part/1');
+    await expect(page.locator('.outline-part[open] .outline-chapter[open] summary')).toContainText('Your first C program');
+    await page.locator('.outline-part[open] .outline-chapter summary').nth(1).click();
+    assert.equal(await page.locator('.outline-part[open] .outline-chapter[open]').count(),1);
+    await expect(page.locator('.outline-part[open] .outline-chapter[open] summary')).toContainText('Values, types, and expressions');
+    const eighth=page.locator('[data-outline-part="8"] > summary');
+    await eighth.click();
+    await expect(eighth).toBeFocused();
+    await expect(page.locator('.outline-part[open] .outline-part-overview')).toHaveAttribute('href','#/part/8');
     assert.equal(new URL(page.url()).hash, "#/chapter/first-program/1");
     await expect(page.locator("#editor")).toHaveValue(
       "// navigation draft\nint main(void){return 0;}",

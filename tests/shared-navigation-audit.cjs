@@ -11,7 +11,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
   assert.ok(node,path);
   if(node.nodeType===w.Node.TEXT_NODE){add(route,path,node.textContent);return;}
   if(node.nodeType!==w.Node.ELEMENT_NODE)return;
-  for(const a of ['aria-label','aria-labelledby','aria-describedby','aria-current','aria-hidden','aria-controls','aria-expanded','aria-haspopup','role','title','href','data-completed','data-outline-chapter','value','for'])if(node.hasAttribute(a))add(route,path+'@'+a,node.getAttribute(a),'attribute');
+  for(const a of ['aria-label','aria-labelledby','aria-describedby','aria-current','aria-hidden','aria-controls','aria-expanded','aria-haspopup','role','title','href','data-completed','data-outline-chapter','value','for',...(!baseline?['data-outline-part','name']:[])])if(node.hasAttribute(a))add(route,path+'@'+a,node.getAttribute(a),'attribute');
   for(const a of ['hidden','open','selected'])if(node.hasAttribute(a))add(route,path+'@'+a,'true','attribute');
   [...node.childNodes].forEach((child,i)=>walk(route,child,path+'/'+child.nodeName.toLowerCase()+'['+i+']'));
  }
@@ -23,7 +23,18 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  for(const p of parts)for(const c of p.chapters)w.practiceCompletion.register(w.authoredLessons.practices(c).map(p=>p.id));
  const go=hash=>{w.history.replaceState(null,'',hash);w.dispatchEvent(new w.Event('c-foundry:route'));};
  const open=()=>{if(q('#course-contents').hidden)q('#course-menu-button').click();};
- const browse=i=>{const s=q('#outline-part');s.value=String(i);s.dispatchEvent(new w.Event('change'));};
+ const modern=!!d.querySelector('.outline-part');
+ const partNode=i=>q('[data-outline-part="'+(i+1)+'"]');
+ const partSummary=i=>partNode(i).querySelector(':scope > summary');
+ const browse=i=>{
+  if(!modern){const s=q('#outline-part');s.value=String(i);s.dispatchEvent(new w.Event('change'));return;}
+  // JSDOM does not implement native details name exclusivity. Model the
+  // resulting disclosure state; real interaction is asserted in Chromium.
+  for(const node of d.querySelectorAll('.outline-part'))node.open=node===partNode(i);
+  partSummary(i).focus();
+ };
+ const focusValue=()=>d.activeElement.getAttribute('href')||d.activeElement.id||
+   (d.activeElement.matches('.outline-part > summary')?'part '+d.activeElement.parentElement.dataset.outlinePart:d.activeElement.tagName);
  const link=href=>[...d.querySelectorAll('#course-contents a[href]')].find(a=>a.getAttribute('href')===href);
  const chapter=c=>[...d.querySelectorAll('#course-contents .outline-chapter')].find(el=>el.querySelector('.outline-chapter-overview').hash==='#/chapter/'+c.id);
  function routeFields(hash){
@@ -34,12 +45,17 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  }
  routeFields('#/course');walk('active shell',q('.topbar'),'header');walk('active shell',q('#course-menu-button'),'contents control');walk('active shell',q('.github-star'),'source link');
  open();walk('active shell',q('#course-menu-button'),'open control');add('active shell','open panel',!q('#course-contents').hidden,'state');
- q('#outline-part').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));add('active shell','escape returns focus',d.activeElement.id,'state');add('active shell','escape closes',q('#course-contents').hidden,'state');
+ (modern?q('.outline-part > summary'):q('#outline-part')).dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));add('active shell','escape returns focus',d.activeElement.id,'state');add('active shell','escape closes',q('#course-contents').hidden,'state');
+ if(modern){
+  for(const p of parts)walk('active shell',partSummary(p.i),'part summary/'+(p.i+1));
+  walk('active shell',q('.outline-workspaces'),'independent workspaces');
+ }
  for(const p of short?parts.slice(0,1):parts){
   const hash='#/part/'+(p.i+1);routeFields(hash);routeFields('#/lab/'+(p.i+1));
-  go(hash);open();walk(hash,q('#course-contents'),'outline');
-  go('#/course');open();browse(p.i);walk(hash,q('.outline-toolbar'),'browsed toolbar');
-  add(hash,'browse focus',d.activeElement.id,'state');
+  go(hash);open();walk(hash,modern?partNode(p.i):q('#course-contents'),'outline');
+  go('#/course');open();browse(p.i);
+  walk(hash,modern?partSummary(p.i):q('.outline-toolbar'),modern?'browsed part summary':'browsed toolbar');
+  add(hash,'browse focus',modern?focusValue():d.activeElement.id,'state');
   for(const c of p.chapters){
    routeFields('#/chapter/'+c.id);
    if(!short)for(const t of c.topics)routeFields('#/chapter/'+c.id+'/'+t.id);
@@ -50,6 +66,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
   for(const [i,id] of lessons(p).entries()){
    w.lessonCompletion.mark(id,true);
    add(hash,'part marked count/'+(i+1),q('#course-row-progress').textContent,'count');
+   if(modern)add(hash,'part disclosure count/'+(i+1),partSummary(p.i).querySelector('small').textContent,'count');
    const c=p.chapters.find(c=>c.id===id.split('/')[0]);add(hash,'chapter count/'+c.id+'/'+w.lessonCompletion.count(c),chapter(c).querySelector('summary small').textContent,'count');
    walk(hash,link('#/chapter/'+id),'marked lesson/'+id);
   }
@@ -63,11 +80,18 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  go('#/part/1');open();browse(1);
  const p=parts[1],c=p.chapters[1],id=c.id+'/'+c.topics[0].id,href='#/chapter/'+id;
  function openTarget(){for(const el of d.querySelectorAll('.outline-chapter'))el.open=el===chapter(c);q('.outline-workspaces').open=true;link(href).focus();}
- function state(label){add('live mark update',label+'/open chapter',[...d.querySelectorAll('.outline-chapter[open]')].map(x=>x.querySelector('.outline-chapter-overview').hash).join(',')||'none','state');add('live mark update',label+'/workspaces',q('.outline-workspaces').open,'state');add('live mark update',label+'/focus',d.activeElement.getAttribute('href')||d.activeElement.id||d.activeElement.tagName,'state');}
+ function state(label){
+  if(modern)add('live mark update',label+'/open part',[...d.querySelectorAll('.outline-part[open]')].map(x=>x.dataset.outlinePart).join(',')||'none','state');
+  add('live mark update',label+'/open chapter',[...d.querySelectorAll(modern?'.outline-part[open] .outline-chapter[open]':'.outline-chapter[open]')].map(x=>x.querySelector('.outline-chapter-overview').hash).join(',')||'none','state');
+  add('live mark update',label+'/workspaces',q('.outline-workspaces').open,'state');
+  add('live mark update',label+'/focus',focusValue(),'state');
+ }
  openTarget();state('before reading');w.lessonCompletion.mark(id,true);state('after reading');
  openTarget();const pr=w.authoredLessons.practices(c)[0];assert.ok(pr);w.practiceCompletion.mark(pr.id,true);state('after practice');
  for(const el of d.querySelectorAll('.outline-chapter'))el.open=false;
- q('#outline-part').focus();w.lessonCompletion.mark(id,false);state('all chapters closed');
+ (modern?partSummary(1):q('#outline-part')).focus();w.lessonCompletion.mark(id,false);state('all chapters closed');
+ if(modern){partNode(1).open=false;w.lessonCompletion.mark(id,true);state('all parts closed');}
+
  dom.window.close();
  // Use actual app route dispatch for generic routes whose breadcrumb comes from the visible heading.
  const live=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),lw=live.window,ld=lw.document;
@@ -88,7 +112,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
 }
 function rationale(row){
  if(row.route==='fallback'||row.route.endsWith(' fallback'))return 'Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI.';
- if(row.route==='live mark update')return 'Completion changes must preserve the browsed outline chapter, workspace disclosure and equivalent keyboard focus; marks remain separate from mastery.';
+ if(row.route==='live mark update')return 'Completion changes must preserve the browsed part, outline chapter, workspace disclosure and equivalent keyboard focus; marks remain separate from mastery.';
  if(row.field.includes('progress')||row.field.includes('count')||row.field.includes('marked')||row.field.includes('current outline link'))return 'Use actual independent lesson/practice marks and chapter/part/course counts; preserve the destination and accessible status without implying mastery.';
  if(row.field.includes('breadcrumb')||row.field.includes('brand'))return 'Represent the actual location and stable route hierarchy, with current page and accessible home links.';
  return 'Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path.';
@@ -99,7 +123,7 @@ const current=inventory();
 if(process.argv.includes('--write')){const old=inventory({baseline:true}),items=[];for(const k of new Set([...Object.keys(old),...Object.keys(current)])){const r=current[k]||old[k],original=old[k]?.value??null,replacement=current[k]?.value??null;items.push({...r,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(r)});}fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Active header, breadcrumbs and outline links, every chapter and reading and practice, actual marks and disclosure/focus state; inactive fallback drawer separately. Shared runner/status/dialog states remain pending.',items},null,2)+'\n');}
 const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validate(ledger,current);
 const before=inventory({short:true});
-for(const mutation of [['dist/course-presentation.js','Browse a part','Unreviewed navigation'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline(true)','()=>outline()']]){
+for(const mutation of [['dist/course-presentation.js','Part overview','Unreviewed navigation'],['dist/course-presentation.js','" lessons marked complete";','" Unreviewed count";'],['dist/course-presentation.js',"practice?'Practice marked complete':'Lesson marked complete'","practice?'Unreviewed status':'Lesson marked complete'"],['dist/course-presentation.js','()=>outline());','()=>outline(true));']]){
  const after=inventory({short:true,mutation});assert.ok(JSON.stringify(before)!==JSON.stringify(after),mutation[1]);
  for(const [k,row] of Object.entries(before))if(JSON.stringify(row)!==JSON.stringify(after[k]))assert.notDeepEqual(current[k],after[k],k);
 }
