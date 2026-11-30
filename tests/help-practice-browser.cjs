@@ -148,6 +148,16 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
   assert.match(transcript,/edited: exit=0 Count: 3 \| Progress: 75%\r?\n/);
  }
  console.log('PASS actual guest GCC/Clang printf and puts manual transfer');
+ for(const cc of ['gcc','clang']){
+  await frame.locator('#terminal-command').fill(`cd /root/work/c-foundry && python3 tools/check_variadic_contract.py --compiler ${cc} && echo __VARIADIC_${cc}__`);await frame.locator('#send-command').tap();
+  await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__VARIADIC_'+cc+'__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:180000});
+  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
+  assert.match(transcript,/original: exit=0 checks passed \| total=10 \| zero=0 \| limit=400 \| rejected=-1 \| bad value=-1/);
+  assert.match(transcript,/transfer: exit=0 checks passed \| total=21/);
+  assert.match(transcript,/PASS Chapter 4 variadic contract, boundaries and safe negative controls/);
+ }
+ console.log('PASS actual guest GCC/Clang Chapter 4 variadic contract and transfer');
+
 
 
  await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
