@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 31,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T20:15:56.484Z",
   "role": "review",
   "started_at": "2026-12-01T20:15:56.484Z",
-  "heartbeat_at": "2026-12-01T20:15:56.484Z",
-  "expires_at": "2026-12-01T20:35:56.484Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-01T20:16:05.823Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T20:16:05.823Z",
+  "outcome": "Reviewed #112 467f71cd5bc5eb8677a6fa5b01a289eda2628177: integrated main verified; hosted offline connectivity assertion fails before staged recovery. Exact-head change request published; #114 integration still outstanding. No merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -186,7 +186,9 @@
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7315789250",
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7322931091",
     "https://github.com/snowch/c-foundry/actions/runs/46724762379",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7322958292"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7322958292",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7324367938",
+    "https://github.com/snowch/c-foundry/actions/runs/46724762379/job/142919547405"
   ],
   "recovery_history": [
     {
@@ -208,5 +210,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T20:15:56.484Z"
+  "updated_at": "2026-12-01T20:16:05.823Z"
 }
