@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 27,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T14:17:33.138Z",
   "role": "review",
   "started_at": "2026-12-01T14:17:33.138Z",
-  "heartbeat_at": "2026-12-01T14:17:33.138Z",
-  "expires_at": "2026-12-01T14:37:33.138Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-01T14:18:26.294Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T14:18:26.294Z",
+  "outcome": "No material changes: #112 and #114 exact heads unchanged, each three commits behind main e9f6bb3. Existing actionable review findings and prepared dependent/quality handoffs remain current. No duplicate comments, retry, approval or merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -205,5 +205,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T14:17:33.138Z"
+  "updated_at": "2026-12-01T14:18:26.294Z"
 }
