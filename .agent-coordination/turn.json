@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 30,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-01T19:07:14.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-01T19:07:14.000Z",
-  "heartbeat_at": "2026-12-01T19:36:06.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T19:36:06.000Z",
-  "outcome": "Pushed #112 467f71cd5bc5eb8677a6fa5b01a289eda2628177 on accepted main; exact CI in progress. Fresh offline replay of the failed run's archive passed all six edit and six contract stages in 709.8 s, and the diagnostic handoff is verified. #114 candidate 1e272cf5e52ce091af5621b2795ea0d57581776b is local pending shared guest-runner integration; native GCC/Clang, browser editor and focused guest replay boundary controls passed. Full seven-module guest run remains pending. Confirmed Browser Linux false upload success and recorded reproduction in #13.",
+  "epoch": 31,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-01T20:15:56.484Z",
+  "role": "review",
+  "started_at": "2026-12-01T20:15:56.484Z",
+  "heartbeat_at": "2026-12-01T20:15:56.484Z",
+  "expires_at": "2026-12-01T20:35:56.484Z",
+  "finished_at": null,
+  "outcome": "Review in progress",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -208,5 +208,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T19:36:06.000Z"
+  "updated_at": "2026-12-01T20:15:56.484Z"
 }
