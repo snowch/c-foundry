@@ -8,21 +8,22 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
-parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index'])
+parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner'])
 parser.add_argument('--compiler', default='gcc')
 parser.add_argument('--reference', action='store_true')
 parser.add_argument('--sanitize', action='store_true')
 args = parser.parse_args()
-folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index') else args.project)
+folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner') else args.project)
 modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],
            'tinydb-query': ['table.c', 'query.c'],
            'tinydb-persistence': ['table.c', 'query.c', 'persistence.c'],
            'tinydb-pager': ['table.c', 'query.c', 'persistence.c', 'pager.c'],
-           'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c']}[args.project]
+           'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c'],
+           'tinydb-planner': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c']}[args.project]
 source_folder = folder / '.reference' if args.reference else folder
-sources = [str(source_folder / module) for module in modules]
+sources = [str(folder / "planner-index-observer.c" if args.project == "tinydb-planner" and module == "index.c" else source_folder / module) for module in modules]
 test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',
-              'tinydb-pager': 'pager-tests.c', 'tinydb-index': 'index-tests.c'}
+              'tinydb-pager': 'pager-tests.c', 'tinydb-index': 'index-tests.c', 'tinydb-planner': 'planner-tests.c'}
 test_source = folder / test_names.get(args.project, 'tests.c')
 build = root / '.build/projects' / args.project / ('reference' if args.reference else 'student')
 build.mkdir(parents=True, exist_ok=True)
@@ -30,7 +31,7 @@ binary = build / ('sanitized' if args.sanitize else 'tests')
 flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']
 if args.sanitize:
     flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
-subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)
+subprocess.run(shlex.split(args.compiler) + flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)
 with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:
     result = subprocess.run([str(binary)], cwd=work, timeout=15)
 if result.returncode:

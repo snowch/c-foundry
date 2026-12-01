@@ -429,6 +429,11 @@ function collect(chapterId, revision, overrides = {}) {
           }
         }
         if (chapterId === 'portable-c') {
+          const transfer = 'native/chapters/portable-c/recovery-contract.c';
+          const exists = revision
+            ? !!execFileSync('git', ['ls-tree', '--name-only', revision, '--', transfer], { encoding: 'utf8' }).trim()
+            : Object.hasOwn(overrides, transfer) || fs.existsSync(transfer);
+          if (exists) collectFields(route, transfer, { code: sourceText(transfer) }, 'project.');
           const tool = 'tools/check_portability.py';
           for (const [index, line] of sourceText(tool).split('\n').entries()) {
             if (line.trim()) add(route, tool, 'line' + (index + 1), line, 'literal');
