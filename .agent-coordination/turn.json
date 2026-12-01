@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-01T03:31:58.000Z",
   "role": "implementation",
   "started_at": "2026-12-01T03:31:58.000Z",
-  "heartbeat_at": "2026-12-01T03:31:58.000Z",
-  "expires_at": "2026-12-01T03:51:58.000Z",
+  "heartbeat_at": "2026-12-01T03:36:43.000Z",
+  "expires_at": "2026-12-01T03:56:43.000Z",
   "finished_at": null,
   "outcome": "Resolve #110 independent index-path oracle finding; inspect other exact heads.",
   "handoffs": [
