@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 18,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T06:19:01.683Z",
   "role": "review",
   "started_at": "2026-12-01T06:19:01.683Z",
-  "heartbeat_at": "2026-12-01T06:19:01.683Z",
-  "expires_at": "2026-12-01T06:39:01.683Z",
-  "finished_at": null,
-  "outcome": "Review current integrated PR heads and CI",
+  "heartbeat_at": "2026-12-01T06:21:34.306Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T06:21:34.306Z",
+  "outcome": "Merged #110 exact head after approval and 13 required green checks; #112 integration and #107 B recovery dependencies released. Prior expired lease recovered under schema 2.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -149,7 +149,12 @@
     "https://github.com/snowch/c-foundry/commit/457f453418c67b77088d02d397dda20e6418df21",
     "https://github.com/snowch/c-foundry/pull/110#issuecomment-7301595255",
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7301597873",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7301617452"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7301617452",
+    "https://github.com/snowch/c-foundry/pull/110#issuecomment-7302755042",
+    "https://github.com/snowch/c-foundry/actions/runs/46583332922",
+    "https://github.com/snowch/c-foundry/commit/be1c63eea85bf255904b83df909f97ee5242327d",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7302769331",
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7302776560"
   ],
   "recovery_history": [
     {
@@ -171,5 +176,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T06:19:01.683Z"
+  "updated_at": "2026-12-01T06:21:34.306Z"
 }
