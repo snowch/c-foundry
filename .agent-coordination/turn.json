@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 24,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T11:17:00.665Z",
   "role": "review",
   "started_at": "2026-12-01T11:17:00.665Z",
-  "heartbeat_at": "2026-12-01T11:17:00.665Z",
-  "expires_at": "2026-12-01T11:37:00.665Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-01T11:19:48.411Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T11:19:48.411Z",
+  "outcome": "Independently approved and guarded-merged #113 exact head after 13/13 CI; verified main merge. #114 13/13 on prior base, integration requested including recovery source mapping and audit. #112 existing diagnostic correction plus new base integration requested; no duplicate retry. Prepared bounded terminal/guest transfer/archive quality handoff.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -175,7 +175,13 @@
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7306930998",
     "https://github.com/snowch/c-foundry/actions/runs/46617561303",
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7308034133",
-    "https://github.com/snowch/c-foundry/actions/runs/46603369705/job/142531456279"
+    "https://github.com/snowch/c-foundry/actions/runs/46603369705/job/142531456279",
+    "https://github.com/snowch/c-foundry/pull/113#issuecomment-7309449994",
+    "https://github.com/snowch/c-foundry/actions/runs/46617808480",
+    "https://github.com/snowch/c-foundry/commit/e9f6bb3b124ed6d59041eb1e5590a3972147dd6e",
+    "https://github.com/snowch/c-foundry/pull/114#issuecomment-7309465163",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7309470283",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7309486232"
   ],
   "recovery_history": [
     {
@@ -197,5 +203,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T11:17:00.665Z"
+  "updated_at": "2026-12-01T11:19:48.411Z"
 }
