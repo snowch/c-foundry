@@ -24263,7 +24263,7 @@
       "source": "dist/index.html",
       "field": "#/capstone/section[21]/p[17]/a[1]@href",
       "original": null,
-      "replacement": "#/linux",
+      "replacement": "#/linux/recovery/make%20project%20PROJECT%3Dtinydb-recovery",
       "disposition": "add",
       "rationale": "Verify predictions, separate reference run and seven-module guest recovery."
     },
@@ -26199,7 +26199,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 109",
       "original": null,
-      "replacement": "failed(base_path, log_bytes, DB_RECOVERY_LOG_MAX + 1u, DB_RECOVERY_INVALID);",
+      "replacement": "failed(base_path, NULL, sizeof log_bytes, DB_RECOVERY_INVALID);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26207,7 +26207,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 110",
       "original": null,
-      "replacement": "failed(base_path, NULL, sizeof log_bytes, DB_RECOVERY_INVALID);",
+      "replacement": "failed(\"\", log_bytes, sizeof log_bytes, DB_RECOVERY_INVALID);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26215,7 +26215,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 111",
       "original": null,
-      "replacement": "failed(\"\", log_bytes, sizeof log_bytes, DB_RECOVERY_INVALID);",
+      "replacement": "failed(\"missing-base.tdb\", log_bytes, sizeof log_bytes, DB_RECOVERY_BASE_IO);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26223,7 +26223,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 112",
       "original": null,
-      "replacement": "failed(\"missing-base.tdb\", log_bytes, sizeof log_bytes, DB_RECOVERY_BASE_IO);",
+      "replacement": "write_fixture(\"short-base.tdb\", base, 3);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26231,7 +26231,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 113",
       "original": null,
-      "replacement": "write_fixture(\"short-base.tdb\", base, 3);",
+      "replacement": "failed(\"short-base.tdb\", log_bytes, sizeof log_bytes, DB_RECOVERY_BASE_FORMAT);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26239,15 +26239,15 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 114",
       "original": null,
-      "replacement": "failed(\"short-base.tdb\", log_bytes, sizeof log_bytes, DB_RECOVERY_BASE_FORMAT);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
     {
       "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 115",
+      "field": "line 116",
       "original": null,
-      "replacement": "}",
+      "replacement": "static void base_rows(const DbTable *table)",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26255,7 +26255,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 117",
       "original": null,
-      "replacement": "static void transfer_and_capacity(void)",
+      "replacement": "{",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26263,7 +26263,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 118",
       "original": null,
-      "replacement": "{",
+      "replacement": "CHECK(table->count == 2);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26271,7 +26271,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 119",
       "original": null,
-      "replacement": "const unsigned char transfer[] = {",
+      "replacement": "row(&table->rows[0], 1, \"Ada\", 90);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26279,7 +26279,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 120",
       "original": null,
-      "replacement": "0x54, 0x44, 0x4c, 0x31,",
+      "replacement": "row(&table->rows[1], 7, \"Lin\", 80);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26287,15 +26287,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 121",
       "original": null,
-      "replacement": "1, 3, 1,",
-      "disposition": "add",
-      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 122",
-      "original": null,
-      "replacement": "4, 3, 1, 1, 0, 0, 0,",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26303,7 +26295,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 123",
       "original": null,
-      "replacement": "3, 3, 1, 7, 0, 0, 0, 81, 2, 0x42, 0x6f,",
+      "replacement": "static void transaction_order_and_log_limit(void)",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26311,7 +26303,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 124",
       "original": null,
-      "replacement": "5, 3, 1",
+      "replacement": "{",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26319,7 +26311,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 125",
       "original": null,
-      "replacement": "};",
+      "replacement": "static const unsigned char decreasing[] = {",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26327,7 +26319,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 126",
       "original": null,
-      "replacement": "DbTable table;",
+      "replacement": "0x54, 0x44, 0x4c, 0x31,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26335,7 +26327,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 127",
       "original": null,
-      "replacement": "prior(&table);",
+      "replacement": "1, 3, 1, 5, 3, 1,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26343,7 +26335,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 128",
       "original": null,
-      "replacement": "DbRecoveryResult result;",
+      "replacement": "1, 2, 1, 5, 2, 1",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26351,7 +26343,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 129",
       "original": null,
-      "replacement": "CHECK(db_recover(&table, base_path, transfer, sizeof transfer, &result) == DB_RECOVERY_OK);",
+      "replacement": "};",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26359,7 +26351,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 130",
       "original": null,
-      "replacement": "CHECK(result.commits == 1 && result.stop_offset == sizeof transfer);",
+      "replacement": "static const unsigned char increasing[] = {",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26367,7 +26359,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 131",
       "original": null,
-      "replacement": "CHECK(table.count == 1);",
+      "replacement": "0x54, 0x44, 0x4c, 0x31,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26375,7 +26367,15 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 132",
       "original": null,
-      "replacement": "row(&table.rows[0], 7, \"Bo\", 81);",
+      "replacement": "1, 255, 0, 5, 255, 0,",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 133",
+      "original": null,
+      "replacement": "1, 1, 1, 5, 1, 1",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26383,7 +26383,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 134",
       "original": null,
-      "replacement": "#if INT_MAX >= 65537",
+      "replacement": "};",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26391,7 +26391,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 135",
       "original": null,
-      "replacement": "const unsigned char high[] = {",
+      "replacement": "DbTable table;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26399,7 +26399,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 136",
       "original": null,
-      "replacement": "0x54, 0x44, 0x4c, 0x31, 1, 1, 0,",
+      "replacement": "prior(&table);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26407,7 +26407,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 137",
       "original": null,
-      "replacement": "2, 1, 0, 1, 0, 1, 0, 60, 2, 0x48, 0x69, 5, 1, 0",
+      "replacement": "DbRecoveryResult result = { 17, 187 };",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26415,7 +26415,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 138",
       "original": null,
-      "replacement": "};",
+      "replacement": "CHECK(db_recover(&table, base_path, decreasing, sizeof decreasing, &result) ==",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26423,7 +26423,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 139",
       "original": null,
-      "replacement": "CHECK(db_recover(&table, base_path, high, sizeof high, &result) == DB_RECOVERY_OK);",
+      "replacement": "DB_RECOVERY_LOG_FORMAT);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26431,7 +26431,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 140",
       "original": null,
-      "replacement": "CHECK(table.count == 3);",
+      "replacement": "CHECK(table.count == 1);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26439,7 +26439,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 141",
       "original": null,
-      "replacement": "row(&table.rows[2], 65537, \"Hi\", 60);",
+      "replacement": "row(&table.rows[0], 99, \"Prior\", 11);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26447,7 +26447,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 142",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "CHECK(result.commits == 17 && result.stop_offset == 187);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26455,7 +26455,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 144",
       "original": null,
-      "replacement": "db_init(&table);",
+      "replacement": "CHECK(db_recover(&table, base_path, increasing, sizeof increasing, &result) ==",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26463,7 +26463,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 145",
       "original": null,
-      "replacement": "for (int i = 1; i <= DB_CAPACITY; ++i) {",
+      "replacement": "DB_RECOVERY_OK);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26471,7 +26471,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 146",
       "original": null,
-      "replacement": "CHECK(db_insert(&table, i, \"Full\", 20) == DB_OK);",
+      "replacement": "CHECK(result.commits == 2 && result.stop_offset == 16);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26479,15 +26479,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 147",
       "original": null,
-      "replacement": "}",
-      "disposition": "add",
-      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 148",
-      "original": null,
-      "replacement": "CHECK(db_save(&table, \"full-base.tdb\") == FILE_OK);",
+      "replacement": "base_rows(&table);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26495,7 +26487,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 149",
       "original": null,
-      "replacement": "/* The full base allows UPDATE, then must fail a distinct INSERT. */",
+      "replacement": "/* 4 magic bytes + 682 empty transactions at 6 bytes each. */",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26503,7 +26495,15 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 150",
       "original": null,
-      "replacement": "failed(\"full-base.tdb\", log_bytes, 34, DB_RECOVERY_LOG_FORMAT);",
+      "replacement": "unsigned char log_limit[4097] = { 0x54, 0x44, 0x4c, 0x31 };",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 151",
+      "original": null,
+      "replacement": "for (unsigned id = 1; id <= 682; ++id) {",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26511,7 +26511,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 152",
       "original": null,
-      "replacement": "FILE *file = fopen(base_path, \"rb\");",
+      "replacement": "size_t offset = 4u + 6u * (id - 1u);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26519,7 +26519,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 153",
       "original": null,
-      "replacement": "CHECK(file != NULL);",
+      "replacement": "unsigned char lo = (unsigned char)(id % 256u);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26527,7 +26527,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 154",
       "original": null,
-      "replacement": "unsigned char actual[sizeof base];",
+      "replacement": "unsigned char hi = (unsigned char)(id / 256u);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26535,7 +26535,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 155",
       "original": null,
-      "replacement": "CHECK(fread(actual, 1, sizeof actual, file) == sizeof actual);",
+      "replacement": "log_limit[offset] = 1;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26543,7 +26543,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 156",
       "original": null,
-      "replacement": "CHECK(memcmp(actual, base, sizeof base) == 0);",
+      "replacement": "log_limit[offset + 1] = lo;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26551,7 +26551,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 157",
       "original": null,
-      "replacement": "CHECK(fgetc(file) == EOF && !ferror(file));",
+      "replacement": "log_limit[offset + 2] = hi;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26559,7 +26559,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 158",
       "original": null,
-      "replacement": "CHECK(fclose(file) == 0);",
+      "replacement": "log_limit[offset + 3] = 5;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26567,7 +26567,15 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 159",
       "original": null,
-      "replacement": "}",
+      "replacement": "log_limit[offset + 4] = lo;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 160",
+      "original": null,
+      "replacement": "log_limit[offset + 5] = hi;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26575,7 +26583,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 161",
       "original": null,
-      "replacement": "static void plan_recovered_rows(void)",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26583,7 +26591,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 162",
       "original": null,
-      "replacement": "{",
+      "replacement": "CHECK(db_recover(&table, base_path, log_limit, 4096, &result) == DB_RECOVERY_OK);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26591,7 +26599,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 163",
       "original": null,
-      "replacement": "DbTable table;",
+      "replacement": "CHECK(result.commits == 682 && result.stop_offset == 4096);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26599,7 +26607,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 164",
       "original": null,
-      "replacement": "db_init(&table);",
+      "replacement": "base_rows(&table);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26607,7 +26615,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 165",
       "original": null,
-      "replacement": "CHECK(db_load(&table, base_path) == FILE_OK);",
+      "replacement": "failed(base_path, log_limit, sizeof log_limit, DB_RECOVERY_INVALID);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26615,15 +26623,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 166",
       "original": null,
-      "replacement": "DbPager old_pages, pages;",
-      "disposition": "add",
-      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 167",
-      "original": null,
-      "replacement": "DbIndex old_index, index;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26631,7 +26631,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 168",
       "original": null,
-      "replacement": "DbPlan old_plan, fresh_plan;",
+      "replacement": "static void transfer_and_capacity(void)",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26639,7 +26639,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 169",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&table, &old_pages) == PAGER_OK);",
+      "replacement": "{",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26647,7 +26647,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 170",
       "original": null,
-      "replacement": "CHECK(db_index_build(&old_pages, &old_index) == DB_OK);",
+      "replacement": "const unsigned char transfer[] = {",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26655,7 +26655,15 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 171",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&old_index, 1, 50, DB_PLAN_INDEX, &old_plan) == DB_OK);",
+      "replacement": "0x54, 0x44, 0x4c, 0x31,",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 172",
+      "original": null,
+      "replacement": "1, 3, 1,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26663,7 +26671,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 173",
       "original": null,
-      "replacement": "DbRecoveryResult result;",
+      "replacement": "4, 3, 1, 1, 0, 0, 0,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26671,7 +26679,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 174",
       "original": null,
-      "replacement": "CHECK(db_recover(&table, base_path, log_bytes, sizeof log_bytes, &result) == DB_RECOVERY_OK);",
+      "replacement": "3, 3, 1, 7, 0, 0, 0, 81, 2, 0x42, 0x6f,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26679,7 +26687,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 175",
       "original": null,
-      "replacement": "DbQuery query;",
+      "replacement": "5, 3, 1",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26687,7 +26695,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 176",
       "original": null,
-      "replacement": "DbRow returned;",
+      "replacement": "};",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26695,7 +26703,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 177",
       "original": null,
-      "replacement": "CHECK(db_parse(\"SELECT * FROM people WHERE id = 42;\", &query) == DB_OK);",
+      "replacement": "DbTable table;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26703,7 +26711,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 178",
       "original": null,
-      "replacement": "CHECK(db_execute(&table, &query, &returned) == DB_OK);",
+      "replacement": "prior(&table);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26711,7 +26719,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 179",
       "original": null,
-      "replacement": "row(&returned, 42, \"Eve\", 70);",
+      "replacement": "DbRecoveryResult result;",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26719,7 +26727,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 180",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&table, &pages) == PAGER_OK);",
+      "replacement": "CHECK(db_recover(&table, base_path, transfer, sizeof transfer, &result) == DB_RECOVERY_OK);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26727,7 +26735,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 181",
       "original": null,
-      "replacement": "CHECK(db_index_build(&pages, &index) == DB_OK);",
+      "replacement": "CHECK(result.commits == 1 && result.stop_offset == sizeof transfer);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26735,7 +26743,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 182",
       "original": null,
-      "replacement": "DbIndexRows rows = { .rows = { { 99, \"Prior\", 11 } }, .count = 1 };",
+      "replacement": "CHECK(table.count == 1);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26743,15 +26751,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 183",
       "original": null,
-      "replacement": "DbPlanCounts counts = { 17, 19, 23 };",
-      "disposition": "add",
-      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 184",
-      "original": null,
-      "replacement": "CHECK(db_plan_execute(&old_plan, &index, &rows, &counts) == DB_INVALID);",
+      "replacement": "row(&table.rows[0], 7, \"Bo\", 81);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26759,7 +26759,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 185",
       "original": null,
-      "replacement": "CHECK(rows.count == 1 && counts.scan_rows == 17 && counts.index_calls == 19 &&",
+      "replacement": "#if INT_MAX >= 65537",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26767,7 +26767,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 186",
       "original": null,
-      "replacement": "counts.rows_returned == 23);",
+      "replacement": "const unsigned char high[] = {",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26775,7 +26775,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 187",
       "original": null,
-      "replacement": "row(&rows.rows[0], 99, \"Prior\", 11);",
+      "replacement": "0x54, 0x44, 0x4c, 0x31, 1, 1, 0,",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26783,7 +26783,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 188",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 1, 50, DB_PLAN_INDEX, &fresh_plan) == DB_OK);",
+      "replacement": "2, 1, 0, 1, 0, 1, 0, 60, 2, 0x48, 0x69, 5, 1, 0",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26791,7 +26791,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 189",
       "original": null,
-      "replacement": "CHECK(db_plan_execute(&fresh_plan, &index, &rows, &counts) == DB_OK);",
+      "replacement": "};",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26799,7 +26799,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 190",
       "original": null,
-      "replacement": "CHECK(rows.count == 2 && counts.scan_rows == 0 && counts.index_calls == 1 &&",
+      "replacement": "CHECK(db_recover(&table, base_path, high, sizeof high, &result) == DB_RECOVERY_OK);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26807,7 +26807,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 191",
       "original": null,
-      "replacement": "counts.rows_returned == 2);",
+      "replacement": "CHECK(table.count == 3);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26815,7 +26815,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 192",
       "original": null,
-      "replacement": "row(&rows.rows[0], 1, \"Ada\", 91);",
+      "replacement": "row(&table.rows[2], 65537, \"Hi\", 60);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26823,15 +26823,15 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 193",
       "original": null,
-      "replacement": "row(&rows.rows[1], 42, \"Eve\", 70);",
+      "replacement": "#endif",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
     {
       "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 194",
+      "field": "line 195",
       "original": null,
-      "replacement": "}",
+      "replacement": "db_init(&table);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26839,7 +26839,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 196",
       "original": null,
-      "replacement": "int main(void)",
+      "replacement": "for (int i = 1; i <= DB_CAPACITY; ++i) {",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26847,7 +26847,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 197",
       "original": null,
-      "replacement": "{",
+      "replacement": "CHECK(db_insert(&table, i, \"Full\", 20) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26855,7 +26855,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 198",
       "original": null,
-      "replacement": "write_fixture(base_path, base, sizeof base);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26863,7 +26863,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 199",
       "original": null,
-      "replacement": "all_prefixes();",
+      "replacement": "CHECK(db_save(&table, \"full-base.tdb\") == FILE_OK);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26871,7 +26871,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 200",
       "original": null,
-      "replacement": "damaged_inputs();",
+      "replacement": "/* The full base allows UPDATE, then must fail a distinct INSERT. */",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26879,15 +26879,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 201",
       "original": null,
-      "replacement": "transfer_and_capacity();",
-      "disposition": "add",
-      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/recovery-tests.c",
-      "field": "line 202",
-      "original": null,
-      "replacement": "plan_recovered_rows();",
+      "replacement": "failed(\"full-base.tdb\", log_bytes, 34, DB_RECOVERY_LOG_FORMAT);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26895,7 +26887,7 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 203",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot\");",
+      "replacement": "FILE *file = fopen(base_path, \"rb\");",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
@@ -26903,13 +26895,405 @@
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 204",
       "original": null,
-      "replacement": "return 0;",
+      "replacement": "CHECK(file != NULL);",
       "disposition": "add",
       "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
     },
     {
       "source": "native/projects/tinydb/recovery-tests.c",
       "field": "line 205",
+      "original": null,
+      "replacement": "unsigned char actual[sizeof base];",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 206",
+      "original": null,
+      "replacement": "CHECK(fread(actual, 1, sizeof actual, file) == sizeof actual);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 207",
+      "original": null,
+      "replacement": "CHECK(memcmp(actual, base, sizeof base) == 0);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 208",
+      "original": null,
+      "replacement": "CHECK(fgetc(file) == EOF && !ferror(file));",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 209",
+      "original": null,
+      "replacement": "CHECK(fclose(file) == 0);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 210",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 212",
+      "original": null,
+      "replacement": "static void plan_recovered_rows(void)",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 213",
+      "original": null,
+      "replacement": "{",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 214",
+      "original": null,
+      "replacement": "DbTable table;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 215",
+      "original": null,
+      "replacement": "db_init(&table);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 216",
+      "original": null,
+      "replacement": "CHECK(db_load(&table, base_path) == FILE_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 217",
+      "original": null,
+      "replacement": "DbPager old_pages, pages;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 218",
+      "original": null,
+      "replacement": "DbIndex old_index, index;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 219",
+      "original": null,
+      "replacement": "DbPlan old_plan, fresh_plan;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 220",
+      "original": null,
+      "replacement": "CHECK(db_pack_pages(&table, &old_pages) == PAGER_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 221",
+      "original": null,
+      "replacement": "CHECK(db_index_build(&old_pages, &old_index) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 222",
+      "original": null,
+      "replacement": "CHECK(db_plan_create(&old_index, 1, 50, DB_PLAN_INDEX, &old_plan) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 224",
+      "original": null,
+      "replacement": "DbRecoveryResult result;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 225",
+      "original": null,
+      "replacement": "CHECK(db_recover(&table, base_path, log_bytes, sizeof log_bytes, &result) == DB_RECOVERY_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 226",
+      "original": null,
+      "replacement": "DbQuery query;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 227",
+      "original": null,
+      "replacement": "DbRow returned;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 228",
+      "original": null,
+      "replacement": "CHECK(db_parse(\"SELECT * FROM people WHERE id = 42;\", &query) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 229",
+      "original": null,
+      "replacement": "CHECK(db_execute(&table, &query, &returned) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 230",
+      "original": null,
+      "replacement": "row(&returned, 42, \"Eve\", 70);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 231",
+      "original": null,
+      "replacement": "CHECK(db_pack_pages(&table, &pages) == PAGER_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 232",
+      "original": null,
+      "replacement": "CHECK(db_index_build(&pages, &index) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 233",
+      "original": null,
+      "replacement": "DbIndexRows rows = { .rows = { { 99, \"Prior\", 11 } }, .count = 1 };",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 234",
+      "original": null,
+      "replacement": "DbPlanCounts counts = { 17, 19, 23 };",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 235",
+      "original": null,
+      "replacement": "CHECK(db_plan_execute(&old_plan, &index, &rows, &counts) == DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 236",
+      "original": null,
+      "replacement": "CHECK(rows.count == 1 && counts.scan_rows == 17 && counts.index_calls == 19 &&",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 237",
+      "original": null,
+      "replacement": "counts.rows_returned == 23);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 238",
+      "original": null,
+      "replacement": "row(&rows.rows[0], 99, \"Prior\", 11);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 239",
+      "original": null,
+      "replacement": "CHECK(db_plan_create(&index, 1, 50, DB_PLAN_INDEX, &fresh_plan) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 240",
+      "original": null,
+      "replacement": "CHECK(db_plan_execute(&fresh_plan, &index, &rows, &counts) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 241",
+      "original": null,
+      "replacement": "CHECK(rows.count == 2 && counts.scan_rows == 0 && counts.index_calls == 1 &&",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 242",
+      "original": null,
+      "replacement": "counts.rows_returned == 2);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 243",
+      "original": null,
+      "replacement": "row(&rows.rows[0], 1, \"Ada\", 91);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 244",
+      "original": null,
+      "replacement": "row(&rows.rows[1], 42, \"Eve\", 70);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 245",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 247",
+      "original": null,
+      "replacement": "int main(void)",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 248",
+      "original": null,
+      "replacement": "{",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 249",
+      "original": null,
+      "replacement": "write_fixture(base_path, base, sizeof base);",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 250",
+      "original": null,
+      "replacement": "all_prefixes();",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 251",
+      "original": null,
+      "replacement": "damaged_inputs();",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 252",
+      "original": null,
+      "replacement": "transaction_order_and_log_limit();",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 253",
+      "original": null,
+      "replacement": "transfer_and_capacity();",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 254",
+      "original": null,
+      "replacement": "plan_recovered_rows();",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 255",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot\");",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 256",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Verify bounded replay, literal prefixes, immutable base, and the seven cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/recovery-tests.c",
+      "field": "line 257",
       "original": null,
       "replacement": "}",
       "disposition": "add",

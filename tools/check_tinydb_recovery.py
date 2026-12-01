@@ -87,6 +87,14 @@ with tempfile.TemporaryDirectory(prefix="c-foundry-replay-") as temporary:
          "case FILE_IO: return DB_RECOVERY_BASE_IO;",
          "case FILE_IO: return DB_RECOVERY_BASE_FORMAT;",
          "db_recover(&table, path, bytes, n, &result) == expected"),
+        ("accept a decreasing nonzero transaction ID",
+         "record.transaction <= last_committed",
+         "record.transaction == last_committed",
+         "db_recover(&table, base_path, decreasing, sizeof decreasing, &result) == DB_RECOVERY_LOG_FORMAT"),
+        ("reject the inclusive 4096-byte limit",
+         "length > DB_RECOVERY_LOG_MAX",
+         "length >= DB_RECOVERY_LOG_MAX",
+         "db_recover(&table, base_path, log_limit, 4096, &result) == DB_RECOVERY_OK"),
     )
     for label, original, alternate, expected in cases:
         assert recovery.count(original) == 1, label

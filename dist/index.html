@@ -286,7 +286,7 @@ export_file ~/work/c-foundry/native/projects/tinydb/planner.c</pre>
 <p>Transfer: start again from the base. Write a separate valid transaction that deletes ID 1 and updates ID 7 to Bo, 81. Predict the result before and after COMMIT. What if the first complete opcode after COMMIT is unknown?</p>
 <details><summary>Compare the new transaction prediction</summary><p>Before COMMIT, the two base rows remain visible. With a complete valid COMMIT, only 7, Bo, 81 is visible. An unknown opcode rejects the replay and preserves the caller's prior table and result fields.</p></details>
 <h3>2. Implement and run the seventh module</h3>
-<p>Open <a href="#/linux">Browser Linux</a>. Read <code>native/projects/tinydb/RECOVERY.md</code>, <code>recovery.h</code> and <code>recovery-tests.c</code>. Implement <code>recovery.c</code> using the existing load and table functions. Check remaining bytes before reading and validate each integer before casting. Stage one transaction at a time and publish the result only after choosing the final status.</p>
+<p>Open <a href="#/linux/recovery/make%20project%20PROJECT%3Dtinydb-recovery">Browser Linux</a>. Read <code>native/projects/tinydb/RECOVERY.md</code>, <code>recovery.h</code> and <code>recovery-tests.c</code>. Implement <code>recovery.c</code> using the existing load and table functions. Check remaining bytes before reading and validate each integer before casting. Stage one transaction at a time and publish the result only after choosing the final status.</p>
 <pre>cd ~/work/c-foundry
 nano native/projects/tinydb/recovery.c
 make project PROJECT=tinydb-recovery</pre>

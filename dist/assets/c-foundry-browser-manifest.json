@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1374610,
-  "sha256": "21438e785f81ee60f79200335a58f0ea86cb7772af2a3b0819a887cbcd408b59",
+  "bytes": 1375112,
+  "sha256": "5d229f4c22520a9d0ea3bf5a94a2975f13a9e6538d53d69fb47218c657c65462",
   "files": [
     {
       "path": "LICENSE",
@@ -4771,8 +4771,8 @@
     },
     {
       "path": "native/projects/tinydb/recovery-tests.c",
-      "bytes": 7449,
-      "sha256": "7699182d3207f6322732c44d893af983da6ccfe6247b5dea83c45fccab39f8d6"
+      "bytes": 9220,
+      "sha256": "320023606d1e87b5a52e40f2c45311dd7b7bf91bced0af124266bb4e0a5991a8"
     },
     {
       "path": "native/projects/tinydb/recovery.c",
@@ -5026,8 +5026,8 @@
     },
     {
       "path": "tools/check_tinydb_recovery.py",
-      "bytes": 4645,
-      "sha256": "0dc0ea1c1013a9e766fea5b358f32e8a4c881338a36af7e9946ef7da12f247b9"
+      "bytes": 5126,
+      "sha256": "0e2f9820ca192cdd2a01025234bf0e1e4bb2fed9e4d48742338f5b950b9f694d"
     },
     {
       "path": "tools/check_variadic_contract.py",
@@ -5096,8 +5096,8 @@
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 7936,
-      "sha256": "1b6aa4d1cdbbce36c423dc9d8b7a5949172d7bcb429c55643334874aa8fd8212"
+      "bytes": 8402,
+      "sha256": "49b274047b065e33558ac9584df50fae5a3f55449d0b37218ee1e7cd120b496b"
     },
     {
       "path": "tools/standards.py",

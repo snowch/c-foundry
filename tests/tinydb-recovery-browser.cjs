@@ -66,9 +66,11 @@ async function verifyRecovery() {
   const select = page.locator('#linux-source-file');
   const editor = page.locator('#linux-source-code');
   const openSource = async () => {
+   await page.waitForURL('**/#/linux/recovery/make%20project%20PROJECT%3Dtinydb-recovery');
+   await expect(page.locator('#linux-context')).toContainText('Chapter 29:');
+   await expect(page.locator('#linux-command')).toHaveText('make project PROJECT=tinydb-recovery');
    if (!await tools.evaluate(details => details.open)) await tools.locator(':scope > summary').click();
-   await expect(select.locator('option[value="' + source + '"]')).toHaveCount(1);
-   await select.selectOption(source);
+   await expect(select).toHaveValue(source);
   };
   await openSource();
   const starter = fs.readFileSync(source, 'utf8');

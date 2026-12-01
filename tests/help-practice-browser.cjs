@@ -238,81 +238,11 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  await page.locator('#linux-return').tap();await page.locator('.help-practice').waitFor();assert.equal(await page.locator('#help-prediction').inputValue(),'4');assert.equal(await page.locator('#help-transfer').inputValue(),'3');assert.equal(await page.locator('#help-error-descriptor').inputValue(),'bad');assert.equal(await page.locator('#help-error-overflow').inputValue(),'overflow');assert.equal(await page.locator('#help-error-stale').inputValue(),'success');assert.equal(await page.locator('#linux-terminal iframe').count(),1);assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');
 
- // Reuse the live guest through the File I/O lesson's actual launch and editor.
- await page.goto(url+'#/chapter/files-bytes/1');
- await page.locator('.native-example').getByRole('link',{name:/Open Browser Linux/}).tap();
- assert.match(await page.locator('#linux-command').textContent(),/^make example EXAMPLE=files-bytes-1 RUN_ONLY=1$/);
- assert.equal(await page.locator('#linux-return').getAttribute('href'),'#/chapter/files-bytes/1');
- assert.equal(await page.locator('#linux-terminal iframe').count(),1);
-
- const terminalCommand=frame.locator('#terminal-command');
- const editor=page.locator('#linux-source-code');
- const picker=page.locator('#linux-source-file');
- const starterPath='native/examples/files-bytes-1/main.c';
- const starter=fs.readFileSync(starterPath,'utf8');
- const originalRun=page.locator('[data-linux-copy="linux-command"]');
- const editedRun=page.locator('[data-linux-copy="linux-source-apply"]');
-
- async function sendLine(command){
-  await terminalCommand.fill(command);
-  await frame.locator('#send-command').tap();
- }
-
- async function runFileExample(phase, button, diagnostic){
-  const begin='__FILE_EDITOR_BEGIN_'+phase+'__';
-  const end='__FILE_EDITOR_EXIT_'+phase+'__';
-  await sendLine('echo '+begin);
-  await frame.waitForFunction(marker=>foundryLinux.getTranscript().includes('\n'+marker+'\r\nfoundry:~# '),begin);
-  await button.tap();
-  await frame.waitForFunction(({begin,diagnostic})=>{
-   const text=foundryLinux.getTranscript().split('\n'+begin+'\r\n').at(-1);
-   const start=text.indexOf('\r\n'+diagnostic+'\r\n');
-   return start>=0&&text.indexOf('\r\nfoundry:~# ',start)>=0;
-  },{begin,diagnostic},{timeout:90000});
-  await sendLine('printf "\\n'+end+'=%s\\n" "$?"');
-  await frame.waitForFunction(marker=>new RegExp('(?:^|[\\r\\n])'+marker+'=\\d+\\r?\\n').test(foundryLinux.getTranscript()),end);
-  const transcript=await frame.evaluate(()=>foundryLinux.getTranscript());
-  const output=transcript.split('\n'+begin+'\r\n').at(-1).replaceAll('\r','');
-  const exit=Number(output.match(new RegExp('^'+end+'=(\\d+)$','m'))[1]);
-  return {output,exit};
- }
-
- const original=await runFileExample('ORIGINAL',originalRun,'Ada');
- assert.equal(original.exit,0);
- assert.match(original.output,/^Ada$/m);
- await page.locator('#linux-source-tools > summary').tap();
- await page.waitForFunction(path=>document.querySelector('#linux-source-file').value===path,starterPath);
- assert.equal(await editor.inputValue(),starter);
-
- // The restore action must only clear this source's browser draft.
- const otherPath='native/demos/counter.c';
- await picker.selectOption(otherPath);
- const unrelated=(await editor.inputValue())+'\n// unrelated draft stays here\n';
- await editor.fill(unrelated);
- await picker.selectOption(starterPath);
- const seek='fseek(file, 0, SEEK_SET)';
- assert.equal(starter.split(seek).length,2);
- await editor.fill(starter.replace(seek,'fseek(file, -1, SEEK_SET)'));
- const edited=await runFileExample('NEGATIVE_SEEK',editedRun,'Program exited with status 1');
-
- assert.notEqual(edited.exit,0);
- assert.match(edited.output,/^fseek: Invalid argument$/m);
- assert.match(edited.output,/^Program exited with status 1$/m);
- assert.doesNotMatch(edited.output,/^Ada$/m);
- page.once('dialog',dialog=>dialog.accept());
- await page.locator('#linux-source-reset').tap();
- assert.equal(await editor.inputValue(),starter);
- const restored=await runFileExample('RESTORED',editedRun,'Ada');
- assert.equal(restored.exit,0);
- assert.match(restored.output,/^Ada$/m);
- assert.doesNotMatch(restored.output,/^fseek:/m);
- await picker.selectOption(otherPath);
- assert.equal(await editor.inputValue(),unrelated);
- await page.locator('#linux-return').tap();
- assert.equal(new URL(page.url()).hash,'#/chapter/files-bytes/1');
+ // Reuse the live guest for the File I/O lesson's source-editor journey.
+ const verifyFileEditor = require('./linux-source-editor-guest.cjs');
+ const { sendLine, assertUnrelatedDraft } = await verifyFileEditor(page, url, frame);
  await page.goto(url+'#/chapter/first-program/6');
  assert.equal(await page.locator('#editor').inputValue(),errorsDraft);
- console.log('PASS File I/O learner launch, original and real editor negative seek, guest exit, restore and unrelated drafts');
 
  // Follow the Part 8 guide, execute its documented commands, and return by Back.
  await page.goto(url+'#/chapter/threads/3');
@@ -346,8 +276,7 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    assert.match(output,/^accepted=2 records=2$/m);
   }
  }
- await picker.selectOption(otherPath);
- assert.equal(await editor.inputValue(),unrelated);
+ await assertUnrelatedDraft();
  await page.goBack();
  assert.equal(new URL(page.url()).hash,'#/reference/manual-attributes');
  await exercise.waitFor();

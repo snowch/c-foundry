@@ -106,12 +106,63 @@ static void damaged_inputs(void)
     }
     static const unsigned char no_begin[] = { 0x54, 0x44, 0x4c, 0x31, 5, 1, 0 };
     failed(base_path, no_begin, sizeof no_begin, DB_RECOVERY_LOG_FORMAT);
-    failed(base_path, log_bytes, DB_RECOVERY_LOG_MAX + 1u, DB_RECOVERY_INVALID);
     failed(base_path, NULL, sizeof log_bytes, DB_RECOVERY_INVALID);
     failed("", log_bytes, sizeof log_bytes, DB_RECOVERY_INVALID);
     failed("missing-base.tdb", log_bytes, sizeof log_bytes, DB_RECOVERY_BASE_IO);
     write_fixture("short-base.tdb", base, 3);
     failed("short-base.tdb", log_bytes, sizeof log_bytes, DB_RECOVERY_BASE_FORMAT);
+}
+
+static void base_rows(const DbTable *table)
+{
+    CHECK(table->count == 2);
+    row(&table->rows[0], 1, "Ada", 90);
+    row(&table->rows[1], 7, "Lin", 80);
+}
+
+static void transaction_order_and_log_limit(void)
+{
+    static const unsigned char decreasing[] = {
+        0x54, 0x44, 0x4c, 0x31,
+        1, 3, 1, 5, 3, 1,
+        1, 2, 1, 5, 2, 1
+    };
+    static const unsigned char increasing[] = {
+        0x54, 0x44, 0x4c, 0x31,
+        1, 255, 0, 5, 255, 0,
+        1, 1, 1, 5, 1, 1
+    };
+    DbTable table;
+    prior(&table);
+    DbRecoveryResult result = { 17, 187 };
+    CHECK(db_recover(&table, base_path, decreasing, sizeof decreasing, &result) ==
+          DB_RECOVERY_LOG_FORMAT);
+    CHECK(table.count == 1);
+    row(&table.rows[0], 99, "Prior", 11);
+    CHECK(result.commits == 17 && result.stop_offset == 187);
+
+    CHECK(db_recover(&table, base_path, increasing, sizeof increasing, &result) ==
+          DB_RECOVERY_OK);
+    CHECK(result.commits == 2 && result.stop_offset == 16);
+    base_rows(&table);
+
+    /* 4 magic bytes + 682 empty transactions at 6 bytes each. */
+    unsigned char log_limit[4097] = { 0x54, 0x44, 0x4c, 0x31 };
+    for (unsigned id = 1; id <= 682; ++id) {
+        size_t offset = 4u + 6u * (id - 1u);
+        unsigned char lo = (unsigned char)(id % 256u);
+        unsigned char hi = (unsigned char)(id / 256u);
+        log_limit[offset] = 1;
+        log_limit[offset + 1] = lo;
+        log_limit[offset + 2] = hi;
+        log_limit[offset + 3] = 5;
+        log_limit[offset + 4] = lo;
+        log_limit[offset + 5] = hi;
+    }
+    CHECK(db_recover(&table, base_path, log_limit, 4096, &result) == DB_RECOVERY_OK);
+    CHECK(result.commits == 682 && result.stop_offset == 4096);
+    base_rows(&table);
+    failed(base_path, log_limit, sizeof log_limit, DB_RECOVERY_INVALID);
 }
 
 static void transfer_and_capacity(void)
@@ -198,6 +249,7 @@ int main(void)
     write_fixture(base_path, base, sizeof base);
     all_prefixes();
     damaged_inputs();
+    transaction_order_and_log_limit();
     transfer_and_capacity();
     plan_recovered_rows();
     puts("PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot");
