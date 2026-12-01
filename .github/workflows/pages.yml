@@ -30,6 +30,8 @@ jobs:
         run: npm ci
       - name: Verify CI check mapping and failure propagation
         run: python3 .github/scripts/test_pages_ci.py
+      - name: Verify deterministic derived artifacts and negative controls
+        run: python3 .github/scripts/test_derived_artifacts.py
       - name: Test interface and WebAssembly compiler
         run: python3 .github/scripts/pages_ci.py run static-checks
 
