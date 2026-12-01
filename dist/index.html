@@ -22,7 +22,7 @@ Type help for commands.
 <section id="capstone-view" hidden>
 <a href="#/part/5">← Part 5: Build TinyDB</a>
 <h1 tabindex="-1">Build your TinyDB project</h1>
-<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements, portable save/load and packed pages using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
+<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements, portable save/load, packed pages, and an ordered index using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
 <div class="capstone-grid">
 <div>
 <h2>From a command to a row — road map</h2>
@@ -42,7 +42,7 @@ Type help for commands.
 <div><section><h3>2. Parse and execute two statements — available</h3><p>After checkpoint 1 passes, implement the bounded INSERT and SELECT parser and dispatch below. Revisit <a href="#/chapter/parsing">parsing</a> and <a href="#/chapter/execution">query execution</a> as prerequisites. UPDATE and DELETE syntax remain later work.</p></section></div>
 <div><section><h3>3. Save and load portable rows — available</h3><p>Implement the flat TDB3 save/load module below after <a href="#/chapter/persistence/2">serialization without dumping raw structs</a>. Continue to the separate in-memory pager below.</p></section></div>
 <div><section><h3>4. Organize packed pages — available</h3><p>After checkpoint 3, <a href="#/chapter/pages">organize loaded rows in bounded pages</a> and recover them through page/slot locators.</p></section></div>
-<div><section><h3>5. Find rows by key — planned integration</h3><p>Compare <a href="#/chapter/planning/1">scans and index lookups</a>, and study <a href="#/chapter/bplus-trees">B+ tree indexes</a>.</p></section></div>
+<div><section><h3>5. Find rows by key — available</h3><p>Build an ordered index over your packed pages. Review <a href="#/chapter/bplus-trees">B+ tree indexes</a> and compare <a href="#/chapter/planning/1">scans and index lookups</a>.</p></section></div>
 <div><section><h3>6. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
 </div>
 </div>
@@ -189,6 +189,45 @@ cp -i ~/query.c ~/work/c-foundry/native/projects/tinydb/query.c
 cp -i ~/persistence.c ~/work/c-foundry/native/projects/tinydb/persistence.c
 cp -i ~/pager.c ~/work/c-foundry/native/projects/tinydb/pager.c</pre>
 <p>Verify all actual modules and rerun all four project checks. Keep backups until verification. Browser Linux is emulated and its work archive contains the learner project; inline Wasm and the bundled command workspace use separate files.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-five">
+<h2 id="tinydb-checkpoint-five">Checkpoint 5: find rows by key</h2>
+<p>Keep your four completed modules. Build a bounded directory and linked leaves over a copy of the packed pages. Read <a href="#/chapter/bplus-trees">Chapter 27 on B+ trees</a>. The index keeps integer leaf IDs and page/slot locators. Lookups resolve those locators through the pager and copy rows into caller-owned results.</p>
+<h3>1. Predict the route and range</h3>
+<p>The independent caller parses and executes inserts in this order: 30, 10, 50, 20, 40, 60, 5, 45, 35. It saves and loads those rows before packing them. Each row has a 31-byte name, so each gets its own page at slot zero. A fifth entry splits an ordered leaf into two entries on the left and three on the right. The directory records each leaf's smallest key, and equality with a separator chooses the leaf on its right. Predict the final directory and the ordered keys in [20, 50] before opening the comparison.</p>
+<details><summary>Compare index prediction</summary>
+<table class="capstone-format-table"><caption>Independent fixture after all nine inserts</caption><thead><tr><th scope="col">Directory minimum</th><th scope="col">Leaf keys</th><th scope="col">Page IDs in key order</th></tr></thead><tbody>
+<tr><th scope="row">5</th><td>5, 10, 20</td><td>6, 1, 3</td></tr>
+<tr><th scope="row">30</th><td>30, 35, 40</td><td>0, 8, 4</td></tr>
+<tr><th scope="row">45</th><td>45, 50, 60</td><td>7, 2, 5</td></tr>
+</tbody></table>
+<p>The range [20, 50] yields 20, 30, 35, 40, 45, 50. Lookup of 30 enters the second leaf and reads page 0, slot 0. Leaf order follows key order and page order follows insertion.</p>
+</details>
+<p>What does the directory do? It picks the candidate leaf. Why keep leaf links? An ordered scan can continue from that leaf without routing each later key through the directory. Directory and leaf visits happen inside the index. To copy a matching row, the pager validates the whole packed snapshot and resolves the locator. Counting index visits alone leaves out that work.</p>
+<p>Try [21, 45] on the same snapshot. Predict the starting leaf, matching keys, and locator of the last row. What changes if you use Chapter 27's half-open interval?</p>
+<details><summary>Compare range prediction</summary><p>Routing 21 starts at minimum 5. That leaf contributes no row. The links reach 30, 35, 40, and 45, ending at page 7, slot 0. A half-open range with upper bound 45 ends after 40.</p></details>
+<h3>2. Build the continuing project</h3>
+<p>Open <a href="#/linux">Browser Linux</a> and read <code>native/projects/tinydb/INDEX.md</code>, <code>index.h</code>, and <code>index-tests.c</code>. Run the earlier contracts before implementing the new one:</p>
+<pre>cd ~/work/c-foundry
+make project PROJECT=tinydb
+make project PROJECT=tinydb-query
+make project PROJECT=tinydb-persistence
+make project PROJECT=tinydb-pager
+make project PROJECT=tinydb-index</pre>
+<p>The untouched index starter compiles and fails its empty-build check. Edit your new module:</p>
+<pre>nano native/projects/tinydb/index.c</pre>
+<p>Validate the snapshot with the pager and build the directory and leaves in a temporary index. Keep the index immutable after build. Lookup verifies the resolved key and returns a separate copy. A successful empty range returns zero rows. An invalid request leaves its destination unchanged. Rebuild from a new snapshot after changes to source rows. This bounded model holds up to 16 rows and adds no new file format or cache timing claims.</p>
+<pre>make project PROJECT=tinydb-index</pre>
+<p>Expect a final line beginning “PASS TinyDB checkpoint 5”. The caller checks independent separators and locators, inclusive boundaries, copied rows, rejected builds, and maximum-size snapshots in three insertion orders.</p>
+<details><summary>Separate checkpoint 5 references</summary><p>After your attempt, run the five separate reference modules against the same caller. Your learner files are preserved.</p><pre>make project PROJECT=tinydb-index REFERENCE=1</pre></details>
+<h3>3. Keep all five learner modules</h3>
+<p>Export and verify the whole work archive before stopping Browser Linux. Keep separate copies of each module for course updates:</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c
+export_file ~/work/c-foundry/native/projects/tinydb/persistence.c
+export_file ~/work/c-foundry/native/projects/tinydb/pager.c
+export_file ~/work/c-foundry/native/projects/tinydb/index.c</pre>
+<p>Restore a same-version archive into a fresh guest. For course upgrades, upload the intended module files, inspect the uploaded copies and destination files, and use <code>cp -i</code> with the exact paths in INDEX.md. If a destination has edits, reconcile them before copying. Verify all five modules and rerun all five contracts. Browser editor drafts and command workspace files are stored separately.</p>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>

@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 27.1 Why databases use page-oriented trees
 
-Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed.
+Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed. The checkpoint directory stores minima and leaf IDs in memory.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

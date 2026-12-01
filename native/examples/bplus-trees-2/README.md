@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 27.2 Leaf pages and internal pages
 
-A separator identifies the next child’s inclusive lower routing boundary.
+A separator identifies the next child’s inclusive lower routing boundary. In checkpoint 5, the independent fixture tests equality at separators 30 and 45.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

@@ -2,7 +2,7 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Build a bounded in-memory B+ tree model: one root directory routes keys through at most eight leaf pointers into a fixed pool. Leaves hold at most four unique key/value pairs, copying values; multiple leaves require at least two entries each. Ordered leaf links support ranges. There is no disk I/O, recursive internal split or encoded page representation. The root remains a directory even with one leaf. A BTree contains pointers into its own pool: initialize it in its final location and never copy or move an initialized tree by struct assignment.
+Build a bounded in-memory B+ tree model: one root directory routes keys through at most eight leaf pointers into a fixed pool. Leaves hold at most four unique key/value pairs, copying values; multiple leaves require at least two entries each. Ordered leaf links support ranges. There is no disk I/O, recursive internal split or encoded page representation. The root remains a directory even with one leaf. A BTree contains pointers into its own pool: initialize it in its final location and never copy or move an initialized tree by struct assignment. In TinyDB checkpoint 5, use integer IDs for leaves and store locators into an owned packed snapshot.
 
 ## Outcomes
 
@@ -12,7 +12,7 @@ Build a bounded in-memory B+ tree model: one root directory routes keys through 
 
 ## 27.1 Why databases use page-oriented trees
 
-Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed.
+Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed. The checkpoint directory stores minima and leaf IDs in memory.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -349,7 +349,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.2 Leaf pages and internal pages
 
-A separator identifies the next child’s inclusive lower routing boundary.
+A separator identifies the next child’s inclusive lower routing boundary. In checkpoint 5, the independent fixture tests equality at separators 30 and 45.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -698,7 +698,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.3 Searching and ordered traversal
 
-A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate.
+A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate. A checkpoint entry stores a page/slot locator; the pager verifies and copies the actual row.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -1027,7 +1027,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.4 Inserting keys and splitting pages
 
-A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links.
+A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links. Checkpoint 5 uses the same two-and-three split while constructing its snapshot.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -1365,7 +1365,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.5 Range queries and linked leaves
 
-A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links.
+A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links. The original exercise uses [lo, hi); the TinyDB checkpoint caller instead checks [lo, hi], including the ending key.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -1705,7 +1705,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 27.6 Deletion, redistribution, and merging
 
-A deletion may underfill a leaf. With multiple leaves each needs at least two entries; borrow or merge adjacent leaves to restore occupancy.
+A deletion may underfill a leaf. With multiple leaves each needs at least two entries; borrow or merge adjacent leaves to restore occupancy. In checkpoint 5 the finished index is immutable, so use a new packed snapshot to reflect changed rows.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

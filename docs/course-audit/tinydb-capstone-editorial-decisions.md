@@ -1,11 +1,11 @@
-# TinyDB capstone and checkpoints 1–4 — contextual decisions (#13)
+# TinyDB capstone and checkpoints 1–5 — contextual decisions (#13)
 
 The old capstone page was an isolated overview with a foundation button and
 a separate bundled demonstration. Part 5 now leads to the actual capstone URL.
 The SQL-to-row illustration is a conceptual path, not executable code or a C
-initializer; checkpoint 2 handles its displayed INSERT form. Checkpoints 1–4 are available as a continuous learner-owned
-starter: owned table, bounded INSERT/SELECT parser/executor, portable save/load and bounded packed pages. UPDATE/DELETE
-syntax, pager cache/backing file, index, cache-aware and
+initializer; checkpoint 2 handles its displayed INSERT form. Checkpoints 1–5 are available as a continuous learner-owned
+starter: owned table, bounded INSERT/SELECT parser/executor, portable save/load, bounded packed pages and an ordered index. UPDATE/DELETE
+syntax, pager cache/backing file, cache-aware and
 columnar/SIMD access, recovery, concurrency and network integration remain
 outstanding. Existing readings and workshop routes are preserved.
 
@@ -114,3 +114,19 @@ loss of upper ID bytes on supported targets. The previous three student
 contracts remain intact. Capstone adds
 the Part 6 entry and independent prediction, with four-module export and
 fresh guest recovery. Audit chain pins actual checkpoint 3 inventory.
+
+## Checkpoint 5 continuation
+
+Chapter 27 retains its six editable examples and mutable tree contract. The
+learner index applies directory minima, a two-and-three split and ordered
+leaf links to a packed snapshot. It stores integer leaf IDs and page/slot
+locators, resolves rows through the learner pager and copies output. The
+checkpoint uses inclusive ranges. The original example uses a half-open
+range and separately teaches redistribution after deletion.
+
+The independent fixture executes nine INSERT statements through the earlier
+modules and checks directory minima, literal page/slot assignments, and
+complete rows across inclusive ranges. Maximum ascending, descending and
+mixed insertion orders, invalid snapshots and copied outputs are checked
+separately. The capstone provides hidden prediction comparisons, five-module
+export instructions and a comparison of the two range contracts. The current audit delta pins the checkpoint 4 inventory.
