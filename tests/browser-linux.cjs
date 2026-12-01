@@ -34,4 +34,4 @@ assert.equal($('linux-bundle').getAttribute('download'),'c-foundry-browser.tar.g
  go('/linux/coordination');go('/linux/threads/'+encodeURIComponent('make example EXAMPLE=threads-1'));assert.match($('linux-source-code').value,/session-only draft/);
  const leave=new w.Event('beforeunload',{cancelable:true});w.dispatchEvent(leave);assert.equal(leave.defaultPrevented,true);assert.equal(fetches,1);assert.equal(w.document.querySelector('iframe'),null);
  console.log('PASS all 14 Browser Linux links, on-demand loading, retained guest, explicit stop, command allowlist, optional TSan reading, tablet-friendly source editing, export, reset, draft preservation and storage failure');
- }finally{dom.window.close();}})().catch(error=>{console.error(error);process.exitCode=1;});
+ }finally{dom.window.close();}})().then(()=>require('./linux-source-audit.cjs')()).catch(error=>{console.error(error);process.exitCode=1;});

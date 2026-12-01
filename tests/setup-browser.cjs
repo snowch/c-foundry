@@ -33,4 +33,4 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goto(url+'#/chapter/first-program/1');await expect(page.locator('#editor')).toHaveValue(draft);
   assert.deepEqual(errors,[]);await context.close();console.log('PASS actual setup wayfinding, runtime/control labels, four widths/two themes, on-demand guest, offline shell/manual and retained draft');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().then(()=>require('./linux-source-editor-browser.cjs')()).catch(e=>{console.error(e);process.exitCode=1});
