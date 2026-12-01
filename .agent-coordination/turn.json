@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 17,
+  "epoch": 18,
   "status": "RUNNING",
-  "run_id": "implementation-2026-12-01T05:28:40.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-01T05:28:40.000Z",
-  "heartbeat_at": "2026-12-01T05:38:43.000Z",
-  "expires_at": "2026-12-01T05:58:43.000Z",
+  "run_id": "review-2026-12-01T06:19:01.683Z",
+  "role": "review",
+  "started_at": "2026-12-01T06:19:01.683Z",
+  "heartbeat_at": "2026-12-01T06:19:01.683Z",
+  "expires_at": "2026-12-01T06:39:01.683Z",
   "finished_at": null,
-  "outcome": "Integrate #110/#112 with accepted #109; address bounded source-editor runtime quality package.",
+  "outcome": "Review current integrated PR heads and CI",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -160,7 +160,16 @@
       "reason": "Owner-directed one-time revocation of review-2026-11-30T19:13:27Z. Original execution termination could not be verified. PR #102 at 2387e85fd92981df5cda6487856f4f32add0c446 has ten required jobs successful after owner retry; independent review and merge pending.",
       "previous_blob_sha": "ad1b57c3fa1b5ca43eb554ae43c563d418427c2f",
       "recovery_run_id": "implementation-recovery-2026-11-30T21:45:59Z"
+    },
+    {
+      "revoked_run_id": "implementation-2026-12-01T05:28:40.000Z",
+      "role": "implementation",
+      "epoch": 17,
+      "started_at": "2026-12-01T05:28:40.000Z",
+      "revoked_at": "2026-12-01T06:19:01.683Z",
+      "reason": "Schema-2 lease expired; prior process completion not asserted.",
+      "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T05:17:50.710Z"
+  "updated_at": "2026-12-01T06:19:01.683Z"
 }
