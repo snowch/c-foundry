@@ -4,14 +4,59 @@ import {V86} from './runtime/libv86.mjs';
 const $=id=>document.getElementById(id),term=new Terminal({convertEol:true,fontSize:16,scrollback:4000,theme:{background:'#101d1b',foreground:'#e0ece7'}}),fit=new FitAddon();
 term.loadAddon(fit);term.open($('terminal'));
 let transcript='';globalThis.foundryLinux={getTranscript:()=>transcript,getTerminalSize:()=>({cols:term.cols,rows:term.rows,pager}),getScreenText:()=>{const b=term.buffer.active;return Array.from({length:Math.max(0,term.rows-1)},(_,i)=>b.getLine(b.viewportY+i)?.translateToString(true)||'').join('\n');}};
-let vm,ready=false,pager=false,pagerReady=false,pagerClosing=false,findBusy=false,pagerSession=0,focusView=false,exportLine='',counter=0,resizeSerial=0,resizeTimer,pagerReadyTimer,dimensions='';const encoder=new TextEncoder();
+let vm,ready=false,pager=false,pagerReady=false,pagerClosing=false,findBusy=false,pagerSession=0,focusView=false,serialLine='',counter=0,resizeSerial=0,resizeTimer,pagerReadyTimer,dimensions='';const encoder=new TextEncoder();
+let uploading = false;
+let pendingUpload;
 const notify=(type,detail={})=>{if(parent!==self)parent.postMessage({channel:'foundry-linux',type,...detail},location.origin)};
 function status(message){$('status').textContent=message;notify('status',{message})}
 const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
 async function download(name){const data=await vm.read_file(name),url=URL.createObjectURL(new Blob([data]));const a=document.createElement('a');a.href=url;a.download=name.replace(/^export-\d+-/,'');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function updateUploadControl() {
+ $('upload').disabled = !ready || pager || uploading;
+}
+function handleSerialLine(line) {
+ const exported = line.match(/^__FOUNDRY_EXPORT__:(export-\d+-[A-Za-z0-9_.-]+)$/);
+ if (exported) download(exported[1]).catch(error => status('Export failed: ' + error.message));
+ const copied = line.match(/^__FOUNDRY_UPLOAD__:(upload-\d+):(\d+)$/);
+ if (copied && pendingUpload?.name === copied[1]) pendingUpload.complete(Number(copied[2]));
+}
+async function copyUpload(file) {
+ const name = 'upload-' + (++counter);
+ const destination = '/root/' + file.name;
+ await vm.create_file(name, new Uint8Array(await file.arrayBuffer()));
+ // Stage bytes beside the destination so a failed copy leaves the old file intact.
+ const command = '(out=' + quote(destination) +
+  '; if [ -L "$out" ] || { [ -e "$out" ] && [ ! -f "$out" ]; }; then exit 1; fi' +
+  '; scratch=$(mktemp -d /root/.foundry-upload.XXXXXX) || exit 1' +
+  '; trap \'rm -f "$scratch/payload"; rmdir "$scratch"\' EXIT' +
+  '; cp ' + quote('/exchange/' + name) + ' "$scratch/payload" || exit 1' +
+  '; if [ -e "$out" ]; then mode=$(stat -c %a "$out") && chmod "$mode" "$scratch/payload" || exit 1; fi' +
+  '; mv -fT "$scratch/payload" "$out")' +
+  '; printf \'\\n__FOUNDRY_UPLOAD__:%s:%s\\n\' ' + quote(name) + ' "$?"\n';
+ return new Promise((resolve, reject) => {
+  const deadline = setTimeout(() => {
+   pendingUpload = undefined;
+   reject(new Error('Linux did not confirm ' + destination + '. Check the terminal before retrying.'));
+  }, 60000);
+  pendingUpload = {name, complete(code) {
+   clearTimeout(deadline);
+   pendingUpload = undefined;
+   if (code === 0) resolve();
+   else reject(new Error('Could not upload ' + destination + '. Check the destination in Linux.'));
+  }};
+  try {
+   vm.serial0_send(command);
+  } catch (error) {
+   clearTimeout(deadline);
+   pendingUpload = undefined;
+   reject(error);
+  }
+ });
+}
 function pagerState(active){
  clearTimeout(pagerReadyTimer);pager=active;pagerReady=false;pagerClosing=false;findBusy=false;pagerSession++;document.body.classList.toggle('manual-active',active);$('pager-tools').hidden=!active;$('manual-search-form').hidden=!active;
  $('terminal-command').disabled=!ready||active;$('send-command').disabled=!ready||active;$('interrupt').disabled=!ready;
+ updateUploadControl();
  $('command-help').textContent=active?'Close manual to enter another command. Your Linux files stay open.':'Enter commands here. Use the terminal itself for interactive programs.';
  updatePagerControls();notify('pager',{active});resize();
 }
@@ -57,12 +102,39 @@ async function boot(){
    term.write(Uint8Array.of(byte));transcript=(transcript+String.fromCharCode(byte)).slice(-200000);const c=String.fromCharCode(byte);recent=(recent+c).slice(-500);
    if(!ready&&recent.includes('LAB_READY')&&recent.includes('foundry:~# ')){ready=true;status('Linux is ready.');notify('ready');pagerState(false);resize();term.focus()}
    if(recent.includes('LAB_EXCHANGE_FAILED'))status('Linux could not prepare its file share. Reload this terminal to retry.');
-   if(byte===10){const match=exportLine.trim().match(/^__FOUNDRY_EXPORT__:(export-\d+-[A-Za-z0-9_.-]+)$/);exportLine='';if(match)download(match[1]).catch(e=>status('Export failed: '+e.message));}else if(byte!==13)exportLine=(exportLine+c).slice(-500);
+   if(byte===10){handleSerialLine(serialLine.trim());serialLine='';}else if(byte!==13)serialLine=(serialLine+c).slice(-500);
   });
   term.onData(data=>vm.serial0_send(data));
  }catch(error){status('Could not start Linux. '+error.message+' Your browser drafts are kept.');$('retry').hidden=false;notify('error',{message:error.message})}
 }
 $('retry').onclick=()=>location.reload();
-$('upload').onchange=async event=>{if(!ready){status('Wait until Linux is ready before uploading.');return}const input=event.target,files=[...input.files];if(!files.length)return;input.disabled=true;status('Uploading files to Linux…');try{for(const file of files){if(file.size>32*1024*1024)throw Error('Choose a file no larger than 32 MB.');if(!/^[A-Za-z0-9_. ()-]+$/.test(file.name))throw Error('Use a filename containing letters, numbers, spaces, dots, hyphens or underscores.');const name='upload-'+(++counter);await vm.create_file(name,new Uint8Array(await file.arrayBuffer()));vm.serial0_send('cp '+quote('/exchange/'+name)+' '+quote('/root/'+file.name)+'\n');}status('File uploaded to /root.');}catch(error){status(error.message)}finally{input.value='';input.disabled=false}};
+$('upload').onchange = async event => {
+ const input = event.target;
+ const files = [...input.files];
+ input.value = '';
+ if (!ready || pager || uploading || !files.length) return;
+ uploading = true;
+ updateUploadControl();
+ status('Uploading files to Linux…');
+ const confirmed = [];
+ try {
+  for (const file of files) {
+   if (file.size > 32*1024*1024) throw Error('Choose a file no larger than 32 MB.');
+   if (!/^[A-Za-z0-9_. ()-]+$/.test(file.name) || ['.', '..'].includes(file.name)) {
+    throw Error('Use a filename containing letters, numbers, spaces, dots, hyphens or underscores.');
+   }
+  }
+  for (const file of files) {
+   await copyUpload(file);
+   confirmed.push(file.name);
+  }
+  status(confirmed.length === 1 ? 'File uploaded to /root.' : 'Uploaded to /root: ' + confirmed.join(', ') + '.');
+ } catch (error) {
+  status((confirmed.length ? 'Uploaded to /root: ' + confirmed.join(', ') + '. ' : '') + error.message);
+ } finally {
+  uploading = false;
+  updateUploadControl();
+ }
+};
 addEventListener('message',async event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='focus-last'){const controls=[...document.querySelectorAll('button,input,summary,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);controls.at(-1)?.focus();return;}if(d.type==='expanded'){focusView=d.active;resize();return;}try{if(!ready)throw Error('Wait until Linux is ready.');if(pager&&['apply','command'].includes(d.type))throw Error('Close the manual before running another command.');if(d.type==='apply'){if(typeof d.path!=='string'||!/^\/root\/work\/[A-Za-z0-9_./-]+$/.test(d.path)||d.path.split('/').includes('..')||typeof d.source!=='string'||d.source.length>1048576||typeof d.command!=='string'||d.command.length>8000)throw Error('Invalid editor transfer');const name='editor-'+(++counter);await vm.create_file(name,encoder.encode(d.source));vm.serial0_send('cp '+quote('/exchange/'+name)+' '+quote(d.path)+' && '+d.command+'\n');status('Editor source sent to Linux. Inspect the terminal output.');notify('submitted',{id:d.id,path:d.path})}else if(d.type==='key'&&['q','b',' ','j','k','\x03'].includes(d.key))sendKey(d.key);else if(d.type==='command'&&typeof d.command==='string'&&d.command.length<=8000){if(pager)throw Error('Close the manual before running another command.');vm.serial0_send(d.command+'\n');}}catch(error){notify('error',{id:d.id,message:error.message});status(error.message)}});
 boot();

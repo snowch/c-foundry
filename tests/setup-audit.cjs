@@ -28,11 +28,23 @@ function inventory({baseline=false,mutation=null}={}){
  const terminal=new JSDOM(read('dist/linux/index.html')),upload=terminal.window.document.querySelector('#upload');
  assert.ok(upload);
  walk(upload.closest('details'),'guest upload','dist/linux/index.html');
+ if(upload.disabled)add('dist/linux/index.html','guest upload initially disabled','disabled',section);
  terminal.window.close();
  const handler=read('dist/linux/terminal.mjs');
- const capacity=handler.match(/file\.size>([^)]+)\)throw Error\('([^']+)'\)/);
+ const capacity=handler.match(/file\.size\s*>\s*([^)]+)\)\s*throw Error\('([^']+)'\)/);
  assert.ok(capacity);add('dist/linux/terminal.mjs','upload limit expression',capacity[1],section);add('dist/linux/terminal.mjs','upload over-limit feedback',capacity[2],section);
  const pending=handler.match(/status\('([^']*Uploading files[^']*)'\)/);if(pending)add('dist/linux/terminal.mjs','fresh upload pending feedback',pending[1],section);
+ const success=handler.match(/'File uploaded to \/root\.'/);
+ if(success)add('dist/linux/terminal.mjs','single upload confirmation',success[0].slice(1,-1),section);
+ const batch=handler.match(/'Uploaded to \/root: ' \+ confirmed\.join\(', '\) \+ '\.'/);
+ if(batch)add('dist/linux/terminal.mjs','batch upload confirmation','Uploaded to /root: {confirmed filenames}.',section);
+ for(const [field, pattern] of [
+  ['upload copy failure', /new Error\('(Could not upload )' \+ destination \+ '([^']+)'\)/],
+  ['upload confirmation timeout', /new Error\('(Linux did not confirm )' \+ destination \+ '([^']+)'\)/],
+ ]){
+  const message=handler.match(pattern);
+  if(message)add('dist/linux/terminal.mjs',field,message[1]+'{destination}'+message[2],section);
+ }
 
  // Exact authored source guide: paragraphs, headings, each command line.
  const guide=read('docs/browser-linux.md');let current='Introduction',index=0;
@@ -95,6 +107,7 @@ if(process.argv.includes('--write')){
   ['docs/browser-linux.md','The self-hosted image includes the selected course manual pages.','Unreviewed manual availability'],
   ['dist/linux/terminal.mjs','32*1024*1024','33*1024*1024'],
   ['dist/linux/terminal.mjs','Uploading files to Linux…','Uploading files differently…'],
+  ['dist/linux/terminal.mjs','Check the destination in Linux.','Unreviewed upload failure.'],
   ['dist/index.html','Check the downloaded archive before ending the old guest.','Unreviewed backup instructions'],
  ])assert.notDeepEqual(inventory({mutation}),current,mutation[1]);
  const changed=ledger.items.findIndex(r=>r.disposition==='revise');assert.ok(changed>=0);

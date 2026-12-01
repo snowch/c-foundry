@@ -42,3 +42,10 @@ upload, verifies the exact archive exists inside the guest, then restores and
 runs the previously edited program. Learner instructions additionally check
 the exact path at the terminal prompt before restoring. No automatic archive
 selection or unlimited recovery is introduced.
+
+The Browser Linux upload now waits for the guest copy to exit before
+confirming the destination. The picker stays disabled during startup and
+transfers. A failed copy into an occupied destination preserves the old
+contents, and the batch status names files already transferred before
+reporting a later failure. The regression checks binary bytes, repeat
+selection of the same filename, and partial batch outcomes.
