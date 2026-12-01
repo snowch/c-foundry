@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 22,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-01T09:28:11.000Z",
   "role": "implementation",
   "started_at": "2026-12-01T09:28:11.000Z",
-  "heartbeat_at": "2026-12-01T09:35:52.000Z",
-  "expires_at": "2026-12-01T09:55:52.000Z",
-  "finished_at": null,
-  "outcome": null,
+  "heartbeat_at": "2026-12-01T09:38:09.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T09:38:09.000Z",
+  "outcome": "Addressed independent change requests on #113 and #114 and verified both pushed heads and review handoffs. #113 e9bc3e064755a395ae25fe4084490cf49330f4ea passed the actual focused File I/O and Part 8 guest sequence, literal records, Back route and both drafts. #114 253bce415813e736f6666bdf3499db700266ac5c passed the previously failing capstone test, adjacent query/persistence tests and exact audit checks. Complete local suites were started and were still running on release. Hosted checks for both new heads remain queued. #112’s reviewer-requested guest retry is still running on the unchanged head. All three slots remain occupied.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -169,7 +169,11 @@
     "https://github.com/snowch/c-foundry/actions/runs/46603369705/job/142489880085",
     "https://github.com/snowch/c-foundry/actions/runs/46604764273/job/142494628247",
     "https://github.com/snowch/c-foundry/actions/runs/46606359887/job/142500033554",
-    "https://github.com/snowch/c-foundry/actions/runs/46606359887/job/142500033637"
+    "https://github.com/snowch/c-foundry/actions/runs/46606359887/job/142500033637",
+    "https://github.com/snowch/c-foundry/pull/113#issuecomment-7306927830",
+    "https://github.com/snowch/c-foundry/actions/runs/46617808480",
+    "https://github.com/snowch/c-foundry/pull/114#issuecomment-7306930998",
+    "https://github.com/snowch/c-foundry/actions/runs/46617561303"
   ],
   "recovery_history": [
     {
@@ -191,5 +195,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T09:35:52.000Z"
+  "updated_at": "2026-12-01T09:38:09.000Z"
 }
