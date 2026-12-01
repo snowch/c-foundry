@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 19,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T07:17:28.219Z",
   "role": "review",
   "started_at": "2026-12-01T07:17:28.219Z",
-  "heartbeat_at": "2026-12-01T07:17:28.219Z",
-  "expires_at": "2026-12-01T07:37:28.219Z",
-  "finished_at": null,
-  "outcome": "Independent review of open exact-head work",
+  "heartbeat_at": "2026-12-01T07:19:52.824Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T07:19:52.824Z",
+  "outcome": "Prepared and verified two dependency-gated whole-chapter specs: Chapter 7 TLB/page tables (#106 C) and Chapter 30 eight-module capstone (#107 C). #112 remains on obsolete nonmergeable base with prior 13 green checks; existing integration handoff stands. No duplicate comments or merges.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -154,7 +154,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/46583332922",
     "https://github.com/snowch/c-foundry/commit/be1c63eea85bf255904b83df909f97ee5242327d",
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7302769331",
-    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7302776560"
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7302776560",
+    "https://github.com/snowch/c-foundry/issues/106#issuecomment-7303907365",
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7303920200"
   ],
   "recovery_history": [
     {
@@ -176,5 +178,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T07:17:28.219Z"
+  "updated_at": "2026-12-01T07:19:52.824Z"
 }
