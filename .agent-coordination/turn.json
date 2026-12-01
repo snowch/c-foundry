@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 11,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-01T02:29:05.000Z",
   "role": "implementation",
   "started_at": "2026-12-01T02:29:05.000Z",
-  "heartbeat_at": "2026-12-01T02:37:36.000Z",
-  "expires_at": "2026-12-01T02:57:36.000Z",
-  "finished_at": null,
-  "outcome": "Integrate #109/#110 with actual merged CI split; prioritize exact-head findings; inspect #105 independent scope.",
+  "heartbeat_at": "2026-12-01T02:41:17.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T02:41:17.000Z",
+  "outcome": "Integrated #109 and #110 with accepted #108 main using non-force clean merges; both exact local static/build/browser passed and READY_FOR_REVIEW posted. Opened #111 #105 one deterministic derived artifact command with real corruption/missing/authored-conflict tests, actual two-branch proof and second clean checkout exact byte regeneration; full local static/build/browser passed, ready for independent review. Found two exact Alpine input HEAD 404s, both immutable cached bytes match locked hashes; documented bounded cold-source follow-up #104. All three slots occupied; exact hosted CI pending/in progress, no completed failures at inspection; main deployment pending. No implementation merge/retry.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -118,9 +118,16 @@
     "https://github.com/snowch/c-foundry/issues/106#issuecomment-7297797794",
     "https://github.com/snowch/c-foundry/issues/105#issuecomment-7297914307",
     "https://github.com/snowch/c-foundry/pull/108#issuecomment-7298314866",
-    "https://github.com/snowch/c-foundry/actions/runs/46553759864",
     "https://github.com/snowch/c-foundry/commit/9be7971b1c11b8e292a9926db117de10b6900f73",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7298322113"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7298322113",
+    "https://github.com/snowch/c-foundry/pull/109#issuecomment-7298784727",
+    "https://github.com/snowch/c-foundry/actions/runs/46561547992",
+    "https://github.com/snowch/c-foundry/pull/110#issuecomment-7298789581",
+    "https://github.com/snowch/c-foundry/actions/runs/46561566092",
+    "https://github.com/snowch/c-foundry/pull/111#issuecomment-7298881960",
+    "https://github.com/snowch/c-foundry/actions/runs/46562188619",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7298819374",
+    "https://github.com/snowch/c-foundry/actions/runs/46558997719"
   ],
   "recovery_history": [
     {
