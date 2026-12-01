@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 26,
-  "status": "IDLE",
-  "run_id": "review-2026-12-01T13:16:17.021Z",
+  "epoch": 27,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-01T14:17:33.138Z",
   "role": "review",
-  "started_at": "2026-12-01T13:16:17.021Z",
-  "heartbeat_at": "2026-12-01T13:18:17.053Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T13:18:17.053Z",
-  "outcome": "Both PRs unchanged, three commits behind main; existing corrections remain active. Prepared bounded follow-on App status/reload recovery specification with source-derived stale-session shadowing counterexample. No retry, approval or merge.",
+  "started_at": "2026-12-01T14:17:33.138Z",
+  "heartbeat_at": "2026-12-01T14:17:33.138Z",
+  "expires_at": "2026-12-01T14:37:33.138Z",
+  "finished_at": null,
+  "outcome": "Review in progress",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -205,5 +205,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T13:18:17.053Z"
+  "updated_at": "2026-12-01T14:17:33.138Z"
 }
