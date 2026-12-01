@@ -6,8 +6,8 @@
   "run_id": "review-2026-12-01T05:12:22.666Z",
   "role": "review",
   "started_at": "2026-12-01T05:12:22.666Z",
-  "heartbeat_at": "2026-12-01T05:12:22.666Z",
-  "expires_at": "2026-12-01T05:32:22.666Z",
+  "heartbeat_at": "2026-12-01T05:16:40.615Z",
+  "expires_at": "2026-12-01T05:36:40.615Z",
   "finished_at": null,
   "outcome": "Review integrated #109/#110 and branch prediction #112.",
   "handoffs": [
@@ -157,5 +157,5 @@
       "recovery_run_id": "implementation-recovery-2026-11-30T21:45:59Z"
     }
   ],
-  "updated_at": "2026-12-01T05:12:22.666Z"
+  "updated_at": "2026-12-01T05:16:40.615Z"
 }
