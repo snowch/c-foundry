@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 8,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T01:11:03.702Z",
   "role": "review",
   "started_at": "2026-12-01T01:11:03.702Z",
-  "heartbeat_at": "2026-12-01T01:11:03.702Z",
-  "expires_at": "2026-12-01T01:31:03.702Z",
-  "finished_at": null,
-  "outcome": "Review exact heads #103, #108, #109 and required CI.",
+  "heartbeat_at": "2026-12-01T01:13:43.567Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T01:13:43.567Z",
+  "outcome": "#103 independently approved, 10/10 CI, guarded merge f4100fc verified. #108 all 13 nondeploy checks passed on former base; integration and actual timing/cold cache evidence requested. #109 all 10 passed, no new substantive defect, integration and regenerated derived outputs required. #107 A dependency released; Chapter 28 can proceed in third slot. No changes to other repositories.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -102,7 +102,12 @@
     "https://github.com/snowch/c-foundry/actions/runs/46544947672",
     "https://github.com/snowch/c-foundry/issues/105#issuecomment-7296200362",
     "https://github.com/snowch/c-foundry/issues/106#issuecomment-7295940919",
-    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7295948773"
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7295948773",
+    "https://github.com/snowch/c-foundry/pull/103#issuecomment-7297206259",
+    "https://github.com/snowch/c-foundry/commit/f4100fc91e40471e88c5b45ea94cb6f06b56c236",
+    "https://github.com/snowch/c-foundry/pull/108#issuecomment-7297238751",
+    "https://github.com/snowch/c-foundry/pull/109#issuecomment-7297239755",
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7297244247"
   ],
   "recovery_history": [
     {
