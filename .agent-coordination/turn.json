@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 29,
-  "status": "IDLE",
-  "run_id": "review-2026-12-01T16:18:33.740Z",
-  "role": "review",
-  "started_at": "2026-12-01T16:18:33.740Z",
-  "heartbeat_at": "2026-12-01T16:19:23.009Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T16:19:23.009Z",
-  "outcome": "No changed heads: #112 exact 948096a609779387230d8a38acec674a44fbbc44 failed CI; #114 exact 253bce415813e736f6666bdf3499db700266ac5c passed prior-base CI. Both 3 behind actual main e9f6bb3b124ed6d59041eb1e5590a3972147dd6e. Existing correction and integration handoffs stand; two queued quality specifications already present. No duplicate signal or retry.",
+  "epoch": 30,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-01T19:07:14.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-01T19:07:14.000Z",
+  "heartbeat_at": "2026-12-01T19:07:14.000Z",
+  "expires_at": "2026-12-01T19:27:14.000Z",
+  "finished_at": null,
+  "outcome": "Integrating #112 and addressing restored contract diagnostics.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -206,5 +206,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T16:19:23.009Z"
+  "updated_at": "2026-12-01T19:07:14.000Z"
 }
