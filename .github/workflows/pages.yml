@@ -15,11 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  test-and-package:
+  static-checks:
     runs-on: ubuntu-latest
-    # Full browser, cumulative guest recovery and packaging checks can exceed 60 minutes.
-    # Keep every check; allow headroom for hosted runner variability.
-    timeout-minutes: 90
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -28,43 +26,126 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - uses: actions/cache@v4
-        with:
-          path: .cache/local-linux
-          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
-          restore-keys: c-linux-${{ runner.os }}-
       - name: Install test dependencies
         run: npm ci
+      - name: Verify CI check mapping and failure propagation
+        run: python3 .github/scripts/test_pages_ci.py
       - name: Test interface and WebAssembly compiler
-        run: npm test
+        run: python3 .github/scripts/pages_ci.py run static-checks
+
+  browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      site: ${{ steps.verified-site.outputs.site }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Select locked Linux inputs for cache
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Cache validated immutable Linux inputs
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
       - name: Install Chromium for course journeys
         run: npx playwright install --with-deps chromium
-      - name: Test shared controls, offline use and updates
-        run: npm run test:browser
-      - name: Verify focused lab hubs and saved progress
-        run: npm run test:hub
-      - name: Verify self-hosted Linux, edited source and work recovery
-        run: npm run test:linux
-      - name: Save browser verification screenshots
+      - name: Build exact checkout
+        run: npm run build
+      - name: Verify site before testing
+        id: original-site
+        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Test shared controls, browser journeys and focused lab hubs
+        run: python3 .github/scripts/pages_ci.py run browser-checks
+      - name: Verify site after testing
+        id: verified-site
+        env:
+          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
+        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
+      - name: Save browser verification screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: shared-course-browser-checks
+          name: browser-checks-evidence
           path: test-results/
           if-no-files-found: ignore
-      - name: Retain verified releases for older open tabs
-        if: github.ref == 'refs/heads/main'
-        run: node tools/retain-for-publish.mjs
-        env:
-          PUBLISHED_COURSE_URL: https://snowch.github.io/c-foundry/
+      # Publish only the current artifact whose bytes were verified after tests.
+      # Deployment waits for the independent gate and all native/portable jobs.
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
-      - name: Upload site
+      - name: Upload current tested site
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .build/site
+
+  guest-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      site: ${{ steps.verified-site.outputs.site }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Select locked Linux inputs for cache
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Cache validated immutable Linux inputs
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Install Chromium for course journeys
+        run: npx playwright install --with-deps chromium
+      - name: Build exact checkout
+        run: npm run build
+      - name: Verify site before testing
+        id: original-site
+        run: python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Verify self-hosted Linux, edited source and work recovery
+        run: python3 .github/scripts/pages_ci.py run guest-checks
+      - name: Verify site after testing
+        id: verified-site
+        env:
+          EXPECTED_SITE: ${{ steps.original-site.outputs.site }}
+        run: python3 .github/scripts/pages_ci.py verify-site >> "$GITHUB_OUTPUT"
+      - name: Save browser verification screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guest-checks-evidence
+          path: test-results/
+          if-no-files-found: ignore
+
+  test-and-package:
+    # Stable required check. Run even when a dependency fails or is skipped.
+    if: ${{ always() }}
+    needs: [static-checks, browser-checks, guest-checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Require every shard to succeed with identical tested site
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 .github/scripts/pages_ci.py gate
 
   deploy:
     if: github.ref == 'refs/heads/main'
