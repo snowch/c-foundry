@@ -2,13 +2,68 @@
 const {chromium}=require('playwright');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
+
+const restoredModules = [
+ ['tinydb', 'table.c', 'checkpoint verification edit'],
+ ['tinydb-query', 'query.c', 'query verification edit'],
+ ['tinydb-persistence', 'persistence.c', 'persistence verification edit'],
+ ['tinydb-pager', 'pager.c', 'pager verification edit'],
+ ['tinydb-index', 'index.c', 'index verification edit'],
+ ['tinydb-planner', 'planner.c', 'planner verification edit'],
+];
+
+async function verifyRestoredTinydb(send, frame, report) {
+ // The seven-contract #114 run took 295 s after restore. #112's retry
+ // spent 37% longer on the earlier checkpoint journeys. Give each actual
+ // student build up to four minutes and each marker read up to 30 seconds.
+ // Even seven such pairs add at most 31.5 min to the measured ~54 min of
+ // setup, learner journeys and help checks outside this window. Keep the
+ // existing 90 min whole-job bound.
+ async function runStage(project, phase, command, timeout) {
+  const marker = `__TINYDB_RESTORED_${phase}_${project}__`;
+  const begin = `${marker}:BEGIN`;
+  const end = `${marker}:EXIT:`;
+  const stage = {project, phase, timeout, exitCode: null};
+  report.stages.push(stage);
+  const started = Date.now();
+  await send(`printf '\\n${begin}\\n'; (cd /root/work/c-foundry && ${command}); result=$?; printf '\\n${end}%s\\n' "$result"`);
+  try {
+   const handle = await frame.waitForFunction(({begin, end}) => {
+    const lines = foundryLinux.getTranscript().split(/\r?\n/);
+    const first = lines.indexOf(begin);
+    if (first === -1) return false;
+    return lines.slice(first + 1).find(line => line.startsWith(end) && /^\d+$/.test(line.slice(end.length))) || false;
+   }, {begin, end}, {timeout, polling: 250});
+   const exit = await handle.jsonValue();
+   stage.exitCode = Number(exit.slice(end.length));
+   report.lastCompleted = {project, phase, exitCode: stage.exitCode};
+  } catch (error) {
+   throw new Error(`Restored TinyDB ${project} ${phase} did not report an exit within ${timeout} ms`, {cause: error});
+  } finally {
+   stage.elapsedMs = Date.now() - started;
+   console.log(`Restored TinyDB ${project} ${phase}: exit=${stage.exitCode ?? 'missing'} elapsed=${stage.elapsedMs} ms`);
+  }
+  assert.equal(stage.exitCode, 0, `Restored TinyDB ${project} ${phase} failed`);
+ }
+
+ for (const [project, file, edit] of restoredModules) {
+  await runStage(project, 'edit', `grep -Fq '${edit}' native/projects/tinydb/${file}`, 30000);
+ }
+ for (const [project] of restoredModules) {
+  await runStage(project, 'contract', `make project PROJECT=${project} CC=gcc`, 240000);
+ }
+}
+
 (async()=>{
  const kind=process.argv[2],root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
  const server=http.createServer(async(req,res)=>{try{let name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(name.endsWith('/'))name+='index.html';const file=path.resolve(root,'.'+name);if(!file.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(await fs.readFile(file))}catch{res.writeHead(404);res.end()}});
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser;
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser,fresh;
+ const blocked=[],failed=[],errors=[];
+ const restoredTinydb = {stages: [], lastCompleted: null};
+ let failure;
  try{
   browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
-  const context=await browser.newContext({acceptDownloads:true}),blocked=[],failed=[],errors=[];
+  const context=await browser.newContext({acceptDownloads:true});
   await context.route('**/*',route=>{if(!route.request().url().startsWith(base)){blocked.push(route.request().url());return route.abort()}return route.continue()});
   context.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()])});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -234,7 +289,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});await page.goto(base+'#/chapter/coordination/1');await page.locator('.topic-content').waitFor();await page.goto(base+'#/linux');
    await page.locator('#linux-start').click();
   }
-  const fresh=await page.locator(kind==='go'?'#terminal iframe':'#linux-terminal iframe').elementHandle().then(e=>e.contentFrame());
+  fresh=await page.locator(kind==='go'?'#terminal iframe':'#linux-terminal iframe').elementHandle().then(e=>e.contentFrame());
   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='Linux is ready.',null,{timeout:300000});
   const uploadName=kind==='go'?'go-foundry-work.tar.gz':'c-foundry-work.tar.gz';
   const bytes=await fs.readFile(backup);
@@ -278,12 +333,37 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   if(kind==='c'){
-   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && grep -Fq 'pager verification edit' native/projects/tinydb/pager.c && grep -Fq 'index verification edit' native/projects/tinydb/index.c && grep -Fq 'planner verification edit' native/projects/tinydb/planner.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && make project PROJECT=tinydb-pager CC=gcc && make project PROJECT=tinydb-index CC=gcc && make project PROJECT=tinydb-planner CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
-   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:300000});
-   console.log('PASS all six edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
+   assert.equal(await page.evaluate(() => navigator.onLine), false, 'Restore contracts must run offline');
+   const sendRestored = command => page.evaluate(command => {
+    document.querySelector('#linux-terminal iframe').contentWindow.postMessage({
+     channel: 'foundry-linux', type: 'command', command,
+    }, location.origin);
+   }, command);
+   await verifyRestoredTinydb(sendRestored, fresh, restoredTinydb);
+   console.log(`PASS all ${restoredModules.length} edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts`);
   }
 
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);
-  await fs.writeFile('test-results/'+kind+'-self-hosted.json',JSON.stringify({date:new Date().toISOString(),kind,blocked,failed,errors,output:await fresh.evaluate(()=>foundryLinux.getTranscript())},null,2));
- }finally{await browser?.close();await new Promise(r=>server.close(r))}
+ }catch(error){
+  failure = error;
+  throw error;
+ }finally{
+  try {
+   if (fresh) {
+    const output = await fresh.evaluate(() => foundryLinux.getTranscript());
+    const evidence = {date: new Date().toISOString(), kind, blocked, failed, errors, restoredTinydb, output};
+    if (failure) {
+     evidence.failure = failure.message;
+     console.error(output.slice(-6000));
+    }
+    await fs.writeFile('test-results/'+kind+'-self-hosted.json', JSON.stringify(evidence, null, 2));
+   }
+  } catch (evidenceError) {
+   if (!failure) throw evidenceError;
+   console.error('Could not record the restored guest transcript:', evidenceError);
+  } finally {
+   await browser?.close();
+   await new Promise(r => server.close(r));
+  }
+ }
 })().catch(error=>{console.error(error);process.exitCode=1});

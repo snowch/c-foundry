@@ -73,6 +73,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Setup and Linux guide](shared-setup.json): 156 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
+- [Browser Linux source editor](shared-linux-source.json): 6017 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
+
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
 - [Course navigation and breadcrumbs](shared-navigation.json): 18579 current fields across 598 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
@@ -85,7 +87,7 @@ These counts are separate from the chapter totals because the same reading conte
 
 ## Remaining epic scope
 
-- Reconcile Browser Linux (launch variants, source and terminal controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
+- Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
 - Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index and bounded planning checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 

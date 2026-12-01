@@ -23,6 +23,7 @@ const manual=JSON.parse(fs.readFileSync('docs/course-audit/shared-manual-navigat
 const manualCurrent=manual.items.filter(row=>row.replacement!==null);
 const hubs=JSON.parse(fs.readFileSync('docs/course-audit/shared-course-hubs.json','utf8')).items.filter(row=>row.replacement!==null);
 const setup=JSON.parse(fs.readFileSync('docs/course-audit/shared-setup.json','utf8')).items.filter(row=>row.replacement!==null);
+const linuxSource=JSON.parse(fs.readFileSync('docs/course-audit/shared-linux-source.json','utf8')).items.filter(row=>row.replacement!==null);
 const workspace=JSON.parse(fs.readFileSync('docs/course-audit/shared-workspace.json','utf8')).items.filter(row=>row.replacement!==null);
 const navigation=JSON.parse(fs.readFileSync('docs/course-audit/shared-navigation.json','utf8')).items.filter(row=>row.replacement!==null);
 const capstone=JSON.parse(fs.readFileSync('docs/course-audit/tinydb-capstone.json','utf8')).items.filter(row=>row.replacement!==null);
@@ -54,6 +55,8 @@ const lines=[
  '',
  '- [Setup and Linux guide](shared-setup.json): '+setup.length+' current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).',
  '',
+ '- [Browser Linux source editor](shared-linux-source.json): '+linuxSource.length+' current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.',
+ '',
  '- [Command workspace](shared-workspace.json): '+workspace.length+' current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).',
  '',
  '- [Course navigation and breadcrumbs](shared-navigation.json): '+navigation.length+' current fields across '+countRoutes(navigation)+' route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).',
@@ -66,7 +69,7 @@ const lines=[
  '',
  '## Remaining epic scope',
  '',
- '- Reconcile Browser Linux (launch variants, source and terminal controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
+ '- Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
  '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
  '- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index and bounded planning checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
  '',
