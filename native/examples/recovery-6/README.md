@@ -124,7 +124,7 @@ No. Lesson progress is unrelated to the C log and its host persistence protocol.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/6). Change SET_REC,1,7 to SET_REC,1,12. Predict prefix value 0 and after_commit=12. Restore and choose prefix 15,16,23,24 in separate runs; only the complete commit publishes.
 
-**Extend the example:** Design a host adapter naming file/log owner, acknowledgement boundary, quota errors, restart and export behavior. Do not claim a guarantee until it is implemented and verified under that host’s failure contract.
+**Extend the example:** Design a host adapter naming file/log owner, acknowledgement boundary, quota errors, restart and export behavior. Do not claim a guarantee until it is implemented and verified under that host’s failure contract. Save your seven current guest modules and restore them in a separate fresh guest. Run the recovery contract again. A restored work archive verifies this course's exchange path. Actual database crash guarantees require separate storage tests.
 
 ### References and help
 

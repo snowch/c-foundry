@@ -174,6 +174,22 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    const plannerFile=await plannerDownload;assert.equal(plannerFile.suggestedFilename(),'planner.c');
    assert.equal(await fs.readFile(await plannerFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/planner.c','utf8'))+'\n/* planner verification edit */\n');
    console.log('PASS actual guest checkpoint 6 starter/reference, independent estimates and ordered results, edited student with all prior modules and separate planner download');
+   for (const cc of ['gcc', 'clang']) {
+    const tag = '__TINYDB7_STARTER_' + cc + '__';
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-recovery CC=${cc} >/tmp/tinydb7-starter.log 2>&1; result=$?; cat /tmp/tinydb7-starter.log; test "$result" -ne 0 && grep -Fq 'db_recover(&table, path, bytes, n, &result) == expected' /tmp/tinydb7-starter.log) && make project PROJECT=tinydb-recovery REFERENCE=1 CC=${cc} && echo ${tag}`);
+    await frame.waitForFunction(marker => foundryLinux.getTranscript().split(/\r?\n/).includes(marker), tag, {timeout:240000});
+    assert.match(await output(), /PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot/);
+   }
+   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/recovery.c native/projects/tinydb/recovery.c && printf '\\n/* recovery verification edit */\\n' >> native/projects/tinydb/recovery.c && make project PROJECT=tinydb-recovery CC=gcc && make project PROJECT=tinydb-recovery CC=clang && echo __TINYDB7_EDITED_PASSED__");
+   await frame.waitForFunction(() => foundryLinux.getTranscript().split(/\r?\n/).includes('__TINYDB7_EDITED_PASSED__'), null, {timeout:240000});
+   const recoveryDownload = page.waitForEvent('download', {timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/recovery.c');
+   const recoveryFile = await recoveryDownload;
+   assert.equal(recoveryFile.suggestedFilename(), 'recovery.c');
+   assert.equal(await fs.readFile(await recoveryFile.path(), 'utf8'),
+     (await fs.readFile('native/projects/tinydb/.reference/recovery.c', 'utf8')) + '\n/* recovery verification edit */\n');
+   console.log('PASS guest checkpoint 7 GCC/Clang starter rejection, literal reference and edited student, and exact module download');
+
 
 
 
@@ -270,9 +286,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   if(kind==='c'){
-   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && grep -Fq 'pager verification edit' native/projects/tinydb/pager.c && grep -Fq 'index verification edit' native/projects/tinydb/index.c && grep -Fq 'planner verification edit' native/projects/tinydb/planner.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && make project PROJECT=tinydb-pager CC=gcc && make project PROJECT=tinydb-index CC=gcc && make project PROJECT=tinydb-planner CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
+   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && grep -Fq 'pager verification edit' native/projects/tinydb/pager.c && grep -Fq 'index verification edit' native/projects/tinydb/index.c && grep -Fq 'planner verification edit' native/projects/tinydb/planner.c && grep -Fq 'recovery verification edit' native/projects/tinydb/recovery.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && make project PROJECT=tinydb-pager CC=gcc && make project PROJECT=tinydb-index CC=gcc && make project PROJECT=tinydb-planner CC=gcc && make project PROJECT=tinydb-recovery CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
    await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:300000});
-   console.log('PASS all six edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
+   console.log('PASS all seven edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
   }
 
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);

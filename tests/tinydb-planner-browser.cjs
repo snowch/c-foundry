@@ -5,7 +5,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
-  await page.goto(url+'#/part/6');const entry=page.getByRole('link',{name:'Continue your TinyDB project: checkpoints 4, 5 and 6'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await page.goto(url+'#/part/6');const entry=page.getByRole('link',{name:'Continue your TinyDB project'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),checkpoint=cap.locator('[aria-labelledby="tinydb-checkpoint-six"]');
   await expect(cap.getByRole('heading',{name:'6. Choose a row access path — available'})).toBeVisible();
   const disclosure=checkpoint.getByText('Compare plan predictions',{exact:true}),answer=checkpoint.getByText('Both forced paths must return',{exact:false});
@@ -40,4 +40,4 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await checkpoint.getByRole('link',{name:'Browser Linux'}).click();if(!await tools.evaluate(el=>el.open))await tools.locator(':scope > summary').click();await select.selectOption(source);assert.equal(await editor.inputValue(),draft);
   assert.deepEqual(errors,[]);await context.close();console.log('PASS actual TinyDB checkpoint 6, independent estimates and transfer predictions, responsive/offline controls, six-module backup guidance and draft export');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().then(()=>require('./tinydb-recovery-browser.cjs')()).catch(e=>{console.error(e);process.exitCode=1});

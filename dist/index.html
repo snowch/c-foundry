@@ -44,7 +44,7 @@ Type help for commands.
 <div><section><h3>4. Organize packed pages — available</h3><p>After checkpoint 3, <a href="#/chapter/pages">organize loaded rows in bounded pages</a> and recover them through page/slot locators.</p></section></div>
 <div><section><h3>5. Find rows by key — available</h3><p>Build an ordered index over your packed pages. Review <a href="#/chapter/bplus-trees">B+ tree indexes</a> and compare <a href="#/chapter/planning/1">scans and index lookups</a>.</p></section></div>
 <div><section><h3>6. Choose a row access path — available</h3><p>Plan an inclusive key interval using <a href="#/chapter/planning">query planning</a>, then compare ordered results and logical counters for both access paths.</p></section></div>
-<div><section><h3>7. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
+<div><section><h3>7. Recover committed changes — available</h3><p>Read <a href="#/chapter/recovery">transactions and recovery</a>, then replay bounded transactions from a simulated byte prefix. Later checkpoints cover integration and performance.</p></section></div>
 </div>
 </div>
 <section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-one">
@@ -269,6 +269,37 @@ export_file ~/work/c-foundry/native/projects/tinydb/pager.c
 export_file ~/work/c-foundry/native/projects/tinydb/index.c
 export_file ~/work/c-foundry/native/projects/tinydb/planner.c</pre>
 <p>Restore the current-version archive into a fresh guest, inspect all six files and rerun all six contracts. Browser editor drafts and command workspace files are separate from these guest files.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-seven">
+<h2 id="tinydb-checkpoint-seven">Checkpoint 7: replay complete transactions</h2>
+<p>Keep the six completed modules. Revisit <a href="#/chapter/recovery/5">byte-prefix replay</a> and <a href="#/chapter/recovery/4">write-ahead order and synchronization</a>. The checkpoint loads an immutable TDB3 base and applies a prepared in-memory TDL1 log. The POSIX synchronization lesson covers the separate storage boundary.</p>
+<h3>1. Predict visible rows and status</h3>
+<p>The base contains (1, Ada, 90) and (7, Lin, 80). At byte 34 the first transaction commits an update to Ada's score (91) and an insert of (42, Eve, 70). The next transaction's DELETE of ID 7 ends at byte 44. Its COMMIT ends at byte 47. Predict the visible rows, commit count, stop offset and tail status at lengths 30, 34, 44 and 46.</p>
+<details><summary>Compare the four replay predictions</summary>
+<table class="capstone-format-table"><caption>Committed rows at selected byte prefixes</caption><thead><tr><th scope="col">Length</th><th scope="col">Status</th><th scope="col">Commits</th><th scope="col">Stop offset</th><th scope="col">Visible IDs and scores</th></tr></thead><tbody>
+<tr><th scope="row">30</th><td>Short tail</td><td>0</td><td>19</td><td>1/90, 7/80</td></tr>
+<tr><th scope="row">34</th><td>OK</td><td>1</td><td>34</td><td>1/91, 7/80, 42/70</td></tr>
+<tr><th scope="row">44</th><td>Open transaction</td><td>1</td><td>44</td><td>1/91, 7/80, 42/70</td></tr>
+<tr><th scope="row">46</th><td>Short tail</td><td>1</td><td>44</td><td>1/91, 7/80, 42/70</td></tr>
+</tbody></table></details>
+<p>Transfer: start again from the base. Write a separate valid transaction that deletes ID 1 and updates ID 7 to Bo, 81. Predict the result before and after COMMIT. What if the first complete opcode after COMMIT is unknown?</p>
+<details><summary>Compare the new transaction prediction</summary><p>Before COMMIT, the two base rows remain visible. With a complete valid COMMIT, only 7, Bo, 81 is visible. An unknown opcode rejects the replay and preserves the caller's prior table and result fields.</p></details>
+<h3>2. Implement and run the seventh module</h3>
+<p>Open <a href="#/linux">Browser Linux</a>. Read <code>native/projects/tinydb/RECOVERY.md</code>, <code>recovery.h</code> and <code>recovery-tests.c</code>. Implement <code>recovery.c</code> using the existing load and table functions. Check remaining bytes before reading and validate each integer before casting. Stage one transaction at a time and publish the result only after choosing the final status.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/recovery.c
+make project PROJECT=tinydb-recovery</pre>
+<p>The independent caller uses literal base and log bytes. It checks every prefix, malformed records, distinct base failures, a changed snapshot, and new and stale plan results. Expect a final line beginning “PASS TinyDB checkpoint 7” after all seven modules work.</p>
+<details><summary>Separate checkpoint 7 reference run</summary><p>After your attempt, run the seven separate reference modules against the same caller. Your edited files stay in place.</p><pre>make project PROJECT=tinydb-recovery REFERENCE=1</pre></details>
+<h3>3. Restore your current project</h3>
+<p>Use Export work archive and keep a separate copy of each edited module. In a fresh guest, restore the archive, inspect all seven edited files and rerun checkpoints 1 through 7. Keep the verified archive before changing your working copy.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c
+export_file ~/work/c-foundry/native/projects/tinydb/persistence.c
+export_file ~/work/c-foundry/native/projects/tinydb/pager.c
+export_file ~/work/c-foundry/native/projects/tinydb/index.c
+export_file ~/work/c-foundry/native/projects/tinydb/planner.c
+export_file ~/work/c-foundry/native/projects/tinydb/recovery.c</pre>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
