@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 33,
-  "status": "IDLE",
-  "run_id": "review-2026-12-01T23:19:41.524Z",
-  "role": "review",
-  "started_at": "2026-12-01T23:19:41.524Z",
-  "heartbeat_at": "2026-12-01T23:19:48.816Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T23:19:48.816Z",
-  "outcome": "Requested #115 exact-head correction: prevent upload injection into foreground stdin and verify pending/late acknowledgment; #112 source reviewed, guest and macOS exchange pending/cancelled; #114 prior findings unchanged.",
+  "epoch": 34,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-01T23:28:44.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-01T23:28:44.000Z",
+  "heartbeat_at": "2026-12-01T23:28:44.000Z",
+  "expires_at": "2026-12-01T23:48:44.000Z",
+  "finished_at": null,
+  "outcome": "Addressing #115 guest input ownership and upload acknowledgment review.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -215,5 +215,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T23:19:48.816Z"
+  "updated_at": "2026-12-01T23:28:44.000Z"
 }
