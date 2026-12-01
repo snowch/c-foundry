@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 28,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T15:21:36.574Z",
   "role": "review",
   "started_at": "2026-12-01T15:21:36.574Z",
-  "heartbeat_at": "2026-12-01T15:21:36.574Z",
-  "expires_at": "2026-12-01T15:41:36.574Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-01T15:22:10.115Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T15:22:10.115Z",
+  "outcome": "Both #112/#114 heads unchanged and three behind main; no eligible merge. Added measured guest timing evidence: successful #114 recovery 295 seconds against 300-second cap; failed #112 retry earlier journeys ~37% longer. Existing diagnostic correction stands. No retry or code change.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -183,7 +183,8 @@
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7309470283",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7309486232",
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7310875867",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7312406264"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7312406264",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7315789250"
   ],
   "recovery_history": [
     {
@@ -205,5 +206,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T15:21:36.574Z"
+  "updated_at": "2026-12-01T15:22:10.115Z"
 }
