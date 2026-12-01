@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 23,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T10:19:19.763Z",
   "role": "review",
   "started_at": "2026-12-01T10:19:19.763Z",
-  "heartbeat_at": "2026-12-01T10:19:19.763Z",
-  "expires_at": "2026-12-01T10:39:19.763Z",
-  "finished_at": null,
-  "outcome": "Review current PRs",
+  "heartbeat_at": "2026-12-01T10:20:39.672Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T10:20:39.672Z",
+  "outcome": "Repeated #112 guest timeout observed at exact head; requested diagnostic/test correction preserving all restored modules, no duplicate retry. Independently checked #113 helper ownership and #114 capstone regression corrections at current heads; actual browser CI passed for both, guest and aggregate pending; no premature approvals/merges.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -173,7 +173,9 @@
     "https://github.com/snowch/c-foundry/pull/113#issuecomment-7306927830",
     "https://github.com/snowch/c-foundry/actions/runs/46617808480",
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7306930998",
-    "https://github.com/snowch/c-foundry/actions/runs/46617561303"
+    "https://github.com/snowch/c-foundry/actions/runs/46617561303",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7308034133",
+    "https://github.com/snowch/c-foundry/actions/runs/46603369705/job/142531456279"
   ],
   "recovery_history": [
     {
@@ -195,5 +197,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T10:19:19.763Z"
+  "updated_at": "2026-12-01T10:20:39.672Z"
 }
