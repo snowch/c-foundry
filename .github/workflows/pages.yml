@@ -52,10 +52,20 @@ jobs:
         id: inputs
         run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
       - name: Cache validated immutable Linux inputs
+        id: locked-input-cache
         uses: actions/cache@v4
         with:
           path: ${{ steps.inputs.outputs.paths }}
           key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Restore predecessor cache for locked inputs only
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/local-linux
+          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Discard generated state and verify locked inputs
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
         run: npx playwright install --with-deps chromium
       - name: Build exact checkout
@@ -107,10 +117,20 @@ jobs:
         id: inputs
         run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
       - name: Cache validated immutable Linux inputs
+        id: locked-input-cache
         uses: actions/cache@v4
         with:
           path: ${{ steps.inputs.outputs.paths }}
           key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Restore predecessor cache for locked inputs only
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/local-linux
+          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Discard generated state and verify locked inputs
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/pages_ci.py seed-cache
       - name: Install Chromium for course journeys
         run: npx playwright install --with-deps chromium
       - name: Build exact checkout

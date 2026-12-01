@@ -6,7 +6,9 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shlex
+import shutil
 import subprocess
+import tempfile
 
 
 JOB_NAMES = ("static-checks", "browser-checks", "guest-checks")
@@ -68,6 +70,32 @@ def file_sha(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
+def isolate_locked_inputs(cache, assets):
+    """Recover only hash-validated lock entries from a restored legacy cache."""
+    paths = asset_paths(assets)
+    selected = [item for item in assets if item["group"] not in ("xterm", "build-only")]
+    if not cache.exists():
+        print("No legacy cache available; build will fetch locked inputs.")
+        return 0
+    require(cache.is_dir() and not cache.is_symlink(), "Unexpected legacy cache root")
+    count = 0
+    with tempfile.TemporaryDirectory(prefix="locked-linux-", dir=cache.parent) as temporary:
+        clean = Path(temporary) / "inputs"
+        clean.mkdir()
+        for path, item in zip(paths, selected):
+            source = cache / Path(path).name
+            if (source.is_file() and not source.is_symlink() and
+                    file_sha(source) == item["sha256"]):
+                shutil.copyfile(source, clean / source.name)
+                count += 1
+        # The restored path belongs to this disposable CI runner. Discard all
+        # generated root/image state; only checked files enter the new cache.
+        shutil.rmtree(cache)
+        clean.rename(cache)
+    print(f"Recovered {count}/{len(paths)} validated immutable Linux inputs.")
+    return count
+
+
 def site_identity(site, commit):
     release_path = site / "release.json"
     release = json.loads(release_path.read_text())
@@ -118,7 +146,7 @@ def verify_gate(needs):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("run", "cache-paths", "fingerprint", "verify-site", "gate"))
+    parser.add_argument("action", choices=("run", "cache-paths", "seed-cache", "fingerprint", "verify-site", "gate"))
     parser.add_argument("job", nargs="?")
     args = parser.parse_args()
     if args.action == "run":
@@ -129,6 +157,9 @@ def main():
         print("paths<<EOF")
         print("\n".join(asset_paths(assets)))
         print("EOF")
+    elif args.action == "seed-cache":
+        assets = json.loads(Path("tools/local-linux/assets.json").read_text())
+        isolate_locked_inputs(Path(".cache/local-linux"), assets)
     elif args.action in ("fingerprint", "verify-site"):
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         digest = site_identity(Path(".build/site"), commit)

@@ -90,11 +90,19 @@ No repository rules or settings are changed.
 
 The Linux cache now contains only the flattened filenames of locked
 manifest inputs, with an exact OS/architecture/build-recipe hash and no
-fallback key. The build independently validates each input digest before
+restore-prefix fallback. The build independently validates each input digest before
 using it. The extracted guest root, assembled cpio/lz4 images, course
-site, test results and browser storage are excluded. A cold cache may
-require two downloads; measure that tradeoff rather than falling back to
-unverified generated state.
+site, test results and browser storage are excluded. The first split-job hosted run [46542232397](https://github.com/snowch/c-foundry/actions/runs/46542232397)
+missed the new key, and both builds failed fetching a locked upstream URL
+with HTTP 404. Static/native/portable jobs passed; the aggregate correctly
+failed and deployment was skipped. On a new-key miss only, restore the
+old exact recipe-key cache using the restore-only action, retain only
+regular files matching the current lock digests in a clean directory and
+discard the generated root/image state before any build. The new cache
+still saves only the explicit immutable inputs. This is input acquisition
+from a previously verified source, not reuse of a generated site or test
+outcomes. If neither the exact predecessor cache nor upstream supplies a
+locked input, the build must fail. Measure actual warm/cold behavior.
 
 Greenfield scope inventory: `retain-for-publish.mjs` copied verified
 historical releases and changed the deployment manifests after testing.

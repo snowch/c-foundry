@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from pages_ci import asset_paths, command_plan, run_checks, site_identity, verify_gate
+from pages_ci import asset_paths, command_plan, isolate_locked_inputs, run_checks, site_identity, verify_gate
 
 
 class PagesCI(unittest.TestCase):
@@ -86,6 +86,23 @@ class PagesCI(unittest.TestCase):
             (site / "unexpected").touch()
             with self.assertRaises(ValueError):
                 site_identity(site, release["commit"])
+
+    def test_legacy_seed_only_keeps_hash_verified_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory) / "legacy"
+            cache.mkdir()
+            good = b"locked"
+            digest = hashlib.sha256(good).hexdigest()
+            assets = [{"name": name, "group": "base", "sha256": digest}
+                      for name in ("valid.bin", "corrupt.bin", "absent.bin", "link.bin")]
+            (cache / "valid.bin").write_bytes(good)
+            (cache / "corrupt.bin").write_bytes(b"incorrect")
+            (cache / "link.bin").symlink_to(cache / "valid.bin")
+            (cache / "c-root").mkdir()
+            (cache / "c-root" / "generated").write_text("discard")
+            self.assertEqual(isolate_locked_inputs(cache, assets), 1)
+            self.assertEqual(sorted(path.name for path in cache.iterdir()), ["valid.bin"])
+            self.assertEqual((cache / "valid.bin").read_bytes(), good)
 
     def test_cache_contains_locked_inputs_only(self):
         assets = json.loads(Path("tools/local-linux/assets.json").read_text())
