@@ -130,3 +130,19 @@ complete rows across inclusive ranges. Maximum ascending, descending and
 mixed insertion orders, invalid snapshots and copied outputs are checked
 separately. The capstone provides hidden prediction comparisons, five-module
 export instructions and a comparison of the two range contracts. The current audit delta pins the checkpoint 4 inventory.
+
+## Checkpoint 6 continuation
+
+Chapter 28 connects each original runnable example and practice to the
+bounded learner planner, while distinguishing the standalone join and cost
+models from the actual single-table interval contract. Six modules execute
+the original nine-row fixture; independent 9/8, 9/9 and 9/16 estimates
+exercise selection and tie behavior. Forced paths independently compare
+ordered IDs and named rows. Counters exclude pager validation, sorting and
+internal traversal; no physical speed claim is made. Active snapshot bytes
+and page count bind plans to immutable snapshots, not addresses; a changed
+row with unchanged page count rejects without publishing either output.
+The independent caller checks that stale bytes, skipped matching rows,
+tie-breaking and exclusive upper bounds cannot pass. The new audit pins
+the accepted checkpoint 5 inventory, preserving earlier decisions.
+Current-version archive recovery covers all six learner modules.

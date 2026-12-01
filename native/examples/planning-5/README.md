@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 28.5 Measuring page reads and comparisons
 
-Count row visits, predicate tests, index navigation, emitted rows and cache-layer events separately.
+Count row visits, predicate tests, index navigation, emitted rows and cache-layer events separately. The project counts outer decoded rows scanned, index API calls and emitted rows. An index call may validate the entire pager and visit multiple leaves; these counters do not count that internal work, sorting, disk I/O or time.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

@@ -22,7 +22,7 @@ Type help for commands.
 <section id="capstone-view" hidden>
 <a href="#/part/5">← Part 5: Build TinyDB</a>
 <h1 tabindex="-1">Build your TinyDB project</h1>
-<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements, portable save/load, packed pages, and an ordered index using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
+<p class="lesson-deck">Keep your own C project as you learn how databases store rows, execute commands, and recover data. Start with the owned in-memory table, then add two bounded SQL statements, portable save/load, packed pages, an ordered index, and a bounded interval planner using that same table. Further topics currently provide separate worked examples and workshops, not an assembled production database.</p>
 <div class="capstone-grid">
 <div>
 <h2>From a command to a row — road map</h2>
@@ -43,7 +43,8 @@ Type help for commands.
 <div><section><h3>3. Save and load portable rows — available</h3><p>Implement the flat TDB3 save/load module below after <a href="#/chapter/persistence/2">serialization without dumping raw structs</a>. Continue to the separate in-memory pager below.</p></section></div>
 <div><section><h3>4. Organize packed pages — available</h3><p>After checkpoint 3, <a href="#/chapter/pages">organize loaded rows in bounded pages</a> and recover them through page/slot locators.</p></section></div>
 <div><section><h3>5. Find rows by key — available</h3><p>Build an ordered index over your packed pages. Review <a href="#/chapter/bplus-trees">B+ tree indexes</a> and compare <a href="#/chapter/planning/1">scans and index lookups</a>.</p></section></div>
-<div><section><h3>6. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
+<div><section><h3>6. Choose a row access path — available</h3><p>Plan an inclusive key interval using <a href="#/chapter/planning">query planning</a>, then compare ordered results and logical counters for both access paths.</p></section></div>
+<div><section><h3>7. Recover committed changes — planned integration</h3><p>Study <a href="#/chapter/recovery/5">log replay after simulated interruptions</a>. Concurrency, cache-aware access, SIMD and networking are later project goals, not features of this starter.</p></section></div>
 </div>
 </div>
 <section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-one">
@@ -228,6 +229,46 @@ export_file ~/work/c-foundry/native/projects/tinydb/persistence.c
 export_file ~/work/c-foundry/native/projects/tinydb/pager.c
 export_file ~/work/c-foundry/native/projects/tinydb/index.c</pre>
 <p>Restore a same-version archive into a fresh guest. For course upgrades, upload the intended module files, inspect the uploaded copies and destination files, and use <code>cp -i</code> with the exact paths in INDEX.md. If a destination has edits, reconcile them before copying. Verify all five modules and rerun all five contracts. Browser editor drafts and command workspace files are stored separately.</p>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-six">
+<h2 id="tinydb-checkpoint-six">Checkpoint 6: choose a row access path</h2>
+<p>Keep all five completed modules. Read <a href="#/chapter/planning">Chapter 28 on query planning</a>. Add a plan and execute interface over the existing immutable index snapshot. No additional SQL syntax, joins, physical I/O or timing guarantee is introduced.</p>
+<h3>1. Predict the access path and rows</h3>
+<p>Use the nine-row snapshot in checkpoint 5. The proxy for scanning is the row count (9). For the index, add the directory's three leaf minima, four possible keys in one leaf, and the smaller of the row count and inclusive interval width. Choose scan on a tie. Estimate before execution; these are teaching weights, not measured time or actual internal index work.</p>
+<p>Predict both estimates, the chosen path, ordered keys and logical counters for [30, 30], [30, 31] and [20, 50].</p>
+<details><summary>Compare plan predictions</summary>
+<table class="capstone-format-table"><caption>Independent fixture predictions</caption><thead><tr><th scope="col">Interval</th><th scope="col">Scan estimate</th><th scope="col">Index estimate</th><th scope="col">Chosen path</th><th scope="col">Ordered keys</th></tr></thead><tbody>
+<tr><th scope="row">[30, 30]</th><td>9</td><td>8</td><td>Index</td><td>30</td></tr>
+<tr><th scope="row">[30, 31]</th><td>9</td><td>9</td><td>Scan</td><td>30</td></tr>
+<tr><th scope="row">[20, 50]</th><td>9</td><td>16</td><td>Scan</td><td>20, 30, 35, 40, 45, 50</td></tr>
+</tbody></table>
+<p>Both forced paths must return the same ordered row copies. The scan counts every decoded row it visits; the index counts one API call (point lookup for equal bounds, range otherwise). For AUTO the counter triples (scan rows, index calls, returned rows) are (0, 1, 1), (9, 0, 1) and (9, 0, 6). Full pager validation, index navigation and scan sorting are not included in these counters, so do not infer faster physical storage or execution time.</p></details>
+<p>Transfer: predict both forced paths for [21, 45] and the estimates and emitted rows for absent key [42, 42]. Then update the name of row 30, rebuild its packed snapshot and index, and try the old [20, 50] plan. What must happen to the old plan's destination?</p>
+<details><summary>Compare transfer prediction</summary><p>For [21, 45] the keys are 30, 35, 40, 45; the counter triples are (9, 0, 4) for scan and (0, 1, 4) for index. The point estimates for [42, 42] are 9 and 8, so choose index and return zero rows. The old plan is invalid against the changed active bytes even if the page count and keys are unchanged; both destination objects retain their previous values. Create a fresh plan for the changed snapshot.</p></details>
+<h3>2. Build the continuing project</h3>
+<p>Open <a href="#/linux">Browser Linux</a> and read <code>native/projects/tinydb/PLANNER.md</code>, <code>planner.h</code> and <code>planner-tests.c</code>. Run the previous five contracts and the new one:</p>
+<pre>cd ~/work/c-foundry
+make project PROJECT=tinydb
+make project PROJECT=tinydb-query
+make project PROJECT=tinydb-persistence
+make project PROJECT=tinydb-pager
+make project PROJECT=tinydb-index
+make project PROJECT=tinydb-planner</pre>
+<p>After the earlier modules pass, the untouched planner starter compiles but rejects the first valid planning request. Edit:</p>
+<pre>nano native/projects/tinydb/planner.c</pre>
+<p>Validate positive inclusive bounds; widen before calculating interval width. Store estimates and a copy of active packed pages. At execution, reject a different snapshot before publication; decode the rows, select the path, and publish the ordered copies and counts together only after success. An empty matching set is a successful result.</p>
+<pre>make project PROJECT=tinydb-planner</pre>
+<p>Expect a final line beginning “PASS TinyDB checkpoint 6”. The independent caller checks literal estimates, ordered IDs and named row fields, forced paths, empty and maximum snapshots, and unchanged outputs on failure. Run the caller to compare both paths for [21, 45] after predicting its rows and counters.</p>
+<details><summary>Separate checkpoint 6 references</summary><p>After your attempt, run the six separate reference modules against the same caller without altering your files.</p><pre>make project PROJECT=tinydb-planner REFERENCE=1</pre></details>
+<h3>3. Keep all six learner modules</h3>
+<p>Export and verify the whole work archive before stopping Browser Linux. Also keep your separate edited module copies:</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c
+export_file ~/work/c-foundry/native/projects/tinydb/persistence.c
+export_file ~/work/c-foundry/native/projects/tinydb/pager.c
+export_file ~/work/c-foundry/native/projects/tinydb/index.c
+export_file ~/work/c-foundry/native/projects/tinydb/planner.c</pre>
+<p>Restore the current-version archive into a fresh guest, inspect all six files and rerun all six contracts. Browser editor drafts and command workspace files are separate from these guest files.</p>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
