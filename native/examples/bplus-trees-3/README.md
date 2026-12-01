@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 27.3 Searching and ordered traversal
 
-A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate.
+A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate. A checkpoint entry stores a page/slot locator; the pager verifies and copies the actual row.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

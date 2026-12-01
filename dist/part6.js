@@ -315,7 +315,7 @@ window.PART_SIX = {
     }
   },
   "bplus-trees": {
-    "intro": "Build a bounded in-memory B+ tree model: one root directory routes keys through at most eight leaf pointers into a fixed pool. Leaves hold at most four unique key/value pairs, copying values; multiple leaves require at least two entries each. Ordered leaf links support ranges. There is no disk I/O, recursive internal split or encoded page representation. The root remains a directory even with one leaf. A BTree contains pointers into its own pool: initialize it in its final location and never copy or move an initialized tree by struct assignment.",
+    "intro": "Build a bounded in-memory B+ tree model: one root directory routes keys through at most eight leaf pointers into a fixed pool. Leaves hold at most four unique key/value pairs, copying values; multiple leaves require at least two entries each. Ordered leaf links support ranges. There is no disk I/O, recursive internal split or encoded page representation. The root remains a directory even with one leaf. A BTree contains pointers into its own pool: initialize it in its final location and never copy or move an initialized tree by struct assignment. In TinyDB checkpoint 5, use integer IDs for leaves and store locators into an owned packed snapshot.",
     "outcomes": [
       "Route point lookups through separator keys.",
       "Split full leaves and maintain ordered sibling links.",
@@ -323,7 +323,7 @@ window.PART_SIX = {
     ],
     "topics": {
       "1": {
-        "intro": "Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed.",
+        "intro": "Internal nodes route searches; ordered leaves store keys and values or record references. Larger fanout can reduce the number of levels traversed. The checkpoint directory stores minima and leaf IDs in memory.",
         "explanation": "In a general balanced B+ tree, normal occupancy and branching bounds make height logarithmic in entry count. A storage page can hold many routing separators; comparisons still happen within nodes. Here child is a single root directory over up to eight in-memory leaves, each holding four entries. It never creates another internal level and rejects splits when the directory or pool is full. Insertion order may exhaust leaves before all 32 entry slots are occupied; these objects are not disk pages or measured page reads.",
         "code": "#include \"btree.h\"\n#include <stdio.h>\n\nint main(void) {\n  BTree t; tree_init(&t);\n  for (int key=1; key<=7; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;\n  if (!tree_valid(&t)) return 1;\n  printf(\"root_children=%zu leaf_capacity=%d splits=%zu\\n\",t.n,LEAF_MAX,t.n-1);\n  print_leaves(&t);\n  return 0;\n}\n",
         "expected": "root_children=3 leaf_capacity=4 splits=2\nleaf0: 1 2\nleaf1: 3 4\nleaf2: 5 6 7",
@@ -380,7 +380,7 @@ window.PART_SIX = {
         "legacySingleFile": true
       },
       "2": {
-        "intro": "A separator identifies the next child’s inclusive lower routing boundary.",
+        "intro": "A separator identifies the next child’s inclusive lower routing boundary. In checkpoint 5, the independent fixture tests equality at separators 30 and 45.",
         "explanation": "route starts at directory index zero. While the next child exists and its first key is <= the search key, advance. The result is the rightmost eligible child; if the key is below every stored key, child 0 is the candidate. Separators are derived from minima of children after the first. With multiple leaves each is sorted/nonempty and ranges increase without overlap. The sole leaf may be empty; route never reads its first entry to find another child. inspect.c has an independent membership/occupancy/link validator; lookup.c has the routing code.",
         "code": "#include \"btree.h\"\n#include <stdio.h>\n\nint main(void) {\n  BTree t; tree_init(&t);\n  for (int key=1; key<=7; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;\n  if (!tree_valid(&t)) return 1;\n  for (size_t i=0;i<t.n;++i) {\n    const Leaf *p=t.child[i];\n    if (p->n) printf(\"leaf%zu min=%d count=%zu\\n\",i,p->key[0],p->n);\n    else printf(\"leaf%zu empty\\n\",i);\n  }\n  printf(\"route5=%zu route4=%zu route0=%zu\\n\",route(&t,5),route(&t,4),route(&t,0));\n  return 0;\n}\n",
         "expected": "leaf0 min=1 count=2\nleaf1 min=3 count=2\nleaf2 min=5 count=3\nroute5=2 route4=1 route0=0",
@@ -412,7 +412,7 @@ window.PART_SIX = {
         "legacySingleFile": true
       },
       "3": {
-        "intro": "A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate.",
+        "intro": "A point lookup routes to one candidate leaf and scans its live entries. Range traversal is separate. A checkpoint entry stores a page/slot locator; the pager verifies and copies the actual row.",
         "explanation": "route checks at most eight ordered children in this fixed model; tree_find scans up to four live entries. A match copies the int value through a valid writable output pointer and returns true. A miss returns false without writing. The tree must be initialized and valid. A general B+ tree may traverse multiple internal levels and use searches within large nodes; this bounded model does not measure logarithmic height or actual page reads.",
         "code": "#include \"btree.h\"\n#include <stdio.h>\n\nint main(void) {\n  BTree t; tree_init(&t);\n  for (int key=1; key<=7; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;\n  if (!tree_valid(&t)) return 1;\n  int value=-1;\n  bool found=tree_find(&t,6,&value);\n  int before=value;\n  bool missing=!tree_find(&t,99,&value);\n  printf(\"found=%d value=%d missing=%d retained=%d\\n\",found,before,missing,value==before);\n  return 0;\n}\n",
         "expected": "found=1 value=60 missing=1 retained=1",
@@ -444,7 +444,7 @@ window.PART_SIX = {
         "legacySingleFile": true
       },
       "4": {
-        "intro": "A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links.",
+        "intro": "A fifth distinct pair overflows a four-entry leaf. Split sorted temporary entries into two leaves and repair both directory and links. Checkpoint 5 uses the same two-and-three split while constructing its snapshot.",
         "explanation": "tree_put first rejects duplicate keys. If the target leaf has room, insert in order. Otherwise check directory capacity and an unused pool leaf before changing entries. Merge old four and new pair into temporary arrays of five; first two stay left, last three go right. Link right to the old successor, left to right, and shift later directory entries before inserting right. The new right minimum is the inclusive separator. Both leaves meet occupancy; capacity/duplicate rejection preserves the valid tree. Inspect insert.c for the split implementation.",
         "code": "#include \"btree.h\"\n#include <stdio.h>\n\nint main(void) {\n  BTree t; tree_init(&t);\n  for (int key=1; key<=5; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;\n  if (!tree_valid(&t)) return 1;\n  if (t.n<2) { puts(\"no split\"); return 0; }\n  printf(\"leaves=%zu left=%zu right=%zu boundary=%d\\n\",\n         t.n,t.child[0]->n,t.child[1]->n,t.child[1]->key[0]);\n  print_leaves(&t);\n  return 0;\n}\n",
         "expected": "leaves=2 left=2 right=3 boundary=3\nleaf0: 1 2\nleaf1: 3 4 5",
@@ -476,7 +476,7 @@ window.PART_SIX = {
         "legacySingleFile": true
       },
       "5": {
-        "intro": "A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links.",
+        "intro": "A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links. The original exercise uses [lo, hi); the TinyDB checkpoint caller instead checks [lo, hi], including the ending key.",
         "explanation": "tree_range uses [lo,hi); empty or inverted bounds return an empty result. From the candidate leaf for lo, skip smaller keys, copy matching key/value pairs into a bounded result, and stop at the first key >= hi. Ordered nonoverlapping leaves make later keys too large. The typed result is separate from output and always prints complete lines. A general balanced tree with node search and links can provide logical O(log n+k) work for k entries; physical I/O depends on storage/cache and is not modeled here.",
         "code": "#include \"btree.h\"\n#include <stdio.h>\n\nint main(void) {\n  BTree t; tree_init(&t);\n  for (int key=1; key<=7; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;\n  if (!tree_valid(&t)) return 1;\n  TreeResult result=tree_range(&t,2,8);\n  printf(\"keys=\");\n  for (size_t i=0;i<result.count;++i) printf(\"%s%d\",i?\" \":\"\",result.pairs[i].key);\n  printf(\"\\nvalues=\");\n  for (size_t i=0;i<result.count;++i) printf(\"%s%d\",i?\" \":\"\",result.pairs[i].value);\n  printf(\"\\ncount=%zu\\n\",result.count);\n  return 0;\n}\n",
         "expected": "keys=2 3 4 5 6 7\nvalues=20 30 40 50 60 70\ncount=6",
@@ -533,7 +533,7 @@ window.PART_SIX = {
         }
       },
       "6": {
-        "intro": "A deletion may underfill a leaf. With multiple leaves each needs at least two entries; borrow or merge adjacent leaves to restore occupancy.",
+        "intro": "A deletion may underfill a leaf. With multiple leaves each needs at least two entries; borrow or merge adjacent leaves to restore occupancy. In checkpoint 5 the finished index is immutable, so use a new packed snapshot to reflect changed rows.",
         "explanation": "tree_erase routes and locates the key, then shifts later entries. Missing keys reject unchanged. If the only leaf remains or occupancy is at least two, stop. Otherwise prefer a left sibling with more than two pairs (move its largest pair to the front), else a right sibling with more than two (move its smallest pair to the end). If neither lends, merge with left if present, otherwise merge right into current. The underfilled one plus minimum two pairs fits four. Repair next links, mark the released pool leaf unused, shift root directory pointers and clear the unused last entry. Minima derive separators; reuse initializes released leaves. The sole leaf may be empty, but the root directory remains separate.",
         "code": "#include \"btree.h\"\n#include <stdio.h>\n\nint main(void) {\n  BTree t; tree_init(&t);\n  for (int key=1; key<=5; ++key)\n    if (!tree_put(&t,key,key*10)) return 1;\n  if (!tree_valid(&t)) return 1;\n  puts(\"start:\"); print_leaves(&t);\n  if (!tree_erase(&t,1) || !tree_valid(&t)) return 1;\n  puts(\"after delete 1:\"); print_leaves(&t);\n  if (!tree_erase(&t,2) || !tree_valid(&t)) return 1;\n  puts(\"after delete 2:\"); print_leaves(&t);\n  printf(\"leaves=%zu remaining=\",t.n);\n  print_keys(&t);\n  return 0;\n}\n",
         "expected": "start:\nleaf0: 1 2\nleaf1: 3 4 5\nafter delete 1:\nleaf0: 2 3\nleaf1: 4 5\nafter delete 2:\nleaf0: 3 4 5\nleaves=1 remaining=3 4 5",
