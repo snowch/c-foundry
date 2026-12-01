@@ -27,7 +27,7 @@ build.mkdir(parents=True, exist_ok=True)
 
 probe_report = {}
 
-def compile_sources(label, sources, defines=(), probe=False):
+def compile_sources(label, sources, defines=(), probe=False, includes=()):
     folder = build / label
     folder.mkdir(parents=True, exist_ok=True)
     binary = folder / ('program.exe' if os.name == 'nt' else 'program')
@@ -40,6 +40,7 @@ def compile_sources(label, sources, defines=(), probe=False):
         flags += ['-D' + item for item in defines]
         if args.sanitize:
             flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+    flags += [("/I" if msvc else "-I") + str(Path(include).resolve()) for include in includes]
     result = subprocess.run(compiler + flags + sources, cwd=folder, capture_output=True, text=True, timeout=120, check=False)
     if probe:
         probe_report[label] = {'accepted': result.returncode == 0, 'diagnostics': (result.stdout + result.stderr)[-6000:]}
@@ -196,4 +197,16 @@ with tempfile.TemporaryDirectory(prefix='c foundry database ') as work:
         shutil.copyfile(work / 'people.tdb', destination / 'ordinary.tdb')
         shutil.copyfile(work / 'control-copy.tdb', destination / 'control.tdb')
         (destination / 'report.json').write_text(json.dumps({'platform': sys.platform, 'compiler': args.compiler, 'monotonic_compile_link': bool(configured), 'probes': probe_report, 'ordinary_sha256': hashlib.sha256(ordinary).hexdigest(), 'control_sha256': hashlib.sha256(control).hexdigest()}, indent=2) + '\n')
+tinydb = ROOT / 'native/projects/tinydb'
+recovery_sources = [ROOT / 'native/chapters/portable-c/recovery-contract.c',
+                    tinydb / '.reference/table.c', tinydb / '.reference/persistence.c']
+recovery = compile_sources('tinydb-recovery-transfer', recovery_sources, includes=[tinydb])
+with tempfile.TemporaryDirectory(prefix='c foundry recovery ') as work:
+    assert run(recovery, cwd=work).splitlines() == [
+        'missing=FILE_IO preserved=1',
+        'truncated=FILE_FORMAT preserved=1',
+        'corrected=FILE_OK id=42 name=Lin score=87',
+    ]
+print('PASS TinyDB recovery transfer: missing, truncated and corrected input')
+
 print('PASS nine portable C examples, capability branches, codec API, exact bytes, malformed/truncated input, UTF-8, filename policy and existing-file preservation:', sys.platform, args.compiler)
