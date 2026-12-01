@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 20,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-01T07:58:07.000Z",
   "role": "implementation",
   "started_at": "2026-12-01T07:58:07.000Z",
-  "heartbeat_at": "2026-12-01T08:24:23.000Z",
-  "expires_at": "2026-12-01T08:44:23.000Z",
-  "finished_at": null,
-  "outcome": null,
+  "heartbeat_at": "2026-12-01T08:26:15.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T08:26:15.000Z",
+  "outcome": "Integrated #112 with accepted #110 on main and handed back for independent review. Opened #113 for Browser Linux source editing and #114 for whole Chapter 29 TinyDB replay on that same accepted main. Posted exact commit, local evidence and CI links on all three. Local static, native and focused browser checks passed where recorded; #113 also passed in a fresh guest with GCC and Clang. #114 full guest archive validation and the required hosted matrices remain pending. Merge-tree between the three candidates shows only allowed derived conflicts. All three slots are occupied.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -156,7 +156,13 @@
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7302769331",
     "https://github.com/snowch/c-foundry/issues/107#issuecomment-7302776560",
     "https://github.com/snowch/c-foundry/issues/106#issuecomment-7303907365",
-    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7303920200"
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7303920200",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7304816882",
+    "https://github.com/snowch/c-foundry/actions/runs/46603369705",
+    "https://github.com/snowch/c-foundry/pull/113#issuecomment-7305014438",
+    "https://github.com/snowch/c-foundry/actions/runs/46604764273",
+    "https://github.com/snowch/c-foundry/pull/114#issuecomment-7305285528",
+    "https://github.com/snowch/c-foundry/actions/runs/46606359887"
   ],
   "recovery_history": [
     {
@@ -178,5 +184,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T08:24:23.000Z"
+  "updated_at": "2026-12-01T08:26:15.000Z"
 }
