@@ -674,7 +674,7 @@ Parse a bounded decimal field with a stated grammar, range checks, and full cons
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged. This decimal field accepts only ASCII digits and checks full consumption; it does not accept a locale-specific decimal separator. Keep this storage grammar distinct from a display format chosen in lesson 7.
+This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged. This decimal field accepts only ASCII digits and checks full consumption; it does not accept a locale-specific decimal separator. Keep this storage grammar distinct from a display format chosen in lesson 7. A rejected field keeps the last accepted value; report the invalid record and obtain corrected input before attempting the conversion again. A retry with unchanged bytes has no reason to produce a different grammatical or range result.
 
 ### main.c
 
@@ -758,7 +758,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Distinguish EOF from an I/O error, and treat a text-stream position as a saved cookie rather than an arithmetic byte offset.
 
-tmpfile creates a binary update stream in this fixture; fgetpos/fsetpos also provide portable saved-position operations for text streams. Keep fgetc's result in int; EOF can mean exhaustion or read error. After the loop, the lesson checks both feof and ferror before close. A text-mode position may encode stream state rather than a physical byte count, and fpos_t need not be an integer. The write/flush/seek sequence prepares this update stream for reading. When adapting a manual example, identify the stream mode, each saved position and failure indicator before copying the code. A documented example does not remove the need to check I/O and close failures.
+tmpfile creates a binary update stream in this fixture; fgetpos/fsetpos also provide portable saved-position operations for text streams. Keep fgetc's result in int; EOF can mean exhaustion or read error. After the loop, the lesson checks both feof and ferror before close. A text-mode position may encode stream state rather than a physical byte count, and fpos_t need not be an integer. The write/flush/seek sequence prepares this update stream for reading. When adapting a manual example, identify the stream mode, each saved position and failure indicator before copying the code. A documented example does not remove the need to check I/O and close failures. A clean EOF after the complete expected record is normal; EOF before all declared fields arrive means truncated data. On a documented I/O failure, save the applicable errno before cleanup and decide whether the cause can change. The TinyDB load API returns FILE_IO for open/read/close failures and FILE_FORMAT for truncated or invalid bytes. Its aggregate status does not identify a particular POSIX errno, and its failed load leaves the existing table usable. Correct the source path or repair the input before retrying. If the cause cannot be corrected, report and propagate the failure while keeping the last valid table. A successful load is separate from any storage durability guarantee.
 
 ### main.c
 
@@ -843,6 +843,7 @@ Build portable file and text interfaces in Browser Linux and interpret cross-pla
 3. Run the existing zero- and partial-capacity sinks, then change the partial capacity to four. Explain why a false status does not imply rollback.
 4. Read the automated portable and portable-exchange jobs on GitHub Actions. Compare each producer's report and exact artifacts; distinguish local tests from other hosts.
 5. Follow printf(3), EXAMPLES and SEE ALSO to setlocale(3) and localeconv(3). Adapt the formatting example in lesson 7; predict the C-locale output and count, and run python3 tools/check_manual_locale.py --compiler gcc and repeat with clang. Record actual locale availability and contrast the formatted display with the byte/decimal storage grammar.
+6. Recovery transfer: read native/chapters/portable-c/recovery-contract.c. Predict the three TinyDB load statuses and retained or replaced row for a missing file, a TDB3 row with its final name byte missing, and the corrected complete row. Run make check-portability CC=gcc (then CC=clang) in Browser Linux. The independent caller uses the actual checkpoint 3 table and persistence references in a scratch directory. Expect PASS TinyDB recovery transfer.
 
 ### Check your work
 
@@ -850,6 +851,7 @@ Build portable file and text interfaces in Browser Linux and interpret cross-pla
 - Report actual compile/link and runtime results rather than assuming the service exists on a particular operating system.
 - At ~/work/c-foundry execute make check-portability CC=gcc and CC=clang; note which other producer/consumer fixtures CI verified.
 - Explain why MT-Safe locale does not permit concurrent locale changes, and why locale-dependent display is not a portable file format; distinguish observed named-locale behavior from the guaranteed C-locale case.
+- Missing gives FILE_IO and truncated gives FILE_FORMAT; both keep ID 7, Keep, score 88. Corrected input gives FILE_OK and replaces it with ID 42, Lin, score 87 even with a stale errno. Explain why EOF after that complete record is expected, why an unchanged truncated record should be rejected, and what must change before a retry. FILE_IO alone cannot establish EBADF or any other specific POSIX error.
 
 Audit command (checks the documented portable target, not every extension):
 
