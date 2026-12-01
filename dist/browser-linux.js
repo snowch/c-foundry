@@ -8,7 +8,7 @@
   const RESTORE='mkdir -p ~/work && tar xzf ~/c-foundry-work.tar.gz -C ~/work && cd ~/work/c-foundry';
   let lastSelection={chapterId:'',command:''};
   let ready=false,pending=null,expanded=false,previousOverflow='',focusInert=[];
-  let frame=null,sourceIndex,sourceLoading,currentSource="",sourceContext={chapter:null,command:"make counter"};
+  let frame=null,sourceIndex,sourceLoading,currentSource="",currentText="",sourceSelection=0,sourceImport=0,sourceContext={chapter:null,command:"make counter"};
   const sourceDrafts=new Map(),unsavedSources=new Set();
   function commands(chapter){
     const result=new Set([chapter.command,...(chapter.id==='first-program'?['man 3 printf']:[])]),data=authoredLessons.content[chapter.id];
@@ -27,8 +27,10 @@
     let guide=$('linux-help-guide');if(!guide){guide=document.createElement('section');guide.id='linux-help-guide';guide.innerHTML='<h2>Find a rule, then use it in your code</h2><p>Open the printf manual below. In the terminal’s Find in manual field, enter <strong>RETURN VALUE</strong> and choose <strong>Find</strong>. Read what success and failure return.</p><button id="linux-help-open">Open printf · man 3 printf</button><p>Use <strong>Next page</strong>, <strong>Previous page</strong> or swipe inside the manual. <strong>Close manual · q</strong> returns to the shell without stopping Linux.</p><p>After closing the manual, enter <code>man -k printf</code> in <strong>Command</strong> and choose <strong>Run</strong>. Find the entry in section 3, the section for C library functions.</p><a class="primary-link" href="#/chapter/first-program/6">Back to the prediction and C program →</a>';
       document.querySelector('#linux-view .linux-steps').before(guide);$('linux-help-open').onclick=()=>copy('linux-command');}
     guide.hidden=!help;
-    sourceContext={chapter,command:command||chapter?.command||'make counter'};
-    if(sourceIndex&&$('linux-source-tools').open)chooseSource();
+    const nextContext={chapter,command:command||chapter?.command||'make counter'};
+    const changed=nextContext.chapter!==sourceContext.chapter||nextContext.command!==sourceContext.command;
+    sourceContext=nextContext;
+    if(sourceIndex&&changed)chooseSource();
     $('linux-context').textContent=chapter?`Chapter ${chapter.number}: ${chapter.title}`:'A complete Linux toolchain, running in your browser';
     $('linux-command').textContent=command||chapter?.command||'make counter';
     const topic=command==='man 3 printf'?chapter?.topics.find(t=>t.id==='6'):chapter?.topics.find(topic=>{const t=authoredLessons.content[chapter.id].topics[topic.id];return (t.command||`make example EXAMPLE=${chapter.id}-${topic.id}`)===command.replace(/ RUN_ONLY=1$/,'')||t.lab?.command===command;});
@@ -50,49 +52,126 @@
   function sendPending(){if(!ready||!frame||!pending)return;frame.contentWindow.postMessage({channel:'foundry-linux',...pending},location.origin);pending=null;}
   function queue(packet){if(pending){$('linux-feedback').textContent='Linux is starting for the requested command. Wait for it to be ready.';return;}pending=packet;start();sendPending();}
   function copy(id){
-    if(id==='linux-source-apply')queue({type:'apply',path:'/root/work/c-foundry/'+currentSource,source:$('linux-source-code').value,command:'cd /root/work/c-foundry && '+sourceContext.command,id:Date.now()});
+    if(id==='linux-source-apply'){if(!currentSource)return;queue({type:'apply',path:'/root/work/c-foundry/'+currentSource,source:currentText,command:'cd /root/work/c-foundry && '+sourceContext.command,id:Date.now()});}
     else {if(id==='linux-restore'&&!confirm('Restore the uploaded work archive? Export current guest work first if you want to keep it.'))return;queue({type:'command',command:(id==='linux-command'?'cd /root/work/c-foundry && ':'')+$(id).textContent});}
   }
   addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.channel!=='foundry-linux')return;const d=event.data;if(d.type==='exit-expanded'){setExpanded(false);return;}if(d.type==='focus-exit'&&expanded){$('linux-exit-expanded').focus();return;}if(d.type==='ready'){ready=true;sendPending();}if(d.type==='pager'){if($('linux-help-open'))$('linux-help-open').disabled=d.active;}if(d.type==='status')$('linux-session-status').textContent=d.message;if(d.type==='submitted')$('linux-feedback').textContent='Sent '+d.path+' to Linux. Inspect the terminal output.';if(d.type==='error'){pending=null;$('linux-feedback').textContent=d.message;}});
+  const sourceKey=path=>'c-foundry-linux-source:'+path;
+  const validSourcePath=path=>/^native\/[A-Za-z0-9_./-]+\.[ch]$/.test(path)&&!path.split('/').includes('..');
+  const status=message=>$('linux-source-status').textContent=message;
+  const hasSource=path=>!!sourceIndex&&validSourcePath(path)&&Object.hasOwn(sourceIndex.files,path);
+  const projectSources={
+    'record-store':'native/projects/record-store/store.c',
+    'binary-record':'native/projects/binary-record/record.c',
+    'tinydb':'native/projects/tinydb/table.c',
+    'tinydb-query':'native/projects/tinydb/query.c',
+    'tinydb-persistence':'native/projects/tinydb/persistence.c',
+    'tinydb-pager':'native/projects/tinydb/pager.c',
+    'tinydb-index':'native/projects/tinydb/index.c',
+    'tinydb-planner':'native/projects/tinydb/planner.c'
+  };
   function defaultSource(){
     const {chapter,command}=sourceContext;
-    let match=command.match(/make project PROJECT=([a-z-]+)/);if(match)return `native/projects/${match[1]}/${match[1]==='record-store'?'store.c':'record.c'}`;
-    match=command.match(/make debug-(?:lab|gdb|check) LAB=([a-z-]+)/);if(match)return `native/debugging/${match[1]}/main.c`;
-    match=command.match(/make example EXAMPLE=([a-z0-9-]+)/);const id=match?.[1]||(chapter?chapter.id+'-'+chapter.topics[0].id:null);
-    if(id)return sourceIndex.files[`native/examples/${id}/main.c`]!==undefined?`native/examples/${id}/main.c`:`native/examples/${id}.c`;
-    return 'native/demos/counter.c';
+    const project=command.match(/^make project PROJECT=([a-z0-9-]+)(?:\s|$)/);
+    if(project)return projectSources[project[1]]||'';
+    const debug=command.match(/^make debug-(?:lab|gdb|check) LAB=([a-z0-9-]+)(?:\s|$)/);
+    if(debug)return 'native/debugging/'+debug[1]+'/main.c';
+    const example=command.match(/^make example EXAMPLE=([a-z0-9-]+)(?:\s|$)/);
+    const id=example?.[1]||(command==='man 3 printf'?'first-program-6':command===chapter?.command?chapter.id+'-'+chapter.topics[0].id:null);
+    if(id){const main='native/examples/'+id+'/main.c',flat='native/examples/'+id+'.c';return hasSource(main)?main:hasSource(flat)?flat:'';}
+    if(command==='make counter')return 'native/demos/counter.c';
+    return '';
+  }
+  function enableSourceControls(active){
+    $('linux-source-code').disabled=!active;
+    for(const id of ['linux-source-download','linux-source-reset','linux-source-import'])$(id).disabled=!active;
+    for(const id of ['linux-source-apply','linux-source-export'])document.querySelector('[data-linux-copy="'+id+'"]').disabled=!active;
+  }
+  function clearSource(message){
+    sourceSelection++;currentSource='';currentText='';$('linux-source-file').value='';
+    $('linux-source-code').value='';$('linux-source-apply').textContent='';$('linux-source-export').textContent='';
+    $('linux-source-file').disabled=!sourceIndex;enableSourceControls(false);status(message);
   }
   function showSource(path){
-    if(!sourceIndex||!Object.hasOwn(sourceIndex.files,path)||!/^native\/[A-Za-z0-9_./-]+\.[ch]$/.test(path)||path.split('/').includes('..'))return;
-    currentSource=path;$('linux-source-file').value=path;
-    let draft=sourceDrafts.get(path);if(draft===undefined)try{draft=localStorage.getItem('c-foundry-linux-source:'+path)??undefined;}catch(_){}
-    $('linux-source-code').value=draft??sourceIndex.files[path];
+    if(!hasSource(path)){clearSource('Choose a source file for the selected command. No default source is available.');return;}
+    sourceSelection++;currentSource=path;$('linux-source-file').value=path;
+    let draft=sourceDrafts.get(path),readFailed=false;
+    if(draft===undefined)try{draft=localStorage.getItem(sourceKey(path))??undefined;}catch(_){readFailed=true;}
+    currentText=draft??sourceIndex.files[path];$('linux-source-code').value=currentText;
     const name=path.replaceAll('/','__');
-    $('linux-source-export').textContent=`export_file ~/work/c-foundry/${path}`;document.querySelector('[data-linux-copy="linux-source-export"]').disabled=false;
-    $('linux-source-apply').textContent=`cp ~/${name} ~/work/c-foundry/${path} && cd ~/work/c-foundry && ${sourceContext.command}`;
-    $('linux-source-code').disabled=false;$('linux-source-file').disabled=false;document.querySelector('[data-linux-copy="linux-source-apply"]').disabled=false;
-    $('linux-source-download').disabled=false;$('linux-source-reset').disabled=false;$('linux-source-import').disabled=false;
-    $('linux-source-status').textContent=unsavedSources.has(path)?'Draft is kept in this session only. Download the file to keep it.':'Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.';
+    $('linux-source-export').textContent='export_file ~/work/c-foundry/'+path;
+    $('linux-source-apply').textContent='cp ~/'+name+' ~/work/c-foundry/'+path+' && cd ~/work/c-foundry && '+sourceContext.command;
+    $('linux-source-file').disabled=false;enableSourceControls(true);
+    status(unsavedSources.has(path)?'Draft is kept in this session only. Download the file to keep it.':readFailed?'Could not read the saved browser draft. Showing the original; download any new edits.':draft===undefined?'Original source displayed. Edits are saved as a browser draft when storage is available.':'Browser draft restored. Choose Run edited source in Linux to apply it and run the displayed command.');
   }
-  function chooseSource(){const path=defaultSource();showSource(Object.hasOwn(sourceIndex.files,path)?path:Object.keys(sourceIndex.files)[0]);}
+  function chooseSource(){const path=defaultSource();if(hasSource(path))showSource(path);else clearSource('Choose a source file for the selected command. No default source is available.');}
+  function saveDraft(path,text){
+    currentText=text;sourceDrafts.set(path,text);
+    try{localStorage.setItem(sourceKey(path),text);unsavedSources.delete(path);return true;}
+    catch(_){unsavedSources.add(path);return false;}
+  }
   async function loadSources(){
-    if(sourceIndex){chooseSource();return;}
+    if(sourceIndex){if(currentSource)showSource(currentSource);else chooseSource();return;}
     if(sourceLoading)return;
-    $('linux-source-status').textContent='Loading the course source files…';
-    sourceLoading=(async()=>{try{const response=await fetch(document.querySelector('meta[name="gpu-release"]')?new URL('assets/browser-linux-sources.json',localBase):'assets/browser-linux-sources.json');if(!response.ok)throw Error('Source request failed');const value=await response.json();if(value.format!==1||!value.files||typeof value.files!=='object')throw Error('Invalid source index');sourceIndex=value;$('linux-source-file').innerHTML=Object.keys(value.files).filter(path=>/^native\/[A-Za-z0-9_./-]+\.[ch]$/.test(path)&&!path.split('/').includes('..')).map(path=>`<option value="${escape(path)}">${escape(path)}</option>`).join('');chooseSource();}catch(error){$('linux-source-status').textContent='Could not load the source editor. Close and reopen this section to retry, or edit the imported bundle using nano.';}finally{sourceLoading=null;}})();
+    $('linux-source-retry').hidden=true;status('Loading the course source files…');
+    sourceLoading=(async()=>{try{
+      const response=await fetch(document.querySelector('meta[name="gpu-release"]')?new URL('assets/browser-linux-sources.json',localBase):'assets/browser-linux-sources.json');
+      if(!response.ok)throw Error('Source request failed');
+      const value=await response.json();
+      if(value.format!==1||!value.files||typeof value.files!=='object'||Array.isArray(value.files))throw Error('Invalid source index');
+      const entries=Object.entries(value.files);
+      if(!entries.length||entries.some(([path,text])=>!validSourcePath(path)||typeof text!=='string'))throw Error('Invalid source index');
+      sourceIndex=value;
+      $('linux-source-file').innerHTML='<option value="">Choose a source file</option>'+entries.map(([path])=>'<option value="'+escape(path)+'">'+escape(path)+'</option>').join('');
+      chooseSource();
+    }catch(_){clearSource('Could not load the source editor. Choose Retry source loading, or edit the imported bundle using nano.');$('linux-source-retry').hidden=false;}
+    finally{sourceLoading=null;}})();
     await sourceLoading;
   }
-  $('linux-source-tools').ontoggle=()=>{if($('linux-source-tools').open)loadSources();};
+  const sourceTools = $('linux-source-tools');
+  sourceTools.querySelector(':scope > p').innerHTML =
+    'Select a source file and edit it. Check whether your draft was saved. Download session-only edits before leaving. ' +
+    'Tab and Shift+Tab move focus out of the editor. Use spaces for indentation. Choose ' +
+    '<strong>Run edited source in Linux</strong> to replace the selected guest file with the editor draft and run the displayed command. ' +
+    'Check that the selected file belongs to that command, then inspect the terminal output for the actual result.';
+  const sourceRetry = document.createElement('button');
+  sourceRetry.id = 'linux-source-retry';
+  sourceRetry.type = 'button';
+  sourceRetry.hidden = true;
+  sourceRetry.textContent = 'Retry source loading';
+  $('linux-source-status').after(sourceRetry);
+
+  sourceTools.ontoggle=()=>{if(sourceTools.open)loadSources();};
+  sourceRetry.onclick=loadSources;
   $('linux-source-file').onchange=event=>showSource(event.target.value);
-  $('linux-source-code').oninput=()=>{if(!currentSource)return;const text=$('linux-source-code').value;sourceDrafts.set(currentSource,text);try{localStorage.setItem('c-foundry-linux-source:'+currentSource,text);unsavedSources.delete(currentSource);$('linux-source-status').textContent='Draft saved here. Choose Run edited source in Linux to use this editor text.';}catch(_){unsavedSources.add(currentSource);$('linux-source-status').textContent='Storage unavailable. This draft stays in this session only; download it to keep it.';}};
-  $('linux-source-code').onkeydown=event=>{if(event.key==='Tab'){event.preventDefault();event.target.setRangeText('    ',event.target.selectionStart,event.target.selectionEnd,'end');event.target.dispatchEvent(new Event('input'));}};
-  $('linux-source-download').onclick=()=>{if(!currentSource)return;const url=URL.createObjectURL(new Blob([$('linux-source-code').value],{type:'text/x-c'})),a=document.createElement('a');a.href=url;a.download=currentSource.replaceAll('/','__');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('linux-source-code').oninput=()=>{if(!currentSource)return;sourceImport++;status(saveDraft(currentSource,$('linux-source-code').value)?'Draft saved here. Choose Run edited source in Linux to apply it and run the displayed command.':'Storage unavailable. This draft stays in this session only; download it to keep it.');};
+  $('linux-source-download').onclick=()=>{if(!currentSource)return;const url=URL.createObjectURL(new Blob([currentText],{type:'text/x-c'})),a=document.createElement('a');a.href=url;a.download=currentSource.replaceAll('/','__');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   $('linux-source-import').onclick=()=>{if(currentSource)$('linux-source-import-file').click();};
   $('linux-source-import-file').onchange=async event=>{
-    const file=event.target.files[0],target=currentSource;if(!file||!target)return;
-    try{if(file.size>1048576)throw Error('Choose a C source file up to 1 MB.');const text=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read that file.'));reader.readAsText(file);});if(currentSource!==target)throw Error('Source selection changed. Select the intended path and import again.');$('linux-source-code').value=text;$('linux-source-code').dispatchEvent(new Event('input'));$('linux-source-status').textContent='Imported into the editor draft for '+target+'. Choose Run edited source in Linux when ready; the running Linux file has not been changed yet.';}catch(error){$('linux-source-status').textContent=error.message;}finally{event.target.value='';}
+    const file=event.target.files[0],target=currentSource,selection=sourceSelection;
+    event.target.value='';
+    if(!file||!target)return;
+    const request=++sourceImport;
+    try{
+      if(!/\.(c|h|txt)$/i.test(file.name))throw Error('Choose a .c, .h or .txt source file.');
+      if(file.size>1048576)throw Error('Choose a C source file up to 1 MB.');
+      const bytes=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read that file.'));reader.readAsArrayBuffer(file);});
+      if(request!==sourceImport)return;
+      let text;try{text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}catch(_){throw Error('Choose a valid UTF-8 text file.');}
+      if(currentSource!==target||sourceSelection!==selection)throw Error('Source selection changed. Select the intended path and import again.');
+      $('linux-source-code').value=text;
+      const saved=saveDraft(target,text);
+      status(saved?'Imported draft for '+target+' and saved it in this browser. Guest file unchanged.':'Storage unavailable. Imported draft for '+target+' stays in this session only; download it to keep it. Guest file unchanged.');
+    }catch(error){if(request===sourceImport)status(error.message+(unsavedSources.has(currentSource)?' Current draft stays in this session only; download it to keep it.':''));}
   };
-  $('linux-source-reset').onclick=()=>{if(!currentSource||!confirm('Restore this original source file? Its draft edits will be replaced.'))return;sourceDrafts.delete(currentSource);unsavedSources.delete(currentSource);try{localStorage.removeItem('c-foundry-linux-source:'+currentSource);}catch(_){}showSource(currentSource);};
+  $('linux-source-reset').onclick=()=>{
+    if(!currentSource)return;
+    if(!confirm('Restore this original source file? Its draft edits will be replaced.')){status('Reset cancelled. Draft and guest unchanged.'+(unsavedSources.has(currentSource)?' Download the session-only draft to keep it.':''));return;}
+    try{localStorage.removeItem(sourceKey(currentSource));}
+    catch(_){status('Could not reset the browser draft. Previous editor text kept; guest unchanged.'+(unsavedSources.has(currentSource)?' Download the session-only draft to keep it.':''));return;}
+    sourceDrafts.delete(currentSource);unsavedSources.delete(currentSource);showSource(currentSource);
+    status('Original source restored in the editor; browser draft removed. Guest file unchanged.');
+  };
   $('linux-setup').textContent=SETUP;$('linux-save').textContent=SAVE;$('linux-restore').textContent=RESTORE;
   $('linux-start').onclick=start;$('linux-stop').onclick=stop;
   function setExpanded(active){
