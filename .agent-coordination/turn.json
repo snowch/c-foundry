@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 10,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-manual-2026-12-01T02:09:16Z",
   "role": "review",
   "started_at": "2026-12-01T02:09:16Z",
-  "heartbeat_at": "2026-12-01T02:09:16Z",
-  "expires_at": "2026-12-01T02:29:16Z",
-  "finished_at": null,
-  "outcome": "Manual independent review of #108 integrated CI changes and current exact-head gates",
+  "heartbeat_at": "2026-12-01T02:10:31.619Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T02:10:31.619Z",
+  "outcome": "Verified #108 independent approval and merge 9be7971b1c11b8e292a9926db117de10b6900f73; all 13 checks passed, observed ~31% package-path reduction. #104 remains open for cold input and main deployment/repeat evidence. #109/#110 integrate new main and revalidate before merge. Resume next prepared work in free slot.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -116,7 +116,11 @@
     "https://github.com/snowch/c-foundry/actions/runs/46555777570",
     "https://github.com/snowch/c-foundry/issues/107#issuecomment-7297787989",
     "https://github.com/snowch/c-foundry/issues/106#issuecomment-7297797794",
-    "https://github.com/snowch/c-foundry/issues/105#issuecomment-7297914307"
+    "https://github.com/snowch/c-foundry/issues/105#issuecomment-7297914307",
+    "https://github.com/snowch/c-foundry/pull/108#issuecomment-7298314866",
+    "https://github.com/snowch/c-foundry/actions/runs/46553759864",
+    "https://github.com/snowch/c-foundry/commit/9be7971b1c11b8e292a9926db117de10b6900f73",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7298322113"
   ],
   "recovery_history": [
     {
