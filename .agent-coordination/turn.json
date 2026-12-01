@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 20,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-01T07:58:07.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-01T07:58:07.000Z",
-  "heartbeat_at": "2026-12-01T08:26:15.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T08:26:15.000Z",
-  "outcome": "Integrated #112 with accepted #110 on main and handed back for independent review. Opened #113 for Browser Linux source editing and #114 for whole Chapter 29 TinyDB replay on that same accepted main. Posted exact commit, local evidence and CI links on all three. Local static, native and focused browser checks passed where recorded; #113 also passed in a fresh guest with GCC and Clang. #114 full guest archive validation and the required hosted matrices remain pending. Merge-tree between the three candidates shows only allowed derived conflicts. All three slots are occupied.",
+  "epoch": 21,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-01T09:18:24.768Z",
+  "role": "review",
+  "started_at": "2026-12-01T09:18:24.768Z",
+  "heartbeat_at": "2026-12-01T09:18:24.768Z",
+  "expires_at": "2026-12-01T09:38:24.768Z",
+  "finished_at": null,
+  "outcome": "Review current PRs 112–114 and exact-head CI",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -184,5 +184,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T08:26:15.000Z"
+  "updated_at": "2026-12-01T09:18:24.768Z"
 }
