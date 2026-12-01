@@ -24,7 +24,8 @@ async function verifyPredictor(){
   }
   await model.locator('[data-machine-input]').selectOption('50');await next.focus();await next.press('Enter');await expect(model).toHaveAttribute('data-step','1');await next.press('Space');await expect(model.locator('[data-predictor-rows] tr').nth(1).locator('td').nth(2)).toHaveText('2 → T → 3');
   await prev.focus();await prev.press('Enter');await expect(model).toHaveAttribute('data-step','1');
-  for(const topic of ['1','3']){await page.goto(url+'#/chapter/control-flow/'+topic);await expect(page.locator('a[href="#/architecture/predictor"]').first()).toBeVisible();}
+  await page.setViewportSize({width:390,height:900});fs.mkdirSync('test-results',{recursive:true});await model.locator('.machine-predictor').screenshot({path:'test-results/predictor-history.png'});
+  for(const topic of ['1','3']){await page.goto(url+'#/chapter/control-flow/'+topic);await expect(page.locator('a[href="#/architecture/predictor"]:visible').first()).toBeVisible();}
   await page.goto(url+'#/chapter/control-flow/4');await expect(model).toBeVisible();
   for(const [name,value] of Object.entries({one:'3',two:'3',final:'2'}))await model.locator('[name='+name+']').fill(value);
   await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Not yet');

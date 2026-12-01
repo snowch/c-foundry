@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1361299,
-  "sha256": "3d53239aa1001e4a47b674cc63196eba14f40797f65d03b3e6184f1eec85446f",
+  "bytes": 1361335,
+  "sha256": "711ad12fe13df07d0f30bd047762cdc5e4f289d2c1a61a906cc92cdb5b038b8b",
   "files": [
     {
       "path": "LICENSE",
@@ -926,8 +926,8 @@
     },
     {
       "path": "native/chapters/control-flow/README.md",
-      "bytes": 20478,
-      "sha256": "f7b1f50d1ca6adc5a5220f95ea7b1dd989555a6a983d43bb9d71ff8799bff3a7"
+      "bytes": 20671,
+      "sha256": "2ce049c658cc2aa7e805ca972bfdf5d1f3648f6380b2b0ad28c2ce512131f7b2"
     },
     {
       "path": "native/chapters/coordination/README.md",

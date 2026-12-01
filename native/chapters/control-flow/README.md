@@ -12,9 +12,9 @@ Choose which statements run and repeat work with loops. Combine decisions and re
 
 ## 3.1 if, else, and switch
 
-A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit. A repeated condition has a sequence of true and false results; compare <a href="#/architecture/predictor">a model of branch prediction</a> after running this example.
+A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit. A repeated condition has a sequence of true and false results; compare branch prediction after running this example.
 
-`if` runs its body when the condition is true. `else` runs the alternative when it is false. Put braces around both bodies. `switch` chooses a starting case by matching an integer value. `break` exits the switch. `default` handles values that match no case.
+`if` runs its body when the condition is true. `else` runs the alternative when it is false. Put braces around both bodies. `switch` chooses a starting case by matching an integer value. `break` exits the switch. `default` handles values that match no case. [Compare a model of branch prediction](https://snowch.github.io/c-foundry/#/architecture/predictor) after running the original C example.
 
 ### main.c
 
@@ -189,9 +189,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.3 for and while loops
 
-A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output. A repeated decision produces a sequence of outcomes. Try <a href="#/architecture/predictor">one-bit versus two-bit prediction</a>; the C loop and compiler listing remain distinct from that model.
+A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output. A repeated decision produces a sequence of outcomes. Compare one-bit versus two-bit prediction; the C loop and compiler listing remain distinct from that model.
 
-A `for` loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A `while` loop also tests before its body. Its update is usually in the body. A `do`–`while` loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops.
+A `for` loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A `while` loop also tests before its body. Its update is usually in the body. A `do`–`while` loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops. [Compare one-bit and two-bit prediction](https://snowch.github.io/c-foundry/#/architecture/predictor) after running the original C example.
 
 ### main.c
 
