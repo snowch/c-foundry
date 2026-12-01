@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 34,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-01T23:28:44.000Z",
+  "epoch": 35,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-01T23:47:33.000Z",
   "role": "implementation",
-  "started_at": "2026-12-01T23:28:44.000Z",
-  "heartbeat_at": "2026-12-01T23:37:33.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T23:37:33.000Z",
-  "outcome": "Pushed #115 31133336cdae5feb291022ee0b5dbc82a9192da5 with guest file-share worker isolated from terminal stdin, matched acknowledgment and pending/cancellation checks. Exact local pinned Chromium guest, setup/editor suites and audits passed; hosted CI in progress. #112 guest and all other required hosted jobs passed; started a single targeted retry of its cancelled macOS exchange job on the exact current head. #114 awaits accepted #112 integration.",
+  "started_at": "2026-12-01T23:47:33.000Z",
+  "heartbeat_at": "2026-12-01T23:47:33.000Z",
+  "expires_at": "2026-12-02T00:07:33.000Z",
+  "finished_at": null,
+  "outcome": "Recording #112 successful exact-head CI.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -219,5 +219,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T23:37:33.000Z"
+  "updated_at": "2026-12-01T23:47:33.000Z"
 }
