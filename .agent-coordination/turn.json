@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 33,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T23:19:41.524Z",
   "role": "review",
   "started_at": "2026-12-01T23:19:41.524Z",
-  "heartbeat_at": "2026-12-01T23:19:41.524Z",
-  "expires_at": "2026-12-01T23:39:41.524Z",
-  "finished_at": null,
-  "outcome": "Review exact heads #112 and #115",
+  "heartbeat_at": "2026-12-01T23:19:48.816Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T23:19:48.816Z",
+  "outcome": "Requested #115 exact-head correction: prevent upload injection into foreground stdin and verify pending/late acknowledgment; #112 source reviewed, guest and macOS exchange pending/cancelled; #114 prior findings unchanged.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -192,7 +192,8 @@
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7327958530",
     "https://github.com/snowch/c-foundry/actions/runs/46760147071",
     "https://github.com/snowch/c-foundry/pull/115#issuecomment-7328023189",
-    "https://github.com/snowch/c-foundry/actions/runs/46760932318"
+    "https://github.com/snowch/c-foundry/actions/runs/46760932318",
+    "https://github.com/snowch/c-foundry/pull/115#issuecomment-7329210149"
   ],
   "recovery_history": [
     {
@@ -214,5 +215,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T23:19:41.524Z"
+  "updated_at": "2026-12-01T23:19:48.816Z"
 }
