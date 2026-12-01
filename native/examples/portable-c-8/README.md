@@ -8,7 +8,7 @@ Parse a bounded decimal field with a stated grammar, range checks, and full cons
 
 Also editable and runnable inline in the browser course. This probe runs with the inline browser’s fixed C17 toolchain. Use Browser Linux for GCC/Clang comparisons and supported language modes.
 
-This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged. This decimal field accepts only ASCII digits and checks full consumption; it does not accept a locale-specific decimal separator. Keep this storage grammar distinct from a display format chosen in lesson 7.
+This parser accepts a span of 1 to 32 decimal digit bytes (leading zeros allowed), not a NUL-terminated input contract. The caller supplies n readable bytes. It checks every digit, copies to a local 33-byte buffer, terminates it, clears errno, converts with strtoumax in base 10, checks range and exact end pointer, then assigns the uint32_t output. A failed check leaves the previous output unchanged. This decimal field accepts only ASCII digits and checks full consumption; it does not accept a locale-specific decimal separator. Keep this storage grammar distinct from a display format chosen in lesson 7. A rejected field keeps the last accepted value; report the invalid record and obtain corrected input before attempting the conversion again. A retry with unchanged bytes has no reason to produce a different grammatical or range result.
 
 ### main.c
 

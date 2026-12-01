@@ -10,10 +10,10 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2013 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2257 |
-| 7. Writing portable C | 4 | 27 | 36 | 2673 |
+| 7. Writing portable C | 4 | 27 | 36 | 2736 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1523 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **20412** |
+| **Total** | **44** | **227** | **325** | **20475** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -51,8 +51,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [30. Final project: ship your database](chapter-30.json) | 10 | 596 |
 | [31. How C has evolved](chapter-31.json) | 5 | 329 |
 | [32. What C guarantees](chapter-32.json) | 13 | 833 |
-| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 772 |
-| [34. TinyDB portability audit](chapter-34.json) | 7 | 739 |
+| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 823 |
+| [34. TinyDB portability audit](chapter-34.json) | 7 | 751 |
 | [35. Threads, lifetimes, and shared state](chapter-35.json) | 5 | 258 |
 | [36. Locks and coordination](chapter-36.json) | 5 | 375 |
 | [37. Atomics and the C memory model](chapter-37.json) | 6 | 314 |

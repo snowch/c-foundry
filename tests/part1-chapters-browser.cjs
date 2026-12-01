@@ -3418,9 +3418,19 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/portable-c/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/tools\/check_portability\.py/);
+      assert.match(await practice.textContent(),/native\/chapters\/portable-c\/recovery-contract\.c/);
+      assert.match(await practice.textContent(),/Missing gives FILE_IO and truncated gives FILE_FORMAT/);
+      assert.match(await practice.textContent(),/ID 7, Keep, score 88/);
+      assert.match(await practice.textContent(),/ID 42, Lin, score 87/);
       assert.equal(await practice.locator('.launch-command').textContent(),'make check-portability');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
       assert.equal(await page.locator('#linux-command').textContent(),'make check-portability');
+      const recoverySource='native/chapters/portable-c/recovery-contract.c';
+      const sourceTools=page.locator('#linux-source-tools');
+      if (!await sourceTools.evaluate(element=>element.open)) await sourceTools.locator(':scope > summary').click();
+      await page.waitForFunction(path=>Array.from(document.querySelector('#linux-source-file').options).some(o=>o.value===path),recoverySource);
+      await page.locator('#linux-source-file').selectOption(recoverySource);
+      assert.equal(await page.locator('#linux-source-code').inputValue(),fs.readFileSync(recoverySource,'utf8'));
     }
     if (chapter === 'portable-c') {
       await page.goto(url+'#/chapter/portable-c/7');
