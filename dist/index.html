@@ -258,7 +258,7 @@ make project PROJECT=tinydb-planner</pre>
 <pre>nano native/projects/tinydb/planner.c</pre>
 <p>Validate positive inclusive bounds; widen before calculating interval width. Store estimates and a copy of active packed pages. At execution, reject a different snapshot before publication; decode the rows, select the path, and publish the ordered copies and counts together only after success. An empty matching set is a successful result.</p>
 <pre>make project PROJECT=tinydb-planner</pre>
-<p>Expect a final line beginning “PASS TinyDB checkpoint 6”. The independent caller checks literal estimates, ordered IDs and named row fields, forced paths, empty and maximum snapshots, and unchanged outputs on failure. Run the caller to compare both paths for [21, 45] after predicting its rows and counters.</p>
+<p>Expect a final line beginning “PASS TinyDB checkpoint 6”. The independent caller checks literal estimates, ordered IDs and named row fields, forced paths, empty and maximum snapshots, and unchanged outputs on failure. A test-only adapter observes actual point and range API calls separately from the planner counters; scan and stale requests must not enter either API. Run the caller to compare both paths for [21, 45] after predicting its rows and counters.</p>
 <details><summary>Separate checkpoint 6 references</summary><p>After your attempt, run the six separate reference modules against the same caller without altering your files.</p><pre>make project PROJECT=tinydb-planner REFERENCE=1</pre></details>
 <h3>3. Keep all six learner modules</h3>
 <p>Export and verify the whole work archive before stopping Browser Linux. Also keep your separate edited module copies:</p>

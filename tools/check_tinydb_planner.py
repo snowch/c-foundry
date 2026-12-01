@@ -62,6 +62,19 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-tinydb-planner-') as temporar
     assert all((project / name).read_text().startswith('/* Isolated student edit */') for name in modules)
 
     planner = reference['planner.c']
+    # Both alternatives preserve the reference outputs and reported counters.
+    # Only the independent observer distinguishes the real route.
+    branch_start = planner.index('        if (plan->lo == plan->hi) {')
+    branch_end = planner.index('\n    }\n    work.rows_returned', branch_start)
+    index_arm = planner[branch_start:branch_end]
+    disguised_scan = """        for (size_t i = 0; i < decoded.count; ++i) {
+            const DbRow row = decoded.rows[i];
+            if (row.id >= plan->lo && row.id <= plan->hi)
+                append_ordered(&rows, row);
+        }"""
+    range_only = """        DbStatus status = db_index_range(index, plan->lo, plan->hi, &rows);
+        if (status != DB_OK) return status;"""
+    observed_point = 'observed.find_calls == (method == DB_PLAN_INDEX && lo == hi ? 1u : 0u)'
     wrong_results = (
         ('choose index on a tie', 'plan.index_estimate < plan.scan_estimate',
          'plan.index_estimate <= plan.scan_estimate',
@@ -73,6 +86,8 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-tinydb-planner-') as temporar
         ('ignore changed bytes', 'memcmp(a->pages[i].bytes, b->pages[i].bytes, DB_PAGE_BYTES) != 0)\n            return 0;',
          'memcmp(a->pages[i].bytes, b->pages[i].bytes, DB_PAGE_BYTES) != 0)\n            return 1;',
          'db_plan_execute(&plan, &changed, &rows, &counts) == DB_INVALID'),
+        ('scan disguised as index', index_arm, disguised_scan, observed_point),
+        ('range used for point', index_arm, range_only, observed_point),
     )
     for label, old, new, expected in wrong_results:
         assert planner.count(old) == 1, old

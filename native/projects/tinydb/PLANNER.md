@@ -53,7 +53,12 @@ in both paths, not only the number of matches.
 
 Run each earlier project contract before editing `planner.c`.
 `make project PROJECT=tinydb-planner` compiles all six learner modules
-and runs the independent caller in a scratch directory. After attempting
+and runs the independent caller in a scratch directory. A test-only adapter
+forwards calls to the actual selected index module and records point and
+range entries separately from the counters returned by your planner. Scan
+and stale requests must make no index call; point and range execution must
+call the matching API exactly once. This is not a production API change.
+After attempting
 the implementation, `make project PROJECT=tinydb-planner REFERENCE=1`
 runs separate reference modules; it does not overwrite your files.
 

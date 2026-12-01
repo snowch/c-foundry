@@ -15167,7 +15167,7 @@
       "source": "tools/project.py",
       "field": "runner line 24",
       "original": "test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',",
-      "replacement": "sources = [str(source_folder / module) for module in modules]",
+      "replacement": "sources = [str(folder / \"planner-index-observer.c\" if args.project == \"tinydb-planner\" and module == \"index.c\" else source_folder / module) for module in modules]",
       "disposition": "revise",
       "rationale": "Verify actual student and separate-reference builds use the intended six modules; preserve the prior table-only target."
     },
@@ -15183,7 +15183,7 @@
       "source": "tools/project.py",
       "field": "runner line 34",
       "original": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
-      "replacement": "subprocess.run(shlex.split(args.compiler) + flags + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)",
+      "replacement": "subprocess.run(shlex.split(args.compiler) + flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)",
       "disposition": "revise",
       "rationale": "Verify actual student and separate-reference builds use the intended six modules; preserve the prior table-only target."
     },
@@ -20439,7 +20439,7 @@
       "source": "dist/index.html",
       "field": "#/capstone/section[19]/p[31]/#text[0]",
       "original": null,
-      "replacement": "Expect a final line beginning “PASS TinyDB checkpoint 6”. The independent caller checks literal estimates, ordered IDs and named row fields, forced paths, empty and maximum snapshots, and unchanged outputs on failure. Run the caller to compare both paths for [21, 45] after predicting its rows and counters.",
+      "replacement": "Expect a final line beginning “PASS TinyDB checkpoint 6”. The independent caller checks literal estimates, ordered IDs and named row fields, forced paths, empty and maximum snapshots, and unchanged outputs on failure. A test-only adapter observes actual point and range API calls separately from the planner counters; scan and stale requests must not enter either API. Run the caller to compare both paths for [21, 45] after predicting its rows and counters.",
       "disposition": "add",
       "rationale": "Verify inclusive interval planning, counter limits, independent predictions and six-module preservation."
     },
@@ -20935,7 +20935,7 @@
       "source": "native/projects/tinydb/PLANNER.md",
       "field": "line 56",
       "original": null,
-      "replacement": "and runs the independent caller in a scratch directory. After attempting",
+      "replacement": "and runs the independent caller in a scratch directory. A test-only adapter",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -20943,7 +20943,7 @@
       "source": "native/projects/tinydb/PLANNER.md",
       "field": "line 57",
       "original": null,
-      "replacement": "the implementation, `make project PROJECT=tinydb-planner REFERENCE=1`",
+      "replacement": "forwards calls to the actual selected index module and records point and",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -20951,7 +20951,7 @@
       "source": "native/projects/tinydb/PLANNER.md",
       "field": "line 58",
       "original": null,
-      "replacement": "runs separate reference modules; it does not overwrite your files.",
+      "replacement": "range entries separately from the counters returned by your planner. Scan",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -20959,7 +20959,7 @@
       "source": "native/projects/tinydb/PLANNER.md",
       "field": "line 60",
       "original": null,
-      "replacement": "Export the full Browser Linux work archive and verify it. Export each of",
+      "replacement": "call the matching API exactly once. This is not a production API change.",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -20967,7 +20967,7 @@
       "source": "native/projects/tinydb/PLANNER.md",
       "field": "line 61",
       "original": null,
-      "replacement": "the six edited module files separately as well. Restore a current-version",
+      "replacement": "After attempting",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -20975,7 +20975,7 @@
       "source": "native/projects/tinydb/PLANNER.md",
       "field": "line 62",
       "original": null,
-      "replacement": "archive into a fresh guest, inspect the files, and rerun all six contracts.",
+      "replacement": "the implementation, `make project PROJECT=tinydb-planner REFERENCE=1`",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21311,7 +21311,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 2",
       "original": null,
-      "replacement": "#include \"persistence.h\"",
+      "replacement": "#include \"planner-index-observer.h\"",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21319,7 +21319,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 3",
       "original": null,
-      "replacement": "#include \"query.h\"",
+      "replacement": "#include \"persistence.h\"",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21327,7 +21327,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 4",
       "original": null,
-      "replacement": "#include <limits.h>",
+      "replacement": "#include \"query.h\"",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21335,7 +21335,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 5",
       "original": null,
-      "replacement": "#include <stdio.h>",
+      "replacement": "#include <limits.h>",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21343,7 +21343,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 6",
       "original": null,
-      "replacement": "#include <stdlib.h>",
+      "replacement": "#include <stdio.h>",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21351,15 +21351,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 7",
       "original": null,
-      "replacement": "#include <string.h>",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 9",
-      "original": null,
-      "replacement": "#define CHECK(condition) do { if (!(condition)) { \\",
+      "replacement": "#include <stdlib.h>",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21367,7 +21359,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 10",
       "original": null,
-      "replacement": "fprintf(stderr, \"FAIL line %d: %s\\n\", __LINE__, #condition); \\",
+      "replacement": "#define CHECK(condition) do { if (!(condition)) { \\",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21375,23 +21367,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 11",
       "original": null,
-      "replacement": "exit(EXIT_FAILURE); } } while (0)",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 13",
-      "original": null,
-      "replacement": "static const char full_name[] = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcde\";",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 15",
-      "original": null,
-      "replacement": "static void equal_row(const DbRow *actual, const DbRow *expected) {",
+      "replacement": "fprintf(stderr, \"FAIL line %d: %s\\n\", __LINE__, #condition); \\",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21399,7 +21375,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 16",
       "original": null,
-      "replacement": "CHECK(actual->id == expected->id);",
+      "replacement": "static void equal_row(const DbRow *actual, const DbRow *expected) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21407,7 +21383,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 17",
       "original": null,
-      "replacement": "CHECK(actual->score == expected->score);",
+      "replacement": "CHECK(actual->id == expected->id);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21415,7 +21391,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 18",
       "original": null,
-      "replacement": "CHECK(strcmp(actual->name, expected->name) == 0);",
+      "replacement": "CHECK(actual->score == expected->score);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21423,15 +21399,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 19",
       "original": null,
-      "replacement": "}",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 21",
-      "original": null,
-      "replacement": "static void prepare(const int *ids, size_t count, const char *name,",
+      "replacement": "CHECK(strcmp(actual->name, expected->name) == 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21439,7 +21407,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 22",
       "original": null,
-      "replacement": "DbTable *loaded, DbPager *pager) {",
+      "replacement": "static void prepare(const int *ids, size_t count, const char *name,",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21447,7 +21415,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 23",
       "original": null,
-      "replacement": "DbTable input;",
+      "replacement": "DbTable *loaded, DbPager *pager) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21455,7 +21423,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 24",
       "original": null,
-      "replacement": "db_init(&input);",
+      "replacement": "DbTable input;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21463,7 +21431,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 25",
       "original": null,
-      "replacement": "for (size_t i = 0; i < count; ++i) {",
+      "replacement": "db_init(&input);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21471,7 +21439,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 26",
       "original": null,
-      "replacement": "char sql[100];",
+      "replacement": "for (size_t i = 0; i < count; ++i) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21479,7 +21447,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 27",
       "original": null,
-      "replacement": "const int n = snprintf(sql, sizeof sql, \"INSERT INTO people VALUES (%d, '%s', %zu);\",",
+      "replacement": "char sql[100];",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21487,7 +21455,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 28",
       "original": null,
-      "replacement": "ids[i], name, i + 10);",
+      "replacement": "const int n = snprintf(sql, sizeof sql, \"INSERT INTO people VALUES (%d, '%s', %zu);\",",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21495,7 +21463,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 29",
       "original": null,
-      "replacement": "CHECK(n > 0 && (size_t)n < sizeof sql);",
+      "replacement": "ids[i], name, i + 10);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21503,7 +21471,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 30",
       "original": null,
-      "replacement": "DbQuery query;",
+      "replacement": "CHECK(n > 0 && (size_t)n < sizeof sql);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21511,7 +21479,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 31",
       "original": null,
-      "replacement": "CHECK(db_parse(sql, &query) == DB_OK);",
+      "replacement": "DbQuery query;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21519,7 +21487,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 32",
       "original": null,
-      "replacement": "CHECK(db_execute(&input, &query, NULL) == DB_OK);",
+      "replacement": "CHECK(db_parse(sql, &query) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21527,7 +21495,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 33",
       "original": null,
-      "replacement": "}",
+      "replacement": "CHECK(db_execute(&input, &query, NULL) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21535,7 +21503,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 34",
       "original": null,
-      "replacement": "db_init(loaded);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21543,7 +21511,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 35",
       "original": null,
-      "replacement": "CHECK(db_save(&input, \"planner-fixture.tdb\") == FILE_OK);",
+      "replacement": "db_init(loaded);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21551,7 +21519,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 36",
       "original": null,
-      "replacement": "CHECK(db_load(loaded, \"planner-fixture.tdb\") == FILE_OK);",
+      "replacement": "CHECK(db_save(&input, \"planner-fixture.tdb\") == FILE_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21559,7 +21527,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 37",
       "original": null,
-      "replacement": "CHECK(remove(\"planner-fixture.tdb\") == 0);",
+      "replacement": "CHECK(db_load(loaded, \"planner-fixture.tdb\") == FILE_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21567,7 +21535,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 38",
       "original": null,
-      "replacement": "CHECK(loaded->count == count);",
+      "replacement": "CHECK(remove(\"planner-fixture.tdb\") == 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21575,7 +21543,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 39",
       "original": null,
-      "replacement": "for (size_t i = 0; i < count; ++i) {",
+      "replacement": "CHECK(loaded->count == count);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21583,7 +21551,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 40",
       "original": null,
-      "replacement": "const DbRow expected = {.id = ids[i], .score = (int)i + 10};",
+      "replacement": "for (size_t i = 0; i < count; ++i) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21591,7 +21559,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 41",
       "original": null,
-      "replacement": "CHECK(loaded->rows[i].id == expected.id);",
+      "replacement": "const DbRow expected = {.id = ids[i], .score = (int)i + 10};",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21599,7 +21567,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 42",
       "original": null,
-      "replacement": "CHECK(loaded->rows[i].score == expected.score);",
+      "replacement": "CHECK(loaded->rows[i].id == expected.id);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21607,7 +21575,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 43",
       "original": null,
-      "replacement": "CHECK(strcmp(loaded->rows[i].name, name) == 0);",
+      "replacement": "CHECK(loaded->rows[i].score == expected.score);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21615,7 +21583,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 44",
       "original": null,
-      "replacement": "}",
+      "replacement": "CHECK(strcmp(loaded->rows[i].name, name) == 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21623,7 +21591,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 45",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(loaded, pager) == PAGER_OK);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21631,15 +21599,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 46",
       "original": null,
-      "replacement": "}",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 48",
-      "original": null,
-      "replacement": "static void build(const int *ids, size_t count, DbTable *source, DbIndex *index) {",
+      "replacement": "CHECK(db_pack_pages(loaded, pager) == PAGER_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21647,7 +21607,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 49",
       "original": null,
-      "replacement": "DbPager snapshot;",
+      "replacement": "static void build(const int *ids, size_t count, DbTable *source, DbIndex *index) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21655,7 +21615,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 50",
       "original": null,
-      "replacement": "prepare(ids, count, full_name, source, &snapshot);",
+      "replacement": "DbPager snapshot;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21663,7 +21623,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 51",
       "original": null,
-      "replacement": "CHECK(db_index_build(&snapshot, index) == DB_OK);",
+      "replacement": "prepare(ids, count, full_name, source, &snapshot);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21671,15 +21631,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 52",
       "original": null,
-      "replacement": "}",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 54",
-      "original": null,
-      "replacement": "static void compare(const DbIndex *index, const DbTable *table, int lo, int hi,",
+      "replacement": "CHECK(db_index_build(&snapshot, index) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21687,7 +21639,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 55",
       "original": null,
-      "replacement": "DbPlanMode mode, DbPlanMode expected_method) {",
+      "replacement": "/* The observer counts actual API entry calls, not planner-owned counters. */",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21695,7 +21647,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 56",
       "original": null,
-      "replacement": "DbPlan plan;",
+      "replacement": "static void observed_path(DbPlanMode method, int lo, int hi) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21703,7 +21655,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 57",
       "original": null,
-      "replacement": "CHECK(db_plan_create(index, lo, hi, mode, &plan) == DB_OK);",
+      "replacement": "const PlannerIndexObservation observed = planner_index_observation();",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21711,7 +21663,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 58",
       "original": null,
-      "replacement": "CHECK(plan.method == expected_method);",
+      "replacement": "CHECK(observed.find_calls == (method == DB_PLAN_INDEX && lo == hi ? 1u : 0u));",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21719,7 +21671,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 59",
       "original": null,
-      "replacement": "DbIndexRows rows;",
+      "replacement": "CHECK(observed.range_calls == (method == DB_PLAN_INDEX && lo != hi ? 1u : 0u));",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21727,7 +21679,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 60",
       "original": null,
-      "replacement": "DbPlanCounts counts;",
+      "replacement": "if (method == DB_PLAN_INDEX) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21735,7 +21687,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 61",
       "original": null,
-      "replacement": "CHECK(db_plan_execute(&plan, index, &rows, &counts) == DB_OK);",
+      "replacement": "CHECK(observed.lo == lo && observed.hi == hi);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21743,7 +21695,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 62",
       "original": null,
-      "replacement": "size_t count = 0;",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21751,15 +21703,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 63",
       "original": null,
-      "replacement": "int previous = 0;",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 64",
-      "original": null,
-      "replacement": "for (;;) {",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21767,7 +21711,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 65",
       "original": null,
-      "replacement": "const DbRow *next = NULL;",
+      "replacement": "static void compare(const DbIndex *index, const DbTable *table, int lo, int hi,",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21775,7 +21719,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 66",
       "original": null,
-      "replacement": "for (size_t i = 0; i < table->count; ++i) {",
+      "replacement": "DbPlanMode mode, DbPlanMode expected_method) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21783,7 +21727,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 67",
       "original": null,
-      "replacement": "const DbRow *row = &table->rows[i];",
+      "replacement": "DbPlan plan;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21791,7 +21735,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 68",
       "original": null,
-      "replacement": "if (row->id >= lo && row->id <= hi && row->id > previous &&",
+      "replacement": "CHECK(db_plan_create(index, lo, hi, mode, &plan) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21799,7 +21743,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 69",
       "original": null,
-      "replacement": "(!next || row->id < next->id))",
+      "replacement": "CHECK(plan.method == expected_method);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21807,7 +21751,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 70",
       "original": null,
-      "replacement": "next = row;",
+      "replacement": "DbIndexRows rows;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21815,7 +21759,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 71",
       "original": null,
-      "replacement": "}",
+      "replacement": "DbPlanCounts counts;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21823,7 +21767,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 72",
       "original": null,
-      "replacement": "if (!next) break;",
+      "replacement": "planner_index_observation_reset();",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21831,7 +21775,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 73",
       "original": null,
-      "replacement": "CHECK(count < rows.count);",
+      "replacement": "CHECK(db_plan_execute(&plan, index, &rows, &counts) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21839,7 +21783,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 74",
       "original": null,
-      "replacement": "equal_row(&rows.rows[count++], next);",
+      "replacement": "observed_path(expected_method, lo, hi);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21847,7 +21791,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 75",
       "original": null,
-      "replacement": "previous = next->id;",
+      "replacement": "size_t count = 0;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21855,7 +21799,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 76",
       "original": null,
-      "replacement": "}",
+      "replacement": "int previous = 0;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21863,7 +21807,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 77",
       "original": null,
-      "replacement": "CHECK(rows.count == count);",
+      "replacement": "for (;;) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21871,7 +21815,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 78",
       "original": null,
-      "replacement": "CHECK(counts.rows_returned == count);",
+      "replacement": "const DbRow *next = NULL;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21879,7 +21823,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 79",
       "original": null,
-      "replacement": "CHECK(counts.scan_rows == (expected_method == DB_PLAN_SCAN ? table->count : 0));",
+      "replacement": "for (size_t i = 0; i < table->count; ++i) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21887,7 +21831,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 80",
       "original": null,
-      "replacement": "CHECK(counts.index_calls == (expected_method == DB_PLAN_INDEX ? 1u : 0u));",
+      "replacement": "const DbRow *row = &table->rows[i];",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21895,7 +21839,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 81",
       "original": null,
-      "replacement": "}",
+      "replacement": "if (row->id >= lo && row->id <= hi && row->id > previous &&",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21903,7 +21847,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 83",
       "original": null,
-      "replacement": "static void retained(const DbIndexRows *rows, const DbPlanCounts *counts) {",
+      "replacement": "next = row;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21911,7 +21855,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 84",
       "original": null,
-      "replacement": "const DbRow sentinel = {123, \"Retained\", 99};",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21919,7 +21863,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 85",
       "original": null,
-      "replacement": "CHECK(rows->count == 1);",
+      "replacement": "if (!next) break;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21927,7 +21871,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 86",
       "original": null,
-      "replacement": "equal_row(&rows->rows[0], &sentinel);",
+      "replacement": "CHECK(count < rows.count);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21935,7 +21879,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 87",
       "original": null,
-      "replacement": "CHECK(counts->scan_rows == 77 && counts->index_calls == 88 && counts->rows_returned == 99);",
+      "replacement": "equal_row(&rows.rows[count++], next);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21943,7 +21887,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 88",
       "original": null,
-      "replacement": "}",
+      "replacement": "previous = next->id;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21951,7 +21895,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 90",
       "original": null,
-      "replacement": "int main(void) {",
+      "replacement": "CHECK(rows.count == count);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21959,7 +21903,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 91",
       "original": null,
-      "replacement": "DbTable table;",
+      "replacement": "CHECK(counts.rows_returned == count);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21967,7 +21911,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 92",
       "original": null,
-      "replacement": "DbIndex index;",
+      "replacement": "CHECK(counts.scan_rows == (expected_method == DB_PLAN_SCAN ? table->count : 0));",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21975,7 +21919,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 93",
       "original": null,
-      "replacement": "DbPlan plan;",
+      "replacement": "CHECK(counts.index_calls == (expected_method == DB_PLAN_INDEX ? 1u : 0u));",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21983,15 +21927,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 94",
       "original": null,
-      "replacement": "build(NULL, 0, &table, &index);",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 95",
-      "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 1, 1, DB_PLAN_AUTO, &plan) == DB_OK);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -21999,7 +21935,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 96",
       "original": null,
-      "replacement": "CHECK(plan.method == DB_PLAN_SCAN && plan.scan_estimate == 0 && plan.index_estimate == 4);",
+      "replacement": "static void retained(const DbIndexRows *rows, const DbPlanCounts *counts) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22007,7 +21943,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 97",
       "original": null,
-      "replacement": "compare(&index, &table, 1, 1, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "const DbRow sentinel = {123, \"Retained\", 99};",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22015,7 +21951,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 98",
       "original": null,
-      "replacement": "compare(&index, &table, 1, 10, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "replacement": "CHECK(rows->count == 1);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22023,7 +21959,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 100",
       "original": null,
-      "replacement": "const int insertion[] = {30, 10, 50, 20, 40, 60, 5, 45, 35};",
+      "replacement": "CHECK(counts->scan_rows == 77 && counts->index_calls == 88 && counts->rows_returned == 99);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22031,15 +21967,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 101",
       "original": null,
-      "replacement": "build(insertion, 9, &table, &index);",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 102",
-      "original": null,
-      "replacement": "CHECK(index.count == 3);",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22047,7 +21975,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 103",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 30, 30, DB_PLAN_AUTO, &plan) == DB_OK);",
+      "replacement": "int main(void) {",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22055,7 +21983,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 104",
       "original": null,
-      "replacement": "CHECK(plan.method == DB_PLAN_INDEX && plan.scan_estimate == 9 && plan.index_estimate == 8);",
+      "replacement": "DbTable table;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22063,7 +21991,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 105",
       "original": null,
-      "replacement": "compare(&index, &table, 30, 30, DB_PLAN_AUTO, DB_PLAN_INDEX);",
+      "replacement": "DbIndex index;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22071,7 +21999,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 106",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 30, 31, DB_PLAN_AUTO, &plan) == DB_OK);",
+      "replacement": "DbPlan plan;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22079,7 +22007,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 107",
       "original": null,
-      "replacement": "CHECK(plan.method == DB_PLAN_SCAN && plan.scan_estimate == 9 && plan.index_estimate == 9);",
+      "replacement": "build(NULL, 0, &table, &index);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22087,7 +22015,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 108",
       "original": null,
-      "replacement": "compare(&index, &table, 30, 31, DB_PLAN_AUTO, DB_PLAN_SCAN);",
+      "replacement": "CHECK(db_plan_create(&index, 1, 1, DB_PLAN_AUTO, &plan) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22095,7 +22023,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 109",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 20, 50, DB_PLAN_AUTO, &plan) == DB_OK);",
+      "replacement": "CHECK(plan.method == DB_PLAN_SCAN && plan.scan_estimate == 0 && plan.index_estimate == 4);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22103,7 +22031,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 110",
       "original": null,
-      "replacement": "CHECK(plan.method == DB_PLAN_SCAN && plan.scan_estimate == 9 && plan.index_estimate == 16);",
+      "replacement": "compare(&index, &table, 1, 1, DB_PLAN_INDEX, DB_PLAN_INDEX);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22111,15 +22039,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 111",
       "original": null,
-      "replacement": "compare(&index, &table, 20, 50, DB_PLAN_SCAN, DB_PLAN_SCAN);",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 112",
-      "original": null,
-      "replacement": "compare(&index, &table, 20, 50, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "compare(&index, &table, 1, 10, DB_PLAN_SCAN, DB_PLAN_SCAN);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22127,7 +22047,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 113",
       "original": null,
-      "replacement": "const int expected[] = {20, 30, 35, 40, 45, 50};",
+      "replacement": "const int insertion[] = {30, 10, 50, 20, 40, 60, 5, 45, 35};",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22135,7 +22055,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 114",
       "original": null,
-      "replacement": "DbIndexRows rows;",
+      "replacement": "build(insertion, 9, &table, &index);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22143,7 +22063,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 115",
       "original": null,
-      "replacement": "DbPlanCounts counts;",
+      "replacement": "CHECK(index.count == 3);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22151,7 +22071,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 116",
       "original": null,
-      "replacement": "CHECK(db_plan_execute(&plan, &index, &rows, &counts) == DB_OK);",
+      "replacement": "CHECK(db_plan_create(&index, 30, 30, DB_PLAN_AUTO, &plan) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22159,7 +22079,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 117",
       "original": null,
-      "replacement": "CHECK(rows.count == sizeof expected / sizeof expected[0]);",
+      "replacement": "CHECK(plan.method == DB_PLAN_INDEX && plan.scan_estimate == 9 && plan.index_estimate == 8);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22167,7 +22087,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 118",
       "original": null,
-      "replacement": "for (size_t i = 0; i < rows.count; ++i) CHECK(rows.rows[i].id == expected[i]);",
+      "replacement": "compare(&index, &table, 30, 30, DB_PLAN_AUTO, DB_PLAN_INDEX);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22175,7 +22095,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 119",
       "original": null,
-      "replacement": "compare(&index, &table, 21, 45, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "replacement": "CHECK(db_plan_create(&index, 30, 31, DB_PLAN_AUTO, &plan) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22183,7 +22103,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 120",
       "original": null,
-      "replacement": "compare(&index, &table, 21, 45, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "CHECK(plan.method == DB_PLAN_SCAN && plan.scan_estimate == 9 && plan.index_estimate == 9);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22191,7 +22111,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 121",
       "original": null,
-      "replacement": "compare(&index, &table, 42, 42, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "compare(&index, &table, 30, 31, DB_PLAN_AUTO, DB_PLAN_SCAN);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22199,7 +22119,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 122",
       "original": null,
-      "replacement": "compare(&index, &table, 42, 42, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "replacement": "CHECK(db_plan_create(&index, 20, 50, DB_PLAN_AUTO, &plan) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22207,7 +22127,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 123",
       "original": null,
-      "replacement": "compare(&index, &table, 61, 70, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "CHECK(plan.method == DB_PLAN_SCAN && plan.scan_estimate == 9 && plan.index_estimate == 16);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22215,7 +22135,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 124",
       "original": null,
-      "replacement": "puts(\"PASS independent estimates 9/8, 9/9, 9/16; ordered keys and outer counts\");",
+      "replacement": "compare(&index, &table, 20, 50, DB_PLAN_SCAN, DB_PLAN_SCAN);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22223,7 +22143,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 126",
       "original": null,
-      "replacement": "const DbPlan saved = plan;",
+      "replacement": "const int expected[] = {20, 30, 35, 40, 45, 50};",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22231,7 +22151,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 127",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 0, 50, DB_PLAN_AUTO, &plan) == DB_INVALID);",
+      "replacement": "DbIndexRows rows;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22239,7 +22159,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 128",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, -1, 50, DB_PLAN_SCAN, &plan) == DB_INVALID);",
+      "replacement": "DbPlanCounts counts;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22247,7 +22167,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 129",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 50, 20, DB_PLAN_INDEX, &plan) == DB_INVALID);",
+      "replacement": "planner_index_observation_reset();",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22255,7 +22175,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 130",
       "original": null,
-      "replacement": "CHECK(db_plan_create(&index, 20, 50, (DbPlanMode)99, &plan) == DB_INVALID);",
+      "replacement": "CHECK(db_plan_execute(&plan, &index, &rows, &counts) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22263,7 +22183,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 131",
       "original": null,
-      "replacement": "CHECK(db_plan_create(NULL, 20, 50, DB_PLAN_AUTO, &plan) == DB_INVALID);",
+      "replacement": "observed_path(DB_PLAN_SCAN, 20, 50);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22271,7 +22191,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 132",
       "original": null,
-      "replacement": "CHECK(plan.lo == saved.lo && plan.hi == saved.hi && plan.method == saved.method);",
+      "replacement": "CHECK(rows.count == sizeof expected / sizeof expected[0]);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22279,7 +22199,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 133",
       "original": null,
-      "replacement": "CHECK(plan.scan_estimate == saved.scan_estimate && plan.index_estimate == saved.index_estimate);",
+      "replacement": "for (size_t i = 0; i < rows.count; ++i) CHECK(rows.rows[i].id == expected[i]);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22287,7 +22207,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 134",
       "original": null,
-      "replacement": "CHECK(plan.snapshot.count == saved.snapshot.count);",
+      "replacement": "compare(&index, &table, 21, 45, DB_PLAN_SCAN, DB_PLAN_SCAN);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22295,7 +22215,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 135",
       "original": null,
-      "replacement": "for (size_t i = 0; i < plan.snapshot.count; ++i)",
+      "replacement": "compare(&index, &table, 21, 45, DB_PLAN_INDEX, DB_PLAN_INDEX);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22303,7 +22223,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 136",
       "original": null,
-      "replacement": "CHECK(memcmp(plan.snapshot.pages[i].bytes, saved.snapshot.pages[i].bytes, DB_PAGE_BYTES) == 0);",
+      "replacement": "compare(&index, &table, 42, 42, DB_PLAN_INDEX, DB_PLAN_INDEX);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22311,7 +22231,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 138",
       "original": null,
-      "replacement": "DbIndex changed;",
+      "replacement": "compare(&index, &table, 61, 70, DB_PLAN_INDEX, DB_PLAN_INDEX);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22319,15 +22239,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 139",
       "original": null,
-      "replacement": "DbTable changed_table = table;",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 140",
-      "original": null,
-      "replacement": "CHECK(db_update(&changed_table, 30, \"BCDEFGHIJKLMNOPQRSTUVWXYZabcdef\", 80) == DB_OK);",
+      "replacement": "puts(\"PASS independent estimates 9/8, 9/9, 9/16; ordered keys and outer counts\");",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22335,7 +22247,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 141",
       "original": null,
-      "replacement": "DbPager newer;",
+      "replacement": "const DbPlan saved = plan;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22343,7 +22255,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 142",
       "original": null,
-      "replacement": "CHECK(db_pack_pages(&changed_table, &newer) == PAGER_OK);",
+      "replacement": "CHECK(db_plan_create(&index, 0, 50, DB_PLAN_AUTO, &plan) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22351,7 +22263,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 143",
       "original": null,
-      "replacement": "CHECK(db_index_build(&newer, &changed) == DB_OK);",
+      "replacement": "CHECK(db_plan_create(&index, -1, 50, DB_PLAN_SCAN, &plan) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22359,7 +22271,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 144",
       "original": null,
-      "replacement": "CHECK(changed.snapshot.count == index.snapshot.count);",
+      "replacement": "CHECK(db_plan_create(&index, 50, 20, DB_PLAN_INDEX, &plan) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22367,7 +22279,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 145",
       "original": null,
-      "replacement": "rows = (DbIndexRows){.rows = {{123, \"Retained\", 99}}, .count = 1};",
+      "replacement": "CHECK(db_plan_create(&index, 20, 50, (DbPlanMode)99, &plan) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22375,7 +22287,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 146",
       "original": null,
-      "replacement": "counts = (DbPlanCounts){77, 88, 99};",
+      "replacement": "CHECK(db_plan_create(NULL, 20, 50, DB_PLAN_AUTO, &plan) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22383,7 +22295,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 147",
       "original": null,
-      "replacement": "CHECK(db_plan_execute(&plan, &changed, &rows, &counts) == DB_INVALID);",
+      "replacement": "CHECK(plan.lo == saved.lo && plan.hi == saved.hi && plan.method == saved.method);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22391,7 +22303,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 148",
       "original": null,
-      "replacement": "retained(&rows, &counts);",
+      "replacement": "CHECK(plan.scan_estimate == saved.scan_estimate && plan.index_estimate == saved.index_estimate);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22399,7 +22311,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 149",
       "original": null,
-      "replacement": "CHECK(db_plan_execute(NULL, &index, &rows, &counts) == DB_INVALID);",
+      "replacement": "CHECK(plan.snapshot.count == saved.snapshot.count);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22407,7 +22319,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 150",
       "original": null,
-      "replacement": "retained(&rows, &counts);",
+      "replacement": "for (size_t i = 0; i < plan.snapshot.count; ++i)",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22415,15 +22327,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 151",
       "original": null,
-      "replacement": "const DbIndex copy = index;",
-      "disposition": "add",
-      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
-    },
-    {
-      "source": "native/projects/tinydb/planner-tests.c",
-      "field": "line 152",
-      "original": null,
-      "replacement": "CHECK(db_plan_execute(&plan, &copy, &rows, &counts) == DB_OK);",
+      "replacement": "CHECK(memcmp(plan.snapshot.pages[i].bytes, saved.snapshot.pages[i].bytes, DB_PAGE_BYTES) == 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22431,7 +22335,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 153",
       "original": null,
-      "replacement": "CHECK(rows.count == 6 && rows.rows[1].id == 30 && rows.rows[1].score == 10);",
+      "replacement": "DbIndex changed;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22439,7 +22343,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 154",
       "original": null,
-      "replacement": "rows.rows[1].name[0] = 'Z';",
+      "replacement": "DbTable changed_table = table;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22447,7 +22351,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 155",
       "original": null,
-      "replacement": "CHECK(db_plan_execute(&plan, &copy, &rows, &counts) == DB_OK);",
+      "replacement": "CHECK(db_update(&changed_table, 30, \"BCDEFGHIJKLMNOPQRSTUVWXYZabcdef\", 80) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22455,7 +22359,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 156",
       "original": null,
-      "replacement": "CHECK(strcmp(rows.rows[1].name, full_name) == 0);",
+      "replacement": "DbPager newer;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22463,7 +22367,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 157",
       "original": null,
-      "replacement": "compare(&changed, &changed_table, 30, 30, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "CHECK(db_pack_pages(&changed_table, &newer) == PAGER_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22471,7 +22375,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 158",
       "original": null,
-      "replacement": "puts(\"PASS invalid/stale plan preserves outputs; copied original snapshot still works\");",
+      "replacement": "CHECK(db_index_build(&newer, &changed) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22479,7 +22383,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 160",
       "original": null,
-      "replacement": "int reverse[DB_CAPACITY];",
+      "replacement": "rows = (DbIndexRows){.rows = {{123, \"Retained\", 99}}, .count = 1};",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22487,7 +22391,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 161",
       "original": null,
-      "replacement": "for (int i = 0; i < DB_CAPACITY; ++i) reverse[i] = DB_CAPACITY - i;",
+      "replacement": "counts = (DbPlanCounts){77, 88, 99};",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22495,7 +22399,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 162",
       "original": null,
-      "replacement": "build(reverse, DB_CAPACITY, &table, &index);",
+      "replacement": "planner_index_observation_reset();",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22503,7 +22407,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 163",
       "original": null,
-      "replacement": "compare(&index, &table, 1, INT_MAX, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "replacement": "CHECK(db_plan_execute(&plan, &changed, &rows, &counts) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22511,7 +22415,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 164",
       "original": null,
-      "replacement": "compare(&index, &table, 1, INT_MAX, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "observed_path(DB_PLAN_SCAN, 0, 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22519,7 +22423,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 165",
       "original": null,
-      "replacement": "compare(&index, &table, 16, 16, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "retained(&rows, &counts);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22527,7 +22431,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 166",
       "original": null,
-      "replacement": "#if INT_MAX >= 65537L",
+      "replacement": "DbPlan point;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22535,7 +22439,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 167",
       "original": null,
-      "replacement": "const int wide[] = {1, 2, 3, 4, 65537};",
+      "replacement": "CHECK(db_plan_create(&index, 30, 30, DB_PLAN_INDEX, &point) == DB_OK);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22543,7 +22447,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 168",
       "original": null,
-      "replacement": "build(wide, 5, &table, &index);",
+      "replacement": "planner_index_observation_reset();",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22551,7 +22455,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 169",
       "original": null,
-      "replacement": "compare(&index, &table, 65537, 65537, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "CHECK(db_plan_execute(&point, &changed, &rows, &counts) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22559,7 +22463,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 170",
       "original": null,
-      "replacement": "compare(&index, &table, 4, 65537, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "replacement": "observed_path(DB_PLAN_SCAN, 0, 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22567,7 +22471,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 171",
       "original": null,
-      "replacement": "compare(&index, &table, 4, 65537, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "replacement": "retained(&rows, &counts);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22575,7 +22479,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 172",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "planner_index_observation_reset();",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22583,7 +22487,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 173",
       "original": null,
-      "replacement": "puts(\"PASS empty, maximum, boundary and representable wide-key snapshots\");",
+      "replacement": "CHECK(db_plan_execute(NULL, &index, &rows, &counts) == DB_INVALID);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22591,7 +22495,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 174",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 6: snapshot-bound planning and copied ordered results\");",
+      "replacement": "observed_path(DB_PLAN_SCAN, 0, 0);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22599,7 +22503,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 175",
       "original": null,
-      "replacement": "return EXIT_SUCCESS;",
+      "replacement": "retained(&rows, &counts);",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -22607,7 +22511,7 @@
       "source": "native/projects/tinydb/planner-tests.c",
       "field": "line 176",
       "original": null,
-      "replacement": "}",
+      "replacement": "const DbIndex copy = index;",
       "disposition": "add",
       "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     },
@@ -23298,6 +23202,718 @@
       "replacement": "python3 tools/check_tinydb_planner.py --compiler '$(CC)'",
       "disposition": "add",
       "rationale": "Verify actual student and separate-reference builds use the intended six modules; preserve the prior table-only target."
+    },
+    {
+      "source": "native/projects/tinydb/PLANNER.md",
+      "field": "line 59",
+      "original": null,
+      "replacement": "and stale requests must make no index call; point and range execution must",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/PLANNER.md",
+      "field": "line 63",
+      "original": null,
+      "replacement": "runs separate reference modules; it does not overwrite your files.",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/PLANNER.md",
+      "field": "line 65",
+      "original": null,
+      "replacement": "Export the full Browser Linux work archive and verify it. Export each of",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/PLANNER.md",
+      "field": "line 66",
+      "original": null,
+      "replacement": "the six edited module files separately as well. Restore a current-version",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/PLANNER.md",
+      "field": "line 67",
+      "original": null,
+      "replacement": "archive into a fresh guest, inspect the files, and rerun all six contracts.",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 8",
+      "original": null,
+      "replacement": "#include <string.h>",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 12",
+      "original": null,
+      "replacement": "exit(EXIT_FAILURE); } } while (0)",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 14",
+      "original": null,
+      "replacement": "static const char full_name[] = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcde\";",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 20",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 47",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 53",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 82",
+      "original": null,
+      "replacement": "(!next || row->id < next->id))",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 89",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 99",
+      "original": null,
+      "replacement": "equal_row(&rows->rows[0], &sentinel);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 125",
+      "original": null,
+      "replacement": "compare(&index, &table, 20, 50, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 137",
+      "original": null,
+      "replacement": "compare(&index, &table, 42, 42, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 159",
+      "original": null,
+      "replacement": "CHECK(changed.snapshot.count == index.snapshot.count);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 177",
+      "original": null,
+      "replacement": "planner_index_observation_reset();",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 178",
+      "original": null,
+      "replacement": "CHECK(db_plan_execute(&plan, &copy, &rows, &counts) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 179",
+      "original": null,
+      "replacement": "observed_path(DB_PLAN_SCAN, 20, 50);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 180",
+      "original": null,
+      "replacement": "CHECK(rows.count == 6 && rows.rows[1].id == 30 && rows.rows[1].score == 10);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 181",
+      "original": null,
+      "replacement": "rows.rows[1].name[0] = 'Z';",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 182",
+      "original": null,
+      "replacement": "planner_index_observation_reset();",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 183",
+      "original": null,
+      "replacement": "CHECK(db_plan_execute(&plan, &copy, &rows, &counts) == DB_OK);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 184",
+      "original": null,
+      "replacement": "observed_path(DB_PLAN_SCAN, 20, 50);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 185",
+      "original": null,
+      "replacement": "CHECK(strcmp(rows.rows[1].name, full_name) == 0);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 186",
+      "original": null,
+      "replacement": "compare(&changed, &changed_table, 30, 30, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 187",
+      "original": null,
+      "replacement": "puts(\"PASS invalid/stale plan preserves outputs; copied original snapshot still works\");",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 189",
+      "original": null,
+      "replacement": "int reverse[DB_CAPACITY];",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 190",
+      "original": null,
+      "replacement": "for (int i = 0; i < DB_CAPACITY; ++i) reverse[i] = DB_CAPACITY - i;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 191",
+      "original": null,
+      "replacement": "build(reverse, DB_CAPACITY, &table, &index);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 192",
+      "original": null,
+      "replacement": "compare(&index, &table, 1, INT_MAX, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 193",
+      "original": null,
+      "replacement": "compare(&index, &table, 1, INT_MAX, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 194",
+      "original": null,
+      "replacement": "compare(&index, &table, 16, 16, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 195",
+      "original": null,
+      "replacement": "#if INT_MAX >= 65537L",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 196",
+      "original": null,
+      "replacement": "const int wide[] = {1, 2, 3, 4, 65537};",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 197",
+      "original": null,
+      "replacement": "build(wide, 5, &table, &index);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 198",
+      "original": null,
+      "replacement": "compare(&index, &table, 65537, 65537, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 199",
+      "original": null,
+      "replacement": "compare(&index, &table, 4, 65537, DB_PLAN_SCAN, DB_PLAN_SCAN);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 200",
+      "original": null,
+      "replacement": "compare(&index, &table, 4, 65537, DB_PLAN_INDEX, DB_PLAN_INDEX);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 201",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 202",
+      "original": null,
+      "replacement": "puts(\"PASS empty, maximum, boundary and representable wide-key snapshots\");",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 203",
+      "original": null,
+      "replacement": "puts(\"PASS independent observed point/range calls, no scan or stale calls\");",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 204",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 6: snapshot-bound planning and copied ordered results\");",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 205",
+      "original": null,
+      "replacement": "return EXIT_SUCCESS;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-tests.c",
+      "field": "line 206",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 1",
+      "original": null,
+      "replacement": "#ifndef TINYDB_PLANNER_INDEX_OBSERVER_H",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 2",
+      "original": null,
+      "replacement": "#define TINYDB_PLANNER_INDEX_OBSERVER_H",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 3",
+      "original": null,
+      "replacement": "#include \"index.h\"",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 5",
+      "original": null,
+      "replacement": "/* Test-only observation of calls entering the real index API from the planner. */",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 6",
+      "original": null,
+      "replacement": "typedef struct {",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 7",
+      "original": null,
+      "replacement": "size_t find_calls, range_calls;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 8",
+      "original": null,
+      "replacement": "int lo, hi;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 9",
+      "original": null,
+      "replacement": "} PlannerIndexObservation;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 11",
+      "original": null,
+      "replacement": "void planner_index_observation_reset(void);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 12",
+      "original": null,
+      "replacement": "PlannerIndexObservation planner_index_observation(void);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.h",
+      "field": "line 13",
+      "original": null,
+      "replacement": "#endif",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 1",
+      "original": null,
+      "replacement": "#include \"planner-index-observer.h\"",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 3",
+      "original": null,
+      "replacement": "/*",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 4",
+      "original": null,
+      "replacement": "* Test-only adapter: project.py selects the learner or separate reference",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 5",
+      "original": null,
+      "replacement": "* directory before the normal header directory. Compile that actual index.c",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 6",
+      "original": null,
+      "replacement": "* once here with its two entry names renamed, then forward from the public",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 7",
+      "original": null,
+      "replacement": "* names. Calls within index.c are not outer planner calls. No production",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 8",
+      "original": null,
+      "replacement": "* API or earlier index test changes, and no compiler-specific link wrapping.",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 9",
+      "original": null,
+      "replacement": "*/",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 10",
+      "original": null,
+      "replacement": "#define db_index_find planner_observed_real_find",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 11",
+      "original": null,
+      "replacement": "#define db_index_range planner_observed_real_range",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 12",
+      "original": null,
+      "replacement": "#include <index.c>",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 13",
+      "original": null,
+      "replacement": "#undef db_index_find",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 14",
+      "original": null,
+      "replacement": "#undef db_index_range",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 16",
+      "original": null,
+      "replacement": "static PlannerIndexObservation calls;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 18",
+      "original": null,
+      "replacement": "void planner_index_observation_reset(void) {",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 19",
+      "original": null,
+      "replacement": "calls = (PlannerIndexObservation){0};",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 20",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 22",
+      "original": null,
+      "replacement": "PlannerIndexObservation planner_index_observation(void) {",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 23",
+      "original": null,
+      "replacement": "return calls;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 24",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 26",
+      "original": null,
+      "replacement": "DbStatus db_index_find(const DbIndex *index, int key, DbRow *out) {",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 27",
+      "original": null,
+      "replacement": "++calls.find_calls;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 28",
+      "original": null,
+      "replacement": "calls.lo = key;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 29",
+      "original": null,
+      "replacement": "calls.hi = key;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 30",
+      "original": null,
+      "replacement": "return planner_observed_real_find(index, key, out);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 31",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 33",
+      "original": null,
+      "replacement": "DbStatus db_index_range(const DbIndex *index, int lo, int hi, DbIndexRows *out) {",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 34",
+      "original": null,
+      "replacement": "++calls.range_calls;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 35",
+      "original": null,
+      "replacement": "calls.lo = lo;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 36",
+      "original": null,
+      "replacement": "calls.hi = hi;",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 37",
+      "original": null,
+      "replacement": "return planner_observed_real_range(index, lo, hi, out);",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
+    },
+    {
+      "source": "native/projects/tinydb/planner-index-observer.c",
+      "field": "line 38",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify the snapshot-bound access path, independent estimates and ordered rows, and the six cumulative modules."
     }
   ]
 }

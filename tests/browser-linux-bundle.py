@@ -37,7 +37,7 @@ with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
             assert 'c-foundry/native/debugging/'+lab+'/'+file in names
     for project in ('record-store','binary-record','tinydb'):
         assert 'c-foundry/native/projects/'+project+'/tests.c' in names
-    for file in ('query.c','query.h','query-tests.c','QUERY.md','.reference/query.c','persistence.c','persistence.h','persistence-tests.c','PERSISTENCE.md','.reference/persistence.c','pager.c','pager.h','pager-tests.c','PAGER.md','.reference/pager.c','index.c','index.h','index-tests.c','INDEX.md','.reference/index.c','planner.c','planner.h','planner-tests.c','PLANNER.md','.reference/planner.c'):
+    for file in ('query.c','query.h','query-tests.c','QUERY.md','.reference/query.c','persistence.c','persistence.h','persistence-tests.c','PERSISTENCE.md','.reference/persistence.c','pager.c','pager.h','pager-tests.c','PAGER.md','.reference/pager.c','index.c','index.h','index-tests.c','INDEX.md','.reference/index.c','planner.c','planner.h','planner-tests.c','PLANNER.md','.reference/planner.c','planner-index-observer.h','planner-index-observer.c'):
         assert 'c-foundry/native/projects/tinydb/'+file in names
 source_index=json.loads((root/'dist/assets/browser-linux-sources.json').read_text())
 assert source_index['format']==1

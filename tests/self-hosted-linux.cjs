@@ -165,6 +165,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-planner CC=${cc} >/tmp/planner-${cc}-starter.log 2>&1; result=$?; cat /tmp/planner-${cc}-starter.log; test "$result" -ne 0 && grep -Fq 'db_plan_create(&index, 1, 1, DB_PLAN_AUTO, &plan) == DB_OK' /tmp/planner-${cc}-starter.log && make project PROJECT=tinydb-planner REFERENCE=1 CC=${cc}) && echo __PLANNER_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PLANNER_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
     assert.match(await output(),/PASS independent estimates 9\/8, 9\/9, 9\/16/);
+    assert.match(await output(),/PASS independent observed point\/range calls, no scan or stale calls/);
    }
    await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/planner.c native/projects/tinydb/planner.c && printf '\\n/* planner verification edit */\\n' >> native/projects/tinydb/planner.c && make project PROJECT=tinydb-planner CC=gcc && echo __PLANNER_EDIT_PASSED__");
    await frame.waitForFunction(()=>/(?:^|[\r\n])__PLANNER_EDIT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});

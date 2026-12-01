@@ -1,4 +1,5 @@
 #include "planner.h"
+#include "planner-index-observer.h"
 #include "persistence.h"
 #include "query.h"
 #include <limits.h>
@@ -51,6 +52,16 @@ static void build(const int *ids, size_t count, DbTable *source, DbIndex *index)
     CHECK(db_index_build(&snapshot, index) == DB_OK);
 }
 
+/* The observer counts actual API entry calls, not planner-owned counters. */
+static void observed_path(DbPlanMode method, int lo, int hi) {
+    const PlannerIndexObservation observed = planner_index_observation();
+    CHECK(observed.find_calls == (method == DB_PLAN_INDEX && lo == hi ? 1u : 0u));
+    CHECK(observed.range_calls == (method == DB_PLAN_INDEX && lo != hi ? 1u : 0u));
+    if (method == DB_PLAN_INDEX) {
+        CHECK(observed.lo == lo && observed.hi == hi);
+    }
+}
+
 static void compare(const DbIndex *index, const DbTable *table, int lo, int hi,
                     DbPlanMode mode, DbPlanMode expected_method) {
     DbPlan plan;
@@ -58,7 +69,9 @@ static void compare(const DbIndex *index, const DbTable *table, int lo, int hi,
     CHECK(plan.method == expected_method);
     DbIndexRows rows;
     DbPlanCounts counts;
+    planner_index_observation_reset();
     CHECK(db_plan_execute(&plan, index, &rows, &counts) == DB_OK);
+    observed_path(expected_method, lo, hi);
     size_t count = 0;
     int previous = 0;
     for (;;) {
@@ -113,7 +126,9 @@ int main(void) {
     const int expected[] = {20, 30, 35, 40, 45, 50};
     DbIndexRows rows;
     DbPlanCounts counts;
+    planner_index_observation_reset();
     CHECK(db_plan_execute(&plan, &index, &rows, &counts) == DB_OK);
+    observed_path(DB_PLAN_SCAN, 20, 50);
     CHECK(rows.count == sizeof expected / sizeof expected[0]);
     for (size_t i = 0; i < rows.count; ++i) CHECK(rows.rows[i].id == expected[i]);
     compare(&index, &table, 21, 45, DB_PLAN_SCAN, DB_PLAN_SCAN);
@@ -144,15 +159,29 @@ int main(void) {
     CHECK(changed.snapshot.count == index.snapshot.count);
     rows = (DbIndexRows){.rows = {{123, "Retained", 99}}, .count = 1};
     counts = (DbPlanCounts){77, 88, 99};
+    planner_index_observation_reset();
     CHECK(db_plan_execute(&plan, &changed, &rows, &counts) == DB_INVALID);
+    observed_path(DB_PLAN_SCAN, 0, 0);
     retained(&rows, &counts);
+    DbPlan point;
+    CHECK(db_plan_create(&index, 30, 30, DB_PLAN_INDEX, &point) == DB_OK);
+    planner_index_observation_reset();
+    CHECK(db_plan_execute(&point, &changed, &rows, &counts) == DB_INVALID);
+    observed_path(DB_PLAN_SCAN, 0, 0);
+    retained(&rows, &counts);
+    planner_index_observation_reset();
     CHECK(db_plan_execute(NULL, &index, &rows, &counts) == DB_INVALID);
+    observed_path(DB_PLAN_SCAN, 0, 0);
     retained(&rows, &counts);
     const DbIndex copy = index;
+    planner_index_observation_reset();
     CHECK(db_plan_execute(&plan, &copy, &rows, &counts) == DB_OK);
+    observed_path(DB_PLAN_SCAN, 20, 50);
     CHECK(rows.count == 6 && rows.rows[1].id == 30 && rows.rows[1].score == 10);
     rows.rows[1].name[0] = 'Z';
+    planner_index_observation_reset();
     CHECK(db_plan_execute(&plan, &copy, &rows, &counts) == DB_OK);
+    observed_path(DB_PLAN_SCAN, 20, 50);
     CHECK(strcmp(rows.rows[1].name, full_name) == 0);
     compare(&changed, &changed_table, 30, 30, DB_PLAN_INDEX, DB_PLAN_INDEX);
     puts("PASS invalid/stale plan preserves outputs; copied original snapshot still works");
@@ -171,6 +200,7 @@ int main(void) {
     compare(&index, &table, 4, 65537, DB_PLAN_INDEX, DB_PLAN_INDEX);
 #endif
     puts("PASS empty, maximum, boundary and representable wide-key snapshots");
+    puts("PASS independent observed point/range calls, no scan or stale calls");
     puts("PASS TinyDB checkpoint 6: snapshot-bound planning and copied ordered results");
     return EXIT_SUCCESS;
 }

@@ -146,3 +146,18 @@ The independent caller checks that stale bytes, skipped matching rows,
 tie-breaking and exclusive upper bounds cannot pass. The new audit pins
 the accepted checkpoint 5 inventory, preserving earlier decisions.
 Current-version archive recovery covers all six learner modules.
+
+### Checkpoint 6 independent call observation (review correction)
+
+The initial independent caller checked named rows and planner-reported
+counters, but both a scan disguised as an index path and range-only
+routing of a point request satisfied those checks. The test-only adapter
+now compiles the actual selected learner/reference index source with its
+point/range names renamed and forwards from the actual public entry
+names. The caller resets observation just before execution, checks one
+correct point or range call with the requested bounds, and checks zero
+entries for scan, invalid and stale requests. The old two mutations passed
+before this addition; both now fail at the observed point-call assertion,
+without changing any production API, earlier module source or contract.
+All old ordered-row, estimate, counter, stale and cumulative recovery
+checks remain.

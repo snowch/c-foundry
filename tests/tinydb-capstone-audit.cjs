@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
 const base='626c175ae2beced8ab1e34f3703db9bb4b14425f',file='docs/course-audit/tinydb-capstone.json',project='native/projects/tinydb/';
-const files=['README.md','table.h','table.c','tests.c','.reference/table.c','QUERY.md','query.h','query.c','query-tests.c','.reference/query.c','PERSISTENCE.md','persistence.h','persistence.c','persistence-tests.c','.reference/persistence.c','PAGER.md','pager.h','pager.c','pager-tests.c','.reference/pager.c','INDEX.md','index.h','index.c','index-tests.c','.reference/index.c','PLANNER.md','planner.h','planner.c','planner-tests.c','.reference/planner.c'];
+const files=['README.md','table.h','table.c','tests.c','.reference/table.c','QUERY.md','query.h','query.c','query-tests.c','.reference/query.c','PERSISTENCE.md','persistence.h','persistence.c','persistence-tests.c','.reference/persistence.c','PAGER.md','pager.h','pager.c','pager-tests.c','.reference/pager.c','INDEX.md','index.h','index.c','index-tests.c','.reference/index.c','PLANNER.md','planner.h','planner.c','planner-tests.c','.reference/planner.c','planner-index-observer.h','planner-index-observer.c'];
 function inventory({baseline=false,mutation=null}={}){
  function read(path){
   if(baseline&&(path.startsWith(project)||path==='tools/check_tinydb_project.py'))return '';
@@ -42,7 +42,8 @@ function inventory({baseline=false,mutation=null}={}){
 }
 function rationale(r){
  if(r.source.endsWith('planner.h'))return 'Verify snapshot-owned immutable plan, inclusive bounds and separate outputs.';
- if(r.source.endsWith('planner-tests.c'))return 'Verify literal estimates, independent ordered row oracle and counters, stale snapshot rejection and boundary values.';
+ if(r.source.endsWith('planner-tests.c'))return 'Verify literal estimates, independent ordered row oracle and actual point/range observation, stale snapshot rejection and boundary values.';
+ if(r.source.endsWith('planner-index-observer.h')||r.source.endsWith('planner-index-observer.c'))return 'Test-only outer API observation forwards to actual selected index implementation without changing earlier contracts.';
  if(r.source.endsWith('planner.c'))return r.source.includes('.reference')?'Verify the separate complete scan/index implementation and atomic logical publication.':'Keep the unfinished planner starter buildable.';
  if(r.source.endsWith('PLANNER.md'))return 'Reconcile six-module build, independent predictions, counter limits and same-version recovery.';
  if(r.source.endsWith('index.h'))return 'Inspect the bounded immutable index, integer leaf identity, owned snapshot and copied outputs.';

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1364552,
-  "sha256": "1f91b594284866eaa89a2d6ac7ccf8dff70b24604ae775ab242cedd07340a4c7",
+  "bytes": 1365732,
+  "sha256": "36f6231393c63731cb43fbd4d6ac42e2466ce11773e8ab20ff80bb8032db5635",
   "files": [
     {
       "path": "LICENSE",
@@ -4656,8 +4656,8 @@
     },
     {
       "path": "native/projects/tinydb/PLANNER.md",
-      "bytes": 3153,
-      "sha256": "b454ad2c2c1eaed851ad0ad297152844374bd33467a28d6f5a2a74b17dd9f704"
+      "bytes": 3468,
+      "sha256": "4840a5236560f130047b25aceedcdee3aeac922c73e240e68ec7e2ab956ef8bc"
     },
     {
       "path": "native/projects/tinydb/QUERY.md",
@@ -4715,9 +4715,19 @@
       "sha256": "fdf13ebbc43c0f3b4c144b9f225c9f7b11ff20584f0c53e90f8e9b3305d99afa"
     },
     {
+      "path": "native/projects/tinydb/planner-index-observer.c",
+      "bytes": 1193,
+      "sha256": "fbc58ed1097687597e09483139cc6a019820e4a7ce360c4a2bc411bd88e14c53"
+    },
+    {
+      "path": "native/projects/tinydb/planner-index-observer.h",
+      "bytes": 388,
+      "sha256": "a1c1a256a9e72e6a2aa160c785f8aca741ba559d0bd6b53333ce082beaf8328e"
+    },
+    {
       "path": "native/projects/tinydb/planner-tests.c",
-      "bytes": 8227,
-      "sha256": "a8650c495afd229da620973dab054642ef916c11ea08a8ead4be9b6093d66e3a"
+      "bytes": 9581,
+      "sha256": "fa3ae5c5a37d8f6d14ed92149202911474523135901b35682424e8602f190c0b"
     },
     {
       "path": "native/projects/tinydb/planner.c",
@@ -4971,8 +4981,8 @@
     },
     {
       "path": "tools/check_tinydb_planner.py",
-      "bytes": 4301,
-      "sha256": "996d609a12ad284737bc0b69b13475f94920f1b6be2ae480d21b54e90a12c4b8"
+      "bytes": 5275,
+      "sha256": "dbb77837dadae3761e5ff168915180f62d008cc7663915b0f8f4aafca48d097a"
     },
     {
       "path": "tools/check_tinydb_project.py",
@@ -5046,8 +5056,8 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 2488,
-      "sha256": "1ec114a089319901c859b0b291e7fecd3235ee86ce5810bd60ec49c02997a1c2"
+      "bytes": 2664,
+      "sha256": "63fefd0c5d400b84776d16089cc9e3494af12d6cc3ef391c39705390768c77dc"
     },
     {
       "path": "tools/report_course_audit.cjs",
