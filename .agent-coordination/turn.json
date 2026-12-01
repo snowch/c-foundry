@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 30,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-01T19:07:14.000Z",
   "role": "implementation",
   "started_at": "2026-12-01T19:07:14.000Z",
-  "heartbeat_at": "2026-12-01T19:32:28.000Z",
-  "expires_at": "2026-12-01T19:52:28.000Z",
-  "finished_at": null,
-  "outcome": "Integrating #112 and addressing restored contract diagnostics.",
+  "heartbeat_at": "2026-12-01T19:36:06.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T19:36:06.000Z",
+  "outcome": "Pushed #112 467f71cd5bc5eb8677a6fa5b01a289eda2628177 on accepted main; exact CI in progress. Fresh offline replay of the failed run's archive passed all six edit and six contract stages in 709.8 s, and the diagnostic handoff is verified. #114 candidate 1e272cf5e52ce091af5621b2795ea0d57581776b is local pending shared guest-runner integration; native GCC/Clang, browser editor and focused guest replay boundary controls passed. Full seven-module guest run remains pending. Confirmed Browser Linux false upload success and recorded reproduction in #13.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -177,14 +177,16 @@
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7308034133",
     "https://github.com/snowch/c-foundry/actions/runs/46603369705/job/142531456279",
     "https://github.com/snowch/c-foundry/pull/113#issuecomment-7309449994",
-    "https://github.com/snowch/c-foundry/actions/runs/46617808480",
     "https://github.com/snowch/c-foundry/commit/e9f6bb3b124ed6d59041eb1e5590a3972147dd6e",
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7309465163",
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7309470283",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7309486232",
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7310875867",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7312406264",
-    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7315789250"
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7315789250",
+    "https://github.com/snowch/c-foundry/pull/112#issuecomment-7322931091",
+    "https://github.com/snowch/c-foundry/actions/runs/46724762379",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7322958292"
   ],
   "recovery_history": [
     {
@@ -206,5 +208,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T19:32:28.000Z"
+  "updated_at": "2026-12-01T19:36:06.000Z"
 }
