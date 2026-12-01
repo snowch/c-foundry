@@ -49,3 +49,9 @@ transfers. A failed copy into an occupied destination preserves the old
 contents, and the batch status names files already transferred before
 reporting a later failure. The regression checks binary bytes, repeat
 selection of the same filename, and partial batch outcomes.
+
+The guest handles uploads through its mounted file share. A foreground
+program keeps its standard input, and a partially typed shell line stays
+available to submit. A delayed response keeps the picker disabled until
+the matching transfer reports its outcome. Stopping Linux cancels the
+session, so export work you want to keep before stopping it.

@@ -2054,7 +2054,7 @@
       "field": "upload confirmation timeout",
       "section": "3. Save before closing",
       "original": null,
-      "replacement": "Linux did not confirm {destination}. Check the terminal before retrying.",
+      "replacement": "Linux is still confirming {destination}. Wait for the result or stop this Linux session to cancel.",
       "originalSection": null,
       "replacementSection": "3. Save before closing",
       "disposition": "add",

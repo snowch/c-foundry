@@ -39,8 +39,8 @@ function inventory({baseline=false,mutation=null}={}){
  const batch=handler.match(/'Uploaded to \/root: ' \+ confirmed\.join\(', '\) \+ '\.'/);
  if(batch)add('dist/linux/terminal.mjs','batch upload confirmation','Uploaded to /root: {confirmed filenames}.',section);
  for(const [field, pattern] of [
-  ['upload copy failure', /new Error\('(Could not upload )' \+ destination \+ '([^']+)'\)/],
-  ['upload confirmation timeout', /new Error\('(Linux did not confirm )' \+ destination \+ '([^']+)'\)/],
+  ['upload copy failure', /Error\('(Could not upload )' \+ destination \+ '([^']+)'\)/],
+  ['upload confirmation timeout', /status\('(Linux is still confirming )' \+ destination \+ '([^']+)'\)/],
  ]){
   const message=handler.match(pattern);
   if(message)add('dist/linux/terminal.mjs',field,message[1]+'{destination}'+message[2],section);

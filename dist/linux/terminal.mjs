@@ -6,7 +6,6 @@ term.loadAddon(fit);term.open($('terminal'));
 let transcript='';globalThis.foundryLinux={getTranscript:()=>transcript,getTerminalSize:()=>({cols:term.cols,rows:term.rows,pager}),getScreenText:()=>{const b=term.buffer.active;return Array.from({length:Math.max(0,term.rows-1)},(_,i)=>b.getLine(b.viewportY+i)?.translateToString(true)||'').join('\n');}};
 let vm,ready=false,pager=false,pagerReady=false,pagerClosing=false,findBusy=false,pagerSession=0,focusView=false,serialLine='',counter=0,resizeSerial=0,resizeTimer,pagerReadyTimer,dimensions='';const encoder=new TextEncoder();
 let uploading = false;
-let pendingUpload;
 const notify=(type,detail={})=>{if(parent!==self)parent.postMessage({channel:'foundry-linux',type,...detail},location.origin)};
 function status(message){$('status').textContent=message;notify('status',{message})}
 const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
@@ -17,41 +16,41 @@ function updateUploadControl() {
 function handleSerialLine(line) {
  const exported = line.match(/^__FOUNDRY_EXPORT__:(export-\d+-[A-Za-z0-9_.-]+)$/);
  if (exported) download(exported[1]).catch(error => status('Export failed: ' + error.message));
- const copied = line.match(/^__FOUNDRY_UPLOAD__:(upload-\d+):(\d+)$/);
- if (copied && pendingUpload?.name === copied[1]) pendingUpload.complete(Number(copied[2]));
 }
 async function copyUpload(file) {
- const name = 'upload-' + (++counter);
+ const id = crypto.randomUUID().replaceAll('-', '');
+ const exchange = 'foundry-upload-' + id;
  const destination = '/root/' + file.name;
- await vm.create_file(name, new Uint8Array(await file.arrayBuffer()));
- // Stage bytes beside the destination so a failed copy leaves the old file intact.
- const command = '(out=' + quote(destination) +
-  '; if [ -L "$out" ] || { [ -e "$out" ] && [ ! -f "$out" ]; }; then exit 1; fi' +
-  '; scratch=$(mktemp -d /root/.foundry-upload.XXXXXX) || exit 1' +
-  '; trap \'rm -f "$scratch/payload"; rmdir "$scratch"\' EXIT' +
-  '; cp ' + quote('/exchange/' + name) + ' "$scratch/payload" || exit 1' +
-  '; if [ -e "$out" ]; then mode=$(stat -c %a "$out") && chmod "$mode" "$scratch/payload" || exit 1; fi' +
-  '; mv -fT "$scratch/payload" "$out")' +
-  '; printf \'\\n__FOUNDRY_UPLOAD__:%s:%s\\n\' ' + quote(name) + ' "$?"\n';
- return new Promise((resolve, reject) => {
-  const deadline = setTimeout(() => {
-   pendingUpload = undefined;
-   reject(new Error('Linux did not confirm ' + destination + '. Check the terminal before retrying.'));
-  }, 60000);
-  pendingUpload = {name, complete(code) {
-   clearTimeout(deadline);
-   pendingUpload = undefined;
-   if (code === 0) resolve();
-   else reject(new Error('Could not upload ' + destination + '. Check the destination in Linux.'));
-  }};
+ await vm.create_file(exchange + '.data', new Uint8Array(await file.arrayBuffer()));
+ const reportDelay = () => status('Linux is still confirming ' + destination + '. Wait for the result or stop this Linux session to cancel.');
+ try {
+  await vm.create_file(exchange + '.request', encoder.encode(file.name));
+ } catch {
+  // The request may already be visible to the guest. Keep this transfer owned.
+  reportDelay();
+ }
+ const deadline = Date.now() + 60000;
+ let delayReported = false;
+ const decoder = new TextDecoder();
+ while (true) {
+  let result;
   try {
-   vm.serial0_send(command);
-  } catch (error) {
-   clearTimeout(deadline);
-   pendingUpload = undefined;
-   reject(error);
+   result = JSON.parse(decoder.decode(await vm.read_file(exchange + '.result')));
+  } catch {
+   // The worker has not published a complete result yet.
   }
- });
+  if (result?.id === id) {
+   if (result.status === 'ok') return;
+   if (result.status === 'failed') {
+    throw Error('Could not upload ' + destination + '. Check the destination in Linux.');
+   }
+  }
+  if (!delayReported && Date.now() >= deadline) {
+   reportDelay();
+   delayReported = true;
+  }
+  await new Promise(resolve => setTimeout(resolve, 200));
+ }
 }
 function pagerState(active){
  clearTimeout(pagerReadyTimer);pager=active;pagerReady=false;pagerClosing=false;findBusy=false;pagerSession++;document.body.classList.toggle('manual-active',active);$('pager-tools').hidden=!active;$('manual-search-form').hidden=!active;
@@ -120,7 +119,7 @@ $('upload').onchange = async event => {
  try {
   for (const file of files) {
    if (file.size > 32*1024*1024) throw Error('Choose a file no larger than 32 MB.');
-   if (!/^[A-Za-z0-9_. ()-]+$/.test(file.name) || ['.', '..'].includes(file.name)) {
+   if (!/^[A-Za-z0-9_. ()-]{1,255}$/.test(file.name) || ['.', '..'].includes(file.name)) {
     throw Error('Use a filename containing letters, numbers, spaces, dots, hyphens or underscores.');
    }
   }
