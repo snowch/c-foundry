@@ -7,12 +7,22 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goto(url+'#/chapter/tables/1');
   const draft='// separate reading draft\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
   await page.goto(url+'#/part/5');const entry=page.locator('#foundry-lab-page a[href="#/capstone"]');
-  await expect(entry).toHaveText('Your TinyDB project: checkpoints 1–6');await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await expect(entry).toHaveText('Your TinyDB project: checkpoints 1–7');await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),heading=cap.locator('h1'),answer=cap.getByText('Compare your prediction',{exact:true});
   await expect(heading).toBeFocused();await expect(heading).toHaveText('Build your TinyDB project');
   await expect(page.locator('#course-breadcrumbs [aria-current]')).toHaveText('Build your TinyDB project');
   await expect(cap.getByRole('heading',{name:'1. Own in-memory rows — available'})).toBeVisible();
-  await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveText('7. Recover committed changes — planned integration');
+  await expect(cap.getByRole('heading',{name:'7. Recover committed changes — available',exact:true})).toBeVisible();
+  await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveText('8. Assemble the TinyDB application — planned integration');
+  await expect(cap.getByRole('heading',{name:'Checkpoint 7: replay complete transactions',exact:true})).toBeVisible();
+  await expect(cap.getByRole('heading',{name:/^Checkpoint 8:/})).toHaveCount(0);
+  const milestones=cap.locator('.milestones');
+  await milestones.getByRole('link',{name:'transactions and recovery',exact:true}).click();
+  await page.waitForURL('**/#/chapter/recovery');
+  await page.goBack();await expect(cap).toBeVisible();
+  await milestones.getByRole('link',{name:'shipping the database',exact:true}).click();
+  await page.waitForURL('**/#/chapter/ship');
+  await page.goBack();await expect(cap).toBeVisible();
   assert.equal(await cap.getByText('Count 2; IDs 3, 8 in that order.',{exact:false}).isVisible(),false);
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
    await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);

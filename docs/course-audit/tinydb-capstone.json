@@ -719,7 +719,52 @@
       "field": "#/capstone/div[7]/div[3]/div[15]/section[0]/p[1]/#text[2]",
       "kind": "text",
       "original": null,
-      "replacement": ", then replay bounded transactions from a simulated byte prefix. Later checkpoints cover integration and performance.",
+      "replacement": ", then replay bounded transactions from a simulated byte prefix.",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[17]/section[0]/h3[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "8. Assemble the TinyDB application — planned integration",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[17]/section[0]/p[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Preview",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[17]/section[0]/p[1]/a[1]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/ship",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[17]/section[0]/p[1]/a[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "shipping the database",
+      "disposition": "add",
+      "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
+    },
+    {
+      "source": "dist/index.html",
+      "field": "#/capstone/div[7]/div[3]/div[17]/section[0]/p[1]/#text[2]",
+      "kind": "text",
+      "original": null,
+      "replacement": "while you finish the seven module contracts.",
       "disposition": "add",
       "rationale": "Validate the actual capstone route wording and accessible links, distinguish the illustrative road map and separately bundled program from the learner-owned table."
     },
@@ -4940,7 +4985,7 @@
       "field": "part 5 project link",
       "kind": "text",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoints 1–6 — implement an owned table, two parsed statements, portable save/load, packed pages, an ordered index and bounded interval planning.",
+      "replacement": "Your TinyDB project: checkpoints 1–7 — implement an owned table, two parsed statements, portable save/load, packed pages, an ordered index and bounded interval planning.",
       "disposition": "add",
       "rationale": "Provide a real entry to the available checkpoint without presenting planned integration as already implemented."
     },
