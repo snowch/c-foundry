@@ -5,7 +5,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
-  await page.goto(url+'#/part/6');const entry=page.getByRole('link',{name:'Continue your TinyDB project: checkpoints 4 and 5'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await page.goto(url+'#/part/6');const entry=page.getByRole('link',{name:'Continue your TinyDB project: checkpoints 4, 5 and 6'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),checkpoint=cap.locator('[aria-labelledby="tinydb-checkpoint-five"]');
   await expect(cap.getByRole('heading',{name:'5. Find rows by key — available'})).toBeVisible();
   const disclosure=checkpoint.getByText('Compare index prediction',{exact:true}),answer=checkpoint.getByText('The range [20, 50] yields',{exact:false});

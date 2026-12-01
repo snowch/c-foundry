@@ -130,3 +130,34 @@ complete rows across inclusive ranges. Maximum ascending, descending and
 mixed insertion orders, invalid snapshots and copied outputs are checked
 separately. The capstone provides hidden prediction comparisons, five-module
 export instructions and a comparison of the two range contracts. The current audit delta pins the checkpoint 4 inventory.
+
+## Checkpoint 6 continuation
+
+Chapter 28 connects each original runnable example and practice to the
+bounded learner planner, while distinguishing the standalone join and cost
+models from the actual single-table interval contract. Six modules execute
+the original nine-row fixture; independent 9/8, 9/9 and 9/16 estimates
+exercise selection and tie behavior. Forced paths independently compare
+ordered IDs and named rows. Counters exclude pager validation, sorting and
+internal traversal; no physical speed claim is made. Active snapshot bytes
+and page count bind plans to immutable snapshots, not addresses; a changed
+row with unchanged page count rejects without publishing either output.
+The independent caller checks that stale bytes, skipped matching rows,
+tie-breaking and exclusive upper bounds cannot pass. The new audit pins
+the accepted checkpoint 5 inventory, preserving earlier decisions.
+Current-version archive recovery covers all six learner modules.
+
+### Checkpoint 6 independent call observation (review correction)
+
+The initial independent caller checked named rows and planner-reported
+counters, but both a scan disguised as an index path and range-only
+routing of a point request satisfied those checks. The test-only adapter
+now compiles the actual selected learner/reference index source with its
+point/range names renamed and forwards from the actual public entry
+names. The caller resets observation just before execution, checks one
+correct point or range call with the requested bounds, and checks zero
+entries for scan, invalid and stale requests. The old two mutations passed
+before this addition; both now fail at the observed point-call assertion,
+without changing any production API, earlier module source or contract.
+All old ordered-row, estimate, counter, stale and cumulative recovery
+checks remain.

@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 28.6 Optional: nested-loop joins
 
-An inner join emits every pair satisfying a relationship, excluding unmatched input rows. A nested loop tests all outer/inner combinations.
+An inner join emits every pair satisfying a relationship, excluding unmatched input rows. A nested loop tests all outer/inner combinations. Checkpoint 6 implements a key interval over one table only. This separate join example is not a new TinyDB SQL feature.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

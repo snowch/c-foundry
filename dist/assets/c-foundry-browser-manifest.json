@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1361168,
-  "sha256": "3b7bbc57db62ab58c9931e8850f449b69b56a80c95ddcb4ac4583152e9b3ee53",
+  "bytes": 1367621,
+  "sha256": "213309eb3e0e49f43be23313b7ab2fadf9672475b74c1fecf092968f98636d54",
   "files": [
     {
       "path": "LICENSE",
@@ -11,8 +11,8 @@
     },
     {
       "path": "Makefile",
-      "bytes": 4126,
-      "sha256": "e88f8c679bc65d205a6780fef00ef2df8c0bb7000308cc1b683951cc5ceab662"
+      "bytes": 4236,
+      "sha256": "5185cec1ba64576c485b6744358a72fc127b910b948c40691893f2f92936cc3d"
     },
     {
       "path": "README.md",
@@ -1036,8 +1036,8 @@
     },
     {
       "path": "native/chapters/planning/README.md",
-      "bytes": 32811,
-      "sha256": "1dce3ea8886e3740a32ca30ee9abed6587e37bf98d4e7399abb982c5f9f37f8f"
+      "bytes": 33891,
+      "sha256": "2917ad8ac6554bf50a26fface4db56a33b1ed3d419f92ad5c34a6d956203c0f3"
     },
     {
       "path": "native/chapters/planning/access-contract.c",
@@ -2941,8 +2941,8 @@
     },
     {
       "path": "native/examples/planning-5/README.md",
-      "bytes": 6321,
-      "sha256": "e1e6788b729b0658b3d8dc4234f44d377394af845aeb557016a0624c053d9e4e"
+      "bytes": 6548,
+      "sha256": "9d290479e125bbc8046c8dc2856fc69baa5e9cbccf8521fc32ac625ad83036e6"
     },
     {
       "path": "native/examples/planning-5/access.c",
@@ -2961,8 +2961,8 @@
     },
     {
       "path": "native/examples/planning-6/README.md",
-      "bytes": 6490,
-      "sha256": "3b66784b7be123478ddc94ad8ba675ae721aa1f2d1de49d4e7501b751226e0ae"
+      "bytes": 6610,
+      "sha256": "a0f8f21def536fe6b6b4420b3bebda00b2c61a1dee5f9d520b64f0466c14679a"
     },
     {
       "path": "native/examples/planning-6/join.c",
@@ -4630,6 +4630,11 @@
       "sha256": "a0779357ee8e159647226b049c9dea842a5323ab4ed7ce499c604162df1b967c"
     },
     {
+      "path": "native/projects/tinydb/.reference/planner.c",
+      "bytes": 3056,
+      "sha256": "4bfe7f97fd570a7fe19bc123d682863a69425b6861b556dc57543592e9c1a680"
+    },
+    {
       "path": "native/projects/tinydb/.reference/query.c",
       "bytes": 3020,
       "sha256": "d19d91ddc59333a9861a404a3a841d9871c2d335913540126da320ad4c138a87"
@@ -4653,6 +4658,11 @@
       "path": "native/projects/tinydb/PERSISTENCE.md",
       "bytes": 6755,
       "sha256": "ecfd0c5fb11e230d2d0757438a8de6be120e46a2fb3f8aeb5dcf31fa31cb5028"
+    },
+    {
+      "path": "native/projects/tinydb/PLANNER.md",
+      "bytes": 3468,
+      "sha256": "4840a5236560f130047b25aceedcdee3aeac922c73e240e68ec7e2ab956ef8bc"
     },
     {
       "path": "native/projects/tinydb/QUERY.md",
@@ -4708,6 +4718,31 @@
       "path": "native/projects/tinydb/persistence.h",
       "bytes": 793,
       "sha256": "fdf13ebbc43c0f3b4c144b9f225c9f7b11ff20584f0c53e90f8e9b3305d99afa"
+    },
+    {
+      "path": "native/projects/tinydb/planner-index-observer.c",
+      "bytes": 1193,
+      "sha256": "fbc58ed1097687597e09483139cc6a019820e4a7ce360c4a2bc411bd88e14c53"
+    },
+    {
+      "path": "native/projects/tinydb/planner-index-observer.h",
+      "bytes": 388,
+      "sha256": "a1c1a256a9e72e6a2aa160c785f8aca741ba559d0bd6b53333ce082beaf8328e"
+    },
+    {
+      "path": "native/projects/tinydb/planner-tests.c",
+      "bytes": 9581,
+      "sha256": "fa3ae5c5a37d8f6d14ed92149202911474523135901b35682424e8602f190c0b"
+    },
+    {
+      "path": "native/projects/tinydb/planner.c",
+      "bytes": 733,
+      "sha256": "b748692d9fd55df71c584a3d9ae19ed186b17d3773a0162372536228de627dd7"
+    },
+    {
+      "path": "native/projects/tinydb/planner.h",
+      "bytes": 1123,
+      "sha256": "dee6191e3aa82988d31fce7b4b94bb40627f9f5713efaa3e7ee387a86f11d4e0"
     },
     {
       "path": "native/projects/tinydb/query-tests.c",
@@ -4950,6 +4985,11 @@
       "sha256": "418547ef442a097bc6f86e3045a3ab2edc3d1d96e85e62c61b3f031db55511b2"
     },
     {
+      "path": "tools/check_tinydb_planner.py",
+      "bytes": 5275,
+      "sha256": "dbb77837dadae3761e5ff168915180f62d008cc7663915b0f8f4aafca48d097a"
+    },
+    {
       "path": "tools/check_tinydb_project.py",
       "bytes": 3475,
       "sha256": "41d368b4f0647ad6c54fa2d943d9b963bffa629c1635b8e665deba0f8461acd2"
@@ -5021,13 +5061,13 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 2310,
-      "sha256": "eaf8df281b2882f488385d8f5e3af4de90555d97b779a3a28375101d523308aa"
+      "bytes": 2664,
+      "sha256": "63fefd0c5d400b84776d16089cc9e3494af12d6cc3ef391c39705390768c77dc"
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 7881,
-      "sha256": "7d81efdcc8bd4db5634c5cbaced53135694c7e79ef9af140b77b69e00a9d03b3"
+      "bytes": 7907,
+      "sha256": "f30c5d3a3887292bf4f939ab22f68391c47b1ce47aa8659d94bbf99f674fbaa4"
     },
     {
       "path": "tools/standards.py",

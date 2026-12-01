@@ -2,7 +2,7 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Choose a valid access path using a simple stated cost estimate, then distinguish that estimate from actual logical execution counters. Compare equivalent ordered results and matching join pairs. This chapter contains toy models and standalone C operators, not an integrated SQL planner or measured physical disk I/O.
+Choose a valid access path using a simple stated cost estimate, then distinguish that estimate from actual logical execution counters. Compare equivalent ordered results and matching join pairs. This chapter contains toy models and standalone C operators, not a general SQL planner or measured physical disk I/O. Continue your learner-owned TinyDB at checkpoint 6: plan and execute an inclusive key interval using the previous modules.
 
 ## Outcomes
 
@@ -12,7 +12,7 @@ Choose a valid access path using a simple stated cost estimate, then distinguish
 
 ## 28.1 Table scans versus index lookups
 
-A scan visits table pages. An index can narrow candidates, but matching rows may still require data-page fetches.
+A scan visits table pages. An index can narrow candidates, but matching rows may still require data-page fetches. In checkpoint 6 your planner chooses between scanning decoded rows and applying the checkpoint 5 index to the same packed snapshot.
 
 The toy estimate counts one unit per page fetch: scan costs table_pages, index costs index_levels + data_pages. The original assumes a cold cache, one descent, a distinct data page per matched row, and no extra index-leaf traversal. The separate data_pages field allows a clustered alternative. Real caches, repeated access, random/sequential cost and CPU work are omitted. The code checks range and unsigned addition, chooses index only when strictly less than scan, and chooses scan on a tie. Both paths must produce the same query result; this example does not execute them. In this non-covering model, positive matches require at least one distinct data page; zero matches requires zero matched data pages.
 
@@ -108,7 +108,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.2 Simple cost estimates and selectivity
 
-Cardinality means a row count; selectivity is the fraction of input rows satisfying a predicate. A planner may estimate before running.
+Cardinality means a row count; selectivity is the fraction of input rows satisfying a predicate. A planner may estimate before running. The project uses a conservative possible-key count min(row count, inclusive interval width), not observed selectivity; compare its estimates for a point, a tie and a wider interval.
 
 For 1,000 input rows and an estimated ten matches, the selectivity is 10/1000=0.01 (1%) and expected cardinality is ten. This count is supplied, not observed. The separate eight-score fixture has five distinct values and four occurrences of 90: a uniform estimate of 8/5 differs from the actual count. Uneven frequencies (skew) and dependent conditions (correlation) can make estimates wrong. The first calculation rejects matches greater than rows and chooses fraction zero for empty input with zero matches; that is a model convention, not a mathematical ratio 0/0.
 
@@ -200,7 +200,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.3 Index-assisted filtering and ordering
 
-An access order matching the requested order can return a range without sorting and stop after enough qualifying rows.
+An access order matching the requested order can return a range without sorting and stop after enough qualifying rows. The project returns copied rows in increasing key order with either path. The scan orders its candidates; the index reads its ordered leaves. Both include the upper endpoint.
 
 The sorted array models index keys, not parsed SQL or a complete index. Lower-bound search counts key comparisons to find the first key >= lower. The output loop checks limit before reading a candidate key, counts inspected keys (including a boundary check when encountered), stops at upper, then applies a residual predicate reject_key. Increment emitted only for passing keys. Matching index direction, collation and all requested sort fields is necessary; a different order may require another path.
 
@@ -286,7 +286,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.4 Implementing EXPLAIN
 
-EXPLAIN describes an access path and the estimates behind it. Execution statistics are separate and may require actually running a query.
+EXPLAIN describes an access path and the estimates behind it. Execution statistics are separate and may require actually running a query. The project plan records both estimates and the chosen path before execution; a changed packed snapshot requires a new plan.
 
 The toy planner compares index_levels + data_pages with table_pages and prints the chosen plan, supplied matches, selected estimate and both alternatives. It assumes a cold cache and distinct data page per match in this fixture. It never accesses rows or measures time. Real EXPLAIN and EXPLAIN ANALYZE behavior depends on the product; an executing mode for mutating statements can change data unless an explicit policy prevents it. A plain plan inspection should not execute the change. This code implements no SQL EXPLAIN grammar. In this non-covering model, positive matches require at least one distinct data page; zero matches requires zero matched data pages.
 
@@ -382,7 +382,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.5 Measuring page reads and comparisons
 
-Count row visits, predicate tests, index navigation, emitted rows and cache-layer events separately.
+Count row visits, predicate tests, index navigation, emitted rows and cache-layer events separately. The project counts outer decoded rows scanned, index API calls and emitted rows. An index call may validate the entire pager and visit multiple leaves; these counters do not count that internal work, sorting, disk I/O or time.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -532,7 +532,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 28.6 Optional: nested-loop joins
 
-An inner join emits every pair satisfying a relationship, excluding unmatched input rows. A nested loop tests all outer/inner combinations.
+An inner join emits every pair satisfying a relationship, excluding unmatched input rows. A nested loop tests all outer/inner combinations. Checkpoint 6 implements a key interval over one table only. This separate join example is not a new TinyDB SQL feature.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

@@ -20636,7 +20636,7 @@
       "field": "part/section[0]/p[6]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoints 1–5",
+      "replacement": "Your TinyDB project: checkpoints 1–6",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -20645,7 +20645,7 @@
       "field": "part/section[0]/p[6]/#text[1]",
       "kind": "interface",
       "original": null,
-      "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages and an ordered index.",
+      "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages, an ordered index and bounded interval planning.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -20663,7 +20663,7 @@
       "field": "part/section[0]/p[6]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Continue your TinyDB project: checkpoints 4 and 5",
+      "replacement": "Continue your TinyDB project: checkpoints 4, 5 and 6",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -20672,7 +20672,7 @@
       "field": "part/section[0]/p[6]/#text[1]",
       "kind": "interface",
       "original": null,
-      "replacement": "— pack the loaded table and map ordered keys to page/slot locators.",
+      "replacement": "— pack the loaded table, map ordered keys to page/slot locators and choose a row access path.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     }
