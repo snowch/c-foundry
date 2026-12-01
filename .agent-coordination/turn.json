@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 24,
-  "status": "IDLE",
-  "run_id": "review-2026-12-01T11:17:00.665Z",
+  "epoch": 25,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-01T12:14:19.591Z",
   "role": "review",
-  "started_at": "2026-12-01T11:17:00.665Z",
-  "heartbeat_at": "2026-12-01T11:19:48.411Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T11:19:48.411Z",
-  "outcome": "Independently approved and guarded-merged #113 exact head after 13/13 CI; verified main merge. #114 13/13 on prior base, integration requested including recovery source mapping and audit. #112 existing diagnostic correction plus new base integration requested; no duplicate retry. Prepared bounded terminal/guest transfer/archive quality handoff.",
+  "started_at": "2026-12-01T12:14:19.591Z",
+  "heartbeat_at": "2026-12-01T12:14:19.591Z",
+  "expires_at": "2026-12-01T12:34:19.591Z",
+  "finished_at": null,
+  "outcome": "Review current heads",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -203,5 +203,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T11:19:48.411Z"
+  "updated_at": "2026-12-01T12:14:19.591Z"
 }
