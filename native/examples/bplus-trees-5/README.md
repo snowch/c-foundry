@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 27.5 Range queries and linked leaves
 
-A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links.
+A range returns ordered pairs with keys at or above the lower bound and below the upper bound. Route once, then follow leaf links. The original exercise uses [lo, hi); the TinyDB checkpoint caller instead checks [lo, hi], including the ending key.
 
 Also editable and runnable inline in the browser course. Run the named source files together. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

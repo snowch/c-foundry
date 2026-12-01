@@ -52,6 +52,50 @@ identity. This is a baseline-informed choice; comparable hosted
 post-change durations and cold-cache performance are still required
 before claiming an improvement.
 
+## Observed split-job run (1 December 2026)
+
+[Run 46543352233](https://github.com/snowch/c-foundry/actions/runs/46543352233)
+completed successfully on the former four-module base, with the new
+key missing and exact predecessor cache extraction in both shards.
+Job metadata reports the following elapsed seconds (rounded to whole seconds).
+
+| Measurement | Static | Browser | Guest | Aggregate |
+| --- | ---: | ---: | ---: | ---: |
+| Run creation to shard start | 4 | 3 | 4 | 2953 |
+| Setup, checkout, Node, npm | 8 | 8 | 10 | 4 |
+| Exact predecessor restore | — | 5 | 10 | — |
+| Hash-locked extraction | — | 1 | 1 | — |
+| Chromium setup | — | 20 | 20 | — |
+| Build | — | 21 | 24 | — |
+| Test suite | 251 | 662 | 2874 | — |
+| Site verification after tests | — | 1 | 0 | — |
+| Evidence upload | — | 1 | 2 | — |
+| Job wall time | 263 | 724 | 2946 | 7 |
+
+The aggregate's elapsed time from run creation includes its dependency
+wait, not runner queue time. It started three seconds after the last
+shard completed. The earliest shard start to aggregate finish was
+2,957s (49m17s), about 141s shorter than the 3098s PR baseline but
+298s longer than the 2659s main observation. Guest work dominates;
+the current measurements do not establish a material speedup.
+Browser evidence was 17,684,110 bytes; guest evidence was 5,173,197
+bytes (22,857,307 combined). No Pages deployment artifact was produced
+on this PR. Both shards restored the exact predecessor and recovered
+41/41 digest-verified inputs. This was not a genuine cold-cache success
+or a warm new-key measurement. The first cold attempt returned HTTP 404
+on a locked upstream fetch; losing both caches could still block the
+build. Follow-up: establish a durable digest-pinned source for unavailable
+upstream input bytes and verify an empty-cache build without relaxing
+hash validation or using generated state.
+
+[Serial five-module #103 run](https://github.com/snowch/c-foundry/actions/runs/46537591324)
+package job started 23:44:01 and completed 00:34:41 UTC (3040s).
+Its static, Chromium setup, browser/build, hub, and guest steps took
+189, 30, 539, 23, and 2223s respectively. This is the relevant
+five-module serial baseline for the integrated split run. Compare
+like workloads and actual cache state. The integrated run's comparable
+post-change measurements remain pending; no speedup is claimed.
+
 ## Coverage and dependency mapping
 
 | Previous invocation | New execution |
