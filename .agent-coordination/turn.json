@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 12,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-01T03:16:27.755Z",
   "role": "review",
   "started_at": "2026-12-01T03:16:27.755Z",
-  "heartbeat_at": "2026-12-01T03:16:27.755Z",
-  "expires_at": "2026-12-01T03:36:27.755Z",
-  "finished_at": null,
-  "outcome": "Independent review of integrated #109/#110 and deterministic integration #111.",
+  "heartbeat_at": "2026-12-01T03:18:21.984Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T03:18:21.984Z",
+  "outcome": "Reviewed current integrated heads #109/#110/#111. #110 CHANGES_REQUESTED: counters do not independently observe actual index path; require portable point/range call oracle and scan-disguised-as-index negative control. #111 complete four-file source review and observed hosted new static tests/browser pass, no blocking source defect; guest/aggregate pending. #109 prior substantive review still supported by current native/browser jobs; guest/aggregate pending. No merge/retry; all three slots occupied, future architecture/recovery specifications already prepared.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -127,7 +127,9 @@
     "https://github.com/snowch/c-foundry/pull/111#issuecomment-7298881960",
     "https://github.com/snowch/c-foundry/actions/runs/46562188619",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7298819374",
-    "https://github.com/snowch/c-foundry/actions/runs/46558997719"
+    "https://github.com/snowch/c-foundry/actions/runs/46558997719",
+    "https://github.com/snowch/c-foundry/pull/110#issuecomment-7299549283",
+    "https://github.com/snowch/c-foundry/pull/111#issuecomment-7299559832"
   ],
   "recovery_history": [
     {
