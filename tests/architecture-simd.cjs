@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const dom=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window;
-for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
 const m=w.cMachine,main=w.document.querySelector('main');
 for(const f of w.SIMD_EVIDENCE.sources){
  const actual=fs.readFileSync(f.path,'utf8');assert.equal(f.text,actual);

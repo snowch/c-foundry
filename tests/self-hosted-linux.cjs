@@ -77,6 +77,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     assert.match(await output(),/totals=5,5 before=0 after=17/);
    }
    console.log('PASS actual guest GCC/Clang atomic RMW and publication original/edited results');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && python3 tools/check_machine_predictor.py --compiler ${cc} && echo __PREDICTOR_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PREDICTOR_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+    assert.match(await output(),/threshold=50 outcomes=TTTNTTTN count=6/);
+    assert.match(await output(),/threshold=80 outcomes=NNNNTTNN count=2/);
+   }
+   console.log('PASS actual guest GCC/Clang predicate scan default, edited and boundary control; no physical prediction claim');
+
 
 
 

@@ -2,7 +2,7 @@
 
 Part 1: Learn the language. Teaching baseline: C17.
 
-Choose which statements run and repeat work with loops. Combine decisions and repetition in the practice by writing a guessing game with a bounded input contract.
+Choose which statements run and repeat work with loops. Combine decisions and repetition in the practice by writing a guessing game with a bounded input contract. Compare actual control flow with a deliberately simplified model of prediction.
 
 ## Outcomes
 
@@ -12,7 +12,7 @@ Choose which statements run and repeat work with loops. Combine decisions and re
 
 ## 3.1 if, else, and switch
 
-A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit.
+A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit. A repeated condition has a sequence of true and false results; compare <a href="#/architecture/predictor">a model of branch prediction</a> after running this example.
 
 `if` runs its body when the condition is true. `else` runs the alternative when it is false. Put braces around both bodies. `switch` chooses a starting case by matching an integer value. `break` exits the switch. `default` handles values that match no case.
 
@@ -95,7 +95,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.2 Logical expressions and short-circuit evaluation
 
-Combine two conditions with && when both must be true, or || when either can be true. Use ! to reverse a truth value. These operators can skip a later expression when the first result is enough.
+Combine two conditions with && when both must be true, or || when either can be true. Use ! to reverse a truth value. These operators can skip a later expression when the first result is enough. Short-circuit evaluation is an actual C rule, not a prediction that changes which expression is required.
 
 C evaluates the left operand of && first. Only a true left operand leads to the right operand. For ||, only a false left operand leads to the right operand. Write `x > 0 && x < 10` for an open range. C groups `0 < x < 10` as `(0 < x) < 10`, comparing the first comparison’s result, 0 or 1, with 10.
 
@@ -189,7 +189,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.3 for and while loops
 
-A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output.
+A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output. A repeated decision produces a sequence of outcomes. Try <a href="#/architecture/predictor">one-bit versus two-bit prediction</a>; the C loop and compiler listing remain distinct from that model.
 
 A `for` loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A `while` loop also tests before its body. Its update is usually in the body. A `do`–`while` loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops.
 
@@ -272,7 +272,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.4 break and continue
 
-break ends a loop early. continue skips the rest of the current iteration. Follow the loop to see which numbers print and where it stops.
+break ends a loop early. continue skips the rest of the current iteration. Follow the loop to see which numbers print and where it stops. An early exit or skipped iteration changes the sequence of work. The linked predictor model treats a single repeated decision without early exits, not all control flow in this example.
 
 break leaves the nearest enclosing loop or switch. continue skips the rest of the current loop iteration. In a for loop, continue proceeds to the update expression and then tests the condition again. In a while loop, it returns directly to the condition, so a necessary update below continue would be skipped. Trace these paths separately when debugging.
 
@@ -348,7 +348,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 3.5 Number guessing and input validation
 
-This starter classifies one guess. It checks that the input is an integer from 1 through 10, then reports success or asks for another try. In the practice, a loop reads more guesses and tells the player to guess higher or lower.
+This starter classifies one guess. It checks that the input is an integer from 1 through 10, then reports success or asks for another try. In the practice, a loop reads more guesses and tells the player to guess higher or lower. Validate each guess and follow the actual chosen path; a machine prediction never changes the required C result.
 
 The Input panel supplies text before Run code starts. `scanf("%d", &guess)` returns 1 when it stores an integer, 0 for a nonmatching token, or EOF if reading fails before the first conversion. The ampersand gives scanf the address where it should write. Part 2 explains addresses. Supply numeric tokens between −1000 and 1000. The game accepts guesses between 1 and 10. Later lessons show how to parse numbers of unknown size safely.
 

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
-for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
+for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.BUILD_EVIDENCE,plain=x=>JSON.parse(JSON.stringify(x));
 for(const source of e.sources){
  const raw=fs.readFileSync(source.path);assert.equal(source.text,raw.toString());assert.equal(source.sha256,crypto.createHash('sha256').update(raw).digest('hex'));
@@ -40,6 +40,6 @@ assert.match(m.embedded({id:'first-program'},{id:'1'}),/Follow a complete native
 for(const id of ['pointer','branch','stride','width'])w.localStorage.setItem('c-foundry:machine-transfers:v1:'+id,'true');
 const form=host.querySelector('form');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);
 form.elements.provider.value='rows.o';form.elements.result.value='12';form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/5 \/ 13/);
+assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/5 \/ 14/);
 assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:build'),'true');
 dom.window.close();console.log('PASS actual recorded sources/artifacts, independent 3-case build states, missing link stop, transfer and all five progress flags');

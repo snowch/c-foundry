@@ -96,7 +96,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  // Use actual app route dispatch for generic routes whose breadcrumb comes from the visible heading.
  const live=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),lw=live.window,ld=lw.document;
  lw.matchMedia=()=>({matches:false,addEventListener(){}});lw.scrollTo=()=>{};lw.confirm=()=>true;lw.Worker=class{postMessage(){}terminate(){}};
- for(const name of [...sources.slice(0,-2),'manual-pages','manuals','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence',...(baseline?[]:['locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence']),'architecture','visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+name+'.js'));
+ for(const name of [...sources.slice(0,-2),'manual-pages','manuals','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence',...(baseline?[]:['locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence']),'architecture','visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+name+'.js'));
  const generic=['#/course','#/setup','#/workspace','#/linux','#/linux/first-program/'+encodeURIComponent('man 3 printf'),'#/capstone','#/tools/threadsanitizer','#/big-o','#/manual','#/manual/3','#/manual/missing','#/reference/missing','#/architecture',...Object.keys(lw.cMachine.slices).map(id=>'#/architecture/'+id),'#/not-a-route'];
  if(!short)generic.push(...Object.keys(lw.C_MANUAL_PAGES).map(id=>'#/manual/'+id),...Object.keys(lw.lessonReferences.catalog).map(id=>'#/reference/'+id));
  for(const hash of generic){
