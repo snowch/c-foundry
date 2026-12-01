@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 13,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-01T03:31:58.000Z",
   "role": "implementation",
   "started_at": "2026-12-01T03:31:58.000Z",
-  "heartbeat_at": "2026-12-01T03:45:48.000Z",
-  "expires_at": "2026-12-01T04:05:48.000Z",
-  "finished_at": null,
-  "outcome": "Resolve #110 independent index-path oracle finding; inspect other exact heads.",
+  "heartbeat_at": "2026-12-01T03:47:16.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-01T03:47:16.000Z",
+  "outcome": "Fixed #110 CHANGES_REQUESTED: reproduced two false-pass mutations and added portable test-only actual selected index API observer to learner runner; both fail at intended observed point assertion, all 6 controls, cumulative GCC, sanitizer, exact static/build/browser and actual guest GCC/Clang/edited six module checks passed. Exact c8bbd0f handoff; hosted 10 complete success, remaining pending. #109/#111 each 13 required jobs successful, review agent eligible; no implementation merge. Verified accepted #108 main deployment all 14 jobs success, observed slower repeat and documented #104 with accurate timing/cache data. Three slots remain occupied; no new PR.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -129,7 +129,10 @@
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7298819374",
     "https://github.com/snowch/c-foundry/actions/runs/46558997719",
     "https://github.com/snowch/c-foundry/pull/110#issuecomment-7299549283",
-    "https://github.com/snowch/c-foundry/pull/111#issuecomment-7299559832"
+    "https://github.com/snowch/c-foundry/pull/111#issuecomment-7299559832",
+    "https://github.com/snowch/c-foundry/pull/110#issuecomment-7300057472",
+    "https://github.com/snowch/c-foundry/actions/runs/46569617363",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7299886582"
   ],
   "recovery_history": [
     {
