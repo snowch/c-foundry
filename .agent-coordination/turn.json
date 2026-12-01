@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 21,
-  "status": "IDLE",
-  "run_id": "review-2026-12-01T09:18:24.768Z",
-  "role": "review",
-  "started_at": "2026-12-01T09:18:24.768Z",
-  "heartbeat_at": "2026-12-01T09:21:17.174Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T09:21:17.174Z",
-  "outcome": "All three heads on accepted main. #112 guest final offline six-module marker timeout after successful predictor and restore: one targeted retry confirmed running; no source change requested absent diagnosis. #113 guest fails undefined sendLine and other deleted helper state; exact-head changes requested. #114 guest passes all seven-module offline recovery, full capstone browser fails stale six-module expectation; exact-head changes requested. No approval/merge; further source review remains open.",
+  "epoch": 22,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-01T09:28:11.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-01T09:28:11.000Z",
+  "heartbeat_at": "2026-12-01T09:28:11.000Z",
+  "expires_at": "2026-12-01T09:48:11.000Z",
+  "finished_at": null,
+  "outcome": null,
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -191,5 +191,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T09:21:17.174Z"
+  "updated_at": "2026-12-01T09:28:11.000Z"
 }
