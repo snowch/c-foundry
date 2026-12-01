@@ -84,11 +84,15 @@ async function verifyFileEditor(page, url, frame) {
  assert.equal(restored.exit,0);
  assert.match(restored.output,/^Ada$/m);
  assert.doesNotMatch(restored.output,/^fseek:/m);
- await picker.selectOption(otherPath);
- assert.equal(await editor.inputValue(),unrelated);
+ async function assertUnrelatedDraft() {
+  await picker.selectOption(otherPath);
+  assert.equal(await editor.inputValue(),unrelated);
+ }
+ await assertUnrelatedDraft();
  await page.locator('#linux-return').tap();
  assert.equal(new URL(page.url()).hash,'#/chapter/files-bytes/1');
  console.log('PASS File I/O learner launch, original and edited GCC/Clang runs, guest exit, restore and unrelated draft');
+ return { sendLine, assertUnrelatedDraft };
 }
 module.exports = verifyFileEditor;
 

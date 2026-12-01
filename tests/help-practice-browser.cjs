@@ -239,7 +239,8 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
  assert.deepEqual(errors,[]);console.log('PASS actual Linux touch search, page/swipe controls, q button, visible exits, phone/tablet TTY resize, retained guest and return to saved learning task');
 
  // Reuse the live guest for the File I/O lesson's source-editor journey.
- await require('./linux-source-editor-guest.cjs')(page,url,frame);
+ const verifyFileEditor = require('./linux-source-editor-guest.cjs');
+ const { sendLine, assertUnrelatedDraft } = await verifyFileEditor(page, url, frame);
  await page.goto(url+'#/chapter/first-program/6');
  assert.equal(await page.locator('#editor').inputValue(),errorsDraft);
 
@@ -275,8 +276,7 @@ const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=re
    assert.match(output,/^accepted=2 records=2$/m);
   }
  }
- await picker.selectOption(otherPath);
- assert.equal(await editor.inputValue(),unrelated);
+ await assertUnrelatedDraft();
  await page.goBack();
  assert.equal(new URL(page.url()).hash,'#/reference/manual-attributes');
  await exercise.waitFor();
