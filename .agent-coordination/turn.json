@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 40,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T01:28:56.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T01:28:56.000Z",
-  "heartbeat_at": "2026-12-02T01:38:20.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T01:38:20.000Z",
-  "outcome": "Corrected #116 exact head 154c0f41d6421e862b63b312184841d6f7ce4f4a after reproducing premature wrapped echoed marker in pinned actual guest (155ms before C output; real prior GCC 79.334s). Unique split BEGIN/EXIT frames, complete-line numeric exit and independent 8-row/negative-control oracle, early failure artifact. Actual corrected GCC/Clang both exit 0 locally, static regression/derived checks passed; exact CI in progress. #115 integrated CI success awaiting independent review, #114 pending. All three slots occupied, no competing work or CI wait.",
+  "epoch": 41,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T02:25:06.866Z",
+  "role": "review",
+  "started_at": "2026-12-02T02:25:06.866Z",
+  "heartbeat_at": "2026-12-02T02:25:06.866Z",
+  "expires_at": "2026-12-02T02:45:06.866Z",
+  "finished_at": null,
+  "outcome": "Review integrated #114/#115 and #116 correction",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -234,5 +234,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T01:38:20.000Z"
+  "updated_at": "2026-12-02T02:25:06.866Z"
 }
