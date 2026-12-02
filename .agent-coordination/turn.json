@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 47,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T05:12:37.824Z",
   "role": "review",
   "started_at": "2026-12-02T05:12:37.824Z",
-  "heartbeat_at": "2026-12-02T05:12:37.824Z",
-  "expires_at": "2026-12-02T05:32:37.824Z",
-  "finished_at": null,
-  "outcome": "Review current #116/#117 exact heads",
+  "heartbeat_at": "2026-12-02T05:12:45.407Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T05:12:45.407Z",
+  "outcome": "#117 exact head b63c8a00270536d89d3bee19f061599c3a6e13b6 CHANGES_REQUESTED: unreadable session draft at startup can be overwritten or removed by route auto-save; regression and recovery requested. #116 integrated head 8e40210882e0cf761d9a8517285c14a6070d96e5: 11 CI jobs passed, guest/aggregate pending; no merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -229,7 +229,8 @@
     "https://github.com/snowch/c-foundry/actions/runs/46811298782",
     "https://github.com/snowch/c-foundry/pull/117",
     "https://github.com/snowch/c-foundry/pull/117#issuecomment-7335247974",
-    "https://github.com/snowch/c-foundry/actions/runs/46812213233"
+    "https://github.com/snowch/c-foundry/actions/runs/46812213233",
+    "https://github.com/snowch/c-foundry/pull/117#issuecomment-7335696846"
   ],
   "recovery_history": [
     {
@@ -251,5 +252,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T05:12:37.824Z"
+  "updated_at": "2026-12-02T05:12:45.407Z"
 }
