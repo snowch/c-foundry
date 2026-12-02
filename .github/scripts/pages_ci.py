@@ -9,10 +9,24 @@ import shlex
 import shutil
 import subprocess
 import tempfile
+import time
 
 
-JOB_NAMES = ("static-checks", "browser-checks", "guest-checks")
-SITE_JOBS = ("browser-checks", "guest-checks")
+# The existing local command remains the complete sequential coverage
+# manifest. Hosted jobs partition it without skipping any substantive stage.
+GUEST_LOCAL = (
+    ("node", "tests/linux-upload-guest.cjs"),
+    ("node", "tests/self-hosted-linux.cjs", "c"),
+    ("node", "tests/help-practice-browser.cjs"),
+)
+GUEST_SHARDS = {
+    "guest-upload-checks": GUEST_LOCAL[0],
+    "guest-architecture-checks": GUEST_LOCAL[1] + ("architecture",),
+    "guest-checks": GUEST_LOCAL[1] + ("tinydb",),
+    "guest-help-checks": GUEST_LOCAL[2],
+}
+JOB_NAMES = ("static-checks", "browser-checks", *GUEST_SHARDS)
+SITE_JOBS = ("browser-checks", *GUEST_SHARDS)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -38,17 +52,29 @@ def command_plan(scripts):
                 "Unmapped browser command: " + repr(command))
     require(len({command[1] for command in checks}) == len(checks),
             "Duplicate browser test")
+    guest = tuple(tuple(shlex.split(part)) for part in scripts["test:linux"].split("&&"))
+    require(guest == GUEST_LOCAL,
+            "Unmapped or reordered guest command: update and review the exact shard manifest")
     return {
         "static-checks": [["npm", "test"]],
         "browser-checks": checks + [["npm", "run", "test:hub"]],
-        "guest-checks": [["npm", "run", "test:linux"]],
+        **{name: [list(command)] for name, command in GUEST_SHARDS.items()},
     }
 
 
 def run_checks(commands, runner=subprocess.run):
     for command in commands:
         print("+", shlex.join(command), flush=True)
-        runner(command, check=True)
+        began = time.monotonic()
+        status = "failure"
+        try:
+            runner(command, check=True)
+            status = "success"
+        finally:
+            print("CI command timing:", json.dumps({
+                "command": command, "status": status,
+                "elapsed_seconds": round(time.monotonic() - began, 3)
+            }), flush=True)
 
 
 def asset_paths(assets):
@@ -140,8 +166,9 @@ def verify_gate(needs):
     for name in JOB_NAMES:
         require(needs[name].get("result") == "success", "CI dependency failed: " + name)
     sites = [needs[name].get("outputs", {}).get("site", "") for name in SITE_JOBS]
-    require(all(SHA256.fullmatch(site) for site in sites) and sites[0] == sites[1],
-            "Browser and guest did not test identical site bytes")
+    require(all(isinstance(site, str) and SHA256.fullmatch(site) for site in sites)
+            and len(set(sites)) == 1,
+            "Browser and every guest shard did not test identical site bytes")
 
 
 def main():
