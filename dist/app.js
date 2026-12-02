@@ -9,12 +9,16 @@
     }catch(_){return {readable:false,saved:null};}
   }
   function readTab(){
-    const saved=readStore('sessionStorage').saved;
-    if(!saved)return null;
-    return saved.kind==='tab-draft'&&saved.data&&saved.base?saved:{data:saved,base:null};
+    const {readable,saved}=readStore('sessionStorage');
+    const record=saved?.kind==='tab-draft'&&saved.data&&saved.base?saved:{data:saved,base:null};
+    return {readable,data:record.data,base:record.base};
   }
-  function readSaved(storage){return storage==='sessionStorage'?readTab()?.data||null:readStore(storage).saved;}
+  function readSaved(storage){return storage==='sessionStorage'?readTab().data:readStore(storage).saved;}
   const initialTab=readTab(),initialLocal=readSaved('localStorage');
+  // If startup could not inspect this tab's saved draft, its contents may
+  // differ from the displayed durable copy. Do not reconcile or remove it
+  // based on that incomplete startup state, even if access later recovers.
+  const reloadToRecoverTab=!initialTab.readable;
   // A tab fallback includes its last observed persistent base, so promotion
   // can reconcile changes made in other tabs while this tab was session-only.
   let durableBase=initialTab?.base||initialLocal||{};
@@ -33,9 +37,21 @@
   let worker,timer,busy=false,mode='run',runLesson,runSnapshot,toastTimer,view='lab',currentRoute='',inlineActive=false,activeFile='main.c',hasOutput=false;
   const assessments={hello:'Explain what main and printf each do.',loops:'Explain why the loop includes n and what happens for n = 0.',pointers:'Explain why temp must keep its own copy of the first value.',heap:'Output checks cannot verify ownership. Confirm that every successful allocation is freed exactly once, including error paths.',search:'Output checks cannot establish that you used binary search. Explain the sorted-input requirement and how every iteration shrinks the interval.',sort:'Output checks cannot establish insertion sort or its complexity. Explain the sorted-prefix invariant and why shifting can take quadratic time.',rows:'Explain the width limit and the zero terminator in the name field.',query:'Explain why find_row returns an index, how duplicates are detected, and what happens when the table is full.'};
   let baseline=JSON.parse(JSON.stringify(state));
+  function reportDraftSave(warning){
+    $('save-state').textContent=warning||'Saved in this browser.';
+    $('editor-save-warning').textContent=warning;
+    $('editor-save-warning').hidden=!warning;
+  }
   function save(){
+    const currentTab=readTab();
+    if(reloadToRecoverTab||!currentTab.readable){
+      reportDraftSave(reloadToRecoverTab?
+        'The saved tab draft could not be read at startup. Changes are not being saved. Export new sources and copy any new input, then reload when browser storage is available.':
+        'The saved tab draft could not be read. Changes are not being saved. Restore browser storage access, then edit again to retry. Export sources and copy input before leaving.');
+      return false;
+    }
     const local=readStore('localStorage');
-    const latest=local.readable?(local.saved||{}):readSaved('sessionStorage');
+    const latest=local.readable?(local.saved||{}):currentTab.data;
     const mergeBase=local.readable?durableBase:baseline;
     const active=LESSONS[selected],wasLegacy=legacyDraft(active);
     if(latest){
@@ -78,21 +94,24 @@
         localStorage.setItem(storageKey,value);
         if(JSON.stringify(readSaved('localStorage'))===value){
           durableBase=JSON.parse(value);
-          try{sessionStorage.removeItem(storageKey);}catch(_){}
-          try{durable=sessionStorage.getItem(storageKey)===null;}catch(_){}
+          // Never clear an unreadable session record, including a read
+          // failure after the persistent write.
+          if(readTab().readable){
+            try{sessionStorage.removeItem(storageKey);}catch(_){}
+            try{durable=sessionStorage.getItem(storageKey)===null;}catch(_){}
+          }
         }
       }catch(_){}
     }
-    if(!durable){
+    if(!durable&&readTab().readable){
       const record=JSON.stringify({kind:'tab-draft',data:state,base:durableBase});
       try{sessionStorage.setItem(storageKey,record);tab=sessionStorage.getItem(storageKey)===record;}catch(_){}
     }
-    const saved=(durable||tab)&&JSON.stringify(readSaved('sessionStorage')||readSaved('localStorage'))===value;
+    const confirmedTab=readTab();
+    const saved=(durable||tab)&&confirmedTab.readable&&JSON.stringify(confirmedTab.data||readSaved('localStorage'))===value;
     const warning=!saved?'Storage unavailable. Use Export in Editor tools before leaving this page to keep a copy.':
       !durable?'Draft saved for this tab. Use Export in Editor tools before closing the tab to keep a copy.':'';
-    $('save-state').textContent=warning||'Saved in this browser.';
-    $('editor-save-warning').textContent=warning;
-    $('editor-save-warning').hidden=!warning;
+    reportDraftSave(warning);
     // Do not mark unsaved changes as the merge baseline: the next save would
     // otherwise treat those changes as unchanged and replace them with stale data.
     if(saved)baseline=JSON.parse(value);
@@ -428,6 +447,6 @@
   $('course-outline-button').onclick=()=>{const heading=$('course-outline-title');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
   window.addEventListener('hashchange',renderRoute);
   $('runtime-reload').onclick=()=>window.cFoundryRunner?.recovery.reload();
-  window.cFoundryApp={practiceContext,saveForRestart(){if(busy)throw Error('Wait for the current program to finish.');if(!save()||lessonCompletion.total().unsaved||practiceCompletion.total().unsaved)throw Error('Your source, input or completion could not be saved. Export your files before reloading.');const expected=JSON.stringify(state);if(JSON.stringify(readSaved('sessionStorage')||readSaved('localStorage'))!==expected)throw Error('The browser did not keep the saved draft. Export your files before reloading.');},snapshot(){return {output:$('output').textContent,context:$('output-context').textContent,hasOutput,activeFile};},restore(value){if(!value)return;if(Object.hasOwn(sourceFiles(),value.activeFile))showFile(value.activeFile);$('output').textContent=value.output;hasOutput=value.hasOutput;outputContext(value.context);},savePrediction(id,text){state.predictions[id]=text;save();},prediction(id){return state.predictions[id]||'';}};
+  window.cFoundryApp={practiceContext,saveForRestart(){if(busy)throw Error('Wait for the current program to finish.');if(!save()||lessonCompletion.total().unsaved||practiceCompletion.total().unsaved)throw Error('Your source, input or completion could not be saved. '+(reloadToRecoverTab?$('save-state').textContent:'Export your files before reloading.'));const expected=JSON.stringify(state);const currentTab=readTab();if(!currentTab.readable||JSON.stringify(currentTab.data||readSaved('localStorage'))!==expected)throw Error('The browser did not keep the saved draft. Export your files before reloading.');},snapshot(){return {output:$('output').textContent,context:$('output-context').textContent,hasOutput,activeFile};},restore(value){if(!value)return;if(Object.hasOwn(sourceFiles(),value.activeFile))showFile(value.activeFile);$('output').textContent=value.output;hasOutput=value.hasOutput;outputContext(value.context);},savePrediction(id,text){state.predictions[id]=text;save();},prediction(id){return state.predictions[id]||'';}};
   if(!location.hash)go('/course',true);else renderRoute();
 })();

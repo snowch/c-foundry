@@ -28,3 +28,44 @@ Remaining #13 shared-runtime audit: App status/offline verification and all
 remaining dynamic feedback states, separate Linux terminal/archive and
 guest recovery states, and their full text/label inventories. The existing
 coverage inventory is intentionally not asserted complete.
+
+## Independent startup-read finding and correction
+
+Independent review of `b63c8a00270536d89d3bee19f061599c3a6e13b6`
+identified a distinct path: route initialization automatically calls save even
+before an edit. Actual Chromium reproduction on that head used durable A,
+session-only B and a reload init script failing only the session draft getter.
+The raw record originally contained B/input B; initialization replaced it with
+A/input A while reporting storage unavailable. No learner data was used.
+
+The actual app now retains session-read status, distinguishes inaccessible
+from absent, and refuses all app-draft store writes during an unresolved
+startup. A startup with unknown session contents remains blocked even after
+reads recover: the user must export newly edited sources and copy any new
+input before expressly reloading with access restored. This avoids choosing
+between unknown saved B and edits made against the displayed durable A.
+Managed restart is vetoed and does not create a reading snapshot. The
+session and durable raw records remain byte-identical across initialization,
+route changes, repeated restart attempts and new edits.
+
+New authored feedback, verified in the visible existing status region:
+
+- Startup: “The saved tab draft could not be read at startup. Changes are not
+  being saved. Export new sources and copy any new input, then reload when
+  browser storage is available.”
+- Read failure after successful initialization: “The saved tab draft could not
+  be read. Changes are not being saved. Restore browser storage access, then
+  edit again to retry. Export sources and copy input before leaving.”
+- Managed restart retains its failure prefix and includes the startup
+  recovery guidance when that specific condition blocks the save.
+
+The new current-version browser regression creates both A and B through the
+actual source/Input controls. It verifies raw storage by the original getter,
+including zero app-key mutations before any learner edit (the former-head
+negative control), a second real tab's independent durable change, visible
+warning and keyboard export of new C, and ordinary explicit reload without a
+transient snapshot restoring B/input B and the independent reading/completion.
+A separate in-place test checks both a read failure before save and a read
+failure immediately after a successful durable write; neither may clear or
+replace the unreadable session record. After reads recover, retry preserves
+the newer current source and input through ordinary reload.

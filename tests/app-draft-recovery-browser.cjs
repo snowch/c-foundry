@@ -118,6 +118,143 @@ async function runAppDraftRecovery(browser,url) {
    await ctx.close();
    console.log('PASS same-version restart and independent reading:',scenario);
   }
+  // A reload-time session read failure is not an empty session. Create the
+  // only current copy through the actual editor before any fault at startup.
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
+  const page=await ctx.newPage();
+  try{
+   await page.goto(url+'#/chapter/first-program/1');
+   await page.locator('#editor').fill('/* original independent reading */\nint main(void){return 0;}');
+   await page.locator('[data-lesson-complete]').check();
+   await page.goto(url+'#/lesson/hello');
+   const write=async n=>{
+    await page.locator('#editor').fill(draft(n));
+    if(!await page.locator('#stdin').isVisible())await page.locator('[data-console=input]').click();
+    await page.locator('#stdin').fill('input '+n);
+   };
+   await write(10);
+   await page.evaluate(k=>{
+    const set=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(name,value){
+     if(name===k&&this===localStorage)throw Error('controlled local write failure');
+     return set.call(this,name,value);
+    };
+   },key);
+   await write(20);
+   const rawTab=await page.evaluate(k=>sessionStorage.getItem(k),key);
+   assert.equal(JSON.parse(rawTab).data.drafts.hello,draft(20));
+   assert.equal(JSON.parse(rawTab).data.inputs.hello,'input 20');
+   const other=await ctx.newPage();
+   await other.goto(url+'#/chapter/first-program/1');
+   const otherSource='/* later independent reading */\nint main(void){return 0;}';
+   await other.locator('#editor').fill(otherSource);
+   const durableRaw=await other.evaluate(k=>localStorage.getItem(k),key);
+   assert.equal(JSON.parse(durableRaw).drafts.hello,draft(10));
+   await other.close();
+
+   await page.evaluate(()=>sessionStorage.setItem('test:session-read-failure','1'));
+   await page.addInitScript(k=>{
+    const get=Storage.prototype.getItem,set=Storage.prototype.setItem,remove=Storage.prototype.removeItem;
+    window.blockTabRead=get.call(sessionStorage,'test:session-read-failure')==='1';
+    window.rawDrafts=()=>({session:get.call(sessionStorage,k),local:get.call(localStorage,k)});
+    window.draftWrites=[];
+    Storage.prototype.getItem=function(name){
+     if(name===k&&this===sessionStorage&&blockTabRead)throw Error('controlled session read failure');
+     return get.call(this,name);
+    };
+    Storage.prototype.setItem=function(name,value){
+     if(name===k)draftWrites.push(['set',this===sessionStorage?'session':'local']);
+     return set.call(this,name,value);
+    };
+    Storage.prototype.removeItem=function(name){
+     if(name===k)draftWrites.push(['remove',this===sessionStorage?'session':'local']);
+     return remove.call(this,name);
+    };
+   },key);
+   await page.reload();await page.locator('#editor').waitFor();
+   // Negative control: the former head's route auto-save replaced this
+   // exact raw tab record with durable A before any learner edit.
+   assert.deepEqual(await page.evaluate(()=>rawDrafts()),{session:rawTab,local:durableRaw});
+   assert.deepEqual(await page.evaluate(()=>draftWrites),[]);
+   assert.equal(await page.locator('#editor').inputValue(),draft(10));
+   assert.equal(await page.locator('#stdin').inputValue(),'input 10');
+   assert.match(await page.locator('#save-state').textContent(),/could not be read at startup.*not being saved.*reload/);
+   assert.equal(await page.locator('#editor-save-warning').isVisible(),true);
+   assert.equal(await page.locator('#editor-save-warning').getAttribute('role'),'status');
+   await page.goto(url+'#/lesson/numbers');
+   await page.goto(url+'#/lesson/hello');
+   const save=()=>page.evaluate(()=>{try{cFoundryReadingState.save();return '';}catch(e){return e.message;}});
+   assert.match(await save(),/could not be saved/);
+   await write(30);
+   // The current page cannot safely merge an incomplete startup even if
+   // access recovers. Export new edits, then recover the original tab.
+   await page.evaluate(()=>{blockTabRead=false;sessionStorage.removeItem('test:session-read-failure');});
+   assert.match(await save(),/could not be saved/);
+   assert.equal(await page.evaluate(()=>sessionStorage.getItem('c-foundry:reading-snapshot')),null);
+   assert.deepEqual(await page.evaluate(()=>rawDrafts()),{session:rawTab,local:durableRaw});
+   assert.deepEqual(await page.evaluate(()=>draftWrites),[]);
+   assert.equal(await page.locator('#stdin').inputValue(),'input 30');
+   await page.locator('#editor-tools summary').focus();
+   await page.keyboard.press('Enter');
+   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#download-button').click()]);
+   assert.equal(fs.readFileSync(await download.path(),'utf8'),draft(30));
+
+   // Explicit ordinary reload after restored reads, no transient snapshot.
+   await page.reload();await page.locator('#editor').waitFor();
+   assert.equal(await page.locator('#editor').inputValue(),draft(20));
+   assert.equal(await page.locator('#stdin').inputValue(),'input 20');
+   assert.equal(await page.locator('#save-state').textContent(),'Saved in this browser.');
+   const recovered=await page.evaluate(()=>rawDrafts());
+   assert.equal(recovered.session,null);
+   const final=JSON.parse(recovered.local);
+   assert.equal(final.drafts.hello,draft(20));
+   assert.equal(final.inputs.hello,'input 20');
+   for(const [id,source] of Object.entries(JSON.parse(durableRaw).drafts))if(id!=='hello')assert.equal(final.drafts[id],source);
+   await page.goto(url+'#/chapter/first-program/1');
+   assert.equal(await page.locator('#editor').inputValue(),otherSource);
+   assert.equal(await page.locator('[data-lesson-complete]').isChecked(),true);
+   console.log('PASS unreadable session at startup: untouched raw records, truthful warning, blocked restart, current export and explicit reload recovery');
+
+   // A read failure that starts inside an already initialized page must not
+   // overwrite the known tab record either, but can safely retry in-place.
+   await page.goto(url+'#/lesson/hello');
+   await page.evaluate(k=>{
+    const set=Storage.prototype.setItem;
+    window.failLocalWrite=true;window.failTabAfterLocalWrite=false;
+    Storage.prototype.setItem=function(name,value){
+     if(name===k&&this===localStorage&&failLocalWrite)throw Error('controlled local write failure');
+     const result=set.call(this,name,value);
+     if(name===k&&this===localStorage&&failTabAfterLocalWrite)blockTabRead=true;
+     return result;
+    };
+   },key);
+   await write(40);
+   const pending=await page.evaluate(()=>rawDrafts());
+   assert.equal(JSON.parse(pending.session).data.drafts.hello,draft(40));
+   await page.evaluate(()=>{failLocalWrite=false;blockTabRead=true;draftWrites.length=0;});
+   await write(50);
+   assert.match(await page.locator('#save-state').textContent(),/could not be read.*not being saved.*retry/);
+   assert.match(await save(),/could not be saved/);
+   assert.deepEqual(await page.evaluate(()=>rawDrafts()),pending);
+   assert.deepEqual(await page.evaluate(()=>draftWrites),[]);
+   // Now fail reads only after the durable write. The stale but unreadable
+   // tab copy is still preserved rather than blindly cleared or replaced.
+   await page.evaluate(()=>{blockTabRead=false;failTabAfterLocalWrite=true;});
+   assert.match(await save(),/could not be saved/);
+   const afterWrite=await page.evaluate(()=>rawDrafts());
+   assert.equal(afterWrite.session,pending.session);
+   assert.equal(JSON.parse(afterWrite.local).drafts.hello,draft(50));
+   assert.equal(JSON.parse(afterWrite.local).inputs.hello,'input 50');
+   assert.deepEqual(await page.evaluate(()=>draftWrites),[['set','local']]);
+   await page.evaluate(()=>{blockTabRead=false;failTabAfterLocalWrite=false;});
+   assert.equal(await save(),'');
+   assert.equal(await page.evaluate(()=>rawDrafts().session),null);
+   await page.evaluate(()=>sessionStorage.removeItem('c-foundry:reading-snapshot'));
+   await page.reload();await page.locator('#editor').waitFor();
+   assert.equal(await page.locator('#editor').inputValue(),draft(50));
+   assert.equal(await page.locator('#stdin').inputValue(),'input 50');
+   console.log('PASS session read failure during editing and after durable write: no destructive session mutation, verified in-place retry');
+  }finally{await ctx.close();}
 }
 module.exports={runAppDraftRecovery};
 if(require.main===module)(async()=>{
