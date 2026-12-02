@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 89,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T23:31:37.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T23:31:37.000Z",
-  "heartbeat_at": "2026-12-02T23:35:31.000Z",
-  "expires_at": "2026-12-02T23:55:31.000Z",
-  "finished_at": null,
-  "outcome": "Integrate accepted #123 into #125; initiate separate #104 actual advisory measurement.",
+  "heartbeat_at": "2026-12-02T23:37:48.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T23:37:48.000Z",
+  "outcome": "Integrated accepted #123 main a4f02d59 into #125 exact bc3a642ec273884c600195b1751f55d2b32bde8c, identical previously tested pairwise tree; 12+9 mapping, all four derived and exact 6206 historical delta passed on new checkout. READY fresh full CI 46995938374 pending. #104 hosted pilot: docs-only 1f7f8e0b CI 46996098884 running (actual plan succeeded); shared runner comment control 4ab86e1b CI 46996128898 expected failure, actual hosted log proves full-required and no advisory pass. Baseline raw timing evidence posted, no speed claim pending docs result. No PR or merge for probe branches. Chapter35 depends on #125 acceptance; #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -353,7 +353,12 @@
     "https://github.com/snowch/c-foundry/pull/125#issuecomment-7361064723",
     "https://github.com/snowch/c-foundry/actions/runs/46987673271",
     "https://github.com/snowch/c-foundry/commit/a4f02d59f4fd34f07f0d0c9a9ee5624ea9557aa5",
-    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7361835324"
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7361835324",
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7362191400",
+    "https://github.com/snowch/c-foundry/actions/runs/46995938374",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7362228846",
+    "https://github.com/snowch/c-foundry/actions/runs/46996098884",
+    "https://github.com/snowch/c-foundry/actions/runs/46996128898"
   ],
   "recovery_history": [
     {
@@ -375,5 +380,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T23:35:31.000Z"
+  "updated_at": "2026-12-02T23:37:48.000Z"
 }
