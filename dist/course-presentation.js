@@ -178,8 +178,8 @@
     if (isPart) {
       const part = current.part;
       partPage.innerHTML = foundryHub.overview(part, done, last(), "#/course");
-      if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–7</a> — implement an owned table, two parsed statements, portable save/load, packed pages, an ordered index and bounded interval planning.</p>');
-      if(part.number===6)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Continue your TinyDB project</a> — pack rows, index keys, plan an access path and replay complete transactions in checkpoints 4 through 7.</p>');
+      if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–8</a> — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery and a bounded assembled application.</p>');
+      if(part.number===6)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Continue your TinyDB project</a> — pack rows, index keys, plan an access path, replay complete transactions and assemble the application in checkpoints 4 through 8.</p>');
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);
         section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice marked complete</span>':''}</a>`).join(' · ')+'</p>');

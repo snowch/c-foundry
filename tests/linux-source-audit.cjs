@@ -89,6 +89,7 @@ async function inventory(old=false,mutation=null){
     ['larger-programs','make project PROJECT=record-store','native/projects/record-store/store.c'],
     ['files-bytes','make project PROJECT=binary-record','native/projects/binary-record/record.c'],
     ['recovery','make project PROJECT=tinydb-recovery','native/projects/tinydb/recovery.c'],
+    ['ship','make project PROJECT=tinydb-app','native/projects/tinydb/app.c'],
     ['ship','make debug-lab LAB=tinydb','native/debugging/tinydb/main.c'],
     ['threads','make example EXAMPLE=threads-1',first]]){
     go(chapter,command);assert.equal($('linux-source-file').value,path,command+' must select its own source');
@@ -120,7 +121,8 @@ async function run(){
   ['Tab trap',code=>code.replace("  $('linux-source-download').onclick", "  $('linux-source-code').onkeydown=e=>{if(e.key==='Tab')e.preventDefault();};\n  $('linux-source-download').onclick"),'focus must allow ordinary Tab'],
   ['import masks storage failure',code=>code.replace("status(saved?'Imported draft for '+target+' and saved it in this browser. Guest file unchanged.':'Storage unavailable. Imported draft for '+target+' stays in this session only; download it to keep it. Guest file unchanged.');","status('Imported.');"),'failed import must disclose session-only storage'],
   ['reset masks failure',code=>code.replace("catch(_){status('Could not reset the browser draft. Previous editor text kept; guest unchanged.'+(unsavedSources.has(currentSource)?' Download the session-only draft to keep it.':''));return;}","catch(_){}"),'reset failure must be reported'],
-  ['recovery project missing its source',code=>code.replace("    'tinydb-recovery':'native/projects/tinydb/recovery.c'",""),'make project PROJECT=tinydb-recovery must select its own source']
+  ['recovery project missing its source',code=>code.replace("'tinydb-recovery':'native/projects/tinydb/recovery.c'","'tinydb-recovery':''"),'make project PROJECT=tinydb-recovery must select its own source'],
+  ['app project missing its source',code=>code.replace("'tinydb-app':'native/projects/tinydb/app.c'","'tinydb-app':''"),'make project PROJECT=tinydb-app must select its own source']
  ]){
   await assert.rejects(()=>inventory(false,mutate),e=>e.message.includes(expected),label);
   console.log('PASS Linux editor negative control: '+label);

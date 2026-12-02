@@ -42449,6 +42449,83 @@
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/linux-context",
+      "original": null,
+      "replacement": "Chapter 30: Final project: ship your database",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-app",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/linux-return",
+      "original": null,
+      "replacement": "← Return to Final project: ship your database",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__app.c ~/work/c-foundry/native/projects/tinydb/app.c && cd ~/work/c-foundry && make project PROJECT=tinydb-app",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/app.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/return destination",
+      "original": null,
+      "replacement": "#/chapter/ship",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/app.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/ship/make project PROJECT=tinydb-app/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
     }
   ]
 }

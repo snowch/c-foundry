@@ -7,7 +7,8 @@ const write=process.argv.includes('--write'),baseline=process.argv.includes('--b
 const recorded=write?null:JSON.parse(fs.readFileSync(path,'utf8'));
 const historical=()=>JSON.parse(execFileSync('git',['show',base+':'+inventory],{encoding:'utf8',maxBuffer:16*1024*1024})).items.filter(r=>r.replacement!==null);
 const previous=write?historical():recorded.items.filter(r=>r.original!==null).map(r=>({...r,replacement:r.original}));
-const current=JSON.parse(fs.readFileSync(inventory,'utf8')).items.filter(r=>r.replacement!==null);
+const successor='docs/course-audit/tinydb-app-delta.json';
+const current=fs.existsSync(successor)?JSON.parse(fs.readFileSync(successor,'utf8')).items.filter(r=>r.original!==null).map(r=>({...r,replacement:r.original})):JSON.parse(fs.readFileSync(inventory,'utf8')).items.filter(r=>r.replacement!==null);
 const oldMap=new Map(previous.map(r=>[key(r),r.replacement])),newMap=new Map(current.map(r=>[key(r),r.replacement]));
 if(baseline)assert.deepEqual(oldMap,new Map(historical().map(r=>[key(r),r.replacement])));
 function rationale(r){
@@ -22,3 +23,5 @@ if(write)fs.writeFileSync(path,JSON.stringify(expected,null,2)+'\n');
 assert.deepEqual(JSON.parse(fs.readFileSync(path,'utf8')),expected);
 const changed=structuredClone(expected);changed.items[0].rationale='unreviewed';assert.throws(()=>assert.deepEqual(changed,expected));
 console.log('PASS exact TinyDB recovery delta: '+expected.items.length+' fields against prior checkpoint inventory');
+
+if(!write)require('./tinydb-app-delta.cjs');

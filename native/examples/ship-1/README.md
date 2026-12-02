@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.1 End-to-end SQL tests
 
-An end-to-end test starts with supported SQL text and checks its logical table or result effects, while smaller component tests locate failures.
+An end-to-end test starts with supported SQL text and checks its logical table or result effects, while smaller component tests locate failures. Use the independent assembled application caller to check the real student parser and executor, not only this separate fixture.
 
 Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
