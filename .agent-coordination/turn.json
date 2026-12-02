@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 83,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T21:14:07.244Z",
   "role": "review",
   "started_at": "2026-12-02T21:14:07.244Z",
-  "heartbeat_at": "2026-12-02T21:14:07.244Z",
-  "expires_at": "2026-12-02T21:34:07.244Z",
-  "finished_at": null,
-  "outcome": "Reviewing exact-head integration gates for #123 and #124",
+  "heartbeat_at": "2026-12-02T21:15:17.240Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T21:15:17.240Z",
+  "outcome": "#124 independently verified exact approved head 5f2e6b3de3263d52b8185f317bffce21cf3a03d6, 16/16 current PR contexts clean, guarded merge verified fb060db700bf24724e15bc836c8ae14a25b79ac7. #123 formerly green exact head now ahead 1 behind 2; integration handoff posted. #104 remains open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -337,7 +337,9 @@
     "https://github.com/snowch/c-foundry/pull/124#issuecomment-7358360261",
     "https://github.com/snowch/c-foundry/actions/runs/46958105695/attempts/2",
     "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143772350451",
-    "https://github.com/snowch/c-foundry/pull/124#issuecomment-7358657452"
+    "https://github.com/snowch/c-foundry/pull/124#issuecomment-7358657452",
+    "https://github.com/snowch/c-foundry/commit/fb060db700bf24724e15bc836c8ae14a25b79ac7",
+    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7359012990"
   ],
   "recovery_history": [
     {
@@ -359,5 +361,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T21:14:07.244Z"
+  "updated_at": "2026-12-02T21:15:17.240Z"
 }
