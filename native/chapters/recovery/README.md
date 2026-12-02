@@ -135,7 +135,7 @@ No. Process memory can disappear without a persistent recovery protocol.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/1). Change update(&tx,1,1) to update(&tx,1,50). Predict working=50,2 live=90,80 and unchanged rollback/second commit. Restore; replace the first rollback(&tx); with if(!commit(&tx))return 1; and rename after_rollback= to after_first_commit=. Both tentative scores become visible together; the later transaction still commits 95,85.
 
-**Extend the example:** Use the independent transaction fixture to check all logical row fields, rejected lifecycle transitions and a failed update that leaves the transaction active rather than auto-aborting.
+**Extend the example:** Use the independent transaction fixture to check all logical row fields, rejected lifecycle transitions and a failed update that leaves the transaction active rather than auto-aborting. In checkpoint 7, distinguish a transaction's working rows from the durable bytes supplied to replay. At prefix 31, name the two edited working rows and the two unchanged visible base rows.
 
 ### References and help
 
@@ -283,7 +283,7 @@ Exclusive mutation ownership. The same live state must not be concurrently mutat
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/2). Insert rollback(&first); immediately before bool overlap=begin(&second,&db);. Rename competing= to after_early_release=. Predict that the second handle starts now (1); the later begin on already active second returns 0. Explain why the subsequent rollback of inactive first cannot release second.
 
-**Extend the example:** Restore. Use the independent fixture to verify two-handle ownership, wrong-state commit, repeated rollback and a new writer admitted after the owner finishes. There is no simultaneous thread execution.
+**Extend the example:** Restore. Use the independent fixture to verify two-handle ownership, wrong-state commit, repeated rollback and a new writer admitted after the owner finishes. There is no simultaneous thread execution. In the checkpoint 7 byte stream, the active transaction owns the staged table. Predict what a second BEGIN before COMMIT must do to the requested replay and the caller's prior destination.
 
 ### References and help
 
@@ -431,7 +431,7 @@ The earlier committed 95. Rollback never publishes its private working table.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/3). Change update(&tx,1,95) to update(&tx,1,50). Predict after_commit=50, working=0 live=50 and final committed_score=50 with both invalid indicators 1.
 
-**Extend the example:** Restore. Replace the first combined checked begin/update/commit line with if(!begin(&tx,&db))return 1; then bool missing=!update(&tx,99,1); then printf("missing=%d active=%d\n",missing,tx.active); and then if(!update(&tx,1,95)||!commit(&tx))return 1;. Expect missing=1 active=1, followed by the original outputs. The independent fixture checks all fields.
+**Extend the example:** Restore. Replace the first combined checked begin/update/commit line with if(!begin(&tx,&db))return 1; then bool missing=!update(&tx,99,1); then printf("missing=%d active=%d\n",missing,tx.active); and then if(!update(&tx,1,95)||!commit(&tx))return 1;. Expect missing=1 active=1, followed by the original outputs. The independent fixture checks all fields. Before writing recovery.c, mark the exact commit boundary in the checkpoint 7 fixture. Describe what an open transaction leaves visible and why malformed input leaves both caller outputs unchanged.
 
 ### References and help
 
@@ -623,7 +623,7 @@ After its required log synchronization succeeds. Recovery must be able to find a
 
 **Try:** Edit the example in Browser Linux.  Open native/examples/recovery-4/main.c in Browser Linux, change SET_REC,1,42 to SET_REC,1,17, and Run edited source in Linux. Predict sync_calls_succeeded readback=1 value=17, conditional on successful calls.
 
-**Extend the example:** Run the native contract: injected write/flush/sync failures stop the sequence without successful acknowledgement; an independent named temporary fixture is closed, reopened, read and replayed. These are controlled tests, not a physical crash simulation.
+**Extend the example:** Run the native contract: injected write/flush/sync failures stop the sequence without successful acknowledgement; an independent named temporary fixture is closed, reopened, read and replayed. These are controlled tests, not a physical crash simulation. For checkpoint 7, list what enters db_load and what bytes enter replay. Identify which operation checks a real stream and which one checks a prepared in-memory prefix.
 
 ### References and help
 
@@ -797,7 +797,7 @@ No, a valid matching COMMIT is required. Tentative state remains separate until 
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/5). Change prefix=19 to prefix=24. Predict value=10 status=ok stop=24. Identify COMMIT occupying offsets 16–23. Repeat independently for 23,25 and40; inspect status as well as value.
 
-**Extend the example:** Use the independent prefix fixture with all byte prefixes of two committed transactions and an incomplete third. Invalid full records report their stopping offsets and retain only earlier committed values. This models a byte prefix, not torn sectors or reordered writes.
+**Extend the example:** Use the independent prefix fixture with all byte prefixes of two committed transactions and an incomplete third. Invalid full records report their stopping offsets and retain only earlier committed values. This models a byte prefix, not torn sectors or reordered writes. Trace checkpoint 7 at lengths 30, 34, 44 and 46. Use the declared record boundaries and predict named rows, tail status, commit count and stop offset before revealing the independent answers.
 
 ### References and help
 
@@ -941,7 +941,7 @@ No. Lesson progress is unrelated to the C log and its host persistence protocol.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/6). Change SET_REC,1,7 to SET_REC,1,12. Predict prefix value 0 and after_commit=12. Restore and choose prefix 15,16,23,24 in separate runs; only the complete commit publishes.
 
-**Extend the example:** Design a host adapter naming file/log owner, acknowledgement boundary, quota errors, restart and export behavior. Do not claim a guarantee until it is implemented and verified under that host’s failure contract.
+**Extend the example:** Design a host adapter naming file/log owner, acknowledgement boundary, quota errors, restart and export behavior. Do not claim a guarantee until it is implemented and verified under that host’s failure contract. Save your seven current guest modules and restore them in a separate fresh guest. Run the recovery contract again. A restored work archive verifies this course's exchange path. Actual database crash guarantees require separate storage tests.
 
 ### References and help
 
@@ -965,16 +965,18 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## Build it yourself
 
-Validate in-memory transaction lifecycle and committed redo prefixes; design host persistence separately.
+Validate in-memory transaction lifecycle and committed redo prefixes; design host persistence separately, and integrate replay into your TinyDB project.
 
 1. Choose Open Browser Linux below and run make check-examples PART=6. Inspect native/chapters/recovery/tx-contract.c, native/chapters/recovery/wal-contract.c and native/chapters/recovery/sync-contract.c in the source editor. These check exclusive sequential writer admission, full row fields, independent log bytes and every prefix, POSIX call failure order and controlled named-file readback. Look for PASS transaction contract, PASS sync contract; failures=3 readback=1 and PASS WAL contract; prefixes=73.
 2. To run the WAL fixture inline below, replace only main.c with native/chapters/recovery/wal-contract.c, leaving wal.h/wal.c intact. Run code and expect WAL contract passed; prefixes=73, then Reset. Compare independently expected values/statuses at each byte boundary including two commits and partial third.
 3. Specify a proposed browser host adapter with storage owner, acknowledgement, quota/error handling, restart, crash and export limits; do not infer any of those guarantees from the portable in-memory test.
+4. At the TinyDB capstone, predict four checkpoint 7 prefixes and one independent DELETE/UPDATE transaction. Use your existing table and persistence modules to publish only complete commits. Run make project PROJECT=tinydb-recovery with all seven learner modules, then verify a fresh restore of those edited files.
 
 ### Check your work
 
 - Verify full logical state across lifecycle rejection and both row updates, distinct log invalid/incomplete statuses and earlier committed values.
 - A successful synchronization/readback test is not certification of physical durability or a real WAL-before-data protocol.
+- After successful replay, rebuild pages and the index, then create and run a fresh plan. Check the ordered recovered rows and the old plan rejection with both old outputs intact.
 
 Audit command (checks the documented portable target, not every extension):
 

@@ -172,7 +172,7 @@ After its required log synchronization succeeds. Recovery must be able to find a
 
 **Try:** Edit the example in Browser Linux.  Open native/examples/recovery-4/main.c in Browser Linux, change SET_REC,1,42 to SET_REC,1,17, and Run edited source in Linux. Predict sync_calls_succeeded readback=1 value=17, conditional on successful calls.
 
-**Extend the example:** Run the native contract: injected write/flush/sync failures stop the sequence without successful acknowledgement; an independent named temporary fixture is closed, reopened, read and replayed. These are controlled tests, not a physical crash simulation.
+**Extend the example:** Run the native contract: injected write/flush/sync failures stop the sequence without successful acknowledgement; an independent named temporary fixture is closed, reopened, read and replayed. These are controlled tests, not a physical crash simulation. For checkpoint 7, list what enters db_load and what bytes enter replay. Identify which operation checks a real stream and which one checks a prepared in-memory prefix.
 
 ### References and help
 

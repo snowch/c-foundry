@@ -5,9 +5,9 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   await page.goto(url+'#/chapter/tables/1');const draft='// retained table reading\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
-  await page.goto(url+'#/part/5');const entry=page.getByRole('link',{name:'Your TinyDB project: checkpoints 1–6'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await page.goto(url+'#/part/5');const entry=page.getByRole('link',{name:'Your TinyDB project: checkpoints 1–7'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),query=cap.locator('[aria-labelledby="tinydb-checkpoint-two"]'),answer=query.getByText('Compare query prediction',{exact:true});
-  await expect(cap.getByRole('heading',{name:'1. Own in-memory rows — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:'2. Parse and execute two statements — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveText('7. Recover committed changes — planned integration');
+  await expect(cap.getByRole('heading',{name:'1. Own in-memory rows — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:'2. Parse and execute two statements — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveText('8. Assemble the TinyDB application — planned integration');
   await expect(query).toContainText('Keep your completed table.c');await expect(query).toContainText('No other tables, column lists, multiple statements, comments or UPDATE/DELETE syntax yet.');
   const solution=query.getByText('The first parse and insert succeed.',{exact:false});await expect(solution).toBeHidden();
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){

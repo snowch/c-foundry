@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const {randomBytes} = require('node:crypto');
 const fs = require('node:fs/promises');
 
-function captureStage({begin, end, transcript = globalThis.foundryLinux.getTranscript()}) {
+function captureStage({begin, end, limit = 16384, transcript = globalThis.foundryLinux.getTranscript()}) {
   const rawLines = transcript.split('\n');
   rawLines.pop(); // the final, possibly partial line is never evidence
   const lines = rawLines.map(line => line.endsWith('\r') ? line.slice(0, -1) : line);
@@ -19,23 +19,27 @@ function captureStage({begin, end, transcript = globalThis.foundryLinux.getTrans
     if (!/^\d+$/.test(status) || Number(status) > 255) return {error: 'Invalid exit status'};
     if (lines.slice(index + 1).some(line => line.startsWith(end))) return {error: 'Duplicate exit marker'};
     const raw = rawLines.slice(first, index + 1).join('\n') + '\n';
-    if (raw.length > 16384) return {error: 'Compiler evidence exceeded 16 KiB'};
+    if (raw.length > limit) return {error: 'Guest evidence exceeded the bounded frame limit'};
     return {exitCode: Number(status), lines: lines.slice(first + 1, index), raw};
   }
   return false;
 }
 
-function stageCommand(compiler, nonce) {
-  assert.ok(['gcc', 'clang'].includes(compiler));
+function framedCommand(label, nonce, body) {
+  assert.match(label, /^[A-Za-z0-9_-]+$/);
   assert.match(nonce, /^[a-f0-9]{32}$/);
-  const prefix = '__FOUNDRY_CACHE_' + compiler + '_';
+  const prefix = '__FOUNDRY_' + label + '_';
   const begin = prefix + nonce + ':BEGIN';
   const end = prefix + nonce + ':EXIT:';
   // The echoed shell command never contains either complete marker.
   // printf joins separately quoted pieces only when the command executes.
-  const command = `printf '\\n%s%s\\n' '${prefix}' '${nonce}:BEGIN'; (cd /root/work/c-foundry && python3 tools/check_machine_cache_geometry.py --compiler ${compiler}); result=$?; printf '\\n%s%s%s\\n' '${prefix}' '${nonce}:EXIT:' "$result"`;
+  const command = `printf '\\n%s%s\\n' '${prefix}' '${nonce}:BEGIN'; (${body}); result=$?; printf '\\n%s%s%s\\n' '${prefix}' '${nonce}:EXIT:' "$result"`;
   assert.ok(!command.includes(begin) && !command.includes(end));
   return {begin, end, command};
+}
+function stageCommand(compiler, nonce) {
+  assert.ok(['gcc', 'clang'].includes(compiler));
+  return framedCommand('CACHE_' + compiler, nonce, 'cd /root/work/c-foundry && python3 tools/check_machine_cache_geometry.py --compiler ' + compiler);
 }
 
 function assertCacheStage(stage) {
@@ -109,4 +113,4 @@ async function runCacheGeometry(send, frame, report, {file = 'test-results/cache
   }
 }
 
-module.exports = {captureStage, stageCommand, assertCacheStage, runCacheGeometry};
+module.exports = {captureStage, framedCommand, stageCommand, assertCacheStage, runCacheGeometry};

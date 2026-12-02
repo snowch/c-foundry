@@ -61,7 +61,7 @@ const lines=[
  '',
  '- [Course navigation and breadcrumbs](shared-navigation.json): '+navigation.length+' current fields across '+countRoutes(navigation)+' route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).',
  '',
- '- [TinyDB capstone / checkpoints 1–6](tinydb-capstone.json): '+capstone.length+' current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).',
+ '- [TinyDB capstone / checkpoints 1–7](tinydb-capstone.json): '+capstone.length+' current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).',
  '',
  '- [Optional ThreadSanitizer reading](shared-tsan.json): '+tsan.length+' current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).',
  '',
@@ -71,7 +71,7 @@ const lines=[
  '',
  '- Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
  '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
- '- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index and bounded planning checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
+ '- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index, bounded planning and transaction replay checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
  '',
  'Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.',
  ''

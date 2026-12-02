@@ -128,7 +128,7 @@ The earlier committed 95. Rollback never publishes its private working table.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/3). Change update(&tx,1,95) to update(&tx,1,50). Predict after_commit=50, working=0 live=50 and final committed_score=50 with both invalid indicators 1.
 
-**Extend the example:** Restore. Replace the first combined checked begin/update/commit line with if(!begin(&tx,&db))return 1; then bool missing=!update(&tx,99,1); then printf("missing=%d active=%d\n",missing,tx.active); and then if(!update(&tx,1,95)||!commit(&tx))return 1;. Expect missing=1 active=1, followed by the original outputs. The independent fixture checks all fields.
+**Extend the example:** Restore. Replace the first combined checked begin/update/commit line with if(!begin(&tx,&db))return 1; then bool missing=!update(&tx,99,1); then printf("missing=%d active=%d\n",missing,tx.active); and then if(!update(&tx,1,95)||!commit(&tx))return 1;. Expect missing=1 active=1, followed by the original outputs. The independent fixture checks all fields. Before writing recovery.c, mark the exact commit boundary in the checkpoint 7 fixture. Describe what an open transaction leaves visible and why malformed input leaves both caller outputs unchanged.
 
 ### References and help
 
