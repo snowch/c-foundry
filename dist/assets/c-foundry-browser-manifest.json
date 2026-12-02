@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1367723,
-  "sha256": "14e71cfe5abfe17802c11ed5a589d39c2bd46c15e33c4d7786947b206973b49d",
+  "bytes": 1369785,
+  "sha256": "8432f34b60ccf75cc5dfda4038c87be27a5c606aadfc795bd84786f790e67833",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 9006,
-      "sha256": "bd667b6d3a2765583cee24a1ad2df7209e774aad09bcf991dce39409feddf918"
+      "bytes": 9596,
+      "sha256": "303bea3714279212b245b38e11bc8275e620de0e328ed976babb8ad038917d4b"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 12205,
-      "sha256": "beff655f7cc793b235afe632e674b8b47aad003011b72f56ee3c061c35087441"
+      "bytes": 13977,
+      "sha256": "f268dcb5ebde1874dec5931f469e7df14a51ca4b2116024f2dc9846dbb77cdc9"
     },
     {
       "path": "native/architecture/branch.c",
@@ -845,6 +845,16 @@
       "sha256": "a081e9f7aa4f73b6fb153c4f4afc1b5830eadec1a362fed13533fe1920ef850b"
     },
     {
+      "path": "native/architecture/predictor-driver.c",
+      "bytes": 519,
+      "sha256": "8ec6542b7485f178a48f9298478fa5611ed8365e3cf7246c2012f76e139dbe24"
+    },
+    {
+      "path": "native/architecture/predictor.c",
+      "bytes": 182,
+      "sha256": "1791a783bf8fe3840761685d19e61ddecd3fb4e8fd1b955f31fbc05c4d5d6a2c"
+    },
+    {
       "path": "native/architecture/simd-driver.c",
       "bytes": 1188,
       "sha256": "3a82a38b2081f6f6c02eaf863092485dfbad45baf33a5f04b3bae6a0d16793a7"
@@ -916,8 +926,8 @@
     },
     {
       "path": "native/chapters/control-flow/README.md",
-      "bytes": 19631,
-      "sha256": "5d27908a11a2202678cd2f548a049667e0b1ea7b63b34bcd200fc0a8e16d239b"
+      "bytes": 20671,
+      "sha256": "2ce049c658cc2aa7e805ca972bfdf5d1f3648f6380b2b0ad28c2ce512131f7b2"
     },
     {
       "path": "native/chapters/coordination/README.md",
@@ -4883,6 +4893,11 @@
       "path": "tools/check_machine_pipeline.py",
       "bytes": 4173,
       "sha256": "4e338010a3f47198f5682be367089ee4588a395b50a0b15407daff0675f0f871"
+    },
+    {
+      "path": "tools/check_machine_predictor.py",
+      "bytes": 3537,
+      "sha256": "5eb2106ddf61def8c14ae3d58b6f35f72c15512835fb4040a757b6dc323d524b"
     },
     {
       "path": "tools/check_machine_simd.py",

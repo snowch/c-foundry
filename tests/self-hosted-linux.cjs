@@ -2,13 +2,123 @@
 const {chromium}=require('playwright');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
+
+const restoredModules = [
+ ['tinydb', 'table.c', 'checkpoint verification edit'],
+ ['tinydb-query', 'query.c', 'query verification edit'],
+ ['tinydb-persistence', 'persistence.c', 'persistence verification edit'],
+ ['tinydb-pager', 'pager.c', 'pager verification edit'],
+ ['tinydb-index', 'index.c', 'index verification edit'],
+ ['tinydb-planner', 'planner.c', 'planner verification edit'],
+];
+
+async function verifyRestoredTinydb(send, frame, report) {
+ // The seven-contract #114 run took 295 s after restore. #112's retry
+ // spent 37% longer on the earlier checkpoint journeys. Give each actual
+ // student build up to four minutes and each marker read up to 30 seconds.
+ // Even seven such pairs add at most 31.5 min to the measured ~54 min of
+ // setup, learner journeys and help checks outside this window. Keep the
+ // existing 90 min whole-job bound.
+ async function runStage(project, phase, command, timeout) {
+  const marker = `__TINYDB_RESTORED_${phase}_${project}__`;
+  const begin = `${marker}:BEGIN`;
+  const end = `${marker}:EXIT:`;
+  const stage = {project, phase, timeout, exitCode: null};
+  report.stages.push(stage);
+  const started = Date.now();
+  await send(`printf '\\n${begin}\\n'; (cd /root/work/c-foundry && ${command}); result=$?; printf '\\n${end}%s\\n' "$result"`);
+  try {
+   const handle = await frame.waitForFunction(({begin, end}) => {
+    const lines = foundryLinux.getTranscript().split(/\r?\n/);
+    const first = lines.indexOf(begin);
+    if (first === -1) return false;
+    return lines.slice(first + 1).find(line => line.startsWith(end) && /^\d+$/.test(line.slice(end.length))) || false;
+   }, {begin, end}, {timeout, polling: 250});
+   const exit = await handle.jsonValue();
+   stage.exitCode = Number(exit.slice(end.length));
+   report.lastCompleted = {project, phase, exitCode: stage.exitCode};
+  } catch (error) {
+   throw new Error(`Restored TinyDB ${project} ${phase} did not report an exit within ${timeout} ms`, {cause: error});
+  } finally {
+   stage.elapsedMs = Date.now() - started;
+   console.log(`Restored TinyDB ${project} ${phase}: exit=${stage.exitCode ?? 'missing'} elapsed=${stage.elapsedMs} ms`);
+  }
+  assert.equal(stage.exitCode, 0, `Restored TinyDB ${project} ${phase} failed`);
+ }
+
+ for (const [project, file, edit] of restoredModules) {
+  await runStage(project, 'edit', `grep -Fq '${edit}' native/projects/tinydb/${file}`, 30000);
+ }
+ for (const [project] of restoredModules) {
+  await runStage(project, 'contract', `make project PROJECT=${project} CC=gcc`, 240000);
+ }
+}
+
 (async()=>{
  const kind=process.argv[2],root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
- const server=http.createServer(async(req,res)=>{try{let name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(name.endsWith('/'))name+='index.html';const file=path.resolve(root,'.'+name);if(!file.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(await fs.readFile(file))}catch{res.writeHead(404);res.end()}});
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser;
+ const offline = {active: false, requestsRejected: [], responsesServed: [], checkpoints: []};
+ const probePrefix = '/__offline-probe/';
+ let nextProbe = 0;
+ const server = http.createServer(async (req, res) => {
+  res.on('finish', () => {
+   if (offline.active) offline.responsesServed.push(req.url);
+  });
+  const rejectOfflineRequest = () => {
+   if (!offline.active) return false;
+   offline.requestsRejected.push(req.url);
+   req.socket.destroy();
+   return true;
+  };
+  if (rejectOfflineRequest()) return;
+  if (req.url.startsWith(probePrefix)) {
+   res.setHeader('Cache-Control', 'no-store');
+   res.end(req.url);
+   return;
+  }
+  try {
+   let name = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+   if (name.endsWith('/')) name += 'index.html';
+   const file = path.resolve(root, '.' + name);
+   if (!file.startsWith(root + path.sep)) throw new Error('Path outside test site');
+   const body = await fs.readFile(file);
+   if (rejectOfflineRequest()) return;
+   res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+   res.end(body);
+  } catch {
+   if (rejectOfflineRequest()) return;
+   res.writeHead(404);
+   res.end();
+  }
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser,fresh;
+ async function probeConnectivity(target, phase) {
+  const probe = probePrefix + (++nextProbe) + '/release.json';
+  const observation = await target.evaluate(async probe => {
+   const online = navigator.onLine;
+   try {
+    // Release metadata requests bypass the worker's release cache. A new URL
+    // for every probe also prevents reuse of any earlier result.
+    const response = await fetch(probe, {cache: 'no-store', signal: AbortSignal.timeout(8000)});
+    return {online, status: response.status, body: await response.text()};
+   } catch (error) {
+    return {online, error: error.name};
+   }
+  }, probe);
+  const sample = {phase, probe, ...observation};
+  offline.checkpoints.push(sample);
+  console.log('Offline recovery connectivity:', JSON.stringify(sample));
+  return sample;
+ }
+ function assertOffline(sample) {
+  assert.equal(sample.error, 'TypeError', 'Uncached network probe must fail during offline recovery');
+  assert.deepEqual(offline.responsesServed, [], 'Origin must serve no network responses during offline recovery');
+ }
+ const blocked=[],failed=[],errors=[];
+ const restoredTinydb = {stages: [], lastCompleted: null};
+ let failure;
  try{
   browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
-  const context=await browser.newContext({acceptDownloads:true}),blocked=[],failed=[],errors=[];
+  const context=await browser.newContext({acceptDownloads:true});
   await context.route('**/*',route=>{if(!route.request().url().startsWith(base)){blocked.push(route.request().url());return route.abort()}return route.continue()});
   context.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()])});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -77,6 +187,14 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
     assert.match(await output(),/totals=5,5 before=0 after=17/);
    }
    console.log('PASS actual guest GCC/Clang atomic RMW and publication original/edited results');
+   for(const cc of ['gcc','clang']){
+    await send(`cd /root/work/c-foundry && python3 tools/check_machine_predictor.py --compiler ${cc} && echo __PREDICTOR_${cc}_PASSED__`);
+    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PREDICTOR_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
+    assert.match(await output(),/threshold=50 outcomes=TTTNTTTN count=6/);
+    assert.match(await output(),/threshold=80 outcomes=NNNNTTNN count=2/);
+   }
+   console.log('PASS actual guest GCC/Clang predicate scan default, edited and boundary control; no physical prediction claim');
+
 
 
 
@@ -223,11 +341,24 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
    try{await page.waitForFunction(()=>document.querySelector('#version-status').textContent.includes('Downloaded and ready')||!document.querySelector('#restart-update').hidden||!!document.querySelector('#app-status-error').textContent.trim(),null,{timeout:360000});}catch(error){console.error('Offline save state:',await page.locator('#app-status-dialog').innerText());await page.screenshot({path:'test-results/c-offline-save-failure.png',fullPage:true});throw error;}
    assert.equal(await page.locator('#app-status-error').textContent(),'','Offline save must finish without an error');
    if(await page.locator('#restart-update').isVisible()){await page.locator('#restart-update').click();await page.waitForLoadState('domcontentloaded');}else await page.locator('#app-status-close').click();
-   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});await page.goto(base+'#/chapter/coordination/1');await page.locator('.topic-content').waitFor();await page.goto(base+'#/linux');
+   const connected = await probeConnectivity(page, 'Before offline transition');
+   assert.equal(connected.status, 200);
+   assert.equal(connected.body, connected.probe);
+   assert.throws(() => assertOffline(connected), {message: /^Uncached network probe must fail during offline recovery/});
+   await context.setOffline(true);
+   await probeConnectivity(page, 'Browser offline emulation before origin disconnect');
+   // Keep the listener as an oracle while dropping every connection to the
+   // origin. This also covers requests made by service workers and new frames.
+   offline.active = true;
+   server.closeAllConnections();
+   await page.reload({waitUntil:'domcontentloaded'});
+   assertOffline(await probeConnectivity(page, 'After offline reload'));
+   await page.goto(base+'#/chapter/coordination/1');await page.locator('.topic-content').waitFor();await page.goto(base+'#/linux');
    await page.locator('#linux-start').click();
   }
-  const fresh=await page.locator(kind==='go'?'#terminal iframe':'#linux-terminal iframe').elementHandle().then(e=>e.contentFrame());
+  fresh=await page.locator(kind==='go'?'#terminal iframe':'#linux-terminal iframe').elementHandle().then(e=>e.contentFrame());
   await fresh.waitForFunction(()=>document.querySelector('#status').textContent==='Linux is ready.',null,{timeout:300000});
+  if (kind === 'c') assertOffline(await probeConnectivity(fresh, 'Fresh guest ready'));
   const uploadName=kind==='go'?'go-foundry-work.tar.gz':'c-foundry-work.tar.gz';
   const bytes=await fs.readFile(backup);
   async function uploadFile(name,buffer,expected){
@@ -268,14 +399,45 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
   page.once('dialog',d=>d.accept());await page.locator(kind==='go'?'#copy-restore':'[data-linux-copy="linux-restore"]').click();
   if(kind==='c')await page.locator('[data-linux-copy="linux-command"]').click();
   await fresh.waitForFunction(expected=>foundryLinux.getTranscript().includes(expected),kind==='go'?'7 | Ada | 42':marker,{timeout:180000}).catch(async error=>{console.error((await fresh.evaluate(()=>foundryLinux.getTranscript())).slice(-6000));throw error;});
-  console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work'+(kind==='c'?' with the network disabled':''));
   if(kind==='c'){
-   await page.evaluate(()=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command:"cd /root/work/c-foundry && grep -Fq 'checkpoint verification edit' native/projects/tinydb/table.c && grep -Fq 'query verification edit' native/projects/tinydb/query.c && grep -Fq 'persistence verification edit' native/projects/tinydb/persistence.c && grep -Fq 'pager verification edit' native/projects/tinydb/pager.c && grep -Fq 'index verification edit' native/projects/tinydb/index.c && grep -Fq 'planner verification edit' native/projects/tinydb/planner.c && make project PROJECT=tinydb CC=gcc && make project PROJECT=tinydb-query CC=gcc && make project PROJECT=tinydb-persistence CC=gcc && make project PROJECT=tinydb-pager CC=gcc && make project PROJECT=tinydb-index CC=gcc && make project PROJECT=tinydb-planner CC=gcc && echo __TINYDB_RESTORED_PASSED__"},location.origin));
-   await fresh.waitForFunction(()=>/(?:^|[\r\n])__TINYDB_RESTORED_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:300000});
-   console.log('PASS all six edited TinyDB learner modules survived actual fresh offline guest recovery and pass all contracts');
+   assertOffline(await probeConnectivity(page, 'Before restored contracts'));
+   const sendRestored = command => page.evaluate(command => {
+    document.querySelector('#linux-terminal iframe').contentWindow.postMessage({
+     channel: 'foundry-linux', type: 'command', command,
+    }, location.origin);
+   }, command);
+   await verifyRestoredTinydb(sendRestored, fresh, restoredTinydb);
+   assertOffline(await probeConnectivity(fresh, 'After restored contracts'));
+   console.log(`PASS fresh offline guest restored the exported archive and passed all ${restoredModules.length} edited TinyDB contracts with no origin responses`);
+  } else {
+   console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work');
   }
 
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);
-  await fs.writeFile('test-results/'+kind+'-self-hosted.json',JSON.stringify({date:new Date().toISOString(),kind,blocked,failed,errors,output:await fresh.evaluate(()=>foundryLinux.getTranscript())},null,2));
- }finally{await browser?.close();await new Promise(r=>server.close(r))}
+ }catch(error){
+  failure = error;
+  throw error;
+ }finally{
+  try {
+   if (fresh || offline.checkpoints.length) {
+    const output = fresh ? await fresh.evaluate(() => foundryLinux.getTranscript()).catch(error => {
+     if (!failure) throw error;
+     return 'Guest transcript unavailable: ' + error.message;
+    }) : '';
+    const evidence = {date: new Date().toISOString(), kind, blocked, failed, errors, offline, restoredTinydb, output};
+    if (failure) {
+     evidence.failure = failure.message;
+     console.error(output.slice(-6000));
+    }
+    await fs.mkdir('test-results', {recursive: true});
+    await fs.writeFile('test-results/'+kind+'-self-hosted.json', JSON.stringify(evidence, null, 2));
+   }
+  } catch (evidenceError) {
+   if (!failure) throw evidenceError;
+   console.error('Could not record the restored guest transcript:', evidenceError);
+  } finally {
+   await browser?.close();
+   await new Promise(r => server.close(r));
+  }
+ }
 })().catch(error=>{console.error(error);process.exitCode=1});
