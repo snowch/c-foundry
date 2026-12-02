@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 58,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T10:29:08.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T10:29:08.000Z",
-  "heartbeat_at": "2026-12-02T10:44:41.000Z",
-  "expires_at": "2026-12-02T11:04:41.000Z",
-  "finished_at": null,
-  "outcome": "Integrate accepted #120 sharding into #117/#118 and next #104 bounded profile",
+  "heartbeat_at": "2026-12-02T10:47:41.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T10:47:41.000Z",
+  "outcome": "Accepted #120 sharding integrated into #117/#118, exact handoffs and hosted CI running; #104 local profiler ad61f0dc6f9113247d13154977cd25f0b6f5b44c validated native+actual guest, held for #118 shared-runner dependency per reviewer. #117 macOS portable cancelled before steps while run continues; no source failure demonstrated or retry while run active.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -267,7 +267,13 @@
     "https://github.com/snowch/c-foundry/pull/120#issuecomment-7342481652",
     "https://github.com/snowch/c-foundry/pull/120#issuecomment-7342487633",
     "https://github.com/snowch/c-foundry/pull/117#issuecomment-7342488500",
-    "https://github.com/snowch/c-foundry/pull/118#issuecomment-7342489529"
+    "https://github.com/snowch/c-foundry/pull/118#issuecomment-7342489529",
+    "https://github.com/snowch/c-foundry/pull/117#issuecomment-7342588199",
+    "https://github.com/snowch/c-foundry/actions/runs/46861908871",
+    "https://github.com/snowch/c-foundry/pull/118#issuecomment-7342594166",
+    "https://github.com/snowch/c-foundry/actions/runs/46861928300",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7342977626",
+    "https://github.com/snowch/c-foundry/actions/runs/46861908871/job/143393107683"
   ],
   "recovery_history": [
     {
@@ -289,5 +295,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T10:44:41.000Z"
+  "updated_at": "2026-12-02T10:47:41.000Z"
 }
