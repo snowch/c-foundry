@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 80,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T20:28:09.000Z",
+  "epoch": 81,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-02T20:48:21.000Z",
   "role": "implementation",
-  "started_at": "2026-12-02T20:28:09.000Z",
-  "heartbeat_at": "2026-12-02T20:28:31.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T20:28:31.000Z",
-  "outcome": "Both #123/#124 independently source approved, full CI still active. #124 attempt 1 macOS exchange 143741783599 cancelled before any recorded steps, no demonstrated source failure; record once, no retry while guest still running. #123 14 passed, #124 13 passed. No mutation to source or merge.",
+  "started_at": "2026-12-02T20:48:21.000Z",
+  "heartbeat_at": "2026-12-02T20:48:21.000Z",
+  "expires_at": "2026-12-02T21:08:21.000Z",
+  "finished_at": null,
+  "outcome": "Retry one cancelled macOS exchange job on unchanged #124.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -354,5 +354,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T20:28:31.000Z"
+  "updated_at": "2026-12-02T20:48:21.000Z"
 }
