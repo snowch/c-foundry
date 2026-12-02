@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-02T19:49:15.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T19:49:15.000Z",
-  "heartbeat_at": "2026-12-02T19:49:15.000Z",
-  "expires_at": "2026-12-02T20:09:15.000Z",
+  "heartbeat_at": "2026-12-02T19:53:26.000Z",
+  "expires_at": "2026-12-02T20:13:26.000Z",
   "finished_at": null,
   "outcome": "Bounded cold locked-input repair independently of #123.",
   "handoffs": [
@@ -346,5 +346,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T19:49:15.000Z"
+  "updated_at": "2026-12-02T19:53:26.000Z"
 }
