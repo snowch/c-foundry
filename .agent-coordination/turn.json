@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 88,
-  "status": "IDLE",
-  "run_id": "review-2026-12-02T23:17:47.502Z",
-  "role": "review",
-  "started_at": "2026-12-02T23:17:47.502Z",
-  "heartbeat_at": "2026-12-02T23:19:01.660Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T23:19:01.660Z",
-  "outcome": "#123 exact aaa20f874 independently approved, all 16 required PR CI jobs passed on attempt 2, clean state, guarded merge verified main a4f02d59. #125 P1 correction satisfactory by independent seven-file source/test inspection; actual local tests implementation-reported, hosted pending; now stale base ahead 3/behind 3, integration handoff verified. #104 advisory pilot measurement unblocked. No other projects or automations changed.",
+  "epoch": 89,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-02T23:31:37.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-02T23:31:37.000Z",
+  "heartbeat_at": "2026-12-02T23:31:37.000Z",
+  "expires_at": "2026-12-02T23:51:37.000Z",
+  "finished_at": null,
+  "outcome": "Integrate accepted #123 into #125; initiate separate #104 actual advisory measurement.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -375,5 +375,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T23:19:01.660Z"
+  "updated_at": "2026-12-02T23:31:37.000Z"
 }
