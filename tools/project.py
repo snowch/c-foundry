@@ -2,9 +2,8 @@
 """Build the named chapter project and execute its tests outside the repository tree."""
 import argparse
 import shlex
-import subprocess
-import tempfile
 from pathlib import Path
+from project_profile import execute_project
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
@@ -33,8 +32,12 @@ binary = build / ('sanitized' if args.sanitize else 'tests')
 flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']
 if args.sanitize:
     flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
-subprocess.run(shlex.split(args.compiler) + flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)
-with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:
-    result = subprocess.run([str(binary)], cwd=work, timeout=15)
+compiler = shlex.split(args.compiler)
+compile_flags = flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)]
+inputs = sources + [str(test_source)]
+result = execute_project(compiler + compile_flags + inputs + ['-o', str(binary)], binary,
+                         project=args.project, reference=args.reference, compiler=compiler,
+                         inputs=[str(Path(source).relative_to(root)) for source in inputs],
+                         source_paths=inputs, flags=compile_flags, sanitize=args.sanitize)
 if result.returncode:
     raise SystemExit('Project checks failed. Complete the TODOs or compare the documented reference.')

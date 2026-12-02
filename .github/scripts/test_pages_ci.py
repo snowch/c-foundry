@@ -57,6 +57,7 @@ class PagesCI(unittest.TestCase):
 
     def test_actual_runner_stage_plan(self):
         subprocess.run(["node", "tests/guest-journey-plan-test.cjs"], check=True)
+        subprocess.run(["node", "tests/guest-project-profile-test.cjs"], check=True)
         subprocess.run(["node", "--check", "tests/self-hosted-linux.cjs"], check=True)
         runner = Path("tests/self-hosted-linux.cjs").read_text()
         self.assertEqual(re.findall(r"journey\.run\('([^']+)'", runner),
