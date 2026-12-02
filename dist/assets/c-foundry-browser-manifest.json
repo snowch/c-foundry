@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1380159,
-  "sha256": "bfb550f3bd3281eb64354b57680d06b1b6f179bf9466e9549950ca01a4f9f85a",
+  "bytes": 1380931,
+  "sha256": "ba6525fe0a1b25dcc5c69aee554a2fd89f6990e71fbdec124e04de9d6f3314b8",
   "files": [
     {
       "path": "LICENSE",
@@ -5086,8 +5086,8 @@
     },
     {
       "path": "tools/local-linux/build.py",
-      "bytes": 12089,
-      "sha256": "58bac6008609cd664d34726fc686b3c77e0ad47efd6f2d79c54ced357448a453"
+      "bytes": 12187,
+      "sha256": "7827b44b268f89f3c953cc6dea5631428915dde364184f02e44579e1d3f7c31f"
     },
     {
       "path": "tools/local-linux/lz4-legacy.py",
@@ -5118,6 +5118,11 @@
       "path": "tools/local-linux/terminal_resize.py",
       "bytes": 845,
       "sha256": "4c8579cb575edb740d4b8644ae8b435522b00e732fe2d881748e7984266c86e7"
+    },
+    {
+      "path": "tools/local-linux/upload_worker.py",
+      "bytes": 2468,
+      "sha256": "951d4761616595434e8548acac7cdc3cbe425718c6a09efd612f49902c65b484"
     },
     {
       "path": "tools/man.py",
