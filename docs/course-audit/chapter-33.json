@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 33,
   "part": 7,
-  "reviewedItems": 823,
+  "reviewedItems": 832,
   "routes": {
     "#/chapter/portable-c": {
       "prerequisites": [],
@@ -66,7 +66,7 @@
       "prerequisites": [
         "Run cross-host fixture and capability checks"
       ],
-      "reviewedItems": 294
+      "reviewedItems": 303
     }
   },
   "rationales": {
@@ -83,7 +83,8 @@
     "chapter9": "Distinguish binary fixture and text position contract; verify EOF and failure indications.",
     "chapter10": "Expose actual capability and independent byte fixture checks and hosted exchange limits.",
     "manual-literacy": "Review all nine portable-C lessons and practice; connect manual examples and numbered cross-references, locale display versus portable interchange, actual implementation attributes and return contracts. Preserve every original starter and capability exercise.",
-    "part7-recovery-transfer": "Reconcile all Chapter 33 topics and practice with result-first disposition, saved applicable errno and intentional retry after correcting the cause; Chapter 34 shared checker fields reflect the same actual source. Preserve unrelated authored decisions and original examples."
+    "part7-recovery-transfer": "Reconcile all Chapter 33 topics and practice with result-first disposition, saved applicable errno and intentional retry after correcting the cause; Chapter 34 shared checker fields reflect the same actual source. Preserve unrelated authored decisions and original examples.",
+    "recoveryMatrix": "Reconcile the shared runner line positions and additional Chapter 29 reference fixture. Keep the chapter’s own lesson and existing portability checks."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -92,7 +93,8 @@
     "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
     "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
     "manual-literacy": "Complete optional source matches native/demos/manual-locale.c; tools/check_manual_locale.py independently tests three C-locale formatted outputs, environment-selected C and optional named locale observation. Browser regression verifies original chapter examples, actual C source, edits, saved draft, actual offline SEE ALSO chain, manual attributes and practice. Guest GCC/Clang checker in help-practice-browser.cjs.",
-    "part7-recovery-transfer": "The existing portability checker compiles the independent TDB3 fixture with actual table and persistence references; checks missing/truncated input, named unchanged fields and corrected complete load. Browser chapter checks verify source selection and the authored transfer."
+    "part7-recovery-transfer": "The existing portability checker compiles the independent TDB3 fixture with actual table and persistence references; checks missing/truncated input, named unchanged fields and corrected complete load. Browser chapter checks verify source selection and the authored transfer.",
+    "recoveryMatrix": "The project targets remain separate. The portability runner compiles and runs the same literal reference recovery caller in an isolated directory."
   },
   "fields": [
     {"route": "#/chapter/portable-c", "source": "dist/part7.js", "field": "intro", "severity": "moderate", "rationale": "manual-literacy", "evidence": "manual-literacy", "items": [["s1", "rewrite", "Write portable file handling, text processing, and parsing code, and put operating-system services behind explicit interfaces.", "Write a portable C17 data core and explicit host adapters."], ["s2", "rewrite", "State which targets, encodings, and filesystem behaviors the project supports.", "State byte width, encoding, line framing, numeric bounds, file modes and supported guarantees before using operating-system services."], ["a3", "add", null, "Compare the same independently specified fixture across toolchains; portability is a tested contract, not a claim about every C host."], ["a4", "add", null, "Read manual contracts before choosing an API, and separate locale-dependent display from a portable stored representation."]]},
@@ -712,6 +714,15 @@
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line208", "severity": "moderate", "rationale": "part7-recovery-transfer", "evidence": "part7-recovery-transfer", "items": [["a1", "add", null, "        'corrected=FILE_OK id=42 name=Lin score=87',"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line209", "severity": "moderate", "rationale": "part7-recovery-transfer", "evidence": "part7-recovery-transfer", "items": [["a1", "add", null, "    ]"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line210", "severity": "moderate", "rationale": "part7-recovery-transfer", "evidence": "part7-recovery-transfer", "items": [["a1", "add", null, "print('PASS TinyDB recovery transfer: missing, truncated and corrected input')"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line212", "severity": "moderate", "rationale": "part7-recovery-transfer", "evidence": "part7-recovery-transfer", "items": [["a1", "add", null, "print('PASS nine portable C examples, capability branches, codec API, exact bytes, malformed/truncated input, UTF-8, filename policy and existing-file preservation:', sys.platform, args.compiler)"]]}
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line212", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "replay_sources = [tinydb / '.reference' / (name + '.c') for name in ("]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line213", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "    'table', 'query', 'persistence', 'pager', 'index', 'planner', 'recovery'"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line214", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, ")]"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line215", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "replay = compile_sources('tinydb-seven-module-replay', replay_sources + ["]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line216", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "    tinydb / 'recovery-tests.c'"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line217", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "], includes=[tinydb])"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line218", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "with tempfile.TemporaryDirectory(prefix='c foundry replay ') as work:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line219", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "    assert 'PASS TinyDB checkpoint 7' in run(replay, cwd=work)"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line220", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "print('PASS TinyDB seven-module replay on the portability target')"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line223", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "print('PASS nine portable C examples, capability branches, codec API, exact bytes, malformed/truncated input, UTF-8, filename policy and existing-file preservation:', sys.platform, args.compiler)"]]}
   ]
 }

@@ -127,7 +127,7 @@ No. Process memory can disappear without a persistent recovery protocol.
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/1). Change update(&tx,1,1) to update(&tx,1,50). Predict working=50,2 live=90,80 and unchanged rollback/second commit. Restore; replace the first rollback(&tx); with if(!commit(&tx))return 1; and rename after_rollback= to after_first_commit=. Both tentative scores become visible together; the later transaction still commits 95,85.
 
-**Extend the example:** Use the independent transaction fixture to check all logical row fields, rejected lifecycle transitions and a failed update that leaves the transaction active rather than auto-aborting.
+**Extend the example:** Use the independent transaction fixture to check all logical row fields, rejected lifecycle transitions and a failed update that leaves the transaction active rather than auto-aborting. In checkpoint 7, distinguish a transaction's working rows from the durable bytes supplied to replay. At prefix 31, name the two edited working rows and the two unchanged visible base rows.
 
 ### References and help
 

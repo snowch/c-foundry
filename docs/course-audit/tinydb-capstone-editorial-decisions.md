@@ -161,3 +161,21 @@ before this addition; both now fail at the observed point-call assertion,
 without changing any production API, earlier module source or contract.
 All old ordered-row, estimate, counter, stale and cumulative recovery
 checks remain.
+
+## Chapter 29 and checkpoint 7 — replay complete transactions
+
+The predictor table and transfer question use independently written TDB3 and
+TDL1 fixtures. Checkpoint 7 extends the six existing learner modules through
+`db_load`, the logical table operations, and a fresh packed/indexed plan. The
+caller distinguishes a short record from a complete open transaction,
+checks exact commit offsets and preserves both outputs on a malformed log
+or base failure. The original six Chapter 29 programs and their smaller
+models stay in the lesson sequence. Each lesson now connects its existing
+contract to one learner decision in the seven-module exercise.
+
+The guest suite checks the incomplete starter, separate reference and
+isolated student edits with both compilers. It downloads the edited recovery
+module and checks all seven module edits and contracts after a fresh offline
+work archive restore. The portability target runs the same literal caller.
+Replay takes a caller-provided byte buffer. Physical persistence remains
+subject to the separate POSIX and host contracts.

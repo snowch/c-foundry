@@ -128,7 +128,7 @@ Exclusive mutation ownership. The same live state must not be concurrently mutat
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/2). Insert rollback(&first); immediately before bool overlap=begin(&second,&db);. Rename competing= to after_early_release=. Predict that the second handle starts now (1); the later begin on already active second returns 0. Explain why the subsequent rollback of inactive first cannot release second.
 
-**Extend the example:** Restore. Use the independent fixture to verify two-handle ownership, wrong-state commit, repeated rollback and a new writer admitted after the owner finishes. There is no simultaneous thread execution.
+**Extend the example:** Restore. Use the independent fixture to verify two-handle ownership, wrong-state commit, repeated rollback and a new writer admitted after the owner finishes. There is no simultaneous thread execution. In the checkpoint 7 byte stream, the active transaction owns the staged table. Predict what a second BEGIN before COMMIT must do to the requested replay and the caller's prior destination.
 
 ### References and help
 

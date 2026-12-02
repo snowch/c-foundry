@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1369785,
-  "sha256": "8432f34b60ccf75cc5dfda4038c87be27a5c606aadfc795bd84786f790e67833",
+  "bytes": 1377187,
+  "sha256": "a0febab64f9d4a30f405a0801cc2f70e4936d7b91088ce360560823bf6c7b672",
   "files": [
     {
       "path": "LICENSE",
@@ -11,8 +11,8 @@
     },
     {
       "path": "Makefile",
-      "bytes": 4236,
-      "sha256": "5185cec1ba64576c485b6744358a72fc127b910b948c40691893f2f92936cc3d"
+      "bytes": 4348,
+      "sha256": "681f4423c008629e4ca8d75a73f8ba3b4d100901a5776df91ac440787afc6c88"
     },
     {
       "path": "README.md",
@@ -1081,8 +1081,8 @@
     },
     {
       "path": "native/chapters/recovery/README.md",
-      "bytes": 42147,
-      "sha256": "996f671a52236f0ae16b076cb48506cc50961942f6825f3c55fe710c05b2c22e"
+      "bytes": 43867,
+      "sha256": "dd5d7f1c3d23b7612f2b9821a35873abbf06f9873faeafe13993fb8458efa7e4"
     },
     {
       "path": "native/chapters/recovery/sync-contract.c",
@@ -3146,8 +3146,8 @@
     },
     {
       "path": "native/examples/recovery-1/README.md",
-      "bytes": 6440,
-      "sha256": "3008ae69abe30b02c08f76f7560b8f3e8a5cd08939a706b73c9d01622eb6e9e9"
+      "bytes": 6629,
+      "sha256": "908b950c402576d943fd3592f9fcf0e099dfd545c0ad169c4d3a7140405e81d7"
     },
     {
       "path": "native/examples/recovery-1/main.c",
@@ -3166,8 +3166,8 @@
     },
     {
       "path": "native/examples/recovery-2/README.md",
-      "bytes": 5907,
-      "sha256": "7544cb98a6b96263e0c1644bec02a15053c12dbb51c6fbf63e579545a1c90fce"
+      "bytes": 6096,
+      "sha256": "33a91c1724745e4349fd410596fd7dbee85e600ac947424bbe59d713843567f0"
     },
     {
       "path": "native/examples/recovery-2/main.c",
@@ -3186,8 +3186,8 @@
     },
     {
       "path": "native/examples/recovery-3/README.md",
-      "bytes": 6190,
-      "sha256": "4eb3e973311b140aa746dc3f16cac69d0dfd8384aedc9f25975229effe5fdb33"
+      "bytes": 6388,
+      "sha256": "cbf8172699ced53cb622afb9c654406b868104da0e3707f1e62a19bcc119e623"
     },
     {
       "path": "native/examples/recovery-3/main.c",
@@ -3206,8 +3206,8 @@
     },
     {
       "path": "native/examples/recovery-4/README.md",
-      "bytes": 8278,
-      "sha256": "18e4a2883825a55ca5478567d0afa17a6a8f0334a4601a36dd0a9f6d9e04dada"
+      "bytes": 8446,
+      "sha256": "0bfb2906ccfd4219804d18049e34e8affa6c8ad30e5f06f48d13efd893f2c710"
     },
     {
       "path": "native/examples/recovery-4/main.c",
@@ -3236,8 +3236,8 @@
     },
     {
       "path": "native/examples/recovery-5/README.md",
-      "bytes": 7342,
-      "sha256": "608f335db9d91750c2afe28c13caf016718bae38fb0af909992cc91f60f9fc43"
+      "bytes": 7534,
+      "sha256": "e622978e775640d1817349ea07e7015cc3801fc46bb5dc745bebb3f29ee4405d"
     },
     {
       "path": "native/examples/recovery-5/main.c",
@@ -3256,8 +3256,8 @@
     },
     {
       "path": "native/examples/recovery-6/README.md",
-      "bytes": 6166,
-      "sha256": "553da4bb65f922701e58bf82864b7a9940d7a3fe1cd88953457787f56ba72988"
+      "bytes": 6408,
+      "sha256": "d1bf958f37a0ace5cf3d1f3069821306608343d37957f234adf37a9da9b3af32"
     },
     {
       "path": "native/examples/recovery-6/main.c",
@@ -4650,6 +4650,11 @@
       "sha256": "d19d91ddc59333a9861a404a3a841d9871c2d335913540126da320ad4c138a87"
     },
     {
+      "path": "native/projects/tinydb/.reference/recovery.c",
+      "bytes": 4414,
+      "sha256": "dbdb08b3111753af7bab337488ade7bed5e737530f320e736742e93f7ff0b7ba"
+    },
+    {
       "path": "native/projects/tinydb/.reference/table.c",
       "bytes": 1776,
       "sha256": "ef698f8913e1825b12c9b2a9c4236a40d69425f3f0451d35ad70b9fd6a3e2fb4"
@@ -4683,6 +4688,11 @@
       "path": "native/projects/tinydb/README.md",
       "bytes": 4560,
       "sha256": "737a458b484b8e2e74704488e2b8e05a8ef60adcf36367c8532eeb1c89a0a7e0"
+    },
+    {
+      "path": "native/projects/tinydb/RECOVERY.md",
+      "bytes": 3835,
+      "sha256": "c64bd43516078d8d7855250d5bd78bd67dc2cb1d3d0b0bd904428ed3a0307813"
     },
     {
       "path": "native/projects/tinydb/index-tests.c",
@@ -4768,6 +4778,21 @@
       "path": "native/projects/tinydb/query.h",
       "bytes": 1074,
       "sha256": "14df63d593976c6ed3b71b0d9979f055fbc52687d36539e606839087e3523e5e"
+    },
+    {
+      "path": "native/projects/tinydb/recovery-tests.c",
+      "bytes": 9220,
+      "sha256": "320023606d1e87b5a52e40f2c45311dd7b7bf91bced0af124266bb4e0a5991a8"
+    },
+    {
+      "path": "native/projects/tinydb/recovery.c",
+      "bytes": 636,
+      "sha256": "ee366c4c58569017cd6db7b5e1ad27f3b483a491d17c776d64736a8dd3e6b561"
+    },
+    {
+      "path": "native/projects/tinydb/recovery.h",
+      "bytes": 1169,
+      "sha256": "3f0cb76467ad709f55391fc79bbd057e0f5d3f948ab0c01bb54ea9adb9819f97"
     },
     {
       "path": "native/projects/tinydb/table.c",
@@ -4956,8 +4981,8 @@
     },
     {
       "path": "tools/check_portability.py",
-      "bytes": 11360,
-      "sha256": "4f43b8ff922b260d9869f14212ce06bd62118bc15f92f4ee09384ee762b4e89f"
+      "bytes": 11840,
+      "sha256": "80d10746826d843e53e933ee5dc6d040bf829760c7858d21a4450929c0a6c37b"
     },
     {
       "path": "tools/check_reader_compatibility.py",
@@ -5013,6 +5038,11 @@
       "path": "tools/check_tinydb_query.py",
       "bytes": 3398,
       "sha256": "7b70f19e9beab660c38812931246b99bb0a2f480fb1d3436c94d0b5561d9c620"
+    },
+    {
+      "path": "tools/check_tinydb_recovery.py",
+      "bytes": 5126,
+      "sha256": "0e2f9820ca192cdd2a01025234bf0e1e4bb2fed9e4d48742338f5b950b9f694d"
     },
     {
       "path": "tools/check_variadic_contract.py",
@@ -5076,13 +5106,13 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 2664,
-      "sha256": "63fefd0c5d400b84776d16089cc9e3494af12d6cc3ef391c39705390768c77dc"
+      "bytes": 2875,
+      "sha256": "f857e8571f40543e1d280fb89b511fda16d42cc898761795a217deee4ac4d770"
     },
     {
       "path": "tools/report_course_audit.cjs",
-      "bytes": 8373,
-      "sha256": "77094f247c37fb5a3af400f9211f25cb8040c5b7dc8101d2a041a741146d6ac9"
+      "bytes": 8402,
+      "sha256": "49b274047b065e33558ac9584df50fae5a3f55449d0b37218ee1e7cd120b496b"
     },
     {
       "path": "tools/standards.py",

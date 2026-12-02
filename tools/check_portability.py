@@ -209,4 +209,15 @@ with tempfile.TemporaryDirectory(prefix='c foundry recovery ') as work:
     ]
 print('PASS TinyDB recovery transfer: missing, truncated and corrected input')
 
+replay_sources = [tinydb / '.reference' / (name + '.c') for name in (
+    'table', 'query', 'persistence', 'pager', 'index', 'planner', 'recovery'
+)]
+replay = compile_sources('tinydb-seven-module-replay', replay_sources + [
+    tinydb / 'recovery-tests.c'
+], includes=[tinydb])
+with tempfile.TemporaryDirectory(prefix='c foundry replay ') as work:
+    assert 'PASS TinyDB checkpoint 7' in run(replay, cwd=work)
+print('PASS TinyDB seven-module replay on the portability target')
+
+
 print('PASS nine portable C examples, capability branches, codec API, exact bytes, malformed/truncated input, UTF-8, filename policy and existing-file preservation:', sys.platform, args.compiler)
