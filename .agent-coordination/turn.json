@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 78,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T19:49:15.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T19:49:15.000Z",
-  "heartbeat_at": "2026-12-02T19:57:20.000Z",
-  "expires_at": "2026-12-02T20:17:20.000Z",
-  "finished_at": null,
-  "outcome": "Bounded cold locked-input repair independently of #123.",
+  "heartbeat_at": "2026-12-02T19:59:19.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T19:59:19.000Z",
+  "outcome": "Published independent #124 cold locked input repair exact 5f2e6b3de3263d52b8185f317bffce21cf3a03d6; two old official URLs 404, replacement signature/digest/source proof, two actual empty-cache builds and final actual guest ABI/GCC/Clang/GDB passed, exact derived checks. #123 clean combined tree 6ce93cda9a55de88d4e1b38c918621d378e9d119, mapping/derived pass, no overlap. #124 CI 46958105695 queued, #123 CI active; independent review and full exact gates pending. No speed/retention claim.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -324,7 +324,10 @@
     "https://github.com/snowch/c-foundry/commit/3e2d479fe67d582dfb102460f3ae7e222a867a4a",
     "https://github.com/snowch/c-foundry/pull/123",
     "https://github.com/snowch/c-foundry/pull/123#issuecomment-7356480202",
-    "https://github.com/snowch/c-foundry/actions/runs/46954068208"
+    "https://github.com/snowch/c-foundry/actions/runs/46954068208",
+    "https://github.com/snowch/c-foundry/pull/124",
+    "https://github.com/snowch/c-foundry/pull/124#issuecomment-7357034149",
+    "https://github.com/snowch/c-foundry/actions/runs/46958105695"
   ],
   "recovery_history": [
     {
@@ -346,5 +349,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T19:57:20.000Z"
+  "updated_at": "2026-12-02T19:59:19.000Z"
 }
