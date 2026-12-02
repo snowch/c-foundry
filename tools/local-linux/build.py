@@ -87,6 +87,7 @@ if kind == "c":
     support = layer / "usr/local/lib/foundry"
     support.mkdir(parents=True, exist_ok=True)
     shutil.copy2(here / "terminal_resize.py", support / "terminal_resize.py")
+    shutil.copy2(here / "upload_worker.py", support / "upload_worker.py")
 else:
     extract(fetch(by_name["alpine-base.tar.gz"]), layer)
     base = cache / "module-root"
@@ -304,6 +305,7 @@ for name in [
     "lz4-legacy.py",
     "split-image.py",
     "export_file",
+    "upload_worker.py",
     "support.py",
     "build.py",
 ]:

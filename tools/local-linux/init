@@ -10,6 +10,9 @@ if modprobe 9pnet_virtio && modprobe 9p && mount -t 9p -o trans=virtio,version=9
   if test -f /usr/local/lib/foundry/terminal_resize.py; then
     python3 /usr/local/lib/foundry/terminal_resize.py >/tmp/terminal-resize.log 2>&1 &
   fi
+  if test -f /usr/local/lib/foundry/upload_worker.py; then
+    python3 /usr/local/lib/foundry/upload_worker.py </dev/null >/tmp/upload-worker.log 2>&1 &
+  fi
   echo LAB_READY
 else
   echo LAB_EXCHANGE_FAILED

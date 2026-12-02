@@ -1,5 +1,5 @@
 {
-  "baseline": "0d3d0daabe2aae8acc12a452ff84777560b2f4b8",
+  "baseline": "8efb3436e136a80810a6f94592f2b4dc35b7bc01",
   "scope": "Exact prior machine-route inventory compared with the current two-level translation/TLB extension, including deterministic state and shared navigation changes.",
   "items": [
     {"route":"/architecture","source":"dist/architecture.js","field":"root/nav[0]@aria-label","original":"Machine execution path","replacement":"Machine execution path","disposition":"pass","rationale":"Retain existing audited source, state or label."},
