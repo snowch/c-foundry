@@ -307,3 +307,52 @@ has 6 cold and 18 capacity misses. Both C results are the same.
 Do not infer actual addresses, loads, cache replacement, timing or
 speed from the teaching model, compiler listing or emulated guest.
 Retain and export your own edited C source and current-version archive.
+
+### Two-level address translation and a teaching TLB
+
+Read the ordinary C allocation chapter and the earlier virtual address
+model, then open `#/architecture/tlb`. In the separate Linux/macOS
+example `tlb-mapping.c`, the native host reports its actual page size.
+Map one anonymous read/write page using the host's mapping API, check
+the result, write and read its first and last bytes, and check unmap.
+The anonymous mapping flag is supported on these selected targets;
+this API is not ISO C. Unsupported targets explicitly skip this example.
+Ordinary C allocation remains portable. No real physical address,
+processor TLB, page-walk cache, disk I/O or timing is measured.
+
+```sh
+python3 tools/check_machine_tlb.py --compiler gcc
+python3 tools/check_machine_tlb.py --compiler clang
+```
+
+Compare actual recorded listings and results at both optimization
+levels. On the recorded Linux host, page bytes=4096; default first=17
+and last=29, literal edited first=23 and last=29. Other hosts may
+report a different page size. Edit the default FIRST in the source,
+compile without -DFIRST and compare both bytes:
+
+```sh
+mkdir -p .build/machine-tlb
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 native/architecture/tlb-mapping.c -o .build/machine-tlb/learner
+.build/machine-tlb/learner
+```
+
+The independent teaching model chooses an 8-bit virtual address,
+16-byte pages, root bits 7:6, leaf bits 5:4 and offset bits 3:0.
+Root 0 maps leaf 1 to frame 9 RW, leaf 2 to frame 3 R, leaf 3 to frame
+7 RW; root 1 maps leaf 3 to frame 11 R. Other leaf entries are
+nonpresent; roots 2/3 absent. The two-entry fully associative TLB
+starts empty and uses true LRU only on successful translations.
+A hit supplies a mapping, not permission to perform any operation.
+Failed walks and denied accesses do not fill or change recency.
+On a miss consult root and leaf if present; a protection fault has
+no physical result. A real page fault need not involve disk I/O.
+
+Worked trace read 13, write 1f, read 20, write 2a, read 40, read 80,
+read 31, read 13 (hex) gives 2 hits including the denied hit, 6
+misses, 3 faults and 5 successful synthetic translations. Before
+checking the new trace, decode read 74 and predict write 7f/read
+70 with read-only permission. Keep the model geometry separate
+from actual host page size, cache lines, database pages and C
+allocation sizes. Reset starts a cold model; actual OS mapping
+changes and invalidation are outside this fixed-map model.

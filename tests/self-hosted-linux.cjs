@@ -2,6 +2,7 @@
 const {chromium}=require('playwright');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
+const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
@@ -147,6 +148,7 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
    console.log('PASS actual guest GCC/Clang predicate scan default, edited and boundary control; no physical prediction claim');
    await runCacheGeometry(send, frame, []);
    console.log('PASS actual guest GCC/Clang cache geometry C scans, original/edited sums and source visits; no physical cache claim');
+   await runTlbGuest(send,frame,[]);
 
 
 
