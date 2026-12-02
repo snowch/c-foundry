@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory(prefix='c-foundry-tinydb-checkpoint-') as temp:
     shutil.copytree(source, project)
     (work / 'tools').mkdir()
     shutil.copy2(root / 'tools/project.py', work / 'tools/project.py')
+    shutil.copy2(root / 'tools/project_profile.py', work / 'tools/project_profile.py')
     shutil.copy2(root / 'Makefile', work / 'Makefile')
     starter = project / 'table.c'
 

@@ -1,0 +1,655 @@
+{
+  "issue": 104,
+  "baseline": "3063c8e993c35085a358dbcc3d6d3ea3fd79ed0c",
+  "scope": "Profile-only runner delta after accepted checkpoint 8; preserve all learner material and prior authored checkpoint decisions.",
+  "items": [
+    {
+      "source": "tools/project.py",
+      "field": "runner line 11",
+      "original": "parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app'])",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 16",
+      "original": "folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app') else args.project)",
+      "replacement": "modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 17",
+      "original": "modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],",
+      "replacement": "'tinydb-query': ['table.c', 'query.c'],",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 18",
+      "original": "'tinydb-query': ['table.c', 'query.c'],",
+      "replacement": "'tinydb-persistence': ['table.c', 'query.c', 'persistence.c'],",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 22",
+      "original": "'tinydb-planner': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c'],",
+      "replacement": "'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'], 'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c']}[args.project]",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 25",
+      "original": "sources = [str(folder / \"planner-index-observer.c\" if args.project == \"tinydb-planner\" and module == \"index.c\" else source_folder / module) for module in modules]",
+      "replacement": "test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 26",
+      "original": "test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',",
+      "replacement": "'tinydb-pager': 'pager-tests.c', 'tinydb-index': 'index-tests.c', 'tinydb-planner': 'planner-tests.c',",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 27",
+      "original": "'tinydb-pager': 'pager-tests.c', 'tinydb-index': 'index-tests.c', 'tinydb-planner': 'planner-tests.c',",
+      "replacement": "'tinydb-recovery': 'recovery-tests.c', 'tinydb-app': 'app-tests.c'}",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 19",
+      "original": "'tinydb-persistence': ['table.c', 'query.c', 'persistence.c'],",
+      "replacement": "'tinydb-pager': ['table.c', 'query.c', 'persistence.c', 'pager.c'],",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 20",
+      "original": "'tinydb-pager': ['table.c', 'query.c', 'persistence.c', 'pager.c'],",
+      "replacement": "'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c'],",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 21",
+      "original": "'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c'],",
+      "replacement": "'tinydb-planner': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c'],",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 23",
+      "original": "'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'], 'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c']}[args.project]",
+      "replacement": "source_folder = folder / '.reference' if args.reference else folder",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 24",
+      "original": "source_folder = folder / '.reference' if args.reference else folder",
+      "replacement": "sources = [str(folder / \"planner-index-observer.c\" if args.project == \"tinydb-planner\" and module == \"index.c\" else source_folder / module) for module in modules]",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 28",
+      "original": "'tinydb-recovery': 'recovery-tests.c', 'tinydb-app': 'app-tests.c'}",
+      "replacement": "test_source = folder / test_names.get(args.project, 'tests.c')",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 29",
+      "original": "test_source = folder / test_names.get(args.project, 'tests.c')",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 33",
+      "original": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 36",
+      "original": "subprocess.run(shlex.split(args.compiler) + flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)] + sources + [str(test_source), '-o', str(binary)], check=True)",
+      "replacement": "compile_flags = flags + (['-I', str(source_folder)] if args.project == 'tinydb-planner' else []) + ['-I', str(folder)]",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 37",
+      "original": "with tempfile.TemporaryDirectory(prefix='c-foundry-project-') as work:",
+      "replacement": "inputs = sources + [str(test_source)]",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 38",
+      "original": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "replacement": "result = execute_project(compiler + compile_flags + inputs + ['-o', str(binary)], binary,",
+      "disposition": "revise",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 6",
+      "original": null,
+      "replacement": "from project_profile import execute_project",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 10",
+      "original": null,
+      "replacement": "parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app'])",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 15",
+      "original": null,
+      "replacement": "folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app') else args.project)",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 32",
+      "original": null,
+      "replacement": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 35",
+      "original": null,
+      "replacement": "compiler = shlex.split(args.compiler)",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 39",
+      "original": null,
+      "replacement": "project=args.project, reference=args.reference, compiler=compiler,",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 40",
+      "original": null,
+      "replacement": "inputs=[str(Path(source).relative_to(root)) for source in inputs],",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 41",
+      "original": null,
+      "replacement": "source_paths=inputs, flags=compile_flags, sanitize=args.sanitize,",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project.py",
+      "field": "runner line 42",
+      "original": null,
+      "replacement": "root=root, project_folder=folder)",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 1",
+      "original": null,
+      "replacement": "\"\"\"Optional disposable-run profiling; never reuse objects or test outcomes.\"\"\"",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 2",
+      "original": null,
+      "replacement": "import hashlib",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 3",
+      "original": null,
+      "replacement": "import json",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 4",
+      "original": null,
+      "replacement": "import os",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 5",
+      "original": null,
+      "replacement": "from pathlib import Path",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 6",
+      "original": null,
+      "replacement": "import subprocess",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 7",
+      "original": null,
+      "replacement": "import tempfile",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 8",
+      "original": null,
+      "replacement": "import time",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 11",
+      "original": null,
+      "replacement": "def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 12",
+      "original": null,
+      "replacement": "\"\"\"Keep the original compile/link and fresh scratch test invocations.\"\"\"",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 13",
+      "original": null,
+      "replacement": "destination = os.environ.get(\"FOUNDRY_PROJECT_PROFILE_FILE\")",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 14",
+      "original": null,
+      "replacement": "record = {",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 15",
+      "original": null,
+      "replacement": "\"schema\": 1, \"project\": project, \"reference\": reference,",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 16",
+      "original": null,
+      "replacement": "\"compiler\": compiler, \"inputs\": inputs, \"flags\": flags, \"sanitize\": sanitize,",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 17",
+      "original": null,
+      "replacement": "\"compile_link_ms\": None, \"compile_exit\": None, \"test_run_ms\": None,",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 18",
+      "original": null,
+      "replacement": "\"test_exit\": None,",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 19",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 20",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 21",
+      "original": null,
+      "replacement": "# Record exact selected translation-unit bytes only for explicit",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 22",
+      "original": null,
+      "replacement": "# profiling. These are reuse candidates, not a dependency/cache key.",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 23",
+      "original": null,
+      "replacement": "if destination:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 24",
+      "original": null,
+      "replacement": "record[\"input_sha256\"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 25",
+      "original": null,
+      "replacement": "for name, source in zip(inputs, source_paths)}",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 26",
+      "original": null,
+      "replacement": "# Conservative project header inventory, not a resolved compiler",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 27",
+      "original": null,
+      "replacement": "# dependency graph (system headers/conditional includes not inferred).",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 28",
+      "original": null,
+      "replacement": "record[\"project_header_sha256\"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 29",
+      "original": null,
+      "replacement": "for header in sorted(project_folder.rglob(\"*.h\"))}",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 30",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 31",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 32",
+      "original": null,
+      "replacement": "compiled = subprocess.run(command, check=True)",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 33",
+      "original": null,
+      "replacement": "record[\"compile_exit\"] = compiled.returncode",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 34",
+      "original": null,
+      "replacement": "except subprocess.CalledProcessError as error:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 35",
+      "original": null,
+      "replacement": "record[\"compile_exit\"] = error.returncode",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 36",
+      "original": null,
+      "replacement": "raise",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 37",
+      "original": null,
+      "replacement": "finally:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 38",
+      "original": null,
+      "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 39",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 40",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 41",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 42",
+      "original": null,
+      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 43",
+      "original": null,
+      "replacement": "record[\"test_exit\"] = result.returncode",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 44",
+      "original": null,
+      "replacement": "return result",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 45",
+      "original": null,
+      "replacement": "finally:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 46",
+      "original": null,
+      "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 47",
+      "original": null,
+      "replacement": "finally:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 48",
+      "original": null,
+      "replacement": "if destination:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 49",
+      "original": null,
+      "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 50",
+      "original": null,
+      "replacement": "# work archive. Local opt-in can supply another absolute path.",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 51",
+      "original": null,
+      "replacement": "path = Path(destination)",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 52",
+      "original": null,
+      "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 53",
+      "original": null,
+      "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 54",
+      "original": null,
+      "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 55",
+      "original": null,
+      "replacement": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
+      "disposition": "add",
+      "rationale": "Reconcile the explicit optional profile driver and measured compiler/test path without changing the selected source, test oracle or default learner outcome."
+    }
+  ]
+}
