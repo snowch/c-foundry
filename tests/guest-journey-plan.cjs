@@ -1,0 +1,54 @@
+// Exact coverage for the independent real-guest journeys. The local default
+// retains the historical full sequential journey. Hosted shards repeat only
+// the actual source-transfer/compiler bootstrap in separate disposable guests.
+const assert=require('node:assert/strict');
+const {performance}=require('node:perf_hooks');
+
+const plans=Object.freeze({
+ c:Object.freeze({
+  all:Object.freeze(['bootstrap','architecture','tinydb','manual','archive']),
+  architecture:Object.freeze(['bootstrap','architecture','manual']),
+  tinydb:Object.freeze(['bootstrap','tinydb','archive'])
+ }),
+ go:Object.freeze({all:Object.freeze(['bootstrap','archive'])})
+});
+
+function createGuestJourney(kind,mode='all',now=()=>performance.now()){
+ const plan=plans[kind]?.[mode];
+ assert.ok(Array.isArray(plan),'Unknown guest journey: '+kind+'/'+mode);
+ const completed=[],stages=[];
+ let active=null;
+ function begin(name){
+  assert.equal(active,null,'Guest stage already running');
+  assert.equal(name,plan[completed.length],'Unexpected or repeated guest stage');
+  active={name,started:now()};
+ }
+ function finish(status,error){
+  assert.ok(active,'No active guest stage');
+  const record={name:active.name,status,elapsedMs:Math.round(now()-active.started)};
+  if(error)record.error=String(error.message||error);
+  stages.push(record);
+  if(status==='success')completed.push(active.name);
+  active=null;
+  console.log('Guest journey stage: '+JSON.stringify(record));
+ }
+ return {
+  expected:[...plan],
+  begin,
+  complete(){finish('success');},
+  async run(name,task){
+   // A typo must not silently omit a required journey.
+   assert.ok(plans[kind].all.includes(name),'Unknown guest stage: '+name);
+   if(!plan.includes(name))return;
+   begin(name);
+   try{await task();finish('success');}
+   catch(error){finish('failure',error);throw error;}
+  },
+  verify(){assert.equal(active,null,'Guest stage did not finish');assert.deepEqual(completed,plan,'Missing guest stage');},
+  report(error){
+   if(active)finish('failure',error||Error('Guest stage incomplete'));
+   return {kind,mode,expected:[...plan],completed:[...completed],stages:[...stages],...(error?{failure:String(error.message||error)}:{})};
+  }
+ };
+}
+module.exports={createGuestJourney};
