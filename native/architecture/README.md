@@ -230,3 +230,35 @@ release/acquire between threads. The checker also runs the original and
 literal edited versions of all four lessons, including join-first publication.
 The separate #/architecture/coherence model uses assumed addresses and a
 16-byte line size, not actual placement, scheduling or hardware timing.
+
+### Repeated predicate outcomes and a teaching predictor
+
+Read Chapter 3's conditions and loops, then follow the recorded branch and
+loop instruction models before the predictor. The actual C files
+`predictor.c` and `predictor-driver.c` print the predicate outcomes and count.
+At threshold 50 the literal output is TTTNTTTN, count 6; change the driver
+threshold to 80 to get NNNNTTNN, count 2. Equality counts as true.
+Run the independent actual compiler check from the course root:
+
+```sh
+python3 tools/check_machine_predictor.py --compiler gcc
+python3 tools/check_machine_predictor.py --compiler clang
+```
+
+The checker compiles both complete files at -O0 and -O2, runs original and
+literal edited copies, and tests an incorrect strict greater-than boundary
+in scratch files. It prints real listings and never rewrites your draft.
+On the recorded x86-64 GCC target the -O0 predicate uses jl when false;
+the -O2 predicate computes an integer result with setge, without a
+conditional jump in that function. The driver still has other control flow.
+
+The separate one-slot model assumes a conditional branch taken on T, not
+the literal direction of the recorded jl. Start one-bit N and two-bit 1.
+Predict first, then replace the one-bit state or update two-bit toward 0 or
+3, saturating. The default sequence gets 4/8 and 5/8 correct respectively;
+two-bit pre-states are 1,2,3,3,2,3,3,3. For NNTTNTTN predict independently
+before checking: 4 and 3 correct respectively, final two-bit state 2.
+This is neither a physical predictor trace nor a cycle/speed measurement.
+Prediction may guide candidate work; only the actual path determines
+architectural results. Export your own edited C draft before stopping the
+guest, and retain and verify your current-version work archive.
