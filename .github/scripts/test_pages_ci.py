@@ -36,6 +36,9 @@ class PagesCI(unittest.TestCase):
         with self.assertRaises(ValueError):
             command_plan(scripts)
 
+    def test_advisory_feedback_selection(self):
+        subprocess.run(["python3", ".github/scripts/test_quick_feedback.py"], check=True)
+
     def test_required_original_source_diagnostics(self):
         workflow = Path(".github/workflows/pages.yml").read_text()
         native = workflow.split("\n  native:", 1)[1].split("\n  portable:", 1)[0]
