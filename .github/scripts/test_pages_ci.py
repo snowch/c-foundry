@@ -89,6 +89,7 @@ class PagesCI(unittest.TestCase):
         self.assertIn("if: ${{ always() }}", gate)
         self.assertIn("pages_ci.py gate", gate)
         self.assertIn("needs: [test-and-package, native, portable-exchange]", sections["deploy"])
+        self.assertIn("python3 tests/project-object-cache-test.py && python3 tests/project-object-cache-equivalence.py", sections["native"])
 
     def test_stops_on_failure(self):
         calls = []

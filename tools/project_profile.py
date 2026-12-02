@@ -1,4 +1,4 @@
-"""Optional disposable-run profiling; never reuse objects or test outcomes."""
+"""Optional disposable-run profiling and explicitly opted-in object reuse; never cache test outcomes."""
 import hashlib
 import json
 import os
@@ -29,7 +29,19 @@ def execute_project(command, binary, *, project, reference, compiler, inputs, so
                                                for header in sorted(project_folder.rglob("*.h"))}
         started = time.monotonic_ns()
         try:
-            compiled = subprocess.run(command, check=True)
+            compiled = None
+            cache = os.environ.get("FOUNDRY_PROJECT_OBJECT_DIR")
+            if destination and cache and project.startswith("tinydb"):
+                from project_object_cache import CACHE_PROJECTS, build_objects, counters
+                record["object_cache"] = counters()
+                if project in CACHE_PROJECTS:
+                    compiled = build_objects(command, binary, compiler, flags, source_paths,
+                                             "reference" if reference else "student", sanitize,
+                                             cache, record["object_cache"])
+                else:
+                    record["object_cache"]["bypass"] = "small or special-include project"
+            if compiled is None:
+                compiled = subprocess.run(command, check=True)
             record["compile_exit"] = compiled.returncode
         except subprocess.CalledProcessError as error:
             record["compile_exit"] = error.returncode
