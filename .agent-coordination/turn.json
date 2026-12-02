@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 55,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T09:26:55.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T09:26:55.000Z",
-  "heartbeat_at": "2026-12-02T09:35:37.000Z",
-  "expires_at": "2026-12-02T09:55:37.000Z",
-  "finished_at": null,
-  "outcome": "Integrate accepted #119 into #117 and #118, assess #104 owner priority",
+  "heartbeat_at": "2026-12-02T09:37:47.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T09:37:47.000Z",
+  "outcome": "#119 accepted main 5d5e685... integrated #117 9a7eb833c0373517d978547e4b795fd8ae0fdd93 and #118 4769ca3477d7b461fdcae74ce815f59cdb1bd897, current full shared/7 fault and checkpoint 1–8 plus TLB browser and static/derived pass. #118 prior guest actual 8 checkpoints + fresh 8 restored contracts passed but 90min cancellation during help, no full gate. Implemented owner-priority #104 phase1 #120 c83448b90dc2ab58d0c5ed114363d133f51f9afe four independent guest jobs, fail-closed exact manifest/stage, identical-site gate, local 10 tests/combined #118 synthetic merge test and actual upload 93.756s with unchanged fingerprint passed; no competing authored conflicts or gate relaxation, full hosted pending. Object-reuse prep /workspace/scratch/foundry104-object-cache-plan.md gated on actual acceptances. All three exact-head handoffs verified, no CI wait/self merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -253,7 +253,15 @@
     "https://github.com/snowch/c-foundry/commit/5d5e68524033f2444c06d53e02003117a7e14c6c",
     "https://github.com/snowch/c-foundry/pull/117#issuecomment-7340696606",
     "https://github.com/snowch/c-foundry/pull/118#issuecomment-7340698848",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7340721692"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7340721692",
+    "https://github.com/snowch/c-foundry/pull/117#issuecomment-7340973589",
+    "https://github.com/snowch/c-foundry/actions/runs/46851392404",
+    "https://github.com/snowch/c-foundry/pull/118#issuecomment-7340980383",
+    "https://github.com/snowch/c-foundry/actions/runs/46851417490",
+    "https://github.com/snowch/c-foundry/actions/runs/46829256048/job/143305685648",
+    "https://github.com/snowch/c-foundry/pull/120",
+    "https://github.com/snowch/c-foundry/pull/120#issuecomment-7341222946",
+    "https://github.com/snowch/c-foundry/actions/runs/46852575643"
   ],
   "recovery_history": [
     {
@@ -275,5 +283,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T09:35:37.000Z"
+  "updated_at": "2026-12-02T09:37:47.000Z"
 }
