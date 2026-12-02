@@ -1,6 +1,7 @@
 // Run the real guest from the course UI with every off-project request denied.
 const {chromium}=require('playwright');
 const {createGuestJourney}=require('./guest-journey-plan.cjs');
+const {startProjectProfile,collectProjectProfile}=require('./guest-project-profile.cjs');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
@@ -172,7 +173,9 @@ const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}
 
 
    });
+   let cumulativeProfile;
    await journey.run('tinydb',async()=>{
+   cumulativeProfile=await startProjectProfile(send,frame);
    // The full seven-variant mutation suite runs in required native CI. In the
    // slower guest, verify the actual untouched starter and separate reference
    // for each compiler, with separate time budgets and diagnostic output.
@@ -275,6 +278,7 @@ const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}
 
 
    });
+   if(cumulativeProfile)await collectProjectProfile(page,send,cumulativeProfile,restoredModules,'cumulative');
    await journey.run('manual',async()=>{
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
@@ -388,7 +392,9 @@ const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}
      channel: 'foundry-linux', type: 'command', command,
     }, location.origin);
    }, command);
+   const restoredProfile=await startProjectProfile(sendRestored,fresh);
    await verifyRestoredTinydb(sendRestored, fresh, restoredTinydb);
+   await collectProjectProfile(page,sendRestored,restoredProfile,restoredModules,'restored');
    assertOffline(await probeConnectivity(fresh, 'After restored contracts'));
    console.log(`PASS fresh offline guest restored the exported archive and passed all ${restoredModules.length} edited TinyDB contracts with no origin responses`);
   } else {

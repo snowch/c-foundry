@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory(prefix="c-foundry-replay-") as temporary:
     shutil.copytree(project, isolated)
     (work / "tools").mkdir()
     shutil.copy2(root / "tools/project.py", work / "tools/project.py")
+    shutil.copy2(root / "tools/project_profile.py", work / "tools/project_profile.py")
     shutil.copy2(root / "Makefile", work / "Makefile")
 
     def run(*options, target="tinydb-recovery"):

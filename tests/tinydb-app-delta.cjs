@@ -7,7 +7,9 @@ const write=process.argv.includes('--write'),baseline=process.argv.includes('--b
 const recorded=write?null:JSON.parse(fs.readFileSync(path,'utf8'));
 const historical=()=>JSON.parse(execFileSync('git',['show',base+':'+inventory],{encoding:'utf8',maxBuffer:16*1024*1024})).items.filter(r=>r.replacement!==null);
 const previous=write?historical():recorded.items.filter(r=>r.original!==null).map(r=>({...r,replacement:r.original}));
-const current=JSON.parse(fs.readFileSync(inventory,'utf8')).items.filter(r=>r.replacement!==null);
+// The later profiling-only package is separately audited; reconstruct and
+// verify the accepted checkpoint-8 inventory rather than rewriting history.
+const current=require('./tinydb-profile-delta.cjs').verify({baseline:write||baseline});
 const oldMap=new Map(previous.map(r=>[key(r),r.replacement])),newMap=new Map(current.map(r=>[key(r),r.replacement]));
 if(baseline)assert.deepEqual(oldMap,new Map(historical().map(r=>[key(r),r.replacement])));
 function rationale(r){

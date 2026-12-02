@@ -509,6 +509,6 @@
     {"route": "#/chapter/files-bytes/1", "source": "dist/part2.js", "field": "topics.1.code.output.line9", "severity": "moderate", "rationale": "part2-error-contract", "evidence": "part2-error-contract", "items": [["a1", "add", null, "%s: %s\\n"]]},
     {"route": "#/chapter/files-bytes/1", "source": "dist/part2.js", "field": "topics.1.code.output.line11", "severity": "moderate", "rationale": "part2-error-contract", "evidence": "part2-error-contract", "items": [["a1", "add", null, "%s failed (no error number supplied)\\n"]]},
     {"route": "#/chapter/files-bytes/1", "source": "dist/part2.js", "field": "topics.1.code.output.line33", "severity": "moderate", "rationale": "part2-error-contract", "evidence": "part2-error-contract", "items": [["a1", "add", null, "%s"]]},
-    {"route": "#/chapter/files-bytes/practice", "source": "tools/project.py", "field": "exit.line40", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "Project checks failed."], ["a2", "add", null, "Complete the TODOs or compare the documented reference."]]}
+    {"route": "#/chapter/files-bytes/practice", "source": "tools/project.py", "field": "exit.line44", "severity": "none", "rationale": "recoveryMatrix", "evidence": "recoveryMatrix", "items": [["a1", "add", null, "Project checks failed."], ["a2", "add", null, "Complete the TODOs or compare the documented reference."]]}
   ]
 }
