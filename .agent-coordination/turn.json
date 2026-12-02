@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 48,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T05:26:12.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T05:26:12.000Z",
-  "heartbeat_at": "2026-12-02T05:31:26.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T05:31:26.000Z",
-  "outcome": "#117 numbered startup session read finding reproduced in actual Chromium and corrected on 46d7fb007e71ef56d55b8cfd68f55091812d9084; zero destructive writes, explicit reload recovery, mid-save read failure controls and all prior local shared/offline/parsing/static checks pass. Exact CI pending. #116 integrated CI still running; prepared #107C/#106C remain dependency gated. No CI wait or self merge.",
+  "epoch": 49,
+  "status": "RUNNING",
+  "run_id": "review-manual-2026-12-02T06:07:00Z",
+  "role": "review",
+  "started_at": "2026-12-02T06:07:00Z",
+  "heartbeat_at": "2026-12-02T06:07:00Z",
+  "expires_at": "2026-12-02T06:27:00Z",
+  "finished_at": null,
+  "outcome": "Manual reviewer exact-head merge check #116",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -254,5 +254,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T05:31:26.000Z"
+  "updated_at": "2026-12-02T06:07:00Z"
 }
