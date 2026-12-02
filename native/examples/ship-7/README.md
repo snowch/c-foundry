@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.7 Exportable database files and a browser demonstration
 
-Package source, reproducible build/check instructions, supported behavior, format specification and an independently verifiable export.
+Package source, reproducible build/check instructions, supported behavior, format specification and an independently verifiable export. Export all eight edited learner modules and verify the assembled journey in a separate restored current-version workspace.
 
 This fixture uses the bounded flat TDB1 codec and a temporary stream: it independently specifies both rows and all 88 file bytes, checks exact bytes and EOF, reloads the table and verifies all logical fields after close. It is not a named export or assembled database. The named export from persistence-5 and the separately bundled TinyDB CLI have distinct contracts; do not claim general SQL, disk B+ trees, WAL or concurrency from these fixtures. The release checklist names the precise artifact, independent validator and environment/feature limits.
 

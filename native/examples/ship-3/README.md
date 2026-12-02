@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.3 Fault injection and recovery tests
 
-A deterministic interruption test checks which byte prefixes contain a complete commit. This models prefixes, not actual crashes.
+A deterministic interruption test checks which byte prefixes contain a complete commit. This models prefixes, not actual crashes. The assembled application delegates recovery to your accepted replay module and rebuilds access snapshots after committed changes.
 
 Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 

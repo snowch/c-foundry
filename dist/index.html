@@ -45,7 +45,7 @@ Type help for commands.
 <div><section><h3>5. Find rows by key — available</h3><p>Build an ordered index over your packed pages. Review <a href="#/chapter/bplus-trees">B+ tree indexes</a> and compare <a href="#/chapter/planning/1">scans and index lookups</a>.</p></section></div>
 <div><section><h3>6. Choose a row access path — available</h3><p>Plan an inclusive key interval using <a href="#/chapter/planning">query planning</a>, then compare ordered results and logical counters for both access paths.</p></section></div>
 <div><section><h3>7. Recover committed changes — available</h3><p>Read <a href="#/chapter/recovery">transactions and recovery</a>, then replay bounded transactions from a simulated byte prefix.</p></section></div>
-<div><section><h3>8. Assemble the TinyDB application — planned integration</h3><p>Preview <a href="#/chapter/ship">shipping the database</a> while you finish the seven module contracts.</p></section></div>
+<div><section><h3>8. Assemble the TinyDB application — available</h3><p>After checkpoints 1–7 pass, <a href="#/chapter/ship">assemble and test</a> your own eight-module application below. Keep the seven earlier files.</p></section></div>
 </div>
 </div>
 <section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-one">
@@ -301,6 +301,50 @@ export_file ~/work/c-foundry/native/projects/tinydb/pager.c
 export_file ~/work/c-foundry/native/projects/tinydb/index.c
 export_file ~/work/c-foundry/native/projects/tinydb/planner.c
 export_file ~/work/c-foundry/native/projects/tinydb/recovery.c</pre>
+</section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-eight">
+<h2 id="tinydb-checkpoint-eight">Checkpoint 8: assemble your application</h2>
+<p>Keep all seven earlier learner modules. Revisit <a href="#/chapter/ship/1">end-to-end SQL tests</a>, <a href="#/chapter/planning/1">counted access paths</a> and <a href="#/chapter/recovery/5">committed replay prefixes</a>. Implement a thin application coordinator around one owned logical table. The coordinator calls your real parser, executor, persistence, pager, index, planner and recovery modules. This is not a full SQL server or a durable concurrent service.</p>
+<h3>1. Predict the complete journey</h3>
+<pre>INSERT INTO people VALUES (30, 'Ada', 90);
+INSERT INTO people VALUES (10, 'Lin', 80);
+INSERT INTO people VALUES (50, 'Eve', 70);
+SELECT * FROM people WHERE id = 10;</pre>
+<p>Predict the selected row and insertion order. What happens after a duplicate ID 10, score 101, missing semicolon, or SELECT 42? A separate typed action requests the inclusive range [10,30]. Predict copied rows and outer proxy counts for forced scan, forced index and automatic plan.</p>
+<details><summary>Compare SQL and range predictions</summary>
+<table class="capstone-format-table"><caption>Actual logical results and outer operation counts</caption><thead><tr><th scope="col">Action</th><th scope="col">Result</th><th scope="col">Status or counts</th></tr></thead><tbody>
+<tr><th scope="row">INSERTs</th><td>30/Ada90, 10/Lin80, 50/Eve70</td><td>DB_OK</td></tr>
+<tr><th scope="row">SELECT 10</th><td>10/Lin80</td><td>DB_OK</td></tr>
+<tr><th scope="row">Rejected SQL</th><td>Table and previous result unchanged</td><td>DB_DUPLICATE, DB_INVALID, DB_NOT_FOUND</td></tr>
+<tr><th scope="row">SCAN [10,30]</th><td>10/Lin80, 30/Ada90</td><td>3 scan rows, 0 index calls</td></tr>
+<tr><th scope="row">INDEX [10,30]</th><td>10/Lin80, 30/Ada90</td><td>0 scan rows, 1 index call</td></tr>
+<tr><th scope="row">AUTO</th><td>Same sorted rows; SCAN</td><td>Estimates 3 versus 8</td></tr>
+</tbody></table><p>Counts omit snapshot creation and validation. They are not hardware timings or a claim of end-to-end complexity. Rebuild the pager, index and plan after every changed table; no old locator or cached snapshot survives.</p></details>
+<p>Save the original rows as TDB3. Use a separately initialized application to load the exact bytes. The TDL1 log then commits UPDATE 30 to Ada91 and DELETE 10, followed by an open INSERT 42/Eve70. Predict the visible rows, status, commit count and stop offset at byte lengths 44, 46 and 47.</p>
+<details><summary>Compare recovery journey predictions</summary><table class="capstone-format-table"><caption>Rows published by the independent log fixture</caption><thead><tr><th scope="col">Length</th><th scope="col">Status</th><th scope="col">Commits, stop</th><th scope="col">Visible rows</th></tr></thead><tbody>
+<tr><th scope="row">44</th><td>Open tail</td><td>1, 44</td><td>30/Ada91, 50/Eve70</td></tr>
+<tr><th scope="row">46</th><td>Short tail</td><td>1, 44</td><td>30/Ada91, 50/Eve70</td></tr>
+<tr><th scope="row">47</th><td>OK</td><td>2, 47</td><td>30/Ada91, 50/Eve70, 42/Eve70</td></tr>
+</tbody></table><p>Fresh ranges sort the visible copies, not insertion order. A malformed complete log, missing or corrupt base must preserve both prior logical rows and metadata. Save failure can leave partial file bytes; close and simulated replay do not establish physical power-loss durability.</p></details>
+<p>Independent transfer: start again from the same immutable base. Transaction 5 updates 50 to Eve72, deletes 30 and inserts 22/Bo88, then commits. Predict insertion order, sorted INDEX range [1,60], and commit count before reading the independent caller bytes.</p>
+<details><summary>Compare the new transaction prediction</summary><p>One complete commit publishes 10/Lin80, 50/Eve72, 22/Bo88 in insertion order. The sorted range returns 10/Lin80, 22/Bo88, 50/Eve72 with one index API call. A missing complete commit leaves only the original base visible.</p></details>
+<h3>2. Implement and run the eighth module</h3>
+<p>Open <a href="#/linux/ship/make%20project%20PROJECT%3Dtinydb-app">Browser Linux</a>. Read <code>native/projects/tinydb/APP.md</code>, <code>app.h</code> and the independent <code>app-tests.c</code>. Implement <code>app.c</code>. Use parsing then execution, local temporary range results, checked save/load/recover and separate error domains. Only publish successful staged results. Do not create a second backend.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/app.c
+make project PROJECT=tinydb-app</pre>
+<p>The caller prints actual selected rows, ordered range results, proxy counts and committed replay results. It compares literal file/log bytes, named rows, exact statuses and unchanged failures. Expect the final line beginning “PASS TinyDB checkpoint 8” only after all eight modules work.</p>
+<details><summary>Separate checkpoint 8 reference run</summary><p>After your attempt, compare the explicit eight-module reference against the same caller. Your own edited files stay in place.</p><pre>make project PROJECT=tinydb-app REFERENCE=1</pre></details>
+<h3>3. Release and restore your own work</h3>
+<p>Export each edited module, then Export work archive. Restore the archive into a fresh isolated guest and rerun checkpoints 1 through 8, including the assembled journey. Keep the verified current-version archive before further edits. Record what the supported INSERT/SELECT and typed range actions do, what they reject, and the separate persistence/recovery guarantees. Concurrent/network service and measured native performance remain later work.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/table.c
+export_file ~/work/c-foundry/native/projects/tinydb/query.c
+export_file ~/work/c-foundry/native/projects/tinydb/persistence.c
+export_file ~/work/c-foundry/native/projects/tinydb/pager.c
+export_file ~/work/c-foundry/native/projects/tinydb/index.c
+export_file ~/work/c-foundry/native/projects/tinydb/planner.c
+export_file ~/work/c-foundry/native/projects/tinydb/recovery.c
+export_file ~/work/c-foundry/native/projects/tinydb/app.c</pre>
 </section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>

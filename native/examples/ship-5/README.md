@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.5 Memory and resource audits
 
-Identify which code owns each resource, who borrows it and how success/failure paths release it.
+Identify which code owns each resource, who borrows it and how success/failure paths release it. Keep tentative outputs local until success and retain actual file and recovery status domains in the assembled application.
 
 roundtrip obtains one temporary FILE from open; failure means no close is owed. Its save, seek and load operations borrow that stream and short-circuit on failure. After a successful open, close is attempted exactly once regardless of earlier status; only the successful complete sequence publishes the candidate table. Failed fclose may report delivery error, but the pointer is not retried. Embedded rows need no heap cleanup. The single-file main is near the top and established codec helpers follow it. Native injected failure tests verify cleanup attempts; successful close and equality are not physical durability.
 

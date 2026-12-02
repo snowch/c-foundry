@@ -13,6 +13,7 @@
   function commands(chapter){
     const result=new Set([chapter.command,...(chapter.id==='first-program'?['man 3 printf']:[])]),data=authoredLessons.content[chapter.id];
     if(chapter.id==='recovery')result.add('make project PROJECT=tinydb-recovery');
+    if(chapter.id==='ship')result.add('make project PROJECT=tinydb-app');
     for(const topic of chapter.topics){const t=data.topics[topic.id];const command=t.command||`make example EXAMPLE=${chapter.id}-${topic.id}`;result.add(command);result.add(command+' RUN_ONLY=1');if(t.lab)result.add(t.lab.command);}
     if(data.nativePractice)result.add(`make project PROJECT=${data.nativePractice.id}`);
     if(data.practicePlan)result.add(data.practicePlan.command||`make example EXAMPLE=${data.practicePlan.example}`);
@@ -70,7 +71,8 @@
     'tinydb-pager':'native/projects/tinydb/pager.c',
     'tinydb-index':'native/projects/tinydb/index.c',
     'tinydb-planner':'native/projects/tinydb/planner.c',
-    'tinydb-recovery':'native/projects/tinydb/recovery.c'
+    'tinydb-recovery':'native/projects/tinydb/recovery.c',
+    'tinydb-app':'native/projects/tinydb/app.c'
   };
   function defaultSource(){
     const {chapter,command}=sourceContext;

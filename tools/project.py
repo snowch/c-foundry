@@ -20,8 +20,7 @@ modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb':
            'tinydb-pager': ['table.c', 'query.c', 'persistence.c', 'pager.c'],
            'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c'],
            'tinydb-planner': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c'],
-           'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'],
-           'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c']}[args.project]
+           'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'], 'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c']}[args.project]
 source_folder = folder / '.reference' if args.reference else folder
 sources = [str(folder / "planner-index-observer.c" if args.project == "tinydb-planner" and module == "index.c" else source_folder / module) for module in modules]
 test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',
