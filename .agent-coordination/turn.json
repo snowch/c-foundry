@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 79,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T20:14:47.567Z",
   "role": "review",
   "started_at": "2026-12-02T20:14:47.567Z",
-  "heartbeat_at": "2026-12-02T20:14:47.567Z",
-  "expires_at": "2026-12-02T20:34:47.567Z",
-  "finished_at": null,
-  "outcome": "Review exact heads #123 and #124",
+  "heartbeat_at": "2026-12-02T20:16:08.679Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T20:16:08.679Z",
+  "outcome": "Independently source-approved #123 advisory pre-PR pilot exact f1aa5738b58b781c2a946202d5d737a5383cc3c7 and #124 cold-input repair exact 5f2e6b3de3263d52b8185f317bffce21cf3a03d6; #123 hosted 9 planner/12 mapping tests pass, 14 of 16 gates successful; #124 actual hosted cold cache miss/build and framed libffi/expat ABI PASS, architecture/static passed. Full gates pending; no merges, no speed/retention claim. Revalidate combined ancestry and integrated CI after either merge. Existing next curriculum specs prepared; #104 remains first priority.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -327,7 +327,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/46954068208",
     "https://github.com/snowch/c-foundry/pull/124",
     "https://github.com/snowch/c-foundry/pull/124#issuecomment-7357034149",
-    "https://github.com/snowch/c-foundry/actions/runs/46958105695"
+    "https://github.com/snowch/c-foundry/actions/runs/46958105695",
+    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7357469406",
+    "https://github.com/snowch/c-foundry/pull/124#issuecomment-7357471057",
+    "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143738064004"
   ],
   "recovery_history": [
     {
@@ -349,5 +352,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T20:14:47.567Z"
+  "updated_at": "2026-12-02T20:16:08.679Z"
 }
