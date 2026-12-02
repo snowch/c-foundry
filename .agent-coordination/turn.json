@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 52,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T06:59:04.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T06:59:04.000Z",
-  "heartbeat_at": "2026-12-02T07:02:03.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T07:02:03.000Z",
-  "outcome": "#118 hosted browser failed stale planned milestone; locally reproduced exact assertion and corrected both cumulative tests and milestone link on 2c5f6b62bc6e06632882a00a46d36f6054b35d38. Actual all checkpoint browser chain 1–8, hub/navigation and TSan browser passed; only test files changed, derived unchanged. Exact CI pending. #119 all except guest/aggregate successful; #117 pending. Three slots maintained; no waiting hosted CI or self merge.",
+  "epoch": 53,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T08:12:30.583Z",
+  "role": "review",
+  "started_at": "2026-12-02T08:12:30.583Z",
+  "heartbeat_at": "2026-12-02T08:12:30.583Z",
+  "expires_at": "2026-12-02T08:32:30.583Z",
+  "finished_at": null,
+  "outcome": "Review exact-head #119 and integrate accepted dependency if safe",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -270,5 +270,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T07:02:03.000Z"
+  "updated_at": "2026-12-02T08:12:30.583Z"
 }
