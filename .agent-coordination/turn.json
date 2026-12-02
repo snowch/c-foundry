@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 41,
-  "status": "IDLE",
-  "run_id": "review-2026-12-02T02:25:06.866Z",
-  "role": "review",
-  "started_at": "2026-12-02T02:25:06.866Z",
-  "heartbeat_at": "2026-12-02T02:28:05.778Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T02:28:05.778Z",
-  "outcome": "Independently approved and guarded-merged #114 at 19d55b3a950488014cdca2a818990561ec869658 after 13/13 exact-head CI. Released #107 C dependency. #115 old-base green, #116 corrected source reviewed; both require actual-main integration and targeted terminal-marker oracle hardening.",
+  "epoch": 42,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-02T02:29:19.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-02T02:29:19.000Z",
+  "heartbeat_at": "2026-12-02T02:29:19.000Z",
+  "expires_at": "2026-12-02T02:49:19.000Z",
+  "finished_at": null,
+  "outcome": "Integrate #114 and strengthen #115/#116 test oracles",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -239,5 +239,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T02:28:05.778Z"
+  "updated_at": "2026-12-02T02:29:19.000Z"
 }
