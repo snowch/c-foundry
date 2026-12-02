@@ -1,0 +1,94 @@
+name: Advisory pre-PR feedback
+
+# Opt in to this distinctly named, non-required check by using a feedback/
+# branch before opening a PR. The existing Pages workflow is unchanged.
+on:
+  push:
+    branches: ['feedback/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: advisory-feedback-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  advisory-pre-pr:
+    name: advisory-pre-pr
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact intermediate commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require conservative eligible diff against current main
+        run: python3 .github/scripts/quick_feedback.py plan
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Static suite
+        run: |
+          python3 .github/scripts/test_pages_ci.py
+          python3 .github/scripts/test_derived_artifacts.py
+          python3 .github/scripts/pages_ci.py run static-checks
+      - name: Native smoke in the existing pinned CI toolchain
+        run: |
+          docker build -f .github/native/Dockerfile -t c-foundry-native .
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/workspaces/c-foundry" -w /workspaces/c-foundry \
+            c-foundry-native sh -c 'make check-help && python3 tests/project-profile-diagnostics.py && make check-projects CC=gcc && make check-projects CC=clang'
+      - name: Select locked Linux inputs
+        id: inputs
+        run: python3 .github/scripts/pages_ci.py cache-paths >> "$GITHUB_OUTPUT"
+      - name: Cache validated immutable Linux inputs
+        id: locked-input-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.inputs.outputs.paths }}
+          key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
+      - name: Restore predecessor cache for locked inputs only
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/local-linux
+          key: c-linux-${{ runner.os }}-${{ hashFiles('tools/local-linux/**') }}
+      - name: Isolate locked inputs
+        if: steps.locked-input-cache.outputs.cache-hit != 'true'
+        run: python3 .github/scripts/pages_ci.py seed-cache
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build exact checkout and fingerprint
+        id: site
+        run: |
+          npm run build
+          python3 .github/scripts/pages_ci.py fingerprint >> "$GITHUB_OUTPUT"
+      - name: Browser and real local C guest smoke
+        run: |
+          node tests/first-program-browser.cjs
+          node tests/quick-feedback-guest.cjs
+      - name: Run affected complete guest groups
+        run: python3 .github/scripts/quick_feedback.py guest-groups
+      - name: Require unchanged site and current exact branch/base
+        env:
+          EXPECTED_SITE: ${{ steps.site.outputs.site }}
+        run: |
+          python3 .github/scripts/pages_ci.py verify-site
+          python3 .github/scripts/quick_feedback.py verify
+      - name: Preserve diagnostic evidence (never a deployable artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: advisory-feedback-evidence
+          path: |
+            .build/quick-feedback-plan.json
+            test-results/
+          if-no-files-found: ignore
