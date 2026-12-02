@@ -54,6 +54,7 @@
     const latest=local.readable?(local.saved||{}):currentTab.data;
     const mergeBase=local.readable?durableBase:baseline;
     const active=LESSONS[selected],wasLegacy=legacyDraft(active);
+    const previousFiles=sourceFiles(),previousInput=state.inputs[active.id]??active.input;
     if(latest){
       const sourceFields=['drafts','fileDrafts','multiFileDrafts'];
       const wholeSource=new Set();
@@ -80,9 +81,21 @@
       }
       state.completed=[...new Set([...(latest.completed||[]),...state.completed])].filter(id=>LESSONS.some(l=>l.id===id&&!l.isExample));
     }
-    // If a different tab changed the layout and this tab had no source edit,
-    // adopt its source and tabs together before this editor can accept another edit.
+    // Reconcile the visible controls with the *adopted* values, not
+    // with the raw durable record. The merge above has already kept this
+    // tab's changed fields, including unsaved active edits.
+    const files=sourceFiles(),input=state.inputs[active.id]??active.input;
+    const changedFiles=JSON.stringify(previousFiles)!==JSON.stringify(files);
     if(wasLegacy!==legacyDraft(active))renderSourceTabs();
+    else if(previousFiles[activeFile]!==files[activeFile]&&files[activeFile]!==undefined){
+      syncDraftControl($('editor'),files[activeFile]);lines();
+    }
+    if(previousInput!==input){
+      syncDraftControl($('stdin'),input);
+      $('input-dot').textContent=input?'•':'';
+    }
+    if(changedFiles||previousInput!==input)draftChanged();
+    $('undo-replace-button').hidden=!state.replacements[active.id];
     const value=JSON.stringify(state);
     // Startup prefers a session draft over the persistent copy. A successful
     // local write alone is not enough: an older session draft may still shadow it.
@@ -116,6 +129,13 @@
     // otherwise treat those changes as unchanged and replace them with stale data.
     if(saved)baseline=JSON.parse(value);
     return saved;
+  }
+  function syncDraftControl(control,value){
+    if(control.value===value)return;
+    const {selectionStart,selectionEnd,selectionDirection,scrollTop,scrollLeft}=control;
+    control.value=value;
+    control.setSelectionRange(Math.min(selectionStart,value.length),Math.min(selectionEnd,value.length),selectionDirection);
+    control.scrollTop=scrollTop;control.scrollLeft=scrollLeft;
   }
   function outputContext(message=''){
     $('output-context').hidden=!message;

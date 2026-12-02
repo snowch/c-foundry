@@ -2,7 +2,7 @@
 
 Part 2: Understand memory and practical C. Teaching baseline: C17.
 
-Group related values into records and connect records with pointers. Inspect a struct’s layout, then find and update records in a collection. This chapter builds on arrays, pointers and ownership.
+Group related values into records and connect records with pointers. Inspect a struct’s layout, then find and update records in a collection. This chapter builds on arrays, pointers and ownership. Use measured record sizes and a separate cache model to reason about access order without assuming hardware timing.
 
 ## Outcomes
 
@@ -12,7 +12,7 @@ Group related values into records and connect records with pointers. Inspect a s
 
 ## 8.1 Structs, initialization, and member access
 
-A struct groups fields into one object with a defined type. Each field has a name and type, so a record can express more meaning than parallel arrays with matching indexes.
+A struct groups fields into one object with a defined type. Each field has a name and type, so a record can express more meaning than parallel arrays with matching indexes. A layout includes embedded members; a pointer member does not embed the object it points to.
 
 `struct Row` defines the integer id and the character array name. These named parts are members. Use a dot to access row.id or row.name. A designated initializer selects a member by name, as in `.id = 1`. Unspecified members receive the initialization used for static storage, such as zero for an omitted int. Assigning one Row to another copies its member values, including the elements of its embedded array.
 
@@ -89,7 +89,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.2 typedef, enums, and tagged unions
 
-An enum names a set of integer choices. A union lets several member types use overlapping storage. A tagged union pairs that storage with a tag field that tells the program which member holds the intended value.
+An enum names a set of integer choices. A union lets several member types use overlapping storage. A tagged union pairs that storage with a tag field that tells the program which member holds the intended value. This application tag names a payload choice; it is different from a cache tag that identifies a modeled memory block.
 
 Kind names NUMBER and TEXT. `typedef` gives the struct the name Value. It holds a Kind tag and a union named data. NUMBER goes with data.number. TEXT goes with data.text pointing to a valid string. This rule is an invariant because it must hold whenever show reads the two fields. The text literal lives for the whole program.
 
@@ -179,7 +179,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.3 Padding, alignment, and sizeof
 
-A struct can contain unused bytes between members or after the last member. These bytes are padding. Alignment constrains where an object may start. The compiler chooses a valid layout for its target.
+A struct can contain unused bytes between members or after the last member. These bytes are padding. Alignment constrains where an object may start. The compiler chooses a valid layout for its target. After measuring the layout, predict how byte offsets select cache sets in the separate cache geometry lesson.
 
 `sizeof(Row)` counts every byte of the struct, including padding. `offsetof(Row, count)` from stddef.h gives the count member’s byte offset from the start. `_Alignof(int)` gives the alignment requirement of int. Inspect these quantities on the active target before drawing a byte layout. A file format specifies its field widths and byte order separately.
 
@@ -264,7 +264,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.4 Pointers to structs and linked objects
 
-A struct can contain a pointer to another object of the same type. This lets objects represent relationships, but each relationship needs a clear ownership and lifetime policy.
+A struct can contain a pointer to another object of the same type. This lets objects represent relationships, but each relationship needs a clear ownership and lifetime policy. Following a link does not imply the next object is stored next to the current one.
 
 A Node contains a value and a pointer named next. A pointer fits even while the Node type is being defined. The arrow operator reads or writes a member through a pointer: first->value means (*first).value. The expression `(Node){.value = 1, .next = second}` builds a struct value to assign to the allocated object. A NULL next marks the end of the chain.
 
@@ -352,7 +352,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 8.5 An in-memory record collection
 
-Find a row by ID and update its score when the row exists. The helper returns a borrowed pointer into the existing collection.
+Find a row by ID and update its score when the row exists. The helper returns a borrowed pointer into the existing collection. An array of records has a fixed element stride; later database scans use this fact when comparing access orders.
 
 `find` checks count initialized rows in order. It returns the address of the first match, or NULL if every ID differs. The caller checks the result before assigning through it. The returned pointer is valid while that row remains alive at that location. Resizing the underlying array can end the old storage’s lifetime. Moving rows within it can change which logical row occupies a location.
 

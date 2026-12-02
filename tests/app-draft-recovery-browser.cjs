@@ -255,6 +255,86 @@ async function runAppDraftRecovery(browser,url) {
    assert.equal(await page.locator('#stdin').inputValue(),'input 50');
    console.log('PASS session read failure during editing and after durable write: no destructive session mutation, verified in-place retry');
   }finally{await ctx.close();}
+
+  // Adoption of an active lesson from another tab must update the visible
+  // controls before they can be used for Run, Export, or another edit.
+  const syncCtx=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}});
+  const activePage=await syncCtx.newPage();
+  try{
+   const source=marker=>'#include <stdio.h>\nint main(void){char s[40]; if(scanf("%39s",s)!=1)return 1; printf("'+marker+':%s\\n",s);return 0;}';
+   const edit=async(p,marker)=>{
+    await p.locator('#editor').fill(source(marker));
+    if(!await p.locator('#stdin').isVisible())await p.locator('[data-console=input]').click();
+    await p.locator('#stdin').fill(marker.toLowerCase());
+   };
+   await activePage.goto(url+'#/lesson/hello');await edit(activePage,'A');
+   await activePage.evaluate(k=>{
+    const set=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(name,value){
+     if(name===k&&this===localStorage)throw Error('controlled local write failure');
+     return set.call(this,name,value);
+    };
+   },key);
+   await activePage.goto(url+'#/lesson/numbers');
+   const independent='/* independent session-only edit */\nint main(void){return 0;}';
+   await activePage.locator('#editor').fill(independent);
+   await activePage.goto(url+'#/lesson/hello');
+   const remote=await syncCtx.newPage();
+   await remote.goto(url+'#/lesson/hello');await edit(remote,'B');
+   const before=await activePage.evaluate(k=>JSON.parse(sessionStorage.getItem(k)),key);
+   assert.equal(before.data.drafts.hello,source('A'));
+   assert.equal(before.data.inputs.hello,'a');
+   assert.equal(before.data.drafts.numbers,independent);
+   assert.equal(await activePage.evaluate(()=>sessionStorage.getItem('c-foundry:reading-snapshot')),null);
+
+   // Ordinary reload restores persistence. The old implementation merged B
+   // into storage but left A/a in the editor: this assertion failed there.
+   await activePage.reload();await activePage.locator('#editor').waitFor();
+   assert.equal(await activePage.locator('#editor').inputValue(),source('B'));
+   assert.equal(await activePage.locator('#stdin').inputValue(),'b');
+   assert.equal(await activePage.locator('#save-state').textContent(),'Saved in this browser.');
+   const saved=await activePage.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+   assert.equal(saved.drafts.hello,source('B'));assert.equal(saved.inputs.hello,'b');
+   assert.equal(saved.drafts.numbers,independent);
+   assert.equal(await activePage.evaluate(k=>sessionStorage.getItem(k),key),null);
+   await activePage.locator('#run-button').click();
+   const intro=activePage.locator('#runner-intro');
+   if(await intro.isVisible())await intro.locator('[data-back]').click();
+   await activePage.waitForFunction(()=>!document.querySelector('#editor').readOnly,null,{timeout:120000});
+   assert.equal((await activePage.locator('#output').textContent()).trim(),'B:b');
+   await activePage.locator('#editor-tools summary').focus();await activePage.keyboard.press('Enter');
+   const [dl]=await Promise.all([activePage.waitForEvent('download'),activePage.locator('#download-button').click()]);
+   assert.equal(fs.readFileSync(await dl.path(),'utf8'),source('B'));
+
+   // A genuinely unsaved active edit is not replaced by the raw durable
+   // source when a later merge adopts another tab's independent input.
+   await activePage.evaluate(k=>{
+    const set=Storage.prototype.setItem;
+    window.blockActiveWrite=true;
+    Storage.prototype.setItem=function(name,value){
+     if(name===k&&blockActiveWrite)throw Error('controlled active draft write failure');
+     return set.call(this,name,value);
+    };
+   },key);
+   await activePage.locator('#editor').fill(source('C'));
+   await activePage.locator('#editor').evaluate(el=>{el.focus();el.setSelectionRange(12,15,'forward');});
+   assert.match(await activePage.locator('#save-state').textContent(),/Storage unavailable/);
+   if(!await remote.locator('#stdin').isVisible())await remote.locator('[data-console=input]').click();
+   await remote.locator('#stdin').fill('later');
+   await activePage.evaluate(()=>blockActiveWrite=false);
+   assert.equal(await activePage.evaluate(()=>{try{cFoundryReadingState.save();return '';}catch(e){return e.message;}}),'');
+   assert.equal(await activePage.locator('#editor').inputValue(),source('C'));
+   assert.equal(await activePage.locator('#stdin').inputValue(),'later');
+   assert.deepEqual(await activePage.locator('#editor').evaluate(el=>[el.selectionStart,el.selectionEnd,el.selectionDirection,el===document.activeElement]),[12,15,'forward',true]);
+   assert.match(await activePage.locator('#output-context').textContent(),/earlier code or input/);
+   await activePage.evaluate(()=>sessionStorage.removeItem('c-foundry:reading-snapshot'));
+   await activePage.reload();await activePage.locator('#editor').waitFor();
+   assert.equal(await activePage.locator('#editor').inputValue(),source('C'));
+   assert.equal(await activePage.locator('#stdin').inputValue(),'later');
+   await activePage.goto(url+'#/lesson/numbers');assert.equal(await activePage.locator('#editor').inputValue(),independent);
+   await remote.close();
+   console.log('PASS active same-layout adoption: synced editor/input, actual compiler B:b, byte-exact export, unsaved active edit and caret preserved');
+  }finally{await syncCtx.close();}
 }
 module.exports={runAppDraftRecovery};
 if(require.main===module)(async()=>{

@@ -69,3 +69,31 @@ A separate in-place test checks both a read failure before save and a read
 failure immediately after a successful durable write; neither may clear or
 replace the unreadable session record. After reads recover, retry preserves
 the newer current source and input through ordinary reload.
+
+## Independent active-editor reconciliation finding and correction
+
+On former exact head `46d7fb007e71ef56d55b8cfd68f55091812d9084`, actual
+Chromium reproduced a distinct consistency failure: session-only edit to the
+Numbers exercise while Hello held code A/input a; another tab saved Hello B/b.
+Ordinary reload merged B/b to durable storage but the visible editor and
+input remained A/a, even while status said saved. Actual compiler output was
+`B:a` (B source, stale a input) and the actual downloaded source was A.
+
+The current merge compares the active effective source files and input
+before and after reconciliation. When the merged active field changes,
+refresh the visible control from the reconciled state, including input
+indicator and source line numbers; retain the current selected file in the
+same layout and preserve/clamp selection and scroll. Layout switches retain
+the existing whole-source refresh behavior. If code or input changed,
+identify earlier output as stale. No assignment is made to an unchanged
+control, so a genuinely unsaved active edit retained by the merge keeps its
+focus and selection. Do not refresh from a raw durable snapshot.
+
+The actual browser regression independently verifies B/b in both durable
+state and visible controls on the *first* ordinary reload with no transient
+snapshot; actual compiler output B:b; keyboard-open source export equals B.
+Additional independent input edit from a second tab is adopted while a
+current unsaved C edit and selection remain intact, the previous output is
+marked stale, and ordinary reload restores C and the adopted input. The
+independent Numbers edit still survives. Existing six persistence fault
+scenarios and parsing whole-source/file-level reconciliation remain covered.

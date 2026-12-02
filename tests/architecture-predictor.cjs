@@ -10,7 +10,7 @@ const cases={
 const initial=['—','—','—','N',1,0,0],normal=x=>JSON.parse(JSON.stringify(x));
 function setup(code=source){
  const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window;
- for(const name of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence'])w.eval(fs.readFileSync('dist/'+name+'.js','utf8'));
+ for(const name of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence'])w.eval(fs.readFileSync('dist/'+name+'.js','utf8'));
  w.eval(code);return dom;
 }
 function checkModel(m){
@@ -45,7 +45,7 @@ try{
  for(const [name,bad] of [['one','3'],['two','4'],['final','1']]){
   const original=form.elements[name].value;form.elements[name].value=bad;submit();assert.match(model.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:predictor'),null);form.elements[name].value=original;
  }
- submit();assert.match(model.querySelector('.machine-feedback').textContent,/Correct/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:predictor'),'true');assert.match(m.progressText(),/1 \/ 14/);
+ submit();assert.match(model.querySelector('.machine-feedback').textContent,/Correct/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:predictor'),'true');assert.match(m.progressText(),/1 \/ 15/);
 }finally{dom.window.close();}
 for(const [name,from,to] of [
  ['wrong threshold','score>=Number(input)','score>Number(input)'],
