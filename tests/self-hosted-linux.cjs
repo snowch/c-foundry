@@ -438,3 +438,5 @@ const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}
   }
  }
 })().catch(error=>{console.error(error);process.exitCode=1});
+
+// #104 hosted measurement only: unknown shared runner input must require full coverage; do not merge.
