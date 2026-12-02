@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 81,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T20:48:21.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T20:48:21.000Z",
-  "heartbeat_at": "2026-12-02T20:48:21.000Z",
-  "expires_at": "2026-12-02T21:08:21.000Z",
-  "finished_at": null,
-  "outcome": "Retry one cancelled macOS exchange job on unchanged #124.",
+  "heartbeat_at": "2026-12-02T20:49:21.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T20:49:21.000Z",
+  "outcome": "#123 all 16 required exact-head CI jobs successful, GitHub clean; reviewer handoff updated. #124 attempt 1 completed 15 successful required contexts, only macOS exchange 143741783599 cancelled with zero steps. Requested one exact cancelled-job retry, verified attempt 2 queued replacement 143772350451 on unchanged SHA. No source changes, duplicate retries or merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -332,7 +332,11 @@
     "https://github.com/snowch/c-foundry/pull/124#issuecomment-7357471057",
     "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143738064004",
     "https://github.com/snowch/c-foundry/pull/124#issuecomment-7357787209",
-    "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143741783599"
+    "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143741783599",
+    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7358366091",
+    "https://github.com/snowch/c-foundry/pull/124#issuecomment-7358360261",
+    "https://github.com/snowch/c-foundry/actions/runs/46958105695/attempts/2",
+    "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143772350451"
   ],
   "recovery_history": [
     {
@@ -354,5 +358,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T20:48:21.000Z"
+  "updated_at": "2026-12-02T20:49:21.000Z"
 }
