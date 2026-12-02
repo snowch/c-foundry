@@ -42372,6 +42372,83 @@
       "replacement": "Edits here are separate from the guest until you choose Run edited source in Linux. Import source file changes the browser draft; it does not overwrite the guest immediately.",
       "decision": "add",
       "rationale": "Review source-editor wording, controls and accessible labels."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/linux-context",
+      "original": null,
+      "replacement": "Chapter 29: Transactions and recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/linux-return",
+      "original": null,
+      "replacement": "← Return to Transactions and recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__recovery.c ~/work/c-foundry/native/projects/tinydb/recovery.c && cd ~/work/c-foundry && make project PROJECT=tinydb-recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/recovery.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/return destination",
+      "original": null,
+      "replacement": "#/chapter/recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/recovery.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/recovery/make project PROJECT=tinydb-recovery/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
     }
   ]
 }

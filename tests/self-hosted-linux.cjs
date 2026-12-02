@@ -2,7 +2,6 @@
 const {chromium}=require('playwright');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-
 const restoredModules = [
  ['tinydb', 'table.c', 'checkpoint verification edit'],
  ['tinydb-query', 'query.c', 'query verification edit'],
@@ -10,6 +9,7 @@ const restoredModules = [
  ['tinydb-pager', 'pager.c', 'pager verification edit'],
  ['tinydb-index', 'index.c', 'index verification edit'],
  ['tinydb-planner', 'planner.c', 'planner verification edit'],
+ ['tinydb-recovery', 'recovery.c', 'recovery verification edit'],
 ];
 
 async function verifyRestoredTinydb(send, frame, report) {
@@ -292,6 +292,22 @@ async function verifyRestoredTinydb(send, frame, report) {
    const plannerFile=await plannerDownload;assert.equal(plannerFile.suggestedFilename(),'planner.c');
    assert.equal(await fs.readFile(await plannerFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/planner.c','utf8'))+'\n/* planner verification edit */\n');
    console.log('PASS actual guest checkpoint 6 starter/reference, independent estimates and ordered results, edited student with all prior modules and separate planner download');
+   for (const cc of ['gcc', 'clang']) {
+    const tag = '__TINYDB7_STARTER_' + cc + '__';
+    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-recovery CC=${cc} >/tmp/tinydb7-starter.log 2>&1; result=$?; cat /tmp/tinydb7-starter.log; test "$result" -ne 0 && grep -Fq 'db_recover(&table, path, bytes, n, &result) == expected' /tmp/tinydb7-starter.log) && make project PROJECT=tinydb-recovery REFERENCE=1 CC=${cc} && echo ${tag}`);
+    await frame.waitForFunction(marker => foundryLinux.getTranscript().split(/\r?\n/).includes(marker), tag, {timeout:240000});
+    assert.match(await output(), /PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot/);
+   }
+   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/recovery.c native/projects/tinydb/recovery.c && printf '\\n/* recovery verification edit */\\n' >> native/projects/tinydb/recovery.c && make project PROJECT=tinydb-recovery CC=gcc && make project PROJECT=tinydb-recovery CC=clang && echo __TINYDB7_EDITED_PASSED__");
+   await frame.waitForFunction(() => foundryLinux.getTranscript().split(/\r?\n/).includes('__TINYDB7_EDITED_PASSED__'), null, {timeout:240000});
+   const recoveryDownload = page.waitForEvent('download', {timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/recovery.c');
+   const recoveryFile = await recoveryDownload;
+   assert.equal(recoveryFile.suggestedFilename(), 'recovery.c');
+   assert.equal(await fs.readFile(await recoveryFile.path(), 'utf8'),
+     (await fs.readFile('native/projects/tinydb/.reference/recovery.c', 'utf8')) + '\n/* recovery verification edit */\n');
+   console.log('PASS guest checkpoint 7 GCC/Clang starter rejection, literal reference and edited student, and exact module download');
+
 
 
 

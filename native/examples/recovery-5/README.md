@@ -145,7 +145,7 @@ No, a valid matching COMMIT is required. Tentative state remains separate until 
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/recovery/5). Change prefix=19 to prefix=24. Predict value=10 status=ok stop=24. Identify COMMIT occupying offsets 16–23. Repeat independently for 23,25 and40; inspect status as well as value.
 
-**Extend the example:** Use the independent prefix fixture with all byte prefixes of two committed transactions and an incomplete third. Invalid full records report their stopping offsets and retain only earlier committed values. This models a byte prefix, not torn sectors or reordered writes.
+**Extend the example:** Use the independent prefix fixture with all byte prefixes of two committed transactions and an incomplete third. Invalid full records report their stopping offsets and retain only earlier committed values. This models a byte prefix, not torn sectors or reordered writes. Trace checkpoint 7 at lengths 30, 34, 44 and 46. Use the declared record boundaries and predict named rows, tail status, commit count and stop offset before revealing the independent answers.
 
 ### References and help
 
