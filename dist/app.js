@@ -2,14 +2,28 @@
   const $ = id => document.getElementById(id);
   const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry-v1';
-  function readSaved(storage){
+  function readStore(storage){
     try{
       const saved=JSON.parse(window[storage].getItem(storageKey));
-      return saved&&typeof saved==='object'?saved:null;
-    }catch(_){return null;}
+      return {readable:true,saved:saved&&typeof saved==='object'?saved:null};
+    }catch(_){return {readable:false,saved:null};}
   }
+  function readTab(){
+    const {readable,saved}=readStore('sessionStorage');
+    const record=saved?.kind==='tab-draft'&&saved.data&&saved.base?saved:{data:saved,base:null};
+    return {readable,data:record.data,base:record.base};
+  }
+  function readSaved(storage){return storage==='sessionStorage'?readTab().data:readStore(storage).saved;}
+  const initialTab=readTab(),initialLocal=readSaved('localStorage');
+  // If startup could not inspect this tab's saved draft, its contents may
+  // differ from the displayed durable copy. Do not reconcile or remove it
+  // based on that incomplete startup state, even if access later recovers.
+  const reloadToRecoverTab=!initialTab.readable;
+  // A tab fallback includes its last observed persistent base, so promotion
+  // can reconcile changes made in other tabs while this tab was session-only.
+  let durableBase=initialTab?.base||initialLocal||{};
   let state={drafts:{},fileDrafts:{},multiFileDrafts:{},inputs:{},replacements:{},completed:[],selected:'hello',
-    ...(readSaved('sessionStorage')||readSaved('localStorage'))};
+    ...(initialTab?.data||initialLocal)};
   if(!state.drafts||typeof state.drafts!=='object')state.drafts={};
   if(!state.fileDrafts||typeof state.fileDrafts!=='object')state.fileDrafts={};
   if(!state.multiFileDrafts||typeof state.multiFileDrafts!=='object')state.multiFileDrafts={};
@@ -23,21 +37,36 @@
   let worker,timer,busy=false,mode='run',runLesson,runSnapshot,toastTimer,view='lab',currentRoute='',inlineActive=false,activeFile='main.c',hasOutput=false;
   const assessments={hello:'Explain what main and printf each do.',loops:'Explain why the loop includes n and what happens for n = 0.',pointers:'Explain why temp must keep its own copy of the first value.',heap:'Output checks cannot verify ownership. Confirm that every successful allocation is freed exactly once, including error paths.',search:'Output checks cannot establish that you used binary search. Explain the sorted-input requirement and how every iteration shrinks the interval.',sort:'Output checks cannot establish insertion sort or its complexity. Explain the sorted-prefix invariant and why shifting can take quadratic time.',rows:'Explain the width limit and the zero terminator in the name field.',query:'Explain why find_row returns an index, how duplicates are detected, and what happens when the table is full.'};
   let baseline=JSON.parse(JSON.stringify(state));
+  function reportDraftSave(warning){
+    $('save-state').textContent=warning||'Saved in this browser.';
+    $('editor-save-warning').textContent=warning;
+    $('editor-save-warning').hidden=!warning;
+  }
   function save(){
-    const latest=readSaved('sessionStorage')||readSaved('localStorage');
+    const currentTab=readTab();
+    if(reloadToRecoverTab||!currentTab.readable){
+      reportDraftSave(reloadToRecoverTab?
+        'The saved tab draft could not be read at startup. Changes are not being saved. Export new sources and copy any new input, then reload when browser storage is available.':
+        'The saved tab draft could not be read. Changes are not being saved. Restore browser storage access, then edit again to retry. Export sources and copy input before leaving.');
+      return false;
+    }
+    const local=readStore('localStorage');
+    const latest=local.readable?(local.saved||{}):currentTab.data;
+    const mergeBase=local.readable?durableBase:baseline;
     const active=LESSONS[selected],wasLegacy=legacyDraft(active);
+    const previousFiles=sourceFiles(),previousInput=state.inputs[active.id]??active.input;
     if(latest){
       const sourceFields=['drafts','fileDrafts','multiFileDrafts'];
       const wholeSource=new Set();
       for(const l of LESSONS.filter(item=>item.legacySingleFile)){
-        const changed=sourceFields.some(field=>JSON.stringify(state[field]?.[l.id])!==JSON.stringify(baseline[field]?.[l.id]));
+        const changed=sourceFields.some(field=>JSON.stringify(state[field]?.[l.id])!==JSON.stringify(mergeBase[field]?.[l.id]));
         const cleared=sourceFields.every(field=>state[field]?.[l.id]===undefined);
         // A layout switch or Reset must reconcile the entire source bundle.
         // Within the same layout, preserve independent edits to main and helper files.
         if(changed&&(cleared||legacyDraft(l,state)!==legacyDraft(l,latest)))wholeSource.add(l.id);
       }
       for(const field of [...sourceFields,'inputs','replacements','results','predictions']){
-        const merged={...(latest[field]||{})},own=state[field]||{},before=baseline[field]||{};
+        const merged={...(latest[field]||{})},own=state[field]||{},before=mergeBase[field]||{};
         const ids=new Set([...Object.keys(own),...Object.keys(before),...(sourceFields.includes(field)?wholeSource:[])]);
         for(const id of ids)if((sourceFields.includes(field)&&wholeSource.has(id))||JSON.stringify(own[id])!==JSON.stringify(before[id])){
           if(field==='fileDrafts'&&!wholeSource.has(id)&&LESSONS.some(l=>l.id===id&&l.legacySingleFile)&&own[id]!==undefined){
@@ -52,26 +81,61 @@
       }
       state.completed=[...new Set([...(latest.completed||[]),...state.completed])].filter(id=>LESSONS.some(l=>l.id===id&&!l.isExample));
     }
-    // If a different tab changed the layout and this tab had no source edit,
-    // adopt its source and tabs together before this editor can accept another edit.
+    // Reconcile the visible controls with the *adopted* values, not
+    // with the raw durable record. The merge above has already kept this
+    // tab's changed fields, including unsaved active edits.
+    const files=sourceFiles(),input=state.inputs[active.id]??active.input;
+    const changedFiles=JSON.stringify(previousFiles)!==JSON.stringify(files);
     if(wasLegacy!==legacyDraft(active))renderSourceTabs();
-    const value=JSON.stringify(state);
-    let warning='';
-    try{
-      localStorage.setItem(storageKey,value);
-      try{sessionStorage.removeItem(storageKey);}catch(_){}
-    }catch(_){
-      try{
-        sessionStorage.setItem(storageKey,value);
-        warning='Draft saved for this tab. Use Export in Editor tools before closing the tab to keep a copy.';
-      }catch(_){
-        warning='Storage unavailable. Use Export in Editor tools before leaving this page to keep a copy.';
-      }
+    else if(previousFiles[activeFile]!==files[activeFile]&&files[activeFile]!==undefined){
+      syncDraftControl($('editor'),files[activeFile]);lines();
     }
-    $('save-state').textContent=warning||'Saved in this browser.';
-    $('editor-save-warning').textContent=warning;
-    $('editor-save-warning').hidden=!warning;
-    baseline=JSON.parse(JSON.stringify(state));return !warning||warning.startsWith('Draft saved for this tab.');
+    if(previousInput!==input){
+      syncDraftControl($('stdin'),input);
+      $('input-dot').textContent=input?'•':'';
+    }
+    if(changedFiles||previousInput!==input)draftChanged();
+    $('undo-replace-button').hidden=!state.replacements[active.id];
+    const value=JSON.stringify(state);
+    // Startup prefers a session draft over the persistent copy. A successful
+    // local write alone is not enough: an older session draft may still shadow it.
+    let durable=false,tab=false;
+    // Never overwrite a persistent store we could not read and reconcile.
+    if(local.readable){
+      durableBase=local.saved||{};
+      try{
+        localStorage.setItem(storageKey,value);
+        if(JSON.stringify(readSaved('localStorage'))===value){
+          durableBase=JSON.parse(value);
+          // Never clear an unreadable session record, including a read
+          // failure after the persistent write.
+          if(readTab().readable){
+            try{sessionStorage.removeItem(storageKey);}catch(_){}
+            try{durable=sessionStorage.getItem(storageKey)===null;}catch(_){}
+          }
+        }
+      }catch(_){}
+    }
+    if(!durable&&readTab().readable){
+      const record=JSON.stringify({kind:'tab-draft',data:state,base:durableBase});
+      try{sessionStorage.setItem(storageKey,record);tab=sessionStorage.getItem(storageKey)===record;}catch(_){}
+    }
+    const confirmedTab=readTab();
+    const saved=(durable||tab)&&confirmedTab.readable&&JSON.stringify(confirmedTab.data||readSaved('localStorage'))===value;
+    const warning=!saved?'Storage unavailable. Use Export in Editor tools before leaving this page to keep a copy.':
+      !durable?'Draft saved for this tab. Use Export in Editor tools before closing the tab to keep a copy.':'';
+    reportDraftSave(warning);
+    // Do not mark unsaved changes as the merge baseline: the next save would
+    // otherwise treat those changes as unchanged and replace them with stale data.
+    if(saved)baseline=JSON.parse(value);
+    return saved;
+  }
+  function syncDraftControl(control,value){
+    if(control.value===value)return;
+    const {selectionStart,selectionEnd,selectionDirection,scrollTop,scrollLeft}=control;
+    control.value=value;
+    control.setSelectionRange(Math.min(selectionStart,value.length),Math.min(selectionEnd,value.length),selectionDirection);
+    control.scrollTop=scrollTop;control.scrollLeft=scrollLeft;
   }
   function outputContext(message=''){
     $('output-context').hidden=!message;
@@ -403,6 +467,6 @@
   $('course-outline-button').onclick=()=>{const heading=$('course-outline-title');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
   window.addEventListener('hashchange',renderRoute);
   $('runtime-reload').onclick=()=>window.cFoundryRunner?.recovery.reload();
-  window.cFoundryApp={practiceContext,saveForRestart(){if(busy)throw Error('Wait for the current program to finish.');if(!save()||lessonCompletion.total().unsaved||practiceCompletion.total().unsaved)throw Error('Your source, input or completion could not be saved. Export your files before reloading.');const expected=JSON.stringify(state);if(![readSaved('sessionStorage'),readSaved('localStorage')].some(value=>JSON.stringify(value)===expected))throw Error('The browser did not keep the saved draft. Export your files before reloading.');},snapshot(){return {output:$('output').textContent,context:$('output-context').textContent,hasOutput,activeFile};},restore(value){if(!value)return;if(Object.hasOwn(sourceFiles(),value.activeFile))showFile(value.activeFile);$('output').textContent=value.output;hasOutput=value.hasOutput;outputContext(value.context);},savePrediction(id,text){state.predictions[id]=text;save();},prediction(id){return state.predictions[id]||'';}};
+  window.cFoundryApp={practiceContext,saveForRestart(){if(busy)throw Error('Wait for the current program to finish.');if(!save()||lessonCompletion.total().unsaved||practiceCompletion.total().unsaved)throw Error('Your source, input or completion could not be saved. '+(reloadToRecoverTab?$('save-state').textContent:'Export your files before reloading.'));const expected=JSON.stringify(state);const currentTab=readTab();if(!currentTab.readable||JSON.stringify(currentTab.data||readSaved('localStorage'))!==expected)throw Error('The browser did not keep the saved draft. Export your files before reloading.');},snapshot(){return {output:$('output').textContent,context:$('output-context').textContent,hasOutput,activeFile};},restore(value){if(!value)return;if(Object.hasOwn(sourceFiles(),value.activeFile))showFile(value.activeFile);$('output').textContent=value.output;hasOutput=value.hasOutput;outputContext(value.context);},savePrediction(id,text){state.predictions[id]=text;save();},prediction(id){return state.predictions[id]||'';}};
   if(!location.hash)go('/course',true);else renderRoute();
 })();
