@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 65,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T15:06:09.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T15:06:09.000Z",
-  "heartbeat_at": "2026-12-02T15:06:56.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T15:06:56.000Z",
-  "outcome": "#121 former corrected head 27ffeb32 all 16 required CI passed; downloaded and independently revalidated actual full 42+8 guest profile artifact. 3739.547s total, 3205.186s compiler/link, 5.331s binary, variant-separated repeat candidates 134/237 + 22/44; measurement not safe cache hits or savings. #104 evidence documented. Current head 62e6fb0 CI running; macOS exchange job cancelled before steps, no retry while active; await current exact acceptance before reuse.",
+  "epoch": 66,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T15:21:10.106Z",
+  "role": "review",
+  "started_at": "2026-12-02T15:21:10.106Z",
+  "heartbeat_at": "2026-12-02T15:21:10.106Z",
+  "expires_at": "2026-12-02T15:41:10.106Z",
+  "finished_at": null,
+  "outcome": "Reviewing profiling evidence and next safe cache acceptance",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -323,5 +323,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T15:06:56.000Z"
+  "updated_at": "2026-12-02T15:21:10.106Z"
 }
