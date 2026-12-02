@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom'),{cells,inputs,oracle}=require('./architecture-locality-oracle.cjs');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
-for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
+for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.LOCALITY_EVIDENCE,plain=x=>JSON.parse(JSON.stringify(x));
 for(const file of e.sources){const raw=fs.readFileSync(file.path);assert.equal(file.text,raw.toString());assert.equal(file.sha256,crypto.createHash('sha256').update(raw).digest('hex'));}
 assert.deepEqual(plain(e.sizes),[4,16,48]);
@@ -39,5 +39,5 @@ for(const [name,value] of Object.entries(answer))form.elements[name].value=value
 for(const [name,wrong] of [['coordinate','a[0][2]'],['offset','12'],['line','0'],['misses','3'],['sum','20']]){
  form.elements[name].value=wrong;submit();assert.match(host.querySelector('.machine-feedback').textContent,/Not yet/);assert.equal(w.localStorage.getItem('c-foundry:machine-transfers:v1:locality'),null);form.elements[name].value=answer[name];
 }
-submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/9 \/ 14/);
+submit();assert.match(host.querySelector('.machine-feedback').textContent,/Correct/);assert.match(m.progressText(),/9 \/ 15/);
 dom.window.close();console.log('PASS actual locality source/listings and 52 independent source-access/cache states, stable matrix, boundaries and novel transfer');

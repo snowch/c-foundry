@@ -85,3 +85,11 @@
 .machine-predictor caption { text-align: left; margin-bottom: .5rem; }
 .machine-predictor th:first-child, .machine-predictor th:nth-child(2) { width: 14%; }
 [data-predictor-reset] { min-height: 44px; margin-top: .5rem; }
+
+/* Cache state is explicit text rather than a color-coded timing claim. */
+.machine-cache-geometry{margin:1rem 0;min-width:0;overflow-wrap:anywhere}
+.machine-cache-geometry table{width:100%;table-layout:fixed;border-collapse:collapse}
+.machine-cache-geometry th,.machine-cache-geometry td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.machine-cache-geometry th:first-child{width:32%}
+.machine-cache-geometry figcaption{margin-top:8px;color:var(--muted)}
+[data-machine-model=cache-geometry] .machine-instructions{max-height:15rem;overflow:auto}

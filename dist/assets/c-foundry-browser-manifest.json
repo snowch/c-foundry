@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1384387,
-  "sha256": "af7fddeb3825319284b85cf1ecfeb634e0452b434cc0b250ace1222a937060d6",
+  "bytes": 1387329,
+  "sha256": "ad810ba1490be6efeb7c990e32bf0d79a70437a82c573aa898f42c20f99ae755",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 9596,
-      "sha256": "303bea3714279212b245b38e11bc8275e620de0e328ed976babb8ad038917d4b"
+      "bytes": 10265,
+      "sha256": "671ee62e0a3eb1f22e6bf96bfcaf95c9567c8ee98e6e74620e88d65faa64f7f3"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 13977,
-      "sha256": "f268dcb5ebde1874dec5931f469e7df14a51ca4b2116024f2dc9846dbb77cdc9"
+      "bytes": 16292,
+      "sha256": "7c59cb18bfa2bdbc28912401c37b1e5af1a45863eae231f6e92ed28450bad344"
     },
     {
       "path": "native/architecture/branch.c",
@@ -748,6 +748,21 @@
       "path": "native/architecture/build.h",
       "bytes": 78,
       "sha256": "e6199d413d3bfcd4424b8a857c1f8464074be6a7fe6fb1edff4b4a559e36b10a"
+    },
+    {
+      "path": "native/architecture/cache-geometry-driver.c",
+      "bytes": 845,
+      "sha256": "d24c48a80a9347f9ec68cd76e6245464aff1b68c24aa8ac0d8f1f29137196e13"
+    },
+    {
+      "path": "native/architecture/cache-geometry.c",
+      "bytes": 619,
+      "sha256": "d2f67e691b1e95417c85e10684a729e7a9034d53c72455eb8f416560efdf4caa"
+    },
+    {
+      "path": "native/architecture/cache-geometry.h",
+      "bytes": 384,
+      "sha256": "0b08c691a9bfea24a84dffe00120ab08c36145714cec71386ec4cf551ebe2b34"
     },
     {
       "path": "native/architecture/call-callee.c",
@@ -1156,8 +1171,8 @@
     },
     {
       "path": "native/chapters/structured-data/README.md",
-      "bytes": 22563,
-      "sha256": "4a6f6419e5ee56933631542175cd66c93e8c054b1e191ea41057c1fc1e2be7de"
+      "bytes": 23196,
+      "sha256": "ce9ec41d4b052b60939321be37ddb464ded8c33adf9f4f16894a84cd14cd076e"
     },
     {
       "path": "native/chapters/tables/README.md",
@@ -4908,6 +4923,11 @@
       "path": "tools/check_machine_build.py",
       "bytes": 6355,
       "sha256": "a333957617f1787f85b33881fdd4daee66eed6504889ec3e9c3aafd2fdb320a1"
+    },
+    {
+      "path": "tools/check_machine_cache_geometry.py",
+      "bytes": 4680,
+      "sha256": "977c78fb1b5306322a392b2e124d3db4d4a99babec181902d8d7c56b6fede3fb"
     },
     {
       "path": "tools/check_machine_call.py",

@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
+const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
+const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter}=require('./tinydb-guest-evidence.cjs');
+assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app']);
+const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
+const parse=transcript=>captureStage({...stage,transcript});
+assert.equal(parse(stage.command+'\r\n'),false);
+assert.equal(parse(stage.begin+'\r\n'+stage.end+'0'),false);
+const earlier=framedCommand('TINYDB_restored_contract_tinydb-recovery','11111111111111111111111111111111','true');
+assert.equal(parse(earlier.begin+'\r\n'+earlier.end+'0\r\n'),false);
+const failure='assertion failed: db_recover(&table, path, bytes, n, &result) == expected',pass='PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot';
+assertRecoveryReference([failure,pass]);assertRecoveryEdited([pass,pass]);
+assert.throws(()=>assertRecoveryReference([pass]),/starter must fail/);
+assert.throws(()=>assertRecoveryReference([failure]),/reference must pass/);
+assert.throws(()=>assertRecoveryEdited([pass]),/Both current edited-student compilers/);
+console.log('PASS checkpoint-7 and all eight restore stage frame/contract controls');
+const appLines=[
+ 'selected 10/Lin/80; missing SELECT preserved the row',
+ 'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
+ 'range INDEX: 10/Lin/80, 30/Ada/90; scan=0 index=1 estimates=3/8',
+ 'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
+ 'open tail: commits=1 stop=44; 30/Ada/91, 50/Eve/70',
+ 'PASS TinyDB checkpoint 8: assembled SQL, range, persistence, recovery and transfer journey'
+];
+assertAppJourney(appLines);
+assert.throws(()=>assertAppJourney(appLines.slice(1)),/all independently expected/);
+assert.throws(()=>assertAppJourney(appLines.map(line=>line.replace('estimates=3/8','estimates=3/9'))),/all independently expected/);
+assert.throws(()=>assertAppStarter([appLines.at(-1)]),/starter must fail/);
+console.log('PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line');
+(async()=>{
+ const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-tinydb-evidence-')),file=path.join(tmp,'restore.json'),report={stages:[],lastCompleted:null};
+ try{
+  let raw;
+  const fake={
+   async waitForFunction(fn,markers){raw=markers.begin+'\r\n'+markers.end+'1\r\n';return {jsonValue:async()=>fn({...markers,transcript:raw}),dispose:async()=>{}};},
+   async evaluate(){return raw;}
+  };
+  await assert.rejects(runTinydbStage(async()=>{},fake,report,'restored_contract_tinydb-recovery','false',10,{project:'tinydb-recovery',phase:'contract'},file),/did not pass/);
+  const artifact=JSON.parse(await fs.readFile(file,'utf8'));
+  assert.equal(artifact.lastCompleted,null);assert.equal(artifact.stages[0].exitCode,1);
+  assert.equal(artifact.stages[0].transcriptTail,raw);assert.match(artifact.stages[0].failure,/did not pass/);
+  console.log('PASS failed restored contract retains raw evidence and does not advance lastCompleted');
+ }finally{await fs.rm(tmp,{recursive:true,force:true});}
+})().catch(error=>{console.error(error);process.exitCode=1});

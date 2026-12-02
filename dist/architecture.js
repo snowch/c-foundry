@@ -6,7 +6,7 @@
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false,simd:false,coherence:false,predictor:false};
+  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false,simd:false,coherence:false,predictor:false,"cache-geometry":false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -171,6 +171,16 @@
       related:[['control-flow/1','Review conditions'],['control-flow/3','Review loops']],
       transfer:{question:'Independent transfer: start with one-bit N and two-bit state 1. For this new eight-outcome sequence, count correct predictions for each model and give the final two-bit state.',snippet:'N N T T N T T N',fields:[['one','One-bit correct'],['two','Two-bit correct'],['final','Final two-bit state']],expected:['4','3','2'],correct:'Correct. Two-bit pre-states are 1, 0, 0, 1, 2, 1, 2, 3. It predicts correctly three times; one-bit predicts correctly four times. Final state 2. Neither model wins on every sequence.',incorrect:'Not yet. Predict from the old state, compare with the outcome, then update: replace the one-bit state and saturate the two-bit state at 0 or 3.'},
       application:'A database scan may make repeated predicate decisions. Prediction can guide fetching or candidate speculative work before the actual outcome is known. Architectural results must follow the real program path; wrong-path speculative work cannot commit a wrong architectural result. These two teaching models do not measure a physical predictor, speculation, cycles or speed.'
+    },
+    'cache-geometry':{
+      title:'Cache geometry: sets, ways and miss types',anchor:'structured-data/3',
+      prereq:'Run the Chapter 8 layout example and follow the recorded struct layout model first. Review array element stride.',
+      sourceIntro:'The complete C example sums the same initialized 6 by 4 matrix in row and column order. Both scans visit 24 source elements and return 300. Editing LAST to 40 makes both sums 316.',
+      sourceFacts:'The recorded GCC x86-64 target reports a four-byte int, a sixteen-byte row and a ninety-six-byte matrix. Those sizes are observations, not C guarantees. Compare actual -O0 and -O2 listings: the compiler may combine, reorder or eliminate source operations while preserving required C behavior. Source visits are not machine load counts.',
+      inputs:[['worked','Worked trace · 2 sets, 2 ways'],['direct','Same trace · 4 sets, 1 way'],['rows','Row order · 2 sets, 2 ways'],['columns','Column order · 2 sets, 2 ways']],
+      related:[['pointers/3','Review element stride'],['structured-data/5','Review record collections'],['execution/1','Continue to source locality']],
+      transfer:{question:'Independent transfer: using two sets, two ways and sixteen-byte lines, decode offsets 15 and 16. Then predict misses for each separate initially empty trace. In trace B, how many revisits are conflict misses?',snippet:'Offset 15: byte within line?\nOffset 16: set?\nA: 0, 15, 16, 31, 32, 47, 48, 63, 0, 16, 32, 48\nB: 0, 32, 64, 0, 32, 64',fields:[['within','Offset 15: byte within line'],['set','Offset 16: set'],['fit','Trace A: misses'],['conflict','Trace B: conflict misses']],expected:['15','1','4','3'],correct:'Correct. Offset 15 remains in block 0; offset 16 begins block 1 in set 1. Trace A fits four lines: four cold misses and eight hits. Trace B cycles through three blocks in set 0, so the three revisits miss there but hit a four-line fully associative LRU shadow.',incorrect:'Not yet. Divide each byte offset by sixteen; the remainder is its byte within the line. The block modulo two gives the set. Track two most recent distinct blocks in each set and four in the shadow; distinguish first touches from revisits.'},
+      application:'The matrix example uses ordinary C arrays, not physical cache addresses. Record stride and access order are useful when designing database scans, but neither this model nor emulated guest execution measures actual hardware hits, replacement policies, timing or performance.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -430,8 +440,21 @@
     });
     return rows;
   }
-  const labels={predictor:['Actual outcome','One-bit prediction','Two-bit prediction','One-bit next state','Two-bit next state','One-bit correct so far','Two-bit correct so far'],coherence:["Counter 0","Counter 1","Line 0 write owner","Line 1 write owner","Transfers between cores"],simd:['Logical count','Threshold','Examined','Vector mask (decimal)','Selected indices','Selected count','Current batch base index'],virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
-  const stepModels={predictor:predictorSteps,pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps,simd:simdSteps,coherence:coherenceSteps};
+  function cacheInput(input){
+    const m=window.FoundryCacheGeometry;
+    if(input==='rows'||input==='columns')return {offsets:m.matrixOffsets(input),sets:2};
+    return {offsets:[0,32,0,64,32,16,48,80,0],sets:input==='direct'?4:2};
+  }
+  function cacheSteps(input){
+    const {offsets,sets}=cacheInput(input),walk=window.FoundryCacheGeometry.walk(offsets,sets);
+    const initial={active:-1,what:'Before first access: all sets and the shadow cache are empty.',why:'Predict the first block, set and tag before stepping. First touches miss in both models.',flow:'Byte offset → block → set and tag',state:['—','—','—','—','—','—','none',0,0,0,0],residents:Array.from({length:sets},()=>[]),shadow:[]};
+    return [initial,...walk.steps.map((row,i)=>{
+      const kind=row.outcome,reason=kind==='hit'?'The matching block is present; refresh its recency.':kind==='cold'?'This block has never been seen.':kind==='conflict'?'The selected set misses, but the equal-capacity fully associative LRU shadow hits.':'Both the selected set and equal-capacity fully associative LRU shadow miss on a previously seen block.';
+      return {active:i,what:'Access byte offset '+row.byteOffset+' in block '+row.block+', set '+row.set+', tag '+row.tag+': '+kind+'.',why:reason+(row.evictedBlock===null?' No block is evicted.':' Evict least-recently-used block '+row.evictedBlock+' (tag '+row.evictedTag+').'),flow:'Byte offset → block → set and tag → '+kind+' → refresh LRU',state:[row.byteOffset,row.block,row.offset,row.set,row.tag,kind,row.evictedBlock===null?'none':'block '+row.evictedBlock+' (tag '+row.evictedTag+')',row.counts.hit,row.counts.cold,row.counts.conflict,row.counts.capacity],residents:row.residentTags,shadow:row.fullyAssociativeBlocks};
+    })];
+  }
+  const labels={'cache-geometry':['Byte offset','Block','Byte within line','Set','Tag','Result','Eviction','Hits','Cold misses','Conflict misses','Capacity misses'],predictor:['Actual outcome','One-bit prediction','Two-bit prediction','One-bit next state','Two-bit next state','One-bit correct so far','Two-bit correct so far'],coherence:["Counter 0","Counter 1","Line 0 write owner","Line 1 write owner","Transfers between cores"],simd:['Logical count','Threshold','Examined','Vector mask (decimal)','Selected indices','Selected count','Current batch base index'],virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={'cache-geometry':cacheSteps,predictor:predictorSteps,pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps,simd:simdSteps,coherence:coherenceSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
@@ -455,7 +478,7 @@
       if(checked[id]&&feedback.textContent===transferPrompt(id))feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a> · <a href="#/architecture/predictor">Branch prediction</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a> · <a href="#/architecture/predictor">Branch prediction</a> · <a href="#/architecture/cache-geometry">Cache geometry and miss types</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function buildArtifacts(){
@@ -643,7 +666,41 @@
     host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
     host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
   }
+  function cacheResidents(step){
+    return step.residents.map((tags,set)=>'<tr><th scope="row">Set '+set+'</th><td>'+esc(tags.length?tags.join(', '):'empty')+'</td></tr>').join('');
+  }
+  function cacheGeometryModel(embedded){
+    const id='cache-geometry',slice=slices[id],input='worked',step=cacheSteps(input)[0],e=window.CACHE_GEOMETRY_EVIDENCE;
+    const state=labels[id].map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(step.state[i])+'</dd></div>').join('');
+    return '<section class="machine-model" data-machine-model="'+id+'" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How record and array access maps to cache sets':esc(slice.title))+'</h2>'+paragraph(slice.prereq)+paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+'<p><a href="#/architecture/layout">Recorded struct layout</a> · <a href="#/architecture/cache-geometry">Follow this machine lesson</a> · <a href="#/chapter/pointers/3">Review element stride</a> · <a href="#/chapter/execution/1">Later source locality</a></p>'+
+      '<p>A cache holds blocks of nearby bytes in lines. Here assume sixteen-byte lines, four total lines, either two sets of two ways or four sets of one way. A way is a place for one line in a set. Block = floor(byte offset / 16); byte within line = offset modulo 16; set = block modulo number of sets; tag = floor(block / number of sets). The tag identifies which block in that set is stored. On a hit, refresh recency. On a miss, use an empty way or evict the least recently used line in the selected set.</p>'+
+      '<p>Start empty. A first touch is cold. On a repeated miss, compare with a separate fully associative four-line LRU shadow: if that shadow hits, classify the actual modeled miss as conflict; otherwise classify it as capacity. The shadow has equal total capacity and no set restriction. The two configurations need not favor the same access sequence. Predict the first three accesses and then the totals before stepping. Select the same trace with four sets to compare results.</p>'+
+      '<p class="supporting">All offsets are synthetic relative byte offsets from zero. Matrix traces assume an aligned base offset zero and four-byte elements. Ignore address translation, writes, other memory accesses, prefetch and timing. Neither trace represents a physical cache, live instruction trace or measured cache misses.</p>'+
+      '<label class="machine-input">Model input<select data-machine-input>'+slice.inputs.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')+'</select></label><div class="machine-code-pair"><section><h3>Complete original C files (read-only)</h3>'+e.sources.map(f=>'<h4>'+esc(f.path)+'</h4>'+code(f.text)).join('')+'</section><section><h3>Selected byte-offset sequence</h3><ol class="machine-instructions" aria-label="Selected byte offsets" tabindex="0">'+cacheInput(input).offsets.map(value=>'<li>Offset '+value+'</li>').join('')+'</ol><div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous access</button><button type="button" data-cache-reset>Reset</button><button type="button" data-machine-move="1" aria-disabled="false">Next access</button></div></section></div>'+
+      '<p class="machine-step" aria-live="polite">Before first access · step 0 of 9</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(step.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(step.why)+'</dd></dl></div><p class="machine-flow"><strong>Data movement: </strong><span data-machine-flow>'+esc(step.flow)+'</span></p><figure class="machine-cache-geometry"><table><caption>Resident tags, most recent first</caption><thead><tr><th scope="col">Set</th><th scope="col">Tags (MRU to LRU)</th></tr></thead><tbody data-cache-residents>'+cacheResidents(step)+'</tbody></table><figcaption>Equal-capacity fully associative shadow blocks, most recent first: <span data-cache-shadow>empty</span></figcaption></figure><h3>Modeled address, eviction and totals</h3><dl class="machine-state">'+state+'</dl>'+paragraph(slice.application)+
+      '<details class="machine-evidence"><summary>Actual compiler listings and original, edited and boundary results</summary>'+paragraph(e.version+' · '+e.target+' · '+e.flags)+Object.entries(e.levels).map(([level,c])=>'<h4>'+esc(level)+'</h4>'+code(c.assembly)+paragraph('Actual stdout for LAST = 24, 40, 0 and 1000:')+code(['24','40','0','1000'].map(n=>c.outputs[n]).join(''))).join('')+paragraph('Run the checker in native Linux or Browser Linux from the course root. Then edit the default #define LAST 24 to #define LAST 40 in cache-geometry-driver.c. Compile without -DLAST and compare both sums and visits against your prediction. The guest target may differ from the recorded compiler. Neither checker measures timing.')+code('python3 tools/check_machine_cache_geometry.py --compiler gcc\npython3 tools/check_machine_cache_geometry.py --compiler clang\nmkdir -p .build/machine-cache-geometry\ngcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 native/architecture/cache-geometry.c native/architecture/cache-geometry-driver.c -o .build/machine-cache-geometry/learner\n.build/machine-cache-geometry/learner')+'<p><a href="#/linux">Open Browser Linux</a></p></details>'+transferMarkup(id)+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+  }
+  function updateCacheGeometry(host,index){
+    const input=host.querySelector('[data-machine-input]').value,all=cacheSteps(input),offsets=cacheInput(input).offsets;
+    index=Math.max(0,Math.min(all.length-1,index));const step=all[index];host.dataset.step=String(index);
+    const list=host.querySelector('.machine-instructions');
+    list.innerHTML=offsets.map((value,i)=>'<li'+(i===step.active?' aria-current="step"':'')+'>Offset '+value+'</li>').join('');
+    const active=list.querySelector('[aria-current=step]');
+    if(!active)list.scrollTop=0;
+    else {
+      const viewport=list.getBoundingClientRect(),item=active.getBoundingClientRect();
+      if(item.top<viewport.top)list.scrollTop+=item.top-viewport.top;
+      else if(item.bottom>viewport.bottom)list.scrollTop+=item.bottom-viewport.bottom;
+    }
+    host.querySelector('[data-cache-residents]').innerHTML=cacheResidents(step);
+    host.querySelector('[data-cache-shadow]').textContent=step.shadow.length?step.shadow.join(', '):'empty';
+    host.querySelector('.machine-step').textContent=(index===0?'Before first access':'Access '+index)+' · step '+index+' of '+offsets.length;
+    host.querySelector('[data-machine-what]').textContent=step.what;host.querySelector('[data-machine-why]').textContent=step.why;host.querySelector('[data-machine-flow]').textContent=step.flow;
+    host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
+    host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
+  }
   function model(id,embedded=false){
+    if(id==='cache-geometry')return cacheGeometryModel(embedded);
     if(id==='predictor')return predictorModel(embedded);
     if(id==='pipeline')return pipelineModel(embedded);
     if(id==='virtual')return virtualModel(embedded);
@@ -674,11 +731,12 @@
       '<nav class="page-navigation">'+(position===0?'<a href="#/architecture">← Machine introduction</a>':'<a href="#/architecture/'+order[position-1]+'">← '+esc(slices[order[position-1]].title)+'</a>')+(position+1<order.length?'<a href="#/architecture/'+order[position+1]+'">Next: '+esc(slices[order[position+1]].title)+' →</a>':'<a href="#/course">Full course map →</a>')+'</nav>';
   }
   function embedded(chapter,topic){
-    const key=Object.keys(slices).find(id=>slices[id].anchor===chapter.id+'/'+topic.id);
-    return key?model(key,true):chapter.id==='first-program'&&topic.id==='1'?'<aside class="machine-path-card" data-build-intro><h3>What happens when C is built?</h3><p>Run the greeting first. Later, after learning separate functions and files, inspect the actual compiler and linker artifacts.</p><a href="#/architecture/build">Follow a complete native C build</a></aside>':'';
+    const keys=Object.keys(slices).filter(id=>slices[id].anchor===chapter.id+'/'+topic.id);
+    return keys.length?keys.map(key=>model(key,true)).join(''):chapter.id==='first-program'&&topic.id==='1'?'<aside class="machine-path-card" data-build-intro><h3>What happens when C is built?</h3><p>Run the greeting first. Later, after learning separate functions and files, inspect the actual compiler and linker artifacts.</p><a href="#/architecture/build">Follow a complete native C build</a></aside>':'';
   }
   function update(host,index){
     const id=host.dataset.machineModel,input=host.querySelector('[data-machine-input]').value;
+    if(id==='cache-geometry'){updateCacheGeometry(host,index);return;}
     if(id==='predictor'){updatePredictor(host,index);return;}
     if(id==='pipeline'){updatePipeline(host,index);return;}
     if(id==='virtual'){updateVirtual(host,index);return;}
@@ -738,7 +796,7 @@
     host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
   }
   document.addEventListener('click',event=>{
-    const reset=event.target.closest('[data-predictor-reset]');
+    const reset=event.target.closest('[data-predictor-reset],[data-cache-reset]');
     if(reset){update(reset.closest('[data-machine-model]'),0);return;}
     const button=event.target.closest('[data-machine-move]');
     if(button){const host=button.closest('[data-machine-model]');if(host)update(host,Number(host.dataset.step)+Number(button.dataset.machineMove));}
