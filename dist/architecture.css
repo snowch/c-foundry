@@ -93,3 +93,10 @@
 .machine-cache-geometry th:first-child{width:32%}
 .machine-cache-geometry figcaption{margin-top:8px;color:var(--muted)}
 [data-machine-model=cache-geometry] .machine-instructions{max-height:15rem;overflow:auto}
+
+.machine-tlb{margin:1rem 0;min-width:0;overflow-wrap:anywhere}
+.machine-tlb table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.92rem}
+.machine-tlb th,.machine-tlb td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.machine-tlb caption{font-weight:600;text-align:left;margin:0 0 6px}
+.machine-tlb figcaption{margin-top:8px;color:var(--muted)}
+[data-machine-model=tlb] .machine-instructions{max-height:15rem;overflow:auto}

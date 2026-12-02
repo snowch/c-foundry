@@ -36,7 +36,7 @@ async function verifyCacheGeometry(){
   await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Not yet');
   assert.equal(await page.evaluate(()=>localStorage.getItem('c-foundry:machine-transfers:v1:cache-geometry')),null);
   await model.locator('[name=within]').fill('15');await model.getByRole('button',{name:'Check transfer'}).click();await expect(model.locator('.machine-feedback')).toContainText('Correct');
-  await expect(page.locator('[data-machine-model=layout] [data-machine-progress]')).toContainText('1 / 15');
+  await expect(page.locator('[data-machine-model=layout] [data-machine-progress]')).toContainText('1 / 16');
   await model.locator('.machine-evidence summary').click();await model.getByRole('link',{name:'Open Browser Linux'}).click();
   const tools=page.locator('#linux-source-tools');if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').click();
   const path='native/architecture/cache-geometry-driver.c',select=page.locator('#linux-source-file'),editor=page.locator('#linux-source-code');

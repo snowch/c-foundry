@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1388094,
-  "sha256": "b29f1dd6816c847cbe6c0c5987a9c6659e7e7e8c278a6fa602c182c99510fc64",
+  "bytes": 1390740,
+  "sha256": "349f3b9985d92508a00cc4b6db8339df867a190aff56ce49e7b7f475517fc728",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 10265,
-      "sha256": "671ee62e0a3eb1f22e6bf96bfcaf95c9567c8ee98e6e74620e88d65faa64f7f3"
+      "bytes": 10795,
+      "sha256": "95af18a57c9fe3d4f0c6e3b63c8f164a6ff396d62343b0e822cc179b93c7e392"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 16292,
-      "sha256": "7c59cb18bfa2bdbc28912401c37b1e5af1a45863eae231f6e92ed28450bad344"
+      "bytes": 18747,
+      "sha256": "354799864a1f8e6d367aff4912215d3f6e30c66eaa83a8fa049fe9bc61e16ca9"
     },
     {
       "path": "native/architecture/branch.c",
@@ -890,6 +890,11 @@
       "sha256": "8bda3e1c79c03def89fd10757405ce03c804859c194418a0da80ead12abf7e01"
     },
     {
+      "path": "native/architecture/tlb-mapping.c",
+      "bytes": 1337,
+      "sha256": "ebc653300e713884713dbae9d1feb7c848fcee14f2d9101125f1cb35a977d648"
+    },
+    {
       "path": "native/architecture/virtual.c",
       "bytes": 562,
       "sha256": "55d690a50e994b37a0e7a7ccf97b13e21b25c505f2a7b962e9d435fa45ec2a74"
@@ -901,8 +906,8 @@
     },
     {
       "path": "native/chapters/allocation/README.md",
-      "bytes": 25163,
-      "sha256": "af8c709388da0f3c07f36eb9f7e1e42dbcc63fd00cb6621027704d3e718fc701"
+      "bytes": 25749,
+      "sha256": "ad1de246cf4f76a6510a170207e5bb9d8bf08934b301ea1a1932cd5b60781d00"
     },
     {
       "path": "native/chapters/arrays-strings/README.md",
@@ -4973,6 +4978,11 @@
       "path": "tools/check_machine_simd.py",
       "bytes": 4608,
       "sha256": "7143467daf59761c12c4f8af99136e395e7a9058d8b080bda2011dd552a7620a"
+    },
+    {
+      "path": "tools/check_machine_tlb.py",
+      "bytes": 3033,
+      "sha256": "95c2eb75e4035a3399be4477a130542c66e2a2ce0eaf4f7f6977a6f517f9cad3"
     },
     {
       "path": "tools/check_machine_virtual.py",
