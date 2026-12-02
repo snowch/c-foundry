@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-02T12:36:04.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T12:36:04.000Z",
-  "heartbeat_at": "2026-12-02T12:39:53.000Z",
-  "expires_at": "2026-12-02T12:59:53.000Z",
+  "heartbeat_at": "2026-12-02T12:43:39.000Z",
+  "expires_at": "2026-12-02T13:03:39.000Z",
   "finished_at": null,
   "outcome": "Integrate accepted checkpoint 8 into #117 and publish prepared #104 profiling; preserve epic open per owner authorization",
   "handoffs": [
@@ -301,5 +301,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T12:39:53.000Z"
+  "updated_at": "2026-12-02T12:43:39.000Z"
 }
