@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 85,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T22:04:08.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T22:04:08.000Z",
-  "heartbeat_at": "2026-12-02T22:12:06.000Z",
-  "expires_at": "2026-12-02T22:32:06.000Z",
-  "finished_at": null,
-  "outcome": "Diagnose exact #125 static-checks failure and #123 macOS cancellation.",
+  "heartbeat_at": "2026-12-02T22:13:13.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T22:13:13.000Z",
+  "outcome": "Reproduced #125 static-check failure locally on 609d313; SQL/planner duplicate learner paragraph audit reconciliation missed. Two exact replacement rows corrected at 5b92c51c4df2ee84d540559f9cc1f57391d768b7; full local static suite 352.418s passed, pinned manual baseline and four derived checks passed, clean pairwise #123 mapping. READY fresh full CI 46982550889 pending. #123 CI 46974414033 attempt1 still in progress (guest-checks running; macOS portable cancelled before steps, exchange skipped); cannot retry failed jobs until run completes, no source changes or blind retry. Two open work PRs; #35 and advisory pilot remain dependent.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -341,7 +341,10 @@
     "https://github.com/snowch/c-foundry/commit/fb060db700bf24724e15bc836c8ae14a25b79ac7",
     "https://github.com/snowch/c-foundry/pull/123#issuecomment-7359012990",
     "https://github.com/snowch/c-foundry/pull/123#issuecomment-7359301001",
-    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7359798554"
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7359798554",
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7360383949",
+    "https://github.com/snowch/c-foundry/actions/runs/46982550889",
+    "https://github.com/snowch/c-foundry/actions/runs/46974414033/job/143797754361"
   ],
   "recovery_history": [
     {
@@ -363,5 +366,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T22:12:06.000Z"
+  "updated_at": "2026-12-02T22:13:13.000Z"
 }
