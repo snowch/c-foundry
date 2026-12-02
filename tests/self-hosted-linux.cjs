@@ -1,58 +1,9 @@
 // Run the real guest from the course UI with every off-project request denied.
 const {chromium}=require('playwright');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
+const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const restoredModules = [
- ['tinydb', 'table.c', 'checkpoint verification edit'],
- ['tinydb-query', 'query.c', 'query verification edit'],
- ['tinydb-persistence', 'persistence.c', 'persistence verification edit'],
- ['tinydb-pager', 'pager.c', 'pager verification edit'],
- ['tinydb-index', 'index.c', 'index verification edit'],
- ['tinydb-planner', 'planner.c', 'planner verification edit'],
- ['tinydb-recovery', 'recovery.c', 'recovery verification edit'],
-];
-
-async function verifyRestoredTinydb(send, frame, report) {
- // The seven-contract #114 run took 295 s after restore. #112's retry
- // spent 37% longer on the earlier checkpoint journeys. Give each actual
- // student build up to four minutes and each marker read up to 30 seconds.
- // Even seven such pairs add at most 31.5 min to the measured ~54 min of
- // setup, learner journeys and help checks outside this window. Keep the
- // existing 90 min whole-job bound.
- async function runStage(project, phase, command, timeout) {
-  const marker = `__TINYDB_RESTORED_${phase}_${project}__`;
-  const begin = `${marker}:BEGIN`;
-  const end = `${marker}:EXIT:`;
-  const stage = {project, phase, timeout, exitCode: null};
-  report.stages.push(stage);
-  const started = Date.now();
-  await send(`printf '\\n${begin}\\n'; (cd /root/work/c-foundry && ${command}); result=$?; printf '\\n${end}%s\\n' "$result"`);
-  try {
-   const handle = await frame.waitForFunction(({begin, end}) => {
-    const lines = foundryLinux.getTranscript().split(/\r?\n/);
-    const first = lines.indexOf(begin);
-    if (first === -1) return false;
-    return lines.slice(first + 1).find(line => line.startsWith(end) && /^\d+$/.test(line.slice(end.length))) || false;
-   }, {begin, end}, {timeout, polling: 250});
-   const exit = await handle.jsonValue();
-   stage.exitCode = Number(exit.slice(end.length));
-   report.lastCompleted = {project, phase, exitCode: stage.exitCode};
-  } catch (error) {
-   throw new Error(`Restored TinyDB ${project} ${phase} did not report an exit within ${timeout} ms`, {cause: error});
-  } finally {
-   stage.elapsedMs = Date.now() - started;
-   console.log(`Restored TinyDB ${project} ${phase}: exit=${stage.exitCode ?? 'missing'} elapsed=${stage.elapsedMs} ms`);
-  }
-  assert.equal(stage.exitCode, 0, `Restored TinyDB ${project} ${phase} failed`);
- }
-
- for (const [project, file, edit] of restoredModules) {
-  await runStage(project, 'edit', `grep -Fq '${edit}' native/projects/tinydb/${file}`, 30000);
- }
- for (const [project] of restoredModules) {
-  await runStage(project, 'contract', `make project PROJECT=${project} CC=gcc`, 240000);
- }
-}
+const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -194,6 +145,8 @@ async function verifyRestoredTinydb(send, frame, report) {
     assert.match(await output(),/threshold=80 outcomes=NNNNTTNN count=2/);
    }
    console.log('PASS actual guest GCC/Clang predicate scan default, edited and boundary control; no physical prediction claim');
+   await runCacheGeometry(send, frame, []);
+   console.log('PASS actual guest GCC/Clang cache geometry C scans, original/edited sums and source visits; no physical cache claim');
 
 
 
@@ -292,14 +245,7 @@ async function verifyRestoredTinydb(send, frame, report) {
    const plannerFile=await plannerDownload;assert.equal(plannerFile.suggestedFilename(),'planner.c');
    assert.equal(await fs.readFile(await plannerFile.path(),'utf8'),(await fs.readFile('native/projects/tinydb/.reference/planner.c','utf8'))+'\n/* planner verification edit */\n');
    console.log('PASS actual guest checkpoint 6 starter/reference, independent estimates and ordered results, edited student with all prior modules and separate planner download');
-   for (const cc of ['gcc', 'clang']) {
-    const tag = '__TINYDB7_STARTER_' + cc + '__';
-    await send(`cd /root/work/c-foundry && (make project PROJECT=tinydb-recovery CC=${cc} >/tmp/tinydb7-starter.log 2>&1; result=$?; cat /tmp/tinydb7-starter.log; test "$result" -ne 0 && grep -Fq 'db_recover(&table, path, bytes, n, &result) == expected' /tmp/tinydb7-starter.log) && make project PROJECT=tinydb-recovery REFERENCE=1 CC=${cc} && echo ${tag}`);
-    await frame.waitForFunction(marker => foundryLinux.getTranscript().split(/\r?\n/).includes(marker), tag, {timeout:240000});
-    assert.match(await output(), /PASS TinyDB checkpoint 7: all replay prefixes, atomic rejection and new snapshot/);
-   }
-   await send("cd /root/work/c-foundry && cp native/projects/tinydb/.reference/recovery.c native/projects/tinydb/recovery.c && printf '\\n/* recovery verification edit */\\n' >> native/projects/tinydb/recovery.c && make project PROJECT=tinydb-recovery CC=gcc && make project PROJECT=tinydb-recovery CC=clang && echo __TINYDB7_EDITED_PASSED__");
-   await frame.waitForFunction(() => foundryLinux.getTranscript().split(/\r?\n/).includes('__TINYDB7_EDITED_PASSED__'), null, {timeout:240000});
+   await verifyCheckpoint7(send,frame,{stages:[],lastCompleted:null},'test-results/tinydb-checkpoint7-framed-guest.json');
    const recoveryDownload = page.waitForEvent('download', {timeout:90000});
    await send('export_file ~/work/c-foundry/native/projects/tinydb/recovery.c');
    const recoveryFile = await recoveryDownload;
