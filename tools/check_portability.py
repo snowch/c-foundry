@@ -219,5 +219,12 @@ with tempfile.TemporaryDirectory(prefix='c foundry replay ') as work:
     assert 'PASS TinyDB checkpoint 7' in run(replay, cwd=work)
 print('PASS TinyDB seven-module replay on the portability target')
 
+app = compile_sources('tinydb-eight-module-app', replay_sources + [
+    tinydb / '.reference' / 'app.c', tinydb / 'app-tests.c'
+], includes=[tinydb])
+with tempfile.TemporaryDirectory(prefix='c foundry assembled app ') as work:
+    assert 'PASS TinyDB checkpoint 8' in run(app, cwd=work)
+print('PASS TinyDB eight-module assembled journey on the portability target')
+
 
 print('PASS nine portable C examples, capability branches, codec API, exact bytes, malformed/truncated input, UTF-8, filename policy and existing-file preservation:', sys.platform, args.compiler)
