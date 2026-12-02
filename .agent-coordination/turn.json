@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 38,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T00:48:08.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T00:48:08.000Z",
-  "heartbeat_at": "2026-12-02T00:56:53.000Z",
-  "expires_at": "2026-12-02T01:16:53.000Z",
-  "finished_at": null,
-  "outcome": "Continue #106B Chapter 8 cache geometry implementation",
+  "heartbeat_at": "2026-12-02T00:59:55.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T00:59:55.000Z",
+  "outcome": "Published whole Chapter 8 cache geometry #106B in #116 exact b434bb6980d56b68fa9b8f87959587a4dff4fe30 on accepted #112 main; local native GCC/Clang, both focused actual guest compiler commands, complete Chapter 8 browser, responsive/offline cache model, current+historical ledgers and deterministic generated checks passed; local guest wrapper exit 1 after both zero-status markers disclosed. Exact CI and independent review pending. #114/#115/#116 occupy all slots; merge-tree only derived conflicts. No wait for hosted CI.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -205,7 +205,10 @@
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7330805366",
     "https://github.com/snowch/c-foundry/actions/runs/46780598416",
     "https://github.com/snowch/c-foundry/pull/115#issuecomment-7330832449",
-    "https://github.com/snowch/c-foundry/actions/runs/46780848715"
+    "https://github.com/snowch/c-foundry/actions/runs/46780848715",
+    "https://github.com/snowch/c-foundry/pull/116",
+    "https://github.com/snowch/c-foundry/pull/116#issuecomment-7331194913",
+    "https://github.com/snowch/c-foundry/actions/runs/46783357849"
   ],
   "recovery_history": [
     {
@@ -227,5 +230,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T00:56:53.000Z"
+  "updated_at": "2026-12-02T00:59:55.000Z"
 }
