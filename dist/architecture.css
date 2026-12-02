@@ -77,3 +77,11 @@
 .machine-virtual th,.machine-virtual td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .machine-virtual [data-target=true]{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
 .machine-virtual figcaption{margin-top:12px;color:var(--muted)}
+
+/* Compact state history remains readable at narrow widths. */
+.machine-predictor { margin: 1rem 0; min-width: 0; }
+.machine-predictor table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .875rem; }
+.machine-predictor th, .machine-predictor td { border: 1px solid var(--border, currentColor); padding: .3rem; text-align: center; overflow-wrap: anywhere; }
+.machine-predictor caption { text-align: left; margin-bottom: .5rem; }
+.machine-predictor th:first-child, .machine-predictor th:nth-child(2) { width: 14%; }
+[data-predictor-reset] { min-height: 44px; margin-top: .5rem; }

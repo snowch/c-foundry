@@ -423,7 +423,7 @@ window.PART_ONE = {
     "practiceIntro": "Calculate an integer total and a fractional share from the same amount."
   },
   "control-flow": {
-    "intro": "Choose which statements run and repeat work with loops. Combine decisions and repetition in the practice by writing a guessing game with a bounded input contract.",
+    "intro": "Choose which statements run and repeat work with loops. Combine decisions and repetition in the practice by writing a guessing game with a bounded input contract. Compare actual control flow with a deliberately simplified model of prediction.",
     "outcomes": [
       "Trace branch conditions and short-circuit guards.",
       "Explain loop initialization, condition, update, break, and continue.",
@@ -432,8 +432,8 @@ window.PART_ONE = {
     "practice": "guess",
     "topics": {
       "1": {
-        "intro": "A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit.",
-        "explanation": "<code>if</code> runs its body when the condition is true. <code>else</code> runs the alternative when it is false. Put braces around both bodies. <code>switch</code> chooses a starting case by matching an integer value. <code>break</code> exits the switch. <code>default</code> handles values that match no case.",
+        "intro": "A decision chooses which statements run. In a numeric condition, zero is false and a nonzero value is true. A comparison can make the rule explicit. A repeated condition has a sequence of true and false results; compare branch prediction after running this example.",
+        "explanation": "<code>if</code> runs its body when the condition is true. <code>else</code> runs the alternative when it is false. Put braces around both bodies. <code>switch</code> chooses a starting case by matching an integer value. <code>break</code> exits the switch. <code>default</code> handles values that match no case. <a href=\"#/architecture/predictor\">Compare a model of branch prediction</a> after running the original C example.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 72;\n    if (score >= 50) {\n        puts(\"pass\");\n    } else {\n        puts(\"retry\");\n    }\n    int command = 2;\n    switch (command) {\n        case 1: puts(\"start\"); break;\n        case 2: puts(\"stop\"); break;\n        default: puts(\"unknown\"); break;\n    }\n    return 0;\n}\n",
         "expected": "pass\nstop",
         "walkthrough": "72 >= 50 is true, so the first branch calls puts, which writes pass followed by a newline. The switch selects case 2 and prints stop. Its break leaves the switch. A single switch can enter one case and continue to the next when execution reaches its label without a break.",
@@ -486,7 +486,7 @@ window.PART_ONE = {
         }
       },
       "2": {
-        "intro": "Combine two conditions with && when both must be true, or || when either can be true. Use ! to reverse a truth value. These operators can skip a later expression when the first result is enough.",
+        "intro": "Combine two conditions with && when both must be true, or || when either can be true. Use ! to reverse a truth value. These operators can skip a later expression when the first result is enough. Short-circuit evaluation is an actual C rule, not a prediction that changes which expression is required.",
         "explanation": "C evaluates the left operand of && first. Only a true left operand leads to the right operand. For ||, only a false left operand leads to the right operand. Write <code>x > 0 && x < 10</code> for an open range. C groups <code>0 &lt; x &lt; 10</code> as <code>(0 &lt; x) &lt; 10</code>, comparing the first comparison’s result, 0 or 1, with 10.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int divisor = 0;\n    int numerator = 10;\n    if (divisor != 0 && numerator / divisor > 2) {\n        puts(\"large quotient\");\n    } else {\n        puts(\"not evaluated or too small\");\n    }\n    return 0;\n}\n",
         "expected": "not evaluated or too small",
@@ -530,8 +530,8 @@ window.PART_ONE = {
         "extension": "Restore the starter. Replace the condition with divisor == 0 || numerator / divisor > 2. Predict whether division runs with divisor 0, then choose Run code. Explain why the branch now prints large quotient even though the division was skipped."
       },
       "3": {
-        "intro": "A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output.",
-        "explanation": "A <code>for</code> loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A <code>while</code> loop also tests before its body. Its update is usually in the body. A <code>do</code>–<code>while</code> loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops.",
+        "intro": "A loop repeats work while a condition permits it. Identify the initial state, continuation condition, update, and body before reasoning about its output. A repeated decision produces a sequence of outcomes. Compare one-bit versus two-bit prediction; the C loop and compiler listing remain distinct from that model.",
+        "explanation": "A <code>for</code> loop initializes once, tests its condition, then runs the body and update when the condition is true. It tests again after each update. A <code>while</code> loop also tests before its body. Its update is usually in the body. A <code>do</code>–<code>while</code> loop tests after its body, so it runs at least once. Trace the condition and updates to see why a loop stops. <a href=\"#/architecture/predictor\">Compare one-bit and two-bit prediction</a> after running the original C example.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", i);\n    }\n    int remaining = 2;\n    while (remaining > 0) {\n        remaining--;\n    }\n    printf(\"remaining=%d\\n\", remaining);\n    return 0;\n}\n",
         "expected": "0\n1\n2\nremaining=0",
         "walkthrough": "The for body sees i equal to 0, 1, and 2. After the update makes it 3, the condition is false. The while loop subtracts one twice and stops at zero. Neither loop executes its body after its condition has become false. This is why < n and <= n often differ by one iteration.",
@@ -630,7 +630,7 @@ window.PART_ONE = {
         }
       },
       "4": {
-        "intro": "break ends a loop early. continue skips the rest of the current iteration. Follow the loop to see which numbers print and where it stops.",
+        "intro": "break ends a loop early. continue skips the rest of the current iteration. Follow the loop to see which numbers print and where it stops. An early exit or skipped iteration changes the sequence of work. The linked predictor model treats a single repeated decision without early exits, not all control flow in this example.",
         "explanation": "break leaves the nearest enclosing loop or switch. continue skips the rest of the current loop iteration. In a for loop, continue proceeds to the update expression and then tests the condition again. In a while loop, it returns directly to the condition, so a necessary update below continue would be skipped. Trace these paths separately when debugging.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 7; i++) {\n        if (i == 2) continue;\n        if (i == 5) break;\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}\n",
         "expected": "0\n1\n3\n4",
@@ -649,7 +649,7 @@ window.PART_ONE = {
         "prediction": "Which visited i values print? Which value skips a print, and which stops the loop?"
       },
       "5": {
-        "intro": "This starter classifies one guess. It checks that the input is an integer from 1 through 10, then reports success or asks for another try. In the practice, a loop reads more guesses and tells the player to guess higher or lower.",
+        "intro": "This starter classifies one guess. It checks that the input is an integer from 1 through 10, then reports success or asks for another try. In the practice, a loop reads more guesses and tells the player to guess higher or lower. Validate each guess and follow the actual chosen path; a machine prediction never changes the required C result.",
         "explanation": "The Input panel supplies text before Run code starts. <code>scanf(\"%d\", &amp;guess)</code> returns 1 when it stores an integer, 0 for a nonmatching token, or EOF if reading fails before the first conversion. The ampersand gives scanf the address where it should write. Part 2 explains addresses. Supply numeric tokens between −1000 and 1000. The game accepts guesses between 1 and 10. Later lessons show how to parse numbers of unknown size safely.",
         "code": "#include <stdio.h>\n\nint main(void) {\n    int guess;\n    int result = scanf(\"%d\", &guess);\n    if (result != 1) {\n        puts(\"invalid input\");\n    } else if (guess < 1 || guess > 10) {\n        puts(\"out of range\");\n    } else if (guess == 7) {\n        puts(\"correct\");\n    } else {\n        puts(\"try again\");\n    }\n    return 0;\n}\n",
         "expected": "correct",

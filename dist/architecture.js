@@ -6,7 +6,7 @@
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey='c-foundry:machine-transfers:v1';
   const key=id=>storageKey+':'+id;
-  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false,simd:false,coherence:false};
+  const checked={pointer:false,branch:false,stride:false,width:false,build:false,call:false,loop:false,layout:false,locality:false,pipeline:false,virtual:false,simd:false,coherence:false,predictor:false};
   function mergeSavedChecks(){
     try{
       let legacy={};
@@ -161,6 +161,16 @@
       related:[['atomics/3','Review release/acquire publication'],['execution/1','Review cache lines and locality']],
       transfer:{question:'Independent transfer: assume 32-byte lines and two four-byte counters at byte addresses 64 and 88. Starting with neither line owned, cores 0, 0, 1, 1, 0 each increment their own counter. How many transfers between cores occur, and what are the joined totals? If the second counter instead begins at byte 96, how many transfers occur?',snippet:'Line size = 32 bytes; counters at 64 and 88\nCore sequence: 0, 0, 1, 1, 0\nAlternative: counters at 64 and 96',fields:[['same','Same-line transfers'],['a','Core 0 total'],['b','Core 1 total'],['separate','Separate-line transfers']],expected:['2','3','2','0'],correct:'Correct. Both 64 and 88 belong to line 2. Initial acquisition is not a transfer; changes 0 → 1 and 1 → 0 are two transfers. Counts are 3 and 2. Address 96 is line 3, so there are no transfers between cores.',incorrect:'Not yet. Divide addresses by the assumed line size. Count only an owner change from one core to the other on the same line; repeated writes by the current owner do not transfer ownership. Count each core’s increments separately.'},
       application:'False sharing means distinct objects share a cache line and writes can cause coherence traffic; it is not a C data race. True sharing involves accessing the same object across cores. Per-worker counters in a database may be candidates for layout experiments, but this model does not measure speed, identify physical layout, or prove an optimal alignment.'
+    },
+    predictor:{
+      title:'Branch prediction: one-bit and two-bit state',anchor:'control-flow/4',
+      prereq:'Run the Chapter 3 condition and loop examples; follow the recorded branch and loop instruction models first.',
+      sourceIntro:'The complete predicate and scan print the source-level outcomes for eight initialized scores, using score >= threshold. T means true and N means false; the count is the number of true results.',
+      sourceFacts:'The recorded GCC x86-64 -O0 predicate uses jl to skip the true path when the comparison is false. At -O2 it uses setge and no conditional branch in the predicate itself. The driver still has other control flow. The model below assumes one hypothetical branch taken on T; it is not a trace of these instructions or the actual processor predictor.',
+      inputs:[['50','C threshold 50'],['80','C threshold 80'],['all-t','Synthetic all T'],['all-n','Synthetic all N'],['alternating','Synthetic alternating T/N']],
+      related:[['control-flow/1','Review conditions'],['control-flow/3','Review loops']],
+      transfer:{question:'Independent transfer: start with one-bit N and two-bit state 1. For this new eight-outcome sequence, count correct predictions for each model and give the final two-bit state.',snippet:'N N T T N T T N',fields:[['one','One-bit correct'],['two','Two-bit correct'],['final','Final two-bit state']],expected:['4','3','2'],correct:'Correct. Two-bit pre-states are 1, 0, 0, 1, 2, 1, 2, 3. It predicts correctly three times; one-bit predicts correctly four times. Final state 2. Neither model wins on every sequence.',incorrect:'Not yet. Predict from the old state, compare with the outcome, then update: replace the one-bit state and saturate the two-bit state at 0 or 3.'},
+      application:'A database scan may make repeated predicate decisions. Prediction can guide fetching or candidate speculative work before the actual outcome is known. Architectural results must follow the real program path; wrong-path speculative work cannot commit a wrong architectural result. These two teaching models do not measure a physical predictor, speculation, cycles or speed.'
     }
   };
   const listing=(id,index)=>evidence.listings[id].instructions[index];
@@ -402,8 +412,26 @@
     });
     return rows;
   }
-  const labels={coherence:["Counter 0","Counter 1","Line 0 write owner","Line 1 write owner","Transfers between cores"],simd:['Logical count','Threshold','Examined','Vector mask (decimal)','Selected indices','Selected count','Current batch base index'],virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
-  const stepModels={pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps,simd:simdSteps,coherence:coherenceSteps};
+  function predictorSequence(input){
+    const scores=[70,60,75,10,90,80,55,20];
+    if(input==='50'||input==='80')return scores.map(score=>score>=Number(input)?'T':'N').join('');
+    return {'all-t':'TTTTTTTT','all-n':'NNNNNNNN',alternating:'TNTNTNTN'}[input];
+  }
+  function predictorSteps(input){
+    const sequence=predictorSequence(input),rows=[];
+    let one='N',two=1,oneCorrect=0,twoCorrect=0;
+    rows.push({active:-1,what:'Before the first outcome.',why:'Initialize one-bit to N and two-bit to weak N (1); no prediction has been checked.',flow:'Initial state → prediction before outcome',state:['—','—','—',one,two,oneCorrect,twoCorrect],record:null});
+    [...sequence].forEach((outcome,i)=>{
+      const oldOne=one,oldTwo=two,onePrediction=oldOne,twoPrediction=oldTwo>=2?'T':'N';
+      if(onePrediction===outcome)oneCorrect++;
+      if(twoPrediction===outcome)twoCorrect++;
+      one=outcome;two=Math.max(0,Math.min(3,two+(outcome==='T'?1:-1)));
+      rows.push({active:i,what:'Outcome '+(i+1)+' is '+outcome+'. One-bit predicted '+onePrediction+'; two-bit predicted '+twoPrediction+'.',why:'Compare predictions from the old states first. Replace the one-bit state with '+outcome+'; '+(outcome==='T'?'increment':'decrement')+' two-bit state '+oldTwo+' to '+two+' (saturate at 0 or 3).',flow:'Old states → predictions → compare actual outcome → updated states',state:[outcome,onePrediction,twoPrediction,one,two,oneCorrect,twoCorrect],record:[i+1,outcome,oldOne+' → '+onePrediction+' → '+one,oldTwo+' → '+twoPrediction+' → '+two,oneCorrect+' / '+twoCorrect]});
+    });
+    return rows;
+  }
+  const labels={predictor:['Actual outcome','One-bit prediction','Two-bit prediction','One-bit next state','Two-bit next state','One-bit correct so far','Two-bit correct so far'],coherence:["Counter 0","Counter 1","Line 0 write owner","Line 1 write owner","Transfers between cores"],simd:['Logical count','Threshold','Examined','Vector mask (decimal)','Selected indices','Selected count','Current batch base index'],virtual:["Virtual byte address","Operation","Virtual page number","Offset within page","Physical frame","Permission","Physical byte address / outcome"],pipeline:['Model cycle','One accumulator (ready value)','Even accumulator (ready value)','Odd accumulator (ready value)','Issued this cycle','Next unissued operation','Final result'],locality:['Source element','Byte offset','Illustrative address','Relative line','Slot','Access result','Hits','Misses','Running sum','Slot 0','Slot 1'],pointer:['RDI (address)','EAX (signed int value)','Memory: int at 0x1000','Next instruction','Return value'],branch:['EDI (argument)','EAX (signed int return value)','ZF (zero flag)','Next instruction','Return value'],stride:['RDI (array base)','RSI (element index)','Element bytes (target)','Byte offset (modeled)','Effective address (modeled)','EAX (signed int value)','Next instruction','Return value'],layout:['RDI (illustrative base)','RSI (index)','RAX (helper, then shared result register)','Record offset (derived bytes)','Member offset (derived bytes)','Effective address (derived)','Loaded C value','Next instruction'],loop:['EDI (count)','EAX (index, then int result)','EDX (accumulator)','ZF (tracked flag)','Next instruction'],call:['EDI (int argument)','EAX (int result)','RSP (illustrative virtual address)','Outer return slot at 0x1008','Nested return slot at 0x0ff8','Control location'],build:['Selected BASE','Main artifact','Provider artifact','row_count reference','row_count provider','Executable status','Actual stdout'],width:['DIL (low byte bits)','Signed byte value','Unsigned byte value','Chosen C argument','EAX raw 32-bit pattern','Next instruction','Returned int']};
+  const stepModels={predictor:predictorSteps,pointer:pointerSteps,branch:branchSteps,stride:strideSteps,width:widthSteps,build:buildSteps,call:callSteps,loop:loopSteps,layout:layoutSteps,locality:localitySteps,pipeline:pipelineSteps,virtual:virtualSteps,simd:simdSteps,coherence:coherenceSteps};
   const steps=(id,input)=>stepModels[id](input);
   const flow={
     pointer:['RDI → address of int','Memory int → EAX','EAX + 1 → EAX','EAX → memory int','Return address → caller; EAX → result'],
@@ -427,7 +455,7 @@
       if(checked[id]&&feedback.textContent===transferPrompt(id))feedback.textContent='Transfer previously checked.';
     });
   });
-  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a></nav>';
+  const routeNav=()=>'<nav class="machine-route-nav" aria-label="Machine execution path"><a href="#/architecture">Machine execution introduction</a> · <a href="#/architecture/pointer">Pointer load/store</a> · <a href="#/architecture/branch">Branch and control flow</a> · <a href="#/architecture/stride">Array element stride</a> · <a href="#/architecture/width">Byte width and interpretation</a> · <a href="#/architecture/build">Separate compilation and linking</a> · <a href="#/architecture/call">Function calls and return</a> · <a href="#/architecture/loop">Loop control and accumulation</a> · <a href="#/architecture/layout">Struct layout and field access</a> · <a href="#/architecture/locality">Cache lines and spatial locality</a> · <a href="#/architecture/pipeline">Instruction dependencies and pipeline</a> · <a href="#/architecture/virtual">Virtual addresses and pages</a> · <a href="#/architecture/simd">SIMD score filtering</a> · <a href="#/architecture/coherence">Atomic line ownership</a> · <a href="#/architecture/predictor">Branch prediction</a></nav>';
   const paragraph=value=>'<p>'+esc(value)+'</p>';
   const code=value=>'<pre><code>'+esc(value)+'</code></pre>';
   function buildArtifacts(){
@@ -589,7 +617,34 @@
     host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
     host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
   }
+  function predictorRows(input,index){
+    const all=predictorSteps(input);
+    return [...predictorSequence(input)].map((_,i)=>{
+      const row=i<index?all[i+1].record:[i+1,'—','—','—','—'];
+      return '<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(value=>'<td>'+esc(value)+'</td>').join('')+'</tr>';
+    }).join('');
+  }
+  function predictorModel(embedded){
+    const slice=slices.predictor,input='50',initial=predictorSteps(input)[0],e=window.PREDICTOR_EVIDENCE;
+    const state=labels.predictor.map((label,i)=>'<div><dt>'+esc(label)+'</dt><dd data-machine-value="'+i+'">'+esc(initial.state[i])+'</dd></div>').join('');
+    return '<section class="machine-model" data-machine-model="predictor" data-step="0" aria-label="'+esc(slice.title)+'"><h2>'+(embedded?'How repeated decisions can be predicted':esc(slice.title))+'</h2>'+paragraph(slice.prereq)+paragraph(slice.sourceIntro)+paragraph(slice.sourceFacts)+'<p><a href="#/architecture/branch">Recorded branch instructions</a> · <a href="#/architecture/loop">Recorded loop instructions</a> · <a href="#/chapter/control-flow/1">Conditions</a> · <a href="#/chapter/control-flow/3">Loops</a></p>'+
+      '<p>Hypothetical single predictor slot, one outcome at a time. One-bit predicts its stored N or T. Two-bit states 0 (strong N), 1 (weak N), 2 (weak T), 3 (strong T) predict N at 0/1 and T at 2/3. Predict before seeing the outcome; replace one-bit with the outcome, increment two-bit on T or decrement on N, clamping at 0 and 3. Count correct predictions separately. Ignore branch histories, interference and execution timing. Predict the first two steps before moving. Compare a rare N in the default sequence with a run of N outcomes.</p>'+
+      '<label class="machine-input">Model input<select data-machine-input>'+slice.inputs.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')+'</select></label><div class="machine-code-pair"><section><h3>Complete original C files (read-only)</h3>'+e.sources.map(f=>'<h4>'+esc(f.path)+'</h4>'+code(f.text)).join('')+'</section><section><h3>Source or synthetic outcome sequence</h3><ol class="machine-instructions" aria-label="Selected outcomes" tabindex="0">'+[...predictorSequence(input)].map(outcome=>'<li>'+outcome+'</li>').join('')+'</ol><div class="machine-controls"><button type="button" data-machine-move="-1" aria-disabled="true">Previous outcome</button><button type="button" data-machine-move="1" aria-disabled="false">Next outcome</button></div><button type="button" data-predictor-reset>Reset model</button></section></div>'+
+      '<p class="machine-step" aria-live="polite">Before outcomes · step 0 of 8</p><div class="machine-explanation"><dl><dt>What</dt><dd data-machine-what>'+esc(initial.what)+'</dd><dt>Why</dt><dd data-machine-why>'+esc(initial.why)+'</dd></dl></div><p class="machine-flow"><strong>Data or control movement: </strong><span data-machine-flow>'+esc(initial.flow)+'</span></p><figure class="machine-predictor" aria-label="Predictor state history"><table><caption>Old state → prediction → new state; correct counts shown as one-bit / two-bit</caption><thead><tr><th scope="col">Step</th><th scope="col">Outcome</th><th scope="col">One-bit</th><th scope="col">Two-bit</th><th scope="col">Correct</th></tr></thead><tbody data-predictor-rows>'+predictorRows(input,0)+'</tbody></table><figcaption>Future steps stay concealed until you reach them.</figcaption></figure><h3>Modeled prediction state</h3><dl class="machine-state">'+state+'</dl>'+paragraph(slice.application)+
+      '<details class="machine-evidence"><summary>Actual compiler listings and original/edited C results</summary>'+paragraph(e.version+' · '+e.target+' · '+e.abi+'; '+e.flags)+Object.entries(e.levels).map(([level,c])=>'<h4>'+esc(level)+'</h4>'+Object.entries(c.listings).map(([file,asm])=>'<h5>'+esc(file)+'</h5>'+code(asm)).join('')+code(c.outputs['50']+c.outputs['80'])).join('')+paragraph('Run these checks from the course root in native Linux or Browser Linux; the latter emulates its own target. The checker compiles both actual C files twice, edits a scratch copy to threshold 80, and rejects a strict greater-than boundary. It prints the complete actual listings. For your own C edit, save/export your draft first, then change THRESHOLD to 80 in predictor-driver.c, compile both files and predict the output. No timing is measured.')+code('python3 tools/check_machine_predictor.py --compiler gcc\npython3 tools/check_machine_predictor.py --compiler clang\nwork=$(mktemp -d)\ngcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/predictor.c native/architecture/predictor-driver.c -o "$work/scan"\n"$work/scan"')+'<p><a href="#/linux">Open Browser Linux</a></p></details>'+transferMarkup('predictor')+'<p class="supporting" data-machine-progress>'+esc(progressText())+'</p></section>';
+  }
+  function updatePredictor(host,index){
+    const input=host.querySelector('[data-machine-input]').value,all=predictorSteps(input);
+    index=Math.max(0,Math.min(all.length-1,index));const step=all[index];host.dataset.step=String(index);
+    host.querySelectorAll('.machine-instructions li').forEach((el,i)=>{el.textContent=predictorSequence(input)[i];if(i===step.active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+    host.querySelector('[data-predictor-rows]').innerHTML=predictorRows(input,index);
+    host.querySelector('.machine-step').textContent=(index===0?'Before outcomes':'Outcome '+index)+' · step '+index+' of 8';
+    host.querySelector('[data-machine-what]').textContent=step.what;host.querySelector('[data-machine-why]').textContent=step.why;host.querySelector('[data-machine-flow]').textContent=step.flow;
+    host.querySelectorAll('[data-machine-value]').forEach((el,i)=>el.textContent=step.state[i]);
+    host.querySelector('[data-machine-move="-1"]').setAttribute('aria-disabled',String(index===0));host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
+  }
   function model(id,embedded=false){
+    if(id==='predictor')return predictorModel(embedded);
     if(id==='pipeline')return pipelineModel(embedded);
     if(id==='virtual')return virtualModel(embedded);
     if(id==='simd')return simdModel(embedded);
@@ -624,6 +679,7 @@
   }
   function update(host,index){
     const id=host.dataset.machineModel,input=host.querySelector('[data-machine-input]').value;
+    if(id==='predictor'){updatePredictor(host,index);return;}
     if(id==='pipeline'){updatePipeline(host,index);return;}
     if(id==='virtual'){updateVirtual(host,index);return;}
     if(id==='simd'){updateSimd(host,index);return;}
@@ -682,6 +738,8 @@
     host.querySelector('[data-machine-move="1"]').setAttribute('aria-disabled',String(index===all.length-1));
   }
   document.addEventListener('click',event=>{
+    const reset=event.target.closest('[data-predictor-reset]');
+    if(reset){update(reset.closest('[data-machine-model]'),0);return;}
     const button=event.target.closest('[data-machine-move]');
     if(button){const host=button.closest('[data-machine-model]');if(host)update(host,Number(host.dataset.step)+Number(button.dataset.machineMove));}
   });
