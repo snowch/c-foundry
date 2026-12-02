@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 88,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T23:17:47.502Z",
   "role": "review",
   "started_at": "2026-12-02T23:17:47.502Z",
-  "heartbeat_at": "2026-12-02T23:17:47.502Z",
-  "expires_at": "2026-12-02T23:37:47.502Z",
-  "finished_at": null,
-  "outcome": "Review current open PRs",
+  "heartbeat_at": "2026-12-02T23:19:01.660Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T23:19:01.660Z",
+  "outcome": "#123 exact aaa20f874 independently approved, all 16 required PR CI jobs passed on attempt 2, clean state, guarded merge verified main a4f02d59. #125 P1 correction satisfactory by independent seven-file source/test inspection; actual local tests implementation-reported, hosted pending; now stale base ahead 3/behind 3, integration handoff verified. #104 advisory pilot measurement unblocked. No other projects or automations changed.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -351,7 +351,9 @@
     "https://github.com/snowch/c-foundry/pull/123#issuecomment-7360865260",
     "https://github.com/snowch/c-foundry/actions/runs/46974414033/attempts/2",
     "https://github.com/snowch/c-foundry/pull/125#issuecomment-7361064723",
-    "https://github.com/snowch/c-foundry/actions/runs/46987673271"
+    "https://github.com/snowch/c-foundry/actions/runs/46987673271",
+    "https://github.com/snowch/c-foundry/commit/a4f02d59f4fd34f07f0d0c9a9ee5624ea9557aa5",
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7361835324"
   ],
   "recovery_history": [
     {
@@ -373,5 +375,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T23:17:47.502Z"
+  "updated_at": "2026-12-02T23:19:01.660Z"
 }
