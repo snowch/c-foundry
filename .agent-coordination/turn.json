@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 59,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T11:33:45.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T11:33:45.000Z",
-  "heartbeat_at": "2026-12-02T11:33:45.000Z",
-  "expires_at": "2026-12-02T11:53:45.000Z",
-  "finished_at": null,
-  "outcome": "Verify and request single exact cancelled macOS retry for #117",
+  "heartbeat_at": "2026-12-02T11:34:32.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T11:34:32.000Z",
+  "outcome": "#117 exact macOS portable cancellation before steps; one exact job retry requested and verified queued on attempt 2, unchanged head. #118 14/15 currently successful with cumulative guest in progress; #104 profiler remains prepared locally pending shared runner.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -273,7 +273,10 @@
     "https://github.com/snowch/c-foundry/pull/118#issuecomment-7342594166",
     "https://github.com/snowch/c-foundry/actions/runs/46861928300",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7342977626",
-    "https://github.com/snowch/c-foundry/actions/runs/46861908871/job/143393107683"
+    "https://github.com/snowch/c-foundry/actions/runs/46861908871/job/143393107683",
+    "https://github.com/snowch/c-foundry/pull/117#issuecomment-7344104359",
+    "https://github.com/snowch/c-foundry/actions/runs/46861908871/attempts/2",
+    "https://github.com/snowch/c-foundry/actions/runs/46861908871/job/143430008289"
   ],
   "recovery_history": [
     {
@@ -295,5 +298,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T11:33:45.000Z"
+  "updated_at": "2026-12-02T11:34:32.000Z"
 }
