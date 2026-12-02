@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-02T01:28:56.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T01:28:56.000Z",
-  "heartbeat_at": "2026-12-02T01:33:07.000Z",
-  "expires_at": "2026-12-02T01:53:07.000Z",
+  "heartbeat_at": "2026-12-02T01:36:59.000Z",
+  "expires_at": "2026-12-02T01:56:59.000Z",
   "finished_at": null,
   "outcome": "Correct #116 hosted compiler transcript assertion",
   "handoffs": [
@@ -232,5 +232,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T01:33:07.000Z"
+  "updated_at": "2026-12-02T01:36:59.000Z"
 }
