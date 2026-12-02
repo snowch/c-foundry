@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 72,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T17:46:36.000Z",
+  "epoch": 73,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-02T17:57:51.000Z",
   "role": "implementation",
-  "started_at": "2026-12-02T17:46:36.000Z",
-  "heartbeat_at": "2026-12-02T17:47:13.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T17:47:13.000Z",
-  "outcome": "#122 exact 430791522c3bc6906fb0600a86795ab641069ee6 automatic CI not registered; one existing full workflow_dispatch request accepted HTTP 204 at 17:46:49Z, head unchanged. Run still not registered on immediate read; no repeat dispatch or merge. Review and required CI pending.",
+  "started_at": "2026-12-02T17:57:51.000Z",
+  "heartbeat_at": "2026-12-02T17:57:51.000Z",
+  "expires_at": "2026-12-02T18:17:51.000Z",
+  "finished_at": null,
+  "outcome": "Record #122 exact-head CI registered recovery.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -336,5 +336,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T17:47:13.000Z"
+  "updated_at": "2026-12-02T17:57:51.000Z"
 }
