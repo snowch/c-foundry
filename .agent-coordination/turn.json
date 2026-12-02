@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 53,
-  "status": "IDLE",
-  "run_id": "review-2026-12-02T08:12:30.583Z",
+  "epoch": 54,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T09:17:41.900Z",
   "role": "review",
-  "started_at": "2026-12-02T08:12:30.583Z",
-  "heartbeat_at": "2026-12-02T08:12:46.910Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T08:12:46.910Z",
-  "outcome": "Claim verification initially inconsistent; stopped all PR mutations. Later read verified own unexpired token; release only. #119 exact head 83fd9513345307ee23f95232d77db61a06c9c066 has 13/13 CI successful, review source/log evidence inspected, no approval or merge posted.",
+  "started_at": "2026-12-02T09:17:41.900Z",
+  "heartbeat_at": "2026-12-02T09:17:41.900Z",
+  "expires_at": "2026-12-02T09:37:41.900Z",
+  "finished_at": null,
+  "outcome": "Independent exact-head review of current PR queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -270,5 +270,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T08:12:46.910Z"
+  "updated_at": "2026-12-02T09:17:41.900Z"
 }
