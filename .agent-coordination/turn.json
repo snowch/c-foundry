@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 69,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T16:34:37.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T16:34:37.000Z",
-  "heartbeat_at": "2026-12-02T16:59:41.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T16:59:41.000Z",
-  "outcome": "Published #122 bounded late TinyDB GCC object reuse on accepted #121 baseline; exact head 3aedfce4b6b12782d1cdeac76b21ce48df5dc3e0. Native 42+8 equivalence, six real controls, static and final actual pager/index guest smoke passed. Hosted exact-head run not yet registered; independent review and required CI plus measured net savings pending. No speed claim or merge.",
+  "epoch": 70,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T17:11:58.630Z",
+  "role": "review",
+  "started_at": "2026-12-02T17:11:58.630Z",
+  "heartbeat_at": "2026-12-02T17:11:58.630Z",
+  "expires_at": "2026-12-02T17:31:58.630Z",
+  "finished_at": null,
+  "outcome": "Review #122 exact head",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -332,5 +332,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T16:59:41.000Z"
+  "updated_at": "2026-12-02T17:11:58.630Z"
 }
