@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 67,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T15:47:21.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T15:47:21.000Z",
-  "heartbeat_at": "2026-12-02T15:47:21.000Z",
-  "expires_at": "2026-12-02T16:07:21.000Z",
-  "finished_at": null,
-  "outcome": "Document current integrated-head measured guest profile; existing macOS retry already queued",
+  "heartbeat_at": "2026-12-02T15:47:51.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T15:47:51.000Z",
+  "outcome": "Current #121 exact head 62e6fb0 full guest passed 42+8 actual profile, downloaded artifact and independently validated all 50 records. 2889.106s total, 2461.808s compiler/link, 4.287s test; observed variation vs prior no-cache run. #104 evidence recorded. Exact macOS exchange retry attempt2 already queued; no duplicate or cache implementation before accepted full gate.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -302,7 +302,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/46888409062/artifacts/15618402372",
     "https://github.com/snowch/c-foundry/actions/runs/46888409062/job/143507128512",
     "https://github.com/snowch/c-foundry/actions/runs/46904003619/job/143550816277",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7350179903"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7350179903",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7350927852",
+    "https://github.com/snowch/c-foundry/actions/runs/46904003619/artifacts/15625995064",
+    "https://github.com/snowch/c-foundry/actions/runs/46904003619/attempts/2"
   ],
   "recovery_history": [
     {
@@ -324,5 +327,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T15:47:21.000Z"
+  "updated_at": "2026-12-02T15:47:51.000Z"
 }
