@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 56,
-  "status": "IDLE",
-  "run_id": "review-2026-12-02T10:18:14.030Z",
+  "epoch": 57,
+  "status": "RUNNING",
+  "run_id": "review-manual-2026-12-02T10:25:00Z",
   "role": "review",
-  "started_at": "2026-12-02T10:18:14.030Z",
-  "heartbeat_at": "2026-12-02T10:18:24.222Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T10:18:24.222Z",
-  "outcome": "Requested targeted cancelled macOS producer retry for #120; all four real guest shards and package aggregate succeeded, platform/exchange gate incomplete.",
+  "started_at": "2026-12-02T10:25:00Z",
+  "heartbeat_at": "2026-12-02T10:25:00Z",
+  "expires_at": "2026-12-02T10:45:00Z",
+  "finished_at": null,
+  "outcome": "Owner requested guarded #120 merge first; check all current gates and coordinate dependent PRs.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -285,5 +285,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T10:18:24.222Z"
+  "updated_at": "2026-12-02T10:25:00Z"
 }
