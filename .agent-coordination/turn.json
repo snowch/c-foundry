@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 86,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T22:20:48.039Z",
   "role": "review",
   "started_at": "2026-12-02T22:20:48.039Z",
-  "heartbeat_at": "2026-12-02T22:20:48.039Z",
-  "expires_at": "2026-12-02T22:40:48.039Z",
-  "finished_at": null,
-  "outcome": "Review integrated #123 and Chapter 24 #125; no CI waiting.",
+  "heartbeat_at": "2026-12-02T22:22:31.186Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T22:22:31.186Z",
+  "outcome": "#123 integrated aaa20f874 independently source approved; identical six blobs and Pages gate; actual 9+12 static tests pass. Run 46974414033 still running, macOS cancelled/exchange skipped; no retry until complete. #125 exact 5b92c51c CHANGES_REQUESTED P1 current-version scheduler transfer stale across two existing tabs and route re-entry; source-derived, former native/guest/browser actual pass logs inspected, current CI pending. No merge. #13 and #104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -344,7 +344,10 @@
     "https://github.com/snowch/c-foundry/pull/125#issuecomment-7359798554",
     "https://github.com/snowch/c-foundry/pull/125#issuecomment-7360383949",
     "https://github.com/snowch/c-foundry/actions/runs/46982550889",
-    "https://github.com/snowch/c-foundry/actions/runs/46974414033/job/143797754361"
+    "https://github.com/snowch/c-foundry/actions/runs/46974414033/job/143797754361",
+    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7360592335",
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7360601634",
+    "https://github.com/snowch/c-foundry/actions/runs/46974414033"
   ],
   "recovery_history": [
     {
@@ -366,5 +369,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T22:20:48.039Z"
+  "updated_at": "2026-12-02T22:22:31.186Z"
 }
