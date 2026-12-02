@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 64,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T14:26:53.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T14:26:53.000Z",
-  "heartbeat_at": "2026-12-02T14:30:43.000Z",
-  "expires_at": "2026-12-02T14:50:43.000Z",
-  "finished_at": null,
-  "outcome": "Integrate accepted draft recovery #117 into #121 exact profiling-only candidate",
+  "heartbeat_at": "2026-12-02T14:34:07.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T14:34:07.000Z",
+  "outcome": "#117 independently merged at f0c45b58bae5338332e007436245340cb743b1a9. #121 integrated exact new head 62e6fb0d72fec6b1812c1498ef89e59916e072fe, clean authored merge; current npm test, seven draft browser scenarios, checkpoint8 browser, 10 mapping and 4 deterministic artifacts passed; prior profiling/native source-identical. Fresh exact CI 46904003619 pending, handoff recorded. Two dependency-gated future whole-chapter specs posted on #13; no cache reuse before accepted full profiler evidence and no competing curriculum before owner-prioritized #104.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -294,7 +294,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/46888409062",
     "https://github.com/snowch/c-foundry/pull/117#issuecomment-7348212550",
     "https://github.com/snowch/c-foundry/commit/f0c45b58bae5338332e007436245340cb743b1a9",
-    "https://github.com/snowch/c-foundry/pull/121#issuecomment-7348225881"
+    "https://github.com/snowch/c-foundry/pull/121#issuecomment-7348225881",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7348632714",
+    "https://github.com/snowch/c-foundry/pull/121#issuecomment-7348761294",
+    "https://github.com/snowch/c-foundry/actions/runs/46904003619"
   ],
   "recovery_history": [
     {
@@ -316,5 +319,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T14:30:43.000Z"
+  "updated_at": "2026-12-02T14:34:07.000Z"
 }
