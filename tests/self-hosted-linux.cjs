@@ -2,6 +2,7 @@
 const {chromium}=require('playwright');
 const {createGuestJourney}=require('./guest-journey-plan.cjs');
 const {startProjectProfile,collectProjectProfile}=require('./guest-project-profile.cjs');
+const {verifyGuestInputLibraries}=require('./guest-input-libraries.cjs');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
@@ -99,6 +100,10 @@ const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}
   await frame.waitForFunction(()=>foundryLinux.getTranscript().includes('__REAL_GUEST_CHECK_EXIT:0'),null,{timeout:420000});
   const text=await output();if(kind==='go'){assert(text.includes('sum 29'));assert(text.includes('7 | Ada | 42'))}else{assert(text.includes('clang'));assert(text.includes('Breakpoint 1'))}
   console.log('PASS '+kind+' real compiler/runtime checks; shell metacharacters in editor text did not execute');
+  if(kind==='c'){
+   const send=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);
+   await verifyGuestInputLibraries(send,frame);
+  }
   journey.complete();
   if(kind==='c'){
    const send=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);

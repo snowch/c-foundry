@@ -149,10 +149,13 @@
     "group": "c-package"
   },
   {
-    "path": "libffi-3.5.2-r0.apk",
-    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/libffi-3.5.2-r0.apk",
-    "sha256": "96aa9d0822f1c743ac5650bd509781cacac92c003a0445c7fdd990a7120a014e",
-    "group": "c-package"
+    "path": "libffi-3.8.2-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/libffi-3.8.2-r0.apk",
+    "sha256": "f91a7e786851d96e0740921906da96933ca48dd1c96036ee14808789d3343565",
+    "group": "c-package",
+    "bytes": 17252,
+    "license": "MIT",
+    "source_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/64fe76624c3937bfeeccf8564323770759fa6e5e/main/libffi"
   },
   {
     "path": "libxml2-2.13.9-r1.apk",
@@ -203,10 +206,13 @@
     "group": "c-package"
   },
   {
-    "path": "libexpat-2.10.0-r0.apk",
-    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/libexpat-2.10.0-r0.apk",
-    "sha256": "6b13908a187ddd32bee26fd195abc9456c553d36a43cc5a66150e53857b3fbdf",
-    "group": "c-package"
+    "path": "libexpat-2.11.0-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86/libexpat-2.11.0-r0.apk",
+    "sha256": "5622d0d96a72a1ec478c0995cdb7f400d9aae0b459562ce9a5ddbaf8c73f6065",
+    "group": "c-package",
+    "bytes": 67972,
+    "license": "MIT",
+    "source_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/e6cf53fbaa7a1a570c9e87289c437a98d76b0f98/main/expat"
   },
   {
     "path": "gdbm-1.26-r0.apk",
