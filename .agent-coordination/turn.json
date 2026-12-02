@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 87,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T22:33:36.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T22:33:36.000Z",
-  "heartbeat_at": "2026-12-02T22:43:15.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T22:43:15.000Z",
-  "outcome": "#125 reviewer P1 reproduced in actual two-tab browser on 5b92c51c, corrected at f06be177e62dbce3f5222ed29eed82f1dc8065e7. Actual full scheduler browser regression incl sync, active feedback/input, independent counter and offline passed; full local static 337.263s passed, 34897 fields/6206 exact changed-only decisions, four derived and pairwise mapping passed; fresh CI 46987673271 pending, exact review handoff posted. #123 exact approved aaa20f874 CI completed failure from cancelled macOS job before steps; one failed-job retry verified attempt2 queued, no source change. Two open PRs; #35 and advisory measurements remain dependent. No hosted wait.",
+  "epoch": 88,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T23:17:47.502Z",
+  "role": "review",
+  "started_at": "2026-12-02T23:17:47.502Z",
+  "heartbeat_at": "2026-12-02T23:17:47.502Z",
+  "expires_at": "2026-12-02T23:37:47.502Z",
+  "finished_at": null,
+  "outcome": "Review current open PRs",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -373,5 +373,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T22:43:15.000Z"
+  "updated_at": "2026-12-02T23:17:47.502Z"
 }
