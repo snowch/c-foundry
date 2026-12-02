@@ -6,8 +6,14 @@ const path=require('node:path');
 function expectedRecords(modules,phase){
  assert.ok(['cumulative','restored'].includes(phase));
  const expected=[];
+ const prefix="native/projects/tinydb/";
  for(const [index,[project]] of modules.entries()){
-  const add=(compiler,reference,pass)=>expected.push({project,compiler,reference,pass,units:index+2});
+  const add=(compiler,reference,pass)=>{
+   const inputs=modules.slice(0,index+1).map(([,source])=>prefix+
+    (project==='tinydb-planner'&&source==='index.c'?'planner-index-observer.c':(reference?'.reference/':'')+source));
+   inputs.push(prefix+(project==='tinydb'?'tests.c':project.slice('tinydb-'.length)+'-tests.c'));
+   expected.push({project,compiler,reference,pass,inputs});
+  };
   if(phase==='restored'){add('gcc',false,true);continue;}
   for(const compiler of ['gcc','clang']){
    add(compiler,false,false);add(compiler,true,true);
@@ -30,8 +36,7 @@ function verifyProfile(raw,modules,phase){
   const r=records[i];
   assert.equal(r.schema,1);assert.equal(r.project,want.project,'Wrong profiled project');
   assert.deepEqual(r.compiler,[want.compiler]);assert.equal(r.reference,want.reference);
-  assert.equal(r.sanitize,false);assert.equal(r.inputs.length,want.units);
-  assert.ok(r.inputs.every(file=>typeof file==='string'&&file.startsWith('native/projects/tinydb/')&&file.endsWith('.c')));
+  assert.equal(r.sanitize,false);assert.deepEqual(r.inputs,want.inputs,'Wrong selected translation-unit path/order');
   assert.deepEqual(Object.keys(r.input_sha256).sort(),[...r.inputs].sort());
   const headers=Object.keys(r.project_header_sha256);
   assert.ok(headers.length===8||headers.length===9);
