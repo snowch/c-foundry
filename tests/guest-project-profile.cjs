@@ -54,7 +54,13 @@ function verifyProfile(raw,modules,phase){
    if(seenUnits.has(key))totals.repeatedUnitCandidates++;
    seenUnits.add(key);
   }
-  assert.ok(r.flags.includes('-std=c17')&&r.flags.includes('-Werror')&&r.flags.includes('-O1'));
+  const baseFlags=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1'];
+  assert.deepEqual(r.flags.slice(0,baseFlags.length),baseFlags,'Wrong effective compiler flags/order');
+  const includes=r.flags.slice(baseFlags.length);
+  const folder=includes.at(-1);
+  assert.ok(typeof folder==='string'&&folder.startsWith('/')&&folder.endsWith('/native/projects/tinydb'),'Wrong project include path');
+  const expectedIncludes=want.project==='tinydb-planner'?['-I',folder+(want.reference?'/.reference':''),'-I',folder]:['-I',folder];
+  assert.deepEqual(includes,expectedIncludes,'Wrong effective include path/order or extra flags');
   assert.equal(r.compile_exit,0,'Project compiler/link did not succeed');
   assert.ok(Number.isInteger(r.test_exit)&&r.test_exit>=0);
   assert.equal(r.test_exit===0,want.pass,'Profile result does not match intended starter/reference/edited outcome');

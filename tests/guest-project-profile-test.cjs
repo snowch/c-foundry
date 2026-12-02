@@ -9,7 +9,7 @@ function fixture(list,phase){
   const inputs=names.slice(0,idx+1).map((file,i)=>'native/projects/tinydb/'+(idx===5&&i===4?'planner-index-observer.c':(w.reference?'.reference/':'')+file));
   inputs.push('native/projects/tinydb/'+testNames[idx]);
   return {schema:1,project:w.project,compiler:[w.compiler],reference:w.reference,sanitize:false,inputs,
-   input_sha256:Object.fromEntries(inputs.map(f=>[f,'a'.repeat(64)])),project_header_sha256:Object.fromEntries(['table','query','persistence','pager','index','planner','planner-index-observer','recovery',...(list.length===8?['app']:[])].map(f=>['native/projects/tinydb/'+f+'.h','b'.repeat(64)])),flags:['-std=c17','-Werror','-O1'],
+   input_sha256:Object.fromEntries(inputs.map(f=>[f,'a'.repeat(64)])),project_header_sha256:Object.fromEntries(['table','query','persistence','pager','index','planner','planner-index-observer','recovery',...(list.length===8?['app']:[])].map(f=>['native/projects/tinydb/'+f+'.h','b'.repeat(64)])),flags:['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1',...(idx===5?['-I','/root/work/c-foundry/native/projects/tinydb'+(w.reference?'/.reference':'')]:[]),'-I','/root/work/c-foundry/native/projects/tinydb'],
    compile_exit:0,test_exit:w.pass?0:1,compile_link_ms:20,test_run_ms:1};
  });
 }
@@ -23,7 +23,7 @@ for(const list of [modules.slice(0,7),modules]){
   assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length===8?9:8));
   assert.throws(()=>verifyProfile(jsonl(records.slice(1)),list,phase),/Wrong number/);
   assert.throws(()=>verifyProfile(jsonl(records).trimEnd(),list,phase),/incomplete/);
-  for(const [name,value] of [['project','wrong'],['compiler',['wrong']],['reference',!records[0].reference],['inputs',[]],['inputs',['native/projects/tinydb/wrong.c',records[0].inputs[1]]],['input_sha256',{}],['project_header_sha256',{}],['compile_exit',1],['test_exit',records[0].test_exit===0?1:0],['compile_link_ms',null],['test_run_ms',-1]]){
+  for(const [name,value] of [['project','wrong'],['compiler',['wrong']],['reference',!records[0].reference],['inputs',[]],['inputs',['native/projects/tinydb/wrong.c',records[0].inputs[1]]],['input_sha256',{}],['project_header_sha256',{}],['flags',[]],['flags',[...records[0].flags,'-O2']],['compile_exit',1],['test_exit',records[0].test_exit===0?1:0],['compile_link_ms',null],['test_run_ms',-1]]){
    const bad=structuredClone(records);bad[0][name]=value;
    assert.throws(()=>verifyProfile(jsonl(bad),list,phase),'Must reject '+name);
   }
