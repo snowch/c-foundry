@@ -8,7 +8,7 @@ import tempfile
 import time
 
 
-def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize):
+def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):
     """Keep the original compile/link and fresh scratch test invocations."""
     destination = os.environ.get("FOUNDRY_PROJECT_PROFILE_FILE")
     record = {
@@ -23,6 +23,10 @@ def execute_project(command, binary, *, project, reference, compiler, inputs, so
         if destination:
             record["input_sha256"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()
                                       for name, source in zip(inputs, source_paths)}
+            # Conservative project header inventory, not a resolved compiler
+            # dependency graph (system headers/conditional includes not inferred).
+            record["project_header_sha256"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()
+                                               for header in sorted(project_folder.rglob("*.h"))}
         started = time.monotonic_ns()
         try:
             compiled = subprocess.run(command, check=True)

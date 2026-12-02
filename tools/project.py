@@ -38,6 +38,7 @@ inputs = sources + [str(test_source)]
 result = execute_project(compiler + compile_flags + inputs + ['-o', str(binary)], binary,
                          project=args.project, reference=args.reference, compiler=compiler,
                          inputs=[str(Path(source).relative_to(root)) for source in inputs],
-                         source_paths=inputs, flags=compile_flags, sanitize=args.sanitize)
+                         source_paths=inputs, flags=compile_flags, sanitize=args.sanitize,
+                         root=root, project_folder=folder)
 if result.returncode:
     raise SystemExit('Project checks failed. Complete the TODOs or compare the documented reference.')

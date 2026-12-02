@@ -24,7 +24,7 @@ function verifyProfile(raw,modules,phase){
  const records=lines.map(line=>JSON.parse(line));
  const expected=expectedRecords(modules,phase);
  assert.equal(records.length,expected.length,'Wrong number of actual project invocations');
- const totals={compileLinkMs:0,testRunMs:0,translationUnits:0,repeatedUnitCandidates:0};
+ const totals={compileLinkMs:0,testRunMs:0,translationUnits:0,linkedInvocations:0,projectHeaderSnapshots:0,repeatedUnitCandidates:0};
  const seenUnits=new Set();
  for(const [i,want] of expected.entries()){
   const r=records[i];
@@ -33,11 +33,19 @@ function verifyProfile(raw,modules,phase){
   assert.equal(r.sanitize,false);assert.equal(r.inputs.length,want.units);
   assert.ok(r.inputs.every(file=>typeof file==='string'&&file.startsWith('native/projects/tinydb/')&&file.endsWith('.c')));
   assert.deepEqual(Object.keys(r.input_sha256).sort(),[...r.inputs].sort());
+  const headers=Object.keys(r.project_header_sha256);
+  assert.ok(headers.length===8||headers.length===9);
+  if(modules.length===7)assert.equal(headers.length,8);
+  if(modules.length===8)assert.equal(headers.length,9);
+  assert.ok(headers.every(file=>file.startsWith("native/projects/tinydb/")&&file.endsWith(".h")));
+  if(modules.length>=8)assert.ok(headers.includes("native/projects/tinydb/app.h"));
+  for(const name of ["table.h","query.h","persistence.h","pager.h","index.h","planner.h","planner-index-observer.h","recovery.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
+  for(const digest of Object.values(r.project_header_sha256))assert.match(digest,/^[0-9a-f]{64}$/);
   for(const file of r.inputs){
    assert.match(r.input_sha256[file],/^[0-9a-f]{64}$/);
    // This count is merely a potential repeated TU. It does not prove
    // equality of preprocessed input, dependencies or object bytes.
-   const key=JSON.stringify([r.compiler,r.flags,file,r.input_sha256[file]]);
+   const key=JSON.stringify([r.compiler,r.flags,headers.map(name=>[name,r.project_header_sha256[name]]),file,r.input_sha256[file]]);
    if(seenUnits.has(key))totals.repeatedUnitCandidates++;
    seenUnits.add(key);
   }
@@ -46,7 +54,7 @@ function verifyProfile(raw,modules,phase){
   assert.ok(Number.isInteger(r.test_exit)&&r.test_exit>=0);
   assert.equal(r.test_exit===0,want.pass,'Profile result does not match intended starter/reference/edited outcome');
   for(const value of [r.compile_link_ms,r.test_run_ms])assert.ok(Number.isFinite(value)&&value>=0,'Missing/invalid actual elapsed time');
-  totals.compileLinkMs+=r.compile_link_ms;totals.testRunMs+=r.test_run_ms;totals.translationUnits+=r.inputs.length;
+  totals.compileLinkMs+=r.compile_link_ms;totals.testRunMs+=r.test_run_ms;totals.translationUnits+=r.inputs.length;totals.linkedInvocations++;totals.projectHeaderSnapshots+=headers.length;
  }
  return {phase,records,totals};
 }
