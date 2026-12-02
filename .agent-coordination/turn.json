@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 44,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-02T03:34:25.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-02T03:34:25.000Z",
-  "heartbeat_at": "2026-12-02T03:44:44.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T03:44:44.000Z",
-  "outcome": "Both #115 0cc37570e0c6d627c05efdbe13e4466ffe7bf5f1 and #116 0d3d0daabe2aae8acc12a452ff84777560b2f4b8 have 13/13 required same-head CI success, awaiting independent reviewer. Finished #106C local whole Chapter7 TLB candidate fb57fb609dcc3234f74b28c42676b9a1705287a2 /workspace/scratch/foundry106-tlb, actual native+guest GCC/Clang mapping and exact model/browser/whole allocation/audits pass; pending actual #116 acceptance. #107C test-only combined a6d612... also prepared; no competing authored merge conflicts (four derived only). No push/PR/merge until actual dependency accepted. No CI wait.",
+  "epoch": 45,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T04:17:43.454Z",
+  "role": "review",
+  "started_at": "2026-12-02T04:17:43.454Z",
+  "heartbeat_at": "2026-12-02T04:17:43.454Z",
+  "expires_at": "2026-12-02T04:37:43.454Z",
+  "finished_at": null,
+  "outcome": "Review #115 exact-head CI and guarded merge; #116 integration handoff if needed",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -243,5 +243,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T03:44:44.000Z"
+  "updated_at": "2026-12-02T04:17:43.454Z"
 }
