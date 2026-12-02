@@ -3,7 +3,7 @@ require('./cache-geometry-model.cjs');
 require('./cache-geometry-guest-evidence-test.cjs');
 require('./tinydb-guest-evidence-test.cjs');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,main=w.document.querySelector('main');
-for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
+for(const id of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','architecture'])w.eval(fs.readFileSync('dist/'+id+'.js','utf8'));
 const m=w.cMachine,e=w.CACHE_GEOMETRY_EVIDENCE;
 for(const file of e.sources){const bytes=fs.readFileSync(file.path);assert.equal(file.text,bytes.toString());assert.equal(file.sha256,crypto.createHash('sha256').update(bytes).digest('hex'));}
 assert.deepEqual(Array.from(e.sizes),[4,16,96]);
