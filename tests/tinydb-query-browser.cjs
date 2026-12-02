@@ -7,7 +7,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goto(url+'#/chapter/tables/1');const draft='// retained table reading\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
   await page.goto(url+'#/part/5');const entry=page.getByRole('link',{name:'Your TinyDB project: checkpoints 1–8'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),query=cap.locator('[aria-labelledby="tinydb-checkpoint-two"]'),answer=query.getByText('Compare query prediction',{exact:true});
-  await expect(cap.getByRole('heading',{name:'1. Own in-memory rows — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:'2. Parse and execute two statements — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveText('8. Assemble the TinyDB application — planned integration');
+  await expect(cap.getByRole('heading',{name:'1. Own in-memory rows — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:'2. Parse and execute two statements — available'})).toBeVisible();await expect(cap.getByRole('heading',{name:'8. Assemble the TinyDB application — available',exact:true})).toBeVisible();await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveCount(0);
   await expect(query).toContainText('Keep your completed table.c');await expect(query).toContainText('No other tables, column lists, multiple statements, comments or UPDATE/DELETE syntax yet.');
   const solution=query.getByText('The first parse and insert succeed.',{exact:false});await expect(solution).toBeHidden();
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){

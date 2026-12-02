@@ -13,14 +13,15 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(page.locator('#course-breadcrumbs [aria-current]')).toHaveText('Build your TinyDB project');
   await expect(cap.getByRole('heading',{name:'1. Own in-memory rows — available'})).toBeVisible();
   await expect(cap.getByRole('heading',{name:'7. Recover committed changes — available',exact:true})).toBeVisible();
-  await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveText('8. Assemble the TinyDB application — planned integration');
+  await expect(cap.getByRole('heading',{name:'8. Assemble the TinyDB application — available',exact:true})).toBeVisible();await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveCount(0);
   await expect(cap.getByRole('heading',{name:'Checkpoint 7: replay complete transactions',exact:true})).toBeVisible();
-  await expect(cap.getByRole('heading',{name:/^Checkpoint 8:/})).toHaveCount(0);
+  await expect(cap.getByRole('heading',{name:'Checkpoint 8: assemble your application',exact:true})).toBeVisible();
   const milestones=cap.locator('.milestones');
   await milestones.getByRole('link',{name:'transactions and recovery',exact:true}).click();
   await page.waitForURL('**/#/chapter/recovery');
   await page.goBack();await expect(cap).toBeVisible();
-  await milestones.getByRole('link',{name:'shipping the database',exact:true}).click();
+  const assemble=milestones.locator('section').filter({has:page.getByRole('heading',{name:'8. Assemble the TinyDB application — available',exact:true})}).getByRole('link',{name:'assemble and test',exact:true});
+  await expect(assemble).toHaveAttribute('href','#/chapter/ship');await assemble.click();
   await page.waitForURL('**/#/chapter/ship');
   await page.goBack();await expect(cap).toBeVisible();
   assert.equal(await cap.getByText('Count 2; IDs 3, 8 in that order.',{exact:false}).isVisible(),false);
