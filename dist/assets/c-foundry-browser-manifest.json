@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1391669,
-  "sha256": "5b04a14abcaeb6d48a2280e304ef8781fd1b9303e66b1c83ec7179b8fb0815fd",
+  "bytes": 1391740,
+  "sha256": "a05d736f4f65b1cde49e363fcc78ebc1152fd39603ae666733d914e53558f8b7",
   "files": [
     {
       "path": "LICENSE",
@@ -5126,8 +5126,8 @@
     },
     {
       "path": "tools/local-linux/build.py",
-      "bytes": 12187,
-      "sha256": "7827b44b268f89f3c953cc6dea5631428915dde364184f02e44579e1d3f7c31f"
+      "bytes": 12375,
+      "sha256": "421aa00b3b3e40f9e8692eea1be3aba8d5ff0474285e64909cecd8c250849b9e"
     },
     {
       "path": "tools/local-linux/lz4-legacy.py",

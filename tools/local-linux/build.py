@@ -35,9 +35,12 @@ def fetch(item):
                 raise ValueError("Checksum mismatch: " + name)
             p.write_bytes(data)
             return p
-        except Exception:
+        except Exception as error:
             if n == 2:
-                raise
+                raise RuntimeError(
+                    f"Locked Linux input unavailable: {name} ({item['url']}, "
+                    f"sha256={item['sha256']}): {error}"
+                ) from error
             time.sleep(n + 1)
 
 
