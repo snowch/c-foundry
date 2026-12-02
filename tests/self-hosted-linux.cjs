@@ -1,6 +1,7 @@
 // Run the real guest from the course UI with every off-project request denied.
 const {chromium}=require('playwright');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
+const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
 
 const restoredModules = [
@@ -194,13 +195,7 @@ async function verifyRestoredTinydb(send, frame, report) {
     assert.match(await output(),/threshold=80 outcomes=NNNNTTNN count=2/);
    }
    console.log('PASS actual guest GCC/Clang predicate scan default, edited and boundary control; no physical prediction claim');
-   for(const cc of ['gcc','clang']){
-    await send(`cd /root/work/c-foundry && python3 tools/check_machine_cache_geometry.py --compiler ${cc} && echo __CACHE_GEOMETRY_${cc}_PASSED__`);
-    await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__CACHE_GEOMETRY_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
-    assert.match(await output(),/last=24 rows=300 visits=24 columns=300 visits=24/);
-    assert.match(await output(),/last=40 rows=316 visits=24 columns=316 visits=24/);
-    assert.match(await output(),/PASS literal edited source and controlled skipped-row wrong-result rejection/);
-   }
+   await runCacheGeometry(send, frame, []);
    console.log('PASS actual guest GCC/Clang cache geometry C scans, original/edited sums and source visits; no physical cache claim');
 
 
