@@ -59,6 +59,7 @@ jobs:
         with:
           path: ${{ steps.inputs.outputs.paths }}
           key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
       - name: Restore predecessor cache for locked inputs only
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v4
@@ -124,6 +125,7 @@ jobs:
         with:
           path: ${{ steps.inputs.outputs.paths }}
           key: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/local-linux/**') }}
+          restore-keys: c-linux-input-v2-${{ runner.os }}-${{ runner.arch }}-
       - name: Restore predecessor cache for locked inputs only
         if: steps.locked-input-cache.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v4

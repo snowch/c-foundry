@@ -631,6 +631,17 @@
       "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     },
     {
+      "source": "dist/linux/terminal.mjs",
+      "field": "single upload confirmation",
+      "section": "3. Save before closing",
+      "original": "File uploaded to /root.",
+      "replacement": "File uploaded to /root.",
+      "originalSection": "3. Save before closing",
+      "replacementSection": "3. Save before closing",
+      "disposition": "retain",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
       "source": "docs/browser-linux.md",
       "field": "# C Foundry: all labs in the browser/heading",
       "section": "# C Foundry: all labs in the browser",
@@ -1995,11 +2006,55 @@
       "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
     },
     {
+      "source": "dist/linux/index.html",
+      "field": "guest upload initially disabled",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "disabled",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
       "source": "dist/linux/terminal.mjs",
       "field": "fresh upload pending feedback",
       "section": "3. Save before closing",
       "original": null,
       "replacement": "Uploading files to Linux…",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/terminal.mjs",
+      "field": "batch upload confirmation",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "Uploaded to /root: {confirmed filenames}.",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/terminal.mjs",
+      "field": "upload copy failure",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "Could not upload {destination}. Check the destination in Linux.",
+      "originalSection": null,
+      "replacementSection": "3. Save before closing",
+      "disposition": "add",
+      "rationale": "Verify actual guest target, installed tools, on-demand launch, explicit source transfer and temporary guest storage/recovery."
+    },
+    {
+      "source": "dist/linux/terminal.mjs",
+      "field": "upload confirmation timeout",
+      "section": "3. Save before closing",
+      "original": null,
+      "replacement": "Linux is still confirming {destination}. Wait for the result or stop this Linux session to cancel.",
       "originalSection": null,
       "replacementSection": "3. Save before closing",
       "disposition": "add",
