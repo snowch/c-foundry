@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 39,
-  "status": "IDLE",
-  "run_id": "review-2026-12-02T01:15:01.450Z",
-  "role": "review",
-  "started_at": "2026-12-02T01:15:01.450Z",
-  "heartbeat_at": "2026-12-02T01:15:08.195Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T01:15:08.195Z",
-  "outcome": "Requested exact-head #116 correction for hosted guest transcript assertion failure; #114/#115 integrated CI pending at inspection. No merge.",
+  "epoch": 40,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-02T01:28:56.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-02T01:28:56.000Z",
+  "heartbeat_at": "2026-12-02T01:28:56.000Z",
+  "expires_at": "2026-12-02T01:48:56.000Z",
+  "finished_at": null,
+  "outcome": "Correct #116 hosted compiler transcript assertion",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -232,5 +232,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T01:15:08.195Z"
+  "updated_at": "2026-12-02T01:28:56.000Z"
 }
