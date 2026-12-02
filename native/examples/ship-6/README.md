@@ -4,7 +4,7 @@ Complete Linux example, ready to edit and run in the browser terminal.
 
 ## 30.6 File-format documentation and compatibility
 
-A stable byte format has an explicit version contract independent of C struct declaration or compiler layout.
+A stable byte format has an explicit version contract independent of C struct declaration or compiler layout. The assembled app uses the explicit TDB3 and TDL1 contracts from its earlier modules; do not write raw struct bytes.
 
 The current flat-file loader accepts version 1; a version2 header is unsupported. The fixture begins with a known nonempty live table, calls load and independently compares full logical fields after rejection. A version1 header with matching width/count/reserved and no rows is a valid empty file. A migration needs the correct old decoder, separate new output, verification and a specified publication protocol; this example implements no migration or atomic replacement.
 

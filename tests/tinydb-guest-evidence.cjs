@@ -14,6 +14,7 @@ const restoredModules = [
  ['tinydb-index', 'index.c', 'index verification edit'],
  ['tinydb-planner', 'planner.c', 'planner verification edit'],
  ['tinydb-recovery', 'recovery.c', 'recovery verification edit'],
+ ['tinydb-app', 'app.c', 'app verification edit'],
 ];
 
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {
@@ -74,14 +75,48 @@ async function verifyCheckpoint7(send,frame,report,file){
   240000,{project:'tinydb-recovery',phase:'edited'},file,assertRecoveryEdited);
 }
 
+const appFailure=`db_app_sql(&app,"INSERT INTO people VALUES (30, 'Ada', 90);",&row)==DB_OK`;
+const appOutput=[
+ 'selected 10/Lin/80; missing SELECT preserved the row',
+ 'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
+ 'range INDEX: 10/Lin/80, 30/Ada/90; scan=0 index=1 estimates=3/8',
+ 'range SCAN: 10/Lin/80, 30/Ada/90; scan=3 index=0 estimates=3/8',
+ 'open tail: commits=1 stop=44; 30/Ada/91, 50/Eve/70',
+ 'PASS TinyDB checkpoint 8: assembled SQL, range, persistence, recovery and transfer journey'
+];
+function assertAppJourney(lines){
+ const observed=lines.filter(line=>/^(selected |range |open tail:|PASS TinyDB checkpoint 8)/.test(line));
+ assert.deepEqual(observed,appOutput,'Current assembled app must report all independently expected named results and counts');
+}
+function assertAppStarter(lines){
+ assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes(appFailure)),'Current app starter must fail the intended SQL action');
+}
+async function verifyCheckpoint8(send,frame,report,file='test-results/tinydb-checkpoint8-framed-guest.json'){
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'checkpoint8_starter_'+cc,
+   `(make project PROJECT=tinydb-app CC=${cc} >/tmp/tinydb8-starter.log 2>&1; result=$?; cat /tmp/tinydb8-starter.log; test "$result" -ne 0)`,
+   240000,{project:'tinydb-app',phase:'starter',compiler:cc},file,assertAppStarter);
+  await runTinydbStage(send,frame,report,'checkpoint8_reference_'+cc,
+   `make project PROJECT=tinydb-app REFERENCE=1 CC=${cc}`,
+   240000,{project:'tinydb-app',phase:'reference',compiler:cc},file,assertAppJourney);
+ }
+ await runTinydbStage(send,frame,report,'checkpoint8_edit_source',
+  "cp native/projects/tinydb/.reference/app.c native/projects/tinydb/app.c && printf '\\n/* app verification edit */\\n' >> native/projects/tinydb/app.c",
+  30000,{project:'tinydb-app',phase:'edit-source'},file);
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'checkpoint8_edited_'+cc,
+   `make project PROJECT=tinydb-app CC=${cc}`,
+   240000,{project:'tinydb-app',phase:'edited',compiler:cc},file,assertAppJourney);
+ }
+}
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json') {
- // Preserve existing per-stage bounds and the full seven-module sequence.
+ // Preserve existing per-stage bounds and the full eight-module sequence.
  for (const [project, source, edit] of restoredModules) {
   await runTinydbStage(send,frame,report,'restored_edit_'+project,`grep -Fq '${edit}' native/projects/tinydb/${source}`,30000,{project,phase:'edit'},file);
  }
  for (const [project] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file);
+  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:undefined);
  }
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter};

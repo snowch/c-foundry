@@ -5,7 +5,7 @@ const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -261,6 +261,14 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
    assert.equal(await fs.readFile(await recoveryFile.path(), 'utf8'),
      (await fs.readFile('native/projects/tinydb/.reference/recovery.c', 'utf8')) + '\n/* recovery verification edit */\n');
    console.log('PASS guest checkpoint 7 GCC/Clang starter rejection, literal reference and edited student, and exact module download');
+   await verifyCheckpoint8(send,frame,{stages:[],lastCompleted:null});
+   const appDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/app.c');
+   const appFile=await appDownload;
+   assert.equal(appFile.suggestedFilename(),'app.c');
+   assert.equal(await fs.readFile(await appFile.path(),'utf8'),
+     (await fs.readFile('native/projects/tinydb/.reference/app.c','utf8'))+'\n/* app verification edit */\n');
+   console.log('PASS guest checkpoint 8 GCC/Clang starter rejection, literal reference, edited app journey and exact module download');
 
 
 

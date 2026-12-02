@@ -179,3 +179,20 @@ module and checks all seven module edits and contracts after a fresh offline
 work archive restore. The portability target runs the same literal caller.
 Replay takes a caller-provided byte buffer. Physical persistence remains
 subject to the separate POSIX and host contracts.
+
+## Checkpoint 8: assemble actual selected learner modules
+
+The new app owns one initialized logical table. It delegates SQL to the
+existing parser/executor, file and replay actions to the corresponding
+modules, and range actions to a fresh pager, index and planner. Distinct page,
+database, file and recovery statuses are preserved; no cached plan, mock
+backend or separate hidden logical state. The literal independent caller
+checks TDB3 byte order, TDL1 open/short/complete and invalid commits, named
+row results and work estimates/counts, separate output preservation, empty
+and full state, an independent different transaction and missing/corrupt
+base. The scratch driver compiles actual selected learner modules, rejects
+each individually unfinished module at runtime and seven deliberately wrong
+orchestration policies. No learner source is overwritten. The browser checks
+actual launch context for app.c, literal predictions, exact draft export and
+current-version offline recovery. Native/guest/portable checks and genuine
+eight-module archive recovery remain required independent merge gates.
