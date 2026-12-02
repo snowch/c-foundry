@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 37,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T00:36:14.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T00:36:14.000Z",
-  "heartbeat_at": "2026-12-02T00:43:55.000Z",
-  "expires_at": "2026-12-02T01:03:55.000Z",
-  "finished_at": null,
-  "outcome": "Integrate recovery after #112 acceptance",
+  "heartbeat_at": "2026-12-02T00:44:21.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T00:44:21.000Z",
+  "outcome": "Integrated actual accepted #112 main into #114 d772473f79e2533229f37349aa40d29d5b22a150 and #115 fc5616386ac35bdc04a0d24148b867bbbb0c9326; both exact CI started, review handoffs posted, shared merge-tree only two deterministic artifact conflicts. #106B local preparation 3f3e6de9fc4ddc78acebb7006a030e87465bcb44 in /workspace/scratch/foundry106-cache; C GCC/Clang, literal model/oracles and all five original/edited browser lessons passed. UI/ledgers/guest integration still required; no partial PR. No waits for hosted CI.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -201,7 +201,11 @@
     "https://github.com/snowch/c-foundry/pull/112#issuecomment-7330456142",
     "https://github.com/snowch/c-foundry/commit/651bcd30a8448f3a1b51e805f3ba5b5cba189fcb",
     "https://github.com/snowch/c-foundry/pull/114#issuecomment-7330476827",
-    "https://github.com/snowch/c-foundry/pull/115#issuecomment-7330482162"
+    "https://github.com/snowch/c-foundry/pull/115#issuecomment-7330482162",
+    "https://github.com/snowch/c-foundry/pull/114#issuecomment-7330805366",
+    "https://github.com/snowch/c-foundry/actions/runs/46780598416",
+    "https://github.com/snowch/c-foundry/pull/115#issuecomment-7330832449",
+    "https://github.com/snowch/c-foundry/actions/runs/46780848715"
   ],
   "recovery_history": [
     {
@@ -223,5 +227,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T00:43:55.000Z"
+  "updated_at": "2026-12-02T00:44:21.000Z"
 }
