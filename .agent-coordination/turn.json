@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 39,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T01:15:01.450Z",
   "role": "review",
   "started_at": "2026-12-02T01:15:01.450Z",
-  "heartbeat_at": "2026-12-02T01:15:01.450Z",
-  "expires_at": "2026-12-02T01:35:01.450Z",
-  "finished_at": null,
-  "outcome": "Review current PRs",
+  "heartbeat_at": "2026-12-02T01:15:08.195Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T01:15:08.195Z",
+  "outcome": "Requested exact-head #116 correction for hosted guest transcript assertion failure; #114/#115 integrated CI pending at inspection. No merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -208,7 +208,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/46780848715",
     "https://github.com/snowch/c-foundry/pull/116",
     "https://github.com/snowch/c-foundry/pull/116#issuecomment-7331194913",
-    "https://github.com/snowch/c-foundry/actions/runs/46783357849"
+    "https://github.com/snowch/c-foundry/actions/runs/46783357849",
+    "https://github.com/snowch/c-foundry/pull/116#issuecomment-7331484580",
+    "https://github.com/snowch/c-foundry/actions/runs/46783357849/job/143126956912"
   ],
   "recovery_history": [
     {
@@ -230,5 +232,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T01:15:01.450Z"
+  "updated_at": "2026-12-02T01:15:08.195Z"
 }
