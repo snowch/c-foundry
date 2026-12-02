@@ -2,7 +2,7 @@
 
 Part 6: Make the database faster and more reliable. Teaching baseline: C17.
 
-Test the supported in-memory SQL path, generated grammar properties, committed log prefixes, actual operation counts, resource ownership and a flat-file release fixture. Package reproducible source, feature limits, test commands and independently specified artifact bytes. These separate bounded teaching components do not automatically form an integrated SQL server, disk B+ tree or durable concurrent transaction engine. Prior parser, execution, persistence and recovery lessons are prerequisites; the GDB repair is optional.
+Test the supported in-memory SQL path, generated grammar properties, committed log prefixes, actual operation counts, resource ownership and a flat-file release fixture. Package reproducible source, feature limits, test commands and independently specified artifact bytes. These separate bounded teaching components do not automatically form an integrated SQL server, disk B+ tree or durable concurrent transaction engine. Prior parser, execution, persistence and recovery lessons are prerequisites; the GDB repair is optional. At the capstone, assemble your eight learner-owned modules into a bounded application and verify the complete current-version archive.
 
 ## Outcomes
 
@@ -12,7 +12,7 @@ Test the supported in-memory SQL path, generated grammar properties, committed l
 
 ## 30.1 End-to-end SQL tests
 
-An end-to-end test starts with supported SQL text and checks its logical table or result effects, while smaller component tests locate failures.
+An end-to-end test starts with supported SQL text and checks its logical table or result effects, while smaller component tests locate failures. Use the independent assembled application caller to check the real student parser and executor, not only this separate fixture.
 
 Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -441,7 +441,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.2 Property tests and fuzzing the parser
 
-Property tests check stated invariants across varied inputs. This bounded deterministic generator tests known valid and incomplete grammar shapes with independent expectations.
+Property tests check stated invariants across varied inputs. This bounded deterministic generator tests known valid and incomplete grammar shapes with independent expectations. Retain explicit independent expected statuses and rows when integrating the application; varied input tests do not establish correctness for every possible string.
 
 Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -815,7 +815,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.3 Fault injection and recovery tests
 
-A deterministic interruption test checks which byte prefixes contain a complete commit. This models prefixes, not actual crashes.
+A deterministic interruption test checks which byte prefixes contain a complete commit. This models prefixes, not actual crashes. The assembled application delegates recovery to your accepted replay module and rebuilds access snapshots after committed changes.
 
 Also editable and runnable inline in the browser course. Run the deterministic fixture here or with native GCC. Reset loads the current tabs; Undo replacement restores an earlier runnable single-file draft.
 
@@ -981,7 +981,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.4 Counting scan work before benchmarking
 
-Count actual search comparisons on growing datasets before measuring time. A benchmark needs a valid workload, correctness, a defined measured region and repeats.
+Count actual search comparisons on growing datasets before measuring time. A benchmark needs a valid workload, correctness, a defined measured region and repeats. The capstone returns counted proxy work and copied rows from a fresh plan; it does not measure native execution speed.
 
 Also editable and runnable inline in the browser course. Run this deterministic fixture here. Use Browser Linux for compiler comparisons; optional sanitizer and hardware-timing guidance is separate from the required browser lab.
 
@@ -1066,7 +1066,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.5 Memory and resource audits
 
-Identify which code owns each resource, who borrows it and how success/failure paths release it.
+Identify which code owns each resource, who borrows it and how success/failure paths release it. Keep tentative outputs local until success and retain actual file and recovery status domains in the assembled application.
 
 roundtrip obtains one temporary FILE from open; failure means no close is owed. Its save, seek and load operations borrow that stream and short-circuit on failure. After a successful open, close is attempted exactly once regardless of earlier status; only the successful complete sequence publishes the candidate table. Failed fclose may report delivery error, but the pointer is not retried. Embedded rows need no heap cleanup. The single-file main is near the top and established codec helpers follow it. Native injected failure tests verify cleanup attempts; successful close and equality are not physical durability.
 
@@ -1278,7 +1278,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.6 File-format documentation and compatibility
 
-A stable byte format has an explicit version contract independent of C struct declaration or compiler layout.
+A stable byte format has an explicit version contract independent of C struct declaration or compiler layout. The assembled app uses the explicit TDB3 and TDL1 contracts from its earlier modules; do not write raw struct bytes.
 
 The current flat-file loader accepts version 1; a version2 header is unsupported. The fixture begins with a known nonempty live table, calls load and independently compares full logical fields after rejection. A version1 header with matching width/count/reserved and no rows is a valid empty file. A migration needs the correct old decoder, separate new output, verification and a specified publication protocol; this example implements no migration or atomic replacement.
 
@@ -1475,7 +1475,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.7 Exportable database files and a browser demonstration
 
-Package source, reproducible build/check instructions, supported behavior, format specification and an independently verifiable export.
+Package source, reproducible build/check instructions, supported behavior, format specification and an independently verifiable export. Export all eight edited learner modules and verify the assembled journey in a separate restored current-version workspace.
 
 This fixture uses the bounded flat TDB1 codec and a temporary stream: it independently specifies both rows and all 88 file bytes, checks exact bytes and EOF, reloads the table and verifies all logical fields after close. It is not a named export or assembled database. The named export from persistence-5 and the separately bundled TinyDB CLI have distinct contracts; do not claim general SQL, disk B+ trees, WAL or concurrency from these fixtures. The release checklist names the precise artifact, independent validator and environment/feature limits.
 
@@ -1676,7 +1676,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 30.8 Optional workshop: Repair a broken TinyDB with GDB
 
-Investigate two logical defects in an isolated TinyDB CLI repair workshop: an update changes the wrong row and a deletion loses an unrelated row. Inspect the mutation with GDB, then verify reopened data.
+Investigate two logical defects in an isolated TinyDB CLI repair workshop: an update changes the wrong row and a deletion loses an unrelated row. Inspect the mutation with GDB, then verify reopened data. The optional repair fixture is separate from the learner application; keep your verified working archive before experimenting.
 
 An application may exit successfully while violating row identity. The isolated workshop seeds a fresh three-row fixture for each launch, not a database you want to keep. Reproduce failures, state expected retained rows, inspect selection and mutation, repair the student copy and check complete reopened logical rows. The small correct UPDATE example here is separate from that deliberately faulty CLI. Complete the earlier optional GDB lessons first or skip the workshop.
 

@@ -7,24 +7,24 @@ from project_profile import execute_project
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
-parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery'])
+parser.add_argument('project', choices=['record-store', 'binary-record', 'tinydb', 'tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app'])
 parser.add_argument('--compiler', default='gcc')
 parser.add_argument('--reference', action='store_true')
 parser.add_argument('--sanitize', action='store_true')
 args = parser.parse_args()
-folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery') else args.project)
+folder = root / 'native/projects' / ('tinydb' if args.project in ('tinydb-query', 'tinydb-persistence', 'tinydb-pager', 'tinydb-index', 'tinydb-planner', 'tinydb-recovery', 'tinydb-app') else args.project)
 modules = {'record-store': ['store.c'], 'binary-record': ['record.c'], 'tinydb': ['table.c'],
            'tinydb-query': ['table.c', 'query.c'],
            'tinydb-persistence': ['table.c', 'query.c', 'persistence.c'],
            'tinydb-pager': ['table.c', 'query.c', 'persistence.c', 'pager.c'],
            'tinydb-index': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c'],
            'tinydb-planner': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c'],
-           'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c']}[args.project]
+           'tinydb-recovery': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c'], 'tinydb-app': ['table.c', 'query.c', 'persistence.c', 'pager.c', 'index.c', 'planner.c', 'recovery.c', 'app.c']}[args.project]
 source_folder = folder / '.reference' if args.reference else folder
 sources = [str(folder / "planner-index-observer.c" if args.project == "tinydb-planner" and module == "index.c" else source_folder / module) for module in modules]
 test_names = {'tinydb-query': 'query-tests.c', 'tinydb-persistence': 'persistence-tests.c',
               'tinydb-pager': 'pager-tests.c', 'tinydb-index': 'index-tests.c', 'tinydb-planner': 'planner-tests.c',
-              'tinydb-recovery': 'recovery-tests.c'}
+              'tinydb-recovery': 'recovery-tests.c', 'tinydb-app': 'app-tests.c'}
 test_source = folder / test_names.get(args.project, 'tests.c')
 build = root / '.build/projects' / args.project / ('reference' if args.reference else 'student')
 build.mkdir(parents=True, exist_ok=True)

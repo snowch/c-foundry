@@ -40,4 +40,4 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await checkpoint.getByRole('link',{name:'Browser Linux'}).click();if(!await tools.evaluate(el=>el.open))await tools.locator(':scope > summary').click();await select.selectOption(source);assert.equal(await editor.inputValue(),draft);
   assert.deepEqual(errors,[]);await context.close();console.log('PASS actual TinyDB checkpoint 6, independent estimates and transfer predictions, responsive/offline controls, six-module backup guidance and draft export');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
-})().then(()=>require('./tinydb-recovery-browser.cjs')()).catch(e=>{console.error(e);process.exitCode=1});
+})().then(()=>require('./tinydb-recovery-browser.cjs')()).then(()=>require('./tinydb-app-browser.cjs')()).catch(e=>{console.error(e);process.exitCode=1});
