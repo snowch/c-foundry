@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 63,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T14:14:07.571Z",
   "role": "review",
   "started_at": "2026-12-02T14:14:07.571Z",
-  "heartbeat_at": "2026-12-02T14:14:07.571Z",
-  "expires_at": "2026-12-02T14:34:07.571Z",
-  "finished_at": null,
-  "outcome": "Exact-head #117 review and guarded merge",
+  "heartbeat_at": "2026-12-02T14:14:48.537Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T14:14:48.537Z",
+  "outcome": "#117 independently approved and merged, 16/16 required jobs, merge f0c45b58bae5338332e007436245340cb743b1a9. #121 integration handoff published.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -291,7 +291,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/46883929947/job/143469965547",
     "https://github.com/snowch/c-foundry/actions/runs/46883929947/job/143469966092",
     "https://github.com/snowch/c-foundry/pull/121#issuecomment-7346429733",
-    "https://github.com/snowch/c-foundry/actions/runs/46888409062"
+    "https://github.com/snowch/c-foundry/actions/runs/46888409062",
+    "https://github.com/snowch/c-foundry/pull/117#issuecomment-7348212550",
+    "https://github.com/snowch/c-foundry/commit/f0c45b58bae5338332e007436245340cb743b1a9",
+    "https://github.com/snowch/c-foundry/pull/121#issuecomment-7348225881"
   ],
   "recovery_history": [
     {
@@ -313,5 +316,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T14:14:07.571Z"
+  "updated_at": "2026-12-02T14:14:48.537Z"
 }
