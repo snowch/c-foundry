@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-02T22:04:08.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T22:04:08.000Z",
-  "heartbeat_at": "2026-12-02T22:08:08.000Z",
-  "expires_at": "2026-12-02T22:28:08.000Z",
+  "heartbeat_at": "2026-12-02T22:12:06.000Z",
+  "expires_at": "2026-12-02T22:32:06.000Z",
   "finished_at": null,
   "outcome": "Diagnose exact #125 static-checks failure and #123 macOS cancellation.",
   "handoffs": [
@@ -363,5 +363,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T22:08:08.000Z"
+  "updated_at": "2026-12-02T22:12:06.000Z"
 }
