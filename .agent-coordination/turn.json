@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 75,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T18:50:25.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T18:50:25.000Z",
-  "heartbeat_at": "2026-12-02T18:50:25.000Z",
-  "expires_at": "2026-12-02T19:10:25.000Z",
-  "finished_at": null,
-  "outcome": "Record #122 completed exact-head CI for independent reviewer.",
+  "heartbeat_at": "2026-12-02T18:51:15.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T18:51:15.000Z",
+  "outcome": "#122 exact 430791522c3bc6906fb0600a86795ab641069ee6 CI run 46934558448 completed success; all 16 required jobs passed, deploy skipped as intended. Actual restored 8 contracts passed; no-cache baseline 2708.165s command/2306.148s compile+link, artifact CLI download 403; source approval exists, reviewer must verify PR gate semantics (unstable) and guarded merge. No merge by implementer.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -317,7 +317,9 @@
     "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353639126",
     "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353816521",
     "https://github.com/snowch/c-foundry/actions/runs/46934558448",
-    "https://github.com/snowch/c-foundry/pull/122#issuecomment-7354104541"
+    "https://github.com/snowch/c-foundry/pull/122#issuecomment-7354104541",
+    "https://github.com/snowch/c-foundry/pull/122#issuecomment-7355246813",
+    "https://github.com/snowch/c-foundry/actions/runs/46934558448/job/143652504008"
   ],
   "recovery_history": [
     {
@@ -339,5 +341,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T18:50:25.000Z"
+  "updated_at": "2026-12-02T18:51:15.000Z"
 }
