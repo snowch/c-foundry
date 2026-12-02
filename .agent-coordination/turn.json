@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-02T00:36:14.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T00:36:14.000Z",
-  "heartbeat_at": "2026-12-02T00:40:08.000Z",
-  "expires_at": "2026-12-02T01:00:08.000Z",
+  "heartbeat_at": "2026-12-02T00:43:55.000Z",
+  "expires_at": "2026-12-02T01:03:55.000Z",
   "finished_at": null,
   "outcome": "Integrate recovery after #112 acceptance",
   "handoffs": [
@@ -223,5 +223,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T00:40:08.000Z"
+  "updated_at": "2026-12-02T00:43:55.000Z"
 }
