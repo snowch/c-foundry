@@ -2,7 +2,6 @@ const assert=require('node:assert/strict');
 const {randomBytes}=require('node:crypto');
 const fs=require('node:fs/promises');
 const path=require('node:path');
-const cacheProjects=new Set(['tinydb-pager','tinydb-index','tinydb-recovery','tinydb-app']);
 
 function expectedRecords(modules,phase){
  assert.ok(['cumulative','restored'].includes(phase));
@@ -25,15 +24,14 @@ function expectedRecords(modules,phase){
  return expected;
 }
 
-function verifyProfile(raw,modules,phase,{cache=false}={}){
+function verifyProfile(raw,modules,phase){
  assert.ok(raw.endsWith('\n'),'Profile JSONL is incomplete');
  const lines=raw.slice(0,-1).split('\n');
  const records=lines.map(line=>JSON.parse(line));
  const expected=expectedRecords(modules,phase);
  assert.equal(records.length,expected.length,'Wrong number of actual project invocations');
  const totals={compileLinkMs:0,testRunMs:0,translationUnits:0,linkedInvocations:0,projectHeaderSnapshots:0,repeatedUnitCandidates:0};
- const seenUnits=new Set(),seenVariants=new Set();
- if(cache)totals.objectCache={units:0,hits:0,misses:0,invalid:0,compiled:0,links:0,identityMs:0,preprocessMs:0,compileMs:0,linkMs:0};
+ const seenUnits=new Set();
  for(const [i,want] of expected.entries()){
   const r=records[i];
   assert.equal(r.schema,1);assert.equal(r.project,want.project,'Wrong profiled project');
@@ -67,32 +65,8 @@ function verifyProfile(raw,modules,phase,{cache=false}={}){
   assert.ok(Number.isInteger(r.test_exit)&&r.test_exit>=0);
   assert.equal(r.test_exit===0,want.pass,'Profile result does not match intended starter/reference/edited outcome');
   for(const value of [r.compile_link_ms,r.test_run_ms])assert.ok(Number.isFinite(value)&&value>=0,'Missing/invalid actual elapsed time');
-  if(cache){
-   const c=r.object_cache;
-   assert.ok(c&&['gcc-object','uncached'].includes(c.mode),'Missing actual cache-path counters');
-   for(const k of ['units','hits','misses','invalid','compiled','links'])assert.ok(Number.isInteger(c[k])&&c[k]>=0,'Invalid count '+k);
-   for(const k of ['identity_ms','preprocess_ms','compile_ms','link_ms'])assert.ok(Number.isFinite(c[k])&&c[k]>=0,'Invalid time '+k);
-   if(want.compiler==='gcc'&&cacheProjects.has(want.project)){
-    assert.equal(c.mode,'gcc-object','Actual supported guest GCC must exercise the optimized path');
-    assert.match(c.toolchain_sha256,/^[0-9a-f]{64}$/);assert.ok(typeof c.target==='string'&&c.target.length>0);
-    assert.equal(c.units,r.inputs.length-1);assert.equal(c.hits+c.misses,c.units);
-    assert.equal(c.compiled,c.misses+1,'Independent test caller must be compiled afresh');
-    assert.equal(c.links,1,'Every actual invocation must link afresh');
-    assert.ok(c.invalid<=c.misses);
-    const variant=want.compiler+':'+want.reference;
-    if(!seenVariants.has(variant))assert.equal(c.hits,0,'Fresh guest/variant must begin without hits');
-    seenVariants.add(variant);
-   }else{
-    assert.equal(c.mode,'uncached','Clang and excluded GCC projects retain monolithic path');
-    for(const k of ['units','hits','misses','invalid','compiled','links'])assert.equal(c[k],0);
-   }
-   const total=totals.objectCache;
-   for(const k of ['units','hits','misses','invalid','compiled','links'])total[k]+=c[k];
-   for(const [a,b] of [['identityMs','identity_ms'],['preprocessMs','preprocess_ms'],['compileMs','compile_ms'],['linkMs','link_ms']])total[a]+=c[b];
-  }
   totals.compileLinkMs+=r.compile_link_ms;totals.testRunMs+=r.test_run_ms;totals.translationUnits+=r.inputs.length;totals.linkedInvocations++;totals.projectHeaderSnapshots+=headers.length;
  }
- if(cache&&modules.some(([project])=>cacheProjects.has(project))&&modules.length>=5)assert.ok(totals.objectCache.hits>0,'Actual cumulative/restore sequence must exercise reuse');
  return {phase,records,totals};
 }
 
@@ -101,7 +75,7 @@ async function startProjectProfile(send,frame){
  // Split the fresh marker so an echoed/wrapped command cannot appear to
  // have set the environment. The shell export must persist across commands.
  const marker='__FOUNDRY_PROJECT_PROFILE_'+token+'__';
- await send("export FOUNDRY_PROJECT_PROFILE_FILE='"+file+"' FOUNDRY_PROJECT_OBJECT_DIR='/tmp/foundry-object-"+token+"'; printf '\\n%s%s\\n' '__FOUNDRY_PROJECT_PROFILE_' '"+token+"__'");
+ await send("export FOUNDRY_PROJECT_PROFILE_FILE='"+file+"'; printf '\\n%s%s\\n' '__FOUNDRY_PROJECT_PROFILE_' '"+token+"__'");
  await frame.waitForFunction(marker=>foundryLinux.getTranscript().split('\n').slice(0,-1).some(line=>line.replace(/\r$/,'')===marker),marker,{timeout:30000});
  return file;
 }
@@ -113,7 +87,7 @@ async function collectProjectProfile(page,send,file,modules,phase,output='test-r
  const download=await downloaded;
  assert.equal(download.suggestedFilename(),path.basename(file));
  const raw=await fs.readFile(await download.path(),'utf8');
- const report=verifyProfile(raw,modules,phase,{cache:true});
+ const report=verifyProfile(raw,modules,phase);
  await fs.mkdir(path.dirname(output),{recursive:true});
  await fs.writeFile(output,JSON.stringify(report,null,2));
  console.log('TinyDB actual project profile '+JSON.stringify({phase,invocations:report.records.length,...report.totals}));

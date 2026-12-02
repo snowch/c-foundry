@@ -36863,7 +36863,7 @@
       "field": "line 1",
       "kind": "runner",
       "original": null,
-      "replacement": "\"\"\"Optional disposable-run profiling and explicitly opted-in object reuse; never cache test outcomes.\"\"\"",
+      "replacement": "\"\"\"Optional disposable-run profiling; never reuse objects or test outcomes.\"\"\"",
       "disposition": "add",
       "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
     },
@@ -37124,7 +37124,7 @@
       "field": "line 32",
       "kind": "runner",
       "original": null,
-      "replacement": "compiled = None",
+      "replacement": "compiled = subprocess.run(command, check=True)",
       "disposition": "add",
       "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
     },
@@ -37133,121 +37133,13 @@
       "field": "line 33",
       "kind": "runner",
       "original": null,
-      "replacement": "cache = os.environ.get(\"FOUNDRY_PROJECT_OBJECT_DIR\")",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 34",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if destination and cache and project.startswith(\"tinydb\"):",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 35",
-      "kind": "runner",
-      "original": null,
-      "replacement": "from project_object_cache import CACHE_PROJECTS, build_objects, counters",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 36",
-      "kind": "runner",
-      "original": null,
-      "replacement": "record[\"object_cache\"] = counters()",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 37",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if project in CACHE_PROJECTS:",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 38",
-      "kind": "runner",
-      "original": null,
-      "replacement": "compiled = build_objects(command, binary, compiler, flags, source_paths,",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 39",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"reference\" if reference else \"student\", sanitize,",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 40",
-      "kind": "runner",
-      "original": null,
-      "replacement": "cache, record[\"object_cache\"])",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 41",
-      "kind": "runner",
-      "original": null,
-      "replacement": "else:",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 42",
-      "kind": "runner",
-      "original": null,
-      "replacement": "record[\"object_cache\"][\"bypass\"] = \"small or special-include project\"",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 43",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if compiled is None:",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 44",
-      "kind": "runner",
-      "original": null,
-      "replacement": "compiled = subprocess.run(command, check=True)",
-      "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_profile.py",
-      "field": "line 45",
-      "kind": "runner",
-      "original": null,
       "replacement": "record[\"compile_exit\"] = compiled.returncode",
       "disposition": "add",
       "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 46",
+      "field": "line 34",
       "kind": "runner",
       "original": null,
       "replacement": "except subprocess.CalledProcessError as error:",
@@ -37256,7 +37148,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 47",
+      "field": "line 35",
       "kind": "runner",
       "original": null,
       "replacement": "record[\"compile_exit\"] = error.returncode",
@@ -37265,7 +37157,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 48",
+      "field": "line 36",
       "kind": "runner",
       "original": null,
       "replacement": "raise",
@@ -37274,7 +37166,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 49",
+      "field": "line 37",
       "kind": "runner",
       "original": null,
       "replacement": "finally:",
@@ -37283,7 +37175,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 50",
+      "field": "line 38",
       "kind": "runner",
       "original": null,
       "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
@@ -37292,7 +37184,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 51",
+      "field": "line 39",
       "kind": "runner",
       "original": null,
       "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
@@ -37301,7 +37193,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 52",
+      "field": "line 40",
       "kind": "runner",
       "original": null,
       "replacement": "started = time.monotonic_ns()",
@@ -37310,7 +37202,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 53",
+      "field": "line 41",
       "kind": "runner",
       "original": null,
       "replacement": "try:",
@@ -37319,7 +37211,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 54",
+      "field": "line 42",
       "kind": "runner",
       "original": null,
       "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
@@ -37328,7 +37220,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 55",
+      "field": "line 43",
       "kind": "runner",
       "original": null,
       "replacement": "record[\"test_exit\"] = result.returncode",
@@ -37337,7 +37229,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 56",
+      "field": "line 44",
       "kind": "runner",
       "original": null,
       "replacement": "return result",
@@ -37346,7 +37238,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 57",
+      "field": "line 45",
       "kind": "runner",
       "original": null,
       "replacement": "finally:",
@@ -37355,7 +37247,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 58",
+      "field": "line 46",
       "kind": "runner",
       "original": null,
       "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
@@ -37364,7 +37256,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 59",
+      "field": "line 47",
       "kind": "runner",
       "original": null,
       "replacement": "finally:",
@@ -37373,7 +37265,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 60",
+      "field": "line 48",
       "kind": "runner",
       "original": null,
       "replacement": "if destination:",
@@ -37382,7 +37274,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 61",
+      "field": "line 49",
       "kind": "runner",
       "original": null,
       "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
@@ -37391,7 +37283,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 62",
+      "field": "line 50",
       "kind": "runner",
       "original": null,
       "replacement": "# work archive. Local opt-in can supply another absolute path.",
@@ -37400,7 +37292,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 63",
+      "field": "line 51",
       "kind": "runner",
       "original": null,
       "replacement": "path = Path(destination)",
@@ -37409,7 +37301,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 64",
+      "field": "line 52",
       "kind": "runner",
       "original": null,
       "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
@@ -37418,7 +37310,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 65",
+      "field": "line 53",
       "kind": "runner",
       "original": null,
       "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
@@ -37427,7 +37319,7 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 66",
+      "field": "line 54",
       "kind": "runner",
       "original": null,
       "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
@@ -37436,1524 +37328,12 @@
     },
     {
       "source": "tools/project_profile.py",
-      "field": "line 67",
+      "field": "line 55",
       "kind": "runner",
       "original": null,
       "replacement": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
       "disposition": "add",
       "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 1",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"\"\"Conservative disposable GCC object reuse for the TinyDB CI journey only.\"\"\"",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 2",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import hashlib",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 3",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import json",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 4",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import os",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 5",
-      "kind": "runner",
-      "original": null,
-      "replacement": "from pathlib import Path",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 6",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import shutil",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 7",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import subprocess",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 8",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import tempfile",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 9",
-      "kind": "runner",
-      "original": null,
-      "replacement": "import time",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 11",
-      "kind": "runner",
-      "original": null,
-      "replacement": "BASE_FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-g\", \"-O1\"]",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 12",
-      "kind": "runner",
-      "original": null,
-      "replacement": "CACHE_ENV = \"FOUNDRY_PROJECT_OBJECT_DIR\"",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 13",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# A measured small-guest pair showed identity costs dominate early projects.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 14",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# Limit the first package to later, same-include-order module-heavy builds.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 15",
-      "kind": "runner",
-      "original": null,
-      "replacement": "CACHE_PROJECTS = {\"tinydb-pager\", \"tinydb-index\", \"tinydb-recovery\", \"tinydb-app\"}",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 18",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def milliseconds(started):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 19",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return (time.monotonic_ns() - started) / 1_000_000",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 22",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def digest(path):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 23",
-      "kind": "runner",
-      "original": null,
-      "replacement": "h = hashlib.sha256()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 24",
-      "kind": "runner",
-      "original": null,
-      "replacement": "with Path(path).open(\"rb\") as stream:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 25",
-      "kind": "runner",
-      "original": null,
-      "replacement": "for block in iter(lambda: stream.read(1024 * 1024), b\"\"):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 26",
-      "kind": "runner",
-      "original": null,
-      "replacement": "h.update(block)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 27",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return h.hexdigest()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 30",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def identity(value):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 31",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 34",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def executable(name):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 35",
-      "kind": "runner",
-      "original": null,
-      "replacement": "path = shutil.which(name)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 36",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if not path:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 37",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Compiler tool not resolved\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 38",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return Path(path).resolve(strict=True)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 41",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def effective_environment():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 42",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# The variables below are orchestration only, not GCC inputs. Explicitly",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 43",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# remove them from *every* opted-in tool invocation and the fingerprint.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 44",
-      "kind": "runner",
-      "original": null,
-      "replacement": "ignored = {\"MAKEFLAGS\", \"MFLAGS\", \"MAKEOVERRIDES\", \"MAKELEVEL\", \"MAKE_TERMOUT\",",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 45",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"MAKE_TERMERR\", \"PROJECT\", \"REFERENCE\", \"SANITIZE\", \"CC\", \"_\", CACHE_ENV, \"FOUNDRY_PROJECT_PROFILE_FILE\"}",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 46",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return {name: value for name, value in os.environ.items() if name not in ignored}",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 49",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def output(argv, env):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 50",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return subprocess.check_output(argv, env=env, text=True, stderr=subprocess.STDOUT).strip()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 53",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def toolchain(compiler, env):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 54",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# A single known GCC driver only. Hash the actual driver and the compiler",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 55",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# and assembler backends, including dynamically loaded dependencies.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 56",
-      "kind": "runner",
-      "original": null,
-      "replacement": "driver = executable(compiler[0])",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 57",
-      "kind": "runner",
-      "original": null,
-      "replacement": "version = output([str(driver), \"--version\"], env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 58",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if \"gcc\" not in version.lower() or \"clang\" in version.lower():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 59",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Not the supported GCC driver\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 60",
-      "kind": "runner",
-      "original": null,
-      "replacement": "programs = {driver}",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 61",
-      "kind": "runner",
-      "original": null,
-      "replacement": "for name in (\"cc1\", \"as\", \"collect2\", \"ld\"):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 62",
-      "kind": "runner",
-      "original": null,
-      "replacement": "resolved = output([str(driver), \"-print-prog-name=\" + name], env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 63",
-      "kind": "runner",
-      "original": null,
-      "replacement": "programs.add(executable(resolved))",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 64",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# ldd is only run on the explicitly resolved trusted toolchain binaries.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 65",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# Any unusual/unresolved dependency means no cache; link is always fresh.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 66",
-      "kind": "runner",
-      "original": null,
-      "replacement": "files = set(programs)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 67",
-      "kind": "runner",
-      "original": null,
-      "replacement": "for program in programs:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 68",
-      "kind": "runner",
-      "original": null,
-      "replacement": "info = output([\"ldd\", str(program)], env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 69",
-      "kind": "runner",
-      "original": null,
-      "replacement": "for line in info.splitlines():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 70",
-      "kind": "runner",
-      "original": null,
-      "replacement": "fields = line.strip().split()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 71",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if \"not found\" in line:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 72",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Unresolved toolchain library\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 73",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if \"=>\" in fields:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 74",
-      "kind": "runner",
-      "original": null,
-      "replacement": "library = fields[fields.index(\"=>\") + 1]",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 75",
-      "kind": "runner",
-      "original": null,
-      "replacement": "elif fields and fields[0].startswith(\"/\"):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 76",
-      "kind": "runner",
-      "original": null,
-      "replacement": "library = fields[0]",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 77",
-      "kind": "runner",
-      "original": null,
-      "replacement": "elif not fields or fields[0].startswith((\"linux-vdso\", \"linux-gate\")):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 78",
-      "kind": "runner",
-      "original": null,
-      "replacement": "continue",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 79",
-      "kind": "runner",
-      "original": null,
-      "replacement": "else:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 80",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Unknown toolchain dependency\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 81",
-      "kind": "runner",
-      "original": null,
-      "replacement": "files.add(Path(library).resolve(strict=True))",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 82",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return {\"driver\": str(driver), \"version\": version, \"target\": output([str(driver), \"-dumpmachine\"], env),",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 83",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"files\": {str(path): digest(path) for path in sorted(files)}}",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 86",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def supported(compiler, flags, sanitize):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 87",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if sanitize or len(compiler) != 1 or Path(compiler[0]).name != \"gcc\":",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 88",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return False",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 89",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if flags[:len(BASE_FLAGS)] != BASE_FLAGS:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 90",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return False",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 91",
-      "kind": "runner",
-      "original": null,
-      "replacement": "includes = flags[len(BASE_FLAGS):]",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 92",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return len(includes) in (2, 4) and all(includes[i] == \"-I\" and Path(includes[i + 1]).is_absolute()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 93",
-      "kind": "runner",
-      "original": null,
-      "replacement": "for i in range(0, len(includes), 2))",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 96",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def cache_path(destination):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 97",
-      "kind": "runner",
-      "original": null,
-      "replacement": "path = Path(destination)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 98",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# Restrict to a private disposable /tmp directory, never course storage.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 99",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if not path.is_absolute() or not path.name.startswith(\"foundry-object-\") or path.parent.resolve() != Path(\"/tmp\").resolve():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 100",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Object cache must be a private /tmp/foundry-object-* directory\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 101",
-      "kind": "runner",
-      "original": null,
-      "replacement": "path.mkdir(mode=0o700, exist_ok=True)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 102",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if path.is_symlink() or not path.is_dir() or path.stat().st_uid != os.getuid() or path.stat().st_mode & 0o077:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 103",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Object cache is not private\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 104",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return path",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 107",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def choose_object(cache, fingerprint, source, flags, compiler, variant, scratch, count, env):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 108",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# A fresh preprocessor invocation resolves the *current* include-search",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 109",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# namespace (including new shadowing headers, system headers and textually",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 110",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# included C). Compile the exact bytes hashed, not a second source read.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 111",
-      "kind": "runner",
-      "original": null,
-      "replacement": "preprocessed = scratch / (str(count[\"units\"]) + \".i\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 112",
-      "kind": "runner",
-      "original": null,
-      "replacement": "started = time.monotonic_ns()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 113",
-      "kind": "runner",
-      "original": null,
-      "replacement": "subprocess.run(compiler + flags + [\"-E\", source, \"-o\", str(preprocessed)], check=True, env=env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 114",
-      "kind": "runner",
-      "original": null,
-      "replacement": "key = identity([fingerprint, variant, source, flags, digest(source), digest(preprocessed)])",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 115",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"preprocess_ms\"] += milliseconds(started)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 116",
-      "kind": "runner",
-      "original": null,
-      "replacement": "obj = cache / (key + \".o\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 117",
-      "kind": "runner",
-      "original": null,
-      "replacement": "meta = cache / (key + \".json\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 118",
-      "kind": "runner",
-      "original": null,
-      "replacement": "try:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 119",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if obj.is_symlink() or meta.is_symlink() or not obj.is_file() or not meta.is_file():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 120",
-      "kind": "runner",
-      "original": null,
-      "replacement": "raise ValueError(\"Missing or nonregular cache entry\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 121",
-      "kind": "runner",
-      "original": null,
-      "replacement": "expected = json.loads(meta.read_text())",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 122",
-      "kind": "runner",
-      "original": null,
-      "replacement": "selected = scratch / (str(count[\"units\"]) + \".o\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 123",
-      "kind": "runner",
-      "original": null,
-      "replacement": "shutil.copyfile(obj, selected)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 124",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if expected == {\"key\": key, \"sha256\": digest(selected)}:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 125",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"hits\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 126",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return selected",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 127",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"invalid\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 128",
-      "kind": "runner",
-      "original": null,
-      "replacement": "except (OSError, ValueError, TypeError):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 129",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if obj.exists() or meta.exists():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 130",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"invalid\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 131",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"misses\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 132",
-      "kind": "runner",
-      "original": null,
-      "replacement": "candidate = scratch / (key + \".o\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 133",
-      "kind": "runner",
-      "original": null,
-      "replacement": "started = time.monotonic_ns()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 134",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# Include flags already took effect in the real preprocessing stage.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 135",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# Keep every effective code-generation flag; line markers retain original",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 136",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# source paths and expanded time/path macros in the hashed input.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 137",
-      "kind": "runner",
-      "original": null,
-      "replacement": "subprocess.run(compiler + BASE_FLAGS + [\"-x\", \"cpp-output\", \"-c\", str(preprocessed), \"-o\", str(candidate)], check=True, env=env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 138",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"compile_ms\"] += milliseconds(started)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 139",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"compiled\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 140",
-      "kind": "runner",
-      "original": null,
-      "replacement": "metadata = scratch / (key + \".json\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 141",
-      "kind": "runner",
-      "original": null,
-      "replacement": "metadata.write_text(json.dumps({\"key\": key, \"sha256\": digest(candidate)}))",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 142",
-      "kind": "runner",
-      "original": null,
-      "replacement": "published = scratch / (key + \".publish\")",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 143",
-      "kind": "runner",
-      "original": null,
-      "replacement": "shutil.copyfile(candidate, published)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 144",
-      "kind": "runner",
-      "original": null,
-      "replacement": "os.replace(published, obj)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 145",
-      "kind": "runner",
-      "original": null,
-      "replacement": "os.replace(metadata, meta)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 146",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return candidate",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 149",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def build_objects(command, binary, compiler, flags, source_paths, variant, sanitize, destination, count):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 150",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"\"\"Return None to use the unchanged monolithic subprocess path.\"\"\"",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 151",
-      "kind": "runner",
-      "original": null,
-      "replacement": "if not supported(compiler, flags, sanitize):",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 152",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"bypass\"] = \"unsupported compiler/flags/sanitizer\"",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 153",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return None",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 154",
-      "kind": "runner",
-      "original": null,
-      "replacement": "started = time.monotonic_ns()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 155",
-      "kind": "runner",
-      "original": null,
-      "replacement": "try:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 156",
-      "kind": "runner",
-      "original": null,
-      "replacement": "cache = cache_path(destination)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 157",
-      "kind": "runner",
-      "original": null,
-      "replacement": "env = effective_environment()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 158",
-      "kind": "runner",
-      "original": null,
-      "replacement": "tools = toolchain(compiler, env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 159",
-      "kind": "runner",
-      "original": null,
-      "replacement": "fingerprint = identity([tools, compiler, os.getcwd(), env])",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 160",
-      "kind": "runner",
-      "original": null,
-      "replacement": "except (OSError, ValueError, subprocess.CalledProcessError) as error:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 161",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"bypass\"] = \"identity unavailable: \" + type(error).__name__",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 162",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"identity_ms\"] += milliseconds(started)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 163",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return None",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 164",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"identity_ms\"] += milliseconds(started)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 165",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"mode\"] = \"gcc-object\"",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 166",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"toolchain_sha256\"] = identity(tools)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 167",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"target\"] = tools[\"target\"]",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 168",
-      "kind": "runner",
-      "original": null,
-      "replacement": "with tempfile.TemporaryDirectory(prefix=\"build-\", dir=cache) as work:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 169",
-      "kind": "runner",
-      "original": null,
-      "replacement": "scratch = Path(work)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 170",
-      "kind": "runner",
-      "original": null,
-      "replacement": "objects = []",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 171",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# Always compile the independent test caller afresh; only actual",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 172",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# learner/reference module objects are eligible for reuse.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 173",
-      "kind": "runner",
-      "original": null,
-      "replacement": "for source in source_paths[:-1]:",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 174",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"units\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 175",
-      "kind": "runner",
-      "original": null,
-      "replacement": "objects.append(choose_object(cache, fingerprint, source, flags, compiler, variant, scratch, count, env))",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 176",
-      "kind": "runner",
-      "original": null,
-      "replacement": "started = time.monotonic_ns()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 177",
-      "kind": "runner",
-      "original": null,
-      "replacement": "caller = scratch / \"caller.o\"",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 178",
-      "kind": "runner",
-      "original": null,
-      "replacement": "subprocess.run(compiler + flags + [\"-c\", source_paths[-1], \"-o\", str(caller)], check=True, env=env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 179",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"compile_ms\"] += milliseconds(started)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 180",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"compiled\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 181",
-      "kind": "runner",
-      "original": null,
-      "replacement": "objects.append(caller)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 182",
-      "kind": "runner",
-      "original": null,
-      "replacement": "started = time.monotonic_ns()",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 183",
-      "kind": "runner",
-      "original": null,
-      "replacement": "# A fresh complete ordered link, not a cached executable/result.",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 184",
-      "kind": "runner",
-      "original": null,
-      "replacement": "result = subprocess.run(compiler + BASE_FLAGS + [str(obj) for obj in objects] + [\"-o\", str(binary)], check=True, env=env)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 185",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"link_ms\"] += milliseconds(started)",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 186",
-      "kind": "runner",
-      "original": null,
-      "replacement": "count[\"links\"] += 1",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 187",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return result",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 190",
-      "kind": "runner",
-      "original": null,
-      "replacement": "def counters():",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 191",
-      "kind": "runner",
-      "original": null,
-      "replacement": "return {\"mode\": \"uncached\", \"units\": 0, \"hits\": 0, \"misses\": 0, \"invalid\": 0,",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 192",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"compiled\": 0, \"links\": 0, \"identity_ms\": 0, \"preprocess_ms\": 0,",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
-    },
-    {
-      "source": "tools/project_object_cache.py",
-      "field": "line 193",
-      "kind": "runner",
-      "original": null,
-      "replacement": "\"compile_ms\": 0, \"link_ms\": 0}",
-      "disposition": "add",
-      "rationale": "Verify fresh preprocessing identity, private verified module objects, separate compiler/variant/flag paths and fresh test caller/link; never cache learner outcomes."
     },
     {
       "source": "Makefile",

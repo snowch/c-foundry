@@ -21,25 +21,6 @@ for(const list of [modules.slice(0,7),modules]){
   assert.equal(report.totals.compileLinkMs,records.length*20);
   assert.equal(report.totals.testRunMs,records.length);
   assert.ok(report.totals.repeatedUnitCandidates>0);assert.equal(report.totals.linkedInvocations,records.length);assert.equal(report.totals.projectHeaderSnapshots,records.length*(list.length===8?9:8));
-  // Synthetic counter controls exercise the evidence validator only; actual
-  // GCC/Clang equivalence and guest hits are checked separately.
-  const cached=structuredClone(records),seen=new Set();
-  let expectedHits=0;
-  for(const r of cached){
-   const c={mode:'uncached',units:0,hits:0,misses:0,invalid:0,compiled:0,links:0,identity_ms:0,preprocess_ms:0,compile_ms:0,link_ms:0};
-   if(r.compiler[0]==='gcc'&&['tinydb-pager','tinydb-index','tinydb-recovery','tinydb-app'].includes(r.project)){
-    const variant=String(r.reference);c.mode='gcc-object';c.target='i586-alpine-linux-musl';c.toolchain_sha256='c'.repeat(64);
-    c.units=r.inputs.length-1;c.hits=seen.has(variant)&&c.units>1?1:0;seen.add(variant);expectedHits+=c.hits;
-    c.misses=c.units-c.hits;c.compiled=c.misses+1;c.links=1;c.identity_ms=1;c.preprocess_ms=1;c.compile_ms=2;c.link_ms=1;
-   }
-   r.object_cache=c;
-  }
-  assert.equal(verifyProfile(jsonl(cached),list,phase,{cache:true}).totals.objectCache.hits,expectedHits);
-  assert.throws(()=>verifyProfile(jsonl(records),list,phase,{cache:true}),/Missing actual cache/);
-  for(const [name,value] of [['mode','uncached'],['hits',1],['compiled',0],['links',0],['identity_ms',-1],['toolchain_sha256','wrong']]){
-   const bad=structuredClone(cached),first=bad.find(r=>r.object_cache.mode==='gcc-object');first.object_cache[name]=value;
-   assert.throws(()=>verifyProfile(jsonl(bad),list,phase,{cache:true}),'Must reject wrong cache '+name);
-  }
   assert.throws(()=>verifyProfile(jsonl(records.slice(1)),list,phase),/Wrong number/);
   assert.throws(()=>verifyProfile(jsonl(records).trimEnd(),list,phase),/incomplete/);
   for(const [name,value] of [['project','wrong'],['compiler',['wrong']],['reference',!records[0].reference],['inputs',[]],['inputs',['native/projects/tinydb/wrong.c',records[0].inputs[1]]],['input_sha256',{}],['project_header_sha256',{}],['flags',[]],['flags',[...records[0].flags,'-O2']],['compile_exit',1],['test_exit',records[0].test_exit===0?1:0],['compile_link_ms',null],['test_run_ms',-1]]){

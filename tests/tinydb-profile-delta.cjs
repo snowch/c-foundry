@@ -7,7 +7,7 @@ const key=r=>JSON.stringify([r.source,r.field]);
 const rows=path=>JSON.parse(fs.readFileSync(path,'utf8')).items.filter(r=>r.replacement!==null);
 const map=items=>new Map(items.map(r=>[key(r),r.replacement]));
 function verify({write=false,baseline=false}={}){
- const previous=rows(app),prior=map(previous),current=map(require("./tinydb-object-cache-delta.cjs").verify({baseline:write||baseline}));
+ const previous=rows(app),prior=map(previous),current=map(rows(inventory));
  assert.equal(prior.size,previous.length,'Duplicate accepted field');
  if(write||baseline){
   const historical=JSON.parse(execFileSync('git',['show',base+':'+inventory],{encoding:'utf8',maxBuffer:16*1024*1024})).items.filter(r=>r.replacement!==null);

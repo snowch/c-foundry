@@ -36,6 +36,11 @@ class PagesCI(unittest.TestCase):
         with self.assertRaises(ValueError):
             command_plan(scripts)
 
+    def test_required_original_source_diagnostics(self):
+        workflow = Path(".github/workflows/pages.yml").read_text()
+        native = workflow.split("\n  native:", 1)[1].split("\n  portable:", 1)[0]
+        self.assertIn("make check-projects SANITIZE=1 && python3 tests/project-profile-diagnostics.py && make check-structures", native)
+
     def test_unmapped_command(self):
         scripts = json.loads(Path("package.json").read_text())["scripts"]
         scripts["test:browser"] += " && npm run other"
@@ -89,7 +94,6 @@ class PagesCI(unittest.TestCase):
         self.assertIn("if: ${{ always() }}", gate)
         self.assertIn("pages_ci.py gate", gate)
         self.assertIn("needs: [test-and-package, native, portable-exchange]", sections["deploy"])
-        self.assertIn("python3 tests/project-object-cache-test.py && python3 tests/project-object-cache-equivalence.py", sections["native"])
 
     def test_stops_on_failure(self):
         calls = []
