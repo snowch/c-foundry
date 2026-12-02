@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 84,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T21:26:08.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T21:26:08.000Z",
-  "heartbeat_at": "2026-12-02T21:46:36.000Z",
-  "expires_at": "2026-12-02T22:06:36.000Z",
-  "finished_at": null,
-  "outcome": "Integrate accepted #124 into #123 after reviewer handoff.",
+  "heartbeat_at": "2026-12-02T21:48:21.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T21:48:21.000Z",
+  "outcome": "Integrated accepted #124 into #123 exact head aaa20f87469a974f41d42487e17c5e755a5dd2f2; exact CI 46974414033 in progress. Published whole Chapter 24 scheduler #125 head 609d3137959f1fe5ca9cea120d1af08142cabae5, local native, actual browser and fresh guest GCC/Clang, full audits and pairwise integration passed; CI 46978173646 queued; independent review required. Two open work PRs; Chapter 35 depends on accepted Chapter 24, prepared specs already recorded. No hosted wait.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -339,7 +339,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/46958105695/job/143772350451",
     "https://github.com/snowch/c-foundry/pull/124#issuecomment-7358657452",
     "https://github.com/snowch/c-foundry/commit/fb060db700bf24724e15bc836c8ae14a25b79ac7",
-    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7359012990"
+    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7359012990",
+    "https://github.com/snowch/c-foundry/pull/123#issuecomment-7359301001",
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7359798554"
   ],
   "recovery_history": [
     {
@@ -361,5 +363,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T21:46:36.000Z"
+  "updated_at": "2026-12-02T21:48:21.000Z"
 }
