@@ -544,7 +544,7 @@ window.PART_TWO = {
     "practiceIntro": "Allocate and release an array in the square-number exercise. Then practise growing an integer buffer while keeping length and capacity separate. Keep length, capacity and lifetime separate from the OS mapping granularity."
   },
   "structured-data": {
-    "intro": "Group related values into records and connect records with pointers. Inspect a struct’s layout, then find and update records in a collection. This chapter builds on arrays, pointers and ownership.",
+    "intro": "Group related values into records and connect records with pointers. Inspect a struct’s layout, then find and update records in a collection. This chapter builds on arrays, pointers and ownership. Use measured record sizes and a separate cache model to reason about access order without assuming hardware timing.",
     "outcomes": [
       "Choose fields, tags, and ownership rules for records.",
       "Inspect padding without treating memory layout as a file format.",
@@ -553,7 +553,7 @@ window.PART_TWO = {
     "practice": "records",
     "topics": {
       "1": {
-        "intro": "A struct groups fields into one object with a defined type. Each field has a name and type, so a record can express more meaning than parallel arrays with matching indexes.",
+        "intro": "A struct groups fields into one object with a defined type. Each field has a name and type, so a record can express more meaning than parallel arrays with matching indexes. A layout includes embedded members; a pointer member does not embed the object it points to.",
         "explanation": "<code>struct Row</code> defines the integer id and the character array name. These named parts are members. Use a dot to access row.id or row.name. A designated initializer selects a member by name, as in <code>.id = 1</code>. Unspecified members receive the initialization used for static storage, such as zero for an omitted int. Assigning one Row to another copies its member values, including the elements of its embedded array.",
         "code": "#include <stdio.h>\n\nstruct Row { int id; char name[32]; };\n\nint main(void) {\n    struct Row row = {.id = 1, .name = \"Ada\"};\n    struct Row copy = row;\n    copy.id = 2;\n    printf(\"%d | %s\\n%d | %s\\n\", row.id, row.name, copy.id, copy.name);\n    return 0;\n}\n",
         "expected": "1 | Ada\n2 | Ada",
@@ -593,7 +593,7 @@ window.PART_TWO = {
         "extension": "Keep the first edit and add row.name[1] = 'l'; after it. Predict both lines and run. Identify which array each assignment reaches."
       },
       "2": {
-        "intro": "An enum names a set of integer choices. A union lets several member types use overlapping storage. A tagged union pairs that storage with a tag field that tells the program which member holds the intended value.",
+        "intro": "An enum names a set of integer choices. A union lets several member types use overlapping storage. A tagged union pairs that storage with a tag field that tells the program which member holds the intended value. This application tag names a payload choice; it is different from a cache tag that identifies a modeled memory block.",
         "explanation": "Kind names NUMBER and TEXT. <code>typedef</code> gives the struct the name Value. It holds a Kind tag and a union named data. NUMBER goes with data.number. TEXT goes with data.text pointing to a valid string. This rule is an invariant because it must hold whenever show reads the two fields. The text literal lives for the whole program.",
         "code": "#include <stdio.h>\n\ntypedef enum { NUMBER, TEXT } Kind;\ntypedef struct {\n    Kind kind;\n    union { int number; const char *text; } data;\n} Value;\n\nvoid show(Value value) {\n    switch (value.kind) {\n        case NUMBER: printf(\"number=%d\\n\", value.data.number); break;\n        case TEXT: printf(\"text=%s\\n\", value.data.text); break;\n    }\n}\n\nint main(void) {\n    Value value = {.kind = NUMBER, .data.number = 7};\n    show(value);\n    value.kind = TEXT;\n    value.data.text = \"Ada\";\n    show(value);\n    return 0;\n}\n",
         "expected": "number=7\ntext=Ada",
@@ -673,7 +673,7 @@ window.PART_TWO = {
         }
       },
       "3": {
-        "intro": "A struct can contain unused bytes between members or after the last member. These bytes are padding. Alignment constrains where an object may start. The compiler chooses a valid layout for its target.",
+        "intro": "A struct can contain unused bytes between members or after the last member. These bytes are padding. Alignment constrains where an object may start. The compiler chooses a valid layout for its target. After measuring the layout, predict how byte offsets select cache sets in the separate cache geometry lesson.",
         "explanation": "<code>sizeof(Row)</code> counts every byte of the struct, including padding. <code>offsetof(Row, count)</code> from stddef.h gives the count member’s byte offset from the start. <code>_Alignof(int)</code> gives the alignment requirement of int. Inspect these quantities on the active target before drawing a byte layout. A file format specifies its field widths and byte order separately.",
         "code": "#include <stdio.h>\n#include <stddef.h>\n\ntypedef struct { char flag; int count; } Row;\n\nint main(void) {\n    printf(\"fields fit=%d\\n\", sizeof(Row) >= sizeof(char) + sizeof(int));\n    printf(\"count aligned=%d\\n\", offsetof(Row, count) % _Alignof(int) == 0);\n    return 0;\n}\n",
         "expected": "fields fit=1\ncount aligned=1",
@@ -693,7 +693,7 @@ window.PART_TWO = {
         "extension": "Keep the added printf. Compare typedef struct { char flag; int count; char state; } Row; with typedef struct { int count; char flag; char state; } Row;. Predict where each layout can place padding. Run both declarations and check the two measured sizes."
       },
       "4": {
-        "intro": "A struct can contain a pointer to another object of the same type. This lets objects represent relationships, but each relationship needs a clear ownership and lifetime policy.",
+        "intro": "A struct can contain a pointer to another object of the same type. This lets objects represent relationships, but each relationship needs a clear ownership and lifetime policy. Following a link does not imply the next object is stored next to the current one.",
         "explanation": "A Node contains a value and a pointer named next. A pointer fits even while the Node type is being defined. The arrow operator reads or writes a member through a pointer: first->value means (*first).value. The expression <code>(Node){.value = 1, .next = second}</code> builds a struct value to assign to the allocated object. A NULL next marks the end of the chain.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node { int value; struct Node *next; } Node;\n\nint main(void) {\n    Node *first = malloc(sizeof *first);\n    Node *second = malloc(sizeof *second);\n    if (!first || !second) { free(first); free(second); return 1; }\n    *first = (Node){.value = 1, .next = second};\n    *second = (Node){.value = 2, .next = NULL};\n    printf(\"sum=%d\\n\", first->value + first->next->value);\n    while (first) {\n        Node *next = first->next;\n        free(first);\n        first = next;\n    }\n    return 0;\n}\n",
         "expected": "sum=3",
@@ -812,7 +812,7 @@ window.PART_TWO = {
         }
       },
       "5": {
-        "intro": "Find a row by ID and update its score when the row exists. The helper returns a borrowed pointer into the existing collection.",
+        "intro": "Find a row by ID and update its score when the row exists. The helper returns a borrowed pointer into the existing collection. An array of records has a fixed element stride; later database scans use this fact when comparing access orders.",
         "explanation": "<code>find</code> checks count initialized rows in order. It returns the address of the first match, or NULL if every ID differs. The caller checks the result before assigning through it. The returned pointer is valid while that row remains alive at that location. Resizing the underlying array can end the old storage’s lifetime. Moving rows within it can change which logical row occupies a location.",
         "code": "#include <stdio.h>\n\ntypedef struct { int id; char name[32]; int score; } Row;\n\nRow *find(Row *rows, size_t count, int id) {\n    for (size_t i = 0; i < count; i++) {\n        if (rows[i].id == id) return &rows[i];\n    }\n    return NULL;\n}\n\nint main(void) {\n    Row rows[] = {{1, \"Ada\", 80}, {2, \"Grace\", 90}};\n    Row *found = find(rows, 2, 2);\n    if (found) found->score = 99;\n    printf(\"%s %d\\n\", rows[1].name, rows[1].score);\n    return 0;\n}\n",
         "expected": "Grace 99",

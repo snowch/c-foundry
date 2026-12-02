@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import tempfile
 
 root = Path(__file__).resolve().parent.parent
 source = root / "native/architecture"
@@ -48,6 +49,30 @@ for level in ("-O0", "-O2"):
         outputs[str(last)] = output
         print(version, target, level, output, sep="\n")
     levels[level] = {"assembly": asm.read_text(), "outputs": outputs}
+# Exercise a literal learner edit and an incorrect scan in independent scratch
+# files; never replace any learner-owned source in the course tree.
+with tempfile.TemporaryDirectory(prefix="foundry-cache-") as scratch:
+    scratch = Path(scratch)
+    driver = (source / "cache-geometry-driver.c").read_text()
+    assert driver.count("#define LAST 24") == 1
+    edited = scratch / "edited.c"
+    edited.write_text(driver.replace("#define LAST 24", "#define LAST 40"))
+    bad = scratch / "bad.c"
+    scan = (source / "cache-geometry.c").read_text()
+    assert scan.count("row < 6") == 2
+    bad.write_text(scan.replace("row < 6", "row < 5", 1))
+    for level in ("-O0", "-O2"):
+        exe = scratch / "learner"
+        subprocess.run(cc + strict + [level, "-I", str(source), str(source / "cache-geometry.c"),
+                                     str(edited), "-o", str(exe)], check=True)
+        result = subprocess.check_output([str(exe)], text=True)
+        assert result.splitlines()[-1] == "last=40 rows=316 visits=24 columns=316 visits=24"
+        subprocess.run(cc + strict + [level, "-I", str(source), str(bad),
+                                     str(edited), "-o", str(exe)], check=True)
+        wrong = subprocess.run([str(exe)], text=True, capture_output=True)
+        assert wrong.returncode == 1, wrong
+        assert wrong.stdout.splitlines()[-1] == "last=40 rows=210 visits=20 columns=316 visits=24", wrong
+print("PASS literal edited source and controlled skipped-row wrong-result rejection")
 print("PASS actual row/column sums, visits and sizes at both optimization levels")
 if args.record:
     assert target == "x86_64-linux-gnu" and "gcc" in version.lower()

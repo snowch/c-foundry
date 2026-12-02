@@ -1,7 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const baseline='b5f76c6dd44b4caab2ec0819970b016525879d55';
 const ledgerPath='docs/course-audit/architecture-pilot.json',deltaPath='docs/course-audit/architecture-predictor-delta.json';
-const current=JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
+const successor='docs/course-audit/architecture-cache-geometry-delta.json';
+const current=fs.existsSync(successor)?JSON.parse(fs.readFileSync(successor,'utf8')).items.filter(row=>row.original!==null).map(row=>({...row,replacement:row.original})):JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
 const key=row=>JSON.stringify([row.route,row.source,row.field]);
 const currentMap=new Map(current.map(row=>[key(row),row.replacement]));
 const status=row=>row.original===null?'add':row.replacement===null?'remove':row.original===row.replacement?'pass':'rewrite';
@@ -39,3 +40,5 @@ if(process.argv.includes('--baseline')){
 }
 assert.throws(()=>reconcile(delta.items.map((row,i)=>i===0?{...row,disposition:'unreviewed'}:row)));
 console.log('PASS predictor delta against prior machine inventory: '+delta.items.length+' exact source/field decisions');
+
+if(!process.argv.includes('--write'))require('./architecture-cache-geometry-delta.cjs');

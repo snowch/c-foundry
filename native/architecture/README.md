@@ -262,3 +262,48 @@ This is neither a physical predictor trace nor a cycle/speed measurement.
 Prediction may guide candidate work; only the actual path determines
 architectural results. Export your own edited C draft before stopping the
 guest, and retain and verify your current-version work archive.
+
+### Cache geometry and equal-capacity miss classification
+
+Read Chapter 8 and the recorded struct layout model, then open
+`#/architecture/cache-geometry`. The separate C source in
+`cache-geometry.h`, `cache-geometry.c`, and `cache-geometry-driver.c`
+visits each of 24 initialized matrix elements once. Both row and column
+scans return 300 for LAST = 24; replacing LAST with 40 returns 316, with
+24 source visits each. The checker also verifies LAST = 0 and 1000.
+The recorded compiler reports int/row/matrix sizes 4/16/96 bytes on
+its target. These are measured target sizes, not C guarantees.
+
+```sh
+python3 tools/check_machine_cache_geometry.py --compiler gcc
+python3 tools/check_machine_cache_geometry.py --compiler clang
+```
+
+Compare the actual -O0 and -O2 listings. Edit the default LAST in
+the driver and compile without -DLAST to run the learner's version:
+
+```sh
+mkdir -p .build/machine-cache-geometry
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 native/architecture/cache-geometry.c native/architecture/cache-geometry-driver.c -o .build/machine-cache-geometry/learner
+.build/machine-cache-geometry/learner
+```
+
+The source-access model is independent of the instruction listings.
+Assume 16-byte lines, 2 sets, 2 ways, and an initially empty LRU
+cache. Block = floor(offset / 16), within = offset mod 16, set =
+block mod 2, tag = floor(block / 2). On a hit refresh recency;
+on a miss fill or replace the least recently used line in that set.
+A first touch is cold; on a repeated miss an equal-capacity fully
+associative four-line LRU shadow distinguishes conflict (shadow hit)
+from capacity (shadow miss). For offsets 0,32,0,64,32,16,48,80,0,
+the outcome sequence is cold, cold, hit, cold, conflict, cold,
+cold, cold, capacity. Repeat with 4 sets and one way, still four
+total lines: 2 hits and 7 misses. More associativity is not always
+better on each trace. Predict an unseen trace before checking it.
+
+For the matrix assume aligned relative base zero and four-byte
+elements. Row order has 18 hits and 6 cold misses; column order
+has 6 cold and 18 capacity misses. Both C results are the same.
+Do not infer actual addresses, loads, cache replacement, timing or
+speed from the teaching model, compiler listing or emulated guest.
+Retain and export your own edited C source and current-version archive.
