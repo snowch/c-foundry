@@ -5,7 +5,20 @@
  const p=x=>'<p>'+esc(x)+'</p>',code=x=>'<pre><code>'+esc(x)+'</code></pre>';
  const key='c-foundry:scheduler-transfer:v1';
  let checked=false;
- try{checked=localStorage.getItem(key)==='true';}catch(_){}
+ // Success is monotone for the current visit even if storage is unavailable.
+ function mergeSavedCheck(){
+  try{checked=checked||localStorage.getItem(key)==='true';}catch(_){}
+ }
+ mergeSavedCheck();
+ function refreshSavedFeedback(){
+  if(checked)document.querySelectorAll('[data-scheduler-feedback]').forEach(feedback=>{
+   if(feedback.textContent==='')feedback.textContent='Transfer previously checked.';
+  });
+ }
+ window.addEventListener('storage',event=>{
+  if(event.key!==key)return;
+  mergeSavedCheck();refreshSavedFeedback();
+ });
  const labels={
   'in-order':'In-order · A=7, load delays 4/3',
   'out-of-order':'Oldest-ready · A=7, load delays 4/3',
@@ -40,6 +53,7 @@
  }
  const fields=[['c','Oldest-ready: C issue cycle'],['d','Oldest-ready: D retirement cycle'],['fifo','In-order: D retirement cycle'],['sum','Final modulo sum']];
  function render(){
+  mergeSavedCheck();
   const run=m.schedule('in-order'),initial=run.snapshots[0],text=explanation(run,initial);
   return '<section class="machine-model scheduler-model" data-scheduler-model data-scheduler-step="0" aria-label="Dependency hazards and ordered retirement"><h2>Independent work while an older operation waits</h2>'+
    p('The previous addition model begins with ready input values. This separate model includes two loads and two dependent additions; it adds an explicit retirement rule. In the actual C below the two initialized uint32_t elements are 7 and 9. A=7, B=A+2, C=9, D=B+C gives 18. Change FIRST to 20 and the defined modulo result is 31.')+
@@ -64,7 +78,7 @@
    p('To edit your own guest driver, open nano native/architecture/scheduler-driver.c, change #define FIRST UINT32_C(7) to #define FIRST UINT32_C(20), save with Ctrl+O, Enter, then exit with Ctrl+X. Compile and run the edited file without a macro override:')+
    code('mkdir -p .build/machine-scheduler\ngcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/scheduler.c native/architecture/scheduler-driver.c -o .build/machine-scheduler/learner\n.build/machine-scheduler/learner')+
    p('The edited output begins selected=31; zero=2 and wrap=10 remain unchanged.')+'<p><a href="#/linux">Open Browser Linux</a></p></details>'+
-   '<h3>Independent transfer check</h3>'+p('Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result?')+
+   '<h3>Independent transfer check</h3>'+p('Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result? This check is separate from the machine transfer counter in the architecture introduction.')+
    '<form data-scheduler-transfer class="scheduler-form">'+fields.map(([name,label])=>'<label>'+esc(label)+'<input name="'+name+'" inputmode="numeric" autocomplete="off"></label>').join('')+'<button type="submit">Check transfer</button></form><p data-scheduler-feedback aria-live="polite">'+(checked?'Transfer previously checked.':'')+'</p></section>';
  }
  function update(host,index){
@@ -103,6 +117,7 @@
   let message=ok?'Correct. Oldest-ready issues A1, C2, B3, D6; D retires at 7. In-order issues A1, B3, C4, D8; D retires at 9. Both yield 18.':'Not yet. A is ready at 3. Compare when independent C can issue, then wait for B and C before D. Retire in order, at most one per cycle.';
   if(ok){checked=true;try{localStorage.setItem(key,'true');}catch(_){message+=' The check passed in this session; progress could not be saved.';}}
   host.querySelector('[data-scheduler-feedback]').textContent=message;
+  if(ok)refreshSavedFeedback();
  });
  window.cScheduler={render,explanation};
 })();

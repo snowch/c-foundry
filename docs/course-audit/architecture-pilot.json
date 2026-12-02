@@ -29560,7 +29560,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result?",
+      "replacement": "Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result? This check is separate from the machine transfer counter in the architecture introduction.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -32650,7 +32650,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result?",
+      "replacement": "Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result? This check is separate from the machine transfer counter in the architecture introduction.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -298414,6 +298414,66 @@
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
+      "route": "/architecture/pipeline",
+      "source": "dist/scheduler-ui.js",
+      "field": "transfer/storage event",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Transfer previously checked.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/pipeline",
+      "source": "dist/scheduler-ui.js",
+      "field": "transfer/storage event input retained",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/pipeline",
+      "source": "dist/scheduler-ui.js",
+      "field": "transfer/storage event with active incorrect feedback",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Not yet. A is ready at 3. Compare when independent C can issue, then wait for B and C before D. Retire in order, at most one per cycle.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/pipeline",
+      "source": "dist/scheduler-ui.js",
+      "field": "transfer/storage event with active correct feedback",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Correct. Oldest-ready issues A1, C2, B3, D6; D retires at 7. In-order issues A1, B3, C4, D8; D retires at 9. Both yield 18.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/pipeline",
+      "source": "dist/scheduler-ui.js",
+      "field": "transfer/route re-entry after event",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Transfer previously checked.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture/pipeline",
+      "source": "dist/scheduler-ui.js",
+      "field": "transfer/route re-entry without event",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Transfer previously checked.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
       "route": "/chapter/execution/5",
       "source": "dist/scheduler-ui.js (embedded)",
       "field": "in-order/prediction/incorrect",
@@ -326614,6 +326674,66 @@
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
+      "route": "/chapter/execution/5",
+      "source": "dist/scheduler-ui.js (embedded)",
+      "field": "transfer/storage event",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Transfer previously checked.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/execution/5",
+      "source": "dist/scheduler-ui.js (embedded)",
+      "field": "transfer/storage event input retained",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "4",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/execution/5",
+      "source": "dist/scheduler-ui.js (embedded)",
+      "field": "transfer/storage event with active incorrect feedback",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Not yet. A is ready at 3. Compare when independent C can issue, then wait for B and C before D. Retire in order, at most one per cycle.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/execution/5",
+      "source": "dist/scheduler-ui.js (embedded)",
+      "field": "transfer/storage event with active correct feedback",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Correct. Oldest-ready issues A1, C2, B3, D6; D retires at 7. In-order issues A1, B3, C4, D8; D retires at 9. Both yield 18.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/execution/5",
+      "source": "dist/scheduler-ui.js (embedded)",
+      "field": "transfer/route re-entry after event",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Transfer previously checked.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/chapter/execution/5",
+      "source": "dist/scheduler-ui.js (embedded)",
+      "field": "transfer/route re-entry without event",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "Transfer previously checked.",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
       "route": "/chapter/first-program/1",
       "source": "dist/architecture.js (embedded)",
       "field": "root/h3[0]/#text[0]",
@@ -347710,7 +347830,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "try{checked=localStorage.getItem(key)==='true';}catch(_){}",
+      "replacement": "// Success is monotone for the current visit even if storage is unavailable.",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347720,7 +347840,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const labels={",
+      "replacement": "function mergeSavedCheck(){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347730,7 +347850,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'in-order':'In-order · A=7, load delays 4/3',",
+      "replacement": "try{checked=checked||localStorage.getItem(key)==='true';}catch(_){}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347740,7 +347860,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'out-of-order':'Oldest-ready · A=7, load delays 4/3',",
+      "replacement": "}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347750,7 +347870,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'in-order-edit':'In-order · A=20, load delays 4/3',",
+      "replacement": "mergeSavedCheck();",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347760,7 +347880,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'out-of-order-edit':'Oldest-ready · A=20, load delays 4/3',",
+      "replacement": "function refreshSavedFeedback(){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347770,7 +347890,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'in-order-transfer':'In-order · load delays 2/4',",
+      "replacement": "if(checked)document.querySelectorAll('[data-scheduler-feedback]').forEach(feedback=>{",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347780,7 +347900,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'out-of-order-transfer':'Oldest-ready · load delays 2/4',",
+      "replacement": "if(feedback.textContent==='')feedback.textContent='Transfer previously checked.';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347790,7 +347910,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'in-order-serial':'In-order · extra dependency C waits for B',",
+      "replacement": "});",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347800,7 +347920,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'out-of-order-serial':'Oldest-ready · extra dependency C waits for B'",
+      "replacement": "}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347810,7 +347930,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "};",
+      "replacement": "window.addEventListener('storage',event=>{",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347820,7 +347940,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const show=x=>x===null?'—':String(x);",
+      "replacement": "if(event.key!==key)return;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347830,7 +347950,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "function sourceMarkup(){",
+      "replacement": "mergeSavedCheck();refreshSavedFeedback();",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347840,7 +347960,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const source=e.sources.find(file=>file.path==='native/architecture/scheduler.c').text;",
+      "replacement": "});",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347850,7 +347970,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "return '<pre class=\"scheduler-source\" aria-label=\"Complete actual C function with corresponding modeled issue\"><code>'+source.split('\\n').map(line=>{",
+      "replacement": "const labels={",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347860,7 +347980,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const match=line.match(/^\\s*uint32_t ([abcd]) =/),id=match?match[1].toUpperCase():'';",
+      "replacement": "'in-order':'In-order · A=7, load delays 4/3',",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347870,7 +347990,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "return '<span'+(id?' data-scheduler-source-line=\"'+id+'\"':'')+'>'+esc(line)+'</span>';",
+      "replacement": "'out-of-order':'Oldest-ready · A=7, load delays 4/3',",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347880,7 +348000,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "}).join('\\n')+'</code></pre>';",
+      "replacement": "'in-order-edit':'In-order · A=20, load delays 4/3',",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347890,7 +348010,17 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "}",
+      "replacement": "'out-of-order-edit':'Oldest-ready · A=20, load delays 4/3',",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 27",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "'in-order-transfer':'In-order · load delays 2/4',",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347900,7 +348030,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "function rows(step){",
+      "replacement": "'out-of-order-transfer':'Oldest-ready · load delays 2/4',",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347910,7 +348040,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "return step.states.map(row=>'<tr data-scheduler-row=\"'+row.id+'\"'+(step.issue===row.id?' aria-current=\"step\"':'')+'><th scope=\"row\">'+row.id+'</th><td data-sch-issue>'+show(row.issue)+'</td><td data-sch-ready>'+show(row.ready)+'</td><td data-sch-retire>'+show(row.retire)+'</td><td data-sch-status>'+esc(row.status)+'</td><td data-sch-value>'+show(row.value)+'</td></tr>').join('');",
+      "replacement": "'in-order-serial':'In-order · extra dependency C waits for B',",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347920,7 +348050,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "}",
+      "replacement": "'out-of-order-serial':'Oldest-ready · extra dependency C waits for B'",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347930,7 +348060,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "function explanation(run,s){",
+      "replacement": "};",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347940,7 +348070,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if(s.cycle===0)return ['No operation has issued or retired.','A and C have independent operands in the ordinary model; B waits for A and D waits for B and C. In the extra-dependency experiment C must also wait for B.'];",
+      "replacement": "const show=x=>x===null?'—':String(x);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347950,7 +348080,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const what=[s.newlyReady.length?'Ready at start: '+s.newlyReady.join(', ')+'.':'No new result is ready.',s.issue?'Issued '+s.issue+'.':'No issue.',s.retire?'Retired '+s.retire+' at the end.':'No retirement.'].join(' ');",
+      "replacement": "function sourceMarkup(){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347960,7 +348090,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const outstanding=s.states.filter(x=>x.issue===null);",
+      "replacement": "const source=e.sources.find(file=>file.path==='native/architecture/scheduler.c').text;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347970,7 +348100,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "let why=s.issue?(run.setting.policy==='in-order'?'The next program-order operation has ready operands.':'The oldest ready unissued operation can issue even if an older unissued operation waits.'):",
+      "replacement": "return '<pre class=\"scheduler-source\" aria-label=\"Complete actual C function with corresponding modeled issue\"><code>'+source.split('\\n').map(line=>{",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347980,7 +348110,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "outstanding.length?(run.setting.policy==='in-order'?'The next program-order operation is waiting for operands; later operations cannot bypass it.':'No unissued operation has all operands ready.'):'All operations have issued; wait for ready results and ordered retirement.';",
+      "replacement": "const match=line.match(/^\\s*uint32_t ([abcd]) =/),id=match?match[1].toUpperCase():'';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -347990,7 +348120,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if(s.states.some(row=>row.id==='C'&&row.status==='ready, waiting to retire'))why+=' C has a usable result, but ordered retirement has not reached C; earlier results and the one-retirement limit still apply.';",
+      "replacement": "return '<span'+(id?' data-scheduler-source-line=\"'+id+'\"':'')+'>'+esc(line)+'</span>';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348000,23 +348130,13 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if(s.result!==null)why+=' All four operations now retired in program order; the final value is '+s.result+'.';",
+      "replacement": "}).join('\\n')+'</code></pre>';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture",
       "source": "dist/scheduler-ui.js",
       "field": "line 39",
-      "prerequisites": "Read the linked C prerequisite before the model",
-      "disposition": "add",
-      "original": null,
-      "replacement": "return [what,why];",
-      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
-    },
-    {
-      "route": "/architecture",
-      "source": "dist/scheduler-ui.js",
-      "field": "line 40",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
@@ -348030,7 +348150,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const fields=[['c','Oldest-ready: C issue cycle'],['d','Oldest-ready: D retirement cycle'],['fifo','In-order: D retirement cycle'],['sum','Final modulo sum']];",
+      "replacement": "function rows(step){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348040,7 +348160,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "function render(){",
+      "replacement": "return step.states.map(row=>'<tr data-scheduler-row=\"'+row.id+'\"'+(step.issue===row.id?' aria-current=\"step\"':'')+'><th scope=\"row\">'+row.id+'</th><td data-sch-issue>'+show(row.issue)+'</td><td data-sch-ready>'+show(row.ready)+'</td><td data-sch-retire>'+show(row.retire)+'</td><td data-sch-status>'+esc(row.status)+'</td><td data-sch-value>'+show(row.value)+'</td></tr>').join('');",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348050,7 +348170,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const run=m.schedule('in-order'),initial=run.snapshots[0],text=explanation(run,initial);",
+      "replacement": "}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348060,7 +348180,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "return '<section class=\"machine-model scheduler-model\" data-scheduler-model data-scheduler-step=\"0\" aria-label=\"Dependency hazards and ordered retirement\"><h2>Independent work while an older operation waits</h2>'+",
+      "replacement": "function explanation(run,s){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348070,7 +348190,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('The previous addition model begins with ready input values. This separate model includes two loads and two dependent additions; it adds an explicit retirement rule. In the actual C below the two initialized uint32_t elements are 7 and 9. A=7, B=A+2, C=9, D=B+C gives 18. Change FIRST to 20 and the defined modulo result is 31.')+",
+      "replacement": "if(s.cycle===0)return ['No operation has issued or retired.','A and C have independent operands in the ordinary model; B waits for A and D waits for B and C. In the extra-dependency experiment C must also wait for B.'];",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348080,7 +348200,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('C and its compiler require the specified observable behavior, not a particular instruction order. A compiler can reorder independent operations or use different instructions. A processor may issue internal operations out of program order but retire their architectural results in order. The following invented delays and issue/retire widths are not either recorded listing, real CPU limits, or measured timing.')+",
+      "replacement": "const what=[s.newlyReady.length?'Ready at start: '+s.newlyReady.join(', ')+'.':'No new result is ready.',s.issue?'Issued '+s.issue+'.':'No issue.',s.retire?'Retired '+s.retire+' at the end.':'No retirement.'].join(' ');",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348090,7 +348210,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('Model assumptions: A and C are loads, initially independent; A is ready four cycles after issue, C three. B and D each have latency one; B reads A, D reads B and C. Results are usable at the start of their ready cycle. Issue at most one operation per cycle. In-order issue considers only the next unissued operation; oldest-ready issue can bypass an older waiting operation. Retire at most one ready operation per cycle in program order at the end, independently of issue. No stores, alias speculation, exceptions, branch rollback or other resource limits are modeled.')+",
+      "replacement": "const outstanding=s.states.filter(x=>x.issue===null);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348100,7 +348220,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('RAW (read after write) is a true producer/consumer dependence: B needs A, and D needs B and C. WAR (write after read) and WAW (write after write) can arise when instructions reuse a name; real processors may rename registers to remove name dependencies. The four distinct names here do not model WAR, WAW or renaming.')+",
+      "replacement": "let why=s.issue?(run.setting.policy==='in-order'?'The next program-order operation has ready operands.':'The oldest ready unissued operation can issue even if an older unissued operation waits.'):",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348110,7 +348230,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<h3>Complete C function (read-only)</h3>'+p('The corresponding source line is highlighted on model issue, not as a live C instruction trace.')+sourceMarkup()+",
+      "replacement": "outstanding.length?(run.setting.policy==='in-order'?'The next program-order operation is waiting for operands; later operations cannot bypass it.':'No unissued operation has all operands ready.'):'All operations have issued; wait for ready results and ordered retirement.';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348120,7 +348240,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<label class=\"machine-input\">Scheduling experiment<select data-scheduler-input>'+m.inputs.map(input=>'<option value=\"'+esc(input)+'\">'+esc(labels[input])+'</option>').join('')+'</select></label>'+",
+      "replacement": "if(s.states.some(row=>row.id==='C'&&row.status==='ready, waiting to retire'))why+=' C has a usable result, but ordered retirement has not reached C; earlier results and the one-retirement limit still apply.';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348130,7 +348250,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('Predict when C can issue and when D can retire before stepping. Compare both policies, then change A to 20. The extra-dependency experiment deliberately adds C waiting for B: it is a model-only change, not the C source below.')+",
+      "replacement": "if(s.result!==null)why+=' All four operations now retired in program order; the final value is '+s.result+'.';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348140,7 +348260,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<form data-scheduler-prediction class=\"scheduler-form\"><label>C issue cycle<input name=\"c\" inputmode=\"numeric\" autocomplete=\"off\"></label><label>D retirement cycle<input name=\"d\" inputmode=\"numeric\" autocomplete=\"off\"></label><button type=\"submit\">Check prediction</button><p data-scheduler-prediction-feedback aria-live=\"polite\"></p></form>'+",
+      "replacement": "return [what,why];",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348150,7 +348270,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<div class=\"machine-controls scheduler-controls\"><button type=\"button\" data-scheduler-move=\"-1\" aria-disabled=\"true\">Previous cycle</button><button type=\"button\" data-scheduler-reset>Reset</button><button type=\"button\" data-scheduler-move=\"1\" aria-disabled=\"false\">Next cycle</button></div>'+",
+      "replacement": "}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348160,7 +348280,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<p class=\"machine-step\" data-scheduler-cycle aria-live=\"polite\">Cycle 0 · before issue</p><div class=\"machine-explanation\"><dl><dt>What</dt><dd data-scheduler-what>'+esc(text[0])+'</dd><dt>Why</dt><dd data-scheduler-why>'+esc(text[1])+'</dd></dl></div>'+",
+      "replacement": "const fields=[['c','Oldest-ready: C issue cycle'],['d','Oldest-ready: D retirement cycle'],['fifo','In-order: D retirement cycle'],['sum','Final modulo sum']];",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348170,7 +348290,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<p data-scheduler-operations>A: load values[0]; B: A + 2; C: load values[1]; D: B + C.</p>'+",
+      "replacement": "function render(){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348180,7 +348300,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<figure class=\"scheduler-table\" aria-label=\"Modeled issue ready and retirement state\"><table><thead><tr><th scope=\"col\">Op</th><th scope=\"col\">Issue</th><th scope=\"col\">Ready</th><th scope=\"col\">Retire</th><th scope=\"col\">State</th><th scope=\"col\">Value</th></tr></thead><tbody>'+rows(initial)+'</tbody></table><figcaption>A dash means not yet observed. A ready result can feed a dependent operation before retirement.</figcaption></figure>'+",
+      "replacement": "mergeSavedCheck();",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348190,7 +348310,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<p><strong>Architectural result after D retires:</strong> <span data-scheduler-result>not retired</span></p>'+",
+      "replacement": "const run=m.schedule('in-order'),initial=run.snapshots[0],text=explanation(run,initial);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348200,7 +348320,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('An independent load may use a slot that would otherwise be idle while a true dependency waits. In-order retirement may delay a ready result behind an older operation. Query aggregation can expose independent work, but cache behavior, instruction selection, resource contention, memory order and actual hardware matter. Neither modeled cycle counts nor this simple C example prove a speedup.')+",
+      "replacement": "return '<section class=\"machine-model scheduler-model\" data-scheduler-model data-scheduler-step=\"0\" aria-label=\"Dependency hazards and ordered retirement\"><h2>Independent work while an older operation waits</h2>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348210,7 +348330,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<details class=\"machine-evidence\"><summary>Complete actual C source, compiler listings and observed output</summary>'+p(e.version+' · '+e.target+' · '+e.abi+'; '+e.flags)+e.sources.map(f=>'<h4>'+esc(f.path)+'</h4>'+code(f.text)).join('')+",
+      "replacement": "p('The previous addition model begins with ready input values. This separate model includes two loads and two dependent additions; it adds an explicit retirement rule. In the actual C below the two initialized uint32_t elements are 7 and 9. A=7, B=A+2, C=9, D=B+C gives 18. Change FIRST to 20 and the defined modulo result is 31.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348220,7 +348340,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "Object.entries(e.levels).map(([level,result])=>'<h4>'+esc(level)+'</h4>'+code(result.assembly)+p('Actual results for FIRST = 7, 20, 0 and UINT32_MAX:')+code(['7','20','0','4294967295'].map(x=>result.outputs[x]).join(''))).join('')+",
+      "replacement": "p('C and its compiler require the specified observable behavior, not a particular instruction order. A compiler can reorder independent operations or use different instructions. A processor may issue internal operations out of program order but retire their architectural results in order. The following invented delays and issue/retire widths are not either recorded listing, real CPU limits, or measured timing.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348230,7 +348350,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('In the recorded GCC x86-64 -O2 listing, movl (%rdi), %eax loads A, addl 4(%rdi), %eax adds C using a memory operand, then addl $2, %eax adds the constant. The compiler moved the addition of 2 after the second load/add. The -O0 listing uses separate stack slots and more instructions. Read each actual listing, not the teaching schedule, to see the selected instructions. The guest emulates x86 and its compiler/target can differ; neither listing reveals physical issue timing.')+",
+      "replacement": "p('Model assumptions: A and C are loads, initially independent; A is ready four cycles after issue, C three. B and D each have latency one; B reads A, D reads B and C. Results are usable at the start of their ready cycle. Issue at most one operation per cycle. In-order issue considers only the next unissued operation; oldest-ready issue can bypass an older waiting operation. Retire at most one ready operation per cycle in program order at the end, independently of issue. No stores, alias speculation, exceptions, branch rollback or other resource limits are modeled.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348240,7 +348360,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('From the course root in native Linux or Browser Linux, run the checker. In Browser Linux use cd /root/work/c-foundry. It compiles and tests the two optimization levels and performs a literal source edit in an isolated copy.')+",
+      "replacement": "p('RAW (read after write) is a true producer/consumer dependence: B needs A, and D needs B and C. WAR (write after read) and WAW (write after write) can arise when instructions reuse a name; real processors may rename registers to remove name dependencies. The four distinct names here do not model WAR, WAW or renaming.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348250,7 +348370,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "code('python3 tools/check_machine_scheduler.py --compiler gcc\\npython3 tools/check_machine_scheduler.py --compiler clang')+",
+      "replacement": "'<h3>Complete C function (read-only)</h3>'+p('The corresponding source line is highlighted on model issue, not as a live C instruction trace.')+sourceMarkup()+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348260,7 +348380,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('To edit your own guest driver, open nano native/architecture/scheduler-driver.c, change #define FIRST UINT32_C(7) to #define FIRST UINT32_C(20), save with Ctrl+O, Enter, then exit with Ctrl+X. Compile and run the edited file without a macro override:')+",
+      "replacement": "'<label class=\"machine-input\">Scheduling experiment<select data-scheduler-input>'+m.inputs.map(input=>'<option value=\"'+esc(input)+'\">'+esc(labels[input])+'</option>').join('')+'</select></label>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348270,7 +348390,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "code('mkdir -p .build/machine-scheduler\\ngcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/scheduler.c native/architecture/scheduler-driver.c -o .build/machine-scheduler/learner\\n.build/machine-scheduler/learner')+",
+      "replacement": "p('Predict when C can issue and when D can retire before stepping. Compare both policies, then change A to 20. The extra-dependency experiment deliberately adds C waiting for B: it is a model-only change, not the C source below.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348280,7 +348400,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "p('The edited output begins selected=31; zero=2 and wrap=10 remain unchanged.')+'<p><a href=\"#/linux\">Open Browser Linux</a></p></details>'+",
+      "replacement": "'<form data-scheduler-prediction class=\"scheduler-form\"><label>C issue cycle<input name=\"c\" inputmode=\"numeric\" autocomplete=\"off\"></label><label>D retirement cycle<input name=\"d\" inputmode=\"numeric\" autocomplete=\"off\"></label><button type=\"submit\">Check prediction</button><p data-scheduler-prediction-feedback aria-live=\"polite\"></p></form>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348290,7 +348410,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<h3>Independent transfer check</h3>'+p('Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result?')+",
+      "replacement": "'<div class=\"machine-controls scheduler-controls\"><button type=\"button\" data-scheduler-move=\"-1\" aria-disabled=\"true\">Previous cycle</button><button type=\"button\" data-scheduler-reset>Reset</button><button type=\"button\" data-scheduler-move=\"1\" aria-disabled=\"false\">Next cycle</button></div>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348300,7 +348420,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "'<form data-scheduler-transfer class=\"scheduler-form\">'+fields.map(([name,label])=>'<label>'+esc(label)+'<input name=\"'+name+'\" inputmode=\"numeric\" autocomplete=\"off\"></label>').join('')+'<button type=\"submit\">Check transfer</button></form><p data-scheduler-feedback aria-live=\"polite\">'+(checked?'Transfer previously checked.':'')+'</p></section>';",
+      "replacement": "'<p class=\"machine-step\" data-scheduler-cycle aria-live=\"polite\">Cycle 0 · before issue</p><div class=\"machine-explanation\"><dl><dt>What</dt><dd data-scheduler-what>'+esc(text[0])+'</dd><dt>Why</dt><dd data-scheduler-why>'+esc(text[1])+'</dd></dl></div>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348310,7 +348430,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "}",
+      "replacement": "'<p data-scheduler-operations>A: load values[0]; B: A + 2; C: load values[1]; D: B + C.</p>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348320,7 +348440,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "function update(host,index){",
+      "replacement": "'<figure class=\"scheduler-table\" aria-label=\"Modeled issue ready and retirement state\"><table><thead><tr><th scope=\"col\">Op</th><th scope=\"col\">Issue</th><th scope=\"col\">Ready</th><th scope=\"col\">Retire</th><th scope=\"col\">State</th><th scope=\"col\">Value</th></tr></thead><tbody>'+rows(initial)+'</tbody></table><figcaption>A dash means not yet observed. A ready result can feed a dependent operation before retirement.</figcaption></figure>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348330,7 +348450,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const run=m.schedule(host.querySelector('[data-scheduler-input]').value),max=run.snapshots.length-1;",
+      "replacement": "'<p><strong>Architectural result after D retires:</strong> <span data-scheduler-result>not retired</span></p>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348340,7 +348460,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "index=Math.max(0,Math.min(max,index));const s=run.snapshots[index],text=explanation(run,s);",
+      "replacement": "p('An independent load may use a slot that would otherwise be idle while a true dependency waits. In-order retirement may delay a ready result behind an older operation. Query aggregation can expose independent work, but cache behavior, instruction selection, resource contention, memory order and actual hardware matter. Neither modeled cycle counts nor this simple C example prove a speedup.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348350,7 +348470,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.dataset.schedulerStep=String(index);",
+      "replacement": "'<details class=\"machine-evidence\"><summary>Complete actual C source, compiler listings and observed output</summary>'+p(e.version+' · '+e.target+' · '+e.abi+'; '+e.flags)+e.sources.map(f=>'<h4>'+esc(f.path)+'</h4>'+code(f.text)).join('')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348360,7 +348480,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('tbody').innerHTML=rows(s);",
+      "replacement": "Object.entries(e.levels).map(([level,result])=>'<h4>'+esc(level)+'</h4>'+code(result.assembly)+p('Actual results for FIRST = 7, 20, 0 and UINT32_MAX:')+code(['7','20','0','4294967295'].map(x=>result.outputs[x]).join(''))).join('')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348370,7 +348490,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelectorAll('[data-scheduler-source-line]').forEach(el=>{if(el.dataset.schedulerSourceLine===s.issue)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});",
+      "replacement": "p('In the recorded GCC x86-64 -O2 listing, movl (%rdi), %eax loads A, addl 4(%rdi), %eax adds C using a memory operand, then addl $2, %eax adds the constant. The compiler moved the addition of 2 after the second load/add. The -O0 listing uses separate stack slots and more instructions. Read each actual listing, not the teaching schedule, to see the selected instructions. The guest emulates x86 and its compiler/target can differ; neither listing reveals physical issue timing.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348380,7 +348500,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-cycle]').textContent=index===0?'Cycle 0 · before issue':'Cycle '+index+(index===max?' · final result retired':'');",
+      "replacement": "p('From the course root in native Linux or Browser Linux, run the checker. In Browser Linux use cd /root/work/c-foundry. It compiles and tests the two optimization levels and performs a literal source edit in an isolated copy.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348390,7 +348510,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-what]').textContent=text[0];host.querySelector('[data-scheduler-why]').textContent=text[1];",
+      "replacement": "code('python3 tools/check_machine_scheduler.py --compiler gcc\\npython3 tools/check_machine_scheduler.py --compiler clang')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348400,7 +348520,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-result]').textContent=s.result===null?'not retired':String(s.result);",
+      "replacement": "p('To edit your own guest driver, open nano native/architecture/scheduler-driver.c, change #define FIRST UINT32_C(7) to #define FIRST UINT32_C(20), save with Ctrl+O, Enter, then exit with Ctrl+X. Compile and run the edited file without a macro override:')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348410,7 +348530,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-move=\"-1\"]').setAttribute('aria-disabled',String(index===0));",
+      "replacement": "code('mkdir -p .build/machine-scheduler\\ngcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O2 native/architecture/scheduler.c native/architecture/scheduler-driver.c -o .build/machine-scheduler/learner\\n.build/machine-scheduler/learner')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348420,7 +348540,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-move=\"1\"]').setAttribute('aria-disabled',String(index===max));",
+      "replacement": "p('The edited output begins selected=31; zero=2 and wrap=10 remain unchanged.')+'<p><a href=\"#/linux\">Open Browser Linux</a></p></details>'+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348430,7 +348550,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "}",
+      "replacement": "'<h3>Independent transfer check</h3>'+p('Use A delay 2 and C delay 4, B/D delay 1, values 7 and 9. Compute both schedules before selecting the changed-delay experiments. Which cycles issue C and retire D, and what is the unchanged C result? This check is separate from the machine transfer counter in the architecture introduction.')+",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348440,7 +348560,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "document.addEventListener('click',event=>{",
+      "replacement": "'<form data-scheduler-transfer class=\"scheduler-form\">'+fields.map(([name,label])=>'<label>'+esc(label)+'<input name=\"'+name+'\" inputmode=\"numeric\" autocomplete=\"off\"></label>').join('')+'<button type=\"submit\">Check transfer</button></form><p data-scheduler-feedback aria-live=\"polite\">'+(checked?'Transfer previously checked.':'')+'</p></section>';",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348450,7 +348570,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const button=event.target.closest('[data-scheduler-move],[data-scheduler-reset]');if(!button)return;",
+      "replacement": "}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348460,7 +348580,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const host=button.closest('[data-scheduler-model]');if(!host)return;",
+      "replacement": "function update(host,index){",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348470,7 +348590,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "update(host,button.hasAttribute('data-scheduler-reset')?0:Number(host.dataset.schedulerStep)+Number(button.dataset.schedulerMove));",
+      "replacement": "const run=m.schedule(host.querySelector('[data-scheduler-input]').value),max=run.snapshots.length-1;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348480,7 +348600,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "});",
+      "replacement": "index=Math.max(0,Math.min(max,index));const s=run.snapshots[index],text=explanation(run,s);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348490,7 +348610,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "document.addEventListener('change',event=>{",
+      "replacement": "host.dataset.schedulerStep=String(index);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348500,7 +348620,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if(!event.target.matches('[data-scheduler-input]'))return;",
+      "replacement": "host.querySelector('tbody').innerHTML=rows(s);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348510,7 +348630,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const host=event.target.closest('[data-scheduler-model]');host.querySelector('[data-scheduler-prediction]').reset();",
+      "replacement": "host.querySelectorAll('[data-scheduler-source-line]').forEach(el=>{if(el.dataset.schedulerSourceLine===s.issue)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348520,7 +348640,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-prediction-feedback]').textContent='';update(host,0);",
+      "replacement": "host.querySelector('[data-scheduler-cycle]').textContent=index===0?'Cycle 0 · before issue':'Cycle '+index+(index===max?' · final result retired':'');",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348530,7 +348650,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "});",
+      "replacement": "host.querySelector('[data-scheduler-what]').textContent=text[0];host.querySelector('[data-scheduler-why]').textContent=text[1];",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348540,7 +348660,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "document.addEventListener('submit',event=>{",
+      "replacement": "host.querySelector('[data-scheduler-result]').textContent=s.result===null?'not retired':String(s.result);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348550,7 +348670,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const form=event.target.closest('[data-scheduler-prediction],[data-scheduler-transfer]');if(!form)return;",
+      "replacement": "host.querySelector('[data-scheduler-move=\"-1\"]').setAttribute('aria-disabled',String(index===0));",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348560,7 +348680,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "event.preventDefault();",
+      "replacement": "host.querySelector('[data-scheduler-move=\"1\"]').setAttribute('aria-disabled',String(index===max));",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348570,7 +348690,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const host=form.closest('[data-scheduler-model]');",
+      "replacement": "}",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348580,7 +348700,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if(form.hasAttribute('data-scheduler-prediction')){",
+      "replacement": "document.addEventListener('click',event=>{",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348590,7 +348710,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const run=m.schedule(host.querySelector('[data-scheduler-input]').value);",
+      "replacement": "const button=event.target.closest('[data-scheduler-move],[data-scheduler-reset]');if(!button)return;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348600,7 +348720,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const ok=form.elements.c.value.trim()===String(run.ops[2].issue)&&form.elements.d.value.trim()===String(run.ops[3].retire);",
+      "replacement": "const host=button.closest('[data-scheduler-model]');if(!host)return;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348610,7 +348730,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-prediction-feedback]').textContent=ok?'Correct prediction. Step through the cycles to see why.':'Not yet. Track ready operands at the start of each cycle and program-order retirement at the end.';",
+      "replacement": "update(host,button.hasAttribute('data-scheduler-reset')?0:Number(host.dataset.schedulerStep)+Number(button.dataset.schedulerMove));",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348620,7 +348740,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "return;",
+      "replacement": "});",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348630,7 +348750,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "}",
+      "replacement": "document.addEventListener('change',event=>{",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348640,7 +348760,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "const ok=['2','7','9','18'].every((want,i)=>form.elements[fields[i][0]].value.trim()===want);",
+      "replacement": "if(!event.target.matches('[data-scheduler-input]'))return;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348650,7 +348770,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "let message=ok?'Correct. Oldest-ready issues A1, C2, B3, D6; D retires at 7. In-order issues A1, B3, C4, D8; D retires at 9. Both yield 18.':'Not yet. A is ready at 3. Compare when independent C can issue, then wait for B and C before D. Retire in order, at most one per cycle.';",
+      "replacement": "const host=event.target.closest('[data-scheduler-model]');host.querySelector('[data-scheduler-prediction]').reset();",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348660,7 +348780,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "if(ok){checked=true;try{localStorage.setItem(key,'true');}catch(_){message+=' The check passed in this session; progress could not be saved.';}}",
+      "replacement": "host.querySelector('[data-scheduler-prediction-feedback]').textContent='';update(host,0);",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348670,7 +348790,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "host.querySelector('[data-scheduler-feedback]').textContent=message;",
+      "replacement": "});",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348680,7 +348800,7 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "});",
+      "replacement": "document.addEventListener('submit',event=>{",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
@@ -348690,13 +348810,163 @@
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,
-      "replacement": "window.cScheduler={render,explanation};",
+      "replacement": "const form=event.target.closest('[data-scheduler-prediction],[data-scheduler-transfer]');if(!form)return;",
       "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
     },
     {
       "route": "/architecture",
       "source": "dist/scheduler-ui.js",
       "field": "line 108",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "event.preventDefault();",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 109",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "const host=form.closest('[data-scheduler-model]');",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 110",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "if(form.hasAttribute('data-scheduler-prediction')){",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 111",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "const run=m.schedule(host.querySelector('[data-scheduler-input]').value);",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 112",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "const ok=form.elements.c.value.trim()===String(run.ops[2].issue)&&form.elements.d.value.trim()===String(run.ops[3].retire);",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 113",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "host.querySelector('[data-scheduler-prediction-feedback]').textContent=ok?'Correct prediction. Step through the cycles to see why.':'Not yet. Track ready operands at the start of each cycle and program-order retirement at the end.';",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 114",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "return;",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 115",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 116",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "const ok=['2','7','9','18'].every((want,i)=>form.elements[fields[i][0]].value.trim()===want);",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 117",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "let message=ok?'Correct. Oldest-ready issues A1, C2, B3, D6; D retires at 7. In-order issues A1, B3, C4, D8; D retires at 9. Both yield 18.':'Not yet. A is ready at 3. Compare when independent C can issue, then wait for B and C before D. Retire in order, at most one per cycle.';",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 118",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "if(ok){checked=true;try{localStorage.setItem(key,'true');}catch(_){message+=' The check passed in this session; progress could not be saved.';}}",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 119",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "host.querySelector('[data-scheduler-feedback]').textContent=message;",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 120",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "if(ok)refreshSavedFeedback();",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 121",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "});",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 122",
+      "prerequisites": "Read the linked C prerequisite before the model",
+      "disposition": "add",
+      "original": null,
+      "replacement": "window.cScheduler={render,explanation};",
+      "rationale": "Reviewed for accurate separation of C semantics, recorded target/ABI, model state, actual native evidence and transfer feedback."
+    },
+    {
+      "route": "/architecture",
+      "source": "dist/scheduler-ui.js",
+      "field": "line 123",
       "prerequisites": "Read the linked C prerequisite before the model",
       "disposition": "add",
       "original": null,

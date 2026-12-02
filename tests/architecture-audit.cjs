@@ -180,6 +180,22 @@ function inventory(source=architectureSource,scheduler=schedulerSource){
   const storage=w.Storage.prototype.setItem;w.Storage.prototype.setItem=function(){throw Error('blocked storage');};
   submit();add(spec.route,source,'transfer/storage failure',feedback.textContent);w.Storage.prototype.setItem=storage;
   holder.innerHTML=spec.render();add(spec.route,source,'transfer/previously checked',holder.querySelector('[data-scheduler-feedback]').textContent);
+  // Independently initialized component instances model already-open documents.
+  const fresh=()=>{
+   const realm=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),fw=realm.window,area=fw.document.querySelector('main');
+   fw.eval(fs.readFileSync('dist/scheduler-model.js','utf8'));fw.eval(fs.readFileSync('dist/scheduler-evidence.js','utf8'));fw.eval(scheduler);
+   return {realm,fw,area,render:()=>area.innerHTML=fw.cScheduler.render()};
+  };
+  const tab=fresh(),key='c-foundry:scheduler-transfer:v1',tf=()=>tab.area.querySelector('[data-scheduler-feedback]').textContent;
+  tab.render();const tabForm=tab.area.querySelector('[data-scheduler-transfer]');tabForm.elements.c.value='4';
+  tab.fw.localStorage.setItem(key,'true');const notice=()=>tab.fw.dispatchEvent(new tab.fw.StorageEvent('storage',{key,newValue:'true',storageArea:tab.fw.localStorage}));notice();
+  add(spec.route,source,'transfer/storage event',tf());add(spec.route,source,'transfer/storage event input retained',tabForm.elements.c.value);
+  tabForm.dispatchEvent(new tab.fw.Event('submit',{bubbles:true,cancelable:true}));notice();add(spec.route,source,'transfer/storage event with active incorrect feedback',tf());
+  for(const [name,value] of [['c','2'],['d','7'],['fifo','9'],['sum','18']])tabForm.elements[name].value=value;
+  tabForm.dispatchEvent(new tab.fw.Event('submit',{bubbles:true,cancelable:true}));notice();add(spec.route,source,'transfer/storage event with active correct feedback',tf());
+  tab.render();add(spec.route,source,'transfer/route re-entry after event',tf());tab.realm.window.close();
+  const silent=fresh();silent.render();silent.fw.localStorage.setItem(key,'true');silent.render();
+  add(spec.route,source,'transfer/route re-entry without event',silent.area.querySelector('[data-scheduler-feedback]').textContent);silent.realm.window.close();
  }
  const first=w.COURSE.chapters.find(c=>c.id==='first-program');holder.innerHTML=w.authoredLessons.render(first,first.topics[0]);walk('/chapter/first-program/1','dist/architecture.js (embedded)',holder.querySelector('[data-build-intro]'));
  holder.innerHTML=intro();add('/architecture','dist/architecture.js','progress/after all checks',holder.querySelector('[data-machine-progress]').textContent);

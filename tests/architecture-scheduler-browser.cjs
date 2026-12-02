@@ -2,6 +2,29 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
  try{
+  // Separate fresh same-origin tabs, with no existing scheduler or pipeline completion.
+  const syncContext=await browser.newContext();
+  const a=await syncContext.newPage(),b=await syncContext.newPage();
+  await Promise.all([a.goto(url+'#/architecture/pipeline'),b.goto(url+'#/chapter/execution/5')]);
+  const component=p=>p.locator('[data-scheduler-model]'),feedback=p=>component(p).locator('[data-scheduler-feedback]'),transfer=p=>component(p).locator('[data-scheduler-transfer]');
+  await expect(feedback(a)).toHaveText('');await expect(feedback(b)).toHaveText('');
+  const pipeline=b.locator('[data-machine-model=pipeline] .machine-feedback'),pipelineBefore=await pipeline.textContent();
+  await transfer(b).locator('[name=c]').fill('4'); // Active unsubmitted input must survive the storage event.
+  for(const [name,value] of Object.entries({c:'2',d:'7',fifo:'9',sum:'18'}))await transfer(a).locator('[name='+name+']').fill(value);
+  await transfer(a).getByRole('button').click();await expect(feedback(a)).toContainText('Correct.');
+  await expect(feedback(b)).toHaveText('Transfer previously checked.');
+  await expect(transfer(b).locator('[name=c]')).toHaveValue('4');await expect(pipeline).toHaveText(pipelineBefore);
+  await transfer(b).getByRole('button').click();await expect(feedback(b)).toContainText('Not yet');
+  const wrong=await feedback(b).textContent();
+  // A second actual true storage event (isolated test context) must not overwrite active feedback.
+  await b.evaluate(()=>{window.schedulerEventSeen=false;addEventListener('storage',e=>{if(e.key==='c-foundry:scheduler-transfer:v1'&&e.newValue==='true')window.schedulerEventSeen=true;});});
+  await a.evaluate(()=>localStorage.removeItem('c-foundry:scheduler-transfer:v1'));
+  await transfer(a).getByRole('button').click();await b.waitForFunction(()=>window.schedulerEventSeen);
+  await expect(feedback(b)).toHaveText(wrong);await expect(transfer(b).locator('[name=c]')).toHaveValue('4');
+  await b.goto(url+'#/architecture');await expect(b.locator('[data-machine-progress]')).toHaveText('0 / 16 machine transfer checks passed (separate from C lesson completion)');
+  await b.goto(url+'#/chapter/execution/5');await expect(feedback(b)).toHaveText('Transfer previously checked.');
+  await b.reload();await expect(feedback(b)).toHaveText('Transfer previously checked.');
+  await syncContext.close();
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url+'#/architecture/pipeline');const model=page.locator('[data-scheduler-model]');await expect(model).toBeVisible();

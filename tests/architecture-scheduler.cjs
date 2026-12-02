@@ -41,4 +41,25 @@ for(const render of [()=>w.cMachine.render('pipeline'),()=>w.authoredLessons.ren
  submit();assert.match(host.querySelector('[data-scheduler-feedback]').textContent,/Correct/);assert.equal(w.localStorage.getItem('c-foundry:scheduler-transfer:v1'),'true');
  root.innerHTML=render();assert.match(root.querySelector('[data-scheduler-feedback]').textContent,/previously checked/);
 }
+// Fresh realm: a durable write without an event is merged on render; wrong/correct
+// active feedback and input never get replaced by a storage notification.
+const key='c-foundry:scheduler-transfer:v1',fresh=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),fw=fresh.window,area=fw.document.querySelector('main');
+for(const file of ['scheduler-model','scheduler-evidence','scheduler-ui'])fw.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+const renderFresh=()=>area.innerHTML=fw.cScheduler.render(),feedback=()=>area.querySelector('[data-scheduler-feedback]'),form=()=>area.querySelector('[data-scheduler-transfer]');
+const submit=()=>form().dispatchEvent(new fw.Event('submit',{bubbles:true,cancelable:true}));
+const notify=()=>fw.dispatchEvent(new fw.StorageEvent('storage',{key,newValue:'true',storageArea:fw.localStorage}));
+renderFresh();assert.equal(feedback().textContent,'');
+fw.localStorage.setItem(key,'true');renderFresh();assert.equal(feedback().textContent,'Transfer previously checked.');
+form().elements.c.value='3';submit();const wrong=feedback().textContent;notify();assert.match(wrong,/Not yet/);assert.equal(feedback().textContent,wrong);assert.equal(form().elements.c.value,'3');
+for(const [name,value] of Object.entries({c:'2',d:'7',fifo:'9',sum:'18'}))form().elements[name].value=value;
+submit();const correct=feedback().textContent;notify();assert.match(correct,/Correct/);assert.equal(feedback().textContent,correct);
+fw.localStorage.removeItem(key);const originalGet=fw.Storage.prototype.getItem;fw.Storage.prototype.getItem=()=>{throw Error('blocked reads');};renderFresh();assert.equal(feedback().textContent,'Transfer previously checked.');fw.Storage.prototype.getItem=originalGet;
+fresh.window.close();
+// A first successful check must last in memory even when no durable write succeeds.
+const blocked=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),bw=blocked.window,ba=bw.document.querySelector('main');
+for(const file of ['scheduler-model','scheduler-evidence','scheduler-ui'])bw.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+bw.Storage.prototype.getItem=()=>{throw Error('blocked reads');};bw.Storage.prototype.setItem=()=>{throw Error('blocked writes');};ba.innerHTML=bw.cScheduler.render();
+const bf=ba.querySelector('[data-scheduler-transfer]');for(const [name,value] of Object.entries({c:'2',d:'7',fifo:'9',sum:'18'}))bf.elements[name].value=value;
+bf.dispatchEvent(new bw.Event('submit',{bubbles:true,cancelable:true}));assert.match(ba.querySelector('[data-scheduler-feedback]').textContent,/Correct.*progress could not be saved/);
+ba.innerHTML=bw.cScheduler.render();assert.equal(ba.querySelector('[data-scheduler-feedback]').textContent,'Transfer previously checked.');blocked.window.close();
 dom.window.close();console.log('PASS actual standalone and embedded scheduler DOM, source listing identity, all model states, prediction and independent transfer');
