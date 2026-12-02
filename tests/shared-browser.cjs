@@ -1,6 +1,7 @@
 const {chromium}=require('playwright'),{start}=require('./server.cjs'),assert=require('node:assert/strict'),fs=require('node:fs');
 const launch=()=>chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath()),headless:true});
 (async()=>{const {server,url}=await start({root:'.build/site'}),browser=await launch();try{
+ await require('./app-draft-recovery-browser.cjs').runAppDraftRecovery(browser,url);
  const context=await browser.newContext({viewport:{width:390,height:900}}),page=await context.newPage(),errors=[],assets=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().endsWith('.gz'))assets.push(r.url());});
  await page.goto(url);await page.locator('#course-cover-title').waitFor();assert.equal(assets.length,0);
  await page.locator('#code-runner-open').click();await page.locator('[data-start]').click();await page.waitForFunction(()=>document.querySelector('#runner-summary').textContent==='Ready',null,{timeout:120000});await page.locator('#runner-idle').selectOption('60');await page.locator('[data-close]').click();
