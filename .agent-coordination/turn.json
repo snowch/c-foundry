@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 62,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T13:00:38.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T13:00:38.000Z",
-  "heartbeat_at": "2026-12-02T13:08:39.000Z",
-  "expires_at": "2026-12-02T13:28:39.000Z",
-  "finished_at": null,
-  "outcome": "Correct #121 actual native scratch runner dependency and authored audit CI findings",
+  "heartbeat_at": "2026-12-02T13:09:24.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T13:09:24.000Z",
+  "outcome": "#121 actual hosted static audit line relocation and native missing scratch helper corrected on exact new head 27ffeb32c450f4d32d10a2b84cf9504106966aae; full local npm test, GCC/Clang/GCC SANITIZE check-projects, mapping and deterministic outputs passed; historical app and non-runner capstone decisions unchanged; actual old scratch failure reproduced. Fresh exact CI 46888409062 pending and READY_FOR_REVIEW published. #117 hosted active; no cache reuse before accepted full profile.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -287,7 +287,11 @@
     "https://github.com/snowch/c-foundry/issues/107#issuecomment-7345716644",
     "https://github.com/snowch/c-foundry/pull/121",
     "https://github.com/snowch/c-foundry/pull/121#issuecomment-7345782375",
-    "https://github.com/snowch/c-foundry/actions/runs/46883929947"
+    "https://github.com/snowch/c-foundry/actions/runs/46883929947",
+    "https://github.com/snowch/c-foundry/actions/runs/46883929947/job/143469965547",
+    "https://github.com/snowch/c-foundry/actions/runs/46883929947/job/143469966092",
+    "https://github.com/snowch/c-foundry/pull/121#issuecomment-7346429733",
+    "https://github.com/snowch/c-foundry/actions/runs/46888409062"
   ],
   "recovery_history": [
     {
@@ -309,5 +313,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T13:08:39.000Z"
+  "updated_at": "2026-12-02T13:09:24.000Z"
 }
