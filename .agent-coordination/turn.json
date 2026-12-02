@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 56,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-02T10:18:14.030Z",
   "role": "review",
   "started_at": "2026-12-02T10:18:14.030Z",
-  "heartbeat_at": "2026-12-02T10:18:14.030Z",
-  "expires_at": "2026-12-02T10:38:14.030Z",
-  "finished_at": null,
-  "outcome": "Review #120 CI sharding and platform cancellation",
+  "heartbeat_at": "2026-12-02T10:18:24.222Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T10:18:24.222Z",
+  "outcome": "Requested targeted cancelled macOS producer retry for #120; all four real guest shards and package aggregate succeeded, platform/exchange gate incomplete.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -261,7 +261,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/46829256048/job/143305685648",
     "https://github.com/snowch/c-foundry/pull/120",
     "https://github.com/snowch/c-foundry/pull/120#issuecomment-7341222946",
-    "https://github.com/snowch/c-foundry/actions/runs/46852575643"
+    "https://github.com/snowch/c-foundry/actions/runs/46852575643",
+    "https://github.com/snowch/c-foundry/actions/runs/46852575643/job/143360804646",
+    "https://github.com/snowch/c-foundry/pull/120#issuecomment-7342273338"
   ],
   "recovery_history": [
     {
@@ -283,5 +285,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T10:18:14.030Z"
+  "updated_at": "2026-12-02T10:18:24.222Z"
 }
