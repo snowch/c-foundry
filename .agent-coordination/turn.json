@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 42,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T02:29:19.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T02:29:19.000Z",
-  "heartbeat_at": "2026-12-02T02:46:13.000Z",
-  "expires_at": "2026-12-02T03:06:13.000Z",
-  "finished_at": null,
-  "outcome": "Integrate #114 and strengthen #115/#116 test oracles",
+  "heartbeat_at": "2026-12-02T02:46:48.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T02:46:48.000Z",
+  "outcome": "Integrated accepted #114 main into #115 0cc37570e0c6d627c05efdbe13e4466ffe7bf5f1 and #116 0d3d0daabe2aae8acc12a452ff84777560b2f4b8; split nonce / complete numeric marker corrections, actual focused upload guest exit 0, actual checkpoint7 both compiler starter/reference and edited passed, all seven restore edit reads plus first contract passed before local 720s timeout (remaining actual fresh restore hosted only); local browser/audits/derived passed. Exact CI in progress/queued. #107C local native and UI preparation 2e0f3d7ead5d24e90b91ceec1a84558e45cbdfff /workspace/scratch/foundry107-capstone: eight-module actual native GCC/Clang/sanitizer and mutation checks, chapter audits pass; remaining shared runner dependency #116, capstone/source/hub/navigation ledgers and full browser/guest tests. No partial competing PR.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -217,7 +217,11 @@
     "https://github.com/snowch/c-foundry/commit/19d55b3a950488014cdca2a818990561ec869658",
     "https://github.com/snowch/c-foundry/pull/115#issuecomment-7332854443",
     "https://github.com/snowch/c-foundry/pull/116#issuecomment-7332855799",
-    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7332859534"
+    "https://github.com/snowch/c-foundry/issues/107#issuecomment-7332859534",
+    "https://github.com/snowch/c-foundry/pull/115#issuecomment-7332996790",
+    "https://github.com/snowch/c-foundry/actions/runs/46796198482",
+    "https://github.com/snowch/c-foundry/pull/116#issuecomment-7333180145",
+    "https://github.com/snowch/c-foundry/actions/runs/46797055932"
   ],
   "recovery_history": [
     {
@@ -239,5 +243,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T02:46:13.000Z"
+  "updated_at": "2026-12-02T02:46:48.000Z"
 }
