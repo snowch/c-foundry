@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 73,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-02T17:57:51.000Z",
   "role": "implementation",
   "started_at": "2026-12-02T17:57:51.000Z",
-  "heartbeat_at": "2026-12-02T17:57:51.000Z",
-  "expires_at": "2026-12-02T18:17:51.000Z",
-  "finished_at": null,
-  "outcome": "Record #122 exact-head CI registered recovery.",
+  "heartbeat_at": "2026-12-02T17:58:11.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-02T17:58:11.000Z",
+  "outcome": "#122 exact 430791522c3bc6906fb0600a86795ab641069ee6 manual CI recovery confirmed via direct run/check-suite API 46934558448 in_progress (11 jobs successful, four ongoing, aggregate pending). No duplicate dispatch or merge. Independent review and required current-head gates pending.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -314,7 +314,9 @@
     "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353040833",
     "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353569503",
     "https://github.com/snowch/c-foundry/commit/430791522c3bc6906fb0600a86795ab641069ee6",
-    "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353639126"
+    "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353639126",
+    "https://github.com/snowch/c-foundry/pull/122#issuecomment-7353816521",
+    "https://github.com/snowch/c-foundry/actions/runs/46934558448"
   ],
   "recovery_history": [
     {
@@ -336,5 +338,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T17:57:51.000Z"
+  "updated_at": "2026-12-02T17:58:11.000Z"
 }
