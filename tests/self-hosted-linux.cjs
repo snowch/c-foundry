@@ -1,5 +1,6 @@
 // Run the real guest from the course UI with every off-project request denied.
 const {chromium}=require('playwright');
+const {createGuestJourney}=require('./guest-journey-plan.cjs');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
@@ -7,7 +8,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
 const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
- const kind=process.argv[2],root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
+ const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
  const offline = {active: false, requestsRejected: [], responsesServed: [], checkpoints: []};
  const probePrefix = '/__offline-probe/';
  let nextProbe = 0;
@@ -69,6 +70,7 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
  const restoredTinydb = {stages: [], lastCompleted: null};
  let failure;
  try{
+  journey.begin('bootstrap');
   browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   const context=await browser.newContext({acceptDownloads:true});
   await context.route('**/*',route=>{if(!route.request().url().startsWith(base)){blocked.push(route.request().url());return route.abort()}return route.continue()});
@@ -96,8 +98,10 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
   await frame.waitForFunction(()=>foundryLinux.getTranscript().includes('__REAL_GUEST_CHECK_EXIT:0'),null,{timeout:420000});
   const text=await output();if(kind==='go'){assert(text.includes('sum 29'));assert(text.includes('7 | Ada | 42'))}else{assert(text.includes('clang'));assert(text.includes('Breakpoint 1'))}
   console.log('PASS '+kind+' real compiler/runtime checks; shell metacharacters in editor text did not execute');
+  journey.complete();
   if(kind==='c'){
    const send=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);
+   await journey.run('architecture',async()=>{
    await send('cd /root/work/c-foundry && python3 tools/check_machine_build.py --compiler gcc && python3 tools/check_machine_build.py --compiler clang && echo __BUILD_ARTIFACTS_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__BUILD_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    console.log('PASS actual guest GCC and Clang separate preprocessing, assembly, object relocation, link/ELF, default and edited stdout and omitted-provider rejection');
@@ -167,6 +171,8 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
    console.log('PASS actual synchronized original and edited lost-update output; current guest TSan unavailable as documented');
 
 
+   });
+   await journey.run('tinydb',async()=>{
    // The full seven-variant mutation suite runs in required native CI. In the
    // slower guest, verify the actual untouched starter and separate reference
    // for each compiler, with separate time budgets and diagnostic output.
@@ -260,6 +266,8 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
 
 
 
+   });
+   await journey.run('manual',async()=>{
    await send('cd /root/work/c-foundry && make example EXAMPLE=c-guarantees-8 CC=gcc && make example EXAMPLE=c-guarantees-10 CC=gcc && make example EXAMPLE=c-guarantees-8 CC=clang && make example EXAMPLE=c-guarantees-10 CC=clang && echo __FLOAT_CONTRACT_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__FLOAT_CONTRACT_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
    await send('cd /root/work/c-foundry && make debug-gdb LAB=basics GDB_STATIC=1');
@@ -293,7 +301,9 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
    await frame.waitForFunction(()=>!document.querySelector('#manual-search-form button').disabled);await frame.locator('.xterm-helper-textarea').focus();await frame.locator('.xterm-helper-textarea').pressSequentially('/RETURN VALUE',{delay:25});await frame.locator('.xterm-helper-textarea').press('Enter');await frame.waitForFunction(()=>foundryLinux.getTranscript().includes('Upon successful return'),null,{timeout:90000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});await frame.locator('.xterm-helper-textarea').press('q');await frame.waitForFunction(()=>!foundryLinux.getTerminalSize().pager);
    await send('echo __MAN_PAGER_RETURNED_TO_SHELL__');await frame.waitForFunction(()=>/(?:^|[\r\n])__MAN_PAGER_RETURNED_TO_SHELL__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:90000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    console.log('PASS bundled printf/fgets manual contracts, keyword search and interactive pager search/quit in real Browser Linux');
+   });
   }
+  await journey.run('archive',async()=>{
   const downloaded=page.waitForEvent('download',{timeout:90000});
   await page.locator(kind==='go'?'#copy-save':'[data-linux-copy="linux-save"]').click();
   const archive=await downloaded;const backup=path.resolve('test-results/'+kind+'-work.tar.gz');await fs.mkdir(path.dirname(backup),{recursive:true});await archive.saveAs(backup);assert((await fs.stat(backup)).size>100);
@@ -377,12 +387,16 @@ const {restoredModules,verifyCheckpoint7,verifyRestoredTinydb}=require('./tinydb
    console.log('PASS '+kind+' genuine archive export, fresh guest upload and restored work');
   }
 
+  });
+  journey.verify();
   assert.deepEqual(blocked,[],'No request may leave the project');assert.deepEqual(failed,[],'All required local assets must load');assert.deepEqual(errors,[]);
  }catch(error){
   failure = error;
   throw error;
  }finally{
   try {
+   await fs.mkdir('test-results',{recursive:true});
+   await fs.writeFile('test-results/'+kind+'-'+mode+'-journey.json',JSON.stringify(journey.report(failure),null,2));
    if (fresh || offline.checkpoints.length) {
     const output = fresh ? await fresh.evaluate(() => foundryLinux.getTranscript()).catch(error => {
      if (!failure) throw error;
