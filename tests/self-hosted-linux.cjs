@@ -7,7 +7,7 @@ const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -130,6 +130,12 @@ const {restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__PIPELINE_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});
    }
    console.log('PASS actual guest GCC/Clang equivalent one/two accumulator reductions, empty/one/even/odd/wrap and edited values; no physical timing');
+   const schedulerReport={stages:[],lastCompleted:null};
+   for(const cc of ['gcc','clang']){
+    await runTinydbStage(send,frame,schedulerReport,'scheduler_'+cc,'python3 tools/check_machine_scheduler.py --compiler '+cc,240000,{compiler:cc},'test-results/scheduler-guest.json',lines=>assert.equal(lines.filter(line=>line==='PASS original, literal edit, zero, wrap and two independent wrong-result controls').length,2));
+   }
+   console.log('PASS actual guest GCC/Clang scheduler C results at both optimization levels; no physical timing');
+
    for(const cc of ['gcc','clang']){
     await send(`cd /root/work/c-foundry && python3 tools/check_machine_virtual.py --compiler ${cc} && echo __VIRTUAL_${cc}_PASSED__`);
     await frame.waitForFunction(cc=>new RegExp('(?:^|[\\r\\n])__VIRTUAL_'+cc+'_PASSED__\\r?(?:\\n|$)').test(foundryLinux.getTranscript()),cc,{timeout:240000}).catch(async error=>{console.error((await output()).slice(-6000));throw error;});

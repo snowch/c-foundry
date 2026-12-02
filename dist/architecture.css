@@ -100,3 +100,18 @@
 .machine-tlb caption{font-weight:600;text-align:left;margin:0 0 6px}
 .machine-tlb figcaption{margin-top:8px;color:var(--muted)}
 [data-machine-model=tlb] .machine-instructions{max-height:15rem;overflow:auto}
+
+/* The separate issue/ready/retirement teaching table uses text, not color alone. */
+.scheduler-table{margin:16px 0;min-width:0;overflow-wrap:anywhere}
+.scheduler-table table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem}
+.scheduler-table th,.scheduler-table td{border:1px solid var(--line);padding:6px;text-align:start;vertical-align:middle}
+.scheduler-table th:nth-child(1){width:9%}.scheduler-table th:nth-child(2),.scheduler-table th:nth-child(3),.scheduler-table th:nth-child(4),.scheduler-table th:nth-child(6){width:14%}.scheduler-table th:nth-child(5){width:35%}
+.scheduler-table tr[aria-current=step]{outline:2px solid var(--accent);outline-offset:-2px}
+.scheduler-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+.scheduler-form label{flex:1 1 9rem;min-width:0;display:grid;gap:4px}.scheduler-form input{width:100%;min-width:0}
+.scheduler-form button{min-height:44px}.scheduler-form [aria-live]{flex-basis:100%}
+.scheduler-controls{margin-block:12px}.scheduler-controls button{flex:1 1 0}
+@media(max-width:420px){.scheduler-table th,.scheduler-table td{padding:4px 2px;font-size:.78rem}.scheduler-form label{flex-basis:7rem}}
+.scheduler-table tbody tr{height:4.8em}
+
+.scheduler-source [aria-current=step]{background:var(--accent);color:var(--on-accent);font-weight:600}

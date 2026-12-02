@@ -1,9 +1,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
 const architectureSource=fs.readFileSync('dist/architecture.js','utf8');
-function inventory(source=architectureSource){
+const schedulerSource=fs.readFileSync('dist/scheduler-ui.js','utf8');
+function inventory(source=architectureSource,scheduler=schedulerSource){
  const sourceText=source;
  const dom=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,d=w.document,rows=[];
- for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+ for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence'])w.eval(file==='scheduler-ui'?scheduler:fs.readFileSync('dist/'+file+'.js','utf8'));
  w.eval(source);w.eval(fs.readFileSync('dist/readings.js','utf8'));
  const machine=w.cMachine;
  function add(route,source,field,text,prerequisites='Read the linked C prerequisite before the model'){
@@ -32,6 +33,11 @@ function inventory(source=architectureSource){
  for(const spec of routes){
   holder.innerHTML=spec.render();
   const model=holder.querySelector('[data-machine-model="'+spec.id+'"]');assert.ok(model);
+  if(spec.id==='pipeline'){
+   const extension=holder.querySelector('[data-scheduler-model]');assert.ok(extension,'Scheduler must appear on both real pipeline routes');
+   walk(spec.route,'dist/scheduler-ui.js'+(spec.embedded?' (embedded)':''),extension);
+   extension.remove(); // the existing pipeline inventory remains independently scoped
+  }
   walk(spec.route,spec.source,spec.embedded?model:holder);
  }
  for(const spec of routes){
@@ -128,7 +134,7 @@ function inventory(source=architectureSource){
   holder.innerHTML=spec.render();add(route,source,'feedback/previously checked',holder.querySelector('[data-machine-model="'+id+'"] .machine-feedback').textContent);
   // A second, independently initialized tab receives the other tab's write.
   const other=new JSDOM('<main></main>',{url:'https://example.test/',runScripts:'outside-only'}),ow=other.window;
-  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/build-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/call-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/loop-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/layout-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/locality-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/pipeline-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/simd-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/coherence-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/predictor-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/cache-geometry-model.js','utf8'));ow.eval(fs.readFileSync('dist/cache-geometry-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/tlb-model.js','utf8'));ow.eval(fs.readFileSync('dist/tlb-evidence.js','utf8'));ow.eval(sourceText);
+  ow.eval(fs.readFileSync('dist/machine-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/build-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/call-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/loop-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/layout-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/locality-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/pipeline-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/scheduler-model.js','utf8'));ow.eval(fs.readFileSync('dist/scheduler-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/scheduler-ui.js','utf8'));ow.eval(fs.readFileSync('dist/simd-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/coherence-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/predictor-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/cache-geometry-model.js','utf8'));ow.eval(fs.readFileSync('dist/cache-geometry-evidence.js','utf8'));ow.eval(fs.readFileSync('dist/tlb-model.js','utf8'));ow.eval(fs.readFileSync('dist/tlb-evidence.js','utf8'));ow.eval(sourceText);
 
   const area=ow.document.querySelector('main'),[chapter,topic]=s.anchor.split('/');
   area.innerHTML=spec.embedded?ow.cMachine.embedded({id:chapter},{id:topic}):ow.cMachine.render(id);
@@ -139,13 +145,49 @@ function inventory(source=architectureSource){
   other.window.close();
 
  }
+ // Collect actual scheduler states, labels and feedback on both routes, not only initial HTML.
+ for(const spec of routes.filter(r=>r.id==='pipeline')){
+  holder.innerHTML=spec.render();
+  const model=holder.querySelector('[data-scheduler-model]'),source='dist/scheduler-ui.js'+(spec.embedded?' (embedded)':'');
+  assert.ok(model);
+  const input=model.querySelector('[data-scheduler-input]'),next=model.querySelector('[data-scheduler-move="1"]'),prev=model.querySelector('[data-scheduler-move="-1"]');
+  for(const value of w.SCHEDULER_MODEL.inputs){
+   input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));
+   const run=w.SCHEDULER_MODEL.schedule(value),predict=model.querySelector('[data-scheduler-prediction]');
+   const feedback=model.querySelector('[data-scheduler-prediction-feedback]');
+   predict.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));add(spec.route,source,value+'/prediction/incorrect',feedback.textContent);
+   predict.elements.c.value=run.ops[2].issue;predict.elements.d.value=run.ops[3].retire;
+   predict.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));add(spec.route,source,value+'/prediction/correct',feedback.textContent);
+   for(let index=0;index<run.snapshots.length;index++){
+    const field='input='+value+'/cycle='+index;
+    for(const name of ['cycle','what','why','result'])add(spec.route,source,field+'/'+name,model.querySelector('[data-scheduler-'+name+']').textContent);
+    add(spec.route,source,field+'/source highlight',model.querySelector('[data-scheduler-source-line][aria-current=step]')?.textContent||'no source line highlighted');
+    for(const row of model.querySelectorAll('[data-scheduler-row]')){
+     add(spec.route,source,field+'/'+row.dataset.schedulerRow+'/highlight',row.hasAttribute('aria-current')?'issuing':'not issuing');
+     [...row.cells].forEach((cell,i)=>add(spec.route,source,field+'/'+row.dataset.schedulerRow+'/cell '+i,cell.textContent));
+    }
+    add(spec.route,source,field+'/previous disabled',prev.getAttribute('aria-disabled'));
+    add(spec.route,source,field+'/next disabled',next.getAttribute('aria-disabled'));
+    next.click();
+   }
+   model.querySelector('[data-scheduler-reset]').click();assert.equal(model.dataset.schedulerStep,'0');
+  }
+  const form=model.querySelector('[data-scheduler-transfer]'),feedback=model.querySelector('[data-scheduler-feedback]');
+  const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  submit();add(spec.route,source,'transfer/incorrect',feedback.textContent);
+  for(const [name,value] of [['c','2'],['d','7'],['fifo','9'],['sum','18']])form.elements[name].value=value;
+  submit();add(spec.route,source,'transfer/correct',feedback.textContent);
+  const storage=w.Storage.prototype.setItem;w.Storage.prototype.setItem=function(){throw Error('blocked storage');};
+  submit();add(spec.route,source,'transfer/storage failure',feedback.textContent);w.Storage.prototype.setItem=storage;
+  holder.innerHTML=spec.render();add(spec.route,source,'transfer/previously checked',holder.querySelector('[data-scheduler-feedback]').textContent);
+ }
  const first=w.COURSE.chapters.find(c=>c.id==='first-program');holder.innerHTML=w.authoredLessons.render(first,first.topics[0]);walk('/chapter/first-program/1','dist/architecture.js (embedded)',holder.querySelector('[data-build-intro]'));
  holder.innerHTML=intro();add('/architecture','dist/architecture.js','progress/after all checks',holder.querySelector('[data-machine-progress]').textContent);
  // Count wording is also exposed before transfer, after each slice, and after both.
  for(let i=0;i<=Object.keys(machine.slices).length;i++)add('/architecture','dist/architecture.js','progress/'+i,i+' / '+Object.keys(machine.slices).length+' machine transfer checks passed (separate from C lesson completion)');
  walk('/course','dist/index.html',d.querySelector('.machine-path-card'));
  walk('/course','dist/index.html',d.querySelector('#course-drawer a[href="#/architecture"]'));
- for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','native/architecture/build-main.c','native/architecture/build-rows.c','native/architecture/build.h','tools/check_machine_build.py','native/architecture/call.h','native/architecture/call-caller.c','native/architecture/call-callee.c','native/architecture/call-driver.c','tools/check_machine_call.py','native/architecture/loop.c','native/architecture/loop-driver.c','tools/check_machine_loop.py','native/architecture/layout.h','native/architecture/layout.c','native/architecture/layout-driver.c','tools/check_machine_layout.py','native/architecture/locality.h','native/architecture/locality.c','native/architecture/locality-driver.c','tools/check_machine_locality.py','native/architecture/pipeline.h','native/architecture/pipeline.c','native/architecture/pipeline-driver.c','tools/check_machine_pipeline.py','tools/check_machine_pilot.py','native/architecture/virtual.c','tools/check_machine_virtual.py','native/architecture/simd.h','native/architecture/simd.c','native/architecture/simd-driver.c','tools/check_machine_simd.py','native/architecture/coherence.c','native/architecture/coherence-driver.c','tools/check_machine_coherence.py','native/architecture/predictor.c','native/architecture/predictor-driver.c','tools/check_machine_predictor.py','native/architecture/cache-geometry.h','native/architecture/cache-geometry.c','native/architecture/cache-geometry-driver.c','tools/check_machine_cache_geometry.py','dist/cache-geometry-model.js','native/architecture/tlb-mapping.c','tools/check_machine_tlb.py','dist/tlb-model.js','docs/architecture-coverage.md']){
+ for(const source of ['native/architecture/pointer.c','native/architecture/branch.c','native/architecture/stride.c','native/architecture/width.c','native/architecture/driver.c','native/architecture/README.md','native/architecture/build-main.c','native/architecture/build-rows.c','native/architecture/build.h','tools/check_machine_build.py','native/architecture/call.h','native/architecture/call-caller.c','native/architecture/call-callee.c','native/architecture/call-driver.c','tools/check_machine_call.py','native/architecture/loop.c','native/architecture/loop-driver.c','tools/check_machine_loop.py','native/architecture/layout.h','native/architecture/layout.c','native/architecture/layout-driver.c','tools/check_machine_layout.py','native/architecture/locality.h','native/architecture/locality.c','native/architecture/locality-driver.c','tools/check_machine_locality.py','native/architecture/pipeline.h','native/architecture/pipeline.c','native/architecture/pipeline-driver.c','tools/check_machine_pipeline.py','tools/check_machine_pilot.py','native/architecture/virtual.c','tools/check_machine_virtual.py','native/architecture/simd.h','native/architecture/simd.c','native/architecture/simd-driver.c','tools/check_machine_simd.py','native/architecture/coherence.c','native/architecture/coherence-driver.c','tools/check_machine_coherence.py','native/architecture/predictor.c','native/architecture/predictor-driver.c','tools/check_machine_predictor.py','native/architecture/cache-geometry.h','native/architecture/cache-geometry.c','native/architecture/cache-geometry-driver.c','tools/check_machine_cache_geometry.py','dist/cache-geometry-model.js','native/architecture/tlb-mapping.c','tools/check_machine_tlb.py','dist/tlb-model.js','docs/architecture-coverage.md','native/architecture/scheduler.h','native/architecture/scheduler.c','native/architecture/scheduler-driver.c','tools/check_machine_scheduler.py','dist/scheduler-model.js','dist/scheduler-ui.js']){
   fs.readFileSync(source,'utf8').split('\n').forEach((line,i)=>add('/architecture',source,'line '+(i+1),line));
  }
  dom.window.close();
@@ -164,5 +206,8 @@ else {
   assert.throws(()=>assert.deepEqual(changed,recorded),'actual reconciliation failed to reject changed field '+before);
   assert.ok(changed.items.some(r=>r.route.startsWith('/chapter/')&&r.replacement.includes(after)),'embedded dynamic state not collected');
  }
+ const changed=inventory(architectureSource,schedulerSource.replace('C has a usable result','Unreviewed scheduler ready result'));
+ assert.throws(()=>assert.deepEqual(changed,recorded));
+ assert.ok(changed.items.some(r=>r.route==='/chapter/execution/5'&&r.replacement.includes('Unreviewed scheduler ready result')));
 }
 console.log('PASS machine audit inventory: '+data.items.length+' actual authored fields and dynamic states');

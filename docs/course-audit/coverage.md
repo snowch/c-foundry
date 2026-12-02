@@ -8,12 +8,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2356 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
-| 5. Build TinyDB | 5 | 27 | 38 | 2013 |
+| 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 4 | 27 | 36 | 2766 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1523 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **20560** |
+| **Total** | **44** | **227** | **325** | **20562** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -42,7 +42,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [21. A database from first principles](chapter-21.json) | 7 | 366 |
 | [22. Rows and in-memory tables](chapter-22.json) | 8 | 434 |
 | [23. Tokenizing and parsing commands](chapter-23.json) | 7 | 336 |
-| [24. Query execution](chapter-24.json) | 8 | 480 |
+| [24. Query execution](chapter-24.json) | 8 | 482 |
 | [25. Persistent storage](chapter-25.json) | 8 | 397 |
 | [26. Organizing pages](chapter-26.json) | 8 | 422 |
 | [27. B+ tree indexes](chapter-27.json) | 8 | 447 |
@@ -66,7 +66,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 ## Other audited surfaces
 
-- [Machine execution path](architecture-pilot.json): 28712 current items across 33 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
+- [Machine execution path](architecture-pilot.json): 34870 current items across 33 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 5941 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
 - [Landing and part hubs](shared-course-hubs.json): 2216 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).

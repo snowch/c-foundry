@@ -760,7 +760,7 @@
     if(id==='tlb')return tlbModel(embedded);
     if(id==='cache-geometry')return cacheGeometryModel(embedded);
     if(id==='predictor')return predictorModel(embedded);
-    if(id==='pipeline')return pipelineModel(embedded);
+    if(id==='pipeline')return pipelineModel(embedded)+window.cScheduler.render();
     if(id==='virtual')return virtualModel(embedded);
     if(id==='simd')return simdModel(embedded);
     if(id==='coherence')return coherenceModel(embedded);
