@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 45,
-  "status": "IDLE",
-  "run_id": "review-2026-12-02T04:17:43.454Z",
-  "role": "review",
-  "started_at": "2026-12-02T04:17:43.454Z",
-  "heartbeat_at": "2026-12-02T04:18:21.451Z",
-  "expires_at": null,
-  "finished_at": "2026-12-02T04:18:21.451Z",
-  "outcome": "#115 approved and merged; verified state and ancestry. #116 13/13 on former base; integration handoff verified.",
+  "epoch": 46,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-02T04:35:37.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-02T04:35:37.000Z",
+  "heartbeat_at": "2026-12-02T04:35:37.000Z",
+  "expires_at": "2026-12-02T04:55:37.000Z",
+  "finished_at": null,
+  "outcome": "Integrating accepted upload PR into #116",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -246,5 +246,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-02T04:18:21.451Z"
+  "updated_at": "2026-12-02T04:35:37.000Z"
 }
