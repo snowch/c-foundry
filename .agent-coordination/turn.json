@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 35,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-01T23:47:33.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-01T23:47:33.000Z",
-  "heartbeat_at": "2026-12-01T23:47:37.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-01T23:47:37.000Z",
-  "outcome": "#112 exact head aca51629af2983a54c42ad1f5b17e570dceeb3be passed all 13 required checks after the targeted macOS retry. Updated the existing handoff for independent review. #114 awaits the accepted merge; #115 hosted CI is running.",
+  "epoch": 36,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-02T00:21:15.506Z",
+  "role": "review",
+  "started_at": "2026-12-02T00:21:15.506Z",
+  "heartbeat_at": "2026-12-02T00:21:15.506Z",
+  "expires_at": "2026-12-02T00:41:15.506Z",
+  "finished_at": null,
+  "outcome": "Review exact-head #112 and current queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -219,5 +219,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-01T23:47:37.000Z"
+  "updated_at": "2026-12-02T00:21:15.506Z"
 }
