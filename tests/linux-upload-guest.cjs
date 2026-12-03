@@ -45,6 +45,9 @@ function checkOracle() {
  assert.equal(parse(stale.begin+'\r\n'+stale.end+'0\r\n'), false);
  assert.throws(()=>assertGuestExit(parse(begin+'\r\n'+end+'1\r\n')), /exited nonzero/);
  assert.throws(()=>assertGuestExit(parse(stale.begin+'\r\n'+stale.end+'0\r\n'+begin+'\r\n'+end+'1\r\n')), /exited nonzero/);
+ // Measurement-only independent malformed-frame controls; do not merge this probe.
+ assert.throws(()=>assertGuestExit(parse(begin+'\r\n'+begin+'\r\n'+end+'0\r\n')), /Duplicate upload check begin/);
+ assert.throws(()=>assertGuestExit(parse(begin+'\r\n'+end+'256\r\n')), /Invalid upload check exit/);
  assertGuestExit(parse(begin+'\r\n'+end+'0\r\n'));
  console.log('PASS upload check oracle rejects wrapped/partial echoes, stale invocation and nonzero byte assertion');
 }
