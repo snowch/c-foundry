@@ -120,7 +120,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Check the full coordinate coverage of every tile size before interpreting performance. A sum alone can hide a missed or repeated position.
 
-Use a fixed array of twelve flags for this finite 3×4 fixture. Accept only positive tile sizes and bound each step by the remaining span. Every visited coordinate must be new; count the flags after the traversal. Empty dimensions are valid and produce zero visits. A larger-than-matrix tile visits the whole input once. This checker reports logical invariants, not cache behavior.
+Use a fixed array of twelve flags for this finite 3×4 fixture. Accept only positive tile sizes and bound each step by the remaining span. Each in-bounds coordinate must be new: mark its flag and increment the visit count during traversal. Uniqueness and the correct cardinality establish coverage. Empty dimensions are valid and produce zero visits. A larger-than-matrix tile visits the whole input once. This checker reports logical invariants, not cache behavior.
 
 ### main.c
 
@@ -198,7 +198,7 @@ It advances exactly to the next valid tile boundary. The computed end is bounded
 
 **Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/perf-locality/2). Change only the first check(3,4,2,3,&n) to check(3,3,2,3,&n). Predict 9 distinct visits.
 
-**Extend the example:** On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, alternate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration.
+**Extend the example:** On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions. Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration. The separate untimed trace observes the same kernel’s logical index order, not physical load order.
 
 ### References and help
 

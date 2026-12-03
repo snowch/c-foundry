@@ -64,8 +64,8 @@ int main(int argc, char **argv) {
 #endif
     for(size_t trial=0;trial<reps;++trial){
         for(size_t k=0;k<3;++k){
-            /* Alternate traversal order, never change the input between scans. */
-            size_t index=trial%2?2-k:k;
+            /* Rotate all three trial positions; never change the input between scans. */
+            size_t index=(trial+k)%3;
             ScanResult result;
 #ifdef PERF_POSIX_CLOCK
             uint64_t start,end;

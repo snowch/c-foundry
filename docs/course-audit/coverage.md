@@ -13,9 +13,9 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 4 | 27 | 36 | 2784 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
-| 10. Performance engineering | 3 | 7 | 13 | 737 |
+| 10. Performance engineering | 3 | 7 | 13 | 827 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **54** | **249** | **367** | **22451** |
+| **Total** | **54** | **249** | **367** | **22541** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -67,8 +67,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [44. Selection, gather and reduction](chapter-44.json) | 4 | 171 |
 | [45. Target-specific SIMD and dispatch](chapter-45.json) | 5 | 188 |
 | [46. Performance experiments and correctness](chapter-46.json) | 5 | 195 |
-| [47. Compiler effects and measurement](chapter-47.json) | 4 | 325 |
-| [48. Locality and bounded traversals](chapter-48.json) | 4 | 217 |
+| [47. Compiler effects and measurement](chapter-47.json) | 4 | 413 |
+| [48. Locality and bounded traversals](chapter-48.json) | 4 | 219 |
 | [49. Richer queries](chapter-49.json) | 5 | 275 |
 | [50. Multiple clients, one safe writer](chapter-50.json) | 5 | 391 |
 | [51. Concurrent readers and isolation](chapter-51.json) | 5 | 327 |

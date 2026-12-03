@@ -1389,7 +1389,7 @@
       "field": "line10",
       "original": [],
       "replacement": [
-        "From the repository root run `python3 tools/check_performance.py --compiler gcc`."
+        "coordinates, an independently ranked 17×33 partial 16×32 tile fixture and"
       ]
     },
     {
@@ -1399,7 +1399,8 @@
       "field": "line11",
       "original": [],
       "replacement": [
-        "This runs the independent original/edited checks and count-only native harness;"
+        "empty input establish order and once-only coverage.",
+        "Row-for-column, wrong"
       ]
     },
     {
@@ -1407,6 +1408,68 @@
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
       "field": "line12",
+      "original": [],
+      "replacement": [
+        "tile order and duplicate/omission mutants preserve aggregate evidence on"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "constant values but fail the coordinate oracle.",
+        "This is logical source"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        "order, not proof of physical load order.",
+        "The public kernel contract requires an initialized array of the"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "declared extent; the driver validates dimensions and allocation before use."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "From the repository root run `python3 tools/check_performance.py --compiler gcc`."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "This runs the independent original/edited checks and count-only native harness;"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line19",
       "original": [],
       "replacement": [
         "repeat with Clang where available.",
@@ -1417,7 +1480,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line13",
+      "field": "line20",
       "original": [],
       "replacement": [
         "`python3 tools/check_performance.py --compiler gcc --measure` also reports"
@@ -1427,7 +1490,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line14",
+      "field": "line21",
       "original": [],
       "replacement": [
         "monotonic-clock samples, resolution, median and range, with compiler version,"
@@ -1437,7 +1500,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line15",
+      "field": "line22",
       "original": [],
       "replacement": [
         "target, flags and host metadata.",
@@ -1448,7 +1511,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line16",
+      "field": "line23",
       "original": [],
       "replacement": [
         "when explicitly requested.",
@@ -1459,7 +1522,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line17",
+      "field": "line24",
       "original": [],
       "replacement": [
         "elapsed samples as measurements of physical native hardware.",
@@ -1470,7 +1533,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line18",
+      "field": "line25",
       "original": [],
       "replacement": [
         "use fixed logical counts and synthetic timestamps, not hardware timing."
@@ -1480,7 +1543,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line20",
+      "field": "line27",
       "original": [],
       "replacement": [
         "Valid dimensions are 0–2048 with at most one million elements; seed 0–96 and"
@@ -1490,7 +1553,7 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line21",
+      "field": "line28",
       "original": [],
       "replacement": [
         "1–21 repetitions.",
@@ -1501,32 +1564,11 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/README.md",
-      "field": "line22",
+      "field": "line29",
       "original": [],
       "replacement": [
         "checksum and visits, all trials and order.",
-        "A zero interval is valid but does"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "native/performance-checks/README.md",
-      "field": "line23",
-      "original": [],
-      "replacement": [
-        "not establish a rate.",
-        "Do not compare performance on incorrect output, ignore"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "native/performance-checks/README.md",
-      "field": "line24",
-      "original": [],
-      "replacement": [
-        "slow samples, or claim a cache miss count or guaranteed speedup from a listing."
+        "The three run positions rotate; multiples of three"
       ]
     },
     {
@@ -1537,6 +1579,48 @@
       "original": [],
       "replacement": [
         "The same initialized flat allocation is scanned in row, column and bounded"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "repetitions balance position counts, but finite samples, fixed warm-up"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line31",
+      "original": [],
+      "replacement": [
+        "order and machine state may still bias results.",
+        "A zero interval is valid but does"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "not establish a rate.",
+        "Do not compare performance on incorrect output, ignore"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "slow samples, or claim a cache miss count or guaranteed speedup from a listing."
       ]
     },
     {
@@ -1578,7 +1662,7 @@
       "original": [],
       "replacement": [
         "interval.",
-        "The public kernel contract requires an initialized array of the"
+        "An independently compiled untimed variant defines PERF_TRACE to"
       ]
     },
     {
@@ -1588,7 +1672,18 @@
       "field": "line8",
       "original": [],
       "replacement": [
-        "declared extent; the driver validates dimensions and allocation before use."
+        "observe the very same index visits; the ordinary and timed variants contain"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/README.md",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "no trace calls, buffers or trace computation.",
+        "Literal 3×4 partial 2×3 tile"
       ]
     },
     {
@@ -1608,7 +1703,7 @@
       "field": "project.code.line67",
       "original": [],
       "replacement": [
-        "Alternate traversal order, never change the input between scans."
+        "Rotate all three trial positions; never change the input between scans."
       ]
     },
     {
@@ -1654,11 +1749,63 @@
     {
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/scan.c",
+      "field": "project.code.line3",
+      "original": [],
+      "replacement": [
+        "The instrumented build observes the exact same logical visits.",
+        "The ordinary",
+        "kernel has no tracing call, buffer, or trace computation."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
       "source": "native/performance-checks/scan.h",
       "field": "project.code.line8",
       "original": [],
       "replacement": [
         "Caller provides an initialized array of at least rows * cols elements."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/trace_driver.c",
+      "field": "project.code.line1",
+      "original": [],
+      "replacement": [
+        "Untimed source-order observation, compiled with PERF_TRACE in scan.c only."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/trace_driver.c",
+      "field": "project.code.output.line14",
+      "original": [],
+      "replacement": [
+        "trace %zux%zu tile=%zux%zu order=%zu:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/trace_driver.c",
+      "field": "project.code.output.line16",
+      "original": [],
+      "replacement": [
+        "\\nsum=%\" PRIu64 \" visits=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "native/performance-checks/trace_driver.c",
+      "field": "project.code.output.line6",
+      "original": [],
+      "replacement": [
+        " %zu"
       ]
     },
     {
@@ -1688,7 +1835,7 @@
       "field": "line100",
       "original": [],
       "replacement": [
-        "    require(not(args.guest and args.measure),'Guest elapsed measurements are not offered')"
+        "        return SMALL_ORDERS"
       ]
     },
     {
@@ -1698,7 +1845,7 @@
       "field": "line101",
       "original": [],
       "replacement": [
-        "    levels=('-O2',) if args.guest else ('-O0','-O2','-O3')"
+        "    # Rank every coordinate by independent lexicographic order keys, not"
       ]
     },
     {
@@ -1708,7 +1855,7 @@
       "field": "line102",
       "original": [],
       "replacement": [
-        "    cc=shlex.split(args.compiler)"
+        "    # by reimplementing the kernel's nested block-boundary loops."
       ]
     },
     {
@@ -1718,7 +1865,7 @@
       "field": "line103",
       "original": [],
       "replacement": [
-        "    require(cc,'compiler command required')"
+        "    indices=range(rows*cols)"
       ]
     },
     {
@@ -1728,7 +1875,7 @@
       "field": "line104",
       "original": [],
       "replacement": [
-        "    print('compiler:',output(cc+['--version']).splitlines()[0])"
+        "    def tile_key(i):"
       ]
     },
     {
@@ -1738,7 +1885,7 @@
       "field": "line105",
       "original": [],
       "replacement": [
-        "    print('compiler target:',output(cc+['-dumpmachine']))"
+        "        r,c=divmod(i,cols)"
       ]
     },
     {
@@ -1748,7 +1895,7 @@
       "field": "line106",
       "original": [],
       "replacement": [
-        "    print('host:',platform.system(),platform.release(),platform.machine())"
+        "        return r//tr,c//tc,r,c"
       ]
     },
     {
@@ -1758,7 +1905,7 @@
       "field": "line107",
       "original": [],
       "replacement": [
-        "    print('flags:',shlex.join(FLAGS),'optimization levels:', ' '.join(levels), 'separate TUs, no LTO')"
+        "    return (list(indices), sorted(indices,key=lambda i: (i%cols,i//cols)),"
       ]
     },
     {
@@ -1768,17 +1915,7 @@
       "field": "line108",
       "original": [],
       "replacement": [
-        "    if args.evidence_dir:"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "tools/check_performance.py",
-      "field": "line109",
-      "original": [],
-      "replacement": [
-        "        args.evidence_dir.mkdir(parents=True,exist_ok=False)"
+        "            sorted(indices,key=tile_key))"
       ]
     },
     {
@@ -1798,7 +1935,7 @@
       "field": "line110",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-') as name:"
+        "def verify_trace(text):"
       ]
     },
     {
@@ -1808,7 +1945,7 @@
       "field": "line111",
       "original": [],
       "replacement": [
-        "        work=pathlib.Path(name)"
+        "    lines=text.splitlines()"
       ]
     },
     {
@@ -1818,7 +1955,7 @@
       "field": "line112",
       "original": [],
       "replacement": [
-        "        for lesson,(original,old,new,edited) in CASES.items():"
+        "    require(len(lines)==2*3*len(TRACE_FIXTURES),'missing or extra trace records')"
       ]
     },
     {
@@ -1828,7 +1965,7 @@
       "field": "line113",
       "original": [],
       "replacement": [
-        "            source=(EXAMPLES/(lesson+'.c')).read_text()"
+        "    for fixture_index,(rows,cols,tr,tc) in enumerate(TRACE_FIXTURES):"
       ]
     },
     {
@@ -1838,7 +1975,7 @@
       "field": "line114",
       "original": [],
       "replacement": [
-        "            require(source.count(old)==1,lesson+' unique edit')"
+        "        for order,expected in enumerate(expected_coordinates(rows,cols,tr,tc)):"
       ]
     },
     {
@@ -1848,7 +1985,7 @@
       "field": "line115",
       "original": [],
       "replacement": [
-        "            p,b=work/'example.c',work/'example'"
+        "            line=lines[2*(3*fixture_index+order)]"
       ]
     },
     {
@@ -1858,7 +1995,7 @@
       "field": "line116",
       "original": [],
       "replacement": [
-        "            for level in levels:"
+        "            prefix=f'trace {rows}x{cols} tile={tr}x{tc} order={order}:'"
       ]
     },
     {
@@ -1868,7 +2005,7 @@
       "field": "line117",
       "original": [],
       "replacement": [
-        "                for label,code,expected in (('original',source,original),('edited',source.replace(old,new),edited)):"
+        "            require(line.startswith(prefix),'wrong trace identity')"
       ]
     },
     {
@@ -1878,7 +2015,7 @@
       "field": "line118",
       "original": [],
       "replacement": [
-        "                    p.write_text(code)"
+        "            actual=[int(v) for v in line[len(prefix):].split()]"
       ]
     },
     {
@@ -1888,7 +2025,7 @@
       "field": "line119",
       "original": [],
       "replacement": [
-        "                    command(cc+FLAGS+[level,p,'-o',b])"
+        "            require(lines[2*(3*fixture_index+order)+1]==f'sum={7*rows*cols} visits={rows*cols}',"
       ]
     },
     {
@@ -1898,7 +2035,7 @@
       "field": "line120",
       "original": [],
       "replacement": [
-        "                    require(output([b])==expected,lesson+' '+level+' '+label)"
+        "                    'trace aggregate mismatch')"
       ]
     },
     {
@@ -1908,7 +2045,7 @@
       "field": "line121",
       "original": [],
       "replacement": [
-        "                    if lesson=='perf-compiler-1':"
+        "            require(sorted(actual)==list(range(rows*cols)),'trace not exact once-only coverage')"
       ]
     },
     {
@@ -1918,17 +2055,7 @@
       "field": "line122",
       "original": [],
       "replacement": [
-        "                        listing=work/'listing.s'"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "tools/check_performance.py",
-      "field": "line123",
-      "original": [],
-      "replacement": [
-        "                        command(cc+FLAGS+[level,'-S',p,'-o',listing])"
+        "            require(actual==expected,'wrong logical coordinate order')"
       ]
     },
     {
@@ -1938,7 +2065,7 @@
       "field": "line124",
       "original": [],
       "replacement": [
-        "                        data=listing.read_bytes()"
+        "def build_trace(cc,level,work,kernel):"
       ]
     },
     {
@@ -1948,7 +2075,7 @@
       "field": "line125",
       "original": [],
       "replacement": [
-        "                        require(data and b'ordinary' in data and b'pairs' in data,'listing symbols missing')"
+        "    obj,binary=work/'trace.o',work/'trace'"
       ]
     },
     {
@@ -1958,7 +2085,7 @@
       "field": "line126",
       "original": [],
       "replacement": [
-        "                        print(lesson,level,label,'actual listing SHA256='+hashlib.sha256(data).hexdigest())"
+        "    command(cc+FLAGS+[level,'-DPERF_TRACE','-c',kernel,'-I',HARNESS,'-o',obj])"
       ]
     },
     {
@@ -1968,7 +2095,7 @@
       "field": "line127",
       "original": [],
       "replacement": [
-        "                        if args.evidence_dir:"
+        "    command(cc+FLAGS+[level,HARNESS/'trace_driver.c',obj,'-I',HARNESS,'-o',binary])"
       ]
     },
     {
@@ -1978,17 +2105,7 @@
       "field": "line128",
       "original": [],
       "replacement": [
-        "                            (args.evidence_dir/f'{lesson}-{level[1:]}-{label}.s').write_bytes(data)"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "tools/check_performance.py",
-      "field": "line129",
-      "original": [],
-      "replacement": [
-        "            print('PASS independent original/edit '+('O2 guest count-only' if args.guest else 'O0/O2/O3')+':',lesson)"
+        "    return binary"
       ]
     },
     {
@@ -2008,7 +2125,7 @@
       "field": "line130",
       "original": [],
       "replacement": [
-        "        require(expected_sum(33153,0)==1590546 and expected_sum(33153,1)==1590622,'closed form')"
+        "def main():"
       ]
     },
     {
@@ -2018,7 +2135,7 @@
       "field": "line131",
       "original": [],
       "replacement": [
-        "        for level in levels:"
+        "    parser = argparse.ArgumentParser(description=__doc__)"
       ]
     },
     {
@@ -2028,7 +2145,7 @@
       "field": "line132",
       "original": [],
       "replacement": [
-        "            b=build_driver(cc,level,work,HARNESS/'scan.c')"
+        "    parser.add_argument('--compiler',default='gcc')"
       ]
     },
     {
@@ -2038,7 +2155,7 @@
       "field": "line133",
       "original": [],
       "replacement": [
-        "            for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):"
+        "    parser.add_argument('--guest',action='store_true',help='Count-only O2 checks in Browser Linux; no timing evidence.')"
       ]
     },
     {
@@ -2048,7 +2165,7 @@
       "field": "line134",
       "original": [],
       "replacement": [
-        "                verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)"
+        "    parser.add_argument('--measure',action='store_true',help='Optional actual native POSIX host, not physical timing from Browser Linux.')"
       ]
     },
     {
@@ -2058,7 +2175,7 @@
       "field": "line135",
       "original": [],
       "replacement": [
-        "            for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):"
+        "    parser.add_argument('--rows',type=int,default=257)"
       ]
     },
     {
@@ -2068,7 +2185,7 @@
       "field": "line136",
       "original": [],
       "replacement": [
-        "                result=subprocess.run([str(b),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
+        "    parser.add_argument('--cols',type=int,default=129)"
       ]
     },
     {
@@ -2078,7 +2195,7 @@
       "field": "line137",
       "original": [],
       "replacement": [
-        "                require(result.returncode==2 and not result.stdout,'invalid extent accepted')"
+        "    parser.add_argument('--seed',type=int,default=0)"
       ]
     },
     {
@@ -2088,7 +2205,7 @@
       "field": "line138",
       "original": [],
       "replacement": [
-        "        # Real omission mutant remains within bounds; the independent harness rejects it."
+        "    parser.add_argument('--repetitions',type=int,default=5)"
       ]
     },
     {
@@ -2098,7 +2215,7 @@
       "field": "line139",
       "original": [],
       "replacement": [
-        "        mutation=(HARNESS/'scan.c').read_text().replace('j < cols; ++j) { r.sum', 'j + 1 < cols; ++j) { r.sum',1)"
+        "    parser.add_argument('--evidence-dir',type=pathlib.Path,help='New directory for actual compiler listings; existing paths are not overwritten.')"
       ]
     },
     {
@@ -2118,7 +2235,7 @@
       "field": "line140",
       "original": [],
       "replacement": [
-        "        require(mutation!=(HARNESS/'scan.c').read_text(),'mutation anchor')"
+        "    args=parser.parse_args()"
       ]
     },
     {
@@ -2128,7 +2245,7 @@
       "field": "line141",
       "original": [],
       "replacement": [
-        "        bad=work/'bad.c';bad.write_text(mutation)"
+        "    require(not(args.guest and args.measure),'Guest elapsed measurements are not offered')"
       ]
     },
     {
@@ -2138,7 +2255,7 @@
       "field": "line142",
       "original": [],
       "replacement": [
-        "        b=build_driver(cc,'-O2',work,bad)"
+        "    levels=('-O2',) if args.guest else ('-O0','-O2','-O3')"
       ]
     },
     {
@@ -2148,7 +2265,7 @@
       "field": "line143",
       "original": [],
       "replacement": [
-        "        result=subprocess.run([str(b),'3','4','5','2'],capture_output=True,text=True,timeout=10)"
+        "    cc=shlex.split(args.compiler)"
       ]
     },
     {
@@ -2158,7 +2275,7 @@
       "field": "line144",
       "original": [],
       "replacement": [
-        "        require(result.returncode==1 and 'mismatch' in result.stderr,'omission not rejected')"
+        "    require(cc,'compiler command required')"
       ]
     },
     {
@@ -2168,7 +2285,7 @@
       "field": "line145",
       "original": [],
       "replacement": [
-        "        # Evidence parser must reject a faster wrong sample or partial record."
+        "    print('compiler:',output(cc+['--version']).splitlines()[0])"
       ]
     },
     {
@@ -2178,7 +2295,7 @@
       "field": "line146",
       "original": [],
       "replacement": [
-        "        sample='clock=CLOCK_MONOTONIC resolution_ns=1\\ntrial=0 order=row visits=5 checksum=14 elapsed_ns=1'"
+        "    print('compiler target:',output(cc+['-dumpmachine']))"
       ]
     },
     {
@@ -2188,7 +2305,7 @@
       "field": "line147",
       "original": [],
       "replacement": [
-        "        for bad_report in (sample, sample+'\\ntrial=0 order=column visits=5 checksum=10 elapsed_ns=2\\ntrial=0 order=tile visits=5 checksum=10 elapsed_ns=3'):"
+        "    print('host:',platform.system(),platform.release(),platform.machine())"
       ]
     },
     {
@@ -2198,7 +2315,7 @@
       "field": "line148",
       "original": [],
       "replacement": [
-        "            try:"
+        "    print('flags:',shlex.join(FLAGS),'optimization levels:', ' '.join(levels), 'separate TUs, no LTO')"
       ]
     },
     {
@@ -2208,7 +2325,7 @@
       "field": "line149",
       "original": [],
       "replacement": [
-        "                verify_report(bad_report,1,5,0,1,True)"
+        "    if args.evidence_dir:"
       ]
     },
     {
@@ -2228,7 +2345,7 @@
       "field": "line150",
       "original": [],
       "replacement": [
-        "            except AssertionError:"
+        "        args.evidence_dir.mkdir(parents=True,exist_ok=False)"
       ]
     },
     {
@@ -2238,7 +2355,7 @@
       "field": "line151",
       "original": [],
       "replacement": [
-        "                pass"
+        "    with tempfile.TemporaryDirectory(prefix='foundry-perf-') as name:"
       ]
     },
     {
@@ -2248,7 +2365,7 @@
       "field": "line152",
       "original": [],
       "replacement": [
-        "            else:"
+        "        work=pathlib.Path(name)"
       ]
     },
     {
@@ -2258,7 +2375,7 @@
       "field": "line153",
       "original": [],
       "replacement": [
-        "                raise AssertionError('invalid sample accepted')"
+        "        for lesson,(original,old,new,edited) in CASES.items():"
       ]
     },
     {
@@ -2268,7 +2385,7 @@
       "field": "line154",
       "original": [],
       "replacement": [
-        "        print('PASS separate-TU independent counts and checksums, alternate order, invalid input and omission/partial/wrong sample controls')"
+        "            source=(EXAMPLES/(lesson+'.c')).read_text()"
       ]
     },
     {
@@ -2278,7 +2395,7 @@
       "field": "line155",
       "original": [],
       "replacement": [
-        "        if args.measure:"
+        "            require(source.count(old)==1,lesson+' unique edit')"
       ]
     },
     {
@@ -2288,7 +2405,7 @@
       "field": "line156",
       "original": [],
       "replacement": [
-        "            if platform.system() not in ('Linux','Darwin','FreeBSD'):"
+        "            p,b=work/'example.c',work/'example'"
       ]
     },
     {
@@ -2298,7 +2415,7 @@
       "field": "line157",
       "original": [],
       "replacement": [
-        "                raise SystemExit('Native POSIX clock adapter unsupported on this host; no timing result.')"
+        "            for level in levels:"
       ]
     },
     {
@@ -2308,7 +2425,7 @@
       "field": "line158",
       "original": [],
       "replacement": [
-        "            require(0<=args.rows<=2048 and 0<=args.cols<=2048 and args.rows*args.cols<=1000000 and 0<=args.seed<=96 and 1<=args.repetitions<=21,'invalid requested measurement')"
+        "                for label,code,expected in (('original',source,original),('edited',source.replace(old,new),edited)):"
       ]
     },
     {
@@ -2318,7 +2435,7 @@
       "field": "line159",
       "original": [],
       "replacement": [
-        "            b=build_driver(cc,'-O2',work,HARNESS/'scan.c',True)"
+        "                    p.write_text(code)"
       ]
     },
     {
@@ -2338,7 +2455,7 @@
       "field": "line160",
       "original": [],
       "replacement": [
-        "            print('Optional elapsed experiment (not a hardware counter): rows=',args.rows,'cols=',args.cols,'seed=',args.seed,'repetitions=',args.repetitions)"
+        "                    command(cc+FLAGS+[level,p,'-o',b])"
       ]
     },
     {
@@ -2348,7 +2465,7 @@
       "field": "line161",
       "original": [],
       "replacement": [
-        "            print('clock adapter flags: -O2 -DPERF_POSIX_CLOCK; warmups excluded')"
+        "                    require(output([b])==expected,lesson+' '+level+' '+label)"
       ]
     },
     {
@@ -2358,7 +2475,7 @@
       "field": "line162",
       "original": [],
       "replacement": [
-        "            verify_report(output([b,args.rows,args.cols,args.seed,args.repetitions]),args.rows,args.cols,args.seed,args.repetitions,True)"
+        "                    if lesson=='perf-compiler-1':"
       ]
     },
     {
@@ -2368,7 +2485,7 @@
       "field": "line163",
       "original": [],
       "replacement": [
-        "if __name__=='__main__':"
+        "                        listing=work/'listing.s'"
       ]
     },
     {
@@ -2378,7 +2495,57 @@
       "field": "line164",
       "original": [],
       "replacement": [
-        "    main()"
+        "                        command(cc+FLAGS+[level,'-S',p,'-o',listing])"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line165",
+      "original": [],
+      "replacement": [
+        "                        data=listing.read_bytes()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line166",
+      "original": [],
+      "replacement": [
+        "                        require(data and b'ordinary' in data and b'pairs' in data,'listing symbols missing')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line167",
+      "original": [],
+      "replacement": [
+        "                        print(lesson,level,label,'actual listing SHA256='+hashlib.sha256(data).hexdigest())"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line168",
+      "original": [],
+      "replacement": [
+        "                        if args.evidence_dir:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line169",
+      "original": [],
+      "replacement": [
+        "                            (args.evidence_dir/f'{lesson}-{level[1:]}-{label}.s').write_bytes(data)"
       ]
     },
     {
@@ -2395,6 +2562,106 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
+      "field": "line170",
+      "original": [],
+      "replacement": [
+        "            print('PASS independent original/edit '+('O2 guest count-only' if args.guest else 'O0/O2/O3')+':',lesson)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line171",
+      "original": [],
+      "replacement": [
+        "        require(expected_sum(33153,0)==1590546 and expected_sum(33153,1)==1590622,'closed form')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line172",
+      "original": [],
+      "replacement": [
+        "        for level in levels:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line173",
+      "original": [],
+      "replacement": [
+        "            b=build_driver(cc,level,work,HARNESS/'scan.c')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line174",
+      "original": [],
+      "replacement": [
+        "            verify_trace(output([build_trace(cc,level,work,HARNESS/'scan.c')]))"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line175",
+      "original": [],
+      "replacement": [
+        "            for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line176",
+      "original": [],
+      "replacement": [
+        "                verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line177",
+      "original": [],
+      "replacement": [
+        "            for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line178",
+      "original": [],
+      "replacement": [
+        "                result=subprocess.run([str(b),*map(str,invalid)],capture_output=True,text=True,timeout=10)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line179",
+      "original": [],
+      "replacement": [
+        "                require(result.returncode==2 and not result.stdout,'invalid extent accepted')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
       "field": "line18",
       "original": [],
       "replacement": [
@@ -2405,10 +2672,210 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
+      "field": "line180",
+      "original": [],
+      "replacement": [
+        "        # All mutants are real changes of the shared kernel source."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line181",
+      "original": [],
+      "replacement": [
+        "        source=(HARNESS/'scan.c').read_text()"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line182",
+      "original": [],
+      "replacement": [
+        "        bad=work/'bad.c'"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line183",
+      "original": [],
+      "replacement": [
+        "        mutation=source.replace('j < cols; ++j) VISIT','j + 1 < cols; ++j) VISIT',1)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line184",
+      "original": [],
+      "replacement": [
+        "        require(mutation!=source,'omission mutation anchor')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line185",
+      "original": [],
+      "replacement": [
+        "        bad.write_text(mutation)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line186",
+      "original": [],
+      "replacement": [
+        "        b=build_driver(cc,'-O2',work,bad)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line187",
+      "original": [],
+      "replacement": [
+        "        result=subprocess.run([str(b),'3','4','5','2'],capture_output=True,text=True,timeout=10)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line188",
+      "original": [],
+      "replacement": [
+        "        require(result.returncode==1 and 'mismatch' in result.stderr,'omission not rejected')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line189",
+      "original": [],
+      "replacement": [
+        "        mutants=("
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
       "field": "line19",
       "original": [],
       "replacement": [
         "                      'row=86 visits=12\\ncolumn=86 visits=12'),"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line190",
+      "original": [],
+      "replacement": [
+        "            ('row-for-column', 'else if (order == COLUMN_ORDER) {\\n        for (size_t j = 0; j < cols; ++j)\\n            for (size_t i = 0; i < rows; ++i)',"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line191",
+      "original": [],
+      "replacement": [
+        "             'else if (order == COLUMN_ORDER) {\\n        for (size_t i = 0; i < rows; ++i)\\n            for (size_t j = 0; j < cols; ++j)'),"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line192",
+      "original": [],
+      "replacement": [
+        "            ('wrong tile order','for (size_t i = rb; i < re; ++i)\\n                    for (size_t j = cb; j < ce; ++j)',"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line193",
+      "original": [],
+      "replacement": [
+        "             'for (size_t j = cb; j < ce; ++j)\\n                    for (size_t i = rb; i < re; ++i)'),"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line194",
+      "original": [],
+      "replacement": [
+        "            ('duplicate/omission','for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j);',"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line195",
+      "original": [],
+      "replacement": [
+        "             'for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j==97?0:i*cols+j);'),"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line196",
+      "original": [],
+      "replacement": [
+        "        )"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line197",
+      "original": [],
+      "replacement": [
+        "        for label,old,new in mutants:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line198",
+      "original": [],
+      "replacement": [
+        "            require(source.count(old)==1,label+' mutation anchor')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line199",
+      "original": [],
+      "replacement": [
+        "            bad.write_text(source.replace(old,new))"
       ]
     },
     {
@@ -2435,10 +2902,210 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
+      "field": "line200",
+      "original": [],
+      "replacement": [
+        "            # The old aggregate-only oracle accepts every mutant on 17x33."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line201",
+      "original": [],
+      "replacement": [
+        "            # Indices 0 and 97 contain the same value under the actual driver."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line202",
+      "original": [],
+      "replacement": [
+        "            b=build_driver(cc,'-O2',work,bad)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line203",
+      "original": [],
+      "replacement": [
+        "            verify_report(output([b,17,33,5,3]),17,33,5,3,False)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line204",
+      "original": [],
+      "replacement": [
+        "            # Constant values give identical sum and count even with a duplicate."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line205",
+      "original": [],
+      "replacement": [
+        "            # The C trace driver succeeds on aggregate checks before Python rejects."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line206",
+      "original": [],
+      "replacement": [
+        "            trace=output([build_trace(cc,'-O2',work,bad)])"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line207",
+      "original": [],
+      "replacement": [
+        "            try:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line208",
+      "original": [],
+      "replacement": [
+        "                verify_trace(trace)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line209",
+      "original": [],
+      "replacement": [
+        "            except AssertionError as error:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
       "field": "line21",
       "original": [],
       "replacement": [
         "                      '{15,5,8}', '{15,5,11}',"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line210",
+      "original": [],
+      "replacement": [
+        "                require(str(error) in ('wrong logical coordinate order','trace not exact once-only coverage'),"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line211",
+      "original": [],
+      "replacement": [
+        "                        label+' failed for a reason other than coordinates')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line212",
+      "original": [],
+      "replacement": [
+        "                print('PASS coordinate negative control:',label,'aggregate accepted, coordinates rejected')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line213",
+      "original": [],
+      "replacement": [
+        "            else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line214",
+      "original": [],
+      "replacement": [
+        "                raise AssertionError(label+' accepted')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line215",
+      "original": [],
+      "replacement": [
+        "        print('PASS shared kernel untimed logical coordinates and exact once-only coverage')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line216",
+      "original": [],
+      "replacement": [
+        "        # Evidence parser must reject a faster wrong sample or partial record."
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line217",
+      "original": [],
+      "replacement": [
+        "        sample='clock=CLOCK_MONOTONIC resolution_ns=1\\ntrial=0 order=row visits=5 checksum=14 elapsed_ns=1'"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line218",
+      "original": [],
+      "replacement": [
+        "        for bad_report in (sample, sample+'\\ntrial=0 order=column visits=5 checksum=10 elapsed_ns=2\\ntrial=0 order=tile visits=5 checksum=10 elapsed_ns=3'):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line219",
+      "original": [],
+      "replacement": [
+        "            try:"
       ]
     },
     {
@@ -2455,10 +3122,170 @@
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
+      "field": "line220",
+      "original": [],
+      "replacement": [
+        "                verify_report(bad_report,1,5,0,1,True)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line221",
+      "original": [],
+      "replacement": [
+        "            except AssertionError:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line222",
+      "original": [],
+      "replacement": [
+        "                pass"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line223",
+      "original": [],
+      "replacement": [
+        "            else:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line224",
+      "original": [],
+      "replacement": [
+        "                raise AssertionError('invalid sample accepted')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line225",
+      "original": [],
+      "replacement": [
+        "        print('PASS separate-TU independent counts and checksums, rotating order, invalid input and omission/partial/wrong sample controls')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line226",
+      "original": [],
+      "replacement": [
+        "        if args.measure:"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line227",
+      "original": [],
+      "replacement": [
+        "            if platform.system() not in ('Linux','Darwin','FreeBSD'):"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line228",
+      "original": [],
+      "replacement": [
+        "                raise SystemExit('Native POSIX clock adapter unsupported on this host; no timing result.')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line229",
+      "original": [],
+      "replacement": [
+        "            require(0<=args.rows<=2048 and 0<=args.cols<=2048 and args.rows*args.cols<=1000000 and 0<=args.seed<=96 and 1<=args.repetitions<=21,'invalid requested measurement')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
       "field": "line23",
       "original": [],
       "replacement": [
         "    'perf-method-3': ('extent=1 size=12\\noverflow=0 retained=12\\nempty=1 size=0\\nelapsed=1 ticks=5\\nreversed=0 retained=5\\nfailed=0 retained=5\\nzero=1 ticks=0',"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line230",
+      "original": [],
+      "replacement": [
+        "            b=build_driver(cc,'-O2',work,HARNESS/'scan.c',True)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line231",
+      "original": [],
+      "replacement": [
+        "            print('Optional elapsed experiment (not a hardware counter): rows=',args.rows,'cols=',args.cols,'seed=',args.seed,'repetitions=',args.repetitions)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line232",
+      "original": [],
+      "replacement": [
+        "            print('clock adapter flags: -O2 -DPERF_POSIX_CLOCK; warmups excluded')"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line233",
+      "original": [],
+      "replacement": [
+        "            verify_report(output([b,args.rows,args.cols,args.seed,args.repetitions]),args.rows,args.cols,args.seed,args.repetitions,True)"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line234",
+      "original": [],
+      "replacement": [
+        "if __name__=='__main__':"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "tools/check_performance.py",
+      "field": "line235",
+      "original": [],
+      "replacement": [
+        "    main()"
       ]
     },
     {
@@ -2838,7 +3665,7 @@
       "field": "line62",
       "original": [],
       "replacement": [
-        "        orders = ('row','column','tile') if trial % 2 == 0 else ('tile','column','row')"
+        "        positions = ('row','column','tile')"
       ]
     },
     {
@@ -2848,7 +3675,7 @@
       "field": "line63",
       "original": [],
       "replacement": [
-        "        for order in orders:"
+        "        orders = positions[trial%3:] + positions[:trial%3]"
       ]
     },
     {
@@ -2858,7 +3685,7 @@
       "field": "line64",
       "original": [],
       "replacement": [
-        "            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={expected_sum(rows*cols,seed)}'"
+        "        for order in orders:"
       ]
     },
     {
@@ -2868,7 +3695,7 @@
       "field": "line65",
       "original": [],
       "replacement": [
-        "            line = lines[index]"
+        "            prefix = f'trial={trial} order={order} visits={rows*cols} checksum={expected_sum(rows*cols,seed)}'"
       ]
     },
     {
@@ -2878,7 +3705,7 @@
       "field": "line66",
       "original": [],
       "replacement": [
-        "            index += 1"
+        "            line = lines[index]"
       ]
     },
     {
@@ -2888,7 +3715,7 @@
       "field": "line67",
       "original": [],
       "replacement": [
-        "            if measured:"
+        "            index += 1"
       ]
     },
     {
@@ -2898,7 +3725,7 @@
       "field": "line68",
       "original": [],
       "replacement": [
-        "                match = re.fullmatch(re.escape(prefix) + r' elapsed_ns=([0-9]+)', line)"
+        "            if measured:"
       ]
     },
     {
@@ -2908,7 +3735,7 @@
       "field": "line69",
       "original": [],
       "replacement": [
-        "                require(match, 'wrong result, order, or duration: '+line)"
+        "                match = re.fullmatch(re.escape(prefix) + r' elapsed_ns=([0-9]+)', line)"
       ]
     },
     {
@@ -2928,7 +3755,7 @@
       "field": "line70",
       "original": [],
       "replacement": [
-        "                samples[order].append(int(match[1]))"
+        "                require(match, 'wrong result, order, or duration: '+line)"
       ]
     },
     {
@@ -2938,7 +3765,7 @@
       "field": "line71",
       "original": [],
       "replacement": [
-        "            else:"
+        "                samples[order].append(int(match[1]))"
       ]
     },
     {
@@ -2948,7 +3775,7 @@
       "field": "line72",
       "original": [],
       "replacement": [
-        "                require(line == prefix, 'wrong result or order: '+line)"
+        "            else:"
       ]
     },
     {
@@ -2958,7 +3785,7 @@
       "field": "line73",
       "original": [],
       "replacement": [
-        "    if measured:"
+        "                require(line == prefix, 'wrong result or order: '+line)"
       ]
     },
     {
@@ -2968,7 +3795,7 @@
       "field": "line74",
       "original": [],
       "replacement": [
-        "        print(lines[0])"
+        "    if measured:"
       ]
     },
     {
@@ -2978,7 +3805,7 @@
       "field": "line75",
       "original": [],
       "replacement": [
-        "        for order, values in samples.items():"
+        "        print(lines[0])"
       ]
     },
     {
@@ -2988,7 +3815,7 @@
       "field": "line76",
       "original": [],
       "replacement": [
-        "            med = sorted(values)[len(values)//2] if len(values)%2 else statistics.median(values)"
+        "        for order, values in samples.items():"
       ]
     },
     {
@@ -2998,7 +3825,7 @@
       "field": "line77",
       "original": [],
       "replacement": [
-        "            print(f'{order}: samples_ns={values} median_ns={med} range_ns={max(values)-min(values)}')"
+        "            med = sorted(values)[len(values)//2] if len(values)%2 else statistics.median(values)"
       ]
     },
     {
@@ -3008,7 +3835,7 @@
       "field": "line78",
       "original": [],
       "replacement": [
-        "            if min(values)==0:"
+        "            print(f'{order}: samples_ns={values} median_ns={med} range_ns={max(values)-min(values)}')"
       ]
     },
     {
@@ -3018,7 +3845,7 @@
       "field": "line79",
       "original": [],
       "replacement": [
-        "                print('Zero interval: a positive duration was not resolved; no rate inferred.')"
+        "            if min(values)==0:"
       ]
     },
     {
@@ -3038,17 +3865,17 @@
       "field": "line80",
       "original": [],
       "replacement": [
-        "    return samples"
+        "                print('Zero interval: a positive duration was not resolved; no rate inferred.')"
       ]
     },
     {
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
-      "field": "line82",
+      "field": "line81",
       "original": [],
       "replacement": [
-        "def build_driver(cc, level, work, kernel, measured=False):"
+        "    return samples"
       ]
     },
     {
@@ -3058,7 +3885,7 @@
       "field": "line83",
       "original": [],
       "replacement": [
-        "    obj, binary = work/'scan.o', work/'scan'"
+        "def build_driver(cc, level, work, kernel, measured=False):"
       ]
     },
     {
@@ -3068,7 +3895,7 @@
       "field": "line84",
       "original": [],
       "replacement": [
-        "    command(cc+FLAGS+[level,'-c',kernel,'-I',HARNESS,'-o',obj])"
+        "    obj, binary = work/'scan.o', work/'scan'"
       ]
     },
     {
@@ -3078,7 +3905,7 @@
       "field": "line85",
       "original": [],
       "replacement": [
-        "    command(cc+FLAGS+[level]+(['-DPERF_POSIX_CLOCK'] if measured else [])+"
+        "    command(cc+FLAGS+[level,'-c',kernel,'-I',HARNESS,'-o',obj])"
       ]
     },
     {
@@ -3088,7 +3915,7 @@
       "field": "line86",
       "original": [],
       "replacement": [
-        "            [HARNESS/'driver.c',obj,'-I',HARNESS,'-o',binary])"
+        "    command(cc+FLAGS+[level]+(['-DPERF_POSIX_CLOCK'] if measured else [])+"
       ]
     },
     {
@@ -3098,17 +3925,17 @@
       "field": "line87",
       "original": [],
       "replacement": [
-        "    return binary"
+        "            [HARNESS/'driver.c',obj,'-I',HARNESS,'-o',binary])"
       ]
     },
     {
       "chapter": "perf-compiler",
       "route": "#/chapter/perf-compiler/practice",
       "source": "tools/check_performance.py",
-      "field": "line89",
+      "field": "line88",
       "original": [],
       "replacement": [
-        "def main():"
+        "    return binary"
       ]
     },
     {
@@ -3128,7 +3955,7 @@
       "field": "line90",
       "original": [],
       "replacement": [
-        "    parser = argparse.ArgumentParser(description=__doc__)"
+        "# Literal partial-tile fixture, independent from the C loop implementation."
       ]
     },
     {
@@ -3138,7 +3965,7 @@
       "field": "line91",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--compiler',default='gcc')"
+        "SMALL_ORDERS = ("
       ]
     },
     {
@@ -3148,7 +3975,7 @@
       "field": "line92",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--guest',action='store_true',help='Count-only O2 checks in Browser Linux; no timing evidence.')"
+        "    [0,1,2,3,4,5,6,7,8,9,10,11],"
       ]
     },
     {
@@ -3158,7 +3985,7 @@
       "field": "line93",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--measure',action='store_true',help='Optional actual native POSIX host, not physical timing from Browser Linux.')"
+        "    [0,4,8,1,5,9,2,6,10,3,7,11],"
       ]
     },
     {
@@ -3168,7 +3995,7 @@
       "field": "line94",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--rows',type=int,default=257)"
+        "    [0,1,2,4,5,6,3,7,8,9,10,11],"
       ]
     },
     {
@@ -3178,7 +4005,7 @@
       "field": "line95",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--cols',type=int,default=129)"
+        ")"
       ]
     },
     {
@@ -3188,17 +4015,7 @@
       "field": "line96",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--seed',type=int,default=0)"
-      ]
-    },
-    {
-      "chapter": "perf-compiler",
-      "route": "#/chapter/perf-compiler/practice",
-      "source": "tools/check_performance.py",
-      "field": "line97",
-      "original": [],
-      "replacement": [
-        "    parser.add_argument('--repetitions',type=int,default=5)"
+        "TRACE_FIXTURES = ((3,4,2,3),(17,33,16,32),(0,4,2,3))"
       ]
     },
     {
@@ -3208,7 +4025,7 @@
       "field": "line98",
       "original": [],
       "replacement": [
-        "    parser.add_argument('--evidence-dir',type=pathlib.Path,help='New directory for actual compiler listings; existing paths are not overwritten.')"
+        "def expected_coordinates(rows, cols, tr, tc):"
       ]
     },
     {
@@ -3218,7 +4035,7 @@
       "field": "line99",
       "original": [],
       "replacement": [
-        "    args=parser.parse_args()"
+        "    if (rows,cols,tr,tc)==TRACE_FIXTURES[0]:"
       ]
     },
     {
@@ -4574,7 +5391,8 @@
       "replacement": [
         "Use a fixed array of twelve flags for this finite 3×4 fixture.",
         "Accept only positive tile sizes and bound each step by the remaining span.",
-        "Every visited coordinate must be new; count the flags after the traversal.",
+        "Each in-bounds coordinate must be new: mark its flag and increment the visit count during traversal.",
+        "Uniqueness and the correct cardinality establish coverage.",
         "Empty dimensions are valid and produce zero visits.",
         "A larger-than-matrix tile visits the whole input once.",
         "This checker reports logical invariants, not cache behavior."
@@ -4588,7 +5406,8 @@
       "original": [],
       "replacement": [
         "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions.",
-        "Keep the input fixed, alternate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration."
+        "Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration.",
+        "The separate untimed trace observes the same kernel’s logical index order, not physical load order."
       ]
     },
     {
@@ -5744,7 +6563,7 @@
         "The verifier checks a required trial count, each checksum, and each visit count.",
         "Only after correctness succeeds does it summarize elapsed units.",
         "Sort the small three-element copied set and report the median and range.",
-        "In an actual experiment, collect independent warm-ups separately, alternate run order, record input and configuration, and retain all samples.",
+        "In an actual experiment, collect independent warm-ups separately, rotate run order, record input and configuration, and retain all samples.",
         "A faster wrong result must be rejected, not ranked."
       ]
     },

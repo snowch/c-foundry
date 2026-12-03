@@ -102,6 +102,8 @@ const states=[
    await expect(other.locator('#topic-feedback')).toContainText('Not quite.');assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
    await page.reload();assert.equal(await editor.inputValue(),edited);await expect(page.locator('[data-perf-transfer]')).toHaveText('Transfer checked previously in this browser.');
    if(route==='perf-locality/2'){
+    await expect(page.locator('.topic-content')).toContainText('mark its flag and increment the visit count during traversal');
+    await expect(page.locator('.topic-content')).toContainText('Uniqueness and the correct cardinality establish coverage.');
     const tools=page.locator('#editor-tools');if(!await tools.evaluate(e=>e.open))await tools.locator('summary').click();
     const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#download-button').click()]);assert.equal(fs.readFileSync(await dl.path(),'utf8'),edited);
    }

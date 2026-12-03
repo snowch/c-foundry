@@ -141,7 +141,9 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    for(const cc of ['gcc','clang']){
     await runTinydbStage(send,frame,perfReport,'performance_'+cc,'python3 -u tools/check_performance.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/performance-guest.json',lines=>{
      for(const id of ['perf-method-1','perf-method-2','perf-method-3','perf-compiler-1','perf-compiler-2','perf-locality-1','perf-locality-2'])assert.equal(lines.filter(line=>line==='PASS independent original/edit O2 guest count-only: '+id).length,1);
-     assert.equal(lines.filter(line=>line==='PASS separate-TU independent counts and checksums, alternate order, invalid input and omission/partial/wrong sample controls').length,1);
+     assert.equal(lines.filter(line=>line==='PASS separate-TU independent counts and checksums, rotating order, invalid input and omission/partial/wrong sample controls').length,1);
+     assert.equal(lines.filter(line=>line==='PASS shared kernel untimed logical coordinates and exact once-only coverage').length,1);
+     for(const mutant of ['row-for-column','wrong tile order','duplicate/omission'])assert.equal(lines.filter(line=>line==='PASS coordinate negative control: '+mutant+' aggregate accepted, coordinates rejected').length,1);
      assert.equal(lines.filter(line=>line.startsWith('perf-compiler-1 -O2 ')).length,2);
      assert.equal(lines.filter(line=>line.startsWith('Optional elapsed experiment')||line.startsWith('clock=CLOCK_MONOTONIC')||line.includes('samples_ns=')).length,0);
     });

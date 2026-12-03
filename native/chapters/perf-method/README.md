@@ -101,7 +101,7 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Check every trial before comparing durations. Repeated trials expose variation instead of turning a single observation into a claim.
 
-These are fixed illustrative records, not measured data. The verifier checks a required trial count, each checksum, and each visit count. Only after correctness succeeds does it summarize elapsed units. Sort the small three-element copied set and report the median and range. In an actual experiment, collect independent warm-ups separately, alternate run order, record input and configuration, and retain all samples. A faster wrong result must be rejected, not ranked.
+These are fixed illustrative records, not measured data. The verifier checks a required trial count, each checksum, and each visit count. Only after correctness succeeds does it summarize elapsed units. Sort the small three-element copied set and report the median and range. In an actual experiment, collect independent warm-ups separately, rotate run order, record input and configuration, and retain all samples. A faster wrong result must be rejected, not ranked.
 
 ### main.c
 

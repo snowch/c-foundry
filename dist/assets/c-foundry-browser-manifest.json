@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1456025,
-  "sha256": "7b904892040b479345d406799f7acb9f7073bf9efb28b788a370b22c4f5e1103",
+  "bytes": 1457944,
+  "sha256": "da92965f981890fa09ac40195f2fde00da5fd584575ec2abc71ab0a4544d5d26",
   "files": [
     {
       "path": "LICENSE",
@@ -1081,13 +1081,13 @@
     },
     {
       "path": "native/chapters/perf-locality/README.md",
-      "bytes": 11295,
-      "sha256": "cd8bc3b456a3505e79a75ec6bd7abc1ba204b9ecc4543b4784d51cfab2a0591d"
+      "bytes": 11479,
+      "sha256": "10379cb8dd3be01993303cdaec86be705965507ca187fc90b0379b26153ee94e"
     },
     {
       "path": "native/chapters/perf-method/README.md",
-      "bytes": 13801,
-      "sha256": "c935a7dd25b1c6cd40616677efadf38a1de2a3cda9e5241aa9c4b3c994214cb0"
+      "bytes": 13798,
+      "sha256": "8647ca769bfbb2302f101a20d4f38bf9114e488a334472fa37ee8b7062314a6c"
     },
     {
       "path": "native/chapters/persistence/README.md",
@@ -4746,23 +4746,28 @@
     },
     {
       "path": "native/performance-checks/README.md",
-      "bytes": 1586,
-      "sha256": "c0f02fdfdc64470f783d01a14cf4735abb2969a22ab8c5c476cab9c107bf76cb"
+      "bytes": 2308,
+      "sha256": "d6484e618d485d938aa74bc7824510b3c6e5d0f1d69069035db7df762c522372"
     },
     {
       "path": "native/performance-checks/driver.c",
-      "bytes": 3407,
-      "sha256": "138d966c68b91799d292c50c76249a80efa8d882cb1597c413fbfa8879a738e8"
+      "bytes": 3412,
+      "sha256": "9076258c630705534bc7f35e4215182dcbda7870627ad9529f261506fc7eac8a"
     },
     {
       "path": "native/performance-checks/scan.c",
-      "bytes": 1411,
-      "sha256": "aa2e70eb4d706f3e2ab06df93239397a1f5a33b065386b024c1968f4b8a8784f"
+      "bytes": 1757,
+      "sha256": "2f3370850ddc6a4864e194c44d5d741bf16c3fcf6fef465903808f1bf874c709"
     },
     {
       "path": "native/performance-checks/scan.h",
       "bytes": 466,
       "sha256": "d2b08ab8986cf9ab0df3906f1753cd78610e56cb40d6e72d1e56ddeb1bb40702"
+    },
+    {
+      "path": "native/performance-checks/trace_driver.c",
+      "bytes": 876,
+      "sha256": "c700b1fb5128b2f8e29ebe02c94309bccb313f71c80f07c183d7e73808d80ba8"
     },
     {
       "path": "native/portability/README.md",
@@ -5281,8 +5286,8 @@
     },
     {
       "path": "tools/check_performance.py",
-      "bytes": 9982,
-      "sha256": "1e828c3a451568526410ba99549225a6f9bdb7613985576ffb755742241ef629"
+      "bytes": 13844,
+      "sha256": "461124fe7c0fa1e550604fa5528516894ffbdcfd6e047a52553251c2009c53ff"
     },
     {
       "path": "tools/check_portability.py",

@@ -4,7 +4,14 @@ The same initialized flat allocation is scanned in row, column and bounded
 16×32 tile order. A distinct kernel translation unit is compiled separately
 without LTO, and every result and visit count is consumed and checked.
 Allocation, initialization, warm-up and output happen outside each timed
-interval. The public kernel contract requires an initialized array of the
+interval. An independently compiled untimed variant defines PERF_TRACE to
+observe the very same index visits; the ordinary and timed variants contain
+no trace calls, buffers or trace computation. Literal 3×4 partial 2×3 tile
+coordinates, an independently ranked 17×33 partial 16×32 tile fixture and
+empty input establish order and once-only coverage. Row-for-column, wrong
+tile order and duplicate/omission mutants preserve aggregate evidence on
+constant values but fail the coordinate oracle. This is logical source
+order, not proof of physical load order. The public kernel contract requires an initialized array of the
 declared extent; the driver validates dimensions and allocation before use.
 
 From the repository root run `python3 tools/check_performance.py --compiler gcc`.
@@ -19,6 +26,8 @@ use fixed logical counts and synthetic timestamps, not hardware timing.
 
 Valid dimensions are 0–2048 with at most one million elements; seed 0–96 and
 1–21 repetitions. The checker validates the exact independent arithmetic
-checksum and visits, all trials and order. A zero interval is valid but does
+checksum and visits, all trials and order. The three run positions rotate; multiples of three
+repetitions balance position counts, but finite samples, fixed warm-up
+order and machine state may still bias results. A zero interval is valid but does
 not establish a rate. Do not compare performance on incorrect output, ignore
 slow samples, or claim a cache miss count or guaranteed speedup from a listing.

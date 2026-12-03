@@ -2,7 +2,7 @@
   "baseline": "78314ecc62b36b095cfc5588915bc4527371ca6c",
   "chapter": 48,
   "part": 10,
-  "reviewedItems": 217,
+  "reviewedItems": 219,
   "routes": {
     "#/chapter/perf-locality": {
       "prerequisites": [
@@ -20,7 +20,7 @@
       "prerequisites": [
         "Complete performance method and compiler evidence; understand flat array indexing and bounds."
       ],
-      "reviewedItems": 48
+      "reviewedItems": 50
     },
     "#/chapter/perf-locality/practice": {
       "prerequisites": [
@@ -163,7 +163,7 @@
     {"route": "#/chapter/perf-locality/1", "source": "dist/readings.js", "field": "sourceTrace.outputLabel.0", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Modeled output"]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/course.js", "field": "topics.2.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Verify partial tiles and coverage"]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Check the full coordinate coverage of every tile size before interpreting performance."], ["a2", "add", null, "A sum alone can hide a missed or repeated position."]]},
-    {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Use a fixed array of twelve flags for this finite 3×4 fixture."], ["a2", "add", null, "Accept only positive tile sizes and bound each step by the remaining span."], ["a3", "add", null, "Every visited coordinate must be new; count the flags after the traversal."], ["a4", "add", null, "Empty dimensions are valid and produce zero visits."], ["a5", "add", null, "A larger-than-matrix tile visits the whole input once."], ["a6", "add", null, "This checker reports logical invariants, not cache behavior."]]},
+    {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Use a fixed array of twelve flags for this finite 3×4 fixture."], ["a2", "add", null, "Accept only positive tile sizes and bound each step by the remaining span."], ["a3", "add", null, "Each in-bounds coordinate must be new: mark its flag and increment the visit count during traversal."], ["a4", "add", null, "Uniqueness and the correct cardinality establish coverage."], ["a5", "add", null, "Empty dimensions are valid and produce zero visits."], ["a6", "add", null, "A larger-than-matrix tile visits the whole input once."], ["a7", "add", null, "This checker reports logical invariants, not cache behavior."]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.code.output.line31", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "odd edges=%d visits=%zu\\n"]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.code.output.line33", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "one=%d visits=%zu\\n"]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.code.output.line35", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "large=%d visits=%zu\\n"]]},
@@ -179,7 +179,7 @@
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.choices.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "It increases cache capacity"]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.why", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "The computed end is bounded by the remaining columns and strictly greater for a positive tile size."]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.tryit", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Change only the first check(3,4,2,3,&n) to check(3,3,2,3,&n)."], ["a2", "add", null, "Predict 9 distinct visits."]]},
-    {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.extension", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions."], ["a2", "add", null, "Keep the input fixed, alternate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration."]]},
+    {"route": "#/chapter/perf-locality/2", "source": "dist/part11.js", "field": "topics.2.extension", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "On a supported native POSIX host run the separate --measure harness with explicit dimensions and repetitions."], ["a2", "add", null, "Keep the input fixed, rotate traversal order, report median/range and exact checksums; interpret native timings only for that recorded configuration."], ["a3", "add", null, "The separate untimed trace observes the same kernel’s logical index order, not physical load order."]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/references.js", "field": "links.arrays.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: arrays"]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/references.js", "field": "links.arrays.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Check array bounds, element types, and array-to-pointer conversion."]]},
     {"route": "#/chapter/perf-locality/2", "source": "dist/references.js", "field": "links.pointers.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: pointers"]]},

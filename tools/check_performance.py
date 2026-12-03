@@ -59,7 +59,8 @@ def verify_report(text, rows, cols, seed, reps, measured):
     samples = {order: [] for order in ('row','column','tile')}
     index = 1
     for trial in range(reps):
-        orders = ('row','column','tile') if trial % 2 == 0 else ('tile','column','row')
+        positions = ('row','column','tile')
+        orders = positions[trial%3:] + positions[:trial%3]
         for order in orders:
             prefix = f'trial={trial} order={order} visits={rows*cols} checksum={expected_sum(rows*cols,seed)}'
             line = lines[index]
@@ -84,6 +85,46 @@ def build_driver(cc, level, work, kernel, measured=False):
     command(cc+FLAGS+[level,'-c',kernel,'-I',HARNESS,'-o',obj])
     command(cc+FLAGS+[level]+(['-DPERF_POSIX_CLOCK'] if measured else [])+
             [HARNESS/'driver.c',obj,'-I',HARNESS,'-o',binary])
+    return binary
+
+# Literal partial-tile fixture, independent from the C loop implementation.
+SMALL_ORDERS = (
+    [0,1,2,3,4,5,6,7,8,9,10,11],
+    [0,4,8,1,5,9,2,6,10,3,7,11],
+    [0,1,2,4,5,6,3,7,8,9,10,11],
+)
+TRACE_FIXTURES = ((3,4,2,3),(17,33,16,32),(0,4,2,3))
+
+def expected_coordinates(rows, cols, tr, tc):
+    if (rows,cols,tr,tc)==TRACE_FIXTURES[0]:
+        return SMALL_ORDERS
+    # Rank every coordinate by independent lexicographic order keys, not
+    # by reimplementing the kernel's nested block-boundary loops.
+    indices=range(rows*cols)
+    def tile_key(i):
+        r,c=divmod(i,cols)
+        return r//tr,c//tc,r,c
+    return (list(indices), sorted(indices,key=lambda i: (i%cols,i//cols)),
+            sorted(indices,key=tile_key))
+
+def verify_trace(text):
+    lines=text.splitlines()
+    require(len(lines)==2*3*len(TRACE_FIXTURES),'missing or extra trace records')
+    for fixture_index,(rows,cols,tr,tc) in enumerate(TRACE_FIXTURES):
+        for order,expected in enumerate(expected_coordinates(rows,cols,tr,tc)):
+            line=lines[2*(3*fixture_index+order)]
+            prefix=f'trace {rows}x{cols} tile={tr}x{tc} order={order}:'
+            require(line.startswith(prefix),'wrong trace identity')
+            actual=[int(v) for v in line[len(prefix):].split()]
+            require(lines[2*(3*fixture_index+order)+1]==f'sum={7*rows*cols} visits={rows*cols}',
+                    'trace aggregate mismatch')
+            require(sorted(actual)==list(range(rows*cols)),'trace not exact once-only coverage')
+            require(actual==expected,'wrong logical coordinate order')
+
+def build_trace(cc,level,work,kernel):
+    obj,binary=work/'trace.o',work/'trace'
+    command(cc+FLAGS+[level,'-DPERF_TRACE','-c',kernel,'-I',HARNESS,'-o',obj])
+    command(cc+FLAGS+[level,HARNESS/'trace_driver.c',obj,'-I',HARNESS,'-o',binary])
     return binary
 
 def main():
@@ -130,18 +171,48 @@ def main():
         require(expected_sum(33153,0)==1590546 and expected_sum(33153,1)==1590622,'closed form')
         for level in levels:
             b=build_driver(cc,level,work,HARNESS/'scan.c')
+            verify_trace(output([build_trace(cc,level,work,HARNESS/'scan.c')]))
             for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):
                 verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)
             for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):
                 result=subprocess.run([str(b),*map(str,invalid)],capture_output=True,text=True,timeout=10)
                 require(result.returncode==2 and not result.stdout,'invalid extent accepted')
-        # Real omission mutant remains within bounds; the independent harness rejects it.
-        mutation=(HARNESS/'scan.c').read_text().replace('j < cols; ++j) { r.sum', 'j + 1 < cols; ++j) { r.sum',1)
-        require(mutation!=(HARNESS/'scan.c').read_text(),'mutation anchor')
-        bad=work/'bad.c';bad.write_text(mutation)
+        # All mutants are real changes of the shared kernel source.
+        source=(HARNESS/'scan.c').read_text()
+        bad=work/'bad.c'
+        mutation=source.replace('j < cols; ++j) VISIT','j + 1 < cols; ++j) VISIT',1)
+        require(mutation!=source,'omission mutation anchor')
+        bad.write_text(mutation)
         b=build_driver(cc,'-O2',work,bad)
         result=subprocess.run([str(b),'3','4','5','2'],capture_output=True,text=True,timeout=10)
         require(result.returncode==1 and 'mismatch' in result.stderr,'omission not rejected')
+        mutants=(
+            ('row-for-column', 'else if (order == COLUMN_ORDER) {\n        for (size_t j = 0; j < cols; ++j)\n            for (size_t i = 0; i < rows; ++i)',
+             'else if (order == COLUMN_ORDER) {\n        for (size_t i = 0; i < rows; ++i)\n            for (size_t j = 0; j < cols; ++j)'),
+            ('wrong tile order','for (size_t i = rb; i < re; ++i)\n                    for (size_t j = cb; j < ce; ++j)',
+             'for (size_t j = cb; j < ce; ++j)\n                    for (size_t i = rb; i < re; ++i)'),
+            ('duplicate/omission','for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j);',
+             'for (size_t j = 0; j < cols; ++j) VISIT(i*cols+j==97?0:i*cols+j);'),
+        )
+        for label,old,new in mutants:
+            require(source.count(old)==1,label+' mutation anchor')
+            bad.write_text(source.replace(old,new))
+            # The old aggregate-only oracle accepts every mutant on 17x33.
+            # Indices 0 and 97 contain the same value under the actual driver.
+            b=build_driver(cc,'-O2',work,bad)
+            verify_report(output([b,17,33,5,3]),17,33,5,3,False)
+            # Constant values give identical sum and count even with a duplicate.
+            # The C trace driver succeeds on aggregate checks before Python rejects.
+            trace=output([build_trace(cc,'-O2',work,bad)])
+            try:
+                verify_trace(trace)
+            except AssertionError as error:
+                require(str(error) in ('wrong logical coordinate order','trace not exact once-only coverage'),
+                        label+' failed for a reason other than coordinates')
+                print('PASS coordinate negative control:',label,'aggregate accepted, coordinates rejected')
+            else:
+                raise AssertionError(label+' accepted')
+        print('PASS shared kernel untimed logical coordinates and exact once-only coverage')
         # Evidence parser must reject a faster wrong sample or partial record.
         sample='clock=CLOCK_MONOTONIC resolution_ns=1\ntrial=0 order=row visits=5 checksum=14 elapsed_ns=1'
         for bad_report in (sample, sample+'\ntrial=0 order=column visits=5 checksum=10 elapsed_ns=2\ntrial=0 order=tile visits=5 checksum=10 elapsed_ns=3'):
@@ -151,7 +222,7 @@ def main():
                 pass
             else:
                 raise AssertionError('invalid sample accepted')
-        print('PASS separate-TU independent counts and checksums, alternate order, invalid input and omission/partial/wrong sample controls')
+        print('PASS separate-TU independent counts and checksums, rotating order, invalid input and omission/partial/wrong sample controls')
         if args.measure:
             if platform.system() not in ('Linux','Darwin','FreeBSD'):
                 raise SystemExit('Native POSIX clock adapter unsupported on this host; no timing result.')
