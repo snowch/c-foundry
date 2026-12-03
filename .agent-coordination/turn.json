@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 131,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T19:19:58.493Z",
+  "epoch": 132,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T20:18:43.707Z",
   "role": "review",
-  "started_at": "2026-12-03T19:19:58.493Z",
-  "heartbeat_at": "2026-12-03T19:20:08.453Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T19:20:08.453Z",
-  "outcome": "Checkpoint 9 main deploy succeeded and hosted recovery logs inspected; published evidence; public manifest unavailable. #131 12/16 gates passed, three running, aggregate pending; no merge.",
+  "started_at": "2026-12-03T20:18:43.707Z",
+  "heartbeat_at": "2026-12-03T20:18:43.707Z",
+  "expires_at": "2026-12-03T20:38:43.707Z",
+  "finished_at": null,
+  "outcome": "Review #131 final CI and guarded merge",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -475,5 +475,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T19:20:08.453Z"
+  "updated_at": "2026-12-03T20:18:43.707Z"
 }
