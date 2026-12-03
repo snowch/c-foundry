@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 130,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T18:17:23.626Z",
   "role": "review",
   "started_at": "2026-12-03T18:17:23.626Z",
-  "heartbeat_at": "2026-12-03T18:17:23.626Z",
-  "expires_at": "2026-12-03T18:37:23.626Z",
-  "finished_at": null,
-  "outcome": "Review current PR #131 and exact CI/deployment.",
+  "heartbeat_at": "2026-12-03T18:17:53.582Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T18:17:53.582Z",
+  "outcome": "PR #131 exact 65bed7ac05cc94907af1b3594ff31d5d1ee11bbb independently source-approved; 51 chapters/242 topics and 64 changed ledger fields reconciled, no C or expected-result edits. Exact CI 47170109041 pending; no merge. Accepted main #130 deployment guest retry 47160752606 still running; no additional retry.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -450,7 +450,9 @@
     "https://github.com/snowch/c-foundry/pull/131#issuecomment-7387649131",
     "https://github.com/snowch/c-foundry/actions/runs/47170109041",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7387573070",
-    "https://github.com/snowch/c-foundry/actions/runs/47160752606/attempts/2"
+    "https://github.com/snowch/c-foundry/actions/runs/47160752606/attempts/2",
+    "https://github.com/snowch/c-foundry/pull/131#issuecomment-7387917931",
+    "https://github.com/snowch/c-foundry/actions/runs/47160752606"
   ],
   "recovery_history": [
     {
@@ -472,5 +474,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T18:17:23.626Z"
+  "updated_at": "2026-12-03T18:17:53.582Z"
 }
