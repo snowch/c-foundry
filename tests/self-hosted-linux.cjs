@@ -135,6 +135,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
     await runTinydbStage(send,frame,schedulerReport,'scheduler_'+cc,'python3 tools/check_machine_scheduler.py --compiler '+cc,240000,{compiler:cc},'test-results/scheduler-guest.json',lines=>assert.equal(lines.filter(line=>line==='PASS original, literal edit, zero, wrap and two independent wrong-result controls').length,2));
    }
    console.log('PASS actual guest GCC/Clang scheduler C results at both optimization levels; no physical timing');
+   const multicoreReport={stages:[],lastCompleted:null};
+   for(const cc of ['gcc','clang']){
+    await runTinydbStage(send,frame,multicoreReport,'multicore_'+cc,'python3 tools/check_machine_multicore.py --compiler '+cc+' --anchor-only',240000,{compiler:cc},'test-results/multicore-guest.json',lines=>{for(const name of ['threads-1','coordination-2','atomics-2'])assert.equal(lines.filter(line=>line==='PASS multicore original and literal edit: '+name).length,1);assert.equal(lines.filter(line=>line==='PASS multicore independent wrong-result control').length,1);});
+   }
+   console.log('PASS real guest GCC/Clang multicore anchor original and edited results; no topology or physical timing');
 
    for(const cc of ['gcc','clang']){
     await send(`cd /root/work/c-foundry && python3 tools/check_machine_virtual.py --compiler ${cc} && echo __VIRTUAL_${cc}_PASSED__`);

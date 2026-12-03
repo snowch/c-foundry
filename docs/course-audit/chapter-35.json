@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 35,
   "part": 8,
-  "reviewedItems": 258,
+  "reviewedItems": 259,
   "routes": {
     "#/chapter/threads": {
       "prerequisites": [],
@@ -12,7 +12,7 @@
       "prerequisites": [
         "Use live arrays, separate Job objects and successful join"
       ],
-      "reviewedItems": 55
+      "reviewedItems": 56
     },
     "#/chapter/threads/2": {
       "prerequisites": [
@@ -60,7 +60,7 @@
     {"route": "#/chapter/threads", "source": "dist/course.js", "field": "execution.reason", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Run this chapter in the on-demand Browser Linux terminal with GCC, GDB, and Linux threads.", "Run this chapter in the on-demand Browser Linux terminal with GCC, GDB, and Linux threads."], ["s2", "pass", "No local installation or account is required.", "No local installation or account is required."]]},
     {"route": "#/chapter/threads/1", "source": "dist/course.js", "field": "topics.1.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Concurrency versus parallelism", "Concurrency versus parallelism"]]},
     {"route": "#/chapter/threads/1", "source": "dist/part8.js", "field": "topics.1.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Concurrency means multiple activities may be in progress.", "Concurrency means multiple activities may be in progress."], ["s2", "pass", "Parallelism means work actually executes simultaneously; a concurrent program may run on one CPU.", "Parallelism means work actually executes simultaneously; a concurrent program may run on one CPU."]]},
-    {"route": "#/chapter/threads/1", "source": "dist/part8.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "The fixture starts four POSIX threads, each writing a separate Job result, then joins them before reading those results.", "Each worker receives the address of a different initialized Job, with input 1, 2, 3 or 4."], ["s2", "rewrite", "The output depends on completion, not scheduling order.", "Workers write only their own result; main does not read it until pthread_join for that worker succeeds."], ["s3", "rewrite", "It does not prove that the OS ran the workers at the same instant or that threads made this tiny workload faster.", "The order in which main prints rows is the loop order, not worker scheduling order."], ["a4", "add", null, "These bounded products and the total fit int."], ["a5", "add", null, "The CHECK macro reports a nonzero pthread return code and terminates this small demonstration process; production code needs a partial-start cleanup policy."]]},
+    {"route": "#/chapter/threads/1", "source": "dist/part8.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "The fixture starts four POSIX threads, each writing a separate Job result, then joins them before reading those results.", "Each worker receives the address of a different initialized Job, with input 1, 2, 3 or 4."], ["s2", "rewrite", "The output depends on completion, not scheduling order.", "Workers write only their own result; main does not read it until pthread_join for that worker succeeds."], ["s3", "rewrite", "It does not prove that the OS ran the workers at the same instant or that threads made this tiny workload faster.", "The order in which main prints rows is the loop order, not worker scheduling order."], ["a4", "add", null, "These bounded products and the total fit int."], ["a5", "add", null, "The CHECK macro reports a nonzero pthread return code and terminates this small demonstration process; production code needs a partial-start cleanup policy."], ["a1", "add", null, "Compare the hardware-context model below: the same logical results can finish in different invented schedules, but neither the model nor the joined C output measures physical parallelism."]]},
     {"route": "#/chapter/threads/1", "source": "dist/part8.js", "field": "topics.1.code.output.line9", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "thread error %d\\n"]]},
     {"route": "#/chapter/threads/1", "source": "dist/part8.js", "field": "topics.1.code.output.line32", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "job=%d input=%d result=%d\\n"]]},
     {"route": "#/chapter/threads/1", "source": "dist/part8.js", "field": "topics.1.code.output.line34", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "joined=%d sum=%d\\n"]]},

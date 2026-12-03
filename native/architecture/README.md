@@ -360,3 +360,5 @@ changes and invalidation are outside this fixed-map model.
 ## Dependency hazards and ordered retirement (Chapter 24)
 
 Run `python3 tools/check_machine_scheduler.py --compiler gcc` (or clang) from the course root. The two initialized uint32_t values feed the explicit A/B/C/D expression. The actual checker compiles original, literal edited, zero and wrap fixtures at -O0/-O2 and rejects wrong arithmetic. The separate browser teaching model uses invented load delays and one issue/retirement per cycle; it is not a trace of either compiler listing or a physical timing measurement.
+
+For Chapters 35–37, run `python3 tools/check_machine_multicore.py --compiler gcc` (or clang) to compile the ten actual POSIX examples and their literal edits in isolated temporary directories. The guest architecture stage checks the three linked anchor examples with both compilers using `--anchor-only`. The recorded GCC x86-64 sequentially consistent listing is compiler evidence; the hardware-context, store-buffer and NUMA tables are separate hypothetical models, not physical schedules or timing. No ordinary data race is executed.

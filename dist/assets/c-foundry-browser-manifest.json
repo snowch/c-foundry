@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1393193,
-  "sha256": "f84341ef6d583fea639c2bfb3e69a0915ffb837b20d3e39f855179fff27b04cd",
+  "bytes": 1395181,
+  "sha256": "160cb9240da310fca10a80578a5c3a007602030b37c14ba460ab8850a978fdc2",
   "files": [
     {
       "path": "LICENSE",
@@ -596,8 +596,8 @@
     },
     {
       "path": "docs/architecture-coverage.md",
-      "bytes": 11404,
-      "sha256": "33822d89a060942d8d23ba2036320f3a006e0a44ab2a68d435afe613797a65f7"
+      "bytes": 12122,
+      "sha256": "01ae9a61749a36360bc140bfe61200c6e24d6492895bb5c3e6e1d1cea89db858"
     },
     {
       "path": "docs/browser-examples.md",
@@ -726,8 +726,8 @@
     },
     {
       "path": "native/architecture/README.md",
-      "bytes": 19271,
-      "sha256": "7981f305edd0406b0a9ec8260f971d76971db6351aa5db50c0f2a5c62592bbb2"
+      "bytes": 19811,
+      "sha256": "1ec93e2f61f3da31bc88640c8f4ffd000f0be47da82f4602ecbba4e5587947d4"
     },
     {
       "path": "native/architecture/branch.c",
@@ -931,8 +931,8 @@
     },
     {
       "path": "native/chapters/atomics/README.md",
-      "bytes": 26924,
-      "sha256": "115a533966d7370d417e008eeef8ed97a102449a5103b55a0ced1a2ba506239f"
+      "bytes": 27257,
+      "sha256": "70e8e8d4ffd10dda892670b9c7f198232985915f545f595514a5f7a937fa849a"
     },
     {
       "path": "native/chapters/big-o/README.md",
@@ -966,8 +966,8 @@
     },
     {
       "path": "native/chapters/coordination/README.md",
-      "bytes": 21733,
-      "sha256": "1a50cbcd31687aa4cad7b179033e4d4bdfefaf30c00490a9067624949152061a"
+      "bytes": 21924,
+      "sha256": "a7a33664d0dd27bfb5d1f1ca00f4ae9f5578b523969ed16e4a7311e5a68dca3a"
     },
     {
       "path": "native/chapters/database-foundations/README.md",
@@ -1201,8 +1201,8 @@
     },
     {
       "path": "native/chapters/threads/README.md",
-      "bytes": 17606,
-      "sha256": "d29f1925dbba460f265a33c71c67bb1421497d7e592dafae56e02358ba136f3c"
+      "bytes": 17794,
+      "sha256": "0a915389f088984989703f37a0ecac84be508c92521be238c6b0a229c505a51e"
     },
     {
       "path": "native/chapters/trees-heaps/README.md",
@@ -4973,6 +4973,11 @@
       "path": "tools/check_machine_loop.py",
       "bytes": 2840,
       "sha256": "6f1edcb10a375bfe361652b67ff9bde4b394a9862c238aff7ecf8c306ef5f879"
+    },
+    {
+      "path": "tools/check_machine_multicore.py",
+      "bytes": 5278,
+      "sha256": "cd32850e3209ba66f5893c730b9fa7374ebfb59470bbc4a3824856c5a0f6923c"
     },
     {
       "path": "tools/check_machine_pilot.py",

@@ -115,3 +115,7 @@
 .scheduler-table tbody tr{height:4.8em}
 
 .scheduler-source [aria-current=step]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.multicore-table{width:100%;border-collapse:collapse;table-layout:fixed;overflow-wrap:anywhere;margin:1rem 0}
+.multicore-table th,.multicore-table td{text-align:start;border:1px solid var(--line);padding:8px;vertical-align:middle}
+.multicore-table th:first-child{width:36%}.multicore-table tbody tr{height:3.8em}
+@media(max-width:420px){.multicore-table th,.multicore-table td{padding:5px;font-size:.85rem}}

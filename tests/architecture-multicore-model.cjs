@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),o=require('./architecture-multicore-oracle.cjs');global.window={};require('../dist/multicore-model.js');const m=window.MULTICORE_MODEL;
+for(const [name,trace,check] of [['contexts',m.contextTrace,o.context],['buffers',m.bufferTrace,o.buffer],['placements',m.placementTrace,o.placement]])for(const id of Object.keys(o[name]))check(id,trace(id));
+for(const mutate of [s=>s[2].issue[0]='A compute',s=>s[2].issue.push('B load'),s=>s[1].jobs[2].core=0,s=>s.at(-1).jobs[2].result=8]){const s=m.contextTrace('third-ready');mutate(s);assert.throws(()=>o.context('third-ready',s));}
+const early=m.bufferTrace('pending');early[1].x=1;assert.throws(()=>o.buffer('pending',early));const late=m.bufferTrace('staggered');late[5].readA=1;assert.throws(()=>o.buffer('staggered',late));const migrate=m.placementTrace('crossed');migrate[3].P=0;assert.throws(()=>o.placement('crossed',migrate));
+console.log('PASS independent multicore literal context schedules, pending-store visibility and placement traces; early issue, admission, state and wrong-result controls');
