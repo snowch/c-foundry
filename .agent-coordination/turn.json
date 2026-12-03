@@ -2,18 +2,20 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 140,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T23:49:36.607Z",
   "role": "implementation",
   "started_at": "2026-12-03T23:49:36.607Z",
-  "heartbeat_at": "2026-12-03T23:49:36.607Z",
-  "expires_at": "2026-12-04T00:09:36.607Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-03T23:50:14.129Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T23:50:14.129Z",
+  "outcome": "PR #132 exact 2b6ad4380d04ca4d64c162a5a53b1d00ac6102f6 attempt1 15/16 required gates passed; sole macOS exchange job cancelled before steps. Single exact selective retry accepted and attempt2 verified in progress, no source changes or merge. Await independent reviewer/full gates.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
     "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
-    "https://github.com/snowch/c-foundry/actions/runs/47194634968/attempts/2"
+    "https://github.com/snowch/c-foundry/actions/runs/47194634968/attempts/2",
+    "https://github.com/snowch/c-foundry/pull/132#issuecomment-7396051112",
+    "https://github.com/snowch/c-foundry/actions/runs/47220934782/attempts/2"
   ],
   "recovery_history": [
     {
@@ -35,5 +37,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T23:49:36.607Z"
+  "updated_at": "2026-12-03T23:50:14.129Z"
 }
