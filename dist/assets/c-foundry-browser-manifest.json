@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1410609,
-  "sha256": "afae480f386882c99d170ea6a1870e76e0d17313e8c6df28f6564bed362009d0",
+  "bytes": 1410857,
+  "sha256": "868385b4a5f80ba011c8373b5b5fe6d0b6812dc387e4a38545f150b069865d20",
   "files": [
     {
       "path": "LICENSE",
@@ -701,8 +701,8 @@
     },
     {
       "path": "docs/simd-foundations-coverage.md",
-      "bytes": 5216,
-      "sha256": "242acc4028f8695c8a85d9a7123b3fa2b2f9c775f0d8b61e0aeab355c7f1afad"
+      "bytes": 5572,
+      "sha256": "1aa5a247cf78274aaec7b596056d55d1c9dbc008ff34c09c2e0c1793b5946d3f"
     },
     {
       "path": "docs/visual-design-review.md",
@@ -5141,8 +5141,8 @@
     },
     {
       "path": "tools/check_simd_foundations.py",
-      "bytes": 5943,
-      "sha256": "01d610e0f2038334b029760d34b3bec6edaf84be4cf19160ff39f4c22a4833c8"
+      "bytes": 6285,
+      "sha256": "3c8d7e98825c33f4a4e7c32693dd9ba62f526459cf0569188904424cd8f2eecc"
     },
     {
       "path": "tools/check_storage_log.py",

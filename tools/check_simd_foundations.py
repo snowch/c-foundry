@@ -8,6 +8,7 @@ import tempfile
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--compiler', default='gcc')
+parser.add_argument('--guest', action='store_true', help='Use O2 for non-compiler chapters in the emulated guest; compiler chapters still use all three levels.')
 args = parser.parse_args()
 cc = shlex.split(args.compiler)
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -39,11 +40,13 @@ def run(source, level, directory):
 version = subprocess.check_output(cc+['--version'], text=True).splitlines()[0]
 print('Compiler:', version)
 print('Target:', subprocess.check_output(cc+['-dumpmachine'], text=True).strip())
+print('Mode:', 'guest: O2 + O0/O2/O3 compiler chapters' if args.guest else 'native: O0/O2/O3 all examples')
 with tempfile.TemporaryDirectory() as temp:
     directory = pathlib.Path(temp)
     for name, (expected, edits, edited) in cases.items():
         source = (examples/(name+'.c')).read_text()
-        for level in ('-O0','-O2','-O3'):
+        levels=('-O2',) if args.guest and not name.startswith('simd-compiler-') else ('-O0','-O2','-O3')
+        for level in levels:
             assert run(source, level, directory)==expected,(name,level,'original')
             assert run(edit(source, edits), level, directory)==edited,(name,level,'edit')
         print('PASS SIMD original and literal edit:', name)
@@ -59,7 +62,7 @@ with tempfile.TemporaryDirectory() as temp:
     # Keep a narrow unsigned accumulation defined while demonstrating lost high bits.
     reduction=(examples/'simd-reductions-1.c').read_text()
     assert run(edit(reduction,[('*sum += (uint64_t)a[i]','*sum = (uint32_t)(*sum + a[i])')]),'-O2',directory)!=cases['simd-reductions-1'][0]
-    print('PASS SIMD independent selected-width, wrong-lane, leftover and narrow-sum controls')
+    print('PASS SIMD selected widths, wrong lane, leftover and narrow sum')
     # Whole second batch and odd tail expose index-base mistakes independently.
     source=(examples/'simd-memory-2.c').read_text()
     novel=edit(source,[('0, 80, 79, 100, 80','0, 80, 79, 100, 80, 1, 90, 5, 80'),('n <= 5','n <= 9')])

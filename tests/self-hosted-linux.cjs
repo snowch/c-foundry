@@ -110,10 +110,11 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    await journey.run('simd-foundations',async()=>{
    const simdReport={stages:[],lastCompleted:null};
    for(const cc of ['gcc','clang']){
-    await runTinydbStage(send,frame,simdReport,'simd_foundations_'+cc,'python3 tools/check_simd_foundations.py --compiler '+cc+' > /tmp/cf-simd-listing.txt && grep -E "^Compiler:|^Target:|^PASS SIMD|^LISTING " /tmp/cf-simd-listing.txt',240000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
+    await runTinydbStage(send,frame,simdReport,'simd_foundations_'+cc,'python3 -u tools/check_simd_foundations.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
      for(const id of ['simd-lanes-1','simd-lanes-2','simd-compiler-1','simd-compiler-2','simd-memory-1','simd-memory-2','simd-reductions-1','simd-reductions-2'])assert.equal(lines.filter(line=>line==='PASS SIMD original and literal edit: '+id).length,1);
      assert.equal(lines.filter(line=>line==='PASS SIMD independent equality, index-base and tail negative controls').length,1);
-     assert.equal(lines.filter(line=>line==='PASS SIMD independent selected-width, wrong-lane, leftover and narrow-sum controls').length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD selected widths, wrong lane, leftover and narrow sum').length,1);
+     assert.equal(lines.filter(line=>line==='Mode: guest: O2 + O0/O2/O3 compiler chapters').length,1);
      assert.equal(lines.filter(line=>line.startsWith('LISTING ')).length,6);
     });
    }
