@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 108,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T06:56:39.981Z",
   "role": "implementation",
   "started_at": "2026-12-03T06:56:39.981Z",
-  "heartbeat_at": "2026-12-03T06:56:39.981Z",
-  "expires_at": "2026-12-03T07:16:39.981Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-03T06:57:03.928Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T06:57:03.928Z",
+  "outcome": "Supplemented #128 exact 7bb3995cb20efcc204e2088bac5c39c0a0c3d761 with completed real GCC/Clang compiler-stage evidence: all four stages exit 0; final overall local asset-response assertion failed due overlapping local rebuild, disclosed. Hosted exact run in progress, 10/16 required jobs successful at inspection; no actionable review findings, no code change, no retry. D-G prepared; shared authored dependencies require accepted C.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -396,7 +396,8 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7369637411",
     "https://github.com/snowch/c-foundry/pull/128",
     "https://github.com/snowch/c-foundry/pull/128#issuecomment-7370290022",
-    "https://github.com/snowch/c-foundry/actions/runs/47052999550"
+    "https://github.com/snowch/c-foundry/actions/runs/47052999550",
+    "https://github.com/snowch/c-foundry/pull/128#issuecomment-7370417416"
   ],
   "recovery_history": [
     {
@@ -418,5 +419,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T06:56:39.981Z"
+  "updated_at": "2026-12-03T06:57:03.928Z"
 }
