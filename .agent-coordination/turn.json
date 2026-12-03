@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 105,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T05:12:11.077Z",
+  "epoch": 106,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T06:14:23.146Z",
   "role": "review",
-  "started_at": "2026-12-03T05:12:11.077Z",
-  "heartbeat_at": "2026-12-03T05:13:09.560Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T05:13:09.560Z",
-  "outcome": "Independent exact-head approval #127 ae213264033d9539594883ad26c0df764605637d; both prior findings resolved by source delta and actual hosted native/browser/guest logs. 14/16 required checks successful; cumulative guest active and aggregate pending. Main ancestry verified; no merge until full gates. C–G prepared dependent work; no duplicate specs.",
+  "started_at": "2026-12-03T06:14:23.146Z",
+  "heartbeat_at": "2026-12-03T06:14:23.146Z",
+  "expires_at": "2026-12-03T06:34:23.146Z",
+  "finished_at": null,
+  "outcome": "Review in progress",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -411,5 +411,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T05:13:09.560Z"
+  "updated_at": "2026-12-03T06:14:23.146Z"
 }
