@@ -6,8 +6,8 @@
   "run_id": "implementation-2026-12-03T20:29:56.274Z",
   "role": "implementation",
   "started_at": "2026-12-03T20:29:56.274Z",
-  "heartbeat_at": "2026-12-03T20:39:22.150Z",
-  "expires_at": "2026-12-03T20:59:22.150Z",
+  "heartbeat_at": "2026-12-03T20:43:27.228Z",
+  "expires_at": "2026-12-03T21:03:27.228Z",
   "finished_at": null,
   "outcome": "Package C implementation on accepted main",
   "handoffs": [
@@ -477,5 +477,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T20:39:22.150Z"
+  "updated_at": "2026-12-03T20:43:27.228Z"
 }
