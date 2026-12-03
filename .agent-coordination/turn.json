@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 123,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T14:30:23.157Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T14:30:23.157Z",
-  "heartbeat_at": "2026-12-03T14:39:20.603Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T14:39:20.603Z",
-  "outcome": "PR #130 actual i586 guest reference target oracle corrected on ac9dc08ac54e519a3eb87759a3b87d05da054947, full local static/exact build and focused oracle controls pass; exact CI 47129013190 queued, independent review pending. Owner SIMD-before-Advanced reorder locally planned, dependent on #130 actual merge.",
+  "epoch": 124,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T15:19:35.222Z",
+  "role": "review",
+  "started_at": "2026-12-03T15:19:35.222Z",
+  "heartbeat_at": "2026-12-03T15:19:35.222Z",
+  "expires_at": "2026-12-03T15:39:35.222Z",
+  "finished_at": null,
+  "outcome": "Review in progress",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -456,5 +456,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T14:39:20.603Z"
+  "updated_at": "2026-12-03T15:19:35.222Z"
 }
