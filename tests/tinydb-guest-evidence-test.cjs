@@ -27,8 +27,8 @@ assert.throws(()=>assertAppJourney(appLines.slice(1)),/all independently expecte
 assert.throws(()=>assertAppJourney(appLines.map(line=>line.replace('estimates=3/8','estimates=3/9'))),/all independently expected/);
 assert.throws(()=>assertAppStarter([appLines.at(-1)]),/starter must fail/);
 console.log('PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line');
-const columnLines=['column snapshot: masks=5,11,1 ids=30,50,40,60,80,90 sum=525; fresh sum=625','PASS TinyDB checkpoint 9: copied columns, ordered masks, inclusive filter, fresh action and rejection'];
-assertColumnJourney(columnLines);assert.throws(()=>assertColumnJourney(columnLines.slice(1)),/Exact ordered/);
+const columnLines=['column paths: auto=scalar portable=scalar','column snapshot: masks=5,11,1 ids=30,50,40,60,80,90 sum=525; fresh sum=625','PASS TinyDB checkpoint 9: copied columns, ordered masks, inclusive filter, fresh action and rejection'];
+assertColumnJourney(columnLines);assertColumnJourney(columnLines.map(s=>s.replace('auto=scalar','auto=sse2')),'sse2');assert.throws(()=>assertColumnJourney(columnLines,'sse2'),/Exact ordered/);assert.throws(()=>assertColumnJourney(columnLines.map(s=>s.replace('portable=scalar','portable=sse2'))),/Exact ordered/);assert.throws(()=>assertColumnJourney(columnLines.slice(1)),/Exact ordered/);
 assert.throws(()=>assertColumnJourney(columnLines.map(s=>s.replace('sum=525','sum=526'))),/Exact ordered/);
 assertColumnStarter(['FAIL line 20: db_column_snapshot(&app.table,&snapshot)==DB_OK']);assert.throws(()=>assertColumnStarter(columnLines),/intended snapshot/);
 console.log('PASS column caller frame rejects missing or wrong named outputs and starter failure');

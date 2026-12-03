@@ -114,8 +114,8 @@ const columnOutput=[
  'column snapshot: masks=5,11,1 ids=30,50,40,60,80,90 sum=525; fresh sum=625',
  'PASS TinyDB checkpoint 9: copied columns, ordered masks, inclusive filter, fresh action and rejection'
 ];
-function assertColumnJourney(lines){
- assert.deepEqual(lines.filter(line=>/^(column snapshot:|PASS TinyDB checkpoint 9)/.test(line)),columnOutput,'Exact ordered column selection and fresh application output');
+function assertColumnJourney(lines,expectedPath="scalar"){
+ assert.deepEqual(lines.filter(line=>/^(column paths:|column snapshot:|PASS TinyDB checkpoint 9)/.test(line)),["column paths: auto="+expectedPath+" portable=scalar",...columnOutput],'Exact ordered column selection and fresh application output');
 }
 function assertColumnStarter(lines){
  assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_column_snapshot(&app.table,&snapshot)==DB_OK')),'Column starter must fail intended snapshot contract');
@@ -127,10 +127,10 @@ async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-che
    240000,{project:'tinydb-column',phase:'starter',compiler:cc},file,assertColumnStarter);
   await runTinydbStage(send,frame,report,'checkpoint9_reference_'+cc,
    `make project PROJECT=tinydb-column REFERENCE=1 CC=${cc}`,
-   240000,{project:'tinydb-column',phase:'reference',compiler:cc},file,assertColumnJourney);
+   240000,{project:'tinydb-column',phase:'reference',compiler:cc},file,lines=>assertColumnJourney(lines,'sse2'));
  }
  await runTinydbStage(send,frame,report,'checkpoint9_edit_source',
-  "cp native/projects/tinydb/.reference/column.c native/projects/tinydb/column.c && printf '\\n/* column verification edit */\\n' >> native/projects/tinydb/column.c",
+  "cp native/projects/tinydb/.reference/column-portable.c native/projects/tinydb/column.c && printf '\\n/* column verification edit */\\n' >> native/projects/tinydb/column.c",
   30000,{project:'tinydb-column',phase:'edit-source'},file);
  for(const cc of ['gcc','clang']){
   await runTinydbStage(send,frame,report,'checkpoint9_edited_'+cc,

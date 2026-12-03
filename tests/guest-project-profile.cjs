@@ -57,6 +57,7 @@ function verifyProfile(raw,modules,phase){
    seenUnits.add(key);
   }
   const baseFlags=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1'];
+  if(want.project==='tinydb-column'&&want.reference)baseFlags.push('-DDB_COLUMN_REQUIRE_REFERENCE_PATH');
   assert.deepEqual(r.flags.slice(0,baseFlags.length),baseFlags,'Wrong effective compiler flags/order');
   const includes=r.flags.slice(baseFlags.length);
   const folder=includes.at(-1);

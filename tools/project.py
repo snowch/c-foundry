@@ -29,7 +29,7 @@ test_source = folder / test_names.get(args.project, 'tests.c')
 build = root / '.build/projects' / args.project / ('reference' if args.reference else 'student')
 build.mkdir(parents=True, exist_ok=True)
 binary = build / ('sanitized' if args.sanitize else 'tests')
-flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']
+flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1'] + (['-DDB_COLUMN_REQUIRE_REFERENCE_PATH'] if args.project == 'tinydb-column' and args.reference else [])
 if args.sanitize:
     flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
 compiler = shlex.split(args.compiler)

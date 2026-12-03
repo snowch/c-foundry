@@ -324,8 +324,8 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    const columnFile=await columnDownload;
    assert.equal(columnFile.suggestedFilename(),'column.c');
    assert.equal(await fs.readFile(await columnFile.path(),'utf8'),
-     (await fs.readFile('native/projects/tinydb/.reference/column.c','utf8'))+'\n/* column verification edit */\n');
-   console.log('PASS guest checkpoint 9 GCC/Clang starter rejection, ordered reference and edited column journey and exact module download');
+     (await fs.readFile('native/projects/tinydb/.reference/column-portable.c','utf8'))+'\n/* column verification edit */\n');
+   console.log('PASS guest checkpoint 9 GCC/Clang starter rejection, ordered SSE2 reference and portable-only edited column journey and exact module download');
 
 
 

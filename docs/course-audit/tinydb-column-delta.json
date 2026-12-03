@@ -76,6 +76,14 @@
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
+      "source": "tools/project.py",
+      "field": "runner line 32",
+      "original": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1']",
+      "replacement": "flags = ['-std=c17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-g', '-O1'] + (['-DDB_COLUMN_REQUIRE_REFERENCE_PATH'] if args.project == 'tinydb-column' and args.reference else [])",
+      "disposition": "revise",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
       "source": "dist/index.html",
       "field": "#/capstone/section[25]@aria-labelledby",
       "original": null,
@@ -623,7 +631,7 @@
       "source": "dist/index.html",
       "field": "#/capstone/section[25]/p[23]/#text[0]",
       "original": null,
-      "replacement": "Start with portable C; compare the actual optional compiled x86-64 SSE2 path in the reference, using a scalar tail and forced portable mode. A compiler listing shows code generation, not physical performance. Independent caller checks equality, masks, output order, invalid inputs, all/no/empty and full batches and changed table results. A successful run prints “PASS TinyDB checkpoint 9”.",
+      "replacement": "Start with portable C. The ordinary learner command accepts a truthful scalar-only AUTO implementation without special compiler flags. The separate reference command checks the compiled x86-64 SSE2 path where supported; both modes retain scalar tails and complete result checks. A compiler listing shows code generation, not physical performance. Independent caller checks equality, masks, output order, invalid inputs, all/no/empty and full batches and changed table results. A successful run prints “PASS TinyDB checkpoint 9”.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -943,7 +951,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 38",
       "original": null,
-      "replacement": "portable path is required even on a machine with vector instructions. The",
+      "replacement": "portable path is required even on a machine with vector instructions. AUTO",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -951,7 +959,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 39",
       "original": null,
-      "replacement": "separate reference also uses SSE2 for full batches only on the compiled x86-64",
+      "replacement": "may return SCALAR in a portable-only learner solution: the normal learner",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -959,7 +967,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 40",
       "original": null,
-      "replacement": "baseline; it copies four int32_t scores into a vector, compares > threshold-1",
+      "replacement": "command accepts it without special compiler flags. The label describes the",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -967,7 +975,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 41",
       "original": null,
-      "replacement": "and extracts lane bits. This guard is not a general runtime feature detector;",
+      "replacement": "source implementation, not every emitted machine instruction. The",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -975,7 +983,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 42",
       "original": null,
-      "replacement": "other targets and a forced-portable build use the scalar C implementation.",
+      "replacement": "separate reference also uses SSE2 for full batches only on the compiled x86-64",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -983,7 +991,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 43",
       "original": null,
-      "replacement": "A tail must never read beyond the logical rows. Compare full results, not",
+      "replacement": "baseline; it copies four int32_t scores into a vector, compares > threshold-1",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -991,7 +999,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 44",
       "original": null,
-      "replacement": "only masks or count. Both implementations pay validation, copy and collection",
+      "replacement": "and extracts lane bits. This guard is not a general runtime feature detector;",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -999,7 +1007,15 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 45",
       "original": null,
-      "replacement": "costs; no speedup is promised.",
+      "replacement": "other targets and a forced-portable build use the scalar C implementation.",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 46",
+      "original": null,
+      "replacement": "The explicit REFERENCE=1 caller separately requires the compiled SSE2 path",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1007,7 +1023,15 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 47",
       "original": null,
-      "replacement": "Run from the course root:",
+      "replacement": "when supported. A second complete portable-only comparison source is",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 48",
+      "original": null,
+      "replacement": ".reference/column-portable.c; it is not silently selected for your project.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1015,7 +1039,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 49",
       "original": null,
-      "replacement": "```sh",
+      "replacement": "A tail must never read beyond the logical rows. Compare full results, not",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1023,7 +1047,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 50",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-column",
+      "replacement": "only masks or count. Both implementations pay validation, copy and collection",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1031,15 +1055,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 51",
       "original": null,
-      "replacement": "make project PROJECT=tinydb-column REFERENCE=1",
-      "disposition": "add",
-      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
-    },
-    {
-      "source": "native/projects/tinydb/COLUMN.md",
-      "field": "line 52",
-      "original": null,
-      "replacement": "make project PROJECT=tinydb-column CC=clang",
+      "replacement": "costs; no speedup is promised.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1047,15 +1063,15 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 53",
       "original": null,
-      "replacement": "python3 tools/check_tinydb_column.py --compiler gcc",
+      "replacement": "Run from the course root:",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "native/projects/tinydb/COLUMN.md",
-      "field": "line 54",
+      "field": "line 55",
       "original": null,
-      "replacement": "```",
+      "replacement": "```sh",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1063,7 +1079,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 56",
       "original": null,
-      "replacement": "The last command compiles edited isolated module copies and forced-portable",
+      "replacement": "make project PROJECT=tinydb-column",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1071,7 +1087,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 57",
       "original": null,
-      "replacement": "variants; it does not replace your learner source. It rejects strict instead",
+      "replacement": "make project PROJECT=tinydb-column REFERENCE=1",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1079,7 +1095,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 58",
       "original": null,
-      "replacement": "of inclusive equality, missing tails, lost batch offsets, reordered IDs,",
+      "replacement": "make project PROJECT=tinydb-column CC=clang",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1087,7 +1103,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 59",
       "original": null,
-      "replacement": "stale snapshots and invalid partial output publication. The earlier modules",
+      "replacement": "python3 tools/check_tinydb_column.py --compiler gcc",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1095,7 +1111,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 60",
       "original": null,
-      "replacement": "retain their own cumulative contract tests.",
+      "replacement": "```",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1103,7 +1119,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 62",
       "original": null,
-      "replacement": "Inspect real compiler evidence with e.g. gcc --version, gcc -dumpmachine and",
+      "replacement": "The last command compiles edited isolated module copies, tests the strict",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1111,7 +1127,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 63",
       "original": null,
-      "replacement": "gcc -std=c17 -O2 -S -I native/projects/tinydb",
+      "replacement": "reference and forced-portable variants, and runs the ordinary learner command",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1119,7 +1135,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 64",
       "original": null,
-      "replacement": "native/projects/tinydb/.reference/column.c -o /tmp/column.s (one command).",
+      "replacement": "with a real pure C solution in a disposable tree, without a force macro.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1127,7 +1143,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 65",
       "original": null,
-      "replacement": "Use a distinct output file and inspect the actual listing: an x86-64 build",
+      "replacement": "It does not replace your learner source. It rejects strict instead",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1135,7 +1151,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 66",
       "original": null,
-      "replacement": "may contain packed comparison/mask instructions; another target can use",
+      "replacement": "of inclusive equality, missing tails, lost batch offsets, reordered IDs,",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1143,7 +1159,7 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 67",
       "original": null,
-      "replacement": "ordinary C, and no physical performance or speed is inferred from the listing,",
+      "replacement": "stale snapshots, invalid partial output publication and misreported paths.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1151,15 +1167,15 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 68",
       "original": null,
-      "replacement": "browser emulator or modeled four-lane schedule.",
+      "replacement": "On supported x86-64 it also rejects a disabled reference specialization. The earlier modules",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "native/projects/tinydb/COLUMN.md",
-      "field": "line 70",
+      "field": "line 69",
       "original": null,
-      "replacement": "Export column.c and the full current work archive including all nine learner",
+      "replacement": "retain their own cumulative contract tests.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1167,13 +1183,77 @@
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 71",
       "original": null,
-      "replacement": "modules. Restore into a separate guest and rerun checkpoints 1–9; the archive",
+      "replacement": "Inspect real compiler evidence with e.g. gcc --version, gcc -dumpmachine and",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "native/projects/tinydb/COLUMN.md",
       "field": "line 72",
+      "original": null,
+      "replacement": "gcc -std=c17 -O2 -S -I native/projects/tinydb",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 73",
+      "original": null,
+      "replacement": "native/projects/tinydb/.reference/column.c -o /tmp/column.s (one command).",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 74",
+      "original": null,
+      "replacement": "Use a distinct output file and inspect the actual listing: an x86-64 build",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 75",
+      "original": null,
+      "replacement": "may contain packed comparison/mask instructions; another target can use",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 76",
+      "original": null,
+      "replacement": "ordinary C, and no physical performance or speed is inferred from the listing,",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 77",
+      "original": null,
+      "replacement": "browser emulator or modeled four-lane schedule.",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 79",
+      "original": null,
+      "replacement": "Export column.c and the full current work archive including all nine learner",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 80",
+      "original": null,
+      "replacement": "modules. Restore into a separate guest and rerun checkpoints 1–9; the archive",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/COLUMN.md",
+      "field": "line 81",
       "original": null,
       "replacement": "contains your edits, not a hidden reference. Do not overwrite your live work.",
       "disposition": "add",
@@ -1399,7 +1479,7 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 30",
       "original": null,
-      "replacement": "* AUTO may use a compiled x86-64 SSE2 baseline; PORTABLE always uses C.",
+      "replacement": "* AUTO may use the compiled x86-64 SSE2 baseline or portable C; a",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1407,7 +1487,7 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 31",
       "original": null,
-      "replacement": "* Neither path changes the snapshot. No SQL syntax or performance guarantee. */",
+      "replacement": "* truthful SCALAR path is sufficient for the ordinary learner target.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1415,7 +1495,7 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 32",
       "original": null,
-      "replacement": "DbStatus db_column_filter(const DbColumnSnapshot *snapshot, int threshold,",
+      "replacement": "* PORTABLE always selects the ordinary C source path. The compiler may",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1423,7 +1503,7 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 33",
       "original": null,
-      "replacement": "DbColumnMode mode, DbColumnResult *out);",
+      "replacement": "* optimize C; this label does not describe every emitted machine instruction.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1431,7 +1511,7 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 34",
       "original": null,
-      "replacement": "/* Build a fresh copied snapshot from the actual initialized app each call. */",
+      "replacement": "* The explicit reference build separately checks its compiled specialization.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1439,7 +1519,7 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 35",
       "original": null,
-      "replacement": "DbStatus db_app_column(const DbApp *app, int threshold, DbColumnMode mode,",
+      "replacement": "* Neither path changes the snapshot. No SQL syntax or performance guarantee. */",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1447,13 +1527,45 @@
       "source": "native/projects/tinydb/column.h",
       "field": "line 36",
       "original": null,
-      "replacement": "DbColumnResult *out);",
+      "replacement": "DbStatus db_column_filter(const DbColumnSnapshot *snapshot, int threshold,",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "native/projects/tinydb/column.h",
       "field": "line 37",
+      "original": null,
+      "replacement": "DbColumnMode mode, DbColumnResult *out);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column.h",
+      "field": "line 38",
+      "original": null,
+      "replacement": "/* Build a fresh copied snapshot from the actual initialized app each call. */",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column.h",
+      "field": "line 39",
+      "original": null,
+      "replacement": "DbStatus db_app_column(const DbApp *app, int threshold, DbColumnMode mode,",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column.h",
+      "field": "line 40",
+      "original": null,
+      "replacement": "DbColumnResult *out);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column.h",
+      "field": "line 41",
       "original": null,
       "replacement": "#endif",
       "disposition": "add",
@@ -1735,7 +1847,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 19",
       "original": null,
-      "replacement": "int main(void) {",
+      "replacement": "/* The ordinary learner command accepts a portable implementation even on",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1743,7 +1855,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 20",
       "original": null,
-      "replacement": "DbApp app;",
+      "replacement": "* an SSE2 target. The explicit reference command certifies its specialization. */",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1751,7 +1863,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 21",
       "original": null,
-      "replacement": "db_app_init(&app);",
+      "replacement": "static void expect_path(const DbColumnResult *r, DbColumnMode mode, size_t rows) {",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1759,7 +1871,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 22",
       "original": null,
-      "replacement": "const int ids[] = {30,10,50,20,40,60,70,80,90};",
+      "replacement": "if (mode == DB_COLUMN_PORTABLE || rows < DB_COLUMN_LANES) {",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1767,7 +1879,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 23",
       "original": null,
-      "replacement": "const int scores[] = {90,20,90,0,100,80,79,85,80};",
+      "replacement": "CHECK(r->path == DB_COLUMN_SCALAR);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1775,7 +1887,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 24",
       "original": null,
-      "replacement": "DbRow unused = {0};",
+      "replacement": "return;",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1783,7 +1895,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 25",
       "original": null,
-      "replacement": "for (size_t i=0;i<9;++i) {",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1791,7 +1903,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 26",
       "original": null,
-      "replacement": "char sql[100];",
+      "replacement": "#if defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1799,7 +1911,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 27",
       "original": null,
-      "replacement": "int n=snprintf(sql,sizeof sql,\"INSERT INTO people VALUES (%d, 'row', %d);\",ids[i],scores[i]);",
+      "replacement": "#ifdef DB_COLUMN_REQUIRE_REFERENCE_PATH",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1807,7 +1919,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 28",
       "original": null,
-      "replacement": "CHECK(n>0 && (size_t)n<sizeof sql);",
+      "replacement": "CHECK(r->path == DB_COLUMN_SSE2);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1815,7 +1927,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 29",
       "original": null,
-      "replacement": "CHECK(db_app_sql(&app,sql,&unused)==DB_OK);",
+      "replacement": "#else",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1823,7 +1935,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 30",
       "original": null,
-      "replacement": "}",
+      "replacement": "CHECK(r->path == DB_COLUMN_SCALAR || r->path == DB_COLUMN_SSE2);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1831,7 +1943,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 31",
       "original": null,
-      "replacement": "DbColumnSnapshot snapshot={0};",
+      "replacement": "#endif",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1839,7 +1951,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 32",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&app.table,&snapshot)==DB_OK);",
+      "replacement": "#else",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1847,7 +1959,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 33",
       "original": null,
-      "replacement": "CHECK(snapshot.count==9);",
+      "replacement": "CHECK(r->path == DB_COLUMN_SCALAR);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1855,7 +1967,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 34",
       "original": null,
-      "replacement": "for (size_t i=0;i<9;++i) CHECK(snapshot.ids[i]==ids[i] && snapshot.scores[i]==scores[i]);",
+      "replacement": "#endif",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1863,15 +1975,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 35",
       "original": null,
-      "replacement": "DbColumnResult automatic={0}, portable={0};",
-      "disposition": "add",
-      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
-    },
-    {
-      "source": "native/projects/tinydb/column-tests.c",
-      "field": "line 36",
-      "original": null,
-      "replacement": "const unsigned masks[]={5,11,1};",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1879,7 +1983,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 37",
       "original": null,
-      "replacement": "const size_t indices[]={0,2,4,5,7,8};",
+      "replacement": "int main(void) {",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1887,7 +1991,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 38",
       "original": null,
-      "replacement": "const int selected[]={30,50,40,60,80,90};",
+      "replacement": "DbApp app;",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1895,7 +1999,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 39",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "db_app_init(&app);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1903,7 +2007,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 40",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
+      "replacement": "const int ids[] = {30,10,50,20,40,60,70,80,90};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1911,7 +2015,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 41",
       "original": null,
-      "replacement": "expect(&automatic,6,525,3,masks,indices,selected);",
+      "replacement": "const int scores[] = {90,20,90,0,100,80,79,85,80};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1919,7 +2023,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 42",
       "original": null,
-      "replacement": "expect(&portable,6,525,3,masks,indices,selected);",
+      "replacement": "DbRow unused = {0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1927,7 +2031,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 43",
       "original": null,
-      "replacement": "CHECK(portable.path==DB_COLUMN_SCALAR);",
+      "replacement": "for (size_t i=0;i<9;++i) {",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1935,7 +2039,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 44",
       "original": null,
-      "replacement": "#if defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)",
+      "replacement": "char sql[100];",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1943,7 +2047,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 45",
       "original": null,
-      "replacement": "CHECK(automatic.path==DB_COLUMN_SSE2);",
+      "replacement": "int n=snprintf(sql,sizeof sql,\"INSERT INTO people VALUES (%d, 'row', %d);\",ids[i],scores[i]);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1951,7 +2055,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 46",
       "original": null,
-      "replacement": "#else",
+      "replacement": "CHECK(n>0 && (size_t)n<sizeof sql);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1959,7 +2063,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 47",
       "original": null,
-      "replacement": "CHECK(automatic.path==DB_COLUMN_SCALAR);",
+      "replacement": "CHECK(db_app_sql(&app,sql,&unused)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1967,7 +2071,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 48",
       "original": null,
-      "replacement": "#endif",
+      "replacement": "}",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1975,7 +2079,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 49",
       "original": null,
-      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "DbColumnSnapshot snapshot={0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1983,7 +2087,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 50",
       "original": null,
-      "replacement": "expect(&automatic,6,525,3,masks,indices,selected);",
+      "replacement": "CHECK(db_column_snapshot(&app.table,&snapshot)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1991,7 +2095,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 51",
       "original": null,
-      "replacement": "CHECK(db_update(&app.table,10,\"row\",100)==DB_OK);",
+      "replacement": "CHECK(snapshot.count==9);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -1999,7 +2103,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 52",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "for (size_t i=0;i<9;++i) CHECK(snapshot.ids[i]==ids[i] && snapshot.scores[i]==scores[i]);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2007,7 +2111,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 53",
       "original": null,
-      "replacement": "expect(&automatic,6,525,3,masks,indices,selected);",
+      "replacement": "DbColumnResult automatic={0}, portable={0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2015,7 +2119,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 54",
       "original": null,
-      "replacement": "const unsigned fresh_masks[]={7,11,1};",
+      "replacement": "const unsigned masks[]={5,11,1};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2023,7 +2127,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 55",
       "original": null,
-      "replacement": "const size_t fresh_indices[]={0,1,2,4,5,7,8};",
+      "replacement": "const size_t indices[]={0,2,4,5,7,8};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2031,7 +2135,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 56",
       "original": null,
-      "replacement": "const int fresh_ids[]={30,10,50,40,60,80,90};",
+      "replacement": "const int selected[]={30,50,40,60,80,90};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2039,7 +2143,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 57",
       "original": null,
-      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2047,7 +2151,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 58",
       "original": null,
-      "replacement": "expect(&automatic,7,625,3,fresh_masks,fresh_indices,fresh_ids);",
+      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2055,7 +2159,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 59",
       "original": null,
-      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
+      "replacement": "expect(&automatic,6,525,3,masks,indices,selected);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2063,7 +2167,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 60",
       "original": null,
-      "replacement": "expect(&portable,7,625,3,fresh_masks,fresh_indices,fresh_ids);",
+      "replacement": "expect(&portable,6,525,3,masks,indices,selected);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2071,7 +2175,15 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 61",
       "original": null,
-      "replacement": "puts(\"column snapshot: masks=5,11,1 ids=30,50,40,60,80,90 sum=525; fresh sum=625\");",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, snapshot.count);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 62",
+      "original": null,
+      "replacement": "expect_path(&portable, DB_COLUMN_PORTABLE, snapshot.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2079,7 +2191,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 63",
       "original": null,
-      "replacement": "/* Independent transfer, short tail and exact equality/domain endpoints. */",
+      "replacement": "printf(\"column paths: auto=%s portable=scalar\\n\",",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2087,7 +2199,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 64",
       "original": null,
-      "replacement": "DbTable other;",
+      "replacement": "automatic.path == DB_COLUMN_SSE2 ? \"sse2\" : \"scalar\");",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2095,7 +2207,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 65",
       "original": null,
-      "replacement": "db_init(&other);",
+      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2103,7 +2215,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 66",
       "original": null,
-      "replacement": "CHECK(db_insert(&other,9,\"a\",0)==DB_OK);",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, app.table.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2111,7 +2223,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 67",
       "original": null,
-      "replacement": "CHECK(db_insert(&other,3,\"b\",100)==DB_OK);",
+      "replacement": "expect(&automatic,6,525,3,masks,indices,selected);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2119,7 +2231,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 68",
       "original": null,
-      "replacement": "CHECK(db_insert(&other,7,\"c\",99)==DB_OK);",
+      "replacement": "CHECK(db_update(&app.table,10,\"row\",100)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2127,7 +2239,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 69",
       "original": null,
-      "replacement": "DbColumnSnapshot small={0};",
+      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2135,7 +2247,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 70",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&other,&small)==DB_OK);",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, snapshot.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2143,7 +2255,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 71",
       "original": null,
-      "replacement": "const unsigned edge_masks[]={2};",
+      "replacement": "expect(&automatic,6,525,3,masks,indices,selected);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2151,7 +2263,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 72",
       "original": null,
-      "replacement": "const size_t edge_indices[]={1};",
+      "replacement": "const unsigned fresh_masks[]={7,11,1};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2159,7 +2271,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 73",
       "original": null,
-      "replacement": "const int edge_ids[]={3};",
+      "replacement": "const size_t fresh_indices[]={0,1,2,4,5,7,8};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2167,7 +2279,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 74",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&small,100,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "const int fresh_ids[]={30,10,50,40,60,80,90};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2175,7 +2287,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 75",
       "original": null,
-      "replacement": "expect(&automatic,1,100,1,edge_masks,edge_indices,edge_ids);",
+      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2183,7 +2295,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 76",
       "original": null,
-      "replacement": "CHECK(automatic.path==DB_COLUMN_SCALAR);",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, app.table.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2191,7 +2303,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 77",
       "original": null,
-      "replacement": "const unsigned all_small[]={7};",
+      "replacement": "expect(&automatic,7,625,3,fresh_masks,fresh_indices,fresh_ids);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2199,7 +2311,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 78",
       "original": null,
-      "replacement": "const size_t all_indices[]={0,1,2};",
+      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2207,7 +2319,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 79",
       "original": null,
-      "replacement": "const int all_ids[]={9,3,7};",
+      "replacement": "expect_path(&portable, DB_COLUMN_PORTABLE, app.table.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2215,7 +2327,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 80",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&small,0,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
+      "replacement": "expect(&portable,7,625,3,fresh_masks,fresh_indices,fresh_ids);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2223,7 +2335,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 81",
       "original": null,
-      "replacement": "expect(&portable,3,199,1,all_small,all_indices,all_ids);",
+      "replacement": "puts(\"column snapshot: masks=5,11,1 ids=30,50,40,60,80,90 sum=525; fresh sum=625\");",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2231,7 +2343,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 83",
       "original": null,
-      "replacement": "DbTable empty;",
+      "replacement": "/* Independent transfer, short tail and exact equality/domain endpoints. */",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2239,7 +2351,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 84",
       "original": null,
-      "replacement": "db_init(&empty);",
+      "replacement": "DbTable other;",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2247,7 +2359,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 85",
       "original": null,
-      "replacement": "DbColumnSnapshot zero={0};",
+      "replacement": "db_init(&other);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2255,7 +2367,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 86",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&empty,&zero)==DB_OK);",
+      "replacement": "CHECK(db_insert(&other,9,\"a\",0)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2263,7 +2375,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 87",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&zero,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "CHECK(db_insert(&other,3,\"b\",100)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2271,7 +2383,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 88",
       "original": null,
-      "replacement": "expect(&automatic,0,0,0,NULL,NULL,NULL);",
+      "replacement": "CHECK(db_insert(&other,7,\"c\",99)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2279,7 +2391,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 89",
       "original": null,
-      "replacement": "for (int i=0;i<DB_CAPACITY;++i) CHECK(db_insert(&empty,i+1,\"x\",0)==DB_OK);",
+      "replacement": "DbColumnSnapshot small={0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2287,7 +2399,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 90",
       "original": null,
-      "replacement": "DbColumnSnapshot full={0};",
+      "replacement": "CHECK(db_column_snapshot(&other,&small)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2295,7 +2407,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 91",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&empty,&full)==DB_OK);",
+      "replacement": "const unsigned edge_masks[]={2};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2303,7 +2415,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 92",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&full,100,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "const size_t edge_indices[]={1};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2311,7 +2423,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 93",
       "original": null,
-      "replacement": "const unsigned none[]={0,0,0,0};",
+      "replacement": "const int edge_ids[]={3};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2319,7 +2431,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 94",
       "original": null,
-      "replacement": "expect(&automatic,0,0,4,none,NULL,NULL);",
+      "replacement": "CHECK(db_column_filter(&small,100,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2327,7 +2439,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 95",
       "original": null,
-      "replacement": "for (int i=0;i<DB_CAPACITY;++i) CHECK(db_update(&empty,i+1,\"x\",100)==DB_OK);",
+      "replacement": "expect(&automatic,1,100,1,edge_masks,edge_indices,edge_ids);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2335,7 +2447,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 96",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&empty,&full)==DB_OK);",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, small.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2343,7 +2455,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 97",
       "original": null,
-      "replacement": "const unsigned full_masks[]={15,15,15,15};",
+      "replacement": "const unsigned all_small[]={7};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2351,7 +2463,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 98",
       "original": null,
-      "replacement": "const size_t full_indices[]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};",
+      "replacement": "const size_t all_indices[]={0,1,2};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2359,7 +2471,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 99",
       "original": null,
-      "replacement": "const int full_ids[]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};",
+      "replacement": "const int all_ids[]={9,3,7};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2367,7 +2479,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 100",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&full,100,DB_COLUMN_AUTO,&automatic)==DB_OK);",
+      "replacement": "CHECK(db_column_filter(&small,0,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2375,7 +2487,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 101",
       "original": null,
-      "replacement": "expect(&automatic,16,1600,4,full_masks,full_indices,full_ids);",
+      "replacement": "expect_path(&portable, DB_COLUMN_PORTABLE, small.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2383,15 +2495,15 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 102",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&full,100,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
+      "replacement": "expect(&portable,3,199,1,all_small,all_indices,all_ids);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "native/projects/tinydb/column-tests.c",
-      "field": "line 103",
+      "field": "line 104",
       "original": null,
-      "replacement": "expect(&portable,16,1600,4,full_masks,full_indices,full_ids);",
+      "replacement": "DbTable empty;",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2399,7 +2511,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 105",
       "original": null,
-      "replacement": "/* Rejection tests compare exactly the pre-existing object bytes, not",
+      "replacement": "db_init(&empty);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2407,7 +2519,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 106",
       "original": null,
-      "replacement": "padding from independently constructed structs. */",
+      "replacement": "DbColumnSnapshot zero={0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2415,7 +2527,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 107",
       "original": null,
-      "replacement": "unsigned char old_snapshot[sizeof snapshot],old_result[sizeof portable];",
+      "replacement": "CHECK(db_column_snapshot(&empty,&zero)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2423,7 +2535,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 108",
       "original": null,
-      "replacement": "memcpy(old_snapshot,&snapshot,sizeof snapshot);",
+      "replacement": "CHECK(db_column_filter(&zero,80,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2431,7 +2543,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 109",
       "original": null,
-      "replacement": "memcpy(old_result,&portable,sizeof portable);",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, zero.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2439,7 +2551,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 110",
       "original": null,
-      "replacement": "#define BAD_TABLE(change) do { DbTable bad=app.table; change; \\",
+      "replacement": "expect(&automatic,0,0,0,NULL,NULL,NULL);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2447,7 +2559,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 111",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&bad,&snapshot)==DB_INVALID); \\",
+      "replacement": "for (int i=0;i<DB_CAPACITY;++i) CHECK(db_insert(&empty,i+1,\"x\",0)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2455,7 +2567,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 112",
       "original": null,
-      "replacement": "CHECK(memcmp(&snapshot,old_snapshot,sizeof snapshot)==0); } while(0)",
+      "replacement": "DbColumnSnapshot full={0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2463,7 +2575,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 113",
       "original": null,
-      "replacement": "BAD_TABLE(bad.count=DB_CAPACITY+1);",
+      "replacement": "CHECK(db_column_snapshot(&empty,&full)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2471,7 +2583,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 114",
       "original": null,
-      "replacement": "BAD_TABLE(bad.rows[8].id=0);",
+      "replacement": "CHECK(db_column_filter(&full,100,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2479,7 +2591,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 115",
       "original": null,
-      "replacement": "BAD_TABLE(bad.rows[8].id=bad.rows[0].id);",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, full.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2487,7 +2599,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 116",
       "original": null,
-      "replacement": "BAD_TABLE(bad.rows[8].score=101);",
+      "replacement": "const unsigned none[]={0,0,0,0};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2495,7 +2607,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 117",
       "original": null,
-      "replacement": "BAD_TABLE(bad.rows[8].name[0]=0);",
+      "replacement": "expect(&automatic,0,0,4,none,NULL,NULL);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2503,7 +2615,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 118",
       "original": null,
-      "replacement": "BAD_TABLE(memset(bad.rows[8].name,'x',sizeof bad.rows[8].name));",
+      "replacement": "for (int i=0;i<DB_CAPACITY;++i) CHECK(db_update(&empty,i+1,\"x\",100)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2511,7 +2623,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 119",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(NULL,&snapshot)==DB_INVALID);",
+      "replacement": "CHECK(db_column_snapshot(&empty,&full)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2519,7 +2631,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 120",
       "original": null,
-      "replacement": "CHECK(db_column_snapshot(&app.table,NULL)==DB_INVALID);",
+      "replacement": "const unsigned full_masks[]={15,15,15,15};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2527,7 +2639,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 121",
       "original": null,
-      "replacement": "CHECK(memcmp(&snapshot,old_snapshot,sizeof snapshot)==0);",
+      "replacement": "const size_t full_indices[]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2535,7 +2647,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 122",
       "original": null,
-      "replacement": "#define BAD_FILTER(change) do { DbColumnSnapshot bad=snapshot; change; \\",
+      "replacement": "const int full_ids[]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2543,7 +2655,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 123",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&bad,80,DB_COLUMN_AUTO,&portable)==DB_INVALID); \\",
+      "replacement": "CHECK(db_column_filter(&full,100,DB_COLUMN_AUTO,&automatic)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2551,7 +2663,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 124",
       "original": null,
-      "replacement": "CHECK(memcmp(&portable,old_result,sizeof portable)==0); } while(0)",
+      "replacement": "expect_path(&automatic, DB_COLUMN_AUTO, full.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2559,7 +2671,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 125",
       "original": null,
-      "replacement": "BAD_FILTER(bad.count=DB_CAPACITY+1);",
+      "replacement": "expect(&automatic,16,1600,4,full_masks,full_indices,full_ids);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2567,7 +2679,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 126",
       "original": null,
-      "replacement": "BAD_FILTER(bad.ids[8]=0);",
+      "replacement": "CHECK(db_column_filter(&full,100,DB_COLUMN_PORTABLE,&portable)==DB_OK);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2575,7 +2687,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 127",
       "original": null,
-      "replacement": "BAD_FILTER(bad.ids[8]=bad.ids[0]);",
+      "replacement": "expect_path(&portable, DB_COLUMN_PORTABLE, full.count);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2583,15 +2695,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 128",
       "original": null,
-      "replacement": "BAD_FILTER(bad.scores[8]=-1);",
-      "disposition": "add",
-      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
-    },
-    {
-      "source": "native/projects/tinydb/column-tests.c",
-      "field": "line 129",
-      "original": null,
-      "replacement": "BAD_FILTER(bad.scores[8]=101);",
+      "replacement": "expect(&portable,16,1600,4,full_masks,full_indices,full_ids);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2599,7 +2703,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 130",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,-1,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "replacement": "/* Rejection tests compare exactly the pre-existing object bytes, not",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2607,7 +2711,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 131",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,101,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "replacement": "padding from independently constructed structs. */",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2615,7 +2719,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 132",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,80,(DbColumnMode)7,&portable)==DB_INVALID);",
+      "replacement": "unsigned char old_snapshot[sizeof snapshot],old_result[sizeof portable];",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2623,7 +2727,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 133",
       "original": null,
-      "replacement": "CHECK(db_column_filter(NULL,80,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "replacement": "memcpy(old_snapshot,&snapshot,sizeof snapshot);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2631,7 +2735,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 134",
       "original": null,
-      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,NULL)==DB_INVALID);",
+      "replacement": "memcpy(old_result,&portable,sizeof portable);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2639,7 +2743,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 135",
       "original": null,
-      "replacement": "CHECK(memcmp(&portable,old_result,sizeof portable)==0);",
+      "replacement": "#define BAD_TABLE(change) do { DbTable bad=app.table; change; \\",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2647,7 +2751,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 136",
       "original": null,
-      "replacement": "DbApp bad=app; bad.table.rows[8].score=101;",
+      "replacement": "CHECK(db_column_snapshot(&bad,&snapshot)==DB_INVALID); \\",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2655,7 +2759,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 137",
       "original": null,
-      "replacement": "CHECK(db_app_column(&bad,80,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "replacement": "CHECK(memcmp(&snapshot,old_snapshot,sizeof snapshot)==0); } while(0)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2663,7 +2767,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 138",
       "original": null,
-      "replacement": "CHECK(db_app_column(&app,101,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "replacement": "BAD_TABLE(bad.count=DB_CAPACITY+1);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2671,7 +2775,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 139",
       "original": null,
-      "replacement": "CHECK(db_app_column(NULL,80,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "replacement": "BAD_TABLE(bad.rows[8].id=0);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2679,7 +2783,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 140",
       "original": null,
-      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,NULL)==DB_INVALID);",
+      "replacement": "BAD_TABLE(bad.rows[8].id=bad.rows[0].id);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2687,7 +2791,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 141",
       "original": null,
-      "replacement": "CHECK(memcmp(&portable,old_result,sizeof portable)==0);",
+      "replacement": "BAD_TABLE(bad.rows[8].score=101);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2695,7 +2799,7 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 142",
       "original": null,
-      "replacement": "puts(\"PASS TinyDB checkpoint 9: copied columns, ordered masks, inclusive filter, fresh action and rejection\");",
+      "replacement": "BAD_TABLE(bad.rows[8].name[0]=0);",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -2703,13 +2807,213 @@
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 143",
       "original": null,
-      "replacement": "return 0;",
+      "replacement": "BAD_TABLE(memset(bad.rows[8].name,'x',sizeof bad.rows[8].name));",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "native/projects/tinydb/column-tests.c",
       "field": "line 144",
+      "original": null,
+      "replacement": "CHECK(db_column_snapshot(NULL,&snapshot)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 145",
+      "original": null,
+      "replacement": "CHECK(db_column_snapshot(&app.table,NULL)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 146",
+      "original": null,
+      "replacement": "CHECK(memcmp(&snapshot,old_snapshot,sizeof snapshot)==0);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 147",
+      "original": null,
+      "replacement": "#define BAD_FILTER(change) do { DbColumnSnapshot bad=snapshot; change; \\",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 148",
+      "original": null,
+      "replacement": "CHECK(db_column_filter(&bad,80,DB_COLUMN_AUTO,&portable)==DB_INVALID); \\",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 149",
+      "original": null,
+      "replacement": "CHECK(memcmp(&portable,old_result,sizeof portable)==0); } while(0)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 150",
+      "original": null,
+      "replacement": "BAD_FILTER(bad.count=DB_CAPACITY+1);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 151",
+      "original": null,
+      "replacement": "BAD_FILTER(bad.ids[8]=0);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 152",
+      "original": null,
+      "replacement": "BAD_FILTER(bad.ids[8]=bad.ids[0]);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 153",
+      "original": null,
+      "replacement": "BAD_FILTER(bad.scores[8]=-1);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 154",
+      "original": null,
+      "replacement": "BAD_FILTER(bad.scores[8]=101);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 155",
+      "original": null,
+      "replacement": "CHECK(db_column_filter(&snapshot,-1,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 156",
+      "original": null,
+      "replacement": "CHECK(db_column_filter(&snapshot,101,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 157",
+      "original": null,
+      "replacement": "CHECK(db_column_filter(&snapshot,80,(DbColumnMode)7,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 158",
+      "original": null,
+      "replacement": "CHECK(db_column_filter(NULL,80,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 159",
+      "original": null,
+      "replacement": "CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,NULL)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 160",
+      "original": null,
+      "replacement": "CHECK(memcmp(&portable,old_result,sizeof portable)==0);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 161",
+      "original": null,
+      "replacement": "DbApp bad=app; bad.table.rows[8].score=101;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 162",
+      "original": null,
+      "replacement": "CHECK(db_app_column(&bad,80,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 163",
+      "original": null,
+      "replacement": "CHECK(db_app_column(&app,101,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 164",
+      "original": null,
+      "replacement": "CHECK(db_app_column(NULL,80,DB_COLUMN_AUTO,&portable)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 165",
+      "original": null,
+      "replacement": "CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,NULL)==DB_INVALID);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 166",
+      "original": null,
+      "replacement": "CHECK(memcmp(&portable,old_result,sizeof portable)==0);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 167",
+      "original": null,
+      "replacement": "puts(\"PASS TinyDB checkpoint 9: copied columns, ordered masks, inclusive filter, fresh action and rejection\");",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 168",
+      "original": null,
+      "replacement": "return 0;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/column-tests.c",
+      "field": "line 169",
       "original": null,
       "replacement": "}",
       "disposition": "add",
@@ -3340,6 +3644,430 @@
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 1",
+      "original": null,
+      "replacement": "/* A complete portable-only answer to the learner checkpoint. This is a",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 2",
+      "original": null,
+      "replacement": "* separate comparison implementation, never selected for the student target. */",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 3",
+      "original": null,
+      "replacement": "#include \"column.h\"",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 4",
+      "original": null,
+      "replacement": "#include <string.h>",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 6",
+      "original": null,
+      "replacement": "DbStatus db_column_snapshot(const DbTable *table, DbColumnSnapshot *out) {",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 7",
+      "original": null,
+      "replacement": "if (!table || !out || table->count > DB_CAPACITY) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 8",
+      "original": null,
+      "replacement": "DbColumnSnapshot copy = {0};",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 9",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < table->count; ++i) {",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 10",
+      "original": null,
+      "replacement": "const DbRow *row = &table->rows[i];",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 11",
+      "original": null,
+      "replacement": "if (row->id <= 0 || row->score < 0 || row->score > 100 ||",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 12",
+      "original": null,
+      "replacement": "!row->name[0] || !memchr(row->name, 0, sizeof row->name))",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 13",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 14",
+      "original": null,
+      "replacement": "for (size_t j = 0; j < i; ++j)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 15",
+      "original": null,
+      "replacement": "if (copy.ids[j] == row->id) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 16",
+      "original": null,
+      "replacement": "copy.ids[i] = row->id;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 17",
+      "original": null,
+      "replacement": "copy.scores[i] = row->score;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 18",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 19",
+      "original": null,
+      "replacement": "copy.count = table->count;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 20",
+      "original": null,
+      "replacement": "*out = copy;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 21",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 22",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 24",
+      "original": null,
+      "replacement": "DbStatus db_column_filter(const DbColumnSnapshot *snapshot, int threshold,",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 25",
+      "original": null,
+      "replacement": "DbColumnMode mode, DbColumnResult *out) {",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 26",
+      "original": null,
+      "replacement": "if (!snapshot || !out || snapshot->count > DB_CAPACITY ||",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 27",
+      "original": null,
+      "replacement": "threshold < 0 || threshold > 100 ||",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 28",
+      "original": null,
+      "replacement": "(mode != DB_COLUMN_AUTO && mode != DB_COLUMN_PORTABLE))",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 29",
+      "original": null,
+      "replacement": "return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 30",
+      "original": null,
+      "replacement": "DbColumnResult result = {0};",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 31",
+      "original": null,
+      "replacement": "result.path = DB_COLUMN_SCALAR;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 32",
+      "original": null,
+      "replacement": "result.batch_count = (snapshot->count + DB_COLUMN_LANES - 1) / DB_COLUMN_LANES;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 33",
+      "original": null,
+      "replacement": "/* One ordinary C pass. The local result is discarded on any failure. */",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 34",
+      "original": null,
+      "replacement": "for (size_t i = 0; i < snapshot->count; ++i) {",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 35",
+      "original": null,
+      "replacement": "if (snapshot->ids[i] <= 0 || snapshot->scores[i] < 0 ||",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 36",
+      "original": null,
+      "replacement": "snapshot->scores[i] > 100) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 37",
+      "original": null,
+      "replacement": "for (size_t j = 0; j < i; ++j)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 38",
+      "original": null,
+      "replacement": "if (snapshot->ids[j] == snapshot->ids[i]) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 39",
+      "original": null,
+      "replacement": "if (snapshot->scores[i] < threshold) continue;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 40",
+      "original": null,
+      "replacement": "result.masks[i / DB_COLUMN_LANES] |= 1u << (i % DB_COLUMN_LANES);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 41",
+      "original": null,
+      "replacement": "result.indices[result.count] = i;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 42",
+      "original": null,
+      "replacement": "result.ids[result.count++] = snapshot->ids[i];",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 43",
+      "original": null,
+      "replacement": "result.sum += (unsigned)snapshot->scores[i];",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 44",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 45",
+      "original": null,
+      "replacement": "*out = result;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 46",
+      "original": null,
+      "replacement": "return DB_OK;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 47",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 49",
+      "original": null,
+      "replacement": "DbStatus db_app_column(const DbApp *app, int threshold, DbColumnMode mode,",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 50",
+      "original": null,
+      "replacement": "DbColumnResult *out) {",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 51",
+      "original": null,
+      "replacement": "if (!app || !out) return DB_INVALID;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 52",
+      "original": null,
+      "replacement": "DbColumnSnapshot snapshot = {0};",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 53",
+      "original": null,
+      "replacement": "DbStatus status = db_column_snapshot(&app->table, &snapshot);",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 54",
+      "original": null,
+      "replacement": "return status == DB_OK ? db_column_filter(&snapshot, threshold, mode, out)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 55",
+      "original": null,
+      "replacement": ": status;",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "native/projects/tinydb/.reference/column-portable.c",
+      "field": "line 56",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
       "source": "tools/check_tinydb_column.py",
       "field": "line 1",
       "original": null,
@@ -3439,7 +4167,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 14",
       "original": null,
-      "replacement": "project = Path(__file__).resolve().parent.parent / \"native/projects/tinydb\"",
+      "replacement": "root = Path(__file__).resolve().parent.parent",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3447,7 +4175,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 15",
       "original": null,
-      "replacement": "names = (\"table\", \"query\", \"persistence\", \"pager\", \"index\", \"planner\", \"recovery\", \"app\", \"column\")",
+      "replacement": "project = root / \"native/projects/tinydb\"",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3455,7 +4183,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 16",
       "original": null,
-      "replacement": "starters = {n: (project / (n + \".c\")).read_text() for n in names}",
+      "replacement": "names = (\"table\", \"query\", \"persistence\", \"pager\", \"index\", \"planner\", \"recovery\", \"app\", \"column\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3463,7 +4191,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 17",
       "original": null,
-      "replacement": "edited = {n: \"/* isolated learner edit */\\n\" + (project / \".reference\" / (n + \".c\")).read_text() for n in names}",
+      "replacement": "starters = {n: (project / (n + \".c\")).read_text() for n in names}",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3471,7 +4199,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 18",
       "original": null,
-      "replacement": "flags = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-g\", \"-O2\"]",
+      "replacement": "edited = {n: \"/* isolated learner edit */\\n\" + (project / \".reference\" / (n + \".c\")).read_text() for n in names}",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3479,7 +4207,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 19",
       "original": null,
-      "replacement": "if args.sanitize:",
+      "replacement": "flags = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-g\", \"-O2\"]",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3487,15 +4215,15 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 20",
       "original": null,
-      "replacement": "flags += [\"-fno-omit-frame-pointer\", \"-fsanitize=address,undefined\"]",
+      "replacement": "if args.sanitize:",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "tools/check_tinydb_column.py",
-      "field": "line 22",
+      "field": "line 21",
       "original": null,
-      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-column-\") as tmp:",
+      "replacement": "flags += [\"-fno-omit-frame-pointer\", \"-fsanitize=address,undefined\"]",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3503,7 +4231,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 23",
       "original": null,
-      "replacement": "work = Path(tmp)",
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-column-\") as tmp:",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3511,7 +4239,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 24",
       "original": null,
-      "replacement": "for header in project.glob(\"*.h\"):",
+      "replacement": "work = Path(tmp)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3519,7 +4247,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 25",
       "original": null,
-      "replacement": "shutil.copy2(header, work / header.name)",
+      "replacement": "for header in project.glob(\"*.h\"):",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3527,15 +4255,15 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 26",
       "original": null,
-      "replacement": "shutil.copy2(project / \"column-tests.c\", work / \"column-tests.c\")",
+      "replacement": "shutil.copy2(header, work / header.name)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "tools/check_tinydb_column.py",
-      "field": "line 28",
+      "field": "line 27",
       "original": null,
-      "replacement": "def put(n, content):",
+      "replacement": "shutil.copy2(project / \"column-tests.c\", work / \"column-tests.c\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3543,15 +4271,15 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 29",
       "original": null,
-      "replacement": "(work / (n + \".c\")).write_text(content)",
+      "replacement": "def put(n, content):",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "tools/check_tinydb_column.py",
-      "field": "line 31",
+      "field": "line 30",
       "original": null,
-      "replacement": "def run(portable=False):",
+      "replacement": "(work / (n + \".c\")).write_text(content)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3559,7 +4287,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 32",
       "original": null,
-      "replacement": "compiler = shlex.split(args.compiler)",
+      "replacement": "def run(portable=False, strict=True):",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3567,7 +4295,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 33",
       "original": null,
-      "replacement": "subprocess.run(compiler + flags + ([\"-DDB_COLUMN_FORCE_PORTABLE\"] if portable else []) +",
+      "replacement": "compiler = shlex.split(args.compiler)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3575,7 +4303,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 34",
       "original": null,
-      "replacement": "[\"-I\", str(work)] + [n + \".c\" for n in names] +",
+      "replacement": "subprocess.run(compiler + flags + ([\"-DDB_COLUMN_REQUIRE_REFERENCE_PATH\"] if strict else []) +",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3583,7 +4311,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 35",
       "original": null,
-      "replacement": "[\"column-tests.c\", \"-o\", \"column-test\"], cwd=work, check=True, timeout=60)",
+      "replacement": "([\"-DDB_COLUMN_FORCE_PORTABLE\"] if portable else []) +",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3591,7 +4319,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 36",
       "original": null,
-      "replacement": "return subprocess.run([str(work / \"column-test\")], cwd=work, text=True,",
+      "replacement": "[\"-I\", str(work)] + [n + \".c\" for n in names] +",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3599,7 +4327,15 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 37",
       "original": null,
-      "replacement": "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)",
+      "replacement": "[\"column-tests.c\", \"-o\", \"column-test\"], cwd=work, check=True, timeout=60)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 38",
+      "original": null,
+      "replacement": "return subprocess.run([str(work / \"column-test\")], cwd=work, text=True,",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3607,15 +4343,15 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 39",
       "original": null,
-      "replacement": "def passed(result):",
+      "replacement": "stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "tools/check_tinydb_column.py",
-      "field": "line 40",
+      "field": "line 41",
       "original": null,
-      "replacement": "assert result.returncode == 0 and \"PASS TinyDB checkpoint 9\" in result.stdout, result.stdout",
+      "replacement": "def passed(result):",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3623,15 +4359,15 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 42",
       "original": null,
-      "replacement": "def rejected(result):",
+      "replacement": "assert result.returncode == 0 and \"PASS TinyDB checkpoint 9\" in result.stdout, result.stdout",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
     {
       "source": "tools/check_tinydb_column.py",
-      "field": "line 43",
+      "field": "line 44",
       "original": null,
-      "replacement": "assert result.returncode != 0 and \"FAIL line \" in result.stdout, result.stdout",
+      "replacement": "def rejected(result):",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3639,15 +4375,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 45",
       "original": null,
-      "replacement": "for n, source in edited.items():",
-      "disposition": "add",
-      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
-    },
-    {
-      "source": "tools/check_tinydb_column.py",
-      "field": "line 46",
-      "original": null,
-      "replacement": "put(n, source)",
+      "replacement": "assert result.returncode != 0 and \"FAIL line \" in result.stdout, result.stdout",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3655,7 +4383,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 47",
       "original": null,
-      "replacement": "passed(run())",
+      "replacement": "for n, source in edited.items():",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3663,7 +4391,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 48",
       "original": null,
-      "replacement": "passed(run(portable=True))",
+      "replacement": "put(n, source)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3671,7 +4399,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 49",
       "original": null,
-      "replacement": "# These four modules are exercised by the column journey. The other five",
+      "replacement": "passed(run())",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3679,7 +4407,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 50",
       "original": null,
-      "replacement": "# have their own mandatory cumulative caller and restored guest contracts.",
+      "replacement": "passed(run(portable=True))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3687,7 +4415,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 51",
       "original": null,
-      "replacement": "for n in (\"table\", \"query\", \"app\", \"column\"):",
+      "replacement": "# These four modules are exercised by the column journey. The other five",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3695,7 +4423,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 52",
       "original": null,
-      "replacement": "put(n, starters[n])",
+      "replacement": "# have their own mandatory cumulative caller and restored guest contracts.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3703,7 +4431,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 53",
       "original": null,
-      "replacement": "rejected(run())",
+      "replacement": "for n in (\"table\", \"query\", \"app\", \"column\"):",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3711,7 +4439,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 54",
       "original": null,
-      "replacement": "print(\"PASS unfinished selected learner module:\", n)",
+      "replacement": "put(n, starters[n])",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3719,7 +4447,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 55",
       "original": null,
-      "replacement": "put(n, edited[n])",
+      "replacement": "rejected(run())",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3727,7 +4455,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 56",
       "original": null,
-      "replacement": "source = edited[\"column\"]",
+      "replacement": "print(\"PASS unfinished selected learner module:\", n)",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3735,7 +4463,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 57",
       "original": null,
-      "replacement": "controls = (",
+      "replacement": "put(n, edited[n])",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3743,7 +4471,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 58",
       "original": null,
-      "replacement": "(\"strict instead of inclusive\", \"snapshot->scores[base + lane] >= threshold\",",
+      "replacement": "source = edited[\"column\"]",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3751,7 +4479,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 59",
       "original": null,
-      "replacement": "\"snapshot->scores[base + lane] > threshold\"),",
+      "replacement": "# A specializable compiled reference must not silently fall back, and",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3759,7 +4487,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 60",
       "original": null,
-      "replacement": "(\"drop partial batch\", \"unsigned mask = 0;\", \"if (lanes < DB_COLUMN_LANES) break;\\n        unsigned mask = 0;\"),",
+      "replacement": "# a portable result must never pretend that it used the SSE2 branch.",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3767,7 +4495,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 61",
       "original": null,
-      "replacement": "(\"forget batch base\", \"size_t index = base + lane;\", \"size_t index = lane;\"),",
+      "replacement": "macros = subprocess.run(shlex.split(args.compiler) + [\"-dM\", \"-E\", \"-x\", \"c\", \"-\"],",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3775,7 +4503,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 62",
       "original": null,
-      "replacement": "(\"reorder IDs\", \"result.ids[result.count++] = snapshot->ids[index];\",",
+      "replacement": "input=\"\", text=True, capture_output=True, check=True).stdout",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3783,7 +4511,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 63",
       "original": null,
-      "replacement": "\"result.ids[result.count++] = snapshot->ids[snapshot->count - 1 - index];\"),",
+      "replacement": "if \"#define __x86_64__ \" in macros and \"#define __SSE2__ \" in macros:",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3791,7 +4519,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 64",
       "original": null,
-      "replacement": "(\"reuse stale copy\", \"DbColumnSnapshot snapshot = {0};\\n    DbStatus status = db_column_snapshot(&app->table, &snapshot);\",",
+      "replacement": "put(\"column\", source.replace(\"#define COLUMN_SSE2 1\", \"#define COLUMN_SSE2 0\"))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3799,7 +4527,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 65",
       "original": null,
-      "replacement": "\"static DbColumnSnapshot snapshot;\\n    static int saved;\\n    DbStatus status = DB_OK;\\n    if (!saved) { status = db_column_snapshot(&app->table, &snapshot); saved = 1; }\"),",
+      "replacement": "rejected(run())",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3807,7 +4535,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 66",
       "original": null,
-      "replacement": "(\"publish invalid partial snapshot\", \"!end || end == row->name) return DB_INVALID;\",",
+      "replacement": "print(\"PASS disabled specialization rejected by strict reference caller\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3815,7 +4543,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 67",
       "original": null,
-      "replacement": "\"!end || end == row->name) { *out = temp; return DB_INVALID; }\"),",
+      "replacement": "put(\"column\", source.replace(\"result.path = DB_COLUMN_SSE2;\", \"result.path = DB_COLUMN_SCALAR;\"))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3823,7 +4551,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 68",
       "original": null,
-      "replacement": ")",
+      "replacement": "rejected(run())",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3831,7 +4559,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 69",
       "original": null,
-      "replacement": "for name, original, replacement in controls:",
+      "replacement": "print(\"PASS misreported reference path rejected\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3839,7 +4567,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 70",
       "original": null,
-      "replacement": "assert source.count(original) == 1, name",
+      "replacement": "put(\"column\", source.replace(\"result.path = DB_COLUMN_SCALAR;\", \"result.path = DB_COLUMN_SSE2;\"))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3847,7 +4575,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 71",
       "original": null,
-      "replacement": "put(\"column\", source.replace(original, replacement, 1))",
+      "replacement": "rejected(run(portable=True))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3855,7 +4583,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 72",
       "original": null,
-      "replacement": "rejected(run(portable=True))",
+      "replacement": "print(\"PASS mislabeled portable path rejected\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3863,7 +4591,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 73",
       "original": null,
-      "replacement": "print(\"PASS column wrong-result control:\", name)",
+      "replacement": "put(\"column\", source.replace(\"result.path = DB_COLUMN_SCALAR;\", \"result.path = (DbColumnPath)99;\"))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3871,7 +4599,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 74",
       "original": null,
-      "replacement": "put(\"column\", source)",
+      "replacement": "rejected(run(portable=True, strict=False))",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3879,7 +4607,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 75",
       "original": null,
-      "replacement": "passed(run())",
+      "replacement": "print(\"PASS invalid path rejected by ordinary learner caller\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3887,7 +4615,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 76",
       "original": null,
-      "replacement": "passed(run(portable=True))",
+      "replacement": "controls = (",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3895,7 +4623,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 77",
       "original": null,
-      "replacement": "assert all((work / (n + \".c\")).read_text() == edited[n] for n in names)",
+      "replacement": "(\"strict instead of inclusive\", \"snapshot->scores[base + lane] >= threshold\",",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3903,7 +4631,7 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 78",
       "original": null,
-      "replacement": "assert all((project / (n + \".c\")).read_text() == starters[n] for n in names)",
+      "replacement": "\"snapshot->scores[base + lane] > threshold\"),",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },
@@ -3911,7 +4639,367 @@
       "source": "tools/check_tinydb_column.py",
       "field": "line 79",
       "original": null,
-      "replacement": "print(\"PASS column caller, actual auto/forced portable, separate edits and independent controls\")",
+      "replacement": "(\"drop partial batch\", \"unsigned mask = 0;\", \"if (lanes < DB_COLUMN_LANES) break;\\n        unsigned mask = 0;\"),",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 80",
+      "original": null,
+      "replacement": "(\"forget batch base\", \"size_t index = base + lane;\", \"size_t index = lane;\"),",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 81",
+      "original": null,
+      "replacement": "(\"reorder IDs\", \"result.ids[result.count++] = snapshot->ids[index];\",",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 82",
+      "original": null,
+      "replacement": "\"result.ids[result.count++] = snapshot->ids[snapshot->count - 1 - index];\"),",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 83",
+      "original": null,
+      "replacement": "(\"reuse stale copy\", \"DbColumnSnapshot snapshot = {0};\\n    DbStatus status = db_column_snapshot(&app->table, &snapshot);\",",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 84",
+      "original": null,
+      "replacement": "\"static DbColumnSnapshot snapshot;\\n    static int saved;\\n    DbStatus status = DB_OK;\\n    if (!saved) { status = db_column_snapshot(&app->table, &snapshot); saved = 1; }\"),",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 85",
+      "original": null,
+      "replacement": "(\"publish invalid partial snapshot\", \"!end || end == row->name) return DB_INVALID;\",",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 86",
+      "original": null,
+      "replacement": "\"!end || end == row->name) { *out = temp; return DB_INVALID; }\"),",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 87",
+      "original": null,
+      "replacement": ")",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 88",
+      "original": null,
+      "replacement": "for name, original, replacement in controls:",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 89",
+      "original": null,
+      "replacement": "assert source.count(original) == 1, name",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 90",
+      "original": null,
+      "replacement": "put(\"column\", source.replace(original, replacement, 1))",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 91",
+      "original": null,
+      "replacement": "rejected(run(portable=True))",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 92",
+      "original": null,
+      "replacement": "print(\"PASS column wrong-result control:\", name)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 93",
+      "original": null,
+      "replacement": "put(\"column\", source)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 94",
+      "original": null,
+      "replacement": "passed(run())",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 95",
+      "original": null,
+      "replacement": "passed(run(portable=True))",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 96",
+      "original": null,
+      "replacement": "assert all((work / (n + \".c\")).read_text() == edited[n] for n in names)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 97",
+      "original": null,
+      "replacement": "assert all((project / (n + \".c\")).read_text() == starters[n] for n in names)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 98",
+      "original": null,
+      "replacement": "# Exercise the real course learner command, with the scalar-only source",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 99",
+      "original": null,
+      "replacement": "# and no force macro, in a disposable tree rather than editing user files.",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 100",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-column-learner-\") as tmp:",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 101",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 102",
+      "original": null,
+      "replacement": "shutil.copy2(root / \"Makefile\", work / \"Makefile\")",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 103",
+      "original": null,
+      "replacement": "(work / \"tools\").mkdir()",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 104",
+      "original": null,
+      "replacement": "for name in (\"project.py\", \"project_profile.py\"):",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 105",
+      "original": null,
+      "replacement": "shutil.copy2(root / \"tools\" / name, work / \"tools\" / name)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 106",
+      "original": null,
+      "replacement": "folder = work / \"native/projects/tinydb\"",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 107",
+      "original": null,
+      "replacement": "shutil.copytree(project, folder)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 108",
+      "original": null,
+      "replacement": "for name in names[:-1]:",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 109",
+      "original": null,
+      "replacement": "(folder / (name + \".c\")).write_text(edited[name])",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 110",
+      "original": null,
+      "replacement": "pure_portable = (project / \".reference/column-portable.c\").read_text()",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 111",
+      "original": null,
+      "replacement": "assert \"DB_COLUMN_FORCE_PORTABLE\" not in pure_portable and \"emmintrin.h\" not in pure_portable",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 112",
+      "original": null,
+      "replacement": "(folder / \"column.c\").write_text(pure_portable)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 113",
+      "original": null,
+      "replacement": "command = [\"make\", \"project\", \"PROJECT=tinydb-column\", \"CC=\" + args.compiler]",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 114",
+      "original": null,
+      "replacement": "if args.sanitize:",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 115",
+      "original": null,
+      "replacement": "command.append(\"SANITIZE=1\")",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 116",
+      "original": null,
+      "replacement": "learner = subprocess.run(command, cwd=work, text=True, stdout=subprocess.PIPE,",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 117",
+      "original": null,
+      "replacement": "stderr=subprocess.STDOUT, timeout=120)",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 118",
+      "original": null,
+      "replacement": "assert learner.returncode == 0 and \"column paths: auto=scalar portable=scalar\" in learner.stdout, learner.stdout",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 119",
+      "original": null,
+      "replacement": "assert \"PASS TinyDB checkpoint 9\" in learner.stdout, learner.stdout",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 120",
+      "original": null,
+      "replacement": "assert (folder / \"column.c\").read_text() == pure_portable",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 121",
+      "original": null,
+      "replacement": "assert (project / \"column.c\").read_text() == starters[\"column\"]",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 122",
+      "original": null,
+      "replacement": "print(learner.stdout.strip())",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 123",
+      "original": null,
+      "replacement": "print(\"PASS actual normal learner command without force macro, pure C implementation\")",
+      "disposition": "add",
+      "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
+    },
+    {
+      "source": "tools/check_tinydb_column.py",
+      "field": "line 124",
+      "original": null,
+      "replacement": "print(\"PASS column caller, actual auto/forced portable, scalar learner and independent controls\")",
       "disposition": "add",
       "rationale": "Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions."
     },

@@ -360,7 +360,7 @@ export_file ~/work/c-foundry/native/projects/tinydb/app.c</pre>
 <pre>cd ~/work/c-foundry
 nano native/projects/tinydb/column.c
 make project PROJECT=tinydb-column</pre>
-<p>Start with portable C; compare the actual optional compiled x86-64 SSE2 path in the reference, using a scalar tail and forced portable mode. A compiler listing shows code generation, not physical performance. Independent caller checks equality, masks, output order, invalid inputs, all/no/empty and full batches and changed table results. A successful run prints “PASS TinyDB checkpoint 9”.</p>
+<p>Start with portable C. The ordinary learner command accepts a truthful scalar-only AUTO implementation without special compiler flags. The separate reference command checks the compiled x86-64 SSE2 path where supported; both modes retain scalar tails and complete result checks. A compiler listing shows code generation, not physical performance. Independent caller checks equality, masks, output order, invalid inputs, all/no/empty and full batches and changed table results. A successful run prints “PASS TinyDB checkpoint 9”.</p>
 <details><summary>Separate checkpoint 9 reference run</summary><p>After your attempt, compare the explicit reference with the same caller. Your files are not replaced.</p><pre>make project PROJECT=tinydb-column REFERENCE=1</pre></details>
 <h3>3. Export and restore your own work</h3>
 <p>Export your edited ninth module and full archive of the current nine modules. Restore into a separate fresh guest. Rerun all nine contracts, including the fresh application action, before deleting any backup.</p>

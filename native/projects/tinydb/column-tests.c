@@ -16,6 +16,24 @@ static void expect(const DbColumnResult *r, size_t count, unsigned sum,
     }
 }
 
+/* The ordinary learner command accepts a portable implementation even on
+ * an SSE2 target. The explicit reference command certifies its specialization. */
+static void expect_path(const DbColumnResult *r, DbColumnMode mode, size_t rows) {
+    if (mode == DB_COLUMN_PORTABLE || rows < DB_COLUMN_LANES) {
+        CHECK(r->path == DB_COLUMN_SCALAR);
+        return;
+    }
+#if defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)
+#ifdef DB_COLUMN_REQUIRE_REFERENCE_PATH
+    CHECK(r->path == DB_COLUMN_SSE2);
+#else
+    CHECK(r->path == DB_COLUMN_SCALAR || r->path == DB_COLUMN_SSE2);
+#endif
+#else
+    CHECK(r->path == DB_COLUMN_SCALAR);
+#endif
+}
+
 int main(void) {
     DbApp app;
     db_app_init(&app);
@@ -40,23 +58,25 @@ int main(void) {
     CHECK(db_column_filter(&snapshot,80,DB_COLUMN_PORTABLE,&portable)==DB_OK);
     expect(&automatic,6,525,3,masks,indices,selected);
     expect(&portable,6,525,3,masks,indices,selected);
-    CHECK(portable.path==DB_COLUMN_SCALAR);
-#if defined(__x86_64__) && defined(__SSE2__) && !defined(DB_COLUMN_FORCE_PORTABLE)
-    CHECK(automatic.path==DB_COLUMN_SSE2);
-#else
-    CHECK(automatic.path==DB_COLUMN_SCALAR);
-#endif
+    expect_path(&automatic, DB_COLUMN_AUTO, snapshot.count);
+    expect_path(&portable, DB_COLUMN_PORTABLE, snapshot.count);
+    printf("column paths: auto=%s portable=scalar\n",
+           automatic.path == DB_COLUMN_SSE2 ? "sse2" : "scalar");
     CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,&automatic)==DB_OK);
+    expect_path(&automatic, DB_COLUMN_AUTO, app.table.count);
     expect(&automatic,6,525,3,masks,indices,selected);
     CHECK(db_update(&app.table,10,"row",100)==DB_OK);
     CHECK(db_column_filter(&snapshot,80,DB_COLUMN_AUTO,&automatic)==DB_OK);
+    expect_path(&automatic, DB_COLUMN_AUTO, snapshot.count);
     expect(&automatic,6,525,3,masks,indices,selected);
     const unsigned fresh_masks[]={7,11,1};
     const size_t fresh_indices[]={0,1,2,4,5,7,8};
     const int fresh_ids[]={30,10,50,40,60,80,90};
     CHECK(db_app_column(&app,80,DB_COLUMN_AUTO,&automatic)==DB_OK);
+    expect_path(&automatic, DB_COLUMN_AUTO, app.table.count);
     expect(&automatic,7,625,3,fresh_masks,fresh_indices,fresh_ids);
     CHECK(db_app_column(&app,80,DB_COLUMN_PORTABLE,&portable)==DB_OK);
+    expect_path(&portable, DB_COLUMN_PORTABLE, app.table.count);
     expect(&portable,7,625,3,fresh_masks,fresh_indices,fresh_ids);
     puts("column snapshot: masks=5,11,1 ids=30,50,40,60,80,90 sum=525; fresh sum=625");
 
@@ -73,11 +93,12 @@ int main(void) {
     const int edge_ids[]={3};
     CHECK(db_column_filter(&small,100,DB_COLUMN_AUTO,&automatic)==DB_OK);
     expect(&automatic,1,100,1,edge_masks,edge_indices,edge_ids);
-    CHECK(automatic.path==DB_COLUMN_SCALAR);
+    expect_path(&automatic, DB_COLUMN_AUTO, small.count);
     const unsigned all_small[]={7};
     const size_t all_indices[]={0,1,2};
     const int all_ids[]={9,3,7};
     CHECK(db_column_filter(&small,0,DB_COLUMN_PORTABLE,&portable)==DB_OK);
+    expect_path(&portable, DB_COLUMN_PORTABLE, small.count);
     expect(&portable,3,199,1,all_small,all_indices,all_ids);
 
     DbTable empty;
@@ -85,11 +106,13 @@ int main(void) {
     DbColumnSnapshot zero={0};
     CHECK(db_column_snapshot(&empty,&zero)==DB_OK);
     CHECK(db_column_filter(&zero,80,DB_COLUMN_AUTO,&automatic)==DB_OK);
+    expect_path(&automatic, DB_COLUMN_AUTO, zero.count);
     expect(&automatic,0,0,0,NULL,NULL,NULL);
     for (int i=0;i<DB_CAPACITY;++i) CHECK(db_insert(&empty,i+1,"x",0)==DB_OK);
     DbColumnSnapshot full={0};
     CHECK(db_column_snapshot(&empty,&full)==DB_OK);
     CHECK(db_column_filter(&full,100,DB_COLUMN_AUTO,&automatic)==DB_OK);
+    expect_path(&automatic, DB_COLUMN_AUTO, full.count);
     const unsigned none[]={0,0,0,0};
     expect(&automatic,0,0,4,none,NULL,NULL);
     for (int i=0;i<DB_CAPACITY;++i) CHECK(db_update(&empty,i+1,"x",100)==DB_OK);
@@ -98,8 +121,10 @@ int main(void) {
     const size_t full_indices[]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
     const int full_ids[]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};
     CHECK(db_column_filter(&full,100,DB_COLUMN_AUTO,&automatic)==DB_OK);
+    expect_path(&automatic, DB_COLUMN_AUTO, full.count);
     expect(&automatic,16,1600,4,full_masks,full_indices,full_ids);
     CHECK(db_column_filter(&full,100,DB_COLUMN_PORTABLE,&portable)==DB_OK);
+    expect_path(&portable, DB_COLUMN_PORTABLE, full.count);
     expect(&portable,16,1600,4,full_masks,full_indices,full_ids);
 
     /* Rejection tests compare exactly the pre-existing object bytes, not

@@ -35,11 +35,17 @@ There is no row pointer or stale cached plan in the result.
 For the portable C path, use four logical lanes, a loop over only the active
 lanes and an unsigned mask. Emit matching indices as base + lane in original
 storage order. Keep the sum unsigned; the maximum is 16 × 100. The explicit
-portable path is required even on a machine with vector instructions. The
+portable path is required even on a machine with vector instructions. AUTO
+may return SCALAR in a portable-only learner solution: the normal learner
+command accepts it without special compiler flags. The label describes the
+source implementation, not every emitted machine instruction. The
 separate reference also uses SSE2 for full batches only on the compiled x86-64
 baseline; it copies four int32_t scores into a vector, compares > threshold-1
 and extracts lane bits. This guard is not a general runtime feature detector;
 other targets and a forced-portable build use the scalar C implementation.
+The explicit REFERENCE=1 caller separately requires the compiled SSE2 path
+when supported. A second complete portable-only comparison source is
+.reference/column-portable.c; it is not silently selected for your project.
 A tail must never read beyond the logical rows. Compare full results, not
 only masks or count. Both implementations pay validation, copy and collection
 costs; no speedup is promised.
@@ -53,10 +59,13 @@ make project PROJECT=tinydb-column CC=clang
 python3 tools/check_tinydb_column.py --compiler gcc
 ```
 
-The last command compiles edited isolated module copies and forced-portable
-variants; it does not replace your learner source. It rejects strict instead
+The last command compiles edited isolated module copies, tests the strict
+reference and forced-portable variants, and runs the ordinary learner command
+with a real pure C solution in a disposable tree, without a force macro.
+It does not replace your learner source. It rejects strict instead
 of inclusive equality, missing tails, lost batch offsets, reordered IDs,
-stale snapshots and invalid partial output publication. The earlier modules
+stale snapshots, invalid partial output publication and misreported paths.
+On supported x86-64 it also rejects a disabled reference specialization. The earlier modules
 retain their own cumulative contract tests.
 
 Inspect real compiler evidence with e.g. gcc --version, gcc -dumpmachine and

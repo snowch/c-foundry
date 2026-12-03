@@ -230,7 +230,8 @@ with tempfile.TemporaryDirectory(prefix='c foundry assembled app ') as work:
 print('PASS TinyDB eight-module assembled journey on the portability target')
 column_sources = replay_sources + [tinydb / '.reference' / 'app.c',
     tinydb / '.reference' / 'column.c', tinydb / 'column-tests.c']
-for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:
+for variant, defines in [('automatic', ('DB_COLUMN_REQUIRE_REFERENCE_PATH',)),
+                         ('forced-portable', ('DB_COLUMN_REQUIRE_REFERENCE_PATH', 'DB_COLUMN_FORCE_PORTABLE'))]:
     column = compile_sources('tinydb-nine-module-column-'+variant, column_sources,
                              defines=defines, includes=[tinydb])
     with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:

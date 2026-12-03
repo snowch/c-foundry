@@ -27,7 +27,11 @@ DbStatus db_column_snapshot(const DbTable *table, DbColumnSnapshot *out);
 /* Inclusive score >= threshold, domain 0..100. Validate snapshot and mode
  * before publishing. Masks represent four logical rows per batch (bit 0 is
  * lowest index); missing tail lanes are zero. Empty returns count/sum zero.
- * AUTO may use a compiled x86-64 SSE2 baseline; PORTABLE always uses C.
+ * AUTO may use the compiled x86-64 SSE2 baseline or portable C; a
+ * truthful SCALAR path is sufficient for the ordinary learner target.
+ * PORTABLE always selects the ordinary C source path. The compiler may
+ * optimize C; this label does not describe every emitted machine instruction.
+ * The explicit reference build separately checks its compiled specialization.
  * Neither path changes the snapshot. No SQL syntax or performance guarantee. */
 DbStatus db_column_filter(const DbColumnSnapshot *snapshot, int threshold,
                           DbColumnMode mode, DbColumnResult *out);

@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1436726,
-  "sha256": "6cf4b71e3a1901a133b290e685b3e65d5d6afec3520225f6a667790e6fc61208",
+  "bytes": 1438628,
+  "sha256": "64bc6c099dc2a940c6b4030f203379dc5d3cac1e5ae0703f261c213233523443",
   "files": [
     {
       "path": "LICENSE",
@@ -1156,8 +1156,8 @@
     },
     {
       "path": "native/chapters/richer-queries/README.md",
-      "bytes": 24110,
-      "sha256": "84ea4423fc34840b13e19a3a2390c28c35a0f79d9a60c691b8268b4524843d7f"
+      "bytes": 24252,
+      "sha256": "76fa808e04c0c8ba19c7e402e80aa870332614bb25f03eb7563e800c5b44eb99"
     },
     {
       "path": "native/chapters/searching/README.md",
@@ -3471,8 +3471,8 @@
     },
     {
       "path": "native/examples/richer-queries-3/README.md",
-      "bytes": 6979,
-      "sha256": "b8224cd5fec01f236b6e575c9f46db29181c28e7f866eb223559ce9d4e98eb5f"
+      "bytes": 7121,
+      "sha256": "ff4e7e8b09b6aa9cd5598db2c1223927bb5475940445bcdf79fb70864a5571be"
     },
     {
       "path": "native/examples/richer-queries-3/main.c",
@@ -4785,6 +4785,11 @@
       "sha256": "f9460c398c4613c2d235f4fb013799c39fda3715be16743796fcacd2572008e3"
     },
     {
+      "path": "native/projects/tinydb/.reference/column-portable.c",
+      "bytes": 2438,
+      "sha256": "7b294c8214f577570f87098b95f75c44bffadba8055a9065c5c255d6696935b6"
+    },
+    {
       "path": "native/projects/tinydb/.reference/column.c",
       "bytes": 3361,
       "sha256": "1b35207ce87b392372fdc4a0a2a6a666e8297db64b05692fc730e9cacb80d7e0"
@@ -4831,8 +4836,8 @@
     },
     {
       "path": "native/projects/tinydb/COLUMN.md",
-      "bytes": 3885,
-      "sha256": "e1d64cdfc4b0c53de1bafb49228e29724f7c5376a5e9d4c9a180b1af8caba902"
+      "bytes": 4552,
+      "sha256": "a2453226cf3fcda9e419bcab89688ee2756279ed81018d66a7fa30aedc5a5091"
     },
     {
       "path": "native/projects/tinydb/INDEX.md",
@@ -4886,8 +4891,8 @@
     },
     {
       "path": "native/projects/tinydb/column-tests.c",
-      "bytes": 7176,
-      "sha256": "94e2c4eb4e3f7320326aceef6368124542a46b3d365141478f37417ce776fe07"
+      "bytes": 8417,
+      "sha256": "f3bcb5ef9102e1028d06cae896459a0faeb394c67c35cff9e28d72140449224f"
     },
     {
       "path": "native/projects/tinydb/column.c",
@@ -4896,8 +4901,8 @@
     },
     {
       "path": "native/projects/tinydb/column.h",
-      "bytes": 1646,
-      "sha256": "e71be11f990e882ee6e1f63089b8e62dc0d5101533aa29860736227b429a8036"
+      "bytes": 1941,
+      "sha256": "bd0dc9e2fe7d499582a102a7e8cb765605f4f234d6af07273c7475d868300041"
     },
     {
       "path": "native/projects/tinydb/index-tests.c",
@@ -5206,8 +5211,8 @@
     },
     {
       "path": "tools/check_portability.py",
-      "bytes": 12808,
-      "sha256": "cc0ac7d8c697224e0c035169fd2e53a22d36257ff6e4231cf6396e6e4ac9f4f7"
+      "bytes": 12903,
+      "sha256": "958d462243d07097de293f089c159e4728bf25c53169562045eb5db29fe8b06e"
     },
     {
       "path": "tools/check_reader_compatibility.py",
@@ -5251,8 +5256,8 @@
     },
     {
       "path": "tools/check_tinydb_column.py",
-      "bytes": 4085,
-      "sha256": "2cd085437658f223ae8d4f4db20bece88bc7ef7f025ddaa0dbabba3e51c345c2"
+      "bytes": 6958,
+      "sha256": "8d2d23e1789bbc72bc95c8f734ed57867d4afcf851ba40722b35159ed6bb0478"
     },
     {
       "path": "tools/check_tinydb_index.py",
@@ -5361,8 +5366,8 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 3525,
-      "sha256": "8b168108c660d1cfef9ca89dcc6286496aaaef8c6cd7affc121f57c6dbec7fd6"
+      "bytes": 3630,
+      "sha256": "79468343b0a38028da59725567519a52cfe28251956fa3a449e824a5ed940920"
     },
     {
       "path": "tools/project_profile.py",

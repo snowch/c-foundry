@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 33,
   "part": 7,
-  "reviewedItems": 846,
+  "reviewedItems": 847,
   "routes": {
     "#/chapter/portable-c": {
       "prerequisites": [],
@@ -66,7 +66,7 @@
       "prerequisites": [
         "Run cross-host fixture and capability checks"
       ],
-      "reviewedItems": 317
+      "reviewedItems": 318
     }
   },
   "rationales": {
@@ -86,7 +86,7 @@
     "part7-recovery-transfer": "Reconcile all Chapter 33 topics and practice with result-first disposition, saved applicable errno and intentional retry after correcting the cause; Chapter 34 shared checker fields reflect the same actual source. Preserve unrelated authored decisions and original examples.",
     "recoveryMatrix": "Reconcile the shared runner line positions and additional Chapter 29 reference fixture. Keep the chapter’s own lesson and existing portability checks.",
     "appMatrix": "Retain all accepted portability checks and add eight-module application assembly on the same actual platform.",
-    "column-portability": "Verify the actual nine-module selected source in both automatic and forced-portable variants without reducing existing portability requirements."
+    "column-portability": "Verify the actual nine-module selected source and strict reference path in both automatic and forced-portable variants without reducing existing portability requirements."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -736,11 +736,12 @@
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line230", "severity": "none", "rationale": "appMatrix", "evidence": "appMatrix", "items": [["a1", "add", null, "print('PASS TinyDB eight-module assembled journey on the portability target')"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line231", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "column_sources = replay_sources + [tinydb / '.reference' / 'app.c',"]]},
     {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line232", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    tinydb / '.reference' / 'column.c', tinydb / 'column-tests.c']"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line233", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line234", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    column = compile_sources('tinydb-nine-module-column-'+variant, column_sources,"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line235", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "                             defines=defines, includes=[tinydb])"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line236", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line237", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 9' in run(column, cwd=work)"]]},
-    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line238", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "print('PASS TinyDB nine-module copied column journey, auto and forced portable')"]]}
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line233", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "for variant, defines in [('automatic', ('DB_COLUMN_REQUIRE_REFERENCE_PATH',)),"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line234", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "                         ('forced-portable', ('DB_COLUMN_REQUIRE_REFERENCE_PATH', 'DB_COLUMN_FORCE_PORTABLE'))]:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line235", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    column = compile_sources('tinydb-nine-module-column-'+variant, column_sources,"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line236", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "                             defines=defines, includes=[tinydb])"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line237", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line238", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 9' in run(column, cwd=work)"]]},
+    {"route": "#/chapter/portable-c/practice", "source": "tools/check_portability.py", "field": "line239", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "print('PASS TinyDB nine-module copied column journey, auto and forced portable')"]]}
   ]
 }

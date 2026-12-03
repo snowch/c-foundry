@@ -11,6 +11,7 @@ async function verifyColumn(){
    await expect(link).toBeVisible();await link.click();await expect(page.locator('#tinydb-checkpoint-nine')).toBeFocused();
   }
   const checkpoint=page.locator('[aria-labelledby=tinydb-checkpoint-nine]');
+  await expect(checkpoint.getByText('The ordinary learner command accepts a truthful scalar-only AUTO implementation',{exact:false})).toBeVisible();
   const rows=checkpoint.getByRole('table',{name:'Nine copied input rows'}).locator('tbody tr');
   assert.deepEqual(await rows.evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent))),[['0','30','90'],['1','10','20'],['2','50','90'],['3','20','0'],['4','40','100'],['5','60','80'],['6','70','79'],['7','80','85'],['8','90','80']]);
   const first=checkpoint.getByText('Compare the mask and row prediction',{exact:true}),second=checkpoint.getByText('Compare the fresh action and transfer',{exact:true});

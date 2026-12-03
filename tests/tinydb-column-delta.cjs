@@ -18,7 +18,7 @@ function verify({write=false,baseline=false}={}){
   const original=previous.get(k)??null,replacement=current.get(k)??null;
   if(original===replacement)continue;
   const [source,field]=JSON.parse(k);
-  assert.ok(source.startsWith('native/projects/tinydb/column')||source.includes('/.reference/column.c')||source.endsWith('/COLUMN.md')||
+  assert.ok(source.startsWith('native/projects/tinydb/column')||source.includes('/.reference/column.c')||source.includes('/.reference/column-portable.c')||source.endsWith('/COLUMN.md')||
     ['dist/index.html','dist/course-presentation.js','tools/project.py','Makefile','tools/check_tinydb_column.py'].includes(source),'Unrelated TinyDB field '+k);
   items.push({source,field,original,replacement,disposition:original===null?'add':replacement===null?'remove':'revise',
    rationale:'Reconcile the copied column checkpoint, independent ordered selection/failure oracle, fresh application action and cumulative runner while retaining all earlier decisions.'});
