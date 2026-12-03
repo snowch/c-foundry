@@ -42526,6 +42526,1546 @@
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-context",
+      "original": null,
+      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=simd-lanes",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-return",
+      "original": null,
+      "replacement": "← Return to SIMD lanes and arithmetic",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-lanes-1.c ~/work/c-foundry/native/examples/simd-lanes-1.c && cd ~/work/c-foundry && make chapter CHAPTER=simd-lanes",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-lanes-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-lanes-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-lanes-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Independent lanes and unsigned wrap",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-lanes-1.c ~/work/c-foundry/native/examples/simd-lanes-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-lanes-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-lanes-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-lanes-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-lanes-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Independent lanes and unsigned wrap",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-lanes-1.c ~/work/c-foundry/native/examples/simd-lanes-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-lanes-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-lanes-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-lanes-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-lanes-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Batch widths and leftover elements",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-lanes-2.c ~/work/c-foundry/native/examples/simd-lanes-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-lanes-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-lanes-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-lanes-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-lanes-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Batch widths and leftover elements",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-lanes-2.c ~/work/c-foundry/native/examples/simd-lanes-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-lanes-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-lanes-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-lanes-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=simd-compiler",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-return",
+      "original": null,
+      "replacement": "← Return to Compiler vectorization evidence",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-compiler-1.c ~/work/c-foundry/native/examples/simd-compiler-1.c && cd ~/work/c-foundry && make chapter CHAPTER=simd-compiler",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-compiler-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-return",
+      "original": null,
+      "replacement": "← Return to From a scalar loop to target code",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-compiler-1.c ~/work/c-foundry/native/examples/simd-compiler-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-compiler-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-compiler-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to From a scalar loop to target code",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-compiler-1.c ~/work/c-foundry/native/examples/simd-compiler-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-compiler-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-compiler-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Restricted pointers and valid overlap",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-compiler-2.c ~/work/c-foundry/native/examples/simd-compiler-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-compiler-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-compiler-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Restricted pointers and valid overlap",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-compiler-2.c ~/work/c-foundry/native/examples/simd-compiler-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-compiler-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=simd-memory",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-return",
+      "original": null,
+      "replacement": "← Return to Memory bounds, alignment and masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-memory-1.c ~/work/c-foundry/native/examples/simd-memory-1.c && cd ~/work/c-foundry && make chapter CHAPTER=simd-memory",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-memory-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-memory",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-memory-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-memory-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Contiguous elements and safe bounds",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-memory-1.c ~/work/c-foundry/native/examples/simd-memory-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-memory-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-memory-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-memory-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-memory-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Contiguous elements and safe bounds",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-memory-1.c ~/work/c-foundry/native/examples/simd-memory-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-memory-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-memory-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-memory-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-memory-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Predicate masks and stable selection",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-memory-2.c ~/work/c-foundry/native/examples/simd-memory-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-memory-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-memory-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-memory-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-memory-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Predicate masks and stable selection",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-memory-2.c ~/work/c-foundry/native/examples/simd-memory-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-memory-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-memory-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-memory-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Reductions and numeric order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=simd-reductions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-return",
+      "original": null,
+      "replacement": "← Return to Reductions and numeric order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-reductions-1.c ~/work/c-foundry/native/examples/simd-reductions-1.c && cd ~/work/c-foundry && make chapter CHAPTER=simd-reductions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-reductions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-reductions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Reductions and numeric order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-reductions-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Wide integer sum, minimum and maximum",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-reductions-1.c ~/work/c-foundry/native/examples/simd-reductions-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-reductions-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-reductions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-reductions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Reductions and numeric order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-reductions-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Wide integer sum, minimum and maximum",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-reductions-1.c ~/work/c-foundry/native/examples/simd-reductions-1.c && cd ~/work/c-foundry && make example EXAMPLE=simd-reductions-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-reductions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-reductions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Reductions and numeric order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-reductions-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Floating-point grouping and rounded results",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-reductions-2.c ~/work/c-foundry/native/examples/simd-reductions-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-reductions-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-reductions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-reductions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Reductions and numeric order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=simd-reductions-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Floating-point grouping and rounded results",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__simd-reductions-2.c ~/work/c-foundry/native/examples/simd-reductions-2.c && cd ~/work/c-foundry && make example EXAMPLE=simd-reductions-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/simd-reductions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/simd-reductions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
     }
   ]
 }

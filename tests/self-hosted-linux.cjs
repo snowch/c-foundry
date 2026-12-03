@@ -107,6 +107,22 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
   journey.complete();
   if(kind==='c'){
    const send=command=>page.evaluate(command=>document.querySelector('#linux-terminal iframe').contentWindow.postMessage({channel:'foundry-linux',type:'command',command},location.origin),command);
+   await journey.run('simd-foundations',async()=>{
+   const simdReport={stages:[],lastCompleted:null};
+   for(const cc of ['gcc','clang']){
+    await runTinydbStage(send,frame,simdReport,'simd_foundations_'+cc,'python3 -u tools/check_simd_foundations.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
+     for(const id of ['simd-lanes-1','simd-lanes-2','simd-compiler-1','simd-compiler-2','simd-memory-1','simd-memory-2','simd-reductions-1','simd-reductions-2'])assert.equal(lines.filter(line=>line==='PASS SIMD original and literal edit: '+id).length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD independent equality, index-base and tail negative controls').length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD selected widths, wrong lane, leftover and narrow sum').length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD full-array original, edit, nonuniform and interior control').length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD documented original and edited listing bridge').length,1);
+     assert.equal(lines.filter(line=>line.startsWith('Interior control:')).length,6);
+     assert.equal(lines.filter(line=>line==='Mode: guest: O2 + O0/O2/O3 compiler chapters').length,1);
+     assert.equal(lines.filter(line=>line.startsWith('LISTING ')).length,6);
+    });
+   }
+   console.log('PASS real guest GCC/Clang SIMD originals, edits, controls and compiler invocations');
+   });
    await journey.run('architecture',async()=>{
    await send('cd /root/work/c-foundry && python3 tools/check_machine_build.py --compiler gcc && python3 tools/check_machine_build.py --compiler clang && echo __BUILD_ARTIFACTS_PASSED__');
    await frame.waitForFunction(()=>/(?:^|[\r\n])__BUILD_ARTIFACTS_PASSED__\r?(?:\n|$)/.test(foundryLinux.getTranscript()),null,{timeout:180000});
@@ -140,6 +156,7 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
     await runTinydbStage(send,frame,multicoreReport,'multicore_'+cc,'python3 tools/check_machine_multicore.py --compiler '+cc+' --anchor-only',240000,{compiler:cc},'test-results/multicore-guest.json',lines=>{for(const name of ['threads-1','coordination-2','atomics-2'])assert.equal(lines.filter(line=>line==='PASS multicore original and literal edit: '+name).length,1);assert.equal(lines.filter(line=>line==='PASS multicore independent wrong-result control').length,1);});
    }
    console.log('PASS real guest GCC/Clang multicore anchor original and edited results; no topology or physical timing');
+
 
    for(const cc of ['gcc','clang']){
     await send(`cd /root/work/c-foundry && python3 tools/check_machine_virtual.py --compiler ${cc} && echo __VIRTUAL_${cc}_PASSED__`);

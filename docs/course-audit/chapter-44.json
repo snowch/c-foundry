@@ -34,6 +34,7 @@
     }
   },
   "rationales": {
+    "simdSuccessor": "The course continues into the new Part 10 SIMD chapter; historical original label retained.",
     "retained": "The wording, example or label supports the stated objective and agrees with the lesson source.",
     "chapter0": "Separate bounded component release evidence from an integrated engine.",
     "chapter1": "Force one actual busy attempt, count ordinary initial busy results independently, enforce both total and bound.",
@@ -234,7 +235,7 @@
     {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.label.27", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
     {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.nav.29.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
     {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.a.30", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "PreviousFault injection, fuzzing, and recovery testing"]]},
-    {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Course overviewAll parts"]]},
+    {"route": "#/chapter/reliability/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "simdSuccessor", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 45Independent lanes and unsigned wrap"]]},
     {"route": "#/chapter/reliability/practice", "source": "native/contention-checks/README.md", "field": "line1", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "# Exact contention return-value checks"]]},
     {"route": "#/chapter/reliability/practice", "source": "native/contention-checks/README.md", "field": "line3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Native Linux host/CI with GCC or Clang and GNU-compatible linker wrapping:"]]},
     {"route": "#/chapter/reliability/practice", "source": "native/contention-checks/README.md", "field": "line6", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "python3 tools/check_contention.py --compiler gcc"]]},

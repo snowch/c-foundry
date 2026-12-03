@@ -13,7 +13,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 4 | 27 | 36 | 2766 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| **Total** | **44** | **227** | **325** | **20567** |
+| 10. SIMD foundations in C | 4 | 8 | 16 | 627 |
+| **Total** | **48** | **235** | **341** | **21194** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -63,21 +64,26 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [42. Recovery and maintenance](chapter-42.json) | 5 | 657 |
 | [43. Richer queries](chapter-43.json) | 5 | 254 |
 | [44. Performance and reliability](chapter-44.json) | 5 | 326 |
+| [45. SIMD lanes and arithmetic](chapter-45.json) | 4 | 211 |
+| [46. Compiler vectorization evidence](chapter-46.json) | 4 | 138 |
+| [47. Memory bounds, alignment and masks](chapter-47.json) | 4 | 164 |
+| [48. Reductions and numeric order](chapter-48.json) | 4 | 114 |
 
 ## Other audited surfaces
 
+- [Dedicated SIMD foundations](../simd-foundations-coverage.md): chapters 45–48, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 5941 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+- [Manual and reference navigation](shared-manual-navigation.json): 6105 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 2216 current fields across 20 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 2336 current fields across 22 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
-- [Browser Linux source editor](shared-linux-source.json): 6039 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
+- [Browser Linux source editor](shared-linux-source.json): 6259 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
 
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
-- [Course navigation and breadcrumbs](shared-navigation.json): 18600 current fields across 601 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
+- [Course navigation and breadcrumbs](shared-navigation.json): 19473 current fields across 623 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
 - [TinyDB capstone / checkpoints 1–8](tinydb-capstone.json): 4157 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
@@ -89,6 +95,6 @@ These counts are separate from the chapter totals because the same reading conte
 
 - Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
-- Complete the integrated machine-execution spine beyond the pilot, SIMD, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index, bounded planning and transaction replay checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
+- Complete the integrated machine-execution spine beyond the pilot, SIMD applications/layout/dispatch, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index, bounded planning and transaction replay checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 
 Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.

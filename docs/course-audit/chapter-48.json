@@ -1,0 +1,1624 @@
+{
+  "baseline": "f16294af5228bf13f061cab2c00700a8f4f6c2a4",
+  "chapter": 48,
+  "part": 10,
+  "reviewedItems": 114,
+  "routes": {
+    "#/chapter/simd-reductions": {
+      "prerequisites": [
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
+      ],
+      "reviewedItems": 8
+    },
+    "#/chapter/simd-reductions/1": {
+      "prerequisites": [
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
+      ],
+      "reviewedItems": 34
+    },
+    "#/chapter/simd-reductions/2": {
+      "prerequisites": [
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
+      ],
+      "reviewedItems": 38
+    },
+    "#/chapter/simd-reductions/practice": {
+      "prerequisites": [
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
+      ],
+      "reviewedItems": 34
+    }
+  },
+  "rationales": {
+    "chapter": "Widened integer accumulation, absent extrema, binary32 rounding and grouping scope.",
+    "navigation": "Register new chapter, readings and practice consistently in the current curriculum.",
+    "reference": "The included C references and optional documentation task support the lesson contract.",
+    "interaction": "Current rendered labels, feedback and source trace identify the original model and distinguish learner edits."
+  },
+  "evidence": {
+    "native": "Native mirrored source and independent literal original/edited outputs: tools/check_simd_foundations.py; actual local GCC -O0/-O2/-O3.",
+    "route": "Collected current route inventory and rendered fields by tests/course-audit.cjs; browser verification separately recorded.",
+    "reference": "Reference plan in dist/references.js and native chapter README; tests/references.cjs checks actual links.",
+    "review": "Authored reading and practice inspected against the literal C examples and lesson-specific numerical/bounds contracts."
+  },
+  "fields": [
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/part10.js",
+      "field": "intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Unlike elementwise operations, reductions combine values across elements."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Establish a scalar oracle and explicit numerical contract before grouping."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/part10.js",
+      "field": "outcomes.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Widen integer inputs before accumulation."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/part10.js",
+      "field": "outcomes.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Represent empty and nonempty min/max results explicitly."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/part10.js",
+      "field": "outcomes.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Explain why floating-point grouping can change a rounded result."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/course.js",
+      "field": "project",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare two grouping contracts with independent expected results."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/course.js",
+      "field": "title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Reductions and numeric order"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Wide integer sum, minimum and maximum"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A sum merges several elements into one value; a lane operation does not automatically define the accumulator width."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "For this three-element fixture, uint64_t holds the sum of all uint32_t values."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The same guarantee requires a count bound in general."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Use a separate boolean result for an empty minimum or maximum instead of a sentinel that is also a valid value."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line24",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "empty=%d sum=%\" PRIu64 \" unchanged=%d\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line26",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "sum=%\" PRIu64 \" min=%\" PRIu32 \" max=%\" PRIu32 \"\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "empty=1 sum=0 unchanged=1\nsum=8589934591 min=1 max=4294967295"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The two maxima contribute 8589934590; the middle value contributes 1."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The empty path sets sum to zero and leaves the extrema outputs unchanged."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Converting a narrow already-wrapped sum to uint64_t cannot recover lost high bits."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "For arbitrary lengths, check accumulator range before summing."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict the sum and extrema separately, including the empty contract."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "What should the caller do with extrema when reduce returns false?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Treat them as zero"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Ignore them; no extrema exist"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Treat 77 as the minimum"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The false result explicitly indicates absent extrema."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change the middle 1 to 2."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict sum=8589934592 min=2 max=4294967295."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/references.js",
+      "field": "links.floating.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: floating-point limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/references.js",
+      "field": "links.floating.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find precision, exponent-range, and subnormal-support macros."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/references.js",
+      "field": "external.floating.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: floating-point limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The false result explicitly indicates absent extrema."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The false result explicitly indicates absent extrema."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Floating-point grouping and rounded results"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Two parenthesizations of the same mathematical sum can round differently on real targets."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "On an implementation with binary32 float and round-to-nearest ties-to-even, 16777216 is exactly representable but 16777217 rounds to 16777216."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "This example uses volatile float intermediate objects so each grouping stores its intermediate in float."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "It checks the target format and rounding mode indicator before showing a comparison."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "See floating-point rounding."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line6",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "target outside example contract"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line16",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "left=%.0f right=%.0f\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "left=0 right=1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The left intermediate rounds away the 1 before cancellation."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The right intermediate is -16777215, exactly representable in binary32, so the final cancellation leaves 1."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The format and rounding-mode guard checks radix, precision and rounding direction; the illustrated values assume ties-to-even, as on the tested targets."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Do not use fast-math or claim a floating reduction is always associative."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Preserve the accumulator’s stated order or specify a justified numerical tolerance."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "On a binary32 ties-to-even target, predict the two displayed sums."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Can a regrouped floating reduction be assumed bitwise identical?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Rounding happens at intermediate operations, so regrouping can change the result."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "native",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change x to 8.0f and z to -8.0f."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict left=1 right=1."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Restore the original values."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "links.floating.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: floating-point limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "links.floating.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find precision, exponent-range, and subnormal-support macros."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "external.floating.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: floating-point limits"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Why is the mathematical associative law not enough for float operands?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Floating-point operations can round at intermediate steps, so different groupings can produce different rounded results on the same target."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Rounding happens at intermediate operations, so regrouping can change the result."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Rounding happens at intermediate operations, so regrouping can change the result."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.goal",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare two grouping contracts with independent expected results."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run the wide integer and grouping examples unchanged."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Add the empty input case to your own reduction tests."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "In the floating example change x to 8.0f and z to -8.0f."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict both groupings for the documented binary32 target."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The wide unsigned sum is 8589934591."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Empty has sum zero and no minimum or maximum."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/part10.js",
+      "field": "project.example",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "simd-reductions-2"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Chapter 48 · Practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare two grouping contracts with independent expected results"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Extend the example from Floating-point grouping and rounded results."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The tasks below are changes for you to make; the page does not implement them automatically."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.3",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Floating-point grouping and rounded results"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.4",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Your task"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.5",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run the wide integer and grouping examples unchanged."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Add the empty input case to your own reduction tests."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "In the floating example change x to 8.0f and z to -8.0f."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict both groupings for the documented binary32 target."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Implement your changes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The editor continues your saved draft of the chapter example."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Changes here also appear when you return to that lesson."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Edit the source, choose Run code, and inspect Console."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Use Input for any test input your program reads."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your work"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The wide unsigned sum is 8589934591."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Empty has sum zero and no minimum or maximum."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The original example’s output is a baseline, not a test of your extension."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Run the cases above and compare their results with your expectations."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Mark practice complete"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Lesson sequence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "PreviousFloating-point grouping and rounded results"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course overviewAll parts"
+        ]
+      ]
+    }
+  ]
+}

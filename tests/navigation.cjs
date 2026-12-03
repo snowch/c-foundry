@@ -147,7 +147,7 @@ const { chromium, expect } = require("playwright/test"),
         visited++;
       }
     }
-    assert.equal(visited, 227);
+    assert.equal(visited, 235);
     // A learner-created second for loop must not change which loop the quiz asks about.
     await go('#/chapter/control-flow/3');
     const loopStarter=await page.locator('#editor').inputValue();
@@ -250,7 +250,7 @@ const { chromium, expect } = require("playwright/test"),
       assert.equal(await page.locator('[data-course-paging] a').last().getAttribute('href'),next?'#/chapter/'+next.id+'/'+next.topics[0].id:'#/course');
       projectCount++;
     }
-    assert.equal(projectCount,36);
+    assert.equal(projectCount,40);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {
@@ -260,6 +260,7 @@ const { chromium, expect } = require("playwright/test"),
         for (const hash of [
           "#/course",
           "#/part/9",
+          "#/part/10",
           "#/chapter/first-program/1",
           "#/chapter/reliability/3",
         ]) {
@@ -291,7 +292,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(workers, 0, "Navigation must not start the code runner");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS all 9 part overviews and legacy URLs, 44 chapters/227 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
+      "PASS all 10 part overviews and legacy URLs, 48 chapters/235 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
     );
   } finally {
     await context.close();

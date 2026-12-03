@@ -945,6 +945,26 @@
       "question": "What does a structural integrity check add beyond comparing one SELECT result?",
       "answer": "It can check reachability, ordering, ownership, page relationships, and other representation invariants. Passing it still covers only its documented scope and the inspected state."
     }
+  },
+  "simd-lanes": {
+    "refs": ["fixed", "conversions"],
+    "exerciseAt": "1",
+    "exercise": {"reference":"fixed","question":"What does the exact-width unsigned type guarantee?","answer":"When uint32_t is provided, it has exactly 32 value bits; conversion to that type gives the value modulo 2 to the power of 32."}
+  },
+  "simd-compiler": {
+    "refs": ["behavior", "warnings"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"behavior","question":"Does optimization change the required observable behavior of a defined program?","answer":"The implementation may transform the program, but it must respect the requirements for observable behavior of defined C code."}
+  },
+  "simd-memory": {
+    "refs": ["arrays", "pointers"],
+    "exerciseAt": "1",
+    "exercise": {"reference":"arrays","question":"Can a full batch include an element past the array end?","answer":"No. Array indexing must identify an element within the array; a pointer one past the last element may not be dereferenced."}
+  },
+  "simd-reductions": {
+    "refs": ["floating", "fixed"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"floating","question":"Why is the mathematical associative law not enough for float operands?","answer":"Floating-point operations can round at intermediate steps, so different groupings can produce different rounded results on the same target."}
   }
 };
   const apiNames = ['printf','fgets','realloc','malloc','free','qsort','strtol','strtod','strcmp','memcpy','fopen','fread','fwrite','fflush','ferror'];

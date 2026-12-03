@@ -71,6 +71,7 @@ check-part2:
 
 check-examples:
 	python3 tools/check_examples.py --compiler '$(CC)' $(if $(PART),--part '$(PART)',) $(if $(filter 1,$(SANITIZE)),--sanitize,)
+	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 10,$(PART)),:,python3 tools/check_simd_foundations.py --compiler '$(CC)'))
 
 check-structures:
 	python3 tools/check_structures.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)

@@ -43,6 +43,7 @@
     "Investigate C standards, numeric limits, compiler differences and portable file formats.",
     "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
     "Extend bounded database models for multiple clients, isolation, snapshots, queries and storage maintenance.",
+    "Trace SIMD lanes, inspect compiler choices, and build bounded integer and floating-point reference loops.",
   ];
   const compactSummaries = [
     "Programs, documentation, values, loops, functions, arrays and strings.",
@@ -54,6 +55,7 @@
     "C standards, numeric limits and portability.",
     "Threads, locks, condition variables and atomics.",
     "Isolation, snapshots and advanced TinyDB models.",
+    "Lanes, compiler evidence, memory bounds, masks and reductions.",
   ];
   const companionCourses = [
     ["Systems From Scratch", "https://snowch.github.io/computer-systems/", "Connect C to machine execution and performance.", "Suggested after Part 1."],
@@ -96,7 +98,7 @@
       href: "#/part/" + (index + 1),
       summary: summaries[index] || title,
       compactSummary: compactSummaries[index],
-      requirement: index
+      requirement: index === 9 ? "Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7." : index
         ? "Assumes the material in Part " + index + ": " + COURSE.parts[index - 1] + "."
         : "No previous programming experience required.",
       chapters,
