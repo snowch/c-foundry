@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 109,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T07:13:54.105Z",
   "role": "review",
   "started_at": "2026-12-03T07:13:54.105Z",
-  "heartbeat_at": "2026-12-03T07:13:54.105Z",
-  "expires_at": "2026-12-03T07:33:54.105Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-03T07:17:00.273Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T07:17:00.273Z",
+  "outcome": "CHANGES_REQUESTED #128 exact 7bb3995cb20efcc204e2088bac5c39c0a0c3d761: actual browser hub failure stale practice count 43 vs 40; independently executed AVX2 disabled-dispatch mutant passes all 48 paired GCC/Clang cases, and signed/logical-boundary oracle gaps from source. Native/focused browser logs pass; 12/16 required successful at inspection, no merge or retry. D–G and owner contents handoffs preserved.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -397,7 +397,9 @@
     "https://github.com/snowch/c-foundry/pull/128",
     "https://github.com/snowch/c-foundry/pull/128#issuecomment-7370290022",
     "https://github.com/snowch/c-foundry/actions/runs/47052999550",
-    "https://github.com/snowch/c-foundry/pull/128#issuecomment-7370417416"
+    "https://github.com/snowch/c-foundry/pull/128#issuecomment-7370417416",
+    "https://github.com/snowch/c-foundry/pull/128#issuecomment-7370806693",
+    "https://github.com/snowch/c-foundry/actions/runs/47052999550/job/144069337112"
   ],
   "recovery_history": [
     {
@@ -419,5 +421,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T07:13:54.105Z"
+  "updated_at": "2026-12-03T07:17:00.273Z"
 }
