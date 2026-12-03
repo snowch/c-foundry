@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 113,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T09:15:58.520Z",
   "role": "review",
   "started_at": "2026-12-03T09:15:58.520Z",
-  "heartbeat_at": "2026-12-03T09:15:58.520Z",
-  "expires_at": "2026-12-03T09:35:58.520Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-03T09:17:00.078Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T09:17:00.078Z",
+  "outcome": "PR #128 exact approved 37ba4494e367e7ae05beb8502350e21bbfb61b2c, main ancestry behind 0, no review threads; fresh CI 14/16 passed including native sanitizer correction and all eight cumulative TinyDB contracts with offline restore. Architecture guest running; aggregate pending. No merge or retry. Guest cumulative command 2153.787s; current critical path architecture guest; no duplicate handoff.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -406,7 +406,11 @@
     "https://github.com/snowch/c-foundry/pull/128#issuecomment-7371934366",
     "https://github.com/snowch/c-foundry/actions/runs/47064179438",
     "https://github.com/snowch/c-foundry/actions/runs/47060894964/job/144098119947",
-    "https://github.com/snowch/c-foundry/pull/128#issuecomment-7372041659"
+    "https://github.com/snowch/c-foundry/pull/128#issuecomment-7372041659",
+    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121187989",
+    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188093",
+    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188070",
+    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188037"
   ],
   "recovery_history": [
     {
@@ -428,5 +432,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T09:15:58.520Z"
+  "updated_at": "2026-12-03T09:17:00.078Z"
 }
