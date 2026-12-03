@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 94,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T01:19:02.166Z",
-  "role": "review",
-  "started_at": "2026-12-03T01:19:02.166Z",
-  "heartbeat_at": "2026-12-03T01:20:09.925Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T01:20:09.925Z",
-  "outcome": "#125 exact bc3a642ec273884c600195b1751f55d2b32bde8c independently approved, 16/16 required exact-head jobs passed on PR run 46995938374, clean, guarded merged and verified main aac497d916050c9920ff94b529832f5ff2801fb9. Actual guest scheduler GCC/Clang logs passed. #104 affected advisory 9m31s independently accepted via hosted log; no full-gate speedup claim, remaining acceptance open. Chapter 35 dependency released. #13 open.",
+  "epoch": 95,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-03T01:27:22.000Z",
+  "role": "implementation",
+  "started_at": "2026-12-03T01:27:22.000Z",
+  "heartbeat_at": "2026-12-03T01:27:22.000Z",
+  "expires_at": "2026-12-03T01:47:22.000Z",
+  "finished_at": null,
+  "outcome": "Develop coherent multicore Chapters 35–37 package after accepted #125.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -391,5 +391,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T01:20:09.925Z"
+  "updated_at": "2026-12-03T01:27:22.000Z"
 }
