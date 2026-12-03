@@ -12,8 +12,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 4 | 27 | 36 | 2784 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
-| 9. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| 10. SIMD foundations in C | 7 | 15 | 29 | 1108 |
+| 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
+| 10. Advanced TinyDB | 6 | 18 | 30 | 2311 |
 | **Total** | **51** | **242** | **354** | **21714** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
@@ -58,28 +58,28 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [36. Locks and coordination](chapter-36.json) | 5 | 376 |
 | [37. Atomics and the C memory model](chapter-37.json) | 6 | 317 |
 | [38. Build a concurrent storage service](chapter-38.json) | 6 | 576 |
-| [39. Multiple clients, one safe writer](chapter-39.json) | 5 | 391 |
-| [40. Concurrent readers and isolation](chapter-40.json) | 5 | 327 |
-| [41. Snapshots and versioned records](chapter-41.json) | 5 | 335 |
-| [42. Recovery and maintenance](chapter-42.json) | 5 | 657 |
-| [43. Richer queries](chapter-43.json) | 5 | 275 |
-| [44. Performance and reliability](chapter-44.json) | 5 | 326 |
-| [45. SIMD lanes and arithmetic](chapter-45.json) | 4 | 211 |
-| [46. Compiler vectorization evidence](chapter-46.json) | 4 | 138 |
-| [47. Memory bounds, alignment and masks](chapter-47.json) | 4 | 164 |
-| [48. Reductions and numeric order](chapter-48.json) | 4 | 114 |
-| [49. Data layout and blocks](chapter-49.json) | 4 | 122 |
-| [50. Selection, gather and reduction](chapter-50.json) | 4 | 171 |
-| [51. Target-specific SIMD and dispatch](chapter-51.json) | 5 | 188 |
+| [39. SIMD lanes and arithmetic](chapter-39.json) | 4 | 211 |
+| [40. Compiler vectorization evidence](chapter-40.json) | 4 | 138 |
+| [41. Memory bounds, alignment and masks](chapter-41.json) | 4 | 164 |
+| [42. Reductions and numeric order](chapter-42.json) | 4 | 114 |
+| [43. Data layout and blocks](chapter-43.json) | 4 | 122 |
+| [44. Selection, gather and reduction](chapter-44.json) | 4 | 171 |
+| [45. Target-specific SIMD and dispatch](chapter-45.json) | 5 | 188 |
+| [46. Richer queries](chapter-46.json) | 5 | 275 |
+| [47. Multiple clients, one safe writer](chapter-47.json) | 5 | 391 |
+| [48. Concurrent readers and isolation](chapter-48.json) | 5 | 327 |
+| [49. Snapshots and versioned records](chapter-49.json) | 5 | 335 |
+| [50. Recovery and maintenance](chapter-50.json) | 5 | 657 |
+| [51. Performance and reliability](chapter-51.json) | 5 | 326 |
 
 ## Other audited surfaces
 
-- [Dedicated SIMD foundations](../simd-foundations-coverage.md): chapters 45–48, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
-- [SIMD applications](../simd-applications-coverage.md): chapters 49–51, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
+- [Dedicated SIMD foundations](../simd-foundations-coverage.md): chapters 39–42, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
+- [SIMD applications](../simd-applications-coverage.md): chapters 43–45, copied columns, independent masks/gather and guarded native dispatch with forced portable fallback.
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
 - [Manual and reference navigation](shared-manual-navigation.json): 6247 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 2557 current fields across 22 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 2560 current fields across 22 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
@@ -99,6 +99,6 @@ These counts are separate from the chapter totals because the same reading conte
 
 - Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.
 - Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.
-- Complete the integrated machine-execution spine beyond the pilot, the continuous columnar TinyDB checkpoint, empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond the owned table, bounded INSERT/SELECT, portable persistence, packed page, ordered index, bounded planning and transaction replay checkpoints described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
+- Complete empirical performance, advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond checkpoint 9 (copied columns) described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.
 
 Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.

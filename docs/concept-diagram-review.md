@@ -539,7 +539,7 @@ The quotations below identify the passage that benefits. Each entry names the le
 | [38.3 A single writer processing requests](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/3) | Retain | A single writer can own database mutations while callers submit work. |
 | [38.4 Shutdown, cancellation, and concurrency testing](https://snowch.github.io/c-foundry/#/chapter/concurrent-storage/4) | Add | What must finish between closing the queue and destroying its locks? |
 
-### Part 9: Advanced TinyDB
+### Advanced TinyDB (historical Part 9; now Part 10)
 
 | Lesson | Decision | Learner benefit or reason |
 | --- | --- | --- |
@@ -594,7 +594,7 @@ The full catalogue and provenance are maintained in [concept-diagrams.md](concep
 
 The later [visual-design review](visual-design-review.md) records the fixed-buffer redesign and the corresponding improvements to the other recent figures.
 
-## Part 10 follow-up — dedicated SIMD foundations
+## SIMD programming in C (historical Part 10; now Part 9) — dedicated SIMD foundations
 
 The original nine-part review above remains the historical record. For the
 eight newly authored readings, the existing machine SIMD model, literal tables,
@@ -618,7 +618,7 @@ historical concept-diagram placement inventory.
 All four workshops extend their editable chapter source and independent check
 rather than reusing a generic architecture animation.
 
-## Part 10 follow-up — SIMD applications
+## SIMD programming in C (Part 9) — SIMD applications
 
 | Reading | Contextual decision |
 |---|---|

@@ -1,6 +1,6 @@
-# Chapter 39: Multiple clients, one safe writer
+# Chapter 47: Multiple clients, one safe writer
 
-Part 9: Advanced TinyDB. Teaching baseline: C17.
+Part 10: Advanced TinyDB. Teaching baseline: C17.
 
 Serialize requests from distinct client sessions through a bounded copied-value queue and one state owner. Verify identities and execution replies, protect transaction ownership, and distinguish blocking, immediate rejection, timeout and duplicate-request policies. These are bounded native or inline in-memory models, not a network server or durable acknowledgement protocol.
 
@@ -10,7 +10,7 @@ Serialize requests from distinct client sessions through a bounded copied-value 
 - Bind transaction state to a session.
 - Bound pending requests and define backpressure.
 
-## 39.1 Request scheduling
+## 47.1 Request scheduling
 
 Multiple clients need a request order that storage can enforce and responses can identify. Arrival time is not necessarily admission order.
 
@@ -228,7 +228,7 @@ make example EXAMPLE=multi-client-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 39.2 Transaction boundaries
+## 47.2 Transaction boundaries
 
 A transaction boundary must belong to a session, not merely to whichever request arrives next. Other clients cannot commit or mutate another client’s working state.
 
@@ -346,7 +346,7 @@ make example EXAMPLE=multi-client-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 39.3 Contention and backpressure
+## 47.3 Contention and backpressure
 
 Backpressure makes overload behavior explicit. A system must decide whether a full queue blocks, rejects, or sheds work under a documented policy.
 
@@ -636,7 +636,7 @@ Verify a bounded multi-session request path and distinguish admission, processin
 3. Run the inline multi-client-2 with changed owner value 17; explain wrong-session SET/COMMIT/ROLLBACK preservation and next-session rollback.
 4. Run multi-client-3 with queue capacity 2. Compare actual full, already-expired timed admission, closed rejection and FIFO drain. Inspect the old replay reply and conflicting-payload rejection.
 5. In Browser Linux run make example EXAMPLE=multi-client-3 CC=gcc and inspect native/admission-checks/waits.c and README.md. The controlled future-deadline runner is host-only: on native Linux run python3 tools/check_admission.py --compiler gcc and repeat with --compiler clang to verify CLOSED after closure and ADMITTED after making space, with exact FIFO contents and preserved empty output. Host CI uses the default fifty per outcome. The emulated guest timed out even with one repetition; use --sanitize only on a supported native runtime.
-6. Choose Open Browser Linux and run make check-examples PART=9. Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability.
+6. Choose Open Browser Linux and run make check-examples PART=10. Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability.
 
 ### Check your work
 
@@ -648,7 +648,7 @@ Verify a bounded multi-session request path and distinguish admission, processin
 Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make check-examples PART=9
+make check-examples PART=10
 ```
 
 Chapter workspace command: `make chapter CHAPTER=multi-client`.

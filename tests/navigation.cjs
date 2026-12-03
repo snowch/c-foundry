@@ -42,6 +42,19 @@ const { chromium, expect } = require("playwright/test"),
         })),
       ),
       parts = await page.evaluate(() => COURSE.parts);
+    // Independent post-reorder oracle, not a second view derived from COURSE.
+    const simd=['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch'];
+    const advanced=['richer-queries','multi-client','isolation','snapshots','maintenance','reliability'];
+    assert.deepEqual(parts.slice(8),['SIMD programming in C','Advanced TinyDB']);
+    assert.deepEqual(chapters.slice(38).map(c=>[c.id,c.number,c.part]),[...simd,...advanced].map((id,i)=>[id,39+i,i<7?8:9]));
+    assert.equal(new Set(chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))).size,242);
+    assert.equal(new Set(chapters.flatMap(c=>c.practices.map(p=>p.id))).size,60);
+    await go('#/part/10');
+    const checkpoint=page.locator('#foundry-lab-page .foundry-lab-intro a[href="#/capstone/tinydb-checkpoint-nine"]');
+    await expect(checkpoint).toHaveText('Begin Advanced TinyDB: checkpoint 9 — filter copied columns');
+    await checkpoint.click();
+    await expect(page.locator('#tinydb-checkpoint-nine')).toBeVisible();
+    await go('#/course');
     assert.equal(await page.locator(".compact-part-link").count(), parts.length);
     await page.locator(".compact-part-link").first().focus();
     await page.keyboard.press("Enter");
@@ -256,9 +269,8 @@ const { chromium, expect } = require("playwright/test"),
       'lists','queues','hash-tables','trees-heaps','graphs','database-foundations','tables',
       'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
       'standards-evolution','c-guarantees','portable-c','hardening-tinydb','threads','coordination',
-      'atomics','concurrent-storage','multi-client','isolation','snapshots','maintenance',
-      'richer-queries','reliability','simd-lanes','simd-compiler','simd-memory','simd-reductions',
-      'simd-layout','simd-selection','simd-dispatch'
+      'atomics','concurrent-storage','simd-lanes','simd-compiler','simd-memory','simd-reductions',
+      'simd-layout','simd-selection','simd-dispatch','richer-queries','multi-client','isolation','snapshots','maintenance','reliability'
     ].map(id=>'#/chapter/'+id+'/practice');
     assert.deepEqual(visitedProjects,expectedProjects);
     assert.equal(visitedProjects.length,43);

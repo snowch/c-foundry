@@ -1,6 +1,6 @@
-# Chapter 46: Compiler vectorization evidence
+# Chapter 40: Compiler vectorization evidence
 
-Part 10: SIMD foundations in C. Teaching baseline: C17.
+Part 9: SIMD programming in C. Teaching baseline: C17.
 
 Separate C semantics, optimization decisions and actual target instructions. Learn to inspect a compiler without assuming a particular optimization.
 
@@ -10,7 +10,7 @@ Separate C semantics, optimization decisions and actual target instructions. Lea
 - State the non-overlap contract for a restricted pointer.
 - Keep a valid ordinary C fallback for overlapping operands.
 
-## 46.1 From a scalar loop to target code
+## 40.1 From a scalar loop to target code
 
 An optimizing compiler may transform an ordinary loop; the resulting code must preserve the required C observable behavior.
 
@@ -126,7 +126,7 @@ make example EXAMPLE=simd-compiler-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 46.2 Restricted pointers and valid overlap
+## 40.2 Restricted pointers and valid overlap
 
 Help the compiler only when the caller can meet the access contract.
 

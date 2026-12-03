@@ -1,6 +1,6 @@
-# Chapter 42: Recovery and maintenance
+# Chapter 50: Recovery and maintenance
 
-Part 9: Advanced TinyDB. Teaching baseline: C17.
+Part 10: Advanced TinyDB. Teaching baseline: C17.
 
 Maintain ordered recovery and safe storage reuse. Replay a typed log suffix from a known committed checkpoint, verify an actual isolated POSIX checkpoint publication before retiring the old log, and separate page integrity from generation-tagged reachability and reader/log pins. These bounded fixtures are not a complete crash-recovery or concurrent allocator implementation.
 
@@ -10,7 +10,7 @@ Maintain ordered recovery and safe storage reuse. Replay a typed log suffix from
 - Order checkpoint publication before log truncation.
 - Check page integrity before compaction and reuse.
 
-## 42.1 Extending the write-ahead log
+## 50.1 Extending the write-ahead log
 
 A log sequence number (LSN) identifies a position in a stable ordered log. Recovery must know which committed position a checkpoint already includes.
 
@@ -128,7 +128,7 @@ make example EXAMPLE=maintenance-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 42.2 Checkpoints and log truncation
+## 50.2 Checkpoints and log truncation
 
 A checkpoint permits old log removal only after the snapshot is safely published. Reversing that order can erase the only recoverable copy.
 
@@ -262,7 +262,7 @@ make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 42.3 Free-page reuse, compaction, and integrity checking
+## 50.3 Free-page reuse, compaction, and integrity checking
 
 Free-page reuse and compaction require a reachability and identity policy. An unlinked physical page may still be needed by a snapshot or recovery log.
 
@@ -509,7 +509,7 @@ Verify typed replay, actual isolated checkpoint publication, and bounded generat
 1. Run maintenance-1 with changed SET; compare complete/repeat/open/gap/duplicate status and applied positions. On native Linux host or CI run python3 tools/check_checkpoint_protocol.py --compiler gcc, and repeat with clang. Read native/checkpoint-checks/README.md for independent typed replay cases and eleven actual file checks and independent page metadata guards, including controlled syscall failure returns. Browser Linux uses the regular fixture below.
 2. Run make example EXAMPLE=maintenance-2 KEEP_FILES=1 in Browser Linux. Verify the first absent .build/files/maintenance-2 with python3 tools/check_checkpoint_fixture.py .build/files/maintenance-2; if it already existed, use the exact new Retained program files: path. Run separate edits for value17 and retained-log stop, verify each new printed directory with --value 17 or --wal-bytes 7 as appropriate, and confirm the earlier artifact is unchanged. No learner database files.
 3. Run maintenance-3 and its valid-copy edit; check exact page preservation, retained byte identity, root/snapshot/WAL reuse guards and stale generation. Inspect the native/checkpoint-checks/page_bounds.c independent read/compaction rejection and preserved output tests.
-4. Choose Open Browser Linux and run make check-examples PART=9. Extend your own pager and log only after defining complete reachability, publication and retention contracts.
+4. Choose Open Browser Linux and run make check-examples PART=10. Extend your own pager and log only after defining complete reachability, publication and retention contracts.
 
 ### Check your work
 
@@ -520,7 +520,7 @@ Verify typed replay, actual isolated checkpoint publication, and bounded generat
 Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make check-examples PART=9
+make check-examples PART=10
 ```
 
 Chapter workspace command: `make chapter CHAPTER=maintenance`.

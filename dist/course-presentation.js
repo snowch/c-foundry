@@ -42,8 +42,8 @@
     "Extend the database models with pages, indexes, query planning and recovery checks.",
     "Investigate C standards, numeric limits, compiler differences and portable file formats.",
     "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
-    "Extend bounded database models for multiple clients, isolation, snapshots, queries and storage maintenance.",
     "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
+    "Begin with copied columns in your TinyDB application, then explore multiple clients, isolation, snapshots and storage maintenance.",
   ];
   const compactSummaries = [
     "Programs, documentation, values, loops, functions, arrays and strings.",
@@ -54,8 +54,8 @@
     "Pages, indexes, query planning and recovery.",
     "C standards, numeric limits and portability.",
     "Threads, locks, condition variables and atomics.",
-    "Isolation, snapshots and advanced TinyDB models.",
     "Lanes, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch.",
+    "Copied columns, richer queries, isolation, snapshots and storage maintenance.",
   ];
   const companionCourses = [
     ["Systems From Scratch", "https://snowch.github.io/computer-systems/", "Connect C to machine execution and performance.", "Suggested after Part 1."],
@@ -98,7 +98,7 @@
       href: "#/part/" + (index + 1),
       summary: summaries[index] || title,
       compactSummary: compactSummaries[index],
-      requirement: index === 9 ? "Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7." : index
+      requirement: index === 8 ? "Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7." : index === 9 ? "Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8) and SIMD (Part 9). Start with the copied-column checkpoint." : index
         ? "Assumes the material in Part " + index + ": " + COURSE.parts[index - 1] + "."
         : "No previous programming experience required.",
       chapters,
@@ -157,7 +157,7 @@
     const arch=architecture?'<details class="learning-path" data-learning-path="architecture"><summary>Computer architecture · machine execution</summary><p>Explore the models alongside their C lessons. Model checks are separate from reading progress.</p><a data-path-destination href="#/architecture">'+escape(architecture.introduction.title)+'</a>'+
       groups.map(g=>'<details class="learning-path-group" data-path-group="'+g.id+'"><summary>'+escape(g.title)+'</summary><ul>'+g.entries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+
         (g.id==="multicore"&&multicoreEntries.length?'<li><a data-path-destination href="#/architecture/multicore">'+escape(multicoreTitle)+'</a><ul>'+multicoreEntries.map(e=>'<li><a href="#/chapter/'+escape(e.anchor)+'">'+escape(e.title)+' (embedded C lesson)</a></li>').join("")+'</ul></li>':"")+'</ul></details>').join("")+
-      '<p><a href="#/part/10">SIMD in C: foundations and applications (Part 10)</a></p></details>':"";
+      '<p><a href="#/part/9">SIMD in C: foundations and applications (Part 9)</a></p></details>':"";
     const project=checkpoints.length?'<details class="learning-path" data-learning-path="tinydb"><summary>Your learner-owned TinyDB project</summary><p>Follow the cumulative project in Browser Linux. These links do not mark readings or checkpoints complete.</p><a data-path-destination href="#/capstone">TinyDB project overview</a><ol>'+checkpoints.map(c=>'<li><a data-path-destination href="'+escape(c.href)+'">'+escape(c.title)+'</a></li>').join("")+'</ol></details>':"";
     return '<section class="learning-paths" aria-label="Learning paths"><h2>Learning paths</h2>'+arch+project+'</section>';
   }
@@ -227,6 +227,7 @@
       partPage.innerHTML = foundryHub.overview(part, done, last(), "#/course");
       if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–9</a> — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application and copied column filtering.</p>');
       if(part.number===6)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Continue your TinyDB project</a> — pack rows, index keys, plan an access path, replay complete transactions and assemble the application in checkpoints 4 through 8.</p>');
+      if(part.number===10)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone/tinydb-checkpoint-nine">Begin Advanced TinyDB: checkpoint 9 — filter copied columns</a>. Use your accepted eight-module learner project and the SIMD path in Part 9. The earlier eight checkpoints remain independent of SIMD.</p>');
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);
         section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice marked complete</span>':''}</a>`).join(' · ')+'</p>');

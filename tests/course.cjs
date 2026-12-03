@@ -44,6 +44,8 @@ for(const topic of [1,2,3])for(const file of ['version.h','version.c']){
 }
 assert.equal(newTopics,189);assert.equal(browser+native,189);assert.equal(w.lessonCompletion.total().done,marked+1);
 go('/chapter/persistence/5');const artifact=$('a[download]');assert.equal(artifact.getAttribute('href'),'assets/tinydb-sample.tdb');const sample=fs.readFileSync('dist/'+artifact.getAttribute('href'));assert.equal(sample.length,88);assert.equal(sample.subarray(0,4).toString(),'TDB1');assert.equal(sample[6],2);assert.equal(sample.readUInt32LE(8),1);assert.equal(sample.readUInt32LE(48),2);
-go('/chapter/reliability/3');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/reliability/practice');go('/chapter/reliability/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/simd-lanes/1');assert.ok($('.practice-content'));
+go('/chapter/concurrent-storage/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/simd-lanes/1');
+go('/chapter/simd-dispatch/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/richer-queries/1');
+go('/chapter/reliability/3');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/reliability/practice');go('/chapter/reliability/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/course');assert.ok($('.practice-content'));
 go('/course');assert.equal(w.document.querySelectorAll('.course-part li').length,51);assert.ok(!$('#course-cards').textContent.includes('planned topics'));assert.match($('#course-cards [data-chapter-progress="reliability"]').textContent,/2\/3 done/);
 console.log('PASS remaining 189 authored routes, questions, inline/native examples, source/command parity, all chapter workshops, expanded completion tracking and downloadable database fixture');dom.window.close();

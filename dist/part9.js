@@ -124,7 +124,7 @@ window.PART_NINE = {
         "Run the inline multi-client-2 with changed owner value 17; explain wrong-session SET/COMMIT/ROLLBACK preservation and next-session rollback.",
         "Run multi-client-3 with queue capacity 2. Compare actual full, already-expired timed admission, closed rejection and FIFO drain. Inspect the old replay reply and conflicting-payload rejection.",
         "In Browser Linux run make example EXAMPLE=multi-client-3 CC=gcc and inspect native/admission-checks/waits.c and README.md. The controlled future-deadline runner is host-only: on native Linux run python3 tools/check_admission.py --compiler gcc and repeat with --compiler clang to verify CLOSED after closure and ADMITTED after making space, with exact FIFO contents and preserved empty output. Host CI uses the default fifty per outcome. The emulated guest timed out even with one repetition; use --sanitize only on a supported native runtime.",
-        "Choose Open Browser Linux and run make check-examples PART=9. Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability."
+        "Choose Open Browser Linux and run make check-examples PART=10. Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability."
       ],
       "checks": [
         "Per-session order and unique IDs must be checked independently of total; other sessions cannot mutate an owned transaction.",
@@ -133,7 +133,7 @@ window.PART_NINE = {
         "An admitted request whose response is missing may have executed. Distinguish that unknown outcome from the tested pre-admission timeout and return a prior copied reply only for a matching logical identity. Trusted numeric labels in this model are not authentication."
       ],
       "example": "multi-client-3",
-      "command": "make check-examples PART=9"
+      "command": "make check-examples PART=10"
     }
   },
   "isolation": {
@@ -239,7 +239,7 @@ window.PART_NINE = {
       },
       "3": {
         "intro": "An isolation contract states which anomalies are allowed across a transaction’s sequence of operations. Protecting each statement does not automatically provide repeatable reads.",
-        "explanation": "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance. The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit. A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it. The following fixed histories are reasoning models, not an implementation of SQL isolation levels. Revisit the <a href=\"#/chapter/tables/practice\">Chapter 22 table API workshop</a> for the independent full-row oracle. A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 40.2; a consistency invariant is a required property of the committed state. A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions).",
+        "explanation": "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object. Its first statement also reads the live value 10 at version 1. Another logical session commits 20 at version 2; a second independent statement reads that new committed value. The private saved copy remains 10 at version 1, so two reads from it agree. Print both value and version; a commit can keep the same numeric value while changing the version. This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance. The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit. A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it. The following fixed histories are reasoning models, not an implementation of SQL isolation levels. Revisit the <a href=\"#/chapter/tables/practice\">Chapter 22 table API workshop</a> for the independent full-row oracle. A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 48.2; a consistency invariant is a required property of the committed state. A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions).",
         "code": "#include <limits.h>\n#include <stdbool.h>\n#include <stdio.h>\n\ntypedef struct { int value; unsigned version; } Versioned;\n\nbool compare_commit(Versioned *db, unsigned observed, int value) {\n    if(db->version!=observed || db->version==UINT_MAX) return false;\n    db->value=value; ++db->version;\n    return true;\n}\n\nint main(void) {\n    Versioned db={10,1};\n    Versioned saved=db;\n    Versioned first=db;\n    if(!compare_commit(&db,db.version,20)) return 1;\n    Versioned second=db;\n    printf(\"statement_reads=%d@%u,%d@%u same_value=%d same_version=%d\\n\",\n           first.value,first.version,second.value,second.version,\n           first.value==second.value,first.version==second.version);\n    printf(\"snapshot_reads=%d@%u,%d@%u\\n\",\n           saved.value,saved.version,saved.value,saved.version);\n    return 0;\n}\n",
         "expected": "statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1",
         "walkthrough": "The actual statement version changes from 1 to 2, while the saved value and version remain unchanged. In the edited same-value case, equal values do not prove a repeated snapshot because the versions still differ.",
@@ -298,7 +298,7 @@ window.PART_NINE = {
         "Run the native two-account reader/writer example with initial 90,10. Check paired observations, exact final balances and the invariant.",
         "Run the stale-version model, then refresh the second version; compare both fields and the saturation rejection.",
         "Run the statement versus saved-copy schedule with changed value and same value; compare versions separately.",
-        "Use the five fixed anomaly/conflict histories in 40.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome. In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}. In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit. These are model/learner tasks, not a full SQL isolation implementation. Choose Open Browser Linux and run make check-examples PART=9 for the existing actual fixtures."
+        "Use the five fixed anomaly/conflict histories in 48.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome. In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}. In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit. These are model/learner tasks, not a full SQL isolation implementation. Choose Open Browser Linux and run make check-examples PART=10 for the existing actual fixtures."
       ],
       "checks": [
         "Reads and writers use the intended lock scopes; exact final values and each observed pair fit the contract.",
@@ -306,7 +306,7 @@ window.PART_NINE = {
         "Name only the one-row, bounded and actual synchronization guarantees tested; no claim of universal transaction isolation, fairness or durability."
       ],
       "example": "isolation-3",
-      "command": "make check-examples PART=9"
+      "command": "make check-examples PART=10"
     }
   },
   "snapshots": {
@@ -469,7 +469,7 @@ window.PART_NINE = {
         "Run snapshots-1 boundary and missing-output check; change the new value to 25.",
         "Run snapshots-2 with a gap at sequence3; verify the exact missing output and strict interval endpoints.",
         "Run snapshots-3 and edit the new value; inspect active capacity rejection, both horizons, stale handle rejection and slot reuse. Check the separate duplicate-history fixture: two at2 read10 before/after commit; end one still keeps2 records, end both gives horizon3 and one record; new reader sees20. Compare the actual lines and explain current-only begin.",
-        "Choose Open Browser Linux and run make check-examples PART=9. Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation."
+        "Choose Open Browser Linux and run make check-examples PART=10. Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation."
       ],
       "checks": [
         "Only committed version intervals determine visibility; no result preserves the output.",
@@ -477,7 +477,7 @@ window.PART_NINE = {
         "Distinguish this bounded one-key sequential model from synchronized multi-key transactions, write conflicts and cancellation."
       ],
       "example": "snapshots-3",
-      "command": "make check-examples PART=9"
+      "command": "make check-examples PART=10"
     }
   },
   "maintenance": {
@@ -600,7 +600,7 @@ window.PART_NINE = {
         "Run maintenance-1 with changed SET; compare complete/repeat/open/gap/duplicate status and applied positions. On native Linux host or CI run python3 tools/check_checkpoint_protocol.py --compiler gcc, and repeat with clang. Read native/checkpoint-checks/README.md for independent typed replay cases and eleven actual file checks and independent page metadata guards, including controlled syscall failure returns. Browser Linux uses the regular fixture below.",
         "Run make example EXAMPLE=maintenance-2 KEEP_FILES=1 in Browser Linux. Verify the first absent .build/files/maintenance-2 with python3 tools/check_checkpoint_fixture.py .build/files/maintenance-2; if it already existed, use the exact new Retained program files: path. Run separate edits for value17 and retained-log stop, verify each new printed directory with --value 17 or --wal-bytes 7 as appropriate, and confirm the earlier artifact is unchanged. No learner database files.",
         "Run maintenance-3 and its valid-copy edit; check exact page preservation, retained byte identity, root/snapshot/WAL reuse guards and stale generation. Inspect the native/checkpoint-checks/page_bounds.c independent read/compaction rejection and preserved output tests.",
-        "Choose Open Browser Linux and run make check-examples PART=9. Extend your own pager and log only after defining complete reachability, publication and retention contracts."
+        "Choose Open Browser Linux and run make check-examples PART=10. Extend your own pager and log only after defining complete reachability, publication and retention contracts."
       ],
       "checks": [
         "Only complete matching commits advance applied LSN; explicit open/invalid status preserves the last commit.",
@@ -608,11 +608,11 @@ window.PART_NINE = {
         "Reject reuse while any modeled dependency remains, and reject old-generation handles after actual reuse. Check valid page ranges before touching bytes."
       ],
       "example": "maintenance-3",
-      "command": "make check-examples PART=9"
+      "command": "make check-examples PART=10"
     }
   },
   "richer-queries": {
-    "intro": "Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar. Continue the learner-owned application with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project.",
+    "intro": "Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar. Before the query experiments, start Advanced TinyDB with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project.",
     "outcomes": [
       "Use a composite key consistently for ordering and lookup.",
       "Bind typed parameters rather than concatenating SQL strings.",
@@ -621,7 +621,7 @@ window.PART_NINE = {
     "topics": {
       "1": {
         "intro": "Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.",
-        "explanation": "The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 43.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See <a href=\"#/capstone/tinydb-checkpoint-nine\">checkpoint 9</a> after SIMD layout.",
+        "explanation": "The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 46.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See <a href=\"#/capstone/tinydb-checkpoint-nine\">checkpoint 9</a> after SIMD layout.",
         "code": "#include <stdbool.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <string.h>\n\ntypedef struct { unsigned tenant,id; const char *name; } Customer;\nint compare_key(const Customer *a,unsigned tenant,unsigned id){\n    if(a->tenant!=tenant)return(a->tenant>tenant)-(a->tenant<tenant);\n    return(a->id>id)-(a->id<id);\n}\nconst Customer *lookup_customer(const Customer *rows,size_t n,unsigned tenant,unsigned id){\n    size_t lo=0,hi=n;\n    while(lo<hi){\n        size_t mid=lo+(hi-lo)/2;\n        if(compare_key(&rows[mid],tenant,id)<0)lo=mid+1;else hi=mid;\n    }\n    return lo<n&&compare_key(&rows[lo],tenant,id)==0?&rows[lo]:NULL;\n}\ntypedef struct { bool prepared,bound; unsigned tenant,id; } Prepared;\nbool prepare(Prepared *p,const char *sql){\n    *p=(Prepared){0};\n    if(strcmp(sql,\"SELECT name FROM people WHERE tenant = ? AND id = ?;\")!=0)return false;\n    p->prepared=true;return true;\n}\nbool bind(Prepared *p,unsigned tenant,unsigned id){\n    if(!p->prepared||!tenant||!id)return false;\n    p->tenant=tenant;p->id=id;p->bound=true;return true;\n}\nconst Customer *execute_prepared(const Prepared *p,const Customer *rows,size_t n){\n    return p->prepared&&p->bound?lookup_customer(rows,n,p->tenant,p->id):NULL;\n}\nint main(void){\n    const Customer customers[]={{1,1,\"Ada\"},{1,2,\"Grace\"},{2,1,\"Ken\"}};\n    Prepared p;\n    if(!prepare(&p,\"SELECT name FROM people WHERE tenant = ? AND id = ?;\"))return 1;\n    bool unbound=!execute_prepared(&p,customers,3);\n    if(!bind(&p,1,2))return 1;\n    Prepared before=p;\n    bool invalid=!bind(&p,0,1)&&p.prepared==before.prepared&&p.bound==before.bound&&\n        p.tenant==before.tenant&&p.id==before.id;\n    Prepared wrong=p;\n    bool shape=!prepare(&wrong,\"SELECT name FROM people;\")&&!wrong.prepared&&!wrong.bound&&wrong.tenant==0&&wrong.id==0;\n    const Customer *row=execute_prepared(&p,customers,3);\n    if(!row)return 1;\n    printf(\"unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\\n\",unbound,invalid,shape);\n    printf(\"prepared=%s\\n\",row->name);\n    Prepared absent=p;\n    bool missing=bind(&absent,2,2)&&!execute_prepared(&absent,customers,3);\n    bool original_preserved=p.prepared==before.prepared&&p.bound==before.bound&&\n        p.tenant==before.tenant&&p.id==before.id&&execute_prepared(&p,customers,3)==row;\n    printf(\"missing_bound=%d original_preserved=%d\\n\",missing,original_preserved);\n    if(!unbound||!invalid||!shape||!missing||!original_preserved)return 1;\n    struct Order{unsigned order,tenant,person,total;} orders[]={{100,1,1,20},{101,1,1,30},{102,2,1,40},{103,2,2,50}};\n    size_t matches=0;\n    for(size_t i=0;i<4;++i){\n        row=lookup_customer(customers,3,orders[i].tenant,orders[i].person);\n        if(row){\n            ++matches;\n            printf(\"join=%u:%u:%u:%s:%u\\n\",orders[i].order,row->tenant,row->id,row->name,orders[i].total);\n        }\n    }\n    printf(\"matches=%zu missing=%zu\\n\",matches,4-matches);\n    return 0;\n}\n",
         "expected": "unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1",
         "walkthrough": "The first flags check unbound execution and failed preparation/binding policies. The prepared result is Grace; the separate missing-bound and original-preserved flags are both1. Each join line prints order:tenant:customer-id:name:total. Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2.",
@@ -755,14 +755,14 @@ window.PART_NINE = {
         "Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser. Verify the separate absent-key bound copy preserves the original successful binding and result.",
         "Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score. Verify the independent 0/9 fixture and all interior bins.",
         "Run the nested/indexed edit with missing target; compare every canonical pair before counts. Add a separate duplicate request and tenant case and independently list expected pairs.",
-        "Choose Open Browser Linux and run make check-examples PART=9. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model. Then complete checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting. Save all nine modules in your archive and verify in a separate fresh guest."
+        "Choose Open Browser Linux and run make check-examples PART=10. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model. Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting. Save all nine modules in your archive and verify in a separate fresh guest."
       ],
       "checks": [
         "Check complete order and query/row pair identities, not only counts. Independent lookup and comparison rules must preserve tenant distinctions.",
         "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O. In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths. Check old snapshot versus fresh action and unchanged outputs on rejected input."
       ],
       "example": "richer-queries-3",
-      "command": "make check-examples PART=9"
+      "command": "make check-examples PART=10"
     }
   },
   "reliability": {
@@ -902,7 +902,7 @@ window.PART_NINE = {
         "browser": {
           "note": "The inline C17 runner executes independent test modules and expected data; it does not implement a continuous integrated database."
         },
-        "extension": "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 42 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.",
+        "extension": "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang. On native Linux with the supported linker, run the Chapter 50 controlled checkpoint protocol checks separately. Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime.",
         "files": {
           "main.c": "#include \"checks.h\"\nint main(void) {\n    if (!test_recovery() || !test_codec() || !test_parser()) return 1;\n    return 0;\n}\n",
           "checks.h": "#ifndef CHECKS_H\n#define CHECKS_H\n#include <stdbool.h>\nbool test_recovery(void);\nbool test_codec(void);\nbool test_parser(void);\n#endif\n",
@@ -944,15 +944,15 @@ window.PART_NINE = {
       "tasks": [
         "Run make example EXAMPLE=reliability-1 RUN_ONLY=1 with GCC and Clang; record both deterministic lines and observed busy attempts, compiler and target. Change WORKERS=2 in a separate draft. On a native Linux host with the supported linker, run python3 tools/check_contention.py --compiler gcc and repeat with clang to verify ordinary zero-success and controlled non-EBUSY failure; the ordinary guest example above does not require this wrapper.",
         "Run reliability-2 and compare every initialized row, nine controlled allocation failures, retained sum, and modeled read/write results. Change last=3 and explain logical vs hardware metrics.",
-        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Chapter 42 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.",
-        "Choose Open Browser Linux and run make check-examples PART=9 with GCC and CC=clang. For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes. Report actual measurements only when executed on the specified native hardware."
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results. Use independent expected fixtures and retain any actually observed failures as named regressions. Run the Chapter 50 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test.",
+        "Choose Open Browser Linux and run make check-examples PART=10 with GCC and CC=clang. For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes. Report actual measurements only when executed on the specified native hardware."
       ],
       "checks": [
         "Separate deterministic work from observed initial busy attempts, modeled page counts from hardware misses, and controlled failure returns from durable crash recovery.",
         "Preserve independent data, complete expected outputs, generated input contract and separately named regression modules. A pass line is not a release artifact."
       ],
       "example": "reliability-3",
-      "command": "make check-examples PART=9"
+      "command": "make check-examples PART=10"
     }
   }
 };

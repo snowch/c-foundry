@@ -38400,8 +38400,8 @@
     {
       "field": "launch/multi-client/make chapter CHAPTER=multi-client/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38477,8 +38477,8 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38554,8 +38554,8 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38631,8 +38631,8 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38708,8 +38708,8 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38785,8 +38785,8 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38862,8 +38862,8 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -38932,78 +38932,78 @@
     {
       "field": "launch/multi-client/make check-examples PART=9/linux-source-status",
       "original": "Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.",
-      "replacement": "Choose a source file for the selected command. No default source is available.",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 39: Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/linux-command",
       "original": "make check-examples PART=9",
-      "replacement": "make check-examples PART=9",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/linux-return",
       "original": "← Return to Multiple clients, one safe writer",
-      "replacement": "← Return to Multiple clients, one safe writer",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/linux-source-apply",
       "original": "cp ~/native__examples__multi-client-1__main.c ~/work/c-foundry/native/examples/multi-client-1/main.c && cd ~/work/c-foundry && make check-examples PART=9",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/linux-source-export",
       "original": "export_file ~/work/c-foundry/native/examples/multi-client-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/return destination",
       "original": "#/chapter/multi-client",
-      "replacement": "#/chapter/multi-client",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/selected path",
       "original": "native/examples/multi-client-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/editor enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/apply enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/multi-client/make check-examples PART=9/retry visible",
       "original": "false",
-      "replacement": "false",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39016,8 +39016,8 @@
     {
       "field": "launch/isolation/make chapter CHAPTER=isolation/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39093,8 +39093,8 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39170,8 +39170,8 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39247,8 +39247,8 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39324,8 +39324,8 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39401,8 +39401,8 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39478,8 +39478,8 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39548,78 +39548,78 @@
     {
       "field": "launch/isolation/make check-examples PART=9/linux-source-status",
       "original": "Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.",
-      "replacement": "Choose a source file for the selected command. No default source is available.",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 40: Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/linux-command",
       "original": "make check-examples PART=9",
-      "replacement": "make check-examples PART=9",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/linux-return",
       "original": "← Return to Concurrent readers and isolation",
-      "replacement": "← Return to Concurrent readers and isolation",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/linux-source-apply",
       "original": "cp ~/native__examples__isolation-1__main.c ~/work/c-foundry/native/examples/isolation-1/main.c && cd ~/work/c-foundry && make check-examples PART=9",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/linux-source-export",
       "original": "export_file ~/work/c-foundry/native/examples/isolation-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/return destination",
       "original": "#/chapter/isolation",
-      "replacement": "#/chapter/isolation",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/selected path",
       "original": "native/examples/isolation-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/editor enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/apply enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/isolation/make check-examples PART=9/retry visible",
       "original": "false",
-      "replacement": "false",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39632,8 +39632,8 @@
     {
       "field": "launch/snapshots/make chapter CHAPTER=snapshots/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39709,8 +39709,8 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39786,8 +39786,8 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39863,8 +39863,8 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -39940,8 +39940,8 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40017,8 +40017,8 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40094,8 +40094,8 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40164,78 +40164,78 @@
     {
       "field": "launch/snapshots/make check-examples PART=9/linux-source-status",
       "original": "Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.",
-      "replacement": "Choose a source file for the selected command. No default source is available.",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 41: Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/linux-command",
       "original": "make check-examples PART=9",
-      "replacement": "make check-examples PART=9",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/linux-return",
       "original": "← Return to Snapshots and versioned records",
-      "replacement": "← Return to Snapshots and versioned records",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/linux-source-apply",
       "original": "cp ~/native__examples__snapshots-1__main.c ~/work/c-foundry/native/examples/snapshots-1/main.c && cd ~/work/c-foundry && make check-examples PART=9",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/linux-source-export",
       "original": "export_file ~/work/c-foundry/native/examples/snapshots-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/return destination",
       "original": "#/chapter/snapshots",
-      "replacement": "#/chapter/snapshots",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/selected path",
       "original": "native/examples/snapshots-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/editor enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/apply enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/snapshots/make check-examples PART=9/retry visible",
       "original": "false",
-      "replacement": "false",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40248,8 +40248,8 @@
     {
       "field": "launch/maintenance/make chapter CHAPTER=maintenance/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40325,8 +40325,8 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40402,8 +40402,8 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40479,8 +40479,8 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40556,8 +40556,8 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40633,8 +40633,8 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40710,8 +40710,8 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40780,78 +40780,78 @@
     {
       "field": "launch/maintenance/make check-examples PART=9/linux-source-status",
       "original": "Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.",
-      "replacement": "Choose a source file for the selected command. No default source is available.",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 42: Recovery and maintenance",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/linux-command",
       "original": "make check-examples PART=9",
-      "replacement": "make check-examples PART=9",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/linux-return",
       "original": "← Return to Recovery and maintenance",
-      "replacement": "← Return to Recovery and maintenance",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/linux-source-apply",
       "original": "cp ~/native__examples__maintenance-1__main.c ~/work/c-foundry/native/examples/maintenance-1/main.c && cd ~/work/c-foundry && make check-examples PART=9",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/linux-source-export",
       "original": "export_file ~/work/c-foundry/native/examples/maintenance-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/return destination",
       "original": "#/chapter/maintenance",
-      "replacement": "#/chapter/maintenance",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/selected path",
       "original": "native/examples/maintenance-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/editor enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/apply enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/maintenance/make check-examples PART=9/retry visible",
       "original": "false",
-      "replacement": "false",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40864,8 +40864,8 @@
     {
       "field": "launch/richer-queries/make chapter CHAPTER=richer-queries/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -40941,8 +40941,8 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41018,8 +41018,8 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41095,8 +41095,8 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41172,8 +41172,8 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41249,8 +41249,8 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41326,8 +41326,8 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41396,78 +41396,78 @@
     {
       "field": "launch/richer-queries/make check-examples PART=9/linux-source-status",
       "original": "Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.",
-      "replacement": "Choose a source file for the selected command. No default source is available.",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/linux-command",
       "original": "make check-examples PART=9",
-      "replacement": "make check-examples PART=9",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/linux-return",
       "original": "← Return to Richer queries",
-      "replacement": "← Return to Richer queries",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/linux-source-apply",
       "original": "cp ~/native__examples__richer-queries-1__main.c ~/work/c-foundry/native/examples/richer-queries-1/main.c && cd ~/work/c-foundry && make check-examples PART=9",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/linux-source-export",
       "original": "export_file ~/work/c-foundry/native/examples/richer-queries-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/return destination",
       "original": "#/chapter/richer-queries",
-      "replacement": "#/chapter/richer-queries",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/selected path",
       "original": "native/examples/richer-queries-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/editor enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/apply enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/richer-queries/make check-examples PART=9/retry visible",
       "original": "false",
-      "replacement": "false",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41480,8 +41480,8 @@
     {
       "field": "launch/reliability/make chapter CHAPTER=reliability/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41557,8 +41557,8 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41634,8 +41634,8 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41711,8 +41711,8 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41788,8 +41788,8 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41865,8 +41865,8 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -41942,8 +41942,8 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -42012,78 +42012,78 @@
     {
       "field": "launch/reliability/make check-examples PART=9/linux-source-status",
       "original": "Draft edits are saved in this browser. Choose Run edited source in Linux to use this editor text.",
-      "replacement": "Choose a source file for the selected command. No default source is available.",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 44: Performance and reliability",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/linux-command",
       "original": "make check-examples PART=9",
-      "replacement": "make check-examples PART=9",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/linux-return",
       "original": "← Return to Performance and reliability",
-      "replacement": "← Return to Performance and reliability",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/linux-source-apply",
       "original": "cp ~/native__examples__reliability-1__main.c ~/work/c-foundry/native/examples/reliability-1/main.c && cd ~/work/c-foundry && make check-examples PART=9",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/linux-source-export",
       "original": "export_file ~/work/c-foundry/native/examples/reliability-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/return destination",
       "original": "#/chapter/reliability",
-      "replacement": "#/chapter/reliability",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/selected path",
       "original": "native/examples/reliability-1/main.c",
-      "replacement": "",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/editor enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/apply enabled",
       "original": "true",
-      "replacement": "false",
-      "decision": "revise",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
       "field": "launch/reliability/make check-examples PART=9/retry visible",
       "original": "false",
-      "replacement": "false",
-      "decision": "retain",
+      "replacement": null,
+      "decision": "remove",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
@@ -42528,83 +42528,6 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-status",
-      "original": null,
-      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-context",
-      "original": null,
-      "replacement": "Chapter 43: Richer queries",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-command",
-      "original": null,
-      "replacement": "make project PROJECT=tinydb-column",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-return",
-      "original": null,
-      "replacement": "← Return to Richer queries",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-apply",
-      "original": null,
-      "replacement": "cp ~/native__projects__tinydb__column.c ~/work/c-foundry/native/projects/tinydb/column.c && cd ~/work/c-foundry && make project PROJECT=tinydb-column",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-export",
-      "original": null,
-      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/column.c",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/return destination",
-      "original": null,
-      "replacement": "#/chapter/richer-queries",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/selected path",
-      "original": null,
-      "replacement": "native/projects/tinydb/column.c",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/editor enabled",
-      "original": null,
-      "replacement": "true",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/apply enabled",
-      "original": null,
-      "replacement": "true",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
-      "field": "launch/richer-queries/make project PROJECT=tinydb-column/retry visible",
-      "original": null,
-      "replacement": "false",
-      "decision": "add",
-      "rationale": "Verify current allowed command, explicit source selection and return context."
-    },
-    {
       "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-source-status",
       "original": null,
       "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
@@ -42614,7 +42537,7 @@
     {
       "field": "launch/simd-lanes/make chapter CHAPTER=simd-lanes/linux-context",
       "original": null,
-      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "replacement": "Chapter 39: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42691,7 +42614,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "replacement": "Chapter 39: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42768,7 +42691,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "replacement": "Chapter 39: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42845,7 +42768,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2/linux-context",
       "original": null,
-      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "replacement": "Chapter 39: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42922,7 +42845,7 @@
     {
       "field": "launch/simd-lanes/make example EXAMPLE=simd-lanes-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "replacement": "Chapter 39: SIMD lanes and arithmetic",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -42999,7 +42922,7 @@
     {
       "field": "launch/simd-compiler/make chapter CHAPTER=simd-compiler/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "replacement": "Chapter 40: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43076,7 +42999,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "replacement": "Chapter 40: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43153,7 +43076,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "replacement": "Chapter 40: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43230,7 +43153,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "replacement": "Chapter 40: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43307,7 +43230,7 @@
     {
       "field": "launch/simd-compiler/make example EXAMPLE=simd-compiler-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "replacement": "Chapter 40: Compiler vectorization evidence",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43384,7 +43307,7 @@
     {
       "field": "launch/simd-memory/make chapter CHAPTER=simd-memory/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "replacement": "Chapter 41: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43461,7 +43384,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "replacement": "Chapter 41: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43538,7 +43461,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "replacement": "Chapter 41: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43615,7 +43538,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "replacement": "Chapter 41: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43692,7 +43615,7 @@
     {
       "field": "launch/simd-memory/make example EXAMPLE=simd-memory-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "replacement": "Chapter 41: Memory bounds, alignment and masks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43769,7 +43692,7 @@
     {
       "field": "launch/simd-reductions/make chapter CHAPTER=simd-reductions/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Reductions and numeric order",
+      "replacement": "Chapter 42: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43846,7 +43769,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Reductions and numeric order",
+      "replacement": "Chapter 42: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -43923,7 +43846,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Reductions and numeric order",
+      "replacement": "Chapter 42: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44000,7 +43923,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Reductions and numeric order",
+      "replacement": "Chapter 42: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44077,7 +44000,7 @@
     {
       "field": "launch/simd-reductions/make example EXAMPLE=simd-reductions-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Reductions and numeric order",
+      "replacement": "Chapter 42: Reductions and numeric order",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44154,7 +44077,7 @@
     {
       "field": "launch/simd-layout/make chapter CHAPTER=simd-layout/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Data layout and blocks",
+      "replacement": "Chapter 43: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44231,7 +44154,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-1/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Data layout and blocks",
+      "replacement": "Chapter 43: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44308,7 +44231,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Data layout and blocks",
+      "replacement": "Chapter 43: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44385,7 +44308,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-2/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Data layout and blocks",
+      "replacement": "Chapter 43: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44462,7 +44385,7 @@
     {
       "field": "launch/simd-layout/make example EXAMPLE=simd-layout-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Data layout and blocks",
+      "replacement": "Chapter 43: Data layout and blocks",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44539,7 +44462,7 @@
     {
       "field": "launch/simd-selection/make chapter CHAPTER=simd-selection/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Selection, gather and reduction",
+      "replacement": "Chapter 44: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44616,7 +44539,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-1/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Selection, gather and reduction",
+      "replacement": "Chapter 44: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44693,7 +44616,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Selection, gather and reduction",
+      "replacement": "Chapter 44: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44770,7 +44693,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-2/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Selection, gather and reduction",
+      "replacement": "Chapter 44: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44847,7 +44770,7 @@
     {
       "field": "launch/simd-selection/make example EXAMPLE=simd-selection-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Selection, gather and reduction",
+      "replacement": "Chapter 44: Selection, gather and reduction",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -44924,7 +44847,7 @@
     {
       "field": "launch/simd-dispatch/make chapter CHAPTER=simd-dispatch/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45001,7 +44924,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45078,7 +45001,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-1 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45155,7 +45078,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-2/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45232,7 +45155,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-2 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45309,7 +45232,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-3/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45386,7 +45309,7 @@
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-3 RUN_ONLY=1/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Target-specific SIMD and dispatch",
+      "replacement": "Chapter 45: Target-specific SIMD and dispatch",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45448,6 +45371,545 @@
     },
     {
       "field": "launch/simd-dispatch/make example EXAMPLE=simd-dispatch-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-column",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-return",
+      "original": null,
+      "replacement": "← Return to Richer queries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__column.c ~/work/c-foundry/native/projects/tinydb/column.c && cd ~/work/c-foundry && make project PROJECT=tinydb-column",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/column.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/return destination",
+      "original": null,
+      "replacement": "#/chapter/richer-queries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/column.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make project PROJECT=tinydb-column/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/linux-source-status",
+      "original": null,
+      "replacement": "Choose a source file for the selected command. No default source is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Richer queries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/linux-command",
+      "original": null,
+      "replacement": "make check-examples PART=10",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/linux-return",
+      "original": null,
+      "replacement": "← Return to Richer queries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/linux-source-apply",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/linux-source-export",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/return destination",
+      "original": null,
+      "replacement": "#/chapter/richer-queries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/selected path",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/editor enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/apply enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/richer-queries/make check-examples PART=10/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/linux-source-status",
+      "original": null,
+      "replacement": "Choose a source file for the selected command. No default source is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/linux-command",
+      "original": null,
+      "replacement": "make check-examples PART=10",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/linux-return",
+      "original": null,
+      "replacement": "← Return to Multiple clients, one safe writer",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/linux-source-apply",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/linux-source-export",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/return destination",
+      "original": null,
+      "replacement": "#/chapter/multi-client",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/selected path",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/editor enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/apply enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/multi-client/make check-examples PART=10/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/linux-source-status",
+      "original": null,
+      "replacement": "Choose a source file for the selected command. No default source is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/linux-command",
+      "original": null,
+      "replacement": "make check-examples PART=10",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/linux-return",
+      "original": null,
+      "replacement": "← Return to Concurrent readers and isolation",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/linux-source-apply",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/linux-source-export",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/return destination",
+      "original": null,
+      "replacement": "#/chapter/isolation",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/selected path",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/editor enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/apply enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/isolation/make check-examples PART=10/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/linux-source-status",
+      "original": null,
+      "replacement": "Choose a source file for the selected command. No default source is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/linux-context",
+      "original": null,
+      "replacement": "Chapter 49: Snapshots and versioned records",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/linux-command",
+      "original": null,
+      "replacement": "make check-examples PART=10",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/linux-return",
+      "original": null,
+      "replacement": "← Return to Snapshots and versioned records",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/linux-source-apply",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/linux-source-export",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/selected path",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/editor enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/apply enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshots/make check-examples PART=10/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/linux-source-status",
+      "original": null,
+      "replacement": "Choose a source file for the selected command. No default source is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/linux-context",
+      "original": null,
+      "replacement": "Chapter 50: Recovery and maintenance",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/linux-command",
+      "original": null,
+      "replacement": "make check-examples PART=10",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/linux-return",
+      "original": null,
+      "replacement": "← Return to Recovery and maintenance",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/linux-source-apply",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/linux-source-export",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/return destination",
+      "original": null,
+      "replacement": "#/chapter/maintenance",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/selected path",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/editor enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/apply enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/maintenance/make check-examples PART=10/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/linux-source-status",
+      "original": null,
+      "replacement": "Choose a source file for the selected command. No default source is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/linux-context",
+      "original": null,
+      "replacement": "Chapter 51: Performance and reliability",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/linux-command",
+      "original": null,
+      "replacement": "make check-examples PART=10",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/linux-return",
+      "original": null,
+      "replacement": "← Return to Performance and reliability",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/linux-source-apply",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/linux-source-export",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/return destination",
+      "original": null,
+      "replacement": "#/chapter/reliability",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/selected path",
+      "original": null,
+      "replacement": "",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/editor enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/apply enabled",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/reliability/make check-examples PART=10/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",
