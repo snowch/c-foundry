@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 92,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T00:36:08.000Z",
   "role": "implementation",
   "started_at": "2026-12-03T00:36:08.000Z",
-  "heartbeat_at": "2026-12-03T00:36:08.000Z",
-  "expires_at": "2026-12-03T00:56:08.000Z",
-  "finished_at": null,
-  "outcome": "Prepare actual affected advisory probe on existing non-merge feedback branch and inventory remaining #104 acceptance.",
+  "heartbeat_at": "2026-12-03T00:38:25.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T00:38:25.000Z",
+  "outcome": "#104 independent docs-only/unknown-input evidence accepted. Existing non-merge docs probe advanced to 97aafc34c9d199edbc0382b9444946e78750ce59 with actual defensive upload-oracle tests, local JS oracle and 12+9 mappings passed; exact hosted 47004703606 running, expected smoke + complete guest-upload-checks. Recorded remaining 25–45m target variability (one clean run 40m41s, others exceed), historical retention already retired, mixed A/B test 30.760s and current handoff 48.870s, no whole-test removal or speed claim, stale/failure fixture evidence and no live cancellation claim. #125 exact bc3a642e approved, 14 successful jobs and cumulative guest running, aggregate pending. Chapter35 dependent; no hosted wait or competing PR.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -362,7 +362,9 @@
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7362705323",
     "https://github.com/snowch/c-foundry/actions/runs/46996098884/job/143875806267",
     "https://github.com/snowch/c-foundry/pull/125#issuecomment-7363096697",
-    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363097751"
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363097751",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363414617",
+    "https://github.com/snowch/c-foundry/actions/runs/47004703606"
   ],
   "recovery_history": [
     {
@@ -384,5 +386,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T00:36:08.000Z"
+  "updated_at": "2026-12-03T00:38:25.000Z"
 }
