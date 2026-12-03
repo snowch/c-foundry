@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 129,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T18:02:55.949Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T18:02:55.949Z",
-  "heartbeat_at": "2026-12-03T18:07:44.412Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T18:07:44.412Z",
-  "outcome": "PR #131 actual hosted stale Part 9 prerequisite assertion corrected on exact 65bed7ac05cc94907af1b3594ff31d5d1ee11bbb; exact build, full corrected course-hubs browser and remaining browser suffix pass. Fresh CI 47170109041 pending. Accepted main #130 deployment guest planner Clang timeout diagnosed, single exact-main retry 47160752606 attempt2 queued. No curriculum source or gates changed.",
+  "epoch": 130,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T18:17:23.626Z",
+  "role": "review",
+  "started_at": "2026-12-03T18:17:23.626Z",
+  "heartbeat_at": "2026-12-03T18:17:23.626Z",
+  "expires_at": "2026-12-03T18:37:23.626Z",
+  "finished_at": null,
+  "outcome": "Review current PR #131 and exact CI/deployment.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -472,5 +472,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T18:07:44.412Z"
+  "updated_at": "2026-12-03T18:17:23.626Z"
 }
