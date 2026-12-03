@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{JSDOM}=require('jsdom');
 const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window;
-for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+for(const file of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','architecture'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
 const m=w.cMachine,e=w.MACHINE_EVIDENCE,d=w.document,main=d.querySelector('main');
 const plain=x=>JSON.parse(JSON.stringify(x));
 const expectedInstructions={pointer:['movl (%rdi), %eax','addl $1, %eax','movl %eax, (%rdi)','ret'],branch:['cmpl $3, %edi','je .L3','movl $11, %eax','ret','.L3:','movl $7, %eax','ret'],stride:['movl (%rdi,%rsi,4), %eax','ret'],width:['widen_signed:','movsbl %dil, %eax','ret','widen_unsigned:','movzbl %dil, %eax','ret']};

@@ -4,6 +4,13 @@ const ledgerPath='docs/course-audit/architecture-pilot.json',deltaPath='docs/cou
 const current=JSON.parse(fs.readFileSync(ledgerPath,'utf8')).items;
 const key=row=>JSON.stringify([row.route,row.source,row.field]);
 const currentMap=new Map(current.map(row=>[key(row),row.replacement]));
+const scheduler='docs/course-audit/architecture-scheduler-delta.json';
+if(fs.existsSync(scheduler)){
+ for(const row of JSON.parse(fs.readFileSync(scheduler,'utf8')).items){
+  const id=key(row);assert.equal(currentMap.get(id)??null,row.replacement);
+  if(row.original===null)currentMap.delete(id);else currentMap.set(id,row.original);
+ }
+}
 const status=row=>row.original===null?'add':row.replacement===null?'remove':row.original===row.replacement?'pass':'rewrite';
 function rationale(row){
  if(row.route==='/architecture/tlb'||row.source==='dist/architecture.js (embedded TLB)')return 'Separate synthetic page-table/TLB translation, permission and LRU states from actual host mapping and byte bounds; verify independent transfer.';

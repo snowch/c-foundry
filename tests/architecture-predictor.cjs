@@ -10,7 +10,7 @@ const cases={
 const initial=['—','—','—','N',1,0,0],normal=x=>JSON.parse(JSON.stringify(x));
 function setup(code=source){
  const dom=new JSDOM('<main></main>',{url:'https://example.test',runScripts:'outside-only'}),w=dom.window;
- for(const name of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence'])w.eval(fs.readFileSync('dist/'+name+'.js','utf8'));
+ for(const name of ['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence'])w.eval(fs.readFileSync('dist/'+name+'.js','utf8'));
  w.eval(code);return dom;
 }
 function checkModel(m){
