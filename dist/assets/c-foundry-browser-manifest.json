@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1457944,
-  "sha256": "da92965f981890fa09ac40195f2fde00da5fd584575ec2abc71ab0a4544d5d26",
+  "bytes": 1459170,
+  "sha256": "81e3f767c5339ab90a24c4f71327e9d437803239ce75adb3464f00f1f6148b8d",
   "files": [
     {
       "path": "LICENSE",
@@ -4746,8 +4746,13 @@
     },
     {
       "path": "native/performance-checks/README.md",
-      "bytes": 2308,
-      "sha256": "d6484e618d485d938aa74bc7824510b3c6e5d0f1d69069035db7df762c522372"
+      "bytes": 2830,
+      "sha256": "b0e6de4bfc613250140df714c84bb11e6edf41c93cea559fca47e36e0787bb74"
+    },
+    {
+      "path": "native/performance-checks/contract_driver.c",
+      "bytes": 1637,
+      "sha256": "94a490780654a989e9a24b6bd71f6fdbcf013ae856c535fd0b6db4ee3341e812"
     },
     {
       "path": "native/performance-checks/driver.c",
@@ -4756,13 +4761,13 @@
     },
     {
       "path": "native/performance-checks/scan.c",
-      "bytes": 1757,
-      "sha256": "2f3370850ddc6a4864e194c44d5d741bf16c3fcf6fef465903808f1bf874c709"
+      "bytes": 1888,
+      "sha256": "24b77a9719b3b950ff8937b751ae397979cda83315ac0bbff629fc8378b4b509"
     },
     {
       "path": "native/performance-checks/scan.h",
-      "bytes": 466,
-      "sha256": "d2b08ab8986cf9ab0df3906f1753cd78610e56cb40d6e72d1e56ddeb1bb40702"
+      "bytes": 588,
+      "sha256": "791ea86d45bb593818f1e6353606ec4d7c017999bbc373ea1fb49d600fd84538"
     },
     {
       "path": "native/performance-checks/trace_driver.c",
@@ -5286,8 +5291,8 @@
     },
     {
       "path": "tools/check_performance.py",
-      "bytes": 13844,
-      "sha256": "461124fe7c0fa1e550604fa5528516894ffbdcfd6e047a52553251c2009c53ff"
+      "bytes": 15460,
+      "sha256": "dad5f1e094b032d9fec4ae311d4c0e6df472f601fd315829ed0b8e732f3122df"
     },
     {
       "path": "tools/check_portability.py",

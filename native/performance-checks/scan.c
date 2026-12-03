@@ -8,7 +8,7 @@ extern void perf_trace_index(size_t index);
 #else
 #define NOTE_VISIT(index) ((void)0)
 #endif
-#define VISIT(index) do { size_t offset = (index); r.sum += values[offset]; ++r.visits; NOTE_VISIT(offset); } while (0)
+#define VISIT(index) do { size_t offset = (index); NOTE_VISIT(offset); r.sum += values[offset]; ++r.visits; } while (0)
 bool scan(const uint32_t *values, size_t rows, size_t cols,
           size_t tile_rows, size_t tile_cols, ScanOrder order, ScanResult *out) {
     if (!out || (cols && rows > SIZE_MAX / cols) ||
@@ -16,7 +16,10 @@ bool scan(const uint32_t *values, size_t rows, size_t cols,
         (order != ROW_ORDER && order != COLUMN_ORDER && order != TILE_ORDER) ||
         (order == TILE_ORDER && (!tile_rows || !tile_cols))) return false;
     size_t n = rows * cols;
+    /* On narrower size_t targets every representable count satisfies this bound. */
+#if SIZE_MAX > UINT64_MAX / UINT32_MAX
     if (n > UINT64_MAX / UINT32_MAX) return false;
+#endif
     ScanResult r = {0,0};
     if (n == 0) { *out = r; return true; }
     if (order == ROW_ORDER) {

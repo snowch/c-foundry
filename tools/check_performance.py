@@ -127,6 +127,15 @@ def build_trace(cc,level,work,kernel):
     command(cc+FLAGS+[level,HARNESS/'trace_driver.c',obj,'-I',HARNESS,'-o',binary])
     return binary
 
+def build_contract(cc,level,work,kernel,traced=False):
+    obj,binary=work/'contract.o',work/'contract'
+    command(cc+FLAGS+[level]+(['-DPERF_TRACE'] if traced else [])+
+            ['-c',kernel,'-I',HARNESS,'-o',obj])
+    command(cc+FLAGS+[level,'-DPERF_CONTRACT_REPORT']+
+            (['-DPERF_CONTRACT_TRACE'] if traced else [])+
+            [HARNESS/'contract_driver.c',obj,'-I',HARNESS,'-o',binary])
+    return binary
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler',default='gcc')
@@ -172,6 +181,9 @@ def main():
         for level in levels:
             b=build_driver(cc,level,work,HARNESS/'scan.c')
             verify_trace(output([build_trace(cc,level,work,HARNESS/'scan.c')]))
+            contract=output([build_contract(cc,level,work,HARNESS/'scan.c')])
+            require(re.fullmatch(r'size_t bits=[0-9]+ sum-bound=(runtime|implicit)',contract),'contract target')
+            require(output([build_contract(cc,level,work,HARNESS/'scan.c',True)])==contract,'traced contract')
             for rows,cols,seed,reps in ((3,4,5,3),(257,129,0,3),(257,129,1,2),(0,4,0,1),(1,1,7,1),(5,7,96,2)):
                 verify_report(output([b,rows,cols,seed,reps]),rows,cols,seed,reps,False)
             for invalid in ((-1,4,0,1),(2048,2048,0,1),(3,4,97,1),(3,4,0,0)):
@@ -180,6 +192,18 @@ def main():
         # All mutants are real changes of the shared kernel source.
         source=(HARNESS/'scan.c').read_text()
         bad=work/'bad.c'
+        print('PASS scan contract: invalid inputs preserve output and reject before logical visits;',contract)
+        if contract.endswith('runtime'):
+            # Callback exits before a load if the removed guard visits any index.
+            anchor='if (n > UINT64_MAX / UINT32_MAX) return false;'
+            require(source.count(anchor)==1,'sum bound mutation anchor')
+            bad.write_text(source.replace(anchor,'/* removed sum bound */'))
+            b=build_contract(cc,'-O2',work,bad,True)
+            result=subprocess.run([str(b)],capture_output=True,text=True,timeout=10)
+            require(result.returncode==9,'sum bound omission not rejected before visiting')
+            print('PASS sum-bound negative control: omitted guard reaches forbidden logical visit')
+        else:
+            print('sum-bound negative control not applicable: all representable counts fit')
         mutation=source.replace('j < cols; ++j) VISIT','j + 1 < cols; ++j) VISIT',1)
         require(mutation!=source,'omission mutation anchor')
         bad.write_text(mutation)

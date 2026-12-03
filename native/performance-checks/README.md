@@ -12,7 +12,14 @@ empty input establish order and once-only coverage. Row-for-column, wrong
 tile order and duplicate/omission mutants preserve aggregate evidence on
 constant values but fail the coordinate oracle. This is logical source
 order, not proof of physical load order. The public kernel contract requires an initialized array of the
-declared extent; the driver validates dimensions and allocation before use.
+declared valid extent; the driver validates dimensions and allocation before use.
+The kernel rejects overflowing extent multiplication and impossible uint64
+accumulator bounds before visiting or publishing results. The latter runtime
+comparison is compiled only when SIZE_MAX exceeds the safe element count
+(4,294,967,297); all representable counts fit on a 32-bit size_t. The
+independent contract driver checks output retention and a bounded guard-
+omission control that exits at the first forbidden logical visit before a
+load. The current guest executes the narrower branch under GCC and Clang.
 
 From the repository root run `python3 tools/check_performance.py --compiler gcc`.
 This runs the independent original/edited checks and count-only native harness;
