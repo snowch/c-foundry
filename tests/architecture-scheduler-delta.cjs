@@ -5,6 +5,7 @@ const ledger='docs/course-audit/architecture-pilot.json',path='docs/course-audit
 const key=r=>JSON.stringify([r.route,r.source,r.field]);
 const map=rows=>new Map(rows.map(r=>[key(r),r.replacement]));
 const current=map(JSON.parse(fs.readFileSync(ledger)).items);
+const successor='docs/course-audit/architecture-multicore-delta.json';if(fs.existsSync(successor))for(const r of JSON.parse(fs.readFileSync(successor)).items){assert.equal(current.get(key(r))??null,r.replacement);if(r.original===null)current.delete(key(r));else current.set(key(r),r.original);}
 const previous=()=>map(JSON.parse(execFileSync('git',['show',baseline+':'+ledger],{encoding:'utf8',maxBuffer:32*1024*1024})).items);
 const disposition=r=>r.original===null?'add':r.replacement===null?'remove':'rewrite';
 const rationale=r=>r.source.startsWith('dist/scheduler-ui.js')||r.source==='dist/scheduler-model.js'?
