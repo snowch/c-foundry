@@ -7,7 +7,7 @@ const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
 const {runTlbGuest}=require('./tlb-guest-evidence.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path');
-const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
+const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb}=require('./tinydb-guest-evidence.cjs');
 
 (async()=>{
  const kind=process.argv[2],mode=process.argv[3]||'all',journey=createGuestJourney(kind,mode),root=path.resolve('.build/site'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2'};
@@ -318,6 +318,15 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
    assert.equal(await fs.readFile(await appFile.path(),'utf8'),
      (await fs.readFile('native/projects/tinydb/.reference/app.c','utf8'))+'\n/* app verification edit */\n');
    console.log('PASS guest checkpoint 8 GCC/Clang starter rejection, literal reference, edited app journey and exact module download');
+   await verifyCheckpoint9(send,frame,{stages:[],lastCompleted:null});
+   const columnDownload=page.waitForEvent('download',{timeout:90000});
+   await send('export_file ~/work/c-foundry/native/projects/tinydb/column.c');
+   const columnFile=await columnDownload;
+   assert.equal(columnFile.suggestedFilename(),'column.c');
+   assert.equal(await fs.readFile(await columnFile.path(),'utf8'),
+     (await fs.readFile('native/projects/tinydb/.reference/column-portable.c','utf8'))+'\n/* column verification edit */\n');
+   console.log('PASS guest checkpoint 9 GCC/Clang starter rejection, ordered SSE2 reference and portable-only edited column journey and exact module download');
+
 
 
 

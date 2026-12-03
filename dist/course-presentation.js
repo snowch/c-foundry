@@ -225,7 +225,7 @@
     if (isPart) {
       const part = current.part;
       partPage.innerHTML = foundryHub.overview(part, done, last(), "#/course");
-      if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–8</a> — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery and a bounded assembled application.</p>');
+      if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–9</a> — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application and copied column filtering.</p>');
       if(part.number===6)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Continue your TinyDB project</a> — pack rows, index keys, plan an access path, replay complete transactions and assemble the application in checkpoints 4 through 8.</p>');
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);

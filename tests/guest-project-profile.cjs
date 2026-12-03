@@ -39,11 +39,13 @@ function verifyProfile(raw,modules,phase){
   assert.equal(r.sanitize,false);assert.deepEqual(r.inputs,want.inputs,'Wrong selected translation-unit path/order');
   assert.deepEqual(Object.keys(r.input_sha256).sort(),[...r.inputs].sort());
   const headers=Object.keys(r.project_header_sha256);
-  assert.ok(headers.length===8||headers.length===9);
+  assert.ok([8,9,10].includes(headers.length));
   if(modules.length===7)assert.equal(headers.length,8);
   if(modules.length===8)assert.equal(headers.length,9);
+  if(modules.length===9)assert.equal(headers.length,10);
   assert.ok(headers.every(file=>file.startsWith("native/projects/tinydb/")&&file.endsWith(".h")));
   if(modules.length>=8)assert.ok(headers.includes("native/projects/tinydb/app.h"));
+  if(modules.length>=9)assert.ok(headers.includes("native/projects/tinydb/column.h"));
   for(const name of ["table.h","query.h","persistence.h","pager.h","index.h","planner.h","planner-index-observer.h","recovery.h"])assert.ok(headers.includes("native/projects/tinydb/"+name));
   for(const digest of Object.values(r.project_header_sha256))assert.match(digest,/^[0-9a-f]{64}$/);
   for(const file of r.inputs){
@@ -55,6 +57,7 @@ function verifyProfile(raw,modules,phase){
    seenUnits.add(key);
   }
   const baseFlags=['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror','-g','-O1'];
+  if(want.project==='tinydb-column'&&want.reference)baseFlags.push('-DDB_COLUMN_REQUIRE_REFERENCE_PATH');
   assert.deepEqual(r.flags.slice(0,baseFlags.length),baseFlags,'Wrong effective compiler flags/order');
   const includes=r.flags.slice(baseFlags.length);
   const folder=includes.at(-1);

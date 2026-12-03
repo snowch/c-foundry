@@ -63,7 +63,7 @@ const lines=[
  '',
  '- [Course navigation and breadcrumbs](shared-navigation.json): '+navigation.length+' current fields across '+countRoutes(navigation)+' route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).',
  '',
- '- [TinyDB capstone / checkpoints 1–8](tinydb-capstone.json): '+capstone.length+' current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).',
+ '- [TinyDB capstone / checkpoints 1–9](tinydb-capstone.json): '+capstone.length+' current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).',
  '',
  '- [Optional ThreadSanitizer reading](shared-tsan.json): '+tsan.length+' current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).',
  '',

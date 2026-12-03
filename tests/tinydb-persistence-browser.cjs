@@ -5,7 +5,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
-  await page.goto(url+'#/part/5');const entry=page.getByRole('link',{name:'Your TinyDB project: checkpoints 1–8'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await page.goto(url+'#/part/5');const entry=page.getByRole('link',{name:'Your TinyDB project: checkpoints 1–9'});await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),checkpoint=cap.locator('[aria-labelledby="tinydb-checkpoint-three"]');
   await expect(cap.getByRole('heading',{name:'3. Save and load portable rows — available'})).toBeVisible();
   const disclosure=checkpoint.getByText('Compare persistence prediction',{exact:true}),answer=checkpoint.getByText('00 00 02 01 2a 02 42 6f.',{exact:false});

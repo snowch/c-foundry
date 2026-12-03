@@ -21254,6 +21254,24 @@
     },
     {
       "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[8]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-nine",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[8]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 9: filter copied columns",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
       "field": "outline/section[4]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
@@ -21932,7 +21950,7 @@
       "field": "part/section[0]/p[6]/a[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Your TinyDB project: checkpoints 1–8",
+      "replacement": "Your TinyDB project: checkpoints 1–9",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -21941,7 +21959,7 @@
       "field": "part/section[0]/p[6]/#text[1]",
       "kind": "interface",
       "original": null,
-      "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery and a bounded assembled application.",
+      "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application and copied column filtering.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },

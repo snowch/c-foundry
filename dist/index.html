@@ -346,6 +346,26 @@ export_file ~/work/c-foundry/native/projects/tinydb/planner.c
 export_file ~/work/c-foundry/native/projects/tinydb/recovery.c
 export_file ~/work/c-foundry/native/projects/tinydb/app.c</pre>
 </section>
+<section class="capstone-checkpoint" aria-labelledby="tinydb-checkpoint-nine">
+<h2 id="tinydb-checkpoint-nine">Checkpoint 9: filter copied columns</h2>
+<p>Prerequisites: your assembled checkpoint 8 application and <a href="#/chapter/simd-layout">SIMD data layout</a>, <a href="#/chapter/simd-selection">selection</a> and <a href="#/chapter/simd-dispatch">guarded dispatch</a>. Follow the <a href="#/chapter/richer-queries">richer queries chapter</a>. Add a typed C action, not new SQL syntax or a second table.</p>
+<h3>1. Predict masks and selected row identities</h3>
+<p>Copy the current table IDs and scores in storage order. For inclusive score ≥ 80, predict each four-row mask (bit 0 is first), selected indices and IDs, count and sum. The final batch has just one row.</p>
+<table class="capstone-format-table"><caption>Nine copied input rows</caption><thead><tr><th scope="col">Index</th><th scope="col">ID</th><th scope="col">Score</th></tr></thead><tbody><tr><td>0</td><td>30</td><td>90</td></tr><tr><td>1</td><td>10</td><td>20</td></tr><tr><td>2</td><td>50</td><td>90</td></tr><tr><td>3</td><td>20</td><td>0</td></tr><tr><td>4</td><td>40</td><td>100</td></tr><tr><td>5</td><td>60</td><td>80</td></tr><tr><td>6</td><td>70</td><td>79</td></tr><tr><td>7</td><td>80</td><td>85</td></tr><tr><td>8</td><td>90</td><td>80</td></tr></tbody></table>
+<details><summary>Compare the mask and row prediction</summary><p>Masks 0x5, 0xb, 0x1; indices 0, 2, 4, 5, 7, 8; IDs 30, 50, 40, 60, 80, 90; count 6, sum 525. A partial batch assigns zero to absent lanes. Output order is storage order, not sorted ID.</p></details>
+<p>Update ID 10 to score 100. Predict the old copied snapshot versus a fresh typed application action before checking. For a separate three-row fixture scores 0, 100, 99, predict the endpoint threshold 100 and the inclusive threshold 0.</p>
+<details><summary>Compare the fresh action and transfer</summary><p>The old snapshot still returns six IDs and sum 525. Fresh action returns IDs 30, 10, 50, 40, 60, 80, 90; count 7 and sum 625. The three-row fixture selects index 1 for threshold 100; threshold 0 selects all three, sum 199.</p></details>
+<h3>2. Implement the ninth module</h3>
+<p>Open <a href="#/linux/richer-queries/make%20project%20PROJECT%3Dtinydb-column">Browser Linux</a>. Read <code>native/projects/tinydb/COLUMN.md</code>, <code>column.h</code> and independent <code>column-tests.c</code>. Validate the count and fields, copy IDs and scores into separate owned storage, form masks with bounds, collect identities and sum, publish only success. Do not reuse a stale snapshot in the application action.</p>
+<pre>cd ~/work/c-foundry
+nano native/projects/tinydb/column.c
+make project PROJECT=tinydb-column</pre>
+<p>Start with portable C. The ordinary learner command accepts a truthful scalar-only AUTO implementation without special compiler flags. The separate reference command checks the compiled x86-64 SSE2 path where supported; both modes retain scalar tails and complete result checks. A compiler listing shows code generation, not physical performance. Independent caller checks equality, masks, output order, invalid inputs, all/no/empty and full batches and changed table results. A successful run prints “PASS TinyDB checkpoint 9”.</p>
+<details><summary>Separate checkpoint 9 reference run</summary><p>After your attempt, compare the explicit reference with the same caller. Your files are not replaced.</p><pre>make project PROJECT=tinydb-column REFERENCE=1</pre></details>
+<h3>3. Export and restore your own work</h3>
+<p>Export your edited ninth module and full archive of the current nine modules. Restore into a separate fresh guest. Rerun all nine contracts, including the fresh application action, before deleting any backup.</p>
+<pre>export_file ~/work/c-foundry/native/projects/tinydb/column.c</pre>
+</section>
 <h2>Separate bundled demonstration</h2>
 <p>The bundled C TinyDB in the command workspace supports basic commands and saved files. It is not your starter or your work in Browser Linux; it is a separate implementation. Use it for comparison.</p>
 <p><a href="#/workspace">Run bundled TinyDB in the command workspace →</a></p>

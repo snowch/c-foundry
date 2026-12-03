@@ -11,7 +11,7 @@ const checkpoints=[
  ['one','Checkpoint 1: build your owned table'],['two','Checkpoint 2: parse and execute two statements'],
  ['three','Checkpoint 3: save and load portable rows'],['four','Checkpoint 4: organize packed pages'],
  ['five','Checkpoint 5: find rows by key'],['six','Checkpoint 6: choose a row access path'],
- ['seven','Checkpoint 7: replay complete transactions'],['eight','Checkpoint 8: assemble your application']
+ ['seven','Checkpoint 7: replay complete transactions'],['eight','Checkpoint 8: assemble your application'],['nine','Checkpoint 9: filter copied columns']
 ];
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
@@ -26,7 +26,7 @@ const checkpoints=[
   const map=page.locator('.course-outline .learning-paths');await expect(map).toBeVisible();
   const mapArch=map.locator('[data-learning-path="architecture"]'),mapDb=map.locator('[data-learning-path="tinydb"]');await expect(mapArch.locator('summary').first()).toContainText('Computer architecture');
   assert.deepEqual(await mapArch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore']);
-  assert.equal(await map.locator('[data-learning-path="tinydb"] [data-path-destination]').count(),9);
+  assert.equal(await map.locator('[data-learning-path="tinydb"] [data-path-destination]').count(),10);
   await open();
   assert.deepEqual(await arch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore']);
   assert.deepEqual(await db.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/capstone',...checkpoints.map(([id])=>'#/capstone/tinydb-checkpoint-'+id)]);
@@ -116,8 +116,8 @@ const checkpoints=[
   await go('#/course');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await expect(map).toBeVisible();
   await go('#/architecture/predictor');await expect(page.locator('[data-machine-model="predictor"]')).toBeVisible();
-  await go('#/capstone/tinydb-checkpoint-eight');await expect(page.locator('#tinydb-checkpoint-eight')).toBeFocused();
+  await go('#/capstone/tinydb-checkpoint-nine');await expect(page.locator('#tinydb-checkpoint-nine')).toBeFocused();
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS named learning paths: 18 standalone architecture routes, 19 embedded model links, 8 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
+  console.log('PASS named learning paths: 18 standalone architecture routes, 19 embedded model links, 9 exact checkpoint routes, 7 SIMD chapters, responsive disclosure/keyboard/touch, independent marks and current offline');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
