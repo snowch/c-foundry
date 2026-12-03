@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 135,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T21:28:14.819Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T21:28:14.819Z",
-  "heartbeat_at": "2026-12-03T21:39:11.829Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T21:39:11.829Z",
-  "outcome": "PR #132 exact 6281d6fe3eff262ea353070f2796bbc91c7b0075 corrected both CHANGES_REQUESTED, real aggregate-preserving mutants rejected by untimed shared traversal oracle, prose and audits fixed; full local static prefix+suffix, native, browser, exact build pass. READY_FOR_REVIEW; CI pending/no jobs. D2 scratch partition+partial start+duplicate controls prepared; no competing generated bundle PR.",
+  "epoch": 136,
+  "status": "RUNNING",
+  "run_id": "review-manual-2026-12-03T21:43:56.538Z",
+  "role": "review",
+  "started_at": "2026-12-03T21:43:56.538Z",
+  "heartbeat_at": "2026-12-03T21:43:56.538Z",
+  "expires_at": "2026-12-03T22:03:56.538Z",
+  "finished_at": null,
+  "outcome": "Independently review exact PR #132 correction and required CI.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -485,5 +485,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T21:39:11.829Z"
+  "updated_at": "2026-12-03T21:43:56.538Z"
 }
