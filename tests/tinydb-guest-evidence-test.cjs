@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {captureStage,framedCommand}=require('./cache-geometry-guest-evidence.cjs');
-const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter}=require('./tinydb-guest-evidence.cjs');
+const {restoredModules,runTinydbStage,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand}=require('./tinydb-guest-evidence.cjs');
 assert.deepEqual(restoredModules.map(row=>row[0]),['tinydb','tinydb-query','tinydb-persistence','tinydb-pager','tinydb-index','tinydb-planner','tinydb-recovery','tinydb-app','tinydb-column']);
 const stage=framedCommand('TINYDB_restored_contract_tinydb-recovery','0123456789abcdef0123456789abcdef','make project PROJECT=tinydb-recovery CC=gcc');
 const parse=transcript=>captureStage({...stage,transcript});
@@ -32,6 +32,32 @@ assertColumnJourney(columnLines);assertColumnJourney(columnLines.map(s=>s.replac
 assert.throws(()=>assertColumnJourney(columnLines.map(s=>s.replace('sum=525','sum=526'))),/Exact ordered/);
 assertColumnStarter(['FAIL line 20: db_column_snapshot(&app.table,&snapshot)==DB_OK']);assert.throws(()=>assertColumnStarter(columnLines),/intended snapshot/);
 console.log('PASS column caller frame rejects missing or wrong named outputs and starter failure');
+// Independent compiler evidence must be present and match the actual path;
+// the hosted i586 reference really returned SCALAR, not x86-64 SSE2.
+const referenceFrame=(target,x64,sse2,path)=>[
+ 'column compiler target: '+target,'column macro __x86_64__: '+x64,'column macro __SSE2__: '+sse2,
+ ...columnLines.map(s=>s.replace('auto=scalar','auto='+path))
+];
+const i586=referenceFrame('i586-alpine-linux-musl','absent','absent','scalar');
+const x64=referenceFrame('x86_64-linux-gnu','defined','defined','sse2');
+assertColumnReference(i586);assertColumnReference(x64);
+assertColumnReference(referenceFrame('i586-alpine-linux-musl','absent','defined','scalar'));
+assertColumnReference(referenceFrame('x86_64-linux-gnu','defined','absent','scalar'));
+assert.throws(()=>assertColumnReference(i586.map(s=>s.replace('auto=scalar','auto=sse2'))),/Exact ordered/);
+assert.throws(()=>assertColumnReference(x64.map(s=>s.replace('auto=sse2','auto=scalar'))),/Exact ordered/);
+assert.throws(()=>assertColumnReference(i586.slice(1)),/compiler target/);
+assert.throws(()=>assertColumnReference(i586.filter(s=>!s.startsWith('column macro __SSE2__'))),/compiler macro/);
+assert.throws(()=>assertColumnReference([...i586,'column macro __SSE2__: defined']),/compiler macro/);
+assert.throws(()=>assertColumnReference(i586.map(s=>s.replace('column macro __SSE2__: absent','column macro __SSE2__: unknown'))),/Invalid compiler macro/);
+assert.throws(()=>assertColumnReference(i586.map(s=>s.replace('column macro __SSE2__: absent','column macro __SSE2__:xabsent'))),/Invalid compiler macro/);
+assert.throws(()=>assertColumnReference([...i586,i586[0]]),/compiler target/);
+assert.throws(()=>assertColumnReference(i586.map(s=>s.replace('column compiler target: i586-alpine-linux-musl','column compiler target: '))),/Invalid compiler target/);
+assert.throws(()=>assertColumnReference([i586[0],i586[2],i586[1],...i586.slice(3)]),/Out-of-order/);
+assert.throws(()=>assertColumnReference([i586[3],...i586.slice(0,3),...i586.slice(4)]),/precede reference/);
+assert.throws(()=>columnReferenceCommand('cc'),/Known guest reference compiler/);
+for(const cc of ['gcc','clang'])assert.match(columnReferenceCommand(cc),new RegExp(cc+' -dumpmachine.*'+cc+' -std=c17.*-DDB_COLUMN_REQUIRE_REFERENCE_PATH -dM -E.*&& make project PROJECT=tinydb-column REFERENCE=1 CC='+cc));
+console.log('PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence');
+
 
 (async()=>{
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'foundry-tinydb-evidence-')),file=path.join(tmp,'restore.json'),report={stages:[],lastCompleted:null};

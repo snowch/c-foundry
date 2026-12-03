@@ -117,6 +117,44 @@ const columnOutput=[
 function assertColumnJourney(lines,expectedPath="scalar"){
  assert.deepEqual(lines.filter(line=>/^(column paths:|column snapshot:|PASS TinyDB checkpoint 9)/.test(line)),["column paths: auto="+expectedPath+" portable=scalar",...columnOutput],'Exact ordered column selection and fresh application output');
 }
+// This is a separate probe of the actual reference compiler, not a guess
+// from the host CPU or a path label returned by the implementation under test.
+// In particular, the Browser Linux guest is not necessarily x86-64.
+function columnReferenceCommand(cc){
+ assert.ok(['gcc','clang'].includes(cc),'Known guest reference compiler');
+ // Match the reference language/optimization/define flags. Diagnostic and
+ // debug-only flags do not select these target macros and are unnecessary
+ // for a preprocessing-only invocation.
+ const macros='/tmp/tinydb9-'+cc+'-macros';
+ const macroLine=name=>`(if grep -Eq '^#define ${name}([[:space:]]|$)' ${macros}; then echo 'column macro ${name}: defined'; else result=$?; test "$result" -eq 1 && echo 'column macro ${name}: absent'; fi)`;
+ return [
+  `target=$(${cc} -dumpmachine)`,
+  `${cc} -std=c17 -O1 -DDB_COLUMN_REQUIRE_REFERENCE_PATH -dM -E -x c /dev/null >${macros}`,
+  `test -s ${macros}`,
+  `grep -Eq '^#define __STDC__([[:space:]]|$)' ${macros}`,
+  "printf 'column compiler target: %s\\n' \"$target\"",
+  macroLine('__x86_64__'),macroLine('__SSE2__'),
+  `make project PROJECT=tinydb-column REFERENCE=1 CC=${cc}`
+ ].join(' && ');
+}
+function assertColumnReference(lines){
+ const target=lines.filter(line=>line.startsWith('column compiler target:'));
+ assert.equal(target.length,1,'Exactly one current compiler target is required');
+ assert.match(target[0],/^column compiler target: [a-zA-Z0-9_.-]+$/,'Invalid compiler target evidence');
+ let previous=lines.indexOf(target[0]);
+ const defined=name=>{
+  const prefix='column macro '+name+': ';
+  const matching=lines.filter(line=>line.startsWith('column macro '+name+':'));
+  assert.equal(matching.length,1,'Exactly one current compiler macro: '+name);
+  assert.ok([prefix+'defined',prefix+'absent'].includes(matching[0]),'Invalid compiler macro evidence: '+name);
+  const index=lines.indexOf(matching[0]);
+  assert.ok(index>previous,'Out-of-order compiler evidence');previous=index;
+  return matching[0]===prefix+'defined';
+ };
+ const x64=defined('__x86_64__'),sse2=defined('__SSE2__');
+ assert.ok(lines.findIndex(line=>line.startsWith('column paths:'))>previous,'Compiler evidence must precede reference results');
+ assertColumnJourney(lines,x64&&sse2?'sse2':'scalar');
+}
 function assertColumnStarter(lines){
  assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('db_column_snapshot(&app.table,&snapshot)==DB_OK')),'Column starter must fail intended snapshot contract');
 }
@@ -126,8 +164,8 @@ async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-che
    `(make project PROJECT=tinydb-column CC=${cc} >/tmp/tinydb9-starter.log 2>&1; result=$?; cat /tmp/tinydb9-starter.log; test "$result" -ne 0)`,
    240000,{project:'tinydb-column',phase:'starter',compiler:cc},file,assertColumnStarter);
   await runTinydbStage(send,frame,report,'checkpoint9_reference_'+cc,
-   `make project PROJECT=tinydb-column REFERENCE=1 CC=${cc}`,
-   240000,{project:'tinydb-column',phase:'reference',compiler:cc},file,lines=>assertColumnJourney(lines,'sse2'));
+   columnReferenceCommand(cc),
+   240000,{project:'tinydb-column',phase:'reference',compiler:cc},file,assertColumnReference);
  }
  await runTinydbStage(send,frame,report,'checkpoint9_edit_source',
   "cp native/projects/tinydb/.reference/column-portable.c native/projects/tinydb/column.c && printf '\\n/* column verification edit */\\n' >> native/projects/tinydb/column.c",
@@ -148,4 +186,4 @@ async function verifyRestoredTinydb(send, frame, report, file='test-results/tiny
  }
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand};
