@@ -617,3 +617,15 @@ historical concept-diagram placement inventory.
 
 All four workshops extend their editable chapter source and independent check
 rather than reusing a generic architecture animation.
+
+## Part 10 follow-up — SIMD applications
+
+| Reading | Contextual decision |
+|---|---|
+| [49.1 Rows and contiguous columns](https://snowch.github.io/c-foundry/#/chapter/simd-layout/1) | Retain the concrete row/column C listing and actual target sizes rather than draw assumed padding. |
+| [49.2 Blocking without padding reads](https://snowch.github.io/c-foundry/#/chapter/simd-layout/2) | Show exact block starts and scalar tail through actual output; a fixed-width diagram would obscure the edited width. |
+| [50.1 Masks to stable row positions](https://snowch.github.io/c-foundry/#/chapter/simd-selection/1) | Use a six-step accessible source trace of the original two masks and scalar tail; relative lanes and original row indices are explicit and independently checked. |
+| [50.2 Gather selected IDs and aggregate](https://snowch.github.io/c-foundry/#/chapter/simd-selection/2) | Retain literal gathered IDs, sum, count and invalid-index contract rather than a picture hiding order. |
+| [51.1 A guarded x86-64 SSE2 predicate](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/1) | Use the actual conditional source, selected and forced portable results. A drawing cannot prove native instruction execution. |
+| [51.2 NEON, Wasm SIMD and scalable vectors](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/2) | Explain compile-time features, fixed versus scalable width and the separate fallback. No untested target is depicted as executing. |
+| [51.3 Optional AVX2 runtime dispatch](https://snowch.github.io/c-foundry/#/chapter/simd-dispatch/3) | Keep the actual full-batch bound, runtime feature gate and independent prefix output. No physical-device or speed claims. |

@@ -147,7 +147,7 @@ const { chromium, expect } = require("playwright/test"),
         visited++;
       }
     }
-    assert.equal(visited, 235);
+    assert.equal(visited, 242);
     // A learner-created second for loop must not change which loop the quiz asks about.
     await go('#/chapter/control-flow/3');
     const loopStarter=await page.locator('#editor').inputValue();
@@ -232,7 +232,7 @@ const { chromium, expect } = require("playwright/test"),
         practiceCount++;
       }
     assert.equal(practiceCount, 17);
-    let projectCount=0;
+    const visitedProjects=[];
     for(const chapter of chapters){
       const project=chapter.practices.find(p=>p.project);if(!project)continue;
       await go(project.href);
@@ -248,9 +248,20 @@ const { chromium, expect } = require("playwright/test"),
       await expect(page.locator('[data-project-complete]')).toBeChecked();
       const next=chapters[chapter.number];
       assert.equal(await page.locator('[data-course-paging] a').last().getAttribute('href'),next?'#/chapter/'+next.id+'/'+next.topics[0].id:'#/course');
-      projectCount++;
+      visitedProjects.push(project.href);
     }
-    assert.equal(projectCount,40);
+    // Expected reviewed current project inventory; independent of COURSE/practices().
+    const expectedProjects=[
+      'larger-programs','files-bytes','big-o','searching','sorting','recursion','strategies',
+      'lists','queues','hash-tables','trees-heaps','graphs','database-foundations','tables',
+      'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
+      'standards-evolution','c-guarantees','portable-c','hardening-tinydb','threads','coordination',
+      'atomics','concurrent-storage','multi-client','isolation','snapshots','maintenance',
+      'richer-queries','reliability','simd-lanes','simd-compiler','simd-memory','simd-reductions',
+      'simd-layout','simd-selection','simd-dispatch'
+    ].map(id=>'#/chapter/'+id+'/practice');
+    assert.deepEqual(visitedProjects,expectedProjects);
+    assert.equal(visitedProjects.length,43);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {
@@ -292,7 +303,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(workers, 0, "Navigation must not start the code runner");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS all 10 part overviews and legacy URLs, 48 chapters/235 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
+      "PASS all 10 part overviews and legacy URLs, 51 chapters/242 lesson locations and destinations, chapter/part boundaries, grouped outlines, saved drafts/predictions/completion, Back/Forward/reload, keyboard focus and 4 widths × 2 themes; no runtime startup.",
     );
   } finally {
     await context.close();
