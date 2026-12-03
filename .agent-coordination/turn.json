@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 136,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-manual-2026-12-03T21:43:56.538Z",
   "role": "review",
   "started_at": "2026-12-03T21:43:56.538Z",
-  "heartbeat_at": "2026-12-03T21:43:56.538Z",
-  "expires_at": "2026-12-03T22:03:56.538Z",
-  "finished_at": null,
-  "outcome": "Independently review exact PR #132 correction and required CI.",
+  "heartbeat_at": "2026-12-03T21:47:57.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T21:47:57.000Z",
+  "outcome": "PR #132 exact corrected 6281d6fe3eff262ea353070f2796bbc91c7b0075: both findings independently resolved, full native GCC checker, 26,208 additional actual scan cases, chapter/manual audits and actual D1 browser pass. Preflight recorded; exact CI pending, no jobs, no approval or merge. Release while CI queues.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -463,7 +463,8 @@
     "https://github.com/snowch/c-foundry/actions/runs/47194634968",
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7393047029",
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7393104951",
-    "https://github.com/snowch/c-foundry/actions/runs/47208057379"
+    "https://github.com/snowch/c-foundry/actions/runs/47208057379",
+    "https://github.com/snowch/c-foundry/pull/132#issuecomment-7393308967"
   ],
   "recovery_history": [
     {
@@ -485,5 +486,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T21:43:56.538Z"
+  "updated_at": "2026-12-03T21:47:57.000Z"
 }
