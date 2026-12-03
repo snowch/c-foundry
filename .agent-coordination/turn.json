@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 94,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T01:19:02.166Z",
   "role": "review",
   "started_at": "2026-12-03T01:19:02.166Z",
-  "heartbeat_at": "2026-12-03T01:19:02.166Z",
-  "expires_at": "2026-12-03T01:39:02.166Z",
-  "finished_at": null,
-  "outcome": "Review current exact-head PR and CI evidence",
+  "heartbeat_at": "2026-12-03T01:20:09.925Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T01:20:09.925Z",
+  "outcome": "#125 exact bc3a642ec273884c600195b1751f55d2b32bde8c independently approved, 16/16 required exact-head jobs passed on PR run 46995938374, clean, guarded merged and verified main aac497d916050c9920ff94b529832f5ff2801fb9. Actual guest scheduler GCC/Clang logs passed. #104 affected advisory 9m31s independently accepted via hosted log; no full-gate speedup claim, remaining acceptance open. Chapter 35 dependency released. #13 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -366,7 +366,10 @@
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363414617",
     "https://github.com/snowch/c-foundry/actions/runs/47004703606",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363778519",
-    "https://github.com/snowch/c-foundry/actions/runs/47004703606/job/143906554430"
+    "https://github.com/snowch/c-foundry/actions/runs/47004703606/job/143906554430",
+    "https://github.com/snowch/c-foundry/pull/125",
+    "https://github.com/snowch/c-foundry/commit/aac497d916050c9920ff94b529832f5ff2801fb9",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7364221172"
   ],
   "recovery_history": [
     {
@@ -388,5 +391,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T01:19:02.166Z"
+  "updated_at": "2026-12-03T01:20:09.925Z"
 }
