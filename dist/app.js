@@ -302,6 +302,7 @@
     if(busy){history.replaceState(null,'','#'+currentRoute);toast('Stop the program before leaving this lesson.');return;}
     restoreEditor();
     const parts=raw.split('/').filter(Boolean);
+    let capstoneHeading=null;
     if(parts[0]==='lesson'&&LESSONS.some(l=>l.id===parts[1])){
       const l=LESSONS.find(l=>l.id===parts[1]);
       if(l.isExample){go(`/chapter/${l.chapterId}/${l.topicId}`,true);return;}
@@ -309,7 +310,11 @@
     }
     else if(['part','lab'].includes(parts[0])&&!COURSE.parts.some((_,i)=>String(i+1)===parts[1])){notFound();}
     else if(parts[0]==='course'||parts[0]==='lab'||parts[0]==='part'){renderMap();showView('curriculum');}
-    else if(parts[0]==='capstone')showView('capstone');
+    else if(parts[0]==='capstone'){
+      if(parts.length===1)showView('capstone');
+      else if(parts.length===2&&(capstoneHeading=[...$('capstone-view').querySelectorAll('.capstone-checkpoint h2[id]')].find(h=>h.id===parts[1])))showView('capstone');
+      else notFound();
+    }
     else if(parts[0]==='workspace'){showView('workspace');window.commandWorkspace?.init();}
     else if(parts[0]==='manual'&&window.cManuals){$('preview-content').innerHTML=cManuals.render(parts[1]);cManuals.restoreIndex?.();showView('preview');}
     else if(parts[0]==='reference'&&window.cManuals){$('preview-content').innerHTML=cManuals.reference(parts[1]);showView('preview');}
@@ -328,7 +333,7 @@
       }else if(!chapter||(parts[2]&&!topic)){notFound();}else preview(chapter,topic);
     }else{notFound();}
     currentRoute=raw;document.title=(document.querySelector('main > section:not([hidden]) h1')?.textContent||'Course')+' · C Foundry';
-    closeCourseMenu();window.dispatchEvent(new CustomEvent('c-foundry:route'));const heading=[...document.querySelectorAll('main > section:not([hidden]) h1')].find(node=>!node.closest('[hidden]'));heading?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});if(parts[0]==='manual'&&parts[2])document.getElementById(parts[2])?.scrollIntoView();
+    closeCourseMenu();window.dispatchEvent(new CustomEvent('c-foundry:route'));const heading=[...document.querySelectorAll('main > section:not([hidden]) h1')].find(node=>!node.closest('[hidden]'));heading?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});if(capstoneHeading){capstoneHeading.tabIndex=-1;capstoneHeading.focus({preventScroll:true});capstoneHeading.scrollIntoView?.({block:'start'});document.title=capstoneHeading.textContent+' · C Foundry';}if(parts[0]==='manual'&&parts[2])document.getElementById(parts[2])?.scrollIntoView();
   }
   function notFound(){$('preview-content').innerHTML='<h1 tabindex="-1">Page not found</h1><p><a href="#/course">Return to the course map</a></p>';showView('preview');}
   function go(path,replace=false){if(busy){toast('Stop the program before leaving this lesson.');return;}history[replace?'replaceState':'pushState'](null,'','#'+path);renderRoute();}

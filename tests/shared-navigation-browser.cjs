@@ -12,7 +12,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(progress).toHaveText('Part 1 progress: 0 / 26 lessons marked complete');
   await expect(progress).toHaveAttribute('role','status');
   const c=await page.evaluate(()=>{const cs=COURSE.chapters.filter(c=>c.part===1);const c=cs.find((c,i)=>i>0&&authoredLessons.practices(c).length);return {id:c.id,topic:c.topics[0].id,practice:authoredLessons.practices(c)[0]};});
-  const href='#/chapter/'+c.id+'/'+c.topic,chapter=panel.locator('[data-outline-chapter="'+c.id+'"]'),reading=panel.locator('a[href="'+href+'"]'),practice=panel.locator('a[href="'+c.practice.href+'"]'),workspaces=panel.locator('.outline-workspaces');
+  const href='#/chapter/'+c.id+'/'+c.topic,chapter=panel.locator('[data-outline-chapter="'+c.id+'"]'),reading=chapter.locator('.outline-chapter-body > ol > li > a[href="'+href+'"]'),practice=chapter.locator('.outline-chapter-body > ol > li > a[href="'+c.practice.href+'"]'),workspaces=panel.locator('.outline-workspaces');
   await button.tap();
   const rows=panel.locator('.outline-part'),part1=rows.first(),part1Summary=part1.locator(':scope > summary');
   const expected=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,chapters:COURSE.chapters.filter(c=>c.part===i&&c.status==='ready').map(c=>({id:c.id,title:c.title,number:c.number,lessons:c.topics.map((t,j)=>({href:'#/chapter/'+c.id+'/'+t.id,title:t.title,number:j+1})),practices:authoredLessons.practices(c)}))})));
@@ -41,6 +41,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.keyboard.press('Space');await expect(panel.locator('.outline-part[open]')).toHaveCount(0);
   await part2Summary.tap();await expect(part2Summary).toBeFocused();await expect(part2.locator('.outline-part-overview')).toHaveAttribute('href','#/part/2');
   await chapter.locator('summary').click();await workspaces.locator('summary').click();
+  await expect(reading).toHaveCount(1);await expect(practice).toHaveCount(1);
   await reading.focus();await expect(reading).toBeFocused();
   await other.goto(url+href);await other.locator('[data-lesson-complete]').check();
   await expect(reading).toHaveAttribute('data-completed','true');await expect(reading).toHaveAccessibleName(/marked complete/);

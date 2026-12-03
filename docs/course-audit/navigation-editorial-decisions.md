@@ -55,3 +55,10 @@ offline draft persistence. The existing `tests/navigation.cjs` traverses
 all course chapter/reading routes and practice links.
 
 See [#101 before/after Chromium captures](evidence/part-outline/README.md) for the comparable synthetic progress state.
+
+## Named learning paths follow-up
+
+See [the Contents discoverability package](learning-paths-editorial-decisions.md)
+for the owner-reported architecture, SIMD and TinyDB discovery gap, the
+current named path inventory, separate completion semantics and actual
+post-deployment verification boundary.
