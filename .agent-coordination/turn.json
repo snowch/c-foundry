@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 121,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T13:31:53.258Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T13:31:53.258Z",
-  "heartbeat_at": "2026-12-03T13:43:26.268Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T13:43:26.268Z",
-  "outcome": "PR #130 finding 1 corrected on exact same branch; reproduced old normal scalar learner failure, ordinary pure C now passes, strict reference path and negative controls; full local tests passed; fresh CI queued; #129 actual published Contents 390/820 verification recorded",
+  "epoch": 122,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T14:13:50.025Z",
+  "role": "review",
+  "started_at": "2026-12-03T14:13:50.025Z",
+  "heartbeat_at": "2026-12-03T14:13:50.025Z",
+  "expires_at": "2026-12-03T14:33:50.025Z",
+  "finished_at": null,
+  "outcome": "Review current PR queue",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -451,5 +451,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T13:43:26.268Z"
+  "updated_at": "2026-12-03T14:13:50.025Z"
 }
