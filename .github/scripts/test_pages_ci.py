@@ -69,7 +69,7 @@ class PagesCI(unittest.TestCase):
         subprocess.run(["node", "--check", "tests/self-hosted-linux.cjs"], check=True)
         runner = Path("tests/self-hosted-linux.cjs").read_text()
         self.assertEqual(re.findall(r"journey\.run\('([^']+)'", runner),
-                         ["architecture", "tinydb", "manual", "archive"])
+                         ["simd-foundations", "architecture", "tinydb", "manual", "archive"])
         self.assertEqual(runner.count("journey.begin('bootstrap')"), 1)
         self.assertEqual(runner.count("journey.complete()"), 1)
         self.assertEqual(runner.count("journey.verify()"), 1)

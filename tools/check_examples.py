@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--part', type=int, choices=range(1, 10))
+parser.add_argument('--part', type=int, choices=range(1, 11))
 parser.add_argument('--sanitize', action='store_true')
 parser.add_argument('--compiler', default='gcc')
 args = parser.parse_args()

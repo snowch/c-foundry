@@ -9,7 +9,7 @@ async function inventory(old=false,mutation=null){
  w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.Worker=class{postMessage(){}terminate(){}};w.TextDecoder=TextDecoder;
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
  let confirm=true;w.confirm=message=>{lastDialog=message;return confirm;};let lastDialog='';
- for(const f of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','readings','visuals','execution','browser-linux','app'])w.eval(f==='browser-linux'&&mutation?mutation(read('dist/'+f+'.js',old)):read('dist/'+f+'.js',old));
+ for(const f of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','readings','visuals','execution','browser-linux','app'].filter(name=>!(old&&name==='part10')))w.eval(f==='browser-linux'&&mutation?mutation(read('dist/'+f+'.js',old)):read('dist/'+f+'.js',old));
  const walk=(node,p)=>{
   if(node.nodeType===w.Node.TEXT_NODE){if(node.textContent.trim())add('markup/'+p,node.textContent.trim());return;}
   if(node.nodeType!==w.Node.ELEMENT_NODE)return;

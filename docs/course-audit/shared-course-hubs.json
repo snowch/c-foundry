@@ -1,7 +1,7 @@
 {
   "issue": 13,
   "baseline": "b98af1d5b2c249cb4b7fef1e92f26cdf245b1f19",
-  "scope": "Landing and nine part hubs plus nine legacy aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.",
+  "scope": "Landing and ten part hubs plus ten legacy aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.",
   "items": [
     {
       "route": "#/course",
@@ -161,8 +161,8 @@
       "field": "outline/div[0]/p[1]/#text[0]",
       "kind": "interface",
       "original": "0 / 9 parts complete",
-      "replacement": "0 / 9 parts complete",
-      "disposition": "retain",
+      "replacement": "0 / 10 parts complete",
+      "disposition": "revise",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
@@ -9647,8 +9647,8 @@
       "field": "part/nav[2]/a[1]@href",
       "kind": "label/link/state",
       "original": "#/course",
-      "replacement": "#/course",
-      "disposition": "retain",
+      "replacement": "#/part/10",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -9656,8 +9656,8 @@
       "field": "part/nav[2]/a[1]/small[0]/#text[0]",
       "kind": "interface",
       "original": "Course overview",
-      "replacement": "Course overview",
-      "disposition": "retain",
+      "replacement": "Next part",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -9665,8 +9665,8 @@
       "field": "part/nav[2]/a[1]/strong[1]/#text[0]",
       "kind": "interface",
       "original": "All parts",
-      "replacement": "All parts",
-      "disposition": "retain",
+      "replacement": "Part 10: SIMD foundations in C",
+      "disposition": "revise",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
@@ -10718,7 +10718,7 @@
       "field": "part-count/1",
       "kind": "count",
       "original": "1 / 9 parts complete",
-      "replacement": "1 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "1 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -11861,7 +11861,7 @@
       "field": "part-count/2",
       "kind": "count",
       "original": "2 / 9 parts complete",
-      "replacement": "2 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "2 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -13049,7 +13049,7 @@
       "field": "part-count/3",
       "kind": "count",
       "original": "3 / 9 parts complete",
-      "replacement": "3 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "3 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -14255,7 +14255,7 @@
       "field": "part-count/4",
       "kind": "count",
       "original": "4 / 9 parts complete",
-      "replacement": "4 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "4 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -15389,7 +15389,7 @@
       "field": "part-count/5",
       "kind": "count",
       "original": "5 / 9 parts complete",
-      "replacement": "5 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "5 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -16712,7 +16712,7 @@
       "field": "part-count/6",
       "kind": "count",
       "original": "6 / 9 parts complete",
-      "replacement": "6 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "6 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -17846,7 +17846,7 @@
       "field": "part-count/7",
       "kind": "count",
       "original": "7 / 9 parts complete",
-      "replacement": "7 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "7 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -18512,7 +18512,7 @@
       "field": "part-count/8",
       "kind": "count",
       "original": "8 / 9 parts complete",
-      "replacement": "8 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "8 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -19313,7 +19313,7 @@
       "field": "part-count/9",
       "kind": "count",
       "original": "9 / 9 parts complete",
-      "replacement": "9 / 9 parts complete (all readings marked, not mastery)",
+      "replacement": "9 / 10 parts complete (all readings marked, not mastery)",
       "disposition": "revise",
       "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     },
@@ -20237,6 +20237,87 @@
     },
     {
       "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "part-card-10-number part-card-10-title",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]@aria-describedby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "part-card-10-summary part-card-10-scope part-card-10-progress",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/part/10",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]/p[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Part 10",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]/h3[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SIMD foundations in C",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Lanes, compiler evidence, memory bounds, masks and reductions.",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapters 45–48 · 8 lessons",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]/p[4]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 8 complete",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/div[2]/article[9]/a[0]/p[4]/span[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "(reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
       "field": "outline/section[3]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
@@ -20675,6 +20756,1005 @@
       "replacement": "— pack rows, index keys, plan an access path, replay complete transactions and assemble the application in checkpoints 4 through 8.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/p[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "4 chapters · 8 lessons",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/h1[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SIMD foundations in C",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/p[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Trace SIMD lanes, inspect compiler choices, and build bounded integer and floating-point reference loops.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/p[4]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/a[5]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[0]/a[5]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Start: Independent lanes and unsigned wrap →",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]@aria-label",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "Chapters and lessons in this part",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/h2[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapters in this part",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 45: SIMD lanes and arithmetic",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Independent lanes and unsigned wrap",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Batch widths and leftover elements",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[1]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Implement a portable lane-width experiment",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 46: Compiler vectorization evidence",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "From a scalar loop to target code",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Restricted pointers and valid overlap",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[2]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Compare compiler decisions for two valid array loops",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-memory",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 47: Memory bounds, alignment and masks",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Contiguous elements and safe bounds",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Predicate masks and stable selection",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[3]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Implement a stable bounded selection oracle",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/h3[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/h3[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Chapter 48: Reductions and numeric order",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "0 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/ol[2]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/1",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/ol[2]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Wide integer sum, minimum and maximum",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/ol[2]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/2",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/ol[2]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Floating-point grouping and rounded results",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/p[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Practice:",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/p[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/simd-reductions/practice",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/p[3]/a[1]@data-completed",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/section[1]/section[4]/p[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Compare two grouping contracts with independent expected results",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]@aria-label",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "Part sequence",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/part/9",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]/a[0]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Previous part",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]/a[0]/strong[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Part 9: Advanced TinyDB",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]/a[1]/small[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Course overview",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "part/nav[2]/a[1]/strong[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "All parts",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/10",
+      "field": "document-title",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Part 10: SIMD foundations in C · C Foundry",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/lab/10",
+      "field": "alias",
+      "kind": "route alias",
+      "original": null,
+      "replacement": "Part 10: SIMD foundations in C · C Foundry — identical content and links to #/part/10",
+      "disposition": "add",
+      "rationale": "Preserve old shareable lab route as the same part hub."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/fresh",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Start: Independent lanes and unsigned wrap →",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/fresh/href",
+      "kind": "link",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/unfinished",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Continue: Batch widths and leftover elements →",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/unfinished/href",
+      "kind": "link",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/2",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/advance",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Continue: From a scalar loop to target code →",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/advance/href",
+      "kind": "link",
+      "original": null,
+      "replacement": "#/chapter/simd-compiler/1",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/wrap-to-gap",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Continue: Independent lanes and unsigned wrap →",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/wrap-to-gap/href",
+      "kind": "link",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/0",
+      "kind": "count",
+      "original": null,
+      "replacement": "0 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/0",
+      "kind": "count",
+      "original": null,
+      "replacement": "0 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-lanes/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-lanes/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-lanes/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-lanes/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/3",
+      "kind": "count",
+      "original": null,
+      "replacement": "3 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-compiler/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-compiler/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/3",
+      "kind": "count",
+      "original": null,
+      "replacement": "3 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/4",
+      "kind": "count",
+      "original": null,
+      "replacement": "4 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-compiler/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-compiler/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/4",
+      "kind": "count",
+      "original": null,
+      "replacement": "4 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/5",
+      "kind": "count",
+      "original": null,
+      "replacement": "5 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-memory/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-memory/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/5",
+      "kind": "count",
+      "original": null,
+      "replacement": "5 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/6",
+      "kind": "count",
+      "original": null,
+      "replacement": "6 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-memory/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-memory/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/6",
+      "kind": "count",
+      "original": null,
+      "replacement": "6 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/7",
+      "kind": "count",
+      "original": null,
+      "replacement": "7 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-reductions/1",
+      "kind": "count",
+      "original": null,
+      "replacement": "1 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-reductions/1",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/7",
+      "kind": "count",
+      "original": null,
+      "replacement": "7 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "progress/8",
+      "kind": "count",
+      "original": null,
+      "replacement": "8 / 8 lessons marked complete in this part",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "chapter-progress/simd-reductions/2",
+      "kind": "count",
+      "original": null,
+      "replacement": "2 / 2 lessons marked complete in this chapter",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "reading-mark/simd-reductions/2",
+      "kind": "status",
+      "original": null,
+      "replacement": "Marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part/10/progress/8",
+      "kind": "count",
+      "original": null,
+      "replacement": "8 / 8 complete (reading marks, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/course",
+      "field": "part-count/10",
+      "kind": "count",
+      "original": null,
+      "replacement": "10 / 10 parts complete (all readings marked, not mastery)",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/all-marked",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Review: Independent lanes and unsigned wrap →",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "resume/all-marked/href",
+      "kind": "link",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/1",
+      "disposition": "add",
+      "rationale": "Keep the actual lesson destination, including unfinished resume, advancing, earlier gaps and review after all marks."
+    },
+    {
+      "route": "#/part/10",
+      "field": "practice/project-simd-lanes/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Implement a portable lane-width experiment · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "practice/project-simd-compiler/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Compare compiler decisions for two valid array loops · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "practice/project-simd-memory/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Implement a stable bounded selection oracle · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
+    },
+    {
+      "route": "#/part/10",
+      "field": "practice/project-simd-reductions/marked",
+      "kind": "status",
+      "original": null,
+      "replacement": "Compare two grouping contracts with independent expected results · ✓ Practice marked complete",
+      "disposition": "add",
+      "rationale": "Marks are self-reported reading or practice completion, not output correctness or mastery; check actual count and distinct status."
     }
   ]
 }

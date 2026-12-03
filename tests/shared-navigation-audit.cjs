@@ -1,7 +1,7 @@
 // Reconcile the active course navigation with actual route, mark and outline state.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
 const base='41ee6a890217e29f510f7bc10ba837b93011a5ce',file='docs/course-audit/shared-navigation.json';
-const sources=['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','references','concepts','readings','lab-hub','course-presentation'];
+const sources=['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','readings','lab-hub','course-presentation'];
 function inventory({baseline=false,mutation=null,short=false}={}){
  const read=path=>{let s=baseline?execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync(path,'utf8');if(mutation&&path===mutation[0]){assert.ok(s.includes(mutation[1]));s=s.replace(mutation[1],mutation[2]);}return s;};
  const dom=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
@@ -17,7 +17,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  }
  const q=s=>{const n=d.querySelector(s);assert.ok(n,s);return n;};
  walk('fallback',q('.topbar'),'header');walk('fallback',q('#course-drawer'),'legacy drawer shell');
- for(const name of sources)w.eval(read('dist/'+name+'.js'));
+ for(const name of sources.filter(name=>!(baseline&&name==="part10")))w.eval(read('dist/'+name+'.js'));
  const parts=w.COURSE.parts.map((title,i)=>({title,i,chapters:w.COURSE.chapters.filter(c=>c.part===i&&c.status==='ready')}));
  const lessons=p=>p.chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id));
  for(const p of parts)for(const c of p.chapters)w.practiceCompletion.register(w.authoredLessons.practices(c).map(p=>p.id));
@@ -96,7 +96,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  // Use actual app route dispatch for generic routes whose breadcrumb comes from the visible heading.
  const live=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),lw=live.window,ld=lw.document;
  lw.matchMedia=()=>({matches:false,addEventListener(){}});lw.scrollTo=()=>{};lw.confirm=()=>true;lw.Worker=class{postMessage(){}terminate(){}};
- for(const name of [...sources.slice(0,-2),'manual-pages','manuals','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence',...(baseline?[]:['locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui']),'architecture','visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+name+'.js'));
+ for(const name of [...sources.slice(0,-2).filter(name=>!(baseline&&name==="part10")),'manual-pages','manuals','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence',...(baseline?[]:['locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui']),'architecture','visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+name+'.js'));
  const generic=['#/course','#/setup','#/workspace','#/linux','#/linux/first-program/'+encodeURIComponent('man 3 printf'),'#/capstone','#/tools/threadsanitizer','#/big-o','#/manual','#/manual/3','#/manual/missing','#/reference/missing','#/architecture',...Object.keys(lw.cMachine.slices).map(id=>'#/architecture/'+id),...(!baseline?['#/architecture/multicore']:[]),'#/not-a-route'];
  if(!short)generic.push(...Object.keys(lw.C_MANUAL_PAGES).map(id=>'#/manual/'+id),...Object.keys(lw.lessonReferences.catalog).map(id=>'#/reference/'+id));
  for(const hash of generic){

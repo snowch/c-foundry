@@ -2,7 +2,9 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **nine parts, 44 chapters, and 227 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **191 examples run inline; the remaining 36 run in Browser Linux.** Fifteen separate practice exercises provide 82 output cases.
+A browser-only C, algorithms, and database course with **ten parts, 48 chapters, and 235 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **191 examples run inline; the remaining 36 run in Browser Linux.** Fifteen separate practice exercises provide 82 output cases.
+
+The dedicated SIMD foundations part covers lane arithmetic, compiler vectorization evidence, memory bounds, masks and reductions. See [the reproducible SIMD coverage](docs/simd-foundations-coverage.md).
 
 | Part | Chapters | Lessons | Focus |
 | --- | ---: | ---: | --- |
@@ -70,7 +72,7 @@ The persistence lesson demonstrates creating and importing `people.tdb`. Its mat
 
 ## Original concept diagrams and references
 
-76 original concept diagrams support 126 selected lessons across all nine parts. They reflow at small widths, retain readable text, and include **Diagram in words** descriptions. No external artwork or copied reference-site diagrams are included. The fgets lesson includes a fixed-size byte model with short/long input examples and manual stepping. See [the figure inventory and provenance](docs/concept-diagrams.md) and [the complete lesson review](docs/concept-diagram-review.md).
+76 original concept diagrams support 126 selected lessons across the original nine parts. They reflow at small widths, retain readable text, and include **Diagram in words** descriptions. No external artwork or copied reference-site diagrams are included. The fgets lesson includes a fixed-size byte model with short/long input examples and manual stepping. See [the figure inventory and provenance](docs/concept-diagrams.md) and [the complete lesson review](docs/concept-diagram-review.md).
 
 Every topic has a collapsed **References and help** section with one to three curated references and a purpose for each link. Forty-four topics include an optional documentation question with a locally available answer comparison. [Finding and reading C documentation](https://snowch.github.io/c-foundry/#/chapter/first-program/6) teaches signatures, argument types, returns, errors, and standards labels using online references and a runnable printf example. Optional `man` commands illustrate an equivalent lookup on systems with manual pages; the hosted image does not include them.
 

@@ -4,7 +4,7 @@ w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.confirm=
 w.fetch=()=>{throw Error('Reading help must not fetch external pages');};
 w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
 w.Worker=class{postMessage(){}terminate(){}};
-for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','manual-pages','manuals','references','concepts','readings','visuals','execution','browser-linux','app'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
+for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','manual-pages','manuals','references','concepts','readings','visuals','execution','browser-linux','app'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
 const $=selector=>w.document.querySelector(selector),go=path=>{w.history.pushState(null,'','#'+path);w.dispatchEvent(new w.HashChangeEvent('hashchange'));};
 assert.equal($('#preview-content h1').textContent,'Finding and reading C documentation');assert.equal($('#chapter-jump').value,'/chapter/first-program/6');
 assert.equal($('#editor').value,w.PART_ONE['first-program'].topics['6'].code);assert.match($('.help-practice').textContent,/RETURN VALUE/);assert.ok($('#help-open-manual'));assert.equal($('#help-manual').hidden,true);
@@ -53,7 +53,7 @@ for(const chapter of w.COURSE.chapters){
  }
  const native=fs.readFileSync(chapter.workspace+'/README.md','utf8');assert.match(native,/References and help/);
 }
-assert.equal(topics,227);assert.equal(tasks,44);
+assert.equal(topics,235);assert.equal(tasks,48);
 const arrayChapter=w.COURSE.chapters.find(c=>c.id==='arrays-strings'),arrayTopic=arrayChapter.topics.find(t=>t.id==='4');assert.ok(w.lessonReferences.get(arrayChapter,arrayTopic,w.PART_ONE['arrays-strings'].topics['4']).links.some(l=>l.id==='strtol'));
 go('/linux/first-program/man%203%20printf');assert.equal($('#linux-command').textContent,'man 3 printf');assert.equal($('#linux-return').getAttribute('href'),'#/chapter/first-program/6');
 go('/manual/printf.3');assert.match($('#preview-content').textContent,/RETURN\s+VALUE/);assert.match($('#preview-content').textContent,/negative/);assert.match($('.manual-reader footer').textContent,/Linux man-pages 6.16/);assert.ok($('.manual-reader footer a[download]'));assert.ok($('.manual-reader footer a[href="manuals/NOTICE.md"]'));go('/reference/printf');assert.equal($('.manual-reader h1').textContent,'printf(3)');assert.equal($('.supplementary-references'),null);
@@ -61,4 +61,4 @@ go('/manual/fgets.3');assert.match($('#preview-content').textContent,/null point
 go('/reference/wasm');assert.match($('#preview-content').textContent,/Course notes/);assert.match($('#preview-content').textContent,/internet required/);
 go('/chapter/first-program/3');const response=$('.documentation-response');response.value='RETURN VALUE: four characters';response.dispatchEvent(new w.Event('input',{bubbles:true}));go('/manual/printf.3');go('/chapter/first-program/3');assert.equal($('.documentation-response').value,'RETURN VALUE: four characters');
 const image=fs.readFileSync('.github/native/Dockerfile','utf8');assert.match(image,/man-db manpages-dev less/);assert.match(image,/reinstall coreutils/);assert.match(fs.readFileSync('.github/workflows/pages.yml','utf8'),/make check-help/);
-console.log('PASS help lesson, stable links/completion, offline lookup answers, 227 compact reference sections, 44 optional tasks, relevant APIs and native reading parity');dom.window.close();
+console.log('PASS help lesson, stable links/completion, offline lookup answers, 235 compact reference sections, 48 optional tasks, relevant APIs and native reading parity');dom.window.close();

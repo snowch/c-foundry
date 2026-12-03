@@ -34,9 +34,9 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41'], ['maintenance', '42'], ['richer-queries', '43'], ['reliability', '44']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41'], ['maintenance', '42'], ['richer-queries', '43'], ['reliability', '44'], ['simd-lanes','45'], ['simd-compiler','46'], ['simd-memory','47'], ['simd-reductions','48']
 ];
-const parts = Array.from({ length: 9 }, (_, i) => 'part' + (i + 1));
+const parts = Array.from({ length: 10 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
 const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
 
@@ -94,8 +94,12 @@ function collect(chapterId, revision, overrides = {}) {
         ? execFileSync('git', ['show', revision + ':' + path], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 })
         : overrides[path] ?? fs.readFileSync(path, 'utf8');
     }
-    for (const file of files) window.eval(sourceText('dist/' + file + '.js'));
+    for (const file of files) {
+      if (revision && file === 'part10' && !window.COURSE.parts[9]) continue;
+      window.eval(sourceText('dist/' + file + '.js'));
+    }
     const chapter = window.COURSE.chapters.find(chapter => chapter.id === chapterId);
+    if (!chapter && revision) return { routes: [], rows: new Map() };
     const authored = window.authoredLessons.content[chapterId];
     const authoredSource = 'dist/part' + (chapter.part + 1) + '.js';
     const rows = new Map();
@@ -277,6 +281,25 @@ function collect(chapterId, revision, overrides = {}) {
         dispatchRun(lesson.code.replace('line[32]', 'line[8]'));
         read('editedRun.source', model.querySelector('.memory-source'));
         read('editedRun.description', model.querySelector('.concept-text p'));
+      }
+      if (chapter.part === 9) {
+        const marker=rendered.querySelector('[data-simd-transfer]');
+        assert.ok(marker,route+' transfer status');
+        const storageKey='c-foundry:simd-transfer:v1:'+chapter.id+'/'+topic.id;
+        add(route,'dist/readings.js','transfer.empty',marker.textContent);
+        const wrong=[...rendered.querySelectorAll('input[name="topic-check"]')].find(input=>Number(input.value)!==lesson.answer);
+        wrong.click();
+        rendered.querySelector('[data-topic-check]').click();
+        assert.equal(window.localStorage.getItem(storageKey),null);
+        add(route,'dist/readings.js','transfer.wrong',rendered.querySelector('#topic-feedback').textContent);
+        rendered.querySelector('input[name="topic-check"][value="'+lesson.answer+'"]').click();
+        rendered.querySelector('[data-topic-check]').click();
+        add(route,'dist/readings.js','transfer.saved',marker.textContent);
+        add(route,'dist/readings.js','transfer.correct',rendered.querySelector('#topic-feedback').textContent);
+        assert.equal(window.localStorage.getItem(storageKey),'true');
+        window.localStorage.removeItem(storageKey);
+        window.dispatchEvent(new window.StorageEvent('storage',{key:storageKey,newValue:null}));
+        add(route,'dist/readings.js','transfer.cleared',marker.textContent);
       }
       const tables = rendered.querySelectorAll('.lesson-table');
       const expectedTable = lesson.exampleTable;
