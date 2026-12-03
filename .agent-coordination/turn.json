@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 124,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T15:19:35.222Z",
   "role": "review",
   "started_at": "2026-12-03T15:19:35.222Z",
-  "heartbeat_at": "2026-12-03T15:19:35.222Z",
-  "expires_at": "2026-12-03T15:39:35.222Z",
-  "finished_at": null,
-  "outcome": "Review in progress",
+  "heartbeat_at": "2026-12-03T15:20:48.929Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T15:20:48.929Z",
+  "outcome": "PR #130 exact head ac9dc08ac54e519a3eb87759a3b87d05da054947 independently source-approved after guest target oracle correction. Fresh CI cumulative guest active, macOS native portability cancelled/no steps, exchange skipped; no merge or retry while active. Owner SIMD-before-Advanced-TinyDB reorder dependent on actual merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -434,7 +434,8 @@
     "https://github.com/snowch/c-foundry/actions/runs/47118614044/job/144299697240",
     "https://github.com/snowch/c-foundry/pull/130#issuecomment-7381805550",
     "https://github.com/snowch/c-foundry/actions/runs/47129013190",
-    "https://github.com/snowch/c-foundry/actions/runs/47118614044/job/144296296341"
+    "https://github.com/snowch/c-foundry/actions/runs/47118614044/job/144296296341",
+    "https://github.com/snowch/c-foundry/pull/130#issuecomment-7382980186"
   ],
   "recovery_history": [
     {
@@ -456,5 +457,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T15:19:35.222Z"
+  "updated_at": "2026-12-03T15:20:48.929Z"
 }
