@@ -120,11 +120,18 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      assert.equal(lines.filter(line=>line==='Mode: guest: O2 + O0/O2/O3 compiler chapters').length,1);
      assert.equal(lines.filter(line=>line.startsWith('LISTING ')).length,6);
     });
-    await runTinydbStage(send,frame,simdReport,'simd_applications_'+cc,'python3 -u tools/check_simd_applications.py --guest --compiler '+cc,300000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
+    await runTinydbStage(send,frame,simdReport,'simd_applications_'+cc,'python3 -u tools/check_simd_applications.py --guest --compiler '+cc,420000,{compiler:cc},'test-results/simd-foundations-guest.json',lines=>{
      for(const id of ['simd-layout-1','simd-layout-2','simd-selection-1','simd-selection-2','simd-dispatch-1','simd-dispatch-2','simd-dispatch-3'])assert.equal(lines.filter(line=>line==='PASS SIMD applications original and literal edit: '+id).length,1);
      assert.equal(lines.filter(line=>line==='PASS SIMD applications forced fallback, all/none/empty/odd and wrong base/equality/tail/order controls').length,1);
      assert.equal(lines.filter(line=>line.startsWith('Actual layout:')).length,1);
-     for(const n of [1,2,3])assert.equal(lines.filter(line=>line.startsWith('simd-dispatch-'+n+' path=')).length,2);
+     for(const n of [1,2,3]){
+      const prefix='simd-dispatch-'+n+' ';
+      // Guest is i586; no packed path is available. Require actual zero entries.
+      assert.equal(lines.filter(line=>line===prefix+'capability=portable scalar packed-auto=0 packed-forced=0').length,2);
+      assert.equal(lines.filter(line=>line===prefix+'PASS signed exact-size prefix automatic and forced (guest; no sanitizer)').length,1);
+      assert.equal(lines.filter(line=>line===prefix+'PASS signedness negative control').length,1);
+      assert.equal(lines.filter(line=>line===prefix+'packed-dispatch negative control not applicable: no supported packed path').length,1);
+     }
     });
    }
    console.log('PASS real guest GCC/Clang SIMD originals, edits, controls and compiler invocations');

@@ -232,7 +232,7 @@ const { chromium, expect } = require("playwright/test"),
         practiceCount++;
       }
     assert.equal(practiceCount, 17);
-    let projectCount=0;
+    const visitedProjects=[];
     for(const chapter of chapters){
       const project=chapter.practices.find(p=>p.project);if(!project)continue;
       await go(project.href);
@@ -248,9 +248,20 @@ const { chromium, expect } = require("playwright/test"),
       await expect(page.locator('[data-project-complete]')).toBeChecked();
       const next=chapters[chapter.number];
       assert.equal(await page.locator('[data-course-paging] a').last().getAttribute('href'),next?'#/chapter/'+next.id+'/'+next.topics[0].id:'#/course');
-      projectCount++;
+      visitedProjects.push(project.href);
     }
-    assert.equal(projectCount,40);
+    // Expected reviewed current project inventory; independent of COURSE/practices().
+    const expectedProjects=[
+      'larger-programs','files-bytes','big-o','searching','sorting','recursion','strategies',
+      'lists','queues','hash-tables','trees-heaps','graphs','database-foundations','tables',
+      'parsing','execution','persistence','pages','bplus-trees','planning','recovery','ship',
+      'standards-evolution','c-guarantees','portable-c','hardening-tinydb','threads','coordination',
+      'atomics','concurrent-storage','multi-client','isolation','snapshots','maintenance',
+      'richer-queries','reliability','simd-lanes','simd-compiler','simd-memory','simd-reductions',
+      'simd-layout','simd-selection','simd-dispatch'
+    ].map(id=>'#/chapter/'+id+'/practice');
+    assert.deepEqual(visitedProjects,expectedProjects);
+    assert.equal(visitedProjects.length,43);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {

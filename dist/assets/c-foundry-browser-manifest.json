@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1427037,
-  "sha256": "1b3c6a628e54108e71f014fb21b53049021eab83cf2dbfd9dd6d1ab0ac57d31f",
+  "bytes": 1429902,
+  "sha256": "79116020e0a33c2bcab6e71a9789be223bfd0da5a05cfbf3ece6c2f95a80601e",
   "files": [
     {
       "path": "LICENSE",
@@ -701,8 +701,8 @@
     },
     {
       "path": "docs/simd-applications-coverage.md",
-      "bytes": 5498,
-      "sha256": "fd6227da4b11f1b8873891f6083e8125ce3a05805c89f7b04685e9eb62ddf048"
+      "bytes": 7448,
+      "sha256": "1770715c708edec940ff37001aa427d7a063e72cb9a5cdc40cf6ecf27f7e078a"
     },
     {
       "path": "docs/simd-foundations-coverage.md",
@@ -1186,8 +1186,8 @@
     },
     {
       "path": "native/chapters/simd-dispatch/README.md",
-      "bytes": 18642,
-      "sha256": "1e0e32ee93199fdd2fe15a4cdd72e7d46a5d2b9e9a398656cf32fe9b69d51732"
+      "bytes": 21604,
+      "sha256": "bee79f6c51a3dc065ce71b59f49d0ce60e8ebeb50ff792f4ad8a929bd3bfe187"
     },
     {
       "path": "native/chapters/simd-lanes/README.md",
@@ -1196,8 +1196,8 @@
     },
     {
       "path": "native/chapters/simd-layout/README.md",
-      "bytes": 7593,
-      "sha256": "8d1c8e3d7b6fee820034d2594b6b0a076d9506458c5b43a8c40beb92f859f682"
+      "bytes": 7805,
+      "sha256": "5c6a9253be1de4a67ae3e164e03140078180a5ae8c72508b70b21f09095cc77d"
     },
     {
       "path": "native/chapters/simd-memory/README.md",
@@ -3676,18 +3676,18 @@
     },
     {
       "path": "native/examples/simd-dispatch-1.c",
-      "bytes": 2092,
-      "sha256": "9a683b1013de8588ecdbbd4c11854206146c84893340bcd8906a8274b0928411"
+      "bytes": 2610,
+      "sha256": "1469a398cc536f16b24f9ae0b268cdf0432cf7d5e326e1c60bf63b7e50f5388c"
     },
     {
       "path": "native/examples/simd-dispatch-2.c",
-      "bytes": 2284,
-      "sha256": "087a1e8d16be0c4b7874fdcc8f36141b55aceade70f709cc5a0fb0b7bb5deec4"
+      "bytes": 2850,
+      "sha256": "fc54feb50e1e34e2ba7814839a6b67febafa14a3b691411fa6845e49ee5586a4"
     },
     {
       "path": "native/examples/simd-dispatch-3.c",
-      "bytes": 2355,
-      "sha256": "eb2dcdd1029c92b91d704a10498d2ad4da0ecebaf80b582268e40fea60bbeb3e"
+      "bytes": 2873,
+      "sha256": "18343ac0f5966e466545a2b5d7088a51bcd0d075ad59d7e6426a04e0061b6e4d"
     },
     {
       "path": "native/examples/simd-lanes-1.c",
@@ -3706,8 +3706,8 @@
     },
     {
       "path": "native/examples/simd-layout-2.c",
-      "bytes": 543,
-      "sha256": "4f83b4c069c8f4139566cc83f75d22ed14aac863af0e20e632c7513d06739044"
+      "bytes": 603,
+      "sha256": "9736627ac923c1f3efeb0db62ab641e63c776b1d543a6423cf533e475dea1bcd"
     },
     {
       "path": "native/examples/simd-memory-1.c",
@@ -5196,8 +5196,8 @@
     },
     {
       "path": "tools/check_simd_applications.py",
-      "bytes": 4399,
-      "sha256": "be712014430a9760b8de1c75003b20f105e06c45a71243dc456816d959298e6f"
+      "bytes": 9901,
+      "sha256": "4694d3a4a45b4ff465397bc82913dd717e2a18232bd35cfca664eae87253c1aa"
     },
     {
       "path": "tools/check_simd_foundations.py",

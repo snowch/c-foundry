@@ -2,7 +2,7 @@
   "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 49,
   "part": 10,
-  "reviewedItems": 120,
+  "reviewedItems": 122,
   "routes": {
     "#/chapter/simd-layout": {
       "prerequisites": [
@@ -23,7 +23,7 @@
         "#/chapter/structured-data/3",
         "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 36
+      "reviewedItems": 38
     },
     "#/chapter/simd-layout/practice": {
       "prerequisites": [
@@ -828,7 +828,7 @@
     {
       "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line6",
+      "field": "topics.2.code.output.line4",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -837,7 +837,7 @@
           "a1",
           "add",
           null,
-          "block %zu:"
+          "width must be positive"
         ]
       ]
     },
@@ -853,6 +853,22 @@
           "a1",
           "add",
           null,
+          "block %zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line8",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
           " %d"
         ]
       ]
@@ -860,7 +876,7 @@
     {
       "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line11",
+      "field": "topics.2.code.output.line12",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -876,7 +892,7 @@
     {
       "route": "#/chapter/simd-layout/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line12",
+      "field": "topics.2.code.output.line13",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -939,7 +955,7 @@
           "a1",
           "add",
           null,
-          "A positive width is required."
+          "Zero width would prevent progress; the function rejects it before entering the loop."
         ],
         [
           "a2",
@@ -1058,6 +1074,12 @@
           "add",
           null,
           "Change width to 2; predict four complete blocks and tail at 8."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Then try width 0: both calls report width must be positive and return without visiting elements."
         ]
       ]
     },

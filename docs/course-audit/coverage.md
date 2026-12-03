@@ -13,8 +13,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 4 | 27 | 36 | 2766 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| 10. SIMD foundations in C | 7 | 15 | 29 | 1089 |
-| **Total** | **51** | **242** | **354** | **21656** |
+| 10. SIMD foundations in C | 7 | 15 | 29 | 1108 |
+| **Total** | **51** | **242** | **354** | **21675** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -68,9 +68,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [46. Compiler vectorization evidence](chapter-46.json) | 4 | 138 |
 | [47. Memory bounds, alignment and masks](chapter-47.json) | 4 | 164 |
 | [48. Reductions and numeric order](chapter-48.json) | 4 | 114 |
-| [49. Data layout and blocks](chapter-49.json) | 4 | 120 |
+| [49. Data layout and blocks](chapter-49.json) | 4 | 122 |
 | [50. Selection, gather and reduction](chapter-50.json) | 4 | 171 |
-| [51. Target-specific SIMD and dispatch](chapter-51.json) | 5 | 171 |
+| [51. Target-specific SIMD and dispatch](chapter-51.json) | 5 | 188 |
 
 ## Other audited surfaces
 

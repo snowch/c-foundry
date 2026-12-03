@@ -101,14 +101,19 @@ const answers={"simd-layout/1": 0, "simd-layout/2": 1, "simd-selection/1": 1, "s
     assert.equal(await page.locator('#engine-status').textContent(),'Run finished');
     const observed=(await page.locator('#output').textContent()).trim(),split=observed.lastIndexOf('\n');
     assert.equal(observed.slice(0,split),original);
-    const path=observed.slice(split+1);
-    assert.ok(['path=portable scalar',...(route==='simd-dispatch/2'?['path=Wasm SIMD target']:[])].includes(path),path);
-    console.log('Inline compiler '+route+' '+path);
+    const report=observed.slice(split+1);
+    const fallback='capability=portable scalar packed-auto=0 packed-forced=0';
+    assert.ok([fallback,...(route==='simd-dispatch/2'?['capability=Wasm SIMD target packed-auto=8 packed-forced=0']:[])].includes(report),report);
+    console.log('Inline compiler '+route+' '+report);
     await editor.fill('#define REPORT_PATH 1\n#define FORCE_PORTABLE 1\n'+source);
-    await run(original+'\npath=portable scalar');
+    await run(original+'\n'+fallback);
    }
    let edited=source;for(const [a,b] of edits){assert.ok(edited.includes(a));edited=edited.replaceAll(a,b);}
    await editor.fill(edited);await run(expected);
+   if(route==='simd-layout/2'){
+    await editor.fill(source.replace('width = 4','width = 0'));await run('width must be positive\nwidth must be positive');
+    await editor.fill(edited);await run(expected);
+   }
    for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){
     await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route+' overflow '+width);

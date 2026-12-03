@@ -123,6 +123,7 @@ Blocking changes visitation boundaries but not row identities. Here four is a mo
 #include <stdio.h>
 #include <stddef.h>
 static void show(const int *ids, size_t n, size_t width) {
+    if (!width) { puts("width must be positive"); return; }
     size_t i = 0;
     while (n - i >= width) {
         printf("block %zu:", i);
@@ -156,7 +157,7 @@ tail 0:
 
 Two complete blocks fit in nine elements; the tail starts at position eight. An empty input visits no array element.
 
-**Watch for:** A positive width is required. A block base is an array index, not a row identifier.
+**Watch for:** Zero width would prevent progress; the function rejects it before entering the loop. A block base is an array index, not a row identifier.
 
 **Check:** Where does the scalar tail start for nine elements and width four?
 
@@ -170,7 +171,7 @@ Two complete blocks fit in nine elements; the tail starts at position eight. An 
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-layout/2). Change width to 2; predict four complete blocks and tail at 8.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-layout/2). Change width to 2; predict four complete blocks and tail at 8. Then try width 0: both calls report width must be positive and return without visiting elements.
 
 ### References and help
 

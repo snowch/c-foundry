@@ -18,7 +18,7 @@ On the guarded GCC/Clang x86-64 target, SSE2 is a baseline feature. The complete
 
 ### Native path observation
 
-Use the guest compiler target, then build both paths with actual diagnostics. The guest is emulated, not a measurement of a physical CPU.
+Use the guest compiler target, then build both paths with actual diagnostics. The guest is emulated, not a measurement of a physical CPU. Compare capability with packed-auto and packed-forced counts. A supported capability alone does not prove the packed function was entered.
 
 ```text
 cc -dumpmachine
@@ -38,6 +38,10 @@ cc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-1.c
 #include <stdbool.h>
 #include <string.h>
 
+#ifdef REPORT_PATH
+static size_t packed_entries;
+#endif
+
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(FORCE_PORTABLE)
 #include <emmintrin.h>
 #define HAVE_SSE2_BASELINE 1
@@ -52,6 +56,9 @@ static unsigned scalar_mask(const int32_t *p, int32_t limit) {
 
 static unsigned target_mask(const int32_t *p, int32_t limit) {
 #ifdef HAVE_SSE2_BASELINE
+#ifdef REPORT_PATH
+    ++packed_entries;
+#endif
     __m128i values;
     memcpy(&values,p,sizeof values);
     __m128i threshold = _mm_set1_epi32(limit);
@@ -63,7 +70,7 @@ static unsigned target_mask(const int32_t *p, int32_t limit) {
 #endif
 }
 #ifdef REPORT_PATH
-static const char *path_name(void) {
+static const char *capability_name(void) {
 #ifdef HAVE_SSE2_BASELINE
     return "SSE2 x86-64 baseline";
 #else
@@ -87,9 +94,22 @@ int main(void) {
     const int32_t scores[] = {90,20,90,0,100,80,79,85,80};
     const int32_t limit = 80;
     size_t a[9], b[9];
+#ifdef REPORT_PATH
+    size_t packed_auto = 0, packed_forced = 0;
+#endif
     for (size_t n = 0; n <= 9; ++n) {
+#ifdef REPORT_PATH
+        size_t before = packed_entries;
+#endif
         size_t na = select_rows(scores,n,limit,a,true);
+#ifdef REPORT_PATH
+        packed_forced += packed_entries - before;
+        before = packed_entries;
+#endif
         size_t nb = select_rows(scores,n,limit,b,false);
+#ifdef REPORT_PATH
+        packed_auto += packed_entries - before;
+#endif
         if (na != nb) return 1;
         for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;
         printf("n=%zu:",n);
@@ -97,7 +117,8 @@ int main(void) {
         puts("");
     }
 #ifdef REPORT_PATH
-    printf("path=%s\n", path_name());
+    printf("capability=%s packed-auto=%zu packed-forced=%zu\n",
+           capability_name(), packed_auto, packed_forced);
 #endif
     return 0;
 }
@@ -120,7 +141,7 @@ n=8: 0 2 4 5 7
 n=9: 0 2 4 5 7 8
 ```
 
-The packed comparison yields all-one or all-zero lanes; extracting their sign bits produces a mask. For every count zero through nine, both implementations must produce the same original positions. The independent expected listing checks every emitted position.
+The packed comparison yields all-one or all-zero lanes; extracting their sign bits produces a mask. For every count zero through nine, both implementations must produce the same original positions. The independent expected listing checks every emitted position. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Entry counts describe calls in this program, not measured instruction throughput.
 
 **Watch for:** Never globally enable AVX2 in a binary intended to run on baseline machines, and do not load a full vector from a short tail. The inline browser compiler can choose the scalar preprocessor path.
 
@@ -167,7 +188,7 @@ The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path 
 
 ### Observe the compiled target and portable path
 
-These commands run the actual guest compiler target. A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment.
+These commands run the actual guest compiler target. A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment. Compare capability with packed-auto and packed-forced counts. A supported capability alone does not prove the packed function was entered.
 
 ```text
 cc -dumpmachine
@@ -187,6 +208,10 @@ cc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-2.c
 #include <stdbool.h>
 #include <string.h>
 
+#ifdef REPORT_PATH
+static size_t packed_entries;
+#endif
+
 #if defined(__aarch64__) && defined(__ARM_NEON) && !defined(FORCE_PORTABLE)
 #include <arm_neon.h>
 #define HAVE_NEON 1
@@ -204,6 +229,9 @@ static unsigned scalar_mask(const int32_t *p, int32_t limit) {
 
 static unsigned target_mask(const int32_t *p, int32_t limit) {
 #ifdef HAVE_NEON
+#ifdef REPORT_PATH
+    ++packed_entries;
+#endif
     uint32x4_t selected = vcgeq_s32(vld1q_s32(p),vdupq_n_s32(limit));
     uint32_t lanes[4];
     vst1q_u32(lanes,selected);
@@ -211,6 +239,9 @@ static unsigned target_mask(const int32_t *p, int32_t limit) {
     for (size_t k = 0; k < 4; ++k) if (lanes[k]) mask |= 1u << k;
     return mask;
 #elif defined(HAVE_WASM_SIMD)
+#ifdef REPORT_PATH
+    ++packed_entries;
+#endif
     v128_t selected = wasm_i32x4_ge(wasm_v128_load(p),wasm_i32x4_splat(limit));
     return (unsigned)wasm_i32x4_bitmask(selected);
 #else
@@ -218,7 +249,7 @@ static unsigned target_mask(const int32_t *p, int32_t limit) {
 #endif
 }
 #ifdef REPORT_PATH
-static const char *path_name(void) {
+static const char *capability_name(void) {
 #ifdef HAVE_NEON
     return "NEON target";
 #elif defined(HAVE_WASM_SIMD)
@@ -244,9 +275,22 @@ int main(void) {
     const int32_t scores[] = {90,20,90,0,100,80,79,85,80};
     const int32_t limit = 80;
     size_t a[9], b[9];
+#ifdef REPORT_PATH
+    size_t packed_auto = 0, packed_forced = 0;
+#endif
     for (size_t n = 0; n <= 9; ++n) {
+#ifdef REPORT_PATH
+        size_t before = packed_entries;
+#endif
         size_t na = select_rows(scores,n,limit,a,true);
+#ifdef REPORT_PATH
+        packed_forced += packed_entries - before;
+        before = packed_entries;
+#endif
         size_t nb = select_rows(scores,n,limit,b,false);
+#ifdef REPORT_PATH
+        packed_auto += packed_entries - before;
+#endif
         if (na != nb) return 1;
         for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;
         printf("n=%zu:",n);
@@ -254,7 +298,8 @@ int main(void) {
         puts("");
     }
 #ifdef REPORT_PATH
-    printf("path=%s\n", path_name());
+    printf("capability=%s packed-auto=%zu packed-forced=%zu\n",
+           capability_name(), packed_auto, packed_forced);
 #endif
     return 0;
 }
@@ -277,7 +322,7 @@ n=8: 0 2 4 5 7
 n=9: 0 2 4 5 7 8
 ```
 
-NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. A build with no supported feature reports portable scalar when REPORT_PATH is defined.
+NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Entry counts describe calls in this program, not measured instruction throughput.
 
 **Watch for:** A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe. Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator.
 
@@ -323,7 +368,7 @@ GCC and Clang on x86-64 can compile an individually targeted AVX2 function. Keep
 
 ### Check actual optional feature dispatch
 
-Build at the default target, then inspect both the automatically selected and forced portable routes. An emulated guest may report unavailable despite a host supporting AVX2. Do not add -mavx2 globally.
+Build at the default target, then inspect both the automatically selected and forced portable routes. An emulated guest may report unavailable despite a host supporting AVX2. Do not add -mavx2 globally. Compare capability with packed-auto and packed-forced counts. A supported capability alone does not prove the packed function was entered.
 
 ```text
 cc -dumpmachine
@@ -344,6 +389,10 @@ cc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-3.c
 #include <string.h>
 
 
+#ifdef REPORT_PATH
+static size_t packed_entries;
+#endif
+
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(FORCE_PORTABLE)
 #include <immintrin.h>
 #define CAN_BUILD_AVX2 1
@@ -357,6 +406,9 @@ static unsigned scalar_mask(const int32_t *p, int32_t limit) {
 #ifdef CAN_BUILD_AVX2
 __attribute__((target("avx2")))
 static unsigned avx2_mask(const int32_t *p, int32_t limit) {
+#ifdef REPORT_PATH
+    ++packed_entries;
+#endif
     __m256i values;
     memcpy(&values,p,sizeof values);
     __m256i threshold = _mm256_set1_epi32(limit);
@@ -392,7 +444,7 @@ static size_t select_rows(const int32_t *p, size_t n, int32_t limit,
     return count;
 }
 #ifdef REPORT_PATH
-static const char *path_name(void) {
+static const char *capability_name(void) {
     return avx2_available() ? "AVX2 runtime supported" : "portable scalar";
 }
 #endif
@@ -400,9 +452,22 @@ int main(void) {
     const int32_t scores[] = {90,20,90,0,100,80,79,85,80};
     const int32_t limit = 80;
     size_t a[9], b[9];
+#ifdef REPORT_PATH
+    size_t packed_auto = 0, packed_forced = 0;
+#endif
     for (size_t n = 0; n <= 9; ++n) {
+#ifdef REPORT_PATH
+        size_t before = packed_entries;
+#endif
         size_t na = select_rows(scores,n,limit,a,true);
+#ifdef REPORT_PATH
+        packed_forced += packed_entries - before;
+        before = packed_entries;
+#endif
         size_t nb = select_rows(scores,n,limit,b,false);
+#ifdef REPORT_PATH
+        packed_auto += packed_entries - before;
+#endif
         if (na != nb) return 1;
         for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;
         printf("n=%zu:",n);
@@ -410,7 +475,8 @@ int main(void) {
         puts("");
     }
 #ifdef REPORT_PATH
-    printf("path=%s\n", path_name());
+    printf("capability=%s packed-auto=%zu packed-forced=%zu\n",
+           capability_name(), packed_auto, packed_forced);
 #endif
     return 0;
 }
@@ -433,7 +499,7 @@ n=8: 0 2 4 5 7
 n=9: 0 2 4 5 7 8
 ```
 
-For n=9, one eight-element group and one scalar tail fit. The selected positions must match the independent literal result whether the specialized branch runs or not. For n below eight, no specialized call is needed. REPORT_PATH prints the actual availability decision; the ordinary reference is exercised on every prefix.
+For n=9, one eight-element group and one scalar tail fit. The selected positions must match the independent literal result whether the specialized branch runs or not. For n below eight, no specialized call is needed. The ordinary reference is exercised on every prefix. REPORT_PATH reports target capability separately from actual packed-kernel entries. For prefixes zero through nine, a supported automatic path enters the packed kernel 2 times; the forced scalar path enters zero times. An unsupported target reports zero packed entries for both. Entry counts describe calls in this program, not measured instruction throughput.
 
 **Watch for:** Do not compile the entire program with -mavx2 or assume it is safe merely because the compiler accepted an intrinsic. The target attribute and the runtime gate serve different roles. A compiler or platform outside this guard uses the scalar fallback.
 

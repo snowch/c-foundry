@@ -2,7 +2,7 @@
   "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 51,
   "part": 10,
-  "reviewedItems": 171,
+  "reviewedItems": 188,
   "routes": {
     "#/chapter/simd-dispatch": {
       "prerequisites": [
@@ -18,7 +18,7 @@
         "#/chapter/simd-compiler",
         "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 43
+      "reviewedItems": 49
     },
     "#/chapter/simd-dispatch/2": {
       "prerequisites": [
@@ -26,7 +26,7 @@
         "#/chapter/simd-compiler",
         "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 41
+      "reviewedItems": 46
     },
     "#/chapter/simd-dispatch/3": {
       "prerequisites": [
@@ -34,7 +34,7 @@
         "#/chapter/simd-compiler",
         "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 48
+      "reviewedItems": 54
     },
     "#/chapter/simd-dispatch/practice": {
       "prerequisites": [
@@ -246,7 +246,7 @@
     {
       "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line61",
+      "field": "topics.1.code.output.line81",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -262,7 +262,7 @@
     {
       "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line62",
+      "field": "topics.1.code.output.line82",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -278,7 +278,7 @@
     {
       "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line66",
+      "field": "topics.1.code.output.line86",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -287,7 +287,7 @@
           "a1",
           "add",
           null,
-          "path=%s\\n"
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
         ]
       ]
     },
@@ -332,6 +332,30 @@
           "add",
           null,
           "The independent expected listing checks every emitted position."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
         ]
       ]
     },
@@ -504,6 +528,18 @@
           "add",
           null,
           "The guest is emulated, not a measurement of a physical CPU."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
         ]
       ]
     },
@@ -828,7 +864,7 @@
     {
       "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line69",
+      "field": "topics.2.code.output.line92",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -844,7 +880,7 @@
     {
       "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line70",
+      "field": "topics.2.code.output.line93",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -860,7 +896,7 @@
     {
       "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line74",
+      "field": "topics.2.code.output.line97",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -869,7 +905,7 @@
           "a1",
           "add",
           null,
-          "path=%s\\n"
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
         ]
       ]
     },
@@ -913,7 +949,25 @@
           "a3",
           "add",
           null,
-          "A build with no supported feature reports portable scalar when REPORT_PATH is defined."
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
         ]
       ]
     },
@@ -1092,6 +1146,18 @@
           "add",
           null,
           "A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
         ]
       ]
     },
@@ -1396,7 +1462,7 @@
     {
       "route": "#/chapter/simd-dispatch/3",
       "source": "dist/part10.js",
-      "field": "topics.3.code.output.line69",
+      "field": "topics.3.code.output.line89",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1412,7 +1478,7 @@
     {
       "route": "#/chapter/simd-dispatch/3",
       "source": "dist/part10.js",
-      "field": "topics.3.code.output.line70",
+      "field": "topics.3.code.output.line90",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1428,7 +1494,7 @@
     {
       "route": "#/chapter/simd-dispatch/3",
       "source": "dist/part10.js",
-      "field": "topics.3.code.output.line74",
+      "field": "topics.3.code.output.line94",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1437,7 +1503,7 @@
           "a1",
           "add",
           null,
-          "path=%s\\n"
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
         ]
       ]
     },
@@ -1487,7 +1553,31 @@
           "a4",
           "add",
           null,
-          "REPORT_PATH prints the actual availability decision; the ordinary reference is exercised on every prefix."
+          "The ordinary reference is exercised on every prefix."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 2 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
         ]
       ]
     },
@@ -1672,6 +1762,18 @@
           "add",
           null,
           "Do not add -mavx2 globally."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
         ]
       ]
     },

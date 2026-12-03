@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stddef.h>
 static void show(const int *ids, size_t n, size_t width) {
+    if (!width) { puts("width must be positive"); return; }
     size_t i = 0;
     while (n - i >= width) {
         printf("block %zu:", i);
