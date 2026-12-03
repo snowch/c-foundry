@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 119,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T12:33:18.155Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T12:33:18.155Z",
-  "heartbeat_at": "2026-12-03T12:54:04.438Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T12:54:04.438Z",
-  "outcome": "PR #130 Chapter 43 ninth learner-owned column checkpoint handed off on exact current head; full local static, GCC/ASan/portability, original/edited browser and audit/build passed; hosted full CI queued; #129 published acceptance and D-G dependents remain open",
+  "epoch": 120,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T13:18:14.071Z",
+  "role": "review",
+  "started_at": "2026-12-03T13:18:14.071Z",
+  "heartbeat_at": "2026-12-03T13:18:14.071Z",
+  "expires_at": "2026-12-03T13:38:14.071Z",
+  "finished_at": null,
+  "outcome": "Reviewing PR #130 and deployment evidence",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -446,5 +446,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T12:54:04.438Z"
+  "updated_at": "2026-12-03T13:18:14.071Z"
 }
