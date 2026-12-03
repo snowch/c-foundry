@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 112,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T08:15:57.593Z",
+  "epoch": 113,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T09:15:58.520Z",
   "role": "review",
-  "started_at": "2026-12-03T08:15:57.593Z",
-  "heartbeat_at": "2026-12-03T08:16:05.403Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T08:16:05.403Z",
-  "outcome": "Independent source approval of #128 exact 37ba4494e367e7ae05beb8502350e21bbfb61b2c; all three corrections accepted, prior hosted GCC and browser logs inspected; native Clang missing runtime fixed by single Dockerfile dependency delta. Fresh required CI pending; no merge.",
+  "started_at": "2026-12-03T09:15:58.520Z",
+  "heartbeat_at": "2026-12-03T09:15:58.520Z",
+  "expires_at": "2026-12-03T09:35:58.520Z",
+  "finished_at": null,
+  "outcome": "Review in progress",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -428,5 +428,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T08:16:05.403Z"
+  "updated_at": "2026-12-03T09:15:58.520Z"
 }
