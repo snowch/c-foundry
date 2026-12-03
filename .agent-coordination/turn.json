@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 93,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T00:56:40.000Z",
   "role": "implementation",
   "started_at": "2026-12-03T00:56:40.000Z",
-  "heartbeat_at": "2026-12-03T00:56:40.000Z",
-  "expires_at": "2026-12-03T01:16:40.000Z",
-  "finished_at": null,
-  "outcome": "Record actual completed affected advisory measurement and green #125 CI.",
+  "heartbeat_at": "2026-12-03T00:57:21.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T00:57:21.000Z",
+  "outcome": "#104 affected non-merge probe exact 97aafc34 run 47004703606 success 571s wall/567s job, actual upload group 51.965s success, initial/final plan and site fingerprint verified via hosted logs; timing and additional #125 full-gate sample recorded for independent acceptance. #125 exact bc3a642ec273884c600195b1751f55d2b32bde8c run 46995938374 success all 16 required jobs, clean and independently source-approved; reviewer only guarded merge. Full wall 74m59s includes 1696s initial delay; no gate speedup claim. Chapter35 dependent on actual merge; no competing PR or dispatch.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -364,7 +364,9 @@
     "https://github.com/snowch/c-foundry/pull/125#issuecomment-7363096697",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363097751",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363414617",
-    "https://github.com/snowch/c-foundry/actions/runs/47004703606"
+    "https://github.com/snowch/c-foundry/actions/runs/47004703606",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363778519",
+    "https://github.com/snowch/c-foundry/actions/runs/47004703606/job/143906554430"
   ],
   "recovery_history": [
     {
@@ -386,5 +388,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T00:56:40.000Z"
+  "updated_at": "2026-12-03T00:57:21.000Z"
 }
