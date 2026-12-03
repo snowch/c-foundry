@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 116,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T11:13:02.141Z",
-  "role": "review",
-  "started_at": "2026-12-03T11:13:02.141Z",
-  "heartbeat_at": "2026-12-03T11:13:12.148Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T11:13:12.148Z",
-  "outcome": "PR #129 exact-head independent source approval published; 12/16 required CI successful, browser/guest/architecture/final packaging pending; post-deploy verification pending",
+  "epoch": 117,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-03T11:27:22.535Z",
+  "role": "implementation",
+  "started_at": "2026-12-03T11:27:22.535Z",
+  "heartbeat_at": "2026-12-03T11:27:22.535Z",
+  "expires_at": "2026-12-03T11:47:22.535Z",
+  "finished_at": null,
+  "outcome": "Package C implementation on accepted main",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -439,5 +439,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T11:13:12.148Z"
+  "updated_at": "2026-12-03T11:27:22.535Z"
 }
