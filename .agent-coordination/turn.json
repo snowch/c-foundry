@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 126,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T16:15:53.568Z",
+  "epoch": 127,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T17:17:23.220Z",
   "role": "review",
-  "started_at": "2026-12-03T16:15:53.568Z",
-  "heartbeat_at": "2026-12-03T16:16:33.249Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T16:16:33.249Z",
-  "outcome": "PR #130 exact approved ac9dc08ac54e519a3eb87759a3b87d05da054947: independently verified all nine fresh offline guest contracts and successful macOS native retry. Attempt 2 15/16 gates; macOS exchange cancelled before steps. Selective exchange retry accepted and same-head run queued; merge/reorder remain gated.",
+  "started_at": "2026-12-03T17:17:23.220Z",
+  "heartbeat_at": "2026-12-03T17:17:23.220Z",
+  "expires_at": "2026-12-03T17:37:23.220Z",
+  "finished_at": null,
+  "outcome": "Reviewing exact-head CI for #130",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -462,5 +462,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T16:16:33.249Z"
+  "updated_at": "2026-12-03T17:17:23.220Z"
 }
