@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 114,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T10:17:05.890Z",
   "role": "review",
   "started_at": "2026-12-03T10:17:05.890Z",
-  "heartbeat_at": "2026-12-03T10:17:05.890Z",
-  "expires_at": "2026-12-03T10:37:05.890Z",
-  "finished_at": null,
-  "outcome": "Reviewing #128 final CI and guarded integration.",
+  "heartbeat_at": "2026-12-03T10:18:04.934Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T10:18:04.934Z",
+  "outcome": "PR #128 exact approved 37ba4494e367e7ae05beb8502350e21bbfb61b2c merged into main cce5c299f30a62e0a4b5d7f5f681e9baf6aa466e; 16/16 exact CI passed, final guest architecture and aggregate logs independently inspected, behind 0, no threads. #13 handoff for existing owner Contents package published; zero open PRs at inspection. Architecture guest 2392.704s, SIMD substage 1163.142s. #104 and #13 remain open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -410,7 +410,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121187989",
     "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188093",
     "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188070",
-    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188037"
+    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188037",
+    "https://github.com/snowch/c-foundry/commit/cce5c299f30a62e0a4b5d7f5f681e9baf6aa466e",
+    "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144143556739",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7375028476"
   ],
   "recovery_history": [
     {
@@ -432,5 +435,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T10:17:05.890Z"
+  "updated_at": "2026-12-03T10:18:04.934Z"
 }
