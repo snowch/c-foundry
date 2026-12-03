@@ -38400,7 +38400,7 @@
     {
       "field": "launch/multi-client/make chapter CHAPTER=multi-client/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38477,7 +38477,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38554,7 +38554,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38631,7 +38631,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38708,7 +38708,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38785,7 +38785,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -38862,7 +38862,7 @@
     {
       "field": "launch/multi-client/make example EXAMPLE=multi-client-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 39: Multiple clients, one safe writer",
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39016,7 +39016,7 @@
     {
       "field": "launch/isolation/make chapter CHAPTER=isolation/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39093,7 +39093,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39170,7 +39170,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39247,7 +39247,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39324,7 +39324,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39401,7 +39401,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39478,7 +39478,7 @@
     {
       "field": "launch/isolation/make example EXAMPLE=isolation-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 40: Concurrent readers and isolation",
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39632,7 +39632,7 @@
     {
       "field": "launch/snapshots/make chapter CHAPTER=snapshots/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39709,7 +39709,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39786,7 +39786,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39863,7 +39863,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39940,7 +39940,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40017,7 +40017,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40094,7 +40094,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40248,7 +40248,7 @@
     {
       "field": "launch/maintenance/make chapter CHAPTER=maintenance/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40325,7 +40325,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40402,7 +40402,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40479,7 +40479,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40556,7 +40556,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40633,7 +40633,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40710,7 +40710,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40864,7 +40864,7 @@
     {
       "field": "launch/richer-queries/make chapter CHAPTER=richer-queries/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40941,7 +40941,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41018,7 +41018,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41095,7 +41095,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41172,7 +41172,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41249,7 +41249,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41326,7 +41326,7 @@
     {
       "field": "launch/richer-queries/make example EXAMPLE=richer-queries-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 43: Richer queries",
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41480,7 +41480,7 @@
     {
       "field": "launch/reliability/make chapter CHAPTER=reliability/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41557,7 +41557,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41634,7 +41634,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41711,7 +41711,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41788,7 +41788,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41865,7 +41865,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41942,7 +41942,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45377,6 +45377,1315 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=perf-method",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-return",
+      "original": null,
+      "replacement": "← Return to Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-1.c ~/work/c-foundry/native/examples/perf-method-1.c && cd ~/work/c-foundry && make chapter CHAPTER=perf-method",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make chapter CHAPTER=perf-method/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-method-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Equivalent work before timing",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-1.c ~/work/c-foundry/native/examples/perf-method-1.c && cd ~/work/c-foundry && make example EXAMPLE=perf-method-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-method-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Equivalent work before timing",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-1.c ~/work/c-foundry/native/examples/perf-method-1.c && cd ~/work/c-foundry && make example EXAMPLE=perf-method-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-method-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Verify repeated trials",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-2.c ~/work/c-foundry/native/examples/perf-method-2.c && cd ~/work/c-foundry && make example EXAMPLE=perf-method-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-method-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Verify repeated trials",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-2.c ~/work/c-foundry/native/examples/perf-method-2.c && cd ~/work/c-foundry && make example EXAMPLE=perf-method-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-method-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Sizes and clock boundaries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-3.c ~/work/c-foundry/native/examples/perf-method-3.c && cd ~/work/c-foundry && make example EXAMPLE=perf-method-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 46: Performance experiments and correctness",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-method-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Sizes and clock boundaries",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-method-3.c ~/work/c-foundry/native/examples/perf-method-3.c && cd ~/work/c-foundry && make example EXAMPLE=perf-method-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-method-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-method/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-method-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-method/make example EXAMPLE=perf-method-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Compiler effects and measurement",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=perf-compiler",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-return",
+      "original": null,
+      "replacement": "← Return to Compiler effects and measurement",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-compiler-1.c ~/work/c-foundry/native/examples/perf-compiler-1.c && cd ~/work/c-foundry && make chapter CHAPTER=perf-compiler",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-compiler",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make chapter CHAPTER=perf-compiler/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Compiler effects and measurement",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-compiler-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Compare equivalent C reductions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-compiler-1.c ~/work/c-foundry/native/examples/perf-compiler-1.c && cd ~/work/c-foundry && make example EXAMPLE=perf-compiler-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-compiler/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Compiler effects and measurement",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-compiler-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Compare equivalent C reductions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-compiler-1.c ~/work/c-foundry/native/examples/perf-compiler-1.c && cd ~/work/c-foundry && make example EXAMPLE=perf-compiler-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-compiler/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-compiler-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Compiler effects and measurement",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-compiler-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Keep measured work observable",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-compiler-2.c ~/work/c-foundry/native/examples/perf-compiler-2.c && cd ~/work/c-foundry && make example EXAMPLE=perf-compiler-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-compiler/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 47: Compiler effects and measurement",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-compiler-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Keep measured work observable",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-compiler-2.c ~/work/c-foundry/native/examples/perf-compiler-2.c && cd ~/work/c-foundry && make example EXAMPLE=perf-compiler-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-compiler/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-compiler-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-compiler/make example EXAMPLE=perf-compiler-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Locality and bounded traversals",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=perf-locality",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-return",
+      "original": null,
+      "replacement": "← Return to Locality and bounded traversals",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-locality-1.c ~/work/c-foundry/native/examples/perf-locality-1.c && cd ~/work/c-foundry && make chapter CHAPTER=perf-locality",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-locality-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-locality",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-locality-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make chapter CHAPTER=perf-locality/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Locality and bounded traversals",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-locality-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Row, column and tiled order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-locality-1.c ~/work/c-foundry/native/examples/perf-locality-1.c && cd ~/work/c-foundry && make example EXAMPLE=perf-locality-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-locality-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-locality/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-locality-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Locality and bounded traversals",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-locality-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Row, column and tiled order",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-locality-1.c ~/work/c-foundry/native/examples/perf-locality-1.c && cd ~/work/c-foundry && make example EXAMPLE=perf-locality-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-locality-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-locality/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-locality-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Locality and bounded traversals",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-locality-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Verify partial tiles and coverage",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-locality-2.c ~/work/c-foundry/native/examples/perf-locality-2.c && cd ~/work/c-foundry && make example EXAMPLE=perf-locality-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-locality-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-locality/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-locality-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 48: Locality and bounded traversals",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=perf-locality-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Verify partial tiles and coverage",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__perf-locality-2.c ~/work/c-foundry/native/examples/perf-locality-2.c && cd ~/work/c-foundry && make example EXAMPLE=perf-locality-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/perf-locality-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/perf-locality/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/perf-locality-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/perf-locality/make example EXAMPLE=perf-locality-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
       "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-source-status",
       "original": null,
       "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
@@ -45386,7 +46695,7 @@
     {
       "field": "launch/richer-queries/make project PROJECT=tinydb-column/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -45454,462 +46763,462 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/linux-source-status",
+      "field": "launch/richer-queries/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/linux-context",
+      "field": "launch/richer-queries/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 46: Richer queries",
+      "replacement": "Chapter 49: Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/linux-command",
+      "field": "launch/richer-queries/make check-examples PART=11/linux-command",
       "original": null,
-      "replacement": "make check-examples PART=10",
+      "replacement": "make check-examples PART=11",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/linux-return",
+      "field": "launch/richer-queries/make check-examples PART=11/linux-return",
       "original": null,
       "replacement": "← Return to Richer queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/linux-source-apply",
+      "field": "launch/richer-queries/make check-examples PART=11/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/linux-source-export",
+      "field": "launch/richer-queries/make check-examples PART=11/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/return destination",
+      "field": "launch/richer-queries/make check-examples PART=11/return destination",
       "original": null,
       "replacement": "#/chapter/richer-queries",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/selected path",
+      "field": "launch/richer-queries/make check-examples PART=11/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/editor enabled",
+      "field": "launch/richer-queries/make check-examples PART=11/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/apply enabled",
+      "field": "launch/richer-queries/make check-examples PART=11/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/richer-queries/make check-examples PART=10/retry visible",
+      "field": "launch/richer-queries/make check-examples PART=11/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/linux-source-status",
+      "field": "launch/multi-client/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/linux-context",
+      "field": "launch/multi-client/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 47: Multiple clients, one safe writer",
+      "replacement": "Chapter 50: Multiple clients, one safe writer",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/linux-command",
+      "field": "launch/multi-client/make check-examples PART=11/linux-command",
       "original": null,
-      "replacement": "make check-examples PART=10",
+      "replacement": "make check-examples PART=11",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/linux-return",
+      "field": "launch/multi-client/make check-examples PART=11/linux-return",
       "original": null,
       "replacement": "← Return to Multiple clients, one safe writer",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/linux-source-apply",
+      "field": "launch/multi-client/make check-examples PART=11/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/linux-source-export",
+      "field": "launch/multi-client/make check-examples PART=11/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/return destination",
+      "field": "launch/multi-client/make check-examples PART=11/return destination",
       "original": null,
       "replacement": "#/chapter/multi-client",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/selected path",
+      "field": "launch/multi-client/make check-examples PART=11/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/editor enabled",
+      "field": "launch/multi-client/make check-examples PART=11/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/apply enabled",
+      "field": "launch/multi-client/make check-examples PART=11/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/multi-client/make check-examples PART=10/retry visible",
+      "field": "launch/multi-client/make check-examples PART=11/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/linux-source-status",
+      "field": "launch/isolation/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/linux-context",
+      "field": "launch/isolation/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 48: Concurrent readers and isolation",
+      "replacement": "Chapter 51: Concurrent readers and isolation",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/linux-command",
+      "field": "launch/isolation/make check-examples PART=11/linux-command",
       "original": null,
-      "replacement": "make check-examples PART=10",
+      "replacement": "make check-examples PART=11",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/linux-return",
+      "field": "launch/isolation/make check-examples PART=11/linux-return",
       "original": null,
       "replacement": "← Return to Concurrent readers and isolation",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/linux-source-apply",
+      "field": "launch/isolation/make check-examples PART=11/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/linux-source-export",
+      "field": "launch/isolation/make check-examples PART=11/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/return destination",
+      "field": "launch/isolation/make check-examples PART=11/return destination",
       "original": null,
       "replacement": "#/chapter/isolation",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/selected path",
+      "field": "launch/isolation/make check-examples PART=11/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/editor enabled",
+      "field": "launch/isolation/make check-examples PART=11/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/apply enabled",
+      "field": "launch/isolation/make check-examples PART=11/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/isolation/make check-examples PART=10/retry visible",
+      "field": "launch/isolation/make check-examples PART=11/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/linux-source-status",
+      "field": "launch/snapshots/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/linux-context",
+      "field": "launch/snapshots/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 49: Snapshots and versioned records",
+      "replacement": "Chapter 52: Snapshots and versioned records",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/linux-command",
+      "field": "launch/snapshots/make check-examples PART=11/linux-command",
       "original": null,
-      "replacement": "make check-examples PART=10",
+      "replacement": "make check-examples PART=11",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/linux-return",
+      "field": "launch/snapshots/make check-examples PART=11/linux-return",
       "original": null,
       "replacement": "← Return to Snapshots and versioned records",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/linux-source-apply",
+      "field": "launch/snapshots/make check-examples PART=11/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/linux-source-export",
+      "field": "launch/snapshots/make check-examples PART=11/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/return destination",
+      "field": "launch/snapshots/make check-examples PART=11/return destination",
       "original": null,
       "replacement": "#/chapter/snapshots",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/selected path",
+      "field": "launch/snapshots/make check-examples PART=11/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/editor enabled",
+      "field": "launch/snapshots/make check-examples PART=11/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/apply enabled",
+      "field": "launch/snapshots/make check-examples PART=11/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/snapshots/make check-examples PART=10/retry visible",
+      "field": "launch/snapshots/make check-examples PART=11/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/linux-source-status",
+      "field": "launch/maintenance/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/linux-context",
+      "field": "launch/maintenance/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 50: Recovery and maintenance",
+      "replacement": "Chapter 53: Recovery and maintenance",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/linux-command",
+      "field": "launch/maintenance/make check-examples PART=11/linux-command",
       "original": null,
-      "replacement": "make check-examples PART=10",
+      "replacement": "make check-examples PART=11",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/linux-return",
+      "field": "launch/maintenance/make check-examples PART=11/linux-return",
       "original": null,
       "replacement": "← Return to Recovery and maintenance",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/linux-source-apply",
+      "field": "launch/maintenance/make check-examples PART=11/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/linux-source-export",
+      "field": "launch/maintenance/make check-examples PART=11/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/return destination",
+      "field": "launch/maintenance/make check-examples PART=11/return destination",
       "original": null,
       "replacement": "#/chapter/maintenance",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/selected path",
+      "field": "launch/maintenance/make check-examples PART=11/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/editor enabled",
+      "field": "launch/maintenance/make check-examples PART=11/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/apply enabled",
+      "field": "launch/maintenance/make check-examples PART=11/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/maintenance/make check-examples PART=10/retry visible",
+      "field": "launch/maintenance/make check-examples PART=11/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/linux-source-status",
+      "field": "launch/reliability/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/linux-context",
+      "field": "launch/reliability/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 51: Performance and reliability",
+      "replacement": "Chapter 54: Performance and reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/linux-command",
+      "field": "launch/reliability/make check-examples PART=11/linux-command",
       "original": null,
-      "replacement": "make check-examples PART=10",
+      "replacement": "make check-examples PART=11",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/linux-return",
+      "field": "launch/reliability/make check-examples PART=11/linux-return",
       "original": null,
       "replacement": "← Return to Performance and reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/linux-source-apply",
+      "field": "launch/reliability/make check-examples PART=11/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/linux-source-export",
+      "field": "launch/reliability/make check-examples PART=11/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/return destination",
+      "field": "launch/reliability/make check-examples PART=11/return destination",
       "original": null,
       "replacement": "#/chapter/reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/selected path",
+      "field": "launch/reliability/make check-examples PART=11/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/editor enabled",
+      "field": "launch/reliability/make check-examples PART=11/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/apply enabled",
+      "field": "launch/reliability/make check-examples PART=11/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/reliability/make check-examples PART=10/retry visible",
+      "field": "launch/reliability/make check-examples PART=11/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",

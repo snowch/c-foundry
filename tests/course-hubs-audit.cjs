@@ -3,13 +3,13 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
 const base='b98af1d5b2c249cb4b7fef1e92f26cdf245b1f19';
 const file='docs/course-audit/shared-course-hubs.json';
-const sources=['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','readings','lab-hub','course-presentation'];
+const sources=['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','readings','lab-hub','course-presentation'];
 const machineSources=['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui','architecture'];
 function inventory({baseline=false,mutation=null,full=true}={}){
  const read=path=>{let text=baseline?execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync(path,'utf8');if(mutation&&path===mutation[0]){assert.ok(text.includes(mutation[1]));text=text.replace(mutation[1],mutation[2]);}return text;};
  const dom=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
  w.matchMedia=()=>({matches:false,addEventListener(){}});
- for(const source of sources.filter(name=>!(baseline&&name==="part10"))){if(!baseline&&source==='course-presentation')for(const machine of machineSources)w.eval(read('dist/'+machine+'.js'));w.eval(read('dist/'+source+'.js'));}
+ for(const source of sources.filter(name=>!(baseline&&(name==="part10"||name==="part11")))){if(!baseline&&source==='course-presentation')for(const machine of machineSources)w.eval(read('dist/'+machine+'.js'));w.eval(read('dist/'+source+'.js'));}
  const parts=w.COURSE.parts.map((title,i)=>({title,number:i+1,chapters:w.COURSE.chapters.filter(c=>c.part===i&&c.status==='ready')}));
  const ids=p=>p.chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id));
  const all=parts.flatMap(ids),route=p=>'#/part/'+p.number;
@@ -81,7 +81,7 @@ function inventory({baseline=false,mutation=null,full=true}={}){
  lw.matchMedia=()=>({matches:false,addEventListener(){}});lw.scrollTo=()=>{};
  lw.confirm=()=>true;lw.Worker=class{postMessage(){}terminate(){}};
  lw.localStorage.setItem('c-foundry-v1',JSON.stringify({selected:'hello',drafts:{hello:'// retained draft'},inputs:{hello:'retained'},completed:[]}));
- for(const source of [...sources.slice(0,-2).filter(name=>!(baseline&&name==="part10")),...(!baseline?machineSources:[]),'visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+source+'.js'));
+ for(const source of [...sources.slice(0,-2).filter(name=>!(baseline&&(name==="part10"||name==="part11"))),...(!baseline?machineSources:[]),'visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+source+'.js'));
  const legacyLink=lw.document.querySelector('#course-start-link');
  add('#/course','resume/legacy-exercise',legacyLink.textContent);add('#/course','resume/legacy-exercise/href',legacyLink.getAttribute('href'),'link');
  legacy.window.close();
@@ -118,7 +118,7 @@ if(process.argv.includes('--write')){
   const row=current[key]||previous[key],original=previous[key]?.value??null,replacement=current[key]?.value??null;
   items.push({...row,value:undefined,original,replacement,disposition:disposition(original,replacement),rationale:rationale(row)});
  }
- fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Landing and ten part hubs plus ten legacy aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.',items},null,2)+'\n');
+ fs.writeFileSync(file,JSON.stringify({issue:13,baseline:base,scope:'Landing and eleven part hubs plus eleven current aliases. Shared header/drawer and full runtime dialogs not included. Inherited titles repeated, not separate independent sentence reviews.',items},null,2)+'\n');
 }else{
  const ledger=JSON.parse(fs.readFileSync(file,'utf8'));validateLedger(ledger,current);
  // Ledger-only mutations must fail even when the rendered text is unchanged.
@@ -145,4 +145,4 @@ if(process.argv.includes('--write')){
   ['dist/lab-hub.js','label: "Review"','label: "Unreviewed review label"'],
  ])assert.notDeepEqual(inventory({full:false,mutation}),sampled,mutation[1]);
 }
-console.log('PASS landing, ten part hubs and aliases: '+Object.keys(current).length+' current fields and dynamic states');
+console.log('PASS landing, eleven part hubs and aliases: '+Object.keys(current).length+' current fields and dynamic states');

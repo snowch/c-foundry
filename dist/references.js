@@ -980,7 +980,23 @@
     "refs": ["preprocessor", "fixed"],
     "exerciseAt": "3",
     "exercise": {"reference":"preprocessor","question":"Does a conditional compilation directive prove an optional instruction can run on the current machine?","answer":"No. Target compilation and runtime feature availability are separate contracts."}
+  },
+  "perf-method": {
+    "refs": ["behavior", "limits"],
+    "exerciseAt": "3",
+    "exercise": {"reference":"limits","question":"Why check a size bound before multiplication?","answer":"An unrepresentable unsigned product wraps; checking before multiplication prevents using a smaller invalid extent."}
+  },
+  "perf-compiler": {
+    "refs": ["behavior", "warnings", "stages"],
+    "exerciseAt": "1",
+    "exercise": {"reference":"behavior","question":"Does the C language require the source loop to execute as written?","answer":"No. The implementation may transform defined code while preserving its required observable behavior."}
+  },
+  "perf-locality": {
+    "refs": ["arrays", "pointers"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"arrays","question":"Can a tile include a coordinate past the original object boundary?","answer":"No. Only elements within the actual initialized array may be accessed."}
   }
+
 };
   const apiNames = ['printf','fgets','realloc','malloc','free','qsort','strtol','strtod','strcmp','memcpy','fopen','fread','fwrite','fflush','ferror'];
   const overrides = {

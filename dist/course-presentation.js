@@ -43,6 +43,7 @@
     "Investigate C standards, numeric limits, compiler differences and portable file formats.",
     "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
     "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
+    "Verify equivalent C work, inspect compiler effects, and compare bounded locality experiments before optional native timing.",
     "Begin with copied columns in your TinyDB application, then explore multiple clients, isolation, snapshots and storage maintenance.",
   ];
   const compactSummaries = [
@@ -55,6 +56,7 @@
     "C standards, numeric limits and portability.",
     "Threads, locks, condition variables and atomics.",
     "Lanes, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch.",
+    "Correctness, compiler evidence, locality and optional native measurements.",
     "Copied columns, richer queries, isolation, snapshots and storage maintenance.",
   ];
   const companionCourses = [
@@ -98,7 +100,7 @@
       href: "#/part/" + (index + 1),
       summary: summaries[index] || title,
       compactSummary: compactSummaries[index],
-      requirement: index === 8 ? "Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7." : index === 9 ? "Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8) and SIMD (Part 9). Start with the copied-column checkpoint." : index
+      requirement: index === 8 ? "Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7." : index === 9 ? "Assumes C arrays, defined arithmetic, compiler and machine-model evidence, and SIMD (Part 9). Establish correctness before timing." : index === 10 ? "Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8), SIMD (Part 9) and performance experiments (Part 10). Start with the copied-column checkpoint." : index
         ? "Assumes the material in Part " + index + ": " + COURSE.parts[index - 1] + "."
         : "No previous programming experience required.",
       chapters,
@@ -227,7 +229,7 @@
       partPage.innerHTML = foundryHub.overview(part, done, last(), "#/course");
       if(part.number===5)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Your TinyDB project: checkpoints 1–9</a> — implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery, a bounded assembled application and copied column filtering.</p>');
       if(part.number===6)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone">Continue your TinyDB project</a> — pack rows, index keys, plan an access path, replay complete transactions and assemble the application in checkpoints 4 through 8.</p>');
-      if(part.number===10)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone/tinydb-checkpoint-nine">Begin Advanced TinyDB: checkpoint 9 — filter copied columns</a>. Use your accepted eight-module learner project and the SIMD path in Part 9. The earlier eight checkpoints remain independent of SIMD.</p>');
+      if(part.number===11)partPage.querySelector('.foundry-lab-intro').insertAdjacentHTML('beforeend','<p><a href="#/capstone/tinydb-checkpoint-nine">Begin Advanced TinyDB: checkpoint 9 — filter copied columns</a>. Use your working eight-module learner project, the SIMD path in Part 9 and performance experiments in Part 10. The earlier eight checkpoints remain independent of SIMD.</p>');
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);
         section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice marked complete</span>':''}</a>`).join(' · ')+'</p>');

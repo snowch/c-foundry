@@ -1,6 +1,6 @@
-# Chapter 49: Snapshots and versioned records
+# Chapter 52: Snapshots and versioned records
 
-Part 10: Advanced TinyDB. Teaching baseline: C17.
+Part 11: Advanced TinyDB. Teaching baseline: C17.
 
 Use committed sequence numbers to choose one-key versions. Check inclusive creation and exclusive deletion, return copied values, and derive the reclamation horizon from active reader handles rather than trusting a supplied number. These bounded sequential owner fixtures explain visibility and lifetime, not full MVCC concurrency or serializability.
 
@@ -10,7 +10,7 @@ Use committed sequence numbers to choose one-key versions. Check inclusive creat
 - Separate visibility from physical version storage.
 - Protect old versions while any reader can still observe them.
 
-## 49.1 Snapshot reads
+## 52.1 Snapshot reads
 
 A snapshot read chooses versions according to a stable committed-time boundary, not according to the latest value at each statement.
 
@@ -128,7 +128,7 @@ make example EXAMPLE=snapshots-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 49.2 An introduction to MVCC
+## 52.2 An introduction to MVCC
 
 Multi-version concurrency control (MVCC) stores multiple committed versions and uses a visibility rule to decide which one a reader sees. It does not by itself solve write conflicts or serializability.
 
@@ -267,7 +267,7 @@ make example EXAMPLE=snapshots-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 49.3 Visibility rules and reclaiming old versions
+## 52.3 Visibility rules and reclaiming old versions
 
 Old versions can be reclaimed only when no active snapshot may still need them. Version retention is a concurrency and lifetime problem.
 
@@ -544,7 +544,7 @@ Verify stable one-key visibility and derive a safe reclamation horizon from acti
 1. Run snapshots-1 boundary and missing-output check; change the new value to 25.
 2. Run snapshots-2 with a gap at sequence3; verify the exact missing output and strict interval endpoints.
 3. Run snapshots-3 and edit the new value; inspect active capacity rejection, both horizons, stale handle rejection and slot reuse. Check the separate duplicate-history fixture: two at2 read10 before/after commit; end one still keeps2 records, end both gives horizon3 and one record; new reader sees20. Compare the actual lines and explain current-only begin.
-4. Choose Open Browser Linux and run make check-examples PART=10. Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation.
+4. Choose Open Browser Linux and run make check-examples PART=11. Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation.
 
 ### Check your work
 
@@ -555,7 +555,7 @@ Verify stable one-key visibility and derive a safe reclamation horizon from acti
 Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make check-examples PART=10
+make check-examples PART=11
 ```
 
 Chapter workspace command: `make chapter CHAPTER=snapshots`.

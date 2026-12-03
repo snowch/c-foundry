@@ -7,7 +7,7 @@ function inventory({baseline=false,mutation=null}={}){
  }
  const html=read('dist/index.html'),dom=new JSDOM(html,{url:'https://example.test/#/setup',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
  w.matchMedia=()=>({matches:false,addEventListener(){}});w.confirm=()=>true;w.scrollTo=()=>{};w.Worker=class{postMessage(){}terminate(){}};
- for(const name of ['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','readings','visuals','execution','browser-linux','app','lab-hub','course-presentation'].filter(name=>!(baseline&&name==='part10')))w.eval(read('dist/'+name+'.js'));
+ for(const name of ['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','readings','visuals','execution','browser-linux','app','lab-hub','course-presentation'].filter(name=>!(baseline&&(name==='part10'||name==='part11'))))w.eval(read('dist/'+name+'.js'));
  assert.equal(d.querySelector('#setup-view').hidden,false);
  function add(source,field,value,section){
   value=String(value).trim();if(!value)return;

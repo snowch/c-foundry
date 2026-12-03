@@ -1982,6 +1982,55 @@
       "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
     }
   ],
+  "perf-method-1": [
+    {
+      "name": "Equivalent work before timing",
+      "input": "",
+      "expected": "row=78 visits=12\ncolumn=78 visits=12"
+    }
+  ],
+  "perf-method-2": [
+    {
+      "name": "Verify repeated trials",
+      "input": "",
+      "expected": "illustrative valid=1 median=5 range=6\nwrong result accepted=0 retained=5,6\nwrong trial count accepted=0"
+    }
+  ],
+  "perf-method-3": [
+    {
+      "name": "Sizes and clock boundaries",
+      "input": "",
+      "expected": "extent=1 size=12\noverflow=0 retained=12\nempty=1 size=0\nelapsed=1 ticks=5\nreversed=0 retained=5\nfailed=0 retained=5\nzero=1 ticks=0"
+    }
+  ],
+  "perf-compiler-1": [
+    {
+      "name": "Compare equivalent C reductions",
+      "input": "",
+      "expected": "ordinary=15 pairs=15\nempty=0 singleton=1"
+    }
+  ],
+  "perf-compiler-2": [
+    {
+      "name": "Keep measured work observable",
+      "input": "",
+      "expected": "seed=0 visits=33153 sum=1590546"
+    }
+  ],
+  "perf-locality-1": [
+    {
+      "name": "Row, column and tiled order",
+      "input": "",
+      "expected": "row: 1 2 3 4 5 6 7 8 9 10 11 12\ncolumn: 1 5 9 2 6 10 3 7 11 4 8 12\ntile: 1 2 3 5 6 7 4 8 9 10 11 12"
+    }
+  ],
+  "perf-locality-2": [
+    {
+      "name": "Verify partial tiles and coverage",
+      "input": "",
+      "expected": "odd edges=1 visits=12\none=1 visits=12\nlarge=1 visits=12\nempty=1 visits=0\ninvalid=0 retained=0"
+    }
+  ],
   "richer-queries-1": [
     {
       "name": "Joins, composite indexes, and prepared statements",

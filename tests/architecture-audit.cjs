@@ -4,7 +4,7 @@ const schedulerSource=fs.readFileSync('dist/scheduler-ui.js','utf8');
 function inventory(source=architectureSource,scheduler=schedulerSource){
  const sourceText=source;
  const dom=new JSDOM(fs.readFileSync('dist/index.html','utf8'),{url:'https://example.test',runScripts:'outside-only'}),w=dom.window,d=w.document,rows=[];
- for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui'])w.eval(file==='scheduler-ui'?scheduler:fs.readFileSync('dist/'+file+'.js','utf8'));
+ for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','execution','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui'])w.eval(file==='scheduler-ui'?scheduler:fs.readFileSync('dist/'+file+'.js','utf8'));
  w.eval(source);w.eval(fs.readFileSync('dist/readings.js','utf8'));
  const machine=w.cMachine;
  function add(route,source,field,text,prerequisites='Read the linked C prerequisite before the model'){

@@ -1,7 +1,7 @@
 // Export authored readings and runnable examples without overwriting student exercises.
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const context={document:{addEventListener(){}}};context.window=context;vm.createContext(context);
-for(const file of ['lessons','course','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','manual-pages','references','concepts','readings'])vm.runInContext(fs.readFileSync('dist/'+file+'.js','utf8'),context);
+for(const file of ['lessons','course','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','manual-pages','references','concepts','readings'])vm.runInContext(fs.readFileSync('dist/'+file+'.js','utf8'),context);
 const tests={};fs.mkdirSync('native/examples',{recursive:true});
 const text=x=>x.replace(/<a href="#(.*?)">(.*?)<\/a>/g,'[$2](https://snowch.github.io/c-foundry/#$1)').replace(/<code>(.*?)<\/code>/g,'`$1`').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 for(const chapter of context.COURSE.chapters.filter(c=>c.status==='ready')){

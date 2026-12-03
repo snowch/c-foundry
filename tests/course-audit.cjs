@@ -34,9 +34,9 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['simd-lanes','39'], ['simd-compiler','40'], ['simd-memory','41'], ['simd-reductions','42'], ['simd-layout','43'], ['simd-selection','44'], ['simd-dispatch','45'], ['richer-queries','46'], ['multi-client','47'], ['isolation','48'], ['snapshots','49'], ['maintenance','50'], ['reliability','51']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['simd-lanes','39'], ['simd-compiler','40'], ['simd-memory','41'], ['simd-reductions','42'], ['simd-layout','43'], ['simd-selection','44'], ['simd-dispatch','45'], ['perf-method','46'], ['perf-compiler','47'], ['perf-locality','48'], ['richer-queries','49'], ['multi-client','50'], ['isolation','51'], ['snapshots','52'], ['maintenance','53'], ['reliability','54']
 ];
-const parts = Array.from({ length: 10 }, (_, i) => 'part' + (i + 1));
+const parts = Array.from({ length: 11 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
 const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
 
@@ -96,6 +96,7 @@ function collect(chapterId, revision, overrides = {}) {
     }
     for (const file of files) {
       if (revision && file === 'part10' && !window.COURSE.parts[9]) continue;
+      if (revision && file === 'part11' && !window.COURSE.parts[10]) continue;
       window.eval(sourceText('dist/' + file + '.js'));
     }
     const chapter = window.COURSE.chapters.find(chapter => chapter.id === chapterId);
@@ -282,10 +283,11 @@ function collect(chapterId, revision, overrides = {}) {
         read('editedRun.source', model.querySelector('.memory-source'));
         read('editedRun.description', model.querySelector('.concept-text p'));
       }
-      if (chapter.id.startsWith('simd-')) {
-        const marker=rendered.querySelector('[data-simd-transfer]');
+      if (chapter.id.startsWith('simd-')||chapter.id.startsWith('perf-')) {
+        const kind=chapter.id.startsWith('perf-')?'perf':'simd';
+        const marker=rendered.querySelector('[data-'+kind+'-transfer]');
         assert.ok(marker,route+' transfer status');
-        const storageKey='c-foundry:simd-transfer:v1:'+chapter.id+'/'+topic.id;
+        const storageKey='c-foundry:'+kind+'-transfer:v1:'+chapter.id+'/'+topic.id;
         add(route,'dist/readings.js','transfer.empty',marker.textContent);
         const wrong=[...rendered.querySelectorAll('input[name="topic-check"]')].find(input=>Number(input.value)!==lesson.answer);
         wrong.click();
@@ -360,6 +362,12 @@ function collect(chapterId, revision, overrides = {}) {
           if (element.matches('h1,h2,h3,p,li,label,button,summary,a,pre')) {
             add(route, source, field, element.textContent.trim(), element.matches('pre,a,button') ? 'literal' : 'prose');
           }
+        }
+        if (chapterId === 'perf-compiler') {
+          collectNativeWorkspace(route,'native/performance-checks');
+          const tool='tools/check_performance.py';
+          for(const [index,line] of sourceText(tool).split('\n').entries())
+            if(line.trim())add(route,tool,'line'+(index+1),line,'literal');
         }
         if (chapterId === 'standards-evolution') {
           const tool = 'tools/standards.py';
@@ -743,26 +751,41 @@ if (mode === '--diff') {
   const reorderRows = new Map(reorder.items.map(r=>[JSON.stringify([r.chapter,r.route,r.source,r.field]),r]));
   assert.equal(reorderRows.size,reorder.items.length);
   for (const r of reorder.items) assert.notDeepEqual(r.original,r.replacement);
+  const performance=JSON.parse(fs.readFileSync('docs/course-audit/curriculum-performance-delta.json','utf8'));
+  const keyOf=r=>JSON.stringify([r.chapter,r.route,r.source,r.field]);
+  const performanceRows=new Map(performance.items.map(r=>[keyOf(r),r]));
+  assert.equal(performanceRows.size,performance.items.length);
+  function verifyDelta(original,current,changed,chapterId){
+    const expected=[];
+    for(const k of new Set([...original.rows.keys(),...current.rows.keys()])){
+      const before=original.rows.get(k),after=current.rows.get(k);
+      if(JSON.stringify(before?.sentences||[])!==JSON.stringify(after?.sentences||[])){
+        const {route,source,field}=after||before;
+        expected.push({chapter:chapterId,route,source,field,original:before?.sentences||[],replacement:after?.sentences||[]});
+      }
+    }
+    const ordered=rows=>rows.map(r=>JSON.stringify(r)).sort();
+    assert.deepEqual(ordered(changed),ordered(expected),chapterId+' complete accepted-predecessor delta');
+  }
   for (const [chapterId, number] of ledgers) {
     const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-' + number + '.json', 'utf8'));
     const chapter = collect(chapterId);
     const changed = reorder.items.filter(r=>r.chapter===chapterId);
     for(const r of changed){
+      const later=performanceRows.get(keyOf(r));
+      if(later)assert.deepEqual(later.original,r.replacement,'Reorder history chain');
+      else assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
+    }
+    const next=performance.items.filter(r=>r.chapter===chapterId);
+    for(const r of next){
       assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
-      assert.ok(audit.fields.some(f=>f.route===r.route&&f.source===r.source&&f.field===r.field));
+      assert.notDeepEqual(r.original,r.replacement);
     }
     if(mode==='--reorder-baseline'||mode==='--baseline'){
-      const original=collect(chapterId,reorder.baseline);
-      const expected=[];
-      for(const k of new Set([...original.rows.keys(),...chapter.rows.keys()])){
-        const before=original.rows.get(k),after=chapter.rows.get(k);
-        if(JSON.stringify(before?.sentences||[])!==JSON.stringify(after?.sentences||[])){
-          const {route,source,field}=after||before;
-          expected.push({chapter:chapterId,route,source,field,original:before?.sentences||[],replacement:after?.sentences||[]});
-        }
-      }
-      const ordered=rows=>rows.map(r=>JSON.stringify(r)).sort();
-      assert.deepEqual(ordered(changed),ordered(expected),chapterId+' complete accepted-predecessor reorder delta');
+      verifyDelta(collect(chapterId,reorder.baseline),collect(chapterId,performance.baseline),changed,chapterId);
+    }
+    if(mode==='--performance-baseline'||mode==='--baseline'){
+      verifyDelta(collect(chapterId,performance.baseline),chapter,next,chapterId);
     }
     reconcile(chapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
@@ -894,12 +917,12 @@ if (mode === '--diff') {
   const changedOwned=mutate(fs.readFileSync(ownedTool,'utf8'),'exactly_once=1','unreviewed release result');
   assert.throws(() => reconcile(collect('concurrent-storage',undefined,{[ownedTool]:changedOwned}),
     'concurrent-storage',storageAudit),/tools\/check_owned_requests\.py line/);
-  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-47.json','utf8'));
+  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-50.json','utf8'));
   const admissionTool='tools/check_admission.py';
   const changedAdmission=mutate(fs.readFileSync(admissionTool,'utf8'),'available-space timed waits','unreviewed wait result');
   assert.throws(() => reconcile(collect('multi-client',undefined,{[admissionTool]:changedAdmission}),
     'multi-client',admissionAudit),/tools\/check_admission\.py line/);
-  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-50.json','utf8'));
+  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-53.json','utf8'));
   const checkpointTool='tools/check_checkpoint_fixture.py';
   const changedCheckpoint=mutate(fs.readFileSync(checkpointTool,'utf8'),'PASS independent checkpoint bytes','unreviewed checkpoint diagnostic');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[checkpointTool]:changedCheckpoint}),
@@ -907,7 +930,7 @@ if (mode === '--diff') {
   const protocolTool='tools/check_checkpoint_protocol.py';
   const changedProtocol=mutate(fs.readFileSync(protocolTool,'utf8'),'PASS controlled syscall-return boundaries','unreviewed test message');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[protocolTool]:changedProtocol}), 'maintenance',checkpointAudit),/tools\/check_checkpoint_protocol\.py line/);
-  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-51.json','utf8'));
+  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-54.json','utf8'));
   const contentionTool='tools/check_contention.py';
   const changedContention=mutate(fs.readFileSync(contentionTool,'utf8'),'PASS injected non-EBUSY return','unreviewed error result');
   assert.throws(()=>reconcile(collect('reliability',undefined,{[contentionTool]:changedContention}), 'reliability',reliabilityAudit),/tools\/check_contention\.py line/);

@@ -2967,9 +2967,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.match(await practice.textContent(),/observed busy attempts/);
       assert.match(await practice.textContent(),/python3 tools\/check_contention\.py --compiler gcc/);
       assert.match(await practice.textContent(),/controlled failure returns/);
-      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=10');
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=11');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
-      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=10');
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=11');
     }
     if (cases.richerQueriesWorkshop) {
       await page.goto(url+'#/chapter/richer-queries/2');
@@ -2989,9 +2989,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/richer-queries/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/compare every canonical pair/i);
-      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=10');
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=11');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
-      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=10');
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=11');
     }
     if (cases.maintenanceWorkshop) {
       await page.goto(url+'#/chapter/maintenance/1');
@@ -3016,9 +3016,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_protocol\.py --compiler gcc/);
       assert.match(await practice.textContent(),/exact new Retained program files: path/);
       assert.match(await practice.textContent(),/python3 tools\/check_checkpoint_fixture\.py \.build\/files\/maintenance-2/);
-      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=10');
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=11');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
-      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=10');
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=11');
     }
     if (cases.snapshotsWorkshop) {
       for(const topic of [1,2,3]){
@@ -3054,9 +3054,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       await page.goto(url+'#/chapter/snapshots/practice');
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/stale handle rejection and slot reuse/);
-      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=10');
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=11');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
-      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=10');
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=11');
     }
     if (cases.isolationWorkshop) {
       await page.goto(url+'#/chapter/isolation/2');
@@ -3100,9 +3100,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       const practice=page.locator('.practice-content');
       assert.match(await practice.textContent(),/saturation rejection/);
       assert.match(await practice.textContent(),/make example EXAMPLE=tables-5/);
-      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=10');
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=11');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
-      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=10');
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=11');
     }
     if (cases.multiClientWorkshop) {
       await page.goto(url+'#/chapter/multi-client/2');
@@ -3138,9 +3138,9 @@ async function verifyChapter(browser, url, chapter, cases) {
       assert.match(await practice.textContent(),/controlled future-deadline runner is host-only/);
       assert.match(await practice.textContent(),/distinct copied reply pairs/);
 
-      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=10');
+      assert.equal(await practice.locator('.launch-command').textContent(),'make check-examples PART=11');
       await practice.getByRole('link',{name:'Open Browser Linux'}).click();
-      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=10');
+      assert.equal(await page.locator('#linux-command').textContent(),'make check-examples PART=11');
     }
     if (cases.concurrentStorageWorkshop) {
       for (const topic of [1,2,3,4]) {
