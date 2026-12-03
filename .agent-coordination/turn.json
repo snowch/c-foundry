@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 120,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T13:18:14.071Z",
-  "role": "review",
-  "started_at": "2026-12-03T13:18:14.071Z",
-  "heartbeat_at": "2026-12-03T13:19:33.167Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T13:19:33.167Z",
-  "outcome": "PR #130 exact-head changes requested: portable-only learner cannot pass advertised default x86-64 checkpoint; reference-copy edits miss regression. #129 Pages deploy succeeded, served UI not independently verified.",
+  "epoch": 121,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-03T13:31:53.258Z",
+  "role": "implementation",
+  "started_at": "2026-12-03T13:31:53.258Z",
+  "heartbeat_at": "2026-12-03T13:31:53.258Z",
+  "expires_at": "2026-12-03T13:51:53.258Z",
+  "finished_at": null,
+  "outcome": "Package C implementation on accepted main",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -448,5 +448,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T13:19:33.167Z"
+  "updated_at": "2026-12-03T13:31:53.258Z"
 }
