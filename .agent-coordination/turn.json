@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 122,
-  "status": "IDLE",
-  "run_id": "review-2026-12-03T14:13:50.025Z",
-  "role": "review",
-  "started_at": "2026-12-03T14:13:50.025Z",
-  "heartbeat_at": "2026-12-03T14:15:21.279Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T14:15:21.279Z",
-  "outcome": "PR #130 exact 6257c2c38cd2f50b12fe35237a1fca7a1073c9ae independently approved, portability-first correction verified in source and hosted native/browser/static logs. 12/16 gates successful; guest checks running and macOS exchange cancelled, aggregate pending; no merge/retry while run active. #129 published viewport evidence implementation-reported.",
+  "epoch": 123,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-03T14:30:23.157Z",
+  "role": "implementation",
+  "started_at": "2026-12-03T14:30:23.157Z",
+  "heartbeat_at": "2026-12-03T14:30:23.157Z",
+  "expires_at": "2026-12-03T14:50:23.157Z",
+  "finished_at": null,
+  "outcome": "Package C implementation on accepted main",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -453,5 +453,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T14:15:21.279Z"
+  "updated_at": "2026-12-03T14:30:23.157Z"
 }
