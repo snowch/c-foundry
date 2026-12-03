@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 125,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T15:49:23.762Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T15:49:23.762Z",
-  "heartbeat_at": "2026-12-03T15:50:05.509Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T15:50:05.509Z",
-  "outcome": "PR #130 exact ac9dc08ac54e519a3eb87759a3b87d05da054947 independently approved; cumulative guest and aggregate successful. Attempt 1 macOS cancelled before steps, exchange skipped. Single selective retry verified attempt 2 queued; no source changes. Reorder remains gated on actual merge.",
+  "epoch": 126,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T16:15:53.568Z",
+  "role": "review",
+  "started_at": "2026-12-03T16:15:53.568Z",
+  "heartbeat_at": "2026-12-03T16:15:53.568Z",
+  "expires_at": "2026-12-03T16:35:53.568Z",
+  "finished_at": null,
+  "outcome": "Reviewing exact-head CI and macOS exchange cancellation",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -460,5 +460,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T15:50:05.509Z"
+  "updated_at": "2026-12-03T16:15:53.568Z"
 }
