@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 132,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T20:18:43.707Z",
   "role": "review",
   "started_at": "2026-12-03T20:18:43.707Z",
-  "heartbeat_at": "2026-12-03T20:18:43.707Z",
-  "expires_at": "2026-12-03T20:38:43.707Z",
-  "finished_at": null,
-  "outcome": "Review #131 final CI and guarded merge",
+  "heartbeat_at": "2026-12-03T20:19:42.448Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T20:19:42.448Z",
+  "outcome": "#131 exact-head approved, all 16 required CI jobs passed, merged verified; Package D handoff published. Main deployment and served navigation pending.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -453,7 +453,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47160752606/attempts/2",
     "https://github.com/snowch/c-foundry/pull/131#issuecomment-7387917931",
     "https://github.com/snowch/c-foundry/actions/runs/47160752606",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7389526740"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7389526740",
+    "https://github.com/snowch/c-foundry/commit/78314ecc62b36b095cfc5588915bc4527371ca6c",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7391058024"
   ],
   "recovery_history": [
     {
@@ -475,5 +477,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T20:18:43.707Z"
+  "updated_at": "2026-12-03T20:19:42.448Z"
 }
