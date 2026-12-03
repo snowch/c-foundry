@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 135,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T21:28:14.819Z",
   "role": "implementation",
   "started_at": "2026-12-03T21:28:14.819Z",
-  "heartbeat_at": "2026-12-03T21:36:20.965Z",
-  "expires_at": "2026-12-03T21:56:20.965Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-03T21:39:11.829Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T21:39:11.829Z",
+  "outcome": "PR #132 exact 6281d6fe3eff262ea353070f2796bbc91c7b0075 corrected both CHANGES_REQUESTED, real aggregate-preserving mutants rejected by untimed shared traversal oracle, prose and audits fixed; full local static prefix+suffix, native, browser, exact build pass. READY_FOR_REVIEW; CI pending/no jobs. D2 scratch partition+partial start+duplicate controls prepared; no competing generated bundle PR.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -460,7 +460,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47200394236",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7391922725",
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7392521818",
-    "https://github.com/snowch/c-foundry/actions/runs/47194634968"
+    "https://github.com/snowch/c-foundry/actions/runs/47194634968",
+    "https://github.com/snowch/c-foundry/pull/132#issuecomment-7393047029",
+    "https://github.com/snowch/c-foundry/pull/132#issuecomment-7393104951",
+    "https://github.com/snowch/c-foundry/actions/runs/47208057379"
   ],
   "recovery_history": [
     {
@@ -482,5 +485,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T21:36:20.965Z"
+  "updated_at": "2026-12-03T21:39:11.829Z"
 }
