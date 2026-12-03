@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 91,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T00:21:19.684Z",
   "role": "review",
   "started_at": "2026-12-03T00:21:19.684Z",
-  "heartbeat_at": "2026-12-03T00:21:19.684Z",
-  "expires_at": "2026-12-03T00:41:19.684Z",
-  "finished_at": null,
-  "outcome": "Review integrated #125 and advisory measurement #104",
+  "heartbeat_at": "2026-12-03T00:21:29.935Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T00:21:29.935Z",
+  "outcome": "#125 exact bc3a642ec273884c600195b1751f55d2b32bde8c approved on integrated source, hosted browser/static evidence; full CI pending; #104 independent hosted advisory pilot evidence accepted (8m31s; warm, different coverage); full-gate measurement/remaining acceptance open",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -360,7 +360,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/46996098884",
     "https://github.com/snowch/c-foundry/actions/runs/46996128898",
     "https://github.com/snowch/c-foundry/issues/104#issuecomment-7362705323",
-    "https://github.com/snowch/c-foundry/actions/runs/46996098884/job/143875806267"
+    "https://github.com/snowch/c-foundry/actions/runs/46996098884/job/143875806267",
+    "https://github.com/snowch/c-foundry/pull/125#issuecomment-7363096697",
+    "https://github.com/snowch/c-foundry/issues/104#issuecomment-7363097751"
   ],
   "recovery_history": [
     {
@@ -382,5 +384,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T00:21:19.684Z"
+  "updated_at": "2026-12-03T00:21:29.935Z"
 }
