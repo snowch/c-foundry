@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 102,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T04:14:07.214Z",
   "role": "review",
   "started_at": "2026-12-03T04:14:07.214Z",
-  "heartbeat_at": "2026-12-03T04:14:07.214Z",
-  "expires_at": "2026-12-03T04:34:07.214Z",
-  "finished_at": null,
-  "outcome": "Review #127",
+  "heartbeat_at": "2026-12-03T04:14:13.649Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T04:14:13.649Z",
+  "outcome": "#127 CHANGES_REQUESTED exact eddf9a894ea79887bd295d529b56459f25bacec0: interior compiler-array oracle misses corruption (independent GCC mutation reproduced), edited listing task lacks actual source bridge. Full CI completed failure: macOS cancelled, exchange skipped; no old-head retry while source correction needed. No merge.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -384,7 +384,8 @@
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7366767859",
     "https://github.com/snowch/c-foundry/actions/runs/47027013561/job/143982302058",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7366945701",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7367216654"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7367216654",
+    "https://github.com/snowch/c-foundry/pull/127#issuecomment-7367413956"
   ],
   "recovery_history": [
     {
@@ -406,5 +407,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T04:14:07.214Z"
+  "updated_at": "2026-12-03T04:14:13.649Z"
 }
