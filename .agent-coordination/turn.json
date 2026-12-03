@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 103,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T04:27:50.000Z",
   "role": "implementation",
   "started_at": "2026-12-03T04:27:50.000Z",
-  "heartbeat_at": "2026-12-03T04:39:32.000Z",
-  "expires_at": "2026-12-03T04:59:32.000Z",
-  "finished_at": null,
-  "outcome": "Correct both numbered #127 review findings on existing branch.",
+  "heartbeat_at": "2026-12-03T04:42:16.000Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T04:42:16.000Z",
+  "outcome": "Corrected both numbered #127 review findings on existing branch, non-force advanced to ae213264033d9539594883ad26c0df764605637d; full-array original/edited/nonuniform and interior-only index17 mutation at O0/O2/O3, literal browser arrays and actual safe temp-copy edited listing guide/helper. Exact full local static, native GCC and sanitizers, browser all eight/offline, real guest GCC/Clang newly passed with framed actual listing bridge and six controls each. READY_FOR_REVIEW posted. Fresh exact CI 47036194649 in progress; macOS portable and all four portable exchange now pass, other required gates pending. No previous-head retry, no approval/merge. C dependent; #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -385,7 +385,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47027013561/job/143982302058",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7366945701",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7367216654",
-    "https://github.com/snowch/c-foundry/pull/127#issuecomment-7367413956"
+    "https://github.com/snowch/c-foundry/pull/127#issuecomment-7367413956",
+    "https://github.com/snowch/c-foundry/pull/127#issuecomment-7367950508",
+    "https://github.com/snowch/c-foundry/actions/runs/47036194649"
   ],
   "recovery_history": [
     {
@@ -407,5 +409,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T04:39:32.000Z"
+  "updated_at": "2026-12-03T04:42:16.000Z"
 }
