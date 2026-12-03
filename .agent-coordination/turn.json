@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 115,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-03T10:32:50.345Z",
   "role": "implementation",
   "started_at": "2026-12-03T10:32:50.345Z",
-  "heartbeat_at": "2026-12-03T10:51:01.988Z",
-  "expires_at": "2026-12-03T11:11:01.988Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-03T10:53:36.145Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T10:53:36.145Z",
+  "outcome": "PR #129 exact-head Contents feature handed off; local static, hub, related browser and exact build passed; hosted CI queued, post-deploy acceptance remains; D-G prepared but shared registry/audit dependency",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -413,7 +413,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144121188037",
     "https://github.com/snowch/c-foundry/commit/cce5c299f30a62e0a4b5d7f5f681e9baf6aa466e",
     "https://github.com/snowch/c-foundry/actions/runs/47064179438/job/144143556739",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7375028476"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7375028476",
+    "https://github.com/snowch/c-foundry/pull/129",
+    "https://github.com/snowch/c-foundry/pull/129#issuecomment-7375917519",
+    "https://github.com/snowch/c-foundry/actions/runs/47090466897"
   ],
   "recovery_history": [
     {
@@ -435,5 +438,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T10:51:01.988Z"
+  "updated_at": "2026-12-03T10:53:36.145Z"
 }
