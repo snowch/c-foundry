@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 95,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T01:27:22.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T01:27:22.000Z",
-  "heartbeat_at": "2026-12-03T01:51:14.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T01:51:14.000Z",
-  "outcome": "Published coherent multicore Package A Chapters35–37 #126 exact 529757e91d415418889e4358a3716d06dce88b47 on accepted #125 main aac497d9. All ten actual POSIX original/edited native GCC passed, fresh guest GCC/Clang three anchor checks, actual standalone/embedded browser responsive/transfer/offline/export and all chapter browser practices passed. Full static 304.347s passed, 37677 fields/2820 changed-only prior reconstruction, four derived checks. Exact full hosted CI 47014829186 queued; independent review required. Prepared dependency-gated SIMD B/C specs with exact literal oracles and current routes. #104 independent affected sample accepted; open for remaining scope; #13 open. No competing PR or hosted wait.",
+  "epoch": 96,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T02:12:39.578Z",
+  "role": "review",
+  "started_at": "2026-12-03T02:12:39.578Z",
+  "heartbeat_at": "2026-12-03T02:12:39.578Z",
+  "expires_at": "2026-12-03T02:32:39.578Z",
+  "finished_at": null,
+  "outcome": "Review PR #126",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -394,5 +394,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T01:51:14.000Z"
+  "updated_at": "2026-12-03T02:12:39.578Z"
 }
