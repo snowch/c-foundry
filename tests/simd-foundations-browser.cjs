@@ -37,6 +37,29 @@ const traces={
    await run(original);
    let edited=source;for(const [a,b] of edits){assert.ok(edited.includes(a));edited=edited.replaceAll(a,b);}
    await editor.fill(edited);await run(expected);
+   if(route==='simd-compiler/1'){
+    // Observe all 64 values in actual browser runs, independently of the kernel.
+    const instrument=code=>{
+     assert.equal(code.split('    return 0;').length,2);
+     return code.replace('    return 0;',String.raw`    for (size_t i = 0; i < 64; ++i)
+        printf("%s%" PRIu32, i ? "," : "values=", out[i]);
+    puts("");
+    return 0;`);
+    };
+    const values=(start,corrupt=false)=>Array.from({length:64},(_,i)=>corrupt&&i===17?0:start+i).join(',');
+    for(const [code,endpoint,start] of [[source,original,2],[edited,expected,5]]){
+     const whole=endpoint+'\nvalues='+values(start);
+     await editor.fill(instrument(code));await run(whole);
+     const correct='out[i] = (uint32_t)((uint64_t)a[i] + b[i]);';
+     assert.equal(code.split(correct).length,2);
+     const wrong=instrument(code.replace(correct,'out[i] = i == 17 ? 0 : (uint32_t)((uint64_t)a[i] + b[i]);'));
+     const corrupted=endpoint+'\nvalues='+values(start,true);
+     assert.notEqual(corrupted,whole);await editor.fill(wrong);await run(corrupted);
+    }
+    await expect(page.getByText('python3 tools/inspect_simd_compiler_edit.py --compiler gcc',{exact:true})).toBeVisible();
+    await editor.fill(edited);await run(expected);
+    console.log('PASS browser compiler original and edited full arrays and interior corruption control');
+   }
    if(traces[route]){
     const model=page.locator('.source-trace'),next=model.locator('[data-trace-move="1"]'),prev=model.locator('[data-trace-move="-1"]');
     for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){

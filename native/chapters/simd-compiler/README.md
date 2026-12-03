@@ -47,6 +47,14 @@ clang -std=c17 -O3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -S native/
 cat "$d/clang.s"
 ```
 
+### Compile the edited caller in a temporary copy
+
+From the repository root in Browser Linux, run the helper below. It copies the native starter to original.c in a fresh temporary directory, changes exactly b[i] = 2; to b[i] = 5; in edited.c, compiles and runs both copies at -O3, and prints the exact source paths, compiler commands, diagnostics and both assembly listings. Expect first=2 last=65 and first=5 last=68. Compare main as well as add_arrays: this edit changes the caller initialization, not the add_arrays loop, so the loop listing may be identical. The helper reproduces only this specified edit, not arbitrary inline changes; it leaves the native starter and your inline draft unchanged and removes only its temporary copies. If you have Clang, repeat with --compiler clang.
+
+```text
+python3 tools/inspect_simd_compiler_edit.py --compiler gcc
+```
+
 ### main.c
 
 ```c
@@ -80,7 +88,7 @@ Output:
 first=2 last=65
 ```
 
-The initialized input at index 63 is 63. Adding 2 gives 65. The separately visible add_arrays function gives a stable listing target even when main is optimized.
+The initialized input at index 63 is 63. Adding 2 gives 65. The separately visible add_arrays function gives a stable listing target even when main is optimized. The first and last values are a compact illustration, not a full correctness check; the independent native checker checks every element for the original, edited and nonuniform inputs.
 
 **Watch for:** Optimization flags alone do not prove that a vector instruction executed, and the browser inline compiler need not have the guest compiler’s target or optimization options.
 
@@ -96,7 +104,7 @@ The target assembly listing and optimization report. A listing and report descri
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-compiler/1). Change b[i] = 2 to b[i] = 5. Predict first=5 last=68. Run; compare the listing after editing.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/simd-compiler/1). Change b[i] = 2 to b[i] = 5 in the inline editor. Predict first=5 last=68 and run. For actual compiler listings of that edit, follow the temporary-copy guide in Browser Linux; it does not transfer or overwrite your inline draft.
 
 ### References and help
 

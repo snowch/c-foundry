@@ -5,6 +5,7 @@ import pathlib
 import shlex
 import subprocess
 import tempfile
+import sys
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--compiler', default='gcc')
@@ -37,6 +38,72 @@ def run(source, level, directory):
     subprocess.run(cc + ['-std=c17','-Wall','-Wextra','-Wpedantic','-Werror',level,str(path),'-o',str(binary)], check=True)
     return subprocess.check_output([str(binary)], text=True, timeout=5).strip()
 
+# Keep the actual add_arrays definition intact. Add output in the caller
+# for an independent observation of every element, not only its endpoints.
+def full_array_output(source):
+    assert source.count('    return 0;') == 1
+    return source.replace('    return 0;',
+        '    for (size_t i = 0; i < 64; ++i)\n'
+        '        printf("%s%" PRIu32, i ? "," : "values=", out[i]);\n'
+        '    puts("");\n    return 0;')
+
+def full_array_expected(endpoint, values):
+    return endpoint + '\nvalues=' + ','.join(str(x) for x in values)
+
+def check_compiler_arrays(directory):
+    source = (examples/'simd-compiler-1.c').read_text()
+    original, edits, edited = cases['simd-compiler-1']
+    correct = 'out[i] = (uint32_t)((uint64_t)a[i] + b[i]);'
+    wrong = 'out[i] = i == 17 ? 0 : (uint32_t)((uint64_t)a[i] + b[i]);'
+    assert source.count(correct) == 1
+    # Explicit nonuniform fixture, including modular wrap and an odd tail.
+    prefix, _ = source.split('int main(void)', 1)
+    novel = prefix + """int main(void) {
+    const uint32_t a[] = {0, UINT32_MAX, 17, UINT32_C(2147483648), 42, 1, 123, 999, 4000};
+    const uint32_t b[] = {9, 2, 99, UINT32_C(2147483648), UINT32_MAX, 5, 7, 1, 17};
+    uint32_t out[9];
+    add_arrays(out, a, b, 9);
+    for (size_t i = 0; i < 9; ++i)
+        printf("%s%" PRIu32, i ? "," : "", out[i]);
+    puts("");
+    return 0;
+}
+"""
+    for level in ('-O0', '-O2', '-O3'):
+        for label, code, endpoint, values in [
+            ('original', source, original, list(range(2, 66))),
+            ('edited', edit(source, edits), edited, list(range(5, 69))),
+        ]:
+            expected = full_array_expected(endpoint, values)
+            assert run(full_array_output(code), level, directory) == expected, (level, label)
+            # The reported endpoints remain unchanged but index 17 is corrupt.
+            mutated = run(full_array_output(code.replace(correct, wrong)), level, directory)
+            assert mutated.splitlines()[0] == endpoint, (level, label, 'endpoints')
+            corrupted = values.copy()
+            corrupted[17] = 0
+            assert mutated == full_array_expected(endpoint, corrupted), (level, label, 'mutation')
+            assert mutated != expected, (level, label, 'interior control')
+            print('Interior control:', level, label, 'index=17 expected=' + str(values[17]), 'observed=0 endpoints unchanged')
+        assert run(novel, level, directory) == '9,1,116,0,41,6,130,1000,4017', (level, 'nonuniform')
+    print('PASS SIMD full-array original, edit, nonuniform and interior control')
+
+def check_edited_listing_bridge():
+    # This is the exact helper invoked in the lesson's temporary-copy guide.
+    starter = examples/'simd-compiler-1.c'
+    original = starter.read_bytes()
+    transcript = subprocess.check_output([sys.executable, str(root/'tools/inspect_simd_compiler_edit.py'), '--compiler', args.compiler], text=True, cwd=root)
+    for label, value, endpoint in [('original', 2, 'first=2 last=65'), ('edited', 5, 'first=5 last=68')]:
+        assert label + ' result: ' + endpoint in transcript
+        assert 'Caller initialization: b[i] = ' + str(value) + ';' in transcript
+        assembly = transcript.split('BEGIN ' + label + ' assembly\n', 1)[1].split('END ' + label + ' assembly', 1)[0]
+        assert 'add_arrays' in assembly and 'main' in assembly, label
+        assert any(line.startswith('Source copy: ') and line.endswith('/' + label + '.c') for line in transcript.splitlines()), label
+        assert any(line.startswith('Listing command: ') and '/' + label + '.c' in line and '/' + label + '.s' in line for line in transcript.splitlines()), label
+    assert starter.read_bytes() == original
+    assert 'Starter unchanged; temporary copies removed.' in transcript
+    print(transcript, end='')
+    print('PASS SIMD documented original and edited listing bridge')
+
 version = subprocess.check_output(cc+['--version'], text=True).splitlines()[0]
 print('Compiler:', version)
 print('Target:', subprocess.check_output(cc+['-dumpmachine'], text=True).strip())
@@ -50,6 +117,8 @@ with tempfile.TemporaryDirectory() as temp:
             assert run(source, level, directory)==expected,(name,level,'original')
             assert run(edit(source, edits), level, directory)==edited,(name,level,'edit')
         print('PASS SIMD original and literal edit:', name)
+    check_compiler_arrays(directory)
+    check_edited_listing_bridge()
     # Independent prefix oracle for every selected positive width.
     lanes=(examples/'simd-lanes-2.c').read_text()
     values=['1','0','10','8','6']

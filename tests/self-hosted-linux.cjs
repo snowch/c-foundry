@@ -114,6 +114,9 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      for(const id of ['simd-lanes-1','simd-lanes-2','simd-compiler-1','simd-compiler-2','simd-memory-1','simd-memory-2','simd-reductions-1','simd-reductions-2'])assert.equal(lines.filter(line=>line==='PASS SIMD original and literal edit: '+id).length,1);
      assert.equal(lines.filter(line=>line==='PASS SIMD independent equality, index-base and tail negative controls').length,1);
      assert.equal(lines.filter(line=>line==='PASS SIMD selected widths, wrong lane, leftover and narrow sum').length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD full-array original, edit, nonuniform and interior control').length,1);
+     assert.equal(lines.filter(line=>line==='PASS SIMD documented original and edited listing bridge').length,1);
+     assert.equal(lines.filter(line=>line.startsWith('Interior control:')).length,6);
      assert.equal(lines.filter(line=>line==='Mode: guest: O2 + O0/O2/O3 compiler chapters').length,1);
      assert.equal(lines.filter(line=>line.startsWith('LISTING ')).length,6);
     });

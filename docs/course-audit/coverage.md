@@ -13,8 +13,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 7. Writing portable C | 4 | 27 | 36 | 2766 |
 | 8. Concurrency in C | 4 | 14 | 22 | 1528 |
 | 9. Advanced TinyDB | 6 | 18 | 30 | 2290 |
-| 10. SIMD foundations in C | 4 | 8 | 16 | 618 |
-| **Total** | **48** | **235** | **341** | **21185** |
+| 10. SIMD foundations in C | 4 | 8 | 16 | 627 |
+| **Total** | **48** | **235** | **341** | **21194** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -65,7 +65,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [43. Richer queries](chapter-43.json) | 5 | 254 |
 | [44. Performance and reliability](chapter-44.json) | 5 | 326 |
 | [45. SIMD lanes and arithmetic](chapter-45.json) | 4 | 211 |
-| [46. Compiler vectorization evidence](chapter-46.json) | 4 | 129 |
+| [46. Compiler vectorization evidence](chapter-46.json) | 4 | 138 |
 | [47. Memory bounds, alignment and masks](chapter-47.json) | 4 | 164 |
 | [48. Reductions and numeric order](chapter-48.json) | 4 | 114 |
 
