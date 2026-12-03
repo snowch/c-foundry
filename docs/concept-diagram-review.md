@@ -593,3 +593,27 @@ The source/output checks establish whether the illustrated states match the unch
 The full catalogue and provenance are maintained in [concept-diagrams.md](concept-diagrams.md). Revisit these decisions if a starter program, prerequisite, format or UI control changes. In particular, intermediate partition/rotation states must not be presented as printed output; concurrency drawings must not imply measured parallelism; and database models must not imply host crash durability.
 
 The later [visual-design review](visual-design-review.md) records the fixed-buffer redesign and the corresponding improvements to the other recent figures.
+
+## Part 10 follow-up — dedicated SIMD foundations
+
+The original nine-part review above remains the historical record. For the
+eight newly authored readings, the existing machine SIMD model, literal tables,
+source traces and actual C output are more specific than a second generic
+concept-diagram catalogue entry. The traces follow the original scalar source;
+they are not instruction traces or timing measurements. These decisions extend
+coverage to the current 48 chapters and 235 readings without changing the
+historical concept-diagram placement inventory.
+
+| Reading | Contextual decision |
+|---|---|
+| [45.1 Independent lanes and unsigned wrap](https://snowch.github.io/c-foundry/#/chapter/simd-lanes/1) | Keep the five-position literal table beside the actual scalar output; first and fourth modulo conversions are visible, and the fifth position is explicitly a tail. Link the existing machine SIMD model. |
+| [45.2 Batch widths and leftover elements](https://snowch.github.io/c-foundry/#/chapter/simd-lanes/2) | The selected-width table and keyboard/touch source trace show complete batches, suffix and all written values. Width edits change the actual C output partition, not the result vector. |
+| [46.1 From a scalar loop to target code](https://snowch.github.io/c-foundry/#/chapter/simd-compiler/1) | Inspect real compiler reports and assembly with the supplied commands. A static picture of hypothetical instructions would hide target-dependent decisions. |
+| [46.2 Restricted pointers and valid overlap](https://snowch.github.io/c-foundry/#/chapter/simd-compiler/2) | Compare actual output arrays and the separate ordinary exact-alias call. Retain explicit restrict contract; avoid drawing or executing invalid aliases. |
+| [47.1 Contiguous elements and safe bounds](https://snowch.github.io/c-foundry/#/chapter/simd-memory/1) | Use actual stride, pointer-distance and tail output. No drawn large aligned vector load should suggest permission to read beyond an object. |
+| [47.2 Predicate masks and stable selection](https://snowch.github.io/c-foundry/#/chapter/simd-memory/2) | Use the source trace of mask construction, original positions and scalar tail after the learner prediction; test novel base and equality changes against independent expected values. |
+| [48.1 Wide integer sum, minimum and maximum](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/1) | Keep the full decimal literal results and empty contract; a bar chart could obscure an overflowed intermediate or absent extrema. |
+| [48.2 Floating-point grouping and rounded results](https://snowch.github.io/c-foundry/#/chapter/simd-reductions/2) | Show the two actual parenthesized sums, target contract and explicit intermediate stores; no drawing suggests equality on untested targets. |
+
+All four workshops extend their editable chapter source and independent check
+rather than reusing a generic architecture animation.

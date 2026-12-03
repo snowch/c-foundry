@@ -250,7 +250,7 @@ const { chromium, expect } = require("playwright/test"),
       assert.equal(await page.locator('[data-course-paging] a').last().getAttribute('href'),next?'#/chapter/'+next.id+'/'+next.topics[0].id:'#/course');
       projectCount++;
     }
-    assert.equal(projectCount,36);
+    assert.equal(projectCount,40);
     fs.mkdirSync("test-results", { recursive: true });
     for (const width of [320, 390, 820, 1440])
       for (const theme of ["light", "dark"]) {
