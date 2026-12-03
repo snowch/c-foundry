@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 90,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T00:00:56.000Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T00:00:56.000Z",
-  "heartbeat_at": "2026-12-03T00:01:45.000Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T00:01:45.000Z",
-  "outcome": "#104 actual docs-only advisory exact 1f7f8e0b run 46996098884 success, 511s wall, 507s raw job (8.45min), primary cache hits, actual browser/native/guest smoke and unchanged final fingerprint/plan verified in decoded hosted log. Shared unknown input control deliberately failed with full-required. Posted step timing and baseline comparison limitations; no full-gate speedup claim or issue closure. #125 exact bc3a642e CI 46995938374 still pending, 0 jobs created; no code failure evidence or retry while pending. Chapter35 dependent; independent review required.",
+  "epoch": 91,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T00:21:19.684Z",
+  "role": "review",
+  "started_at": "2026-12-03T00:21:19.684Z",
+  "heartbeat_at": "2026-12-03T00:21:19.684Z",
+  "expires_at": "2026-12-03T00:41:19.684Z",
+  "finished_at": null,
+  "outcome": "Review integrated #125 and advisory measurement #104",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -382,5 +382,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T00:01:45.000Z"
+  "updated_at": "2026-12-03T00:21:19.684Z"
 }
