@@ -965,6 +965,21 @@
     "refs": ["floating", "fixed"],
     "exerciseAt": "2",
     "exercise": {"reference":"floating","question":"Why is the mathematical associative law not enough for float operands?","answer":"Floating-point operations can round at intermediate steps, so different groupings can produce different rounded results on the same target."}
+  },
+  "simd-layout": {
+    "refs": ["structs", "arrays"],
+    "exerciseAt": "1",
+    "exercise": {"reference":"structs","question":"What determines the stride of adjacent structures in an array?","answer":"The size of a complete structure includes any padding; consecutive array elements are separated by that size."}
+  },
+  "simd-selection": {
+    "refs": ["arrays", "selection"],
+    "exerciseAt": "2",
+    "exercise": {"reference":"arrays","question":"Which positions may a gather read?","answer":"Only valid positions of initialized elements within the specified array bounds."}
+  },
+  "simd-dispatch": {
+    "refs": ["preprocessor", "fixed"],
+    "exerciseAt": "3",
+    "exercise": {"reference":"preprocessor","question":"Does a conditional compilation directive prove an optional instruction can run on the current machine?","answer":"No. Target compilation and runtime feature availability are separate contracts."}
   }
 };
   const apiNames = ['printf','fgets','realloc','malloc','free','qsort','strtol','strtod','strcmp','memcpy','fopen','fread','fwrite','fflush','ferror'];

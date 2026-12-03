@@ -2065,6 +2065,95 @@
       "workspace": "native/chapters/simd-reductions",
       "command": "make chapter CHAPTER=simd-reductions",
       "status": "ready"
+    },
+    {
+      "id": "simd-layout",
+      "title": "Data layout and blocks",
+      "part": 9,
+      "number": 49,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Rows and contiguous columns",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Blocking without padding reads",
+          "status": "ready"
+        }
+      ],
+      "project": "Transform row storage into columns and compare both results.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+      },
+      "workspace": "native/chapters/simd-layout",
+      "command": "make chapter CHAPTER=simd-layout",
+      "status": "ready"
+    },
+    {
+      "id": "simd-selection",
+      "title": "Selection, gather and reduction",
+      "part": 9,
+      "number": 50,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Masks to stable row positions",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Gather selected IDs and aggregate",
+          "status": "ready"
+        }
+      ],
+      "project": "Build and check a stable selection over a column.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+      },
+      "workspace": "native/chapters/simd-selection",
+      "command": "make chapter CHAPTER=simd-selection",
+      "status": "ready"
+    },
+    {
+      "id": "simd-dispatch",
+      "title": "Target-specific SIMD and dispatch",
+      "part": 9,
+      "number": 51,
+      "topics": [
+        {
+          "id": "1",
+          "title": "A guarded x86-64 SSE2 predicate",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "NEON, Wasm SIMD and scalable vectors",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Optional AVX2 runtime dispatch",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare scalar and supported target paths with a complete output oracle.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+      },
+      "workspace": "native/chapters/simd-dispatch",
+      "command": "make chapter CHAPTER=simd-dispatch",
+      "status": "ready"
     }
   ]
 }

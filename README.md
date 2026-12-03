@@ -2,9 +2,9 @@
 
 [Open the course](https://snowch.github.io/c-foundry/#/course) · [Command workspace](https://snowch.github.io/c-foundry/#/workspace) · [Browser Linux](https://snowch.github.io/c-foundry/#/linux)
 
-A browser-only C, algorithms, and database course with **ten parts, 48 chapters, and 235 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **191 examples run inline; the remaining 36 run in Browser Linux.** Fifteen separate practice exercises provide 82 output cases.
+A browser-only C, algorithms, and database course with **ten parts, 51 chapters, and 242 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **206 examples run inline; the remaining 36 run in Browser Linux.** Fifteen separate practice exercises provide 82 output cases.
 
-The dedicated SIMD foundations part covers lane arithmetic, compiler vectorization evidence, memory bounds, masks and reductions. See [the reproducible SIMD coverage](docs/simd-foundations-coverage.md).
+The dedicated SIMD part covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 
 | Part | Chapters | Lessons | Focus |
 | --- | ---: | ---: | --- |
@@ -17,6 +17,7 @@ The dedicated SIMD foundations part covers lane arithmetic, compiler vectorizati
 | 7 | 4 | 27 | Standards, numeric boundaries, portability and file exchange |
 | 8 | 4 | 14 | Threads, locks, atomics, concurrent storage — Browser Linux |
 | 9 | 6 | 18 | Isolation, snapshots, maintenance, richer queries, reliability |
+| 10 | 7 | 15 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
 
 ## Everything runs in a browser
 
@@ -108,7 +109,7 @@ The optional developer targets `make sanitize` and `make tsan` require suitable 
 
 Run `node tools/sync_readings.cjs` after content changes to regenerate the native reading mirrors, example sources, manifest, and fixture. This preserves student TODO modules. Then run `python3 tools/build_browser_linux.py` to rebuild the deterministic browser course archive. `npm test` verifies both the bundled Wasm program and Linux archive reproducibility.
 
-GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 191 inline examples and 82 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
+GitHub Actions deploys generated `.build/site` after browser, native, and cross-platform exchange checks pass. Browser tests compile all 206 inline examples and 82 practice cases through the real worker and require supplied programs to compile without diagnostics. Learner diagnostics remain visible. Interface checks cover routes, saved edits, explicit completion, references, original diagrams, Browser Linux launch selection, and optional reading pages.
 
 Finite green suites do not prove complexity, correctness for every input, race freedom for every schedule, physical storage durability, or production readiness. Physical tablets and browser versions still require ongoing device testing.
 

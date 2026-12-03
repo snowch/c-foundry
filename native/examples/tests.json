@@ -2139,5 +2139,54 @@
       "input": "",
       "expected": "left=0 right=1"
     }
+  ],
+  "simd-layout-1": [
+    {
+      "name": "Rows and contiguous columns",
+      "input": "",
+      "expected": "30:90 10:20 50:90\nrow stride equals sizeof row: 1"
+    }
+  ],
+  "simd-layout-2": [
+    {
+      "name": "Blocking without padding reads",
+      "input": "",
+      "expected": "block 0: 30 10 50 20\nblock 4: 40 60 70 80\ntail 8: 90\ntail 0:"
+    }
+  ],
+  "simd-selection-1": [
+    {
+      "name": "Masks to stable row positions",
+      "input": "",
+      "expected": "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7\ntail: 8\ntail:"
+    }
+  ],
+  "simd-selection-2": [
+    {
+      "name": "Gather selected IDs and aggregate",
+      "input": "",
+      "expected": "ids: 30 50 40 60 80 90 count=6 sum=525\nids: count=0 sum=0\ninvalid rejected=1"
+    }
+  ],
+  "simd-dispatch-1": [
+    {
+      "name": "A guarded x86-64 SSE2 predicate",
+      "input": "",
+      "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+    }
+  ],
+  "simd-dispatch-2": [
+    {
+      "name": "NEON, Wasm SIMD and scalable vectors",
+      "input": "",
+      "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+    }
+  ],
+  "simd-dispatch-3": [
+    {
+      "name": "Optional AVX2 runtime dispatch",
+      "input": "",
+      "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+    }
   ]
 }

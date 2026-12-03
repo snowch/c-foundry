@@ -463,5 +463,315 @@ window.PART_TEN = {
         "input": ""
       }
     }
+  },
+  "simd-layout": {
+    "intro": "Keep row identity while changing how fields occupy memory.",
+    "outcomes": [
+      "Compare actual object sizes and member stride.",
+      "Copy initialized rows into separate contiguous columns.",
+      "Partition a count into blocks and an exact tail."
+    ],
+    "practicePlan": {
+      "goal": "Transform row storage into columns and compare both results.",
+      "tasks": [
+        "Run both examples.",
+        "Edit the score in row 1 from 20 to 80.",
+        "Change the block width to 2 and verify all rows are visited."
+      ],
+      "checks": [
+        "The same values and row order survive the transformation.",
+        "Actual layout is implementation dependent.",
+        "No incomplete block is read as a complete vector."
+      ],
+      "example": "simd-layout-2"
+    },
+    "topics": {
+      "1": {
+        "intro": "A row stores its fields together; columns store each field in its own array.",
+        "explanation": "Use <code>sizeof</code> and <code>offsetof</code> to ask the implementation about actual object representation. The native and browser targets may differ. A struct array advances by sizeof(struct row), including padding. Separate arrays advance by sizeof their element. Neither arrangement guarantees speed. See <a href=\"#/chapter/structured-data/3\">struct padding</a>.",
+        "code": "#include <stddef.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <inttypes.h>\n\nstruct row { int32_t id; unsigned char score; };\nint main(void) {\n    const struct row rows[] = {{30,90},{10,20},{50,90}};\n    int32_t ids[3];\n    unsigned char scores[3];\n    for (size_t i = 0; i < 3; ++i) {\n        ids[i] = rows[i].id;\n        scores[i] = rows[i].score;\n    }\n#ifdef REPORT_LAYOUT\n    printf(\"row=%zu score offset=%zu column stride=%zu\\n\",\n           sizeof(struct row), offsetof(struct row, score), sizeof scores[0]);\n#endif\n    for (size_t i = 0; i < 3; ++i)\n        printf(\"%\" PRId32 \":%u%s\", ids[i], (unsigned)scores[i], i==2?\"\\n\":\" \");\n    printf(\"row stride equals sizeof row: %d\\n\",\n           sizeof rows / 3 == sizeof(struct row));\n    return 0;\n}\n",
+        "expected": "30:90 10:20 50:90\nrow stride equals sizeof row: 1",
+        "walkthrough": "The pair at position 1 remains ID 10 and score 20. The separate score array has contiguous unsigned char elements, whereas adjacent row scores are separated by the full row size. Define REPORT_LAYOUT in a native build to print actual byte counts.",
+        "pitfall": "Never assume rows have no padding or reinterpret a struct array as a score array. A C byte is not universally eight bits.",
+        "prediction": "Predict the copied pairs before compiling.",
+        "question": "What is the stride between adjacent row scores?",
+        "choices": [
+          "sizeof(struct row)",
+          "sizeof(unsigned char)",
+          "Always five bytes"
+        ],
+        "answer": 0,
+        "why": "Each score is at the same member offset in consecutive struct objects.",
+        "tryit": "Change {10,20} to {10,80}. Predict 30:90 10:80 50:90.",
+        "input": "",
+        "guide": [
+          {
+            "title": "Inspect actual representation",
+            "body": "In Browser Linux, from the repository root, observe the compiler target, row size, member offset and column element size. The copied starter is not your unsaved inline draft.",
+            "command": "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -DREPORT_LAYOUT native/examples/simd-layout-1.c -o \"$d/layout\"\n\"$d/layout\""
+          }
+        ]
+      },
+      "2": {
+        "intro": "Partition contiguous fields into blocks, then process just the remaining initialized elements.",
+        "explanation": "Blocking changes visitation boundaries but not row identities. Here four is a modeled block width, not an instruction width. The bound test uses n - i; a separate tail never assumes extra storage. Compare <a href=\"#/chapter/simd-memory/2\">mask and tail handling</a>.",
+        "code": "#include <stdio.h>\n#include <stddef.h>\nstatic void show(const int *ids, size_t n, size_t width) {\n    size_t i = 0;\n    while (n - i >= width) {\n        printf(\"block %zu:\", i);\n        for (size_t k = 0; k < width; ++k) printf(\" %d\", ids[i+k]);\n        puts(\"\");\n        i += width;\n    }\n    printf(\"tail %zu:\", i);\n    for (; i < n; ++i) printf(\" %d\", ids[i]);\n    puts(\"\");\n}\nint main(void) {\n    const int ids[] = {30,10,50,20,40,60,70,80,90};\n    const size_t width = 4;\n    show(ids, 9, width);\n    show(ids, 0, width);\n    return 0;\n}\n",
+        "expected": "block 0: 30 10 50 20\nblock 4: 40 60 70 80\ntail 8: 90\ntail 0:",
+        "walkthrough": "Two complete blocks fit in nine elements; the tail starts at position eight. An empty input visits no array element.",
+        "pitfall": "A positive width is required. A block base is an array index, not a row identifier.",
+        "prediction": "Predict the second block and tail.",
+        "question": "Where does the scalar tail start for nine elements and width four?",
+        "choices": [
+          "4",
+          "8",
+          "9"
+        ],
+        "answer": 1,
+        "why": "Two complete four-element blocks consume eight elements.",
+        "tryit": "Change width to 2; predict four complete blocks and tail at 8.",
+        "input": ""
+      }
+    }
+  },
+  "simd-selection": {
+    "intro": "Translate a predicate mask into stable row positions and independently check the resulting data.",
+    "outcomes": [
+      "Map bits relative to their own batch base.",
+      "Gather only valid positions and preserve stable order.",
+      "Accumulate selected scores with explicit bounds."
+    ],
+    "practicePlan": {
+      "goal": "Build and check a stable selection over a column.",
+      "tasks": [
+        "Predict the masks, original positions, IDs and sum.",
+        "Change the inclusive threshold from 80 to 81.",
+        "Check empty, exact-width, all-selected and none-selected inputs."
+      ],
+      "checks": [
+        "The original selected positions are 0,2,4,5,7,8.",
+        "The original IDs and sum match the independent expected result.",
+        "A missing tail or wrong batch base changes the independent outcome."
+      ],
+      "example": "simd-selection-2"
+    },
+    "topics": {
+      "1": {
+        "intro": "For each full group, form a mask; translate each set bit to a position in the original column.",
+        "explanation": "This portable model uses four-bit masks. Iterate the lanes in increasing order so selected rows remain stable. The final partial group uses scalar comparisons. The logical predicate is inclusive, as in <a href=\"#/chapter/execution/2\">WHERE</a>.",
+        "code": "#include <stdio.h>\n#include <stddef.h>\nstatic void select_rows(const int *scores, size_t n, int limit) {\n    size_t i = 0;\n    for (; n-i >= 4; i += 4) {\n        unsigned mask = 0;\n        for (size_t k = 0; k < 4; ++k)\n            if (scores[i+k] >= limit) mask |= 1u << k;\n        printf(\"mask %zu=0x%x:\", i, mask);\n        for (size_t k = 0; k < 4; ++k)\n            if (mask & (1u << k)) printf(\" %zu\", i+k);\n        puts(\"\");\n    }\n    printf(\"tail:\");\n    for (; i < n; ++i) if (scores[i] >= limit) printf(\" %zu\", i);\n    puts(\"\");\n}\nint main(void) {\n    const int scores[] = {90,20,90,0,100,80,79,85,80};\n    const int limit = 80;\n    select_rows(scores, 9, limit);\n    select_rows(scores, 0, limit);\n    return 0;\n}\n",
+        "expected": "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7\ntail: 8\ntail:",
+        "walkthrough": "The first mask is 1+4, the second is 1+2+8; their bases differ. Score 80 in the tail must still be selected.",
+        "pitfall": "Do not confuse a lane index with the row index. Do not interpret a mask as the number of matching rows.",
+        "prediction": "Predict both masks and all selected indices.",
+        "question": "Which original row does bit zero of the second mask identify?",
+        "choices": [
+          "0",
+          "4",
+          "8"
+        ],
+        "answer": 1,
+        "why": "Its batch starts at original index four.",
+        "tryit": "Change limit to 81; predict masks 0x5 and 0x9 and no tail match.",
+        "input": "",
+        "sourceTrace": {
+          "title": "Trace two complete masks and the selected tail",
+          "scope": "This diagram follows the original nine-element scalar call; it is a model of positions, not a hardware inspection or the current edited source.",
+          "stateLabels": [
+            "Batch base",
+            "Mask",
+            "Selected indices"
+          ],
+          "steps": [
+            {
+              "line": 6,
+              "what": "Start with a clear first mask.",
+              "why": "Four initialized scores fit.",
+              "values": [
+                "0",
+                "0x0",
+                "none"
+              ],
+              "output": ""
+            },
+            {
+              "line": 8,
+              "what": "Select relative lanes 0 and 2.",
+              "why": "Both scores are 90.",
+              "values": [
+                "0",
+                "0x5",
+                "none"
+              ],
+              "output": ""
+            },
+            {
+              "line": 11,
+              "what": "Translate both lanes to original indices.",
+              "why": "The original batch base is zero.",
+              "values": [
+                "0",
+                "0x5",
+                "0,2"
+              ],
+              "output": "mask 0=0x5: 0 2"
+            },
+            {
+              "line": 8,
+              "what": "Form a separate mask for the second complete batch.",
+              "why": "Scores 100, 80 and 85 meet the inclusive limit.",
+              "values": [
+                "4",
+                "0xb",
+                "0,2"
+              ],
+              "output": "mask 0=0x5: 0 2"
+            },
+            {
+              "line": 11,
+              "what": "Translate relative lanes 0, 1 and 3 using base four.",
+              "why": "The original row positions are 4, 5 and 7.",
+              "values": [
+                "4",
+                "0xb",
+                "0,2,4,5,7"
+              ],
+              "output": "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7"
+            },
+            {
+              "line": 15,
+              "what": "Check the scalar tail at index eight.",
+              "why": "Its score equals 80, so it is selected.",
+              "values": [
+                "8",
+                "not applicable",
+                "0,2,4,5,7,8"
+              ],
+              "output": "mask 0=0x5: 0 2\nmask 4=0xb: 4 5 7\ntail: 8"
+            }
+          ]
+        }
+      },
+      "2": {
+        "intro": "Gather reads fields from selected original positions; selection and reduction answer different questions.",
+        "explanation": "Use an initialized position list in increasing order. Validate every position before gathering; then read exactly those scores and IDs. A bounded nine-element fixture uses scores from 0 to 100, so the sum fits in int. A shuffle rearranges elements already in a group, while a gather reads by index; a scatter writes by index and would need a separate duplicate-index policy.",
+        "code": "#include <stdio.h>\n#include <stddef.h>\nstatic size_t select_rows(const int *scores, size_t n, int limit, size_t *pos) {\n    size_t count = 0;\n    for (size_t i = 0; i < n; ++i)\n        if (scores[i] >= limit) pos[count++] = i;\n    return count;\n}\nstatic int gather(const int *ids, const int *scores,\n                  size_t n, const size_t *pos, size_t count) {\n    for (size_t j = 0; j < count; ++j)\n        if (pos[j] >= n) return 0;\n    int sum = 0;\n    printf(\"ids:\");\n    for (size_t j = 0; j < count; ++j) {\n        printf(\" %d\", ids[pos[j]]);\n        sum += scores[pos[j]];\n    }\n    printf(\" count=%zu sum=%d\\n\", count, sum);\n    return 1;\n}\nint main(void) {\n    const int ids[] = {30,10,50,20,40,60,70,80,90};\n    const int scores[] = {90,20,90,0,100,80,79,85,80};\n    size_t pos[9];\n    const int limit = 80;\n    size_t count = select_rows(scores, 9, limit, pos);\n    if (!gather(ids,scores,9,pos,count)) return 1;\n    if (!gather(ids,scores,0,pos,0)) return 1;\n    const size_t invalid[] = {9};\n    printf(\"invalid rejected=%d\\n\", !gather(ids,scores,9,invalid,1));\n    return 0;\n}\n",
+        "expected": "ids: 30 50 40 60 80 90 count=6 sum=525\nids: count=0 sum=0\ninvalid rejected=1",
+        "walkthrough": "The IDs are data, not positions. The selected scores are 90,90,100,80,85,80 and their sum is 525. Empty selection has no reads. Validation rejects position 9 before displaying any gathered row.",
+        "pitfall": "The caller must allocate position capacity for n elements. Never gather using unvalidated arbitrary positions or treat a duplicate as a unique row unless that is the contract.",
+        "prediction": "Predict selected IDs, count and sum independently.",
+        "question": "If position 5 is selected, which ID is gathered?",
+        "choices": [
+          "5",
+          "60",
+          "80"
+        ],
+        "answer": 1,
+        "why": "The ID array at index 5 contains 60.",
+        "tryit": "Change limit to 81. Predict IDs 30 50 40 80, count 4, sum 365.",
+        "input": ""
+      }
+    }
+  },
+  "simd-dispatch": {
+    "intro": "Choose supported instructions without changing the selection contract.",
+    "outcomes": [
+      "Distinguish compile-time target support and runtime feature checks.",
+      "Compare an actual packed predicate and forced scalar route.",
+      "Explain fixed versus scalable vector widths."
+    ],
+    "practicePlan": {
+      "goal": "Compare scalar and supported target paths with a complete output oracle.",
+      "tasks": [
+        "Run the portable result in the browser.",
+        "Build the native examples with the documented target guards and print the observed path.",
+        "Change limit to 81 and compare all prefix lengths."
+      ],
+      "checks": [
+        "Scalar and selected path agree element by element.",
+        "Unsupported targets use the fallback, not an unsupported instruction.",
+        "No speed or hardware observation is inferred from a model or compile flag."
+      ],
+      "example": "simd-dispatch-3"
+    },
+    "topics": {
+      "1": {
+        "intro": "An intrinsic is implementation-specific, so keep the portable C predicate available.",
+        "explanation": "On the guarded GCC/Clang x86-64 target, SSE2 is a baseline feature. The complete four-element input is copied into a vector object with memcpy, avoiding a stricter alignment assumption. Compare signed int32 lanes using greater-than or equality, then extract the four sign bits. The scalar path is also executed for every prefix. AVX2 has eight int32 lanes in a 256-bit vector but is not a baseline x86-64 feature: an AVX2 implementation needs an independently compiled target function and runtime support detection including OS vector-state support; this example never executes AVX2.",
+        "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdbool.h>\n#include <string.h>\n\n#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(FORCE_PORTABLE)\n#include <emmintrin.h>\n#define HAVE_SSE2_BASELINE 1\n#endif\n\nstatic unsigned scalar_mask(const int32_t *p, int32_t limit) {\n    unsigned bits = 0;\n    for (size_t k = 0; k < 4; ++k)\n        if (p[k] >= limit) bits |= 1u << k;\n    return bits;\n}\n\nstatic unsigned target_mask(const int32_t *p, int32_t limit) {\n#ifdef HAVE_SSE2_BASELINE\n    __m128i values;\n    memcpy(&values,p,sizeof values);\n    __m128i threshold = _mm_set1_epi32(limit);\n    __m128i selected = _mm_or_si128(_mm_cmpgt_epi32(values,threshold),\n                                    _mm_cmpeq_epi32(values,threshold));\n    return (unsigned)_mm_movemask_ps(_mm_castsi128_ps(selected));\n#else\n    return scalar_mask(p,limit);\n#endif\n}\n#ifdef REPORT_PATH\nstatic const char *path_name(void) {\n#ifdef HAVE_SSE2_BASELINE\n    return \"SSE2 x86-64 baseline\";\n#else\n    return \"portable scalar\";\n#endif\n}\n#endif\n\nstatic size_t select_rows(const int32_t *p, size_t n, int32_t limit,\n                          size_t *out, bool force_scalar) {\n    size_t count = 0, i = 0;\n    for (; n-i >= 4; i += 4) {\n        unsigned mask = force_scalar ? scalar_mask(p+i,limit) : target_mask(p+i,limit);\n        for (size_t k = 0; k < 4; ++k)\n            if (mask & (1u << k)) out[count++] = i+k;\n    }\n    for (; i < n; ++i) if (p[i] >= limit) out[count++] = i;\n    return count;\n}\nint main(void) {\n    const int32_t scores[] = {90,20,90,0,100,80,79,85,80};\n    const int32_t limit = 80;\n    size_t a[9], b[9];\n    for (size_t n = 0; n <= 9; ++n) {\n        size_t na = select_rows(scores,n,limit,a,true);\n        size_t nb = select_rows(scores,n,limit,b,false);\n        if (na != nb) return 1;\n        for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;\n        printf(\"n=%zu:\",n);\n        for (size_t k = 0; k < nb; ++k) printf(\" %zu\",b[k]);\n        puts(\"\");\n    }\n#ifdef REPORT_PATH\n    printf(\"path=%s\\n\", path_name());\n#endif\n    return 0;\n}\n",
+        "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8",
+        "walkthrough": "The packed comparison yields all-one or all-zero lanes; extracting their sign bits produces a mask. For every count zero through nine, both implementations must produce the same original positions. The independent expected listing checks every emitted position.",
+        "pitfall": "Never globally enable AVX2 in a binary intended to run on baseline machines, and do not load a full vector from a short tail. The inline browser compiler can choose the scalar preprocessor path.",
+        "prediction": "Predict the complete n=9 index list.",
+        "question": "Why does this code guard the SSE2 header and function?",
+        "choices": [
+          "To make all targets x86-64",
+          "To use a portable path on other targets",
+          "To ignore the tail"
+        ],
+        "answer": 1,
+        "why": "Only the explicitly supported target builds and uses the SSE2 branch.",
+        "tryit": "Change limit to 81; predict n=9: 0 2 4 7.",
+        "input": "",
+        "guide": [
+          {
+            "title": "Native path observation",
+            "body": "Use the guest compiler target, then build both paths with actual diagnostics. The guest is emulated, not a measurement of a physical CPU.",
+            "command": "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-1.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-1.c -o \"$d/scalar\"\n\"$d/scalar\""
+          }
+        ]
+      },
+      "2": {
+        "intro": "The same predicate can use different instruction families, but only when the compilation and execution environment support them.",
+        "explanation": "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module. A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable. SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix. This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware.",
+        "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdbool.h>\n#include <string.h>\n\n#if defined(__aarch64__) && defined(__ARM_NEON) && !defined(FORCE_PORTABLE)\n#include <arm_neon.h>\n#define HAVE_NEON 1\n#elif defined(__wasm_simd128__) && !defined(FORCE_PORTABLE)\n#include <wasm_simd128.h>\n#define HAVE_WASM_SIMD 1\n#endif\n\nstatic unsigned scalar_mask(const int32_t *p, int32_t limit) {\n    unsigned bits = 0;\n    for (size_t k = 0; k < 4; ++k)\n        if (p[k] >= limit) bits |= 1u << k;\n    return bits;\n}\n\nstatic unsigned target_mask(const int32_t *p, int32_t limit) {\n#ifdef HAVE_NEON\n    uint32x4_t selected = vcgeq_s32(vld1q_s32(p),vdupq_n_s32(limit));\n    uint32_t lanes[4];\n    vst1q_u32(lanes,selected);\n    unsigned mask = 0;\n    for (size_t k = 0; k < 4; ++k) if (lanes[k]) mask |= 1u << k;\n    return mask;\n#elif defined(HAVE_WASM_SIMD)\n    v128_t selected = wasm_i32x4_ge(wasm_v128_load(p),wasm_i32x4_splat(limit));\n    return (unsigned)wasm_i32x4_bitmask(selected);\n#else\n    return scalar_mask(p,limit);\n#endif\n}\n#ifdef REPORT_PATH\nstatic const char *path_name(void) {\n#ifdef HAVE_NEON\n    return \"NEON target\";\n#elif defined(HAVE_WASM_SIMD)\n    return \"Wasm SIMD target\";\n#else\n    return \"portable scalar\";\n#endif\n}\n#endif\n\nstatic size_t select_rows(const int32_t *p, size_t n, int32_t limit,\n                          size_t *out, bool force_scalar) {\n    size_t count = 0, i = 0;\n    for (; n-i >= 4; i += 4) {\n        unsigned mask = force_scalar ? scalar_mask(p+i,limit) : target_mask(p+i,limit);\n        for (size_t k = 0; k < 4; ++k)\n            if (mask & (1u << k)) out[count++] = i+k;\n    }\n    for (; i < n; ++i) if (p[i] >= limit) out[count++] = i;\n    return count;\n}\nint main(void) {\n    const int32_t scores[] = {90,20,90,0,100,80,79,85,80};\n    const int32_t limit = 80;\n    size_t a[9], b[9];\n    for (size_t n = 0; n <= 9; ++n) {\n        size_t na = select_rows(scores,n,limit,a,true);\n        size_t nb = select_rows(scores,n,limit,b,false);\n        if (na != nb) return 1;\n        for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;\n        printf(\"n=%zu:\",n);\n        for (size_t k = 0; k < nb; ++k) printf(\" %zu\",b[k]);\n        puts(\"\");\n    }\n#ifdef REPORT_PATH\n    printf(\"path=%s\\n\", path_name());\n#endif\n    return 0;\n}\n",
+        "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8",
+        "walkthrough": "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction. Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header. A build with no supported feature reports portable scalar when REPORT_PATH is defined.",
+        "pitfall": "A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe. Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator.",
+        "prediction": "Predict whether the equality at index 8 changes when switching instruction families.",
+        "question": "What is different about SVE?",
+        "choices": [
+          "It always has four lanes",
+          "Its active vector length is scalable",
+          "It changes the predicate to strict greater-than"
+        ],
+        "answer": 1,
+        "why": "Scalable vectors do not fix the number of int32 lanes at four.",
+        "tryit": "Change limit to 81. Predict the same n=9: 0 2 4 7 on every supported path.",
+        "input": "",
+        "guide": [
+          {
+            "title": "Observe the compiled target and portable path",
+            "body": "These commands run the actual guest compiler target. A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment.",
+            "command": "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-2.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-2.c -o \"$d/scalar\"\n\"$d/scalar\""
+          }
+        ]
+      },
+      "3": {
+        "intro": "An optional x86 feature must be detected before entering its specialized function.",
+        "explanation": "GCC and Clang on x86-64 can compile an individually targeted AVX2 function. Keep the rest of the program at the baseline target. The compiler CPU-support builtin checks AVX2 availability on the running environment, including operating-system vector-state support. Only a true result permits the specialized call. A separate forced portable build omits the target function entirely. Eight int32 lanes fit in a 256-bit vector; only complete groups enter the function.",
+        "code": "#include <stdint.h>\n#include <stddef.h>\n#include <stdio.h>\n#include <stdbool.h>\n#include <string.h>\n\n\n#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(FORCE_PORTABLE)\n#include <immintrin.h>\n#define CAN_BUILD_AVX2 1\n#endif\nstatic unsigned scalar_mask(const int32_t *p, int32_t limit) {\n    unsigned bits = 0;\n    for (size_t k = 0; k < 8; ++k)\n        if (p[k] >= limit) bits |= 1u << k;\n    return bits;\n}\n#ifdef CAN_BUILD_AVX2\n__attribute__((target(\"avx2\")))\nstatic unsigned avx2_mask(const int32_t *p, int32_t limit) {\n    __m256i values;\n    memcpy(&values,p,sizeof values);\n    __m256i threshold = _mm256_set1_epi32(limit);\n    __m256i selected = _mm256_or_si256(_mm256_cmpgt_epi32(values,threshold),\n                                      _mm256_cmpeq_epi32(values,threshold));\n    return (unsigned)_mm256_movemask_ps(_mm256_castsi256_ps(selected));\n}\n#endif\nstatic bool avx2_available(void) {\n#ifdef CAN_BUILD_AVX2\n    return __builtin_cpu_supports(\"avx2\") != 0;\n#else\n    return false;\n#endif\n}\nstatic size_t select_rows(const int32_t *p, size_t n, int32_t limit,\n                          size_t *out, bool force_scalar) {\n    size_t count = 0, i = 0;\n    bool use_avx2 = !force_scalar && avx2_available();\n    for (; n-i >= 8; i += 8) {\n        unsigned mask;\n#ifdef CAN_BUILD_AVX2\n        if (use_avx2) mask = avx2_mask(p+i,limit);\n        else\n#else\n        (void)use_avx2;\n#endif\n        mask = scalar_mask(p+i,limit);\n        for (size_t k = 0; k < 8; ++k)\n            if (mask & (1u << k)) out[count++] = i+k;\n    }\n    for (; i < n; ++i) if (p[i] >= limit) out[count++] = i;\n    return count;\n}\n#ifdef REPORT_PATH\nstatic const char *path_name(void) {\n    return avx2_available() ? \"AVX2 runtime supported\" : \"portable scalar\";\n}\n#endif\nint main(void) {\n    const int32_t scores[] = {90,20,90,0,100,80,79,85,80};\n    const int32_t limit = 80;\n    size_t a[9], b[9];\n    for (size_t n = 0; n <= 9; ++n) {\n        size_t na = select_rows(scores,n,limit,a,true);\n        size_t nb = select_rows(scores,n,limit,b,false);\n        if (na != nb) return 1;\n        for (size_t k = 0; k < na; ++k) if (a[k] != b[k]) return 1;\n        printf(\"n=%zu:\",n);\n        for (size_t k = 0; k < nb; ++k) printf(\" %zu\",b[k]);\n        puts(\"\");\n    }\n#ifdef REPORT_PATH\n    printf(\"path=%s\\n\", path_name());\n#endif\n    return 0;\n}\n",
+        "expected": "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8",
+        "walkthrough": "For n=9, one eight-element group and one scalar tail fit. The selected positions must match the independent literal result whether the specialized branch runs or not. For n below eight, no specialized call is needed. REPORT_PATH prints the actual availability decision; the ordinary reference is exercised on every prefix.",
+        "pitfall": "Do not compile the entire program with -mavx2 or assume it is safe merely because the compiler accepted an intrinsic. The target attribute and the runtime gate serve different roles. A compiler or platform outside this guard uses the scalar fallback.",
+        "prediction": "Predict the full list for n=8 and n=9 before running.",
+        "question": "When may the AVX2 function be called?",
+        "choices": [
+          "Whenever the header compiles",
+          "Only for a complete group after runtime support was detected",
+          "For every partial tail"
+        ],
+        "answer": 1,
+        "why": "The runtime gate and the full-width bound are both necessary.",
+        "tryit": "Change limit to 81; compare all prefix outputs and predict n=9: 0 2 4 7.",
+        "input": "",
+        "guide": [
+          {
+            "title": "Check actual optional feature dispatch",
+            "body": "Build at the default target, then inspect both the automatically selected and forced portable routes. An emulated guest may report unavailable despite a host supporting AVX2. Do not add -mavx2 globally.",
+            "command": "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-3.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-3.c -o \"$d/scalar\"\n\"$d/scalar\""
+          }
+        ]
+      }
+    }
   }
 };
