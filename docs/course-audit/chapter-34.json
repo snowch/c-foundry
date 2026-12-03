@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 34,
   "part": 7,
-  "reviewedItems": 766,
+  "reviewedItems": 774,
   "routes": {
     "#/chapter/hardening-tinydb": {
       "prerequisites": [],
@@ -42,7 +42,7 @@
       "prerequisites": [
         "Interpret portability suite and hosted artifacts"
       ],
-      "reviewedItems": 484
+      "reviewedItems": 492
     }
   },
   "rationales": {
@@ -56,7 +56,8 @@
     "chapter6": "Expose readme, native test code, independent checker and portability tool, verified commands and stated target limits.",
     "part7-recovery-transfer": "Reconcile all Chapter 33 topics and practice with result-first disposition, saved applicable errno and intentional retry after correcting the cause; Chapter 34 shared checker fields reflect the same actual source. Preserve unrelated authored decisions and original examples.",
     "recoveryMatrix": "Reconcile the shared runner line positions and additional Chapter 29 reference fixture. Keep the chapter’s own lesson and existing portability checks.",
-    "appMatrix": "Retain all accepted portability checks and add eight-module application assembly on the same actual platform."
+    "appMatrix": "Retain all accepted portability checks and add eight-module application assembly on the same actual platform.",
+    "column-portability": "Verify the actual nine-module selected source in both automatic and forced-portable variants without reducing existing portability requirements."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -66,7 +67,8 @@
     "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
     "part7-recovery-transfer": "The existing portability checker compiles the independent TDB3 fixture with actual table and persistence references; checks missing/truncated input, named unchanged fields and corrected complete load. Browser chapter checks verify source selection and the authored transfer.",
     "recoveryMatrix": "The project targets remain separate. The portability runner compiles and runs the same literal reference recovery caller in an isolated directory.",
-    "appMatrix": "Compile all eight reference modules and the independent caller on the supported portability target; require actual assembled contract result."
+    "appMatrix": "Compile all eight reference modules and the independent caller on the supported portability target; require actual assembled contract result.",
+    "column-portability": "tools/check_portability.py compiles and executes the same independent literal column caller on actual supported compiler targets."
   },
   "fields": [
     {"route": "#/chapter/hardening-tinydb", "source": "dist/part7.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Turn a portability claim into a contract and testable evidence.", "Turn portability and correctness claims into verifiable contracts."], ["s2", "rewrite", "Audit the real TinyDB CLI, then build a small codec-and-file slice whose database bytes can be exchanged across supported hosts.", "Use a bounded eight-row TDB1 slice of TinyDB with the same codec in each fixture."], ["a3", "add", null, "Check arithmetic before allocation, validate before publishing a replacement table, compare complete logical rows and independently specified octets, and distinguish strict builds and instrumentation from proofs."]]},
@@ -704,6 +706,14 @@
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line227", "severity": "none", "rationale": "appMatrix", "evidence": "appMatrix", "items": [["a1", "add", null, "], includes=[tinydb])"]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line228", "severity": "none", "rationale": "appMatrix", "evidence": "appMatrix", "items": [["a1", "add", null, "with tempfile.TemporaryDirectory(prefix='c foundry assembled app ') as work:"]]},
     {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line229", "severity": "none", "rationale": "appMatrix", "evidence": "appMatrix", "items": [["a1", "add", null, "    assert 'PASS TinyDB checkpoint 8' in run(app, cwd=work)"]]},
-    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line230", "severity": "none", "rationale": "appMatrix", "evidence": "appMatrix", "items": [["a1", "add", null, "print('PASS TinyDB eight-module assembled journey on the portability target')"]]}
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line230", "severity": "none", "rationale": "appMatrix", "evidence": "appMatrix", "items": [["a1", "add", null, "print('PASS TinyDB eight-module assembled journey on the portability target')"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line231", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "column_sources = replay_sources + [tinydb / '.reference' / 'app.c',"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line232", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    tinydb / '.reference' / 'column.c', tinydb / 'column-tests.c']"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line233", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line234", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    column = compile_sources('tinydb-nine-module-column-'+variant, column_sources,"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line235", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "                             defines=defines, includes=[tinydb])"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line236", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "    with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line237", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "        assert 'PASS TinyDB checkpoint 9' in run(column, cwd=work)"]]},
+    {"route": "#/chapter/hardening-tinydb/practice", "source": "tools/check_portability.py", "field": "line238", "severity": "none", "rationale": "column-portability", "evidence": "column-portability", "items": [["a1", "add", null, "print('PASS TinyDB nine-module copied column journey, auto and forced portable')"]]}
   ]
 }

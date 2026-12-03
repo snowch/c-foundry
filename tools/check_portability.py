@@ -228,3 +228,11 @@ app = compile_sources('tinydb-eight-module-app', replay_sources + [
 with tempfile.TemporaryDirectory(prefix='c foundry assembled app ') as work:
     assert 'PASS TinyDB checkpoint 8' in run(app, cwd=work)
 print('PASS TinyDB eight-module assembled journey on the portability target')
+column_sources = replay_sources + [tinydb / '.reference' / 'app.c',
+    tinydb / '.reference' / 'column.c', tinydb / 'column-tests.c']
+for variant, defines in [('automatic', ()), ('forced-portable', ('DB_COLUMN_FORCE_PORTABLE',))]:
+    column = compile_sources('tinydb-nine-module-column-'+variant, column_sources,
+                             defines=defines, includes=[tinydb])
+    with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:
+        assert 'PASS TinyDB checkpoint 9' in run(column, cwd=work)
+print('PASS TinyDB nine-module copied column journey, auto and forced portable')

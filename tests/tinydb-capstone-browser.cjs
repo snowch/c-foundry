@@ -7,7 +7,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await page.goto(url+'#/chapter/tables/1');
   const draft='// separate reading draft\nint main(void){return 0;}';await page.locator('#editor').fill(draft);
   await page.goto(url+'#/part/5');const entry=page.locator('#foundry-lab-page a[href="#/capstone"]');
-  await expect(entry).toHaveText('Your TinyDB project: checkpoints 1–8');await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
+  await expect(entry).toHaveText('Your TinyDB project: checkpoints 1–9');await entry.focus();await page.keyboard.press('Enter');await page.waitForURL('**/#/capstone');
   const cap=page.locator('#capstone-view'),heading=cap.locator('h1'),answer=cap.getByText('Compare your prediction',{exact:true});
   await expect(heading).toBeFocused();await expect(heading).toHaveText('Build your TinyDB project');
   await expect(page.locator('#course-breadcrumbs [aria-current]')).toHaveText('Build your TinyDB project');
@@ -16,6 +16,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await expect(cap.getByRole('heading',{name:'8. Assemble the TinyDB application — available',exact:true})).toBeVisible();await expect(cap.getByRole('heading',{name:/planned integration/})).toHaveCount(0);
   await expect(cap.getByRole('heading',{name:'Checkpoint 7: replay complete transactions',exact:true})).toBeVisible();
   await expect(cap.getByRole('heading',{name:'Checkpoint 8: assemble your application',exact:true})).toBeVisible();
+  await expect(cap.getByRole('heading',{name:'Checkpoint 9: filter copied columns',exact:true})).toBeVisible();
   const milestones=cap.locator('.milestones');
   await milestones.getByRole('link',{name:'transactions and recovery',exact:true}).click();
   await page.waitForURL('**/#/chapter/recovery');

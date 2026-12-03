@@ -196,3 +196,13 @@ orchestration policies. No learner source is overwritten. The browser checks
 actual launch context for app.c, literal predictions, exact draft export and
 current-version offline recovery. Native/guest/portable checks and genuine
 eight-module archive recovery remain required independent merge gates.
+
+## Checkpoint 9 — copied columns and inclusive selection
+
+Refs #13 [prepared columnar contract](https://github.com/snowch/c-foundry/issues/13#issuecomment-7348632714), [SIMD applications](https://github.com/snowch/c-foundry/pull/128) and [accepted Contents](https://github.com/snowch/c-foundry/issues/13#issuecomment-7378044283). This is the whole Chapter 43 follow-up, not a new SQL parser or second backend. All three accepted original C examples and edited outputs remain unchanged; the new reading passages and practice connect each mechanism to the ninth learner-owned module.
+
+The column snapshot validates the actual initialized table and copies IDs and scores in insertion order. Independent literal caller checks masks 5,11,1, indices 0,2,4,5,7,8, complete IDs and sum 525; a changed table leads to a fresh sum 625 but leaves the earlier copy unchanged. Empty, short and full batches, all/no matches, domain endpoints, duplicate/invalid IDs, malformed names and invalid scores/thresholds retain separate initialized outputs on failure. The reference can compile SSE2 only on the x86-64 baseline and uses a scalar tail; the portable path is always usable, including a forced-portable build. Neither vector width nor generated instructions establish speed.
+
+Actual local GCC 14.2.0 (Debian 14.2.0-19), target x86_64-linux-gnu, C17 `-O2 -S` emitted `pcmpgtd` and `movmskps` in the automatic reference. The same command with `-DDB_COLUMN_FORCE_PORTABLE` emitted neither of these instructions. This is local compiler evidence, not a universal code-generation claim or physical timing. The independent caller and scratch negative controls compare actual normal/forced-portable results rather than assume a path passes. Local Clang was unavailable; hosted native and real guest GCC/Clang, portability/exchange and fresh offline cumulative nine-module archive restoration remain required.
+
+The new capstone inventory and exact column delta preserve the prior eight-module and profile-only decisions; Chapter 43 prior original/replacement pairs remain intact with appended reviewed sentences. The cumulative Linux guest runs each selected learner/reference project separately and restores the edited ninth module in a fresh offline guest along with the eight prior ones. Current named Contents receives the real checkpoint heading; no extra reading/practice marks. No old-version migration or physical-device claims.
