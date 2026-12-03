@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 128,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T17:26:38.420Z",
+  "epoch": 129,
+  "status": "RUNNING",
+  "run_id": "implementation-2026-12-03T18:02:55.949Z",
   "role": "implementation",
-  "started_at": "2026-12-03T17:26:38.420Z",
-  "heartbeat_at": "2026-12-03T17:44:12.075Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T17:44:12.075Z",
-  "outcome": "Checkpoint #130 accepted. Owner SIMD-before-Advanced-TinyDB reorder implemented PR #131 exact 946ca0acc8e220c06ed2ee6bd4ab8f86a022f9bc on accepted main; static commands, GCC both parts, browser route/SIMD and exact build pass. CI 47165629538 in progress, independent review pending. #104 actual cancellation evidence recorded; D\u2013G dependent packages prepared.",
+  "started_at": "2026-12-03T18:02:55.949Z",
+  "heartbeat_at": "2026-12-03T18:02:55.949Z",
+  "expires_at": "2026-12-03T18:22:55.949Z",
+  "finished_at": null,
+  "outcome": "Package C implementation on accepted main",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -468,5 +468,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T17:44:12.075Z"
+  "updated_at": "2026-12-03T18:02:55.949Z"
 }
