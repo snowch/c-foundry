@@ -43,7 +43,7 @@
     "Investigate C standards, numeric limits, compiler differences and portable file formats.",
     "Use Browser Linux to coordinate real C threads with locks, condition variables and atomic operations.",
     "Extend bounded database models for multiple clients, isolation, snapshots, queries and storage maintenance.",
-    "Trace SIMD lanes, inspect compiler choices, and build bounded integer and floating-point reference loops.",
+    "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
   ];
   const compactSummaries = [
     "Programs, documentation, values, loops, functions, arrays and strings.",
@@ -55,7 +55,7 @@
     "C standards, numeric limits and portability.",
     "Threads, locks, condition variables and atomics.",
     "Isolation, snapshots and advanced TinyDB models.",
-    "Lanes, compiler evidence, memory bounds, masks and reductions.",
+    "Lanes, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch.",
   ];
   const companionCourses = [
     ["Systems From Scratch", "https://snowch.github.io/computer-systems/", "Connect C to machine execution and performance.", "Suggested after Part 1."],
@@ -120,13 +120,58 @@
       localStorage.setItem("c-foundry:hub:last-lesson", id);
     } catch {}
   }
+  // A learning-path entry is a link to accepted content, not a second reading.
+  // Titles and embedded anchors come from the actual model metadata; checkpoint
+  // titles and IDs come from their existing headings. Only grouping is authored here.
+  const machineGroups = [
+    ["fundamentals","C source, data and instructions",["build","width","pointer","stride","layout","call"]],
+    ["execution","CPU execution and scheduling",["branch","loop","predictor","pipeline","simd"]],
+    ["memory","Memory hierarchy and virtual addresses",["locality","cache-geometry","virtual","tlb"]],
+    ["multicore","Multicore, coherence and ordering",["coherence"]]
+  ].map(([id,title,keys])=>({id,title,entries:keys.flatMap(key=>{
+    const spec=window.cMachine?.slices?.[key];
+    if(!spec)return [];
+    return [{key,title:spec.title+(key==="pipeline"?" · out-of-order execution and retirement":""),href:"#/architecture/"+key,anchor:spec.anchor}];
+  })}));
+  const multicore=window.cMulticore;
+  // The accepted introduction already names the multicore destination.
+  // Reuse its link text without rendering or mounting the multicore models.
+  const machineIntro=document.createElement("template");
+  if(multicore&&window.cMachine)machineIntro.innerHTML=window.cMachine.render();
+  const multicoreTitle=machineIntro.content.querySelector('a[href="#/architecture/multicore"]')?.textContent;
+  const multicoreEntries=Object.entries(multicore?.specs||{}).map(([key,spec])=>({
+    key,title:(key==="contexts"?"SMT: ":"")+spec.title,href:"#/architecture/multicore",anchor:spec.anchor
+  }));
+  const modelEntries=[...machineGroups.flatMap(g=>g.entries),...multicoreEntries];
+  const checkpoints=[...document.querySelectorAll("#capstone-view .capstone-checkpoint h2[id]")].map(heading=>({
+    title:heading.textContent,href:"#/capstone/"+heading.id
+  }));
+  function learningPathHtml(){
+    const architecture=window.cMachine;
+    const groups=machineGroups.filter(g=>g.entries.length||g.id==="multicore"&&multicoreEntries.length);
+    const embeddedLink=entry=>{
+      const [chapterId,topicId]=entry.anchor.split("/");
+      const chapter=COURSE.chapters.find(c=>c.id===chapterId),topic=chapter?.topics.find(t=>t.id===topicId);
+      return '<a class="learning-prerequisite" href="#/chapter/'+escape(entry.anchor)+'">C lesson: '+escape(topic?.title||entry.anchor)+'</a>';
+    };
+    const arch=architecture?'<details class="learning-path" data-learning-path="architecture"><summary>Computer architecture · machine execution</summary><p>Explore the models alongside their C lessons. Model checks are separate from reading progress.</p><a data-path-destination href="#/architecture">'+escape(architecture.introduction.title)+'</a>'+
+      groups.map(g=>'<details class="learning-path-group" data-path-group="'+g.id+'"><summary>'+escape(g.title)+'</summary><ul>'+g.entries.map(e=>'<li><a data-path-destination href="'+e.href+'">'+escape(e.title)+'</a>'+embeddedLink(e)+'</li>').join("")+
+        (g.id==="multicore"&&multicoreEntries.length?'<li><a data-path-destination href="#/architecture/multicore">'+escape(multicoreTitle)+'</a><ul>'+multicoreEntries.map(e=>'<li><a href="#/chapter/'+escape(e.anchor)+'">'+escape(e.title)+' (embedded C lesson)</a></li>').join("")+'</ul></li>':"")+'</ul></details>').join("")+
+      '<p><a href="#/part/10">SIMD in C: foundations and applications (Part 10)</a></p></details>':"";
+    const project=checkpoints.length?'<details class="learning-path" data-learning-path="tinydb"><summary>Your learner-owned TinyDB project</summary><p>Follow the cumulative project in Browser Linux. These links do not mark readings or checkpoints complete.</p><a data-path-destination href="#/capstone">TinyDB project overview</a><ol>'+checkpoints.map(c=>'<li><a data-path-destination href="'+escape(c.href)+'">'+escape(c.title)+'</a></li>').join("")+'</ol></details>':"";
+    return '<section class="learning-paths" aria-label="Learning paths"><h2>Learning paths</h2>'+arch+project+'</section>';
+  }
+  function chapterModels(chapter){
+    const entries=modelEntries.filter(e=>e.anchor.split("/")[0]===chapter.id);
+    return entries.length?'<div class="chapter-model-links"><strong>Machine topics in this chapter</strong>'+entries.map(e=>'<a href="'+e.href+'">'+escape(e.title)+'</a>').join("")+'</div>':"";
+  }
   const initialResume = $("course-start-link").getAttribute("href"),
     initialContinue = $("course-start-link").textContent.includes("Continue");
   const cover = $("curriculum-view").querySelector(".course-cover"),
     choices = $("curriculum-view").querySelector(".course-outline"),
     art = cover.querySelector("figure");
   choices.innerHTML =
-    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">New to C? Start with Part 1 and work through the parts in order.</p><div class="foundry-lab-grid" id="course-cards"></div>' + companions();
+    '<div class="hub-heading"><h2 id="course-outline-title" tabindex="-1">Choose a part</h2><p id="hub-count"></p></div><p class="course-hierarchy-note">New to C? Start with Part 1 and work through the parts in order.</p><div class="foundry-lab-grid" id="course-cards"></div>' + learningPathHtml() + companions();
   const partPage = document.createElement("section");
   partPage.id = "foundry-lab-page";
   $("curriculum-view").append(partPage);
@@ -185,6 +230,7 @@
       partPage.querySelectorAll('.part-chapter').forEach((section,index)=>{
         const chapter=COURSE.chapters.find(c=>c.id===part.chapters[index].id);
         section.insertAdjacentHTML('beforeend','<p class="outline-practice">Practice: '+authoredLessons.practices(chapter).map(p=>`<a href="${p.href}" data-completed="${practiceCompletion.isDone(p.id)}">${escape(p.title)}${practiceCompletion.isDone(p.id)?'<span class="practice-tick"> · ✓ Practice marked complete</span>':''}</a>`).join(' · ')+'</p>');
+        section.insertAdjacentHTML('beforeend',chapterModels(chapter));
       });
       const previous = courseParts[part.number - 2],
         next = courseParts[part.number];
@@ -263,13 +309,13 @@
     // Native disclosure groups keep one part and one chapter per part open.
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
-      `<div class="course-part-list">${courseParts.map(p=>`
+      learningPathHtml()+`<div class="course-part-list">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}">
           <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
           <div class="outline-part-body"><a class="outline-part-overview" href="${p.href}">Part overview ${materialSymbol('chevron_right')}</a>
           <div class="course-chapter-list">${p.chapters.map(c=>{
             const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
-            return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol><a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
+            return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
           }).join('')}</div></div>
         </details>`).join('')}</div><details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
     const partNodes = [...contents.querySelectorAll('.outline-part')];
@@ -311,6 +357,13 @@
         entry.node.open=entry.chapter===active;
       });
       contents.querySelector('.outline-workspaces').open=false;
+      for(const detail of contents.querySelectorAll('[data-learning-path]')){
+        const active=(current.segments[0]==="architecture"&&detail.dataset.learningPath==="architecture")||
+          (current.segments[0]==="capstone"&&detail.dataset.learningPath==="tinydb");
+        detail.open=active;
+        for(const group of detail.querySelectorAll('[data-path-group]'))
+          group.open=active&&[...group.querySelectorAll('[data-path-destination]')].some(a=>a.getAttribute("href")===location.hash);
+      }
     }
     const scoped=current.part?current.part.lessons:courseParts.flatMap(p=>p.lessons);
     const progress=(current.part?"Part "+current.part.number:"Course")+
@@ -331,6 +384,9 @@
     }
     const currentOverview=current.segments[0]==='lab'?current.part?.href:location.hash;
     for(const {href,link} of outlineOverviews)setCurrent(link,href===currentOverview);
+    for(const link of contents.querySelectorAll('[data-path-destination]'))
+      setCurrent(link,link.getAttribute('href')===location.hash);
+
   }
   button.onclick = () => {
     const opening = $("course-contents").hidden;
@@ -346,7 +402,8 @@
       const heading = [
         ...document.querySelectorAll("main>section:not([hidden]) h1"),
       ].find((node) => !node.closest("[hidden]"));
-      heading?.focus({ preventScroll: true });
+      const checkpoint=checkpoints.find(c=>c.href===link.hash);
+      (checkpoint?document.getElementById(checkpoint.href.split("/").at(-1)):heading)?.focus({ preventScroll: true });
     }
   });
   row.addEventListener("keydown", (event) => {
@@ -391,6 +448,9 @@
       });
     else if (current.practice)
       crumbs.push({ title: current.practice.project ? "Chapter practice" : "Practice: " + current.practice.title });
+    else if(current.segments[0]==="capstone"&&current.segments[1]&&checkpoints.some(c=>c.href===location.hash)){
+      crumbs.push({title:"TinyDB project",href:"#/capstone"},{title:checkpoints.find(c=>c.href===location.hash).title});
+    }
     else if (!current.part && current.segments[0] !== "course")
       crumbs.push({
         title:

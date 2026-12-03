@@ -167,3 +167,20 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .companion-link:hover h3,.companion-link:focus-visible h3{text-decoration:underline}
 .companion-link p{font-size:1rem;line-height:1.42;margin:0}
 .companion-link .companion-status{font-size:.9rem;color:var(--muted);margin-top:auto}
+
+/* Named accepted learning paths: extra links, not extra completion counts. */
+.learning-paths{margin:16px 0 24px;min-width:0}
+.learning-paths>h2{font-size:20px;margin:0 0 8px}
+.learning-path,.learning-path-group{border:1px solid var(--line);border-radius:8px;padding:0;margin:8px 0;background:transparent}
+.learning-path>summary,.learning-path-group>summary{min-height:44px;display:list-item;align-content:center;padding:12px 16px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.learning-path[open]>summary,.learning-path-group[open]>summary{background:var(--soft)}
+.learning-path>p,.learning-path>a,.learning-path>ol,.learning-path-group{margin-inline:12px}
+.learning-path ul,.learning-path ol{padding-inline-start:24px;margin-block:8px}
+.learning-path li{min-width:0;overflow-wrap:anywhere;margin:4px 0}
+.learning-path a,.chapter-model-links a{display:block;min-height:44px;padding:8px 4px;align-content:center;overflow-wrap:anywhere}
+.learning-path a.learning-prerequisite{font-size:14px;color:var(--muted);padding-block:8px}
+.learning-path a[aria-current="page"]{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent);font-weight:600}
+.chapter-model-links{border-top:1px solid var(--line);padding:8px 12px;margin:8px 0;font-size:15px}
+.chapter-model-links strong{display:block;margin-block:4px;font-size:14px;color:var(--muted)}
+#capstone-view .capstone-checkpoint h2[id]{scroll-margin-top:120px}
+@media(max-width:560px){.learning-path>summary,.learning-path-group>summary{padding:12px}.learning-path>p,.learning-path>a,.learning-path>ol,.learning-path-group{margin-inline:8px}.learning-path ul,.learning-path ol{padding-inline-start:18px}}

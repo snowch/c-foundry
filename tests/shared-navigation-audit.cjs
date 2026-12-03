@@ -2,6 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom'),{execFileSync}=require('node:child_process');
 const base='41ee6a890217e29f510f7bc10ba837b93011a5ce',file='docs/course-audit/shared-navigation.json';
 const sources=['material-symbols','lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','references','concepts','readings','lab-hub','course-presentation'];
+const machineSources=['machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence','locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui','architecture'];
 function inventory({baseline=false,mutation=null,short=false}={}){
  const read=path=>{let s=baseline?execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:16*1024*1024}):fs.readFileSync(path,'utf8');if(mutation&&path===mutation[0]){assert.ok(s.includes(mutation[1]));s=s.replace(mutation[1],mutation[2]);}return s;};
  const dom=new JSDOM(read('dist/index.html'),{url:'https://example.test/#/course',runScripts:'outside-only'}),w=dom.window,d=w.document,rows={};
@@ -17,7 +18,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  }
  const q=s=>{const n=d.querySelector(s);assert.ok(n,s);return n;};
  walk('fallback',q('.topbar'),'header');walk('fallback',q('#course-drawer'),'legacy drawer shell');
- for(const name of sources.filter(name=>!(baseline&&name==="part10")))w.eval(read('dist/'+name+'.js'));
+ for(const name of sources.filter(name=>!(baseline&&name==="part10"))){if(!baseline&&name==='course-presentation')for(const machine of machineSources)w.eval(read('dist/'+machine+'.js'));w.eval(read('dist/'+name+'.js'));}
  const parts=w.COURSE.parts.map((title,i)=>({title,i,chapters:w.COURSE.chapters.filter(c=>c.part===i&&c.status==='ready')}));
  const lessons=p=>p.chapters.flatMap(c=>c.topics.map(t=>c.id+'/'+t.id));
  for(const p of parts)for(const c of p.chapters)w.practiceCompletion.register(w.authoredLessons.practices(c).map(p=>p.id));
@@ -35,7 +36,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  };
  const focusValue=()=>d.activeElement.getAttribute('href')||d.activeElement.id||
    (d.activeElement.matches('.outline-part > summary')?'part '+d.activeElement.parentElement.dataset.outlinePart:d.activeElement.tagName);
- const link=href=>[...d.querySelectorAll('#course-contents a[href]')].find(a=>a.getAttribute('href')===href);
+ const link=href=>[...d.querySelectorAll(modern?'#course-contents .outline-chapter-body > ol > li > a[href]':'#course-contents a[href]')].find(a=>a.getAttribute('href')===href);
  const chapter=c=>[...d.querySelectorAll('#course-contents .outline-chapter')].find(el=>el.querySelector('.outline-chapter-overview').hash==='#/chapter/'+c.id);
  function routeFields(hash){
   go(hash);walk(hash,q('.brand'),'brand');walk(hash,q('#course-breadcrumbs'),'breadcrumbs');
@@ -49,6 +50,7 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  if(modern){
   for(const p of parts)walk('active shell',partSummary(p.i),'part summary/'+(p.i+1));
   walk('active shell',q('.outline-workspaces'),'independent workspaces');
+ if(!baseline)walk('learning paths',q('#course-contents .learning-paths'),'drawer paths');
  }
  for(const p of short?parts.slice(0,1):parts){
   const hash='#/part/'+(p.i+1);routeFields(hash);routeFields('#/lab/'+(p.i+1));
@@ -98,9 +100,19 @@ function inventory({baseline=false,mutation=null,short=false}={}){
  lw.matchMedia=()=>({matches:false,addEventListener(){}});lw.scrollTo=()=>{};lw.confirm=()=>true;lw.Worker=class{postMessage(){}terminate(){}};
  for(const name of [...sources.slice(0,-2).filter(name=>!(baseline&&name==="part10")),'manual-pages','manuals','machine-evidence','build-evidence','call-evidence','loop-evidence','layout-evidence',...(baseline?[]:['locality-evidence','pipeline-evidence','scheduler-model','scheduler-evidence','scheduler-ui','simd-evidence','coherence-evidence','predictor-evidence','cache-geometry-model','cache-geometry-evidence','tlb-model','tlb-evidence','multicore-model','multicore-evidence','multicore-ui']),'architecture','visuals','execution','browser-linux','app','lab-hub','course-presentation'])lw.eval(read('dist/'+name+'.js'));
  const generic=['#/course','#/setup','#/workspace','#/linux','#/linux/first-program/'+encodeURIComponent('man 3 printf'),'#/capstone','#/tools/threadsanitizer','#/big-o','#/manual','#/manual/3','#/manual/missing','#/reference/missing','#/architecture',...Object.keys(lw.cMachine.slices).map(id=>'#/architecture/'+id),...(!baseline?['#/architecture/multicore']:[]),'#/not-a-route'];
+ if(!baseline)generic.push(...[...ld.querySelectorAll('#capstone-view .capstone-checkpoint h2[id]')].map(h=>'#/capstone/'+h.id));
  if(!short)generic.push(...Object.keys(lw.C_MANUAL_PAGES).map(id=>'#/manual/'+id),...Object.keys(lw.lessonReferences.catalog).map(id=>'#/reference/'+id));
  for(const hash of generic){
   lw.history.replaceState(null,'',hash);lw.dispatchEvent(new lw.Event('hashchange'));walk(hash+' generic route',ld.querySelector('#course-breadcrumbs'),'breadcrumbs');
+  if(!baseline&&(hash.startsWith('#/architecture')||hash.startsWith('#/capstone'))){
+   ld.querySelector('#course-menu-button').click();const paths=ld.querySelector('#course-contents .learning-paths');
+   // All names and destinations are inventoried once; route-specific audit
+   // records the actual disclosure/current state instead of duplicating prose.
+   const scope=hash+' learning path';
+   for(const detail of paths.querySelectorAll('[data-learning-path]'))add(scope,'path '+detail.dataset.learningPath+' open',detail.open,'state');
+   for(const group of paths.querySelectorAll('[data-path-group]'))add(scope,'group '+group.dataset.pathGroup+' open',group.open,'state');
+   const active=paths.querySelector('[aria-current="page"]');assert.ok(active,hash);walk(scope,active,'current named destination');
+  }
  }
  // The inactive legacy drawer is still rendered by the base app. Record its actual static navigation and per-chapter active rows.
  walk('fallback',ld.querySelector('#course-drawer'),'rendered drawer');

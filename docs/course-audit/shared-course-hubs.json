@@ -20285,7 +20285,7 @@
       "field": "outline/div[2]/article[9]/a[0]/p[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Lanes, compiler evidence, memory bounds, masks and reductions.",
+      "replacement": "Lanes, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch.",
       "disposition": "add",
       "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
@@ -20318,10 +20318,10 @@
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]@aria-labelledby",
+      "field": "outline/section[3]@aria-label",
       "kind": "label/link/state",
       "original": null,
-      "replacement": "companion-heading",
+      "replacement": "Learning paths",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
@@ -20330,378 +20330,1593 @@
       "field": "outline/section[3]/h2[0]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Companion courses",
+      "replacement": "Learning paths",
       "disposition": "add",
       "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/p[1]/#text[0]",
+      "field": "outline/section[3]/details[1]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Computer architecture · machine execution",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Explore the models alongside their C lessons. Model checks are separate from reading progress.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C and the machine that executes it",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C source, data and instructions",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/build",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Separate compilation: from C files to a running program",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[0]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/larger-programs/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[0]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Header files and separate compilation",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/width",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Integer width: the same byte, signed or unsigned",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[1]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/values/5",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[1]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Integer ranges, signed overflow, and unsigned arithmetic",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/pointer",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Pointer: address, load, add, store",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[2]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/pointers/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[2]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Addresses, dereferencing, and null pointers",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[3]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/stride",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[3]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Array: element index, byte stride, load",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/pointers/3",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Arrays, pointers, and pointer arithmetic",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[4]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/layout",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[4]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Struct layout: member offsets, alignment and record stride",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/structured-data/3",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[5]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/call",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[5]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Function calls: argument, return address and result",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[5]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/functions/2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[3]/ul[1]/li[5]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Passing arguments by value",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "CPU execution and scheduling",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/branch",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Branch: compare, next instruction, return",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[0]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/control-flow/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[0]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: if, else, and switch",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/loop",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Loop control: comparison, backedge and accumulated result",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[1]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/control-flow/3",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[1]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: for and while loops",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/predictor",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Branch prediction: one-bit and two-bit state",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[2]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/control-flow/4",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[2]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: break and continue",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[3]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/pipeline",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[3]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Instruction dependencies: latency and throughput · out-of-order execution and retirement",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/execution/5",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Simple aggregation",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[4]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/simd",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[4]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SIMD: compare four scores and select rows",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/execution/2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[4]/ul[1]/li[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Filtering with WHERE",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Memory hierarchy and virtual addresses",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/locality",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Cache lines: traversal order and spatial locality",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[0]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/execution/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[0]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Table scans",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/cache-geometry",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Cache geometry: sets, ways and miss types",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[1]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/structured-data/3",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[1]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/virtual",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Virtual addresses: pages, mappings and permissions",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[2]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/allocation/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[2]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Stack storage and heap allocation",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[3]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/tlb",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[3]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Two-level translation and a teaching TLB",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[3]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/allocation/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[5]/ul[1]/li[3]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Stack storage and heap allocation",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Multicore, coherence and ordering",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/coherence",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Atomics: cache-line ownership and false sharing",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[0]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/atomics/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[0]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "C lesson: Atomic operations and happens-before relationships",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/multicore",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Multicore: execution, memory placement and ordering",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/threads/1",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SMT: Hardware contexts and shared execution (embedded C lesson)",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/coordination/2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "NUMA and first-touch placement (embedded C lesson)",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/chapter/atomics/2",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/details[6]/ul[1]/li[1]/ul[1]/li[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Store buffers, ordering and barriers (embedded C lesson)",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/p[7]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/part/10",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[1]/p[7]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SIMD in C: foundations and applications (Part 10)",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/summary[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Your learner-owned TinyDB project",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/p[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Follow the cumulative project in Browser Linux. These links do not mark readings or checkpoints complete.",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "TinyDB project overview",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[0]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-one",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[0]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 1: build your owned table",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[1]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-two",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[1]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 2: parse and execute two statements",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[2]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-three",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[2]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 3: save and load portable rows",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[3]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-four",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[3]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 4: organize packed pages",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[4]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-five",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[4]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 5: find rows by key",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[5]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-six",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[5]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 6: choose a row access path",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[6]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-seven",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[6]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 7: replay complete transactions",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[7]/a[0]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-eight",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[3]/details[2]/ol[3]/li[7]/a[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Checkpoint 8: assemble your application",
+      "disposition": "add",
+      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[4]@aria-labelledby",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "companion-heading",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[4]/h2[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Companion courses",
+      "disposition": "add",
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/course",
+      "field": "outline/section[4]/p[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Optional C-based courses. Online links open in a new tab; they are not included in C Foundry’s offline copy or progress.",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]@aria-labelledby",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-title-0",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]@aria-describedby",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]@aria-describedby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-details-0 companion-status-0",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]@href",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "https://snowch.github.io/computer-systems/",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]@target",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]@target",
       "kind": "label/link/state",
       "original": null,
       "replacement": "_blank",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]@rel",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]@rel",
       "kind": "label/link/state",
       "original": null,
       "replacement": "noopener noreferrer",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]/h3[1]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]/h3[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Systems From Scratch",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]/p[3]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Connect C to machine execution and performance. Suggested after Part 1.",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[1]/a[0]/p[5]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[1]/a[0]/p[5]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Online · new tab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]@aria-labelledby",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-title-1",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]@aria-describedby",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]@aria-describedby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-details-1 companion-status-1",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]@href",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "https://snowch.github.io/c-linux-systems-lab/",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]@target",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]@target",
       "kind": "label/link/state",
       "original": null,
       "replacement": "_blank",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]@rel",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]@rel",
       "kind": "label/link/state",
       "original": null,
       "replacement": "noopener noreferrer",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]/h3[1]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]/h3[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "C Linux Systems Lab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]/p[3]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Explore files, processes, memory and threads. Suggested after Part 2.",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[3]/a[0]/p[5]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[3]/a[0]/p[5]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Online · new tab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]@aria-labelledby",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-title-2",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]@aria-describedby",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]@aria-describedby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-details-2 companion-status-2",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]@href",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "https://snowch.github.io/c-network-programming-lab/",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]@target",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]@target",
       "kind": "label/link/state",
       "original": null,
       "replacement": "_blank",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]@rel",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]@rel",
       "kind": "label/link/state",
       "original": null,
       "replacement": "noopener noreferrer",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]/h3[1]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]/h3[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "C Network Programming Lab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]/p[3]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Learn sockets, TCP, UDP and message framing. Suggested after Part 2.",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[5]/a[0]/p[5]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[5]/a[0]/p[5]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Online · new tab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]@aria-labelledby",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-title-3",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]@aria-describedby",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]@aria-describedby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-details-3 companion-status-3",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]@href",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "https://snowch.github.io/xv6-lab/",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]@target",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]@target",
       "kind": "label/link/state",
       "original": null,
       "replacement": "_blank",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]@rel",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]@rel",
       "kind": "label/link/state",
       "original": null,
       "replacement": "noopener noreferrer",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]/h3[1]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]/h3[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "xv6 Lab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]/p[3]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Read and explore a small teaching operating system in C. Suggested after Part 1.",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[7]/a[0]/p[5]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[7]/a[0]/p[5]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Online · new tab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]@aria-labelledby",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]@aria-labelledby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-title-4",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]@aria-describedby",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]@aria-describedby",
       "kind": "label/link/state",
       "original": null,
       "replacement": "companion-details-4 companion-status-4",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]@href",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]@href",
       "kind": "label/link/state",
       "original": null,
       "replacement": "https://snowch.github.io/c-linux-device-driver-lab/",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]@target",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]@target",
       "kind": "label/link/state",
       "original": null,
       "replacement": "_blank",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]@rel",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]@rel",
       "kind": "label/link/state",
       "original": null,
       "replacement": "noopener noreferrer",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]/h3[1]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]/h3[1]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Introduction to Linux Device Drivers in C",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]/p[3]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]/p[3]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Explore kernel interfaces with synthetic devices. Suggested after C Linux Systems Lab.",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
     },
     {
       "route": "#/course",
-      "field": "outline/section[3]/div[2]/article[9]/a[0]/p[5]/#text[0]",
+      "field": "outline/section[4]/div[2]/article[9]/a[0]/p[5]/#text[0]",
       "kind": "interface",
       "original": null,
       "replacement": "Online · new tab",
       "disposition": "add",
-      "rationale": "Optional C companion courses are online external destinations, not core part progress; check titles, suggested preparation, destinations and new-tab labels."
+      "rationale": "Use one native card link with part number/title and accessible topic, scope and reading-mark context. Keep prerequisite detail on the destination part page."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[2]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[2]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/width",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[2]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Integer width: the same byte, signed or unsigned",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/branch",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Branch: compare, next instruction, return",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/loop",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Loop control: comparison, backedge and accumulated result",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/predictor",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[3]/div[4]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Branch prediction: one-bit and two-bit state",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/call",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/1",
+      "field": "part/section[1]/section[4]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Function calls: argument, return address and result",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/pointer",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Pointer: address, load, add, store",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/stride",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[1]/div[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Array: element index, byte stride, load",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/virtual",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Virtual addresses: pages, mappings and permissions",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/tlb",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[2]/div[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Two-level translation and a teaching TLB",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/layout",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Struct layout: member offsets, alignment and record stride",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/cache-geometry",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Cache geometry: sets, ways and miss types",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/build",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/2",
+      "field": "part/section[1]/section[4]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Separate compilation: from C files to a running program",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
       "route": "#/part/5",
@@ -20727,6 +21942,69 @@
       "kind": "interface",
       "original": null,
       "replacement": "— implement an owned table, two parsed statements, portable save/load, packed pages, ordered index, planning, recovery and a bounded assembled application.",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/pipeline",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Instruction dependencies: latency and throughput · out-of-order execution and retirement",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/simd",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SIMD: compare four scores and select rows",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[3]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/locality",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/5",
+      "field": "part/section[1]/section[4]/div[4]/a[3]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Cache lines: traversal order and spatial locality",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
@@ -20758,6 +22036,105 @@
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
     {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[1]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[1]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/multicore",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[1]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "SMT: Hardware contexts and shared execution",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[2]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[2]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/multicore",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[2]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "NUMA and first-touch placement",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[3]/div[4]/strong[0]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Machine topics in this chapter",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[3]/div[4]/a[1]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/coherence",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[3]/div[4]/a[1]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Atomics: cache-line ownership and false sharing",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[3]/div[4]/a[2]@href",
+      "kind": "label/link/state",
+      "original": null,
+      "replacement": "#/architecture/multicore",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
+      "route": "#/part/8",
+      "field": "part/section[1]/section[3]/div[4]/a[2]/#text[0]",
+      "kind": "interface",
+      "original": null,
+      "replacement": "Store buffers, ordering and barriers",
+      "disposition": "add",
+      "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
+    },
+    {
       "route": "#/part/10",
       "field": "part/section[0]/p[0]/#text[0]",
       "kind": "interface",
@@ -20780,7 +22157,7 @@
       "field": "part/section[0]/p[2]/#text[0]",
       "kind": "interface",
       "original": null,
-      "replacement": "Trace SIMD lanes, inspect compiler choices, and build bounded integer and floating-point reference loops.",
+      "replacement": "Trace SIMD lanes, inspect compiler choices, check bounded reductions, and apply data layout, selection and guarded dispatch.",
       "disposition": "add",
       "rationale": "Check part scope and prerequisite against the authored curriculum; preserve inherited chapter and lesson titles, actual routes and accessible labels."
     },
