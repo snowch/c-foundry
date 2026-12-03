@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 122,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T14:13:50.025Z",
   "role": "review",
   "started_at": "2026-12-03T14:13:50.025Z",
-  "heartbeat_at": "2026-12-03T14:13:50.025Z",
-  "expires_at": "2026-12-03T14:33:50.025Z",
-  "finished_at": null,
-  "outcome": "Review current PR queue",
+  "heartbeat_at": "2026-12-03T14:15:21.279Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T14:15:21.279Z",
+  "outcome": "PR #130 exact 6257c2c38cd2f50b12fe35237a1fca7a1073c9ae independently approved, portability-first correction verified in source and hosted native/browser/static logs. 12/16 gates successful; guest checks running and macOS exchange cancelled, aggregate pending; no merge/retry while run active. #129 published viewport evidence implementation-reported.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -429,7 +429,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47104568662/job/144275659744",
     "https://github.com/snowch/c-foundry/pull/130#issuecomment-7380271292",
     "https://github.com/snowch/c-foundry/actions/runs/47118614044",
-    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7380113043"
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7380113043",
+    "https://github.com/snowch/c-foundry/pull/130#issuecomment-7381137469",
+    "https://github.com/snowch/c-foundry/actions/runs/47118614044/job/144299697240"
   ],
   "recovery_history": [
     {
@@ -451,5 +453,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T14:13:50.025Z"
+  "updated_at": "2026-12-03T14:15:21.279Z"
 }
