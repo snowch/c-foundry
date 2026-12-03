@@ -2,15 +2,19 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 139,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T23:19:25.492Z",
   "role": "review",
   "started_at": "2026-12-03T23:19:25.492Z",
-  "heartbeat_at": "2026-12-03T23:19:25.492Z",
-  "expires_at": "2026-12-03T23:39:25.492Z",
-  "finished_at": null,
-  "outcome": "Review corrected PR #132",
-  "handoffs": [],
+  "heartbeat_at": "2026-12-03T23:22:02.040Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T23:22:02.040Z",
+  "outcome": "PR #132 exact 2b6ad4380d04ca4d64c162a5a53b1d00ac6102f6 corrected source preflight; independent byte-exact GCC/Clang 32-bit compilation, 64-bit execution and bounded mutants, hosted native/browser/architecture guest all pass (13/16 successful, cumulative guest running, macOS exchange cancelled, aggregate pending). #131 main deployment retry succeeded; served manifest inaccessible. No merge/retry while active.",
+  "handoffs": [
+    "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
+    "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
+    "https://github.com/snowch/c-foundry/actions/runs/47194634968/attempts/2"
+  ],
   "recovery_history": [
     {
       "revoked_run_id": "review-2026-11-30T19:13:27Z",
@@ -31,5 +35,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T23:19:25.492Z"
+  "updated_at": "2026-12-03T23:22:02.040Z"
 }
