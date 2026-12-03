@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 117,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-03T11:27:22.535Z",
-  "role": "implementation",
-  "started_at": "2026-12-03T11:27:22.535Z",
-  "heartbeat_at": "2026-12-03T11:27:35.044Z",
-  "expires_at": null,
-  "finished_at": "2026-12-03T11:27:35.044Z",
-  "outcome": "Verified #128 actual published identity and seven SIMD chapters in fresh/reloaded 390/820 Chromium; #129 source-approved 13/16 gates, structural gap still on predecessor; dependent registry work prepared",
+  "epoch": 118,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-03T12:19:19.055Z",
+  "role": "review",
+  "started_at": "2026-12-03T12:19:19.055Z",
+  "heartbeat_at": "2026-12-03T12:19:19.055Z",
+  "expires_at": "2026-12-03T12:39:19.055Z",
+  "finished_at": null,
+  "outcome": "Review #129 final exact-head gates and guarded merge",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -441,5 +441,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T11:27:35.044Z"
+  "updated_at": "2026-12-03T12:19:19.055Z"
 }
