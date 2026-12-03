@@ -1,1624 +1,289 @@
 {
-  "baseline": "f16294af5228bf13f061cab2c00700a8f4f6c2a4",
+  "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 48,
   "part": 10,
-  "reviewedItems": 114,
+  "reviewedItems": 327,
   "routes": {
-    "#/chapter/simd-reductions": {
-      "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
-      ],
-      "reviewedItems": 8
+    "#/chapter/isolation": {
+      "prerequisites": [],
+      "reviewedItems": 10
     },
-    "#/chapter/simd-reductions/1": {
+    "#/chapter/isolation/1": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "Read a two-field invariant and shared/exclusive lock scopes"
       ],
-      "reviewedItems": 34
+      "reviewedItems": 79
     },
-    "#/chapter/simd-reductions/2": {
+    "#/chapter/isolation/2": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "Track in-memory versions and preserved output"
       ],
-      "reviewedItems": 38
+      "reviewedItems": 91
     },
-    "#/chapter/simd-reductions/practice": {
+    "#/chapter/isolation/3": {
       "prerequisites": [
-        "#/chapter/simd-lanes",
-        "#/chapter/c-guarantees/8"
+        "Distinguish live statement and saved copy reads"
       ],
-      "reviewedItems": 34
+      "reviewedItems": 84
+    },
+    "#/chapter/isolation/practice": {
+      "prerequisites": [
+        "Compare precise bounded observations"
+      ],
+      "reviewedItems": 63
     }
   },
   "rationales": {
-    "chapter": "Widened integer accumulation, absent extrema, binary32 rounding and grouping scope.",
-    "navigation": "Register new chapter, readings and practice consistently in the current curriculum.",
-    "reference": "The included C references and optional documentation task support the lesson contract.",
-    "interaction": "Current rendered labels, feedback and source trace identify the original model and distinguish learner edits."
+    "retained": "The wording, example or label supports the stated objective and agrees with the lesson source.",
+    "chapter0": "Separate real lock invariant and sequential transaction models.",
+    "chapter1": "Verify actual reader sample counts and full allowed pairs, bounded final balances and no scheduling claim.",
+    "chapter2": "Check stale mismatch and saturation before writing; verify full state and current-version edit.",
+    "chapter3": "Compare actual statement and saved copy values with explicit versions, including same-value commit.",
+    "chapter4": "Exercise exact edits and name only tested isolation scope."
   },
   "evidence": {
-    "native": "Native mirrored source and independent literal original/edited outputs: tools/check_simd_foundations.py; actual local GCC -O0/-O2/-O3.",
-    "route": "Collected current route inventory and rendered fields by tests/course-audit.cjs; browser verification separately recorded.",
-    "reference": "Reference plan in dist/references.js and native chapter README; tests/references.cjs checks actual links.",
-    "review": "Authored reading and practice inspected against the literal C examples and lesson-specific numerical/bounds contracts."
+    "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
+    "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=10 checks native C output.",
+    "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
+    "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
+    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
   },
   "fields": [
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/part10.js",
-      "field": "intro",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Unlike elementwise operations, reductions combine values across elements."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Establish a scalar oracle and explicit numerical contract before grouping."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/part10.js",
-      "field": "outcomes.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Widen integer inputs before accumulation."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/part10.js",
-      "field": "outcomes.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Represent empty and nonempty min/max results explicitly."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/part10.js",
-      "field": "outcomes.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Explain why floating-point grouping can change a rounded result."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/course.js",
-      "field": "project",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Compare two grouping contracts with independent expected results."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/course.js",
-      "field": "title",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Reductions and numeric order"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions",
-      "source": "dist/course.js",
-      "field": "execution.reason",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/course.js",
-      "field": "topics.1.title",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Wide integer sum, minimum and maximum"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.intro",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "A sum merges several elements into one value; a lane operation does not automatically define the accumulator width."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.explanation",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "For this three-element fixture, uint64_t holds the sum of all uint32_t values."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The same guarantee requires a count bound in general."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Use a separate boolean result for an empty minimum or maximum instead of a sentinel that is also a valid value."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.code.output.line24",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "empty=%d sum=%\" PRIu64 \" unchanged=%d\\n"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.code.output.line26",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "sum=%\" PRIu64 \" min=%\" PRIu32 \" max=%\" PRIu32 \"\\n"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.expected",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "empty=1 sum=0 unchanged=1\nsum=8589934591 min=1 max=4294967295"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.walkthrough",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The two maxima contribute 8589934590; the middle value contributes 1."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The empty path sets sum to zero and leaves the extrema outputs unchanged."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.pitfall",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Converting a narrow already-wrapped sum to uint64_t cannot recover lost high bits."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "For arbitrary lengths, check accumulator range before summing."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.prediction",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Predict the sum and extrema separately, including the empty contract."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.question",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "What should the caller do with extrema when reduce returns false?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.choices.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Treat them as zero"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.choices.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Ignore them; no extrema exist"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.choices.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Treat 77 as the minimum"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The false result explicitly indicates absent extrema."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.tryit",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Change the middle 1 to 2."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict sum=8589934592 min=2 max=4294967295."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.floating.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Course notes: floating-point limits"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.floating.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Find precision, exponent-range, and subnormal-support macros."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.fixed.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Course notes: fixed-width integers"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "links.fixed.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check when exact-width types exist and which format macros match them."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "external.floating.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: floating-point limits"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/references.js",
-      "field": "external.fixed.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: fixed-width integers"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.empty",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No transfer check recorded."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.wrong",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not quite."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The false result explicitly indicates absent extrema."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.saved",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Transfer checked previously in this browser."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.correct",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Correct."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The false result explicitly indicates absent extrema."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "transfer.cleared",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No transfer check recorded."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/1",
-      "source": "dist/readings.js",
-      "field": "prediction.heading.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check your understanding"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/course.js",
-      "field": "topics.2.title",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Floating-point grouping and rounded results"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.intro",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Two parenthesizations of the same mathematical sum can round differently on real targets."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.explanation",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "On an implementation with binary32 float and round-to-nearest ties-to-even, 16777216 is exactly representable but 16777217 rounds to 16777216."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "This example uses volatile float intermediate objects so each grouping stores its intermediate in float."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "It checks the target format and rounding mode indicator before showing a comparison."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "See floating-point rounding."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line6",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "target outside example contract"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line16",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "left=%.0f right=%.0f\\n"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.expected",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "left=0 right=1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.walkthrough",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The left intermediate rounds away the 1 before cancellation."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The right intermediate is -16777215, exactly representable in binary32, so the final cancellation leaves 1."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "The format and rounding-mode guard checks radix, precision and rounding direction; the illustrated values assume ties-to-even, as on the tested targets."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.pitfall",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Do not use fast-math or claim a floating reduction is always associative."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Preserve the accumulator’s stated order or specify a justified numerical tolerance."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.prediction",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "On a binary32 ties-to-even target, predict the two displayed sums."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.question",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Can a regrouped floating reduction be assumed bitwise identical?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.choices.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Yes"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.choices.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Rounding happens at intermediate operations, so regrouping can change the result."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.tryit",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "native",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Change x to 8.0f and z to -8.0f."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict left=1 right=1."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Restore the original values."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "links.floating.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Course notes: floating-point limits"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "links.floating.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Find precision, exponent-range, and subnormal-support macros."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "links.fixed.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Course notes: fixed-width integers"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "links.fixed.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check when exact-width types exist and which format macros match them."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "external.floating.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: floating-point limits"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "external.fixed.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: fixed-width integers"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.question",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Why is the mathematical associative law not enough for float operands?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.answer",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Floating-point operations can round at intermediate steps, so different groupings can produce different rounded results on the same target."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/readings.js",
-      "field": "transfer.empty",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No transfer check recorded."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/readings.js",
-      "field": "transfer.wrong",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Not quite."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Rounding happens at intermediate operations, so regrouping can change the result."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/readings.js",
-      "field": "transfer.saved",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Transfer checked previously in this browser."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/readings.js",
-      "field": "transfer.correct",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Correct."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Rounding happens at intermediate operations, so regrouping can change the result."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/readings.js",
-      "field": "transfer.cleared",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No transfer check recorded."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/2",
-      "source": "dist/readings.js",
-      "field": "prediction.heading.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check your understanding"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.goal",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Compare two grouping contracts with independent expected results."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.tasks.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Run the wide integer and grouping examples unchanged."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.tasks.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Add the empty input case to your own reduction tests."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.tasks.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "In the floating example change x to 8.0f and z to -8.0f."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict both groupings for the documented binary32 target."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.checks.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The wide unsigned sum is 8589934591."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.checks.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Empty has sum zero and no minimum or maximum."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.checks.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/part10.js",
-      "field": "project.example",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "simd-reductions-2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.0",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Chapter 48 · Practice"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.h1.1",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Compare two grouping contracts with independent expected results"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.2",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Extend the example from Floating-point grouping and rounded results."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The tasks below are changes for you to make; the page does not implement them automatically."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.3",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Floating-point grouping and rounded results"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.h2.4",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Your task"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.5",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Run the wide integer and grouping examples unchanged."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.6",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Add the empty input case to your own reduction tests."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.7",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "In the floating example change x to 8.0f and z to -8.0f."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Predict both groupings for the documented binary32 target."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.h2.8",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Implement your changes"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.9",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The editor continues your saved draft of the chapter example."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Changes here also appear when you return to that lesson."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Edit the source, choose Run code, and inspect Console."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Use Input for any test input your program reads."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.h2.10",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check your work"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.11",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The wide unsigned sum is 8589934591."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.12",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Empty has sum zero and no minimum or maximum."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.li.13",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.p.14",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The original example’s output is a baseline, not a test of your extension."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Run the cases above and compare their results with your expectations."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.label.15",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Mark practice complete"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.nav.17.aria-label",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Lesson sequence"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.18",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "PreviousFloating-point grouping and rounded results"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-reductions/practice",
-      "source": "dist/readings.js",
-      "field": "project.a.19",
-      "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Next lesson · Chapter 49Rows and contiguous columns"
-        ]
-      ]
-    }
+    {"route": "#/chapter/isolation", "source": "dist/part9.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Specify what readers may observe before changing locks.", "Test precise isolation guarantees before naming a database isolation level."], ["s2", "rewrite", "Race freedom and transaction isolation are related but different contracts.", "Use an actual POSIX reader/writer lock for one two-field invariant, then deterministic sequential schedules for stale version rejection and copied snapshots."], ["a3", "add", null, "The examples do not implement a full transactional database."]]},
+    {"route": "#/chapter/isolation", "source": "dist/part9.js", "field": "outcomes.0", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Protect multi-field invariants with reader/writer locking.", "Protect multi-field invariants with reader/writer locking."]]},
+    {"route": "#/chapter/isolation", "source": "dist/part9.js", "field": "outcomes.1", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Detect stale writes rather than losing updates.", "Detect stale writes rather than losing updates."]]},
+    {"route": "#/chapter/isolation", "source": "dist/part9.js", "field": "outcomes.2", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Distinguish statement visibility from repeatable transaction snapshots.", "Distinguish statement visibility from repeatable transaction snapshots."]]},
+    {"route": "#/chapter/isolation", "source": "dist/course.js", "field": "project", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Specify the behavior of concurrent reads before changing the locking strategy.", "Specify the behavior of concurrent reads before changing the locking strategy."]]},
+    {"route": "#/chapter/isolation", "source": "dist/course.js", "field": "title", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Concurrent readers and isolation", "Concurrent readers and isolation"]]},
+    {"route": "#/chapter/isolation", "source": "dist/course.js", "field": "execution.reason", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Run compatible examples inline.", "Run compatible examples inline."], ["s2", "pass", "Use the Browser Linux terminal for the chapter project, full compiler tools, or Linux APIs.", "Use the Browser Linux terminal for the chapter project, full compiler tools, or Linux APIs."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/course.js", "field": "topics.1.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Reader/writer locking", "Reader/writer locking"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Reader/writer locking permits simultaneous readers while excluding a writer from protected state.", "Reader/writer locking permits simultaneous readers while excluding a writer from protected state."], ["s2", "pass", "Every access must follow the same protocol.", "Every access must follow the same protocol."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "The account transfer updates two fields under an exclusive lock; readers compute their sum under a shared lock.", "A writer obtains an exclusive lock covering both field updates; two readers obtain shared locks and copy both balances within one acquisition."], ["s2", "rewrite", "No reader may observe the half-completed transfer.", "A shared lock excludes an exclusive holder but can coexist with other shared holders."], ["s3", "rewrite", "The test verifies an invariant rather than a particular scheduling order.", "Each reader writes only its own result object."], ["s4", "rewrite", "Lock fairness and starvation behavior depend on the implementation and policy, not merely the use of a reader/writer lock.", "Every observed pair must be either the initial balances or the complete one-unit transfer, and the total must stay constant."], ["a5", "add", null, "The writer repeats 1000 alternating bounded transfers so the final pair returns to the start."], ["a6", "add", null, "Main reads both results and final account only after all joins."], ["a7", "add", null, "The stated initial values and prescribed edit keep all arithmetic representable."], ["a8", "add", null, "After all joins, a separate actual controlled sequence reads only a=100 under one read acquisition, releases it, performs the complete transfer under the write lock to (99,1), then reads only b=1 under a different read acquisition."], ["a9", "add", null, "Combining those two individually locked values gives101 although no ordinary data race happened."], ["a10", "add", null, "One paired acquisition before or after the transfer observes (100,0) or (99,1), both total100."], ["a11", "add", null, "The controlled sequence is executed by main, not an observed concurrent scheduler trace."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.line53", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "Deterministic separate lock intervals; no concurrent unlocked accesses."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line10", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "thread error %d\\n"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line50", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "observations=%zu consistent=%d final_a=%d final_b=%d final_total=%d\\n"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line66", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "separate_reads=%d,%d mixed_total=%d paired_after=%d,%d paired_total=%d\\n"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.expected", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "consistent=1 final_total=100", "observations=2000 consistent=1 final_a=100 final_b=0 final_total=100\nseparate_reads=100,1 mixed_total=101 paired_after=99,1 paired_total=100"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.walkthrough", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "After joins there is no concurrent access, so main can read the final total directly.", "There are 2000 actual paired observations (1000 per reader)."], ["s2", "rewrite", "During execution every account access follows the lock discipline.", "Every pair passes the full allowed-pair and total check."], ["a3", "add", null, "The final values return to 100,0."], ["a4", "add", null, "The model shows a protected critical section, not actual interleaving or measured simultaneous readers."], ["a5", "add", null, "The last line measures the separate acquisition example: mixed100+1=101, paired99+1=100."], ["a6", "add", null, "It demonstrates why race-free individual accesses do not guarantee a consistent paired observation."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.pitfall", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "Adding a read lock to only some readers leaves the overall shared-state contract broken.", "A reader/writer lock does not by itself give a multi-statement snapshot, fairness or writer-starvation guarantees."], ["a2", "add", null, "A writer must protect both writes and readers both reads with the same lock."], ["a3", "add", null, "Do not remove synchronization to demonstrate an invalid C race."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.question", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "What protects a reader from a half-completed transfer?", "What protects a reader from a half-completed transfer?"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.choices.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Holding the shared lock across both field reads", "Holding the shared lock across both field reads"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.choices.1", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Reading each field at unrelated times", "Reading each field at unrelated times"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.why", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "The invariant spans both fields and needs one consistent observation interval.", "The invariant spans both fields and needs one consistent observation interval."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.tryit", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "In native/examples/isolation-1/main.c, change Account account’s initial balances from 100, 0 to 90, 10.", "In Browser Linux select native/examples/isolation-1/main.c."], ["s2", "rewrite", "Repeat the terminal run.", "Change .a=100,.b=0 to .a=90,.b=10."], ["s3", "rewrite", "Why can consistent= and final_total= remain the same when the individual balances differ?", "Run edited source: observations=2000 consistent=1 final_a=90 final_b=10 final_total=100; separate_reads=90,11 mixed_total=101 paired_after=89,11 paired_total=100."], ["a4", "add", null, "Compare the two independent read acquisitions with one paired acquisition."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.runtime", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "native", "native"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.flags.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "-pthread", "-pthread"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.caption", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Controlled sequential lock intervals executed by main, not a concurrent scheduler trace"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.headings.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Step"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.headings.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Protected state"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.headings.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Observed value"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.0.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Read only a; release"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.0.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "100,0"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.0.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "a=100"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.1.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Complete write-locked transfer"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.1.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "99,1"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.1.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "—"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.2.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Read only b; release"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.2.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "99,1"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.2.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "b=1; mixed total101"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.3.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Read a and b together"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.3.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "99,1"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.3.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "paired total100"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.title", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "One lock protects the whole transfer", "One lock protects the whole transfer"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.caption", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Can a reader observe the state between the two field updates?", "Can a reader observe the state between the two field updates?"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.description", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "At the first transfer, accounts a and b start at 100 and 0.", "At the first transfer, accounts a and b start at 100 and 0."], ["s2", "pass", "With the writer lock held, decrementing a produces the intermediate state 99,0.", "With the writer lock held, decrementing a produces the intermediate state 99,0."], ["s3", "pass", "Incrementing b completes the transfer at 99,1.", "Incrementing b completes the transfer at 99,1."], ["s4", "pass", "A reader holding the required reader lock cannot overlap that writer critical section, so it cannot observe the intermediate total 99.", "A reader holding the required reader lock cannot overlap that writer critical section, so it cannot observe the intermediate total 99."], ["s5", "pass", "Before or after the transfer the protected total is 100.", "Before or after the transfer the protected total is 100."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.note", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "This shows the first transfer, not the final account values after all iterations.", "This shows the first transfer, not the final account values after all iterations."], ["s2", "pass", "Every participating reader and writer must use the same lock; no C data race is executed.", "Every participating reader and writer must use the same lock; no C data race is executed."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.before.label", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Before transfer", "Before transfer"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.before.value", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "a=100, b=0", "a=100, b=0"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.before.detail", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "total 100", "total 100"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.inside.0.label", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Decrement a", "Decrement a"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.inside.0.value", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "a=99, b=0", "a=99, b=0"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.inside.0.detail", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "intermediate total 99", "intermediate total 99"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.inside.1.label", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Increment b", "Increment b"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.inside.1.value", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "a=99, b=1", "a=99, b=1"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.inside.1.detail", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "complete total 100", "complete total 100"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.after.label", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "After unlock", "After unlock"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.after.value", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "a=99, b=1", "a=99, b=1"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/concepts.js", "field": "locked-transfer.data.after.detail", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "reader can observe total 100", "reader can observe total 100"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/references.js", "field": "links.isolation.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: isolation", "Course notes: isolation"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/references.js", "field": "links.isolation.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare committed visibility and snapshot behavior with the lesson’s explicit contract.", "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/references.js", "field": "external.isolation.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: isolation", "SQLite documentation: isolation"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/course.js", "field": "topics.2.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Lost updates and inconsistent reads", "Lost updates and inconsistent reads"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "An optimistic update can reject a stale read instead of silently overwriting a newer result.", "An optimistic update can reject a stale read instead of silently overwriting a newer result."], ["s2", "pass", "The version comparison and write must share one atomic critical section in concurrent use.", "The version comparison and write must share one atomic critical section in concurrent use."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "Two logical sessions read version one.", "Two logical sessions observe version 1 before either writes."], ["s2", "rewrite", "The first commits a new value and advances the version; the second is rejected when its observed version no longer matches.", "The first compare_commit succeeds and changes value to 11 and version to 2."], ["s3", "rewrite", "This deterministic sequential schedule models the conflict rule.", "The second still observes 1, so it rejects before writing; verify both fields against the saved post-first-commit state."], ["s4", "rewrite", "A threaded implementation must guard compare_commit with a mutex or an appropriate atomic state protocol, including version-wrap handling.", "A matching version at UINT_MAX also rejects before writing, rather than reusing an older unsigned version after wrap."], ["a5", "add", null, "This is a deterministic sequential model."], ["a6", "add", null, "A threaded implementation would have to serialize the comparison and both writes together under a mutex or equivalent state protocol, and define how to retire or replace saturated versions."], ["a7", "add", null, "Refreshing only the observed version in the edit demonstrates an intentional fresh write of a chosen value."], ["a8", "add", null, "If the proposed result was computed from stale data, a correct retry must reread the current value and recompute under the chosen conflict protocol."], ["a9", "add", null, "Making only version atomic would not make the compound value/version comparison and publication atomic."], ["a10", "add", null, "The separate actual retry fixture starts at10@1 and both intentions add1."], ["a11", "add", null, "One intention commits11@2; the other previously computed proposal11."], ["a12", "add", null, "Copy that committed state into two independent comparison branches."], ["a13", "add", null, "Refresh only its token and submit stale11: accepted11@3 but the increment is lost."], ["a14", "add", null, "Reread the current value11 and version2, recompute +1, compare-and-publish: accepted12@3."], ["a15", "add", null, "Both statuses accept, but only the recomputed branch represents both intentions."], ["a16", "add", null, "These are sequential copies for teaching, not concurrent publication."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.code.line28", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "Separate two +1 intentions; compare stale proposal and recomputation."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.code.output.line22", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "first=%d second_accepted=%d second_preserved=%d value=%d version=%u\\n"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.code.output.line26", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "saturation_rejected=%d preserved=%d\\n"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.code.output.line37", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "refreshed_stale=%d@%u recomputed=%d@%u accepted=%d,%d\\n"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.expected", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "first=1 stale_rejected=1 value=11 version=2", "first=1 second_accepted=0 second_preserved=1 value=11 version=2\nsaturation_rejected=1 preserved=1\nrefreshed_stale=11@3 recomputed=12@3 accepted=1,1"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.walkthrough", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "The stale second write does not erase the first committed update.", "The stale value is identified by version mismatch, not just by the numeric value."], ["s2", "rewrite", "A client may retry after rereading under an explicit application policy.", "The first write succeeds, the stale second preserves both fields, the independent maximum-version case rejects without increment or mutation."], ["a3", "add", null, "The last line contrasts refreshed stale proposal11@3 and recomputed12@3, both accepted."], ["a4", "add", null, "Compare values as well as versions and status."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.pitfall", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "A plain version check followed by an unlocked store is still vulnerable to a check-then-act race.", "A version comparison followed by an unlocked write does not implement an atomic conditional update."], ["a2", "add", null, "Version wrap can make a formerly stale observation appear current; the example rejects saturation rather than silently reusing a version."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.question", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "Which steps need one concurrent atomic boundary?", "When may the second operation commit?"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.choices.0", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "Only reading the version number", "When its observed version matches the current nonsaturated version"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.choices.1", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "Version validation and publication of the new value/version", "Whenever the new value is numerically larger"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.why", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "Another writer must not slip between validation and publication.", "The comparison and version advance enforce this bounded stale-observation rule."], ["a2", "add", null, "The proposed value itself is not an ownership or timestamp test."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.tryit", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "In main.c, assign second = db.version; before the second compare_commit, after the first call has returned.", "Change bool refresh=false to true."], ["s2", "rewrite", "Split the declarations of a and b if needed.", "Run code: first=1 second_accepted=1 second_preserved=0 value=12 version=3; saturation_rejected=1 preserved=1."], ["s3", "rewrite", "Run code and compare stale_rejected=, value=, and version=.", "The second call now reads the current version after the first commits."], ["s4", "rewrite", "Which version makes the second commit valid?", "Restore false to observe stale rejection."], ["a5", "add", null, "This is a fresh intentional value12, not a retry of a computation based on stale10."], ["a6", "add", null, "Explain what must be reread and recomputed for such a retry."], ["a7", "add", null, "Before running, predict the separate two-+1-intention branches after the first commit11@2."], ["a8", "add", null, "Both accept; refreshed_stale=11@3 loses an increment, recomputed=12@3 preserves both."], ["a9", "add", null, "These are fresh independent copies."], ["a10", "add", null, "The refresh Boolean edit does not change that extra fixture."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.runtime", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "native", "native"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.caption", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Separate actual two +1 intentions after first commit 11@2"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.headings.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Second attempt"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.headings.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Observed current token"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.headings.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Proposed value"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.headings.3", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Accepted resulting state"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.0.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Refreshed token, stale proposal"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.0.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "2"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.0.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "11"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.0.3", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "11@3 (lost increment)"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.1.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Reread and recompute"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.1.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "2"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.1.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "12"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.exampleTable.rows.1.3", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "12@3"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.title", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Safe individual accesses can still lose a transaction’s update", "Reject the stale observation before writing"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.caption", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "The full read–modify–write operation needs a suitable isolation contract.", "Which version makes each compare_commit succeed?"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.description", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Two transactions both read balance 100.", "Both observe version 1 and value 10."], ["s2", "rewrite", "Transaction A computes 110 and later writes 110.", "First commit publishes value 11 version 2."], ["s3", "rewrite", "Transaction B computes 120 from its stale value 100 and writes 120 after A.", "Stale second with observed 1 rejects and preserves 11 version 2."], ["s4", "rewrite", "The final result is 120, so A’s addition of 10 has been lost; a correctly serialized pair of additions would yield 130.", "In the separate refresh edit, second observes 2 and commits 12 version 3."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.note", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "A conceptual schedule with individually safe accesses.", "Rows 1–3 are the original deterministic sequential fixture; the last is the separate refresh edit."], ["s2", "rewrite", "It does not predict the result of an ordinary C data race, which has undefined behavior.", "Saturation is checked separately; concurrent use needs one atomic critical section."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.title", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Reject the stale observation before writing"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.question", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Which version makes each compare_commit succeed?"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.headings.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Step", "Operation"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.headings.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Transaction A", "Observed version"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.headings.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Transaction B", "Actual live value / version"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.0.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Read", "Both observe"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.0.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "100", "1"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.0.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "100", "10 / 1"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.1.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Compute", "First compare_commit"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.1.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "100 + 10 = 110", "1"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.1.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "100 + 20 = 120", "11 / 2"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.2.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Write order", "Second compare_commit"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.2.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "write 110 first", "1 (stale)"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.2.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "write 120 second", "11 / 2 (preserved)"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.3.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Final state", "Edited refresh variant"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.3.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "A’s update lost", "2"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.rows.3.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "balance = 120", "12 / 3"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.label", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Original sequential fixture, not a thread trace"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.note", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Rows 1–3 are the original deterministic sequential fixture; the last is the separate refresh edit. Saturation is checked separately; concurrent use needs one atomic critical section."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/concepts.js", "field": "lost-update.data.description", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "Both observe version 1 and value 10. First commit publishes value 11 version 2. Stale second with observed 1 rejects and preserves 11 version 2. In the separate refresh edit, second observes 2 and commits 12 version 3."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/references.js", "field": "links.isolation.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: isolation", "Course notes: isolation"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/references.js", "field": "links.isolation.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare committed visibility and snapshot behavior with the lesson’s explicit contract.", "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/references.js", "field": "external.isolation.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: isolation", "SQLite documentation: isolation"]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/course.js", "field": "topics.3.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Defining and testing an isolation contract", "Defining and testing an isolation contract"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "An isolation contract states which anomalies are allowed across a transaction’s sequence of operations.", "An isolation contract states which anomalies are allowed across a transaction’s sequence of operations."], ["s2", "pass", "Protecting each statement does not automatically provide repeatable reads.", "Protecting each statement does not automatically provide repeatable reads."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.explanation", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "The fixture models a reader observing a committed value, another session committing a change, and the first reader observing the newer value on its next statement.", "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object."], ["s2", "rewrite", "That is compatible with a per-statement committed-read policy but not a repeatable snapshot.", "Its first statement also reads the live value 10 at version 1."], ["s3", "rewrite", "A complete implementation must specify multi-row reads, phantoms, write conflicts, and transaction boundaries rather than borrowing a label without its tests.", "Another logical session commits 20 at version 2; a second independent statement reads that new committed value."], ["a4", "add", null, "The private saved copy remains 10 at version 1, so two reads from it agree."], ["a5", "add", null, "Print both value and version; a commit can keep the same numeric value while changing the version."], ["a6", "add", null, "This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance."], ["a7", "add", null, "The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit."], ["a8", "add", null, "A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it."], ["a9", "add", null, "The following fixed histories are reasoning models, not an implementation of SQL isolation levels."], ["a10", "add", null, "Revisit the Chapter 22 table API workshop for the independent full-row oracle."], ["a11", "add", null, "A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 48.2; a consistency invariant is a required property of the committed state."], ["a12", "add", null, "A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions)."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.code.output.line19", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "statement_reads=%d@%u,%d@%u same_value=%d same_version=%d\\n"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.code.output.line22", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "snapshot_reads=%d@%u,%d@%u\\n"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.expected", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "statement_reads=10,20 repeatable=0", "statement_reads=10@1,20@2 same_value=0 same_version=0\nsnapshot_reads=10@1,10@1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.walkthrough", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Both reads observe committed state, but they do not belong to one frozen snapshot.", "The actual statement version changes from 1 to 2, while the saved value and version remain unchanged."], ["s2", "rewrite", "The example makes the nonrepeatable read explicit without using a C data race.", "In the edited same-value case, equal values do not prove a repeated snapshot because the versions still differ."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.pitfall", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Race-free field access is necessary but does not define all database isolation semantics.", "A private copy of one row is not a database snapshot of all rows, predicates or ranges."], ["a2", "add", null, "A full isolation contract must define multi-row membership, phantoms and write conflicts; test those schedules before assigning a standard isolation name."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.question", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Does per-statement locking guarantee repeatable reads for a longer transaction?", "If both statement reads show value 10, what still might have changed?"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.choices.0", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "No", "The committed version; equal values do not prove repeatable snapshot"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.choices.1", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Yes", "Nothing; equal values prove all isolation properties"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.why", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Another transaction may commit between statements after each lock is released.", "The independently advancing version reveals a new commit even if the numeric value is unchanged."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.tryit", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "In main.c, change compare_commit(&db, 1, 20) to compare_commit(&db, 1, 10).", "Change the value argument in compare_commit(&db,db.version,20) to 10."], ["s2", "rewrite", "Run code and compare statement_reads= and repeatable=.", "Run code: statement_reads=10@1,10@2 same_value=1 same_version=0; snapshot_reads=10@1,10@1."], ["s3", "rewrite", "What does equal output in this one schedule tell you about the fixture?", "Explain what each policy read and why equal values do not establish snapshot isolation."], ["s4", "remove", "What remains to demonstrate about repeated reads?", null]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.runtime", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "native", "native"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.caption", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Separate deterministic anomaly histories to reason about (not executed by the one-key starter)"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.headings.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Anomaly / initial state"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.headings.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Exact history"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.headings.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Observed and final state / forbidden by"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.0.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Dirty read; committed X=10"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.0.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Writer sets uncommitted working20; reader observes20; writer rolls back"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.0.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Observed20, final10. Committed-read policy forbids20 before commit."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.1.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Nonrepeatable read; X=10@1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.1.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "A reads10@1; B commits20@2; A rereads"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.1.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Observed10,20; final20. Per-statement committed reads allow; stable saved copy would return10,10."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.2.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Phantom; only ID1 Ada90 matches score>=80"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.2.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "A reads IDs{1}; B inserts ID2 Grace85 and commits; A repeats predicate"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.2.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Observed{1} then{1,2}; final both rows. A stable snapshot of that predicate must exclude the later row."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.3.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Write conflict; X=10@1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.3.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "A and B observe1; A commits11@2; B attempts12 with stale1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.3.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "B rejects; final11@2. Version check forbids stale write."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.4.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Write skew; (a,b)=(1,1), at least one must be1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.4.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "A and B each read both1; A writes a=0; B writes b=0; both commit without cross-check"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.4.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Final(0,0) violates invariant. A serializing check must reject or recompute at least one write."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.title", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Two statements can observe different committed values", "A copied snapshot differs from a new statement read"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.caption", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Which commit happens between the two reads?", "Which value and version does each policy see?"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.description", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Which commit happens between the two reads?", "The reader copies 10/version1, reads the live first statement, another session commits 20/version2, and the second statement sees 20/version2."], ["s2", "rewrite", "Step; Reader session; Other session. 1; first = 10; —; 2; —; commit value 20; version 1 → 2; 3; second = 20; —; Result; statement_reads=10,20; repeatable=0; —. . .", "Both saved-copy reads remain 10/version1."], ["s3", "rewrite", "The fixture models a per-statement committed-read policy.", "The exact output distinguishes both value and version."], ["s4", "remove", "It does not provide a repeatable snapshot or a complete multi-row isolation implementation.", null]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.note", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "The fixture models a per-statement committed-read policy.", "This is one copied object, not full multi-row database isolation."], ["s2", "rewrite", "It does not provide a repeatable snapshot or a complete multi-row isolation implementation.", "The separate same-value edit still changes the live version."], ["s3", "remove", "Illustration of the supplied example; edits do not update this picture.", null]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.title", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Two statements can observe different committed values", "A copied snapshot differs from a new statement read"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.question", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Which commit happens between the two reads?", "Which value and version does each policy see?"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.headings.0", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Step", "Step"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.headings.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Reader session", "Per-statement read"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.headings.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Other session", "Saved copy"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.0.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "1", "Start"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.0.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "first = 10", "value 10 / version 1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.0.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "—", "value 10 / version 1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.1.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "2", "Other commit publishes 20 / version 2"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.1.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "—", "live changes"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.1.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "commit value 20; version 1 → 2", "copy unchanged"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.2.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "3", "Next read"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.2.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "second = 20", "value 20 / version 2"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.2.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "—", "value 10 / version 1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.3.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Result", "Actual output"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.3.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "statement_reads=10,20; repeatable=0", "10@1,20@2"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.rows.3.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "—", "10@1,10@1"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.label", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Original sequential fixture, not a thread trace"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.note", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation.", "This is one copied object, not full multi-row database isolation. The separate same-value edit still changes the live version."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/concepts.js", "field": "snapshot.data.description", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "rewrite", "Which commit happens between the two reads? Step; Reader session; Other session. 1; first = 10; —; 2; —; commit value 20; version 1 → 2; 3; second = 20; —; Result; statement_reads=10,20; repeatable=0; —. . . The fixture models a per-statement committed-read policy. It does not provide a repeatable snapshot or a complete multi-row isolation implementation.", "The reader copies 10/version1, reads the live first statement, another session commits 20/version2, and the second statement sees 20/version2. Both saved-copy reads remain 10/version1. The exact output distinguishes both value and version."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/references.js", "field": "links.isolation.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: isolation", "Course notes: isolation"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/references.js", "field": "links.isolation.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare committed visibility and snapshot behavior with the lesson’s explicit contract.", "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/references.js", "field": "external.isolation.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: isolation", "SQLite documentation: isolation"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/references.js", "field": "chapter.exercise.question", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Can a reader infer a database’s isolation guarantee merely because each individual access uses a lock?", "Can a reader infer a database’s isolation guarantee merely because each individual access uses a lock?"]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/references.js", "field": "chapter.exercise.answer", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "No.", "No."], ["s2", "pass", "The isolation contract concerns the visibility and ordering of complete operations or transactions.", "The isolation contract concerns the visibility and ordering of complete operations or transactions."], ["s3", "pass", "Lock scope, publication, and the permitted schedules determine the guarantee.", "Lock scope, publication, and the permitted schedules determine the guarantee."]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.goal", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Specify the behavior of concurrent reads before changing the locking strategy.", "Specify exact read/commit observations before naming an isolation level."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.tasks.0", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Write fixed schedules for a nonrepeatable read, a stale write, and a two-account transfer before choosing an isolation label.", "Run the native two-account reader/writer example with initial 90,10."], ["a2", "add", null, "Check paired observations, exact final balances and the invariant."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.tasks.1", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the stale-version model, then refresh the second version; compare both fields and the saturation rejection."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.tasks.2", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the statement versus saved-copy schedule with changed value and same value; compare versions separately."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.tasks.3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Use the five fixed anomaly/conflict histories in 48.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome."], ["a2", "add", null, "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}."], ["a3", "add", null, "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit."], ["a4", "add", null, "These are model/learner tasks, not a full SQL isolation implementation."], ["a5", "add", null, "Choose Open Browser Linux and run make check-examples PART=10 for the existing actual fixtures."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.checks.0", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Check which committed versions each read may observe and whether the account total stays constant; name only the isolation guarantees your tests specify.", "Reads and writers use the intended lock scopes; exact final values and each observed pair fit the contract."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.checks.1", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Reject stale or saturated versions with no logical mutation."], ["a2", "add", null, "Repeated equal values alone do not establish snapshot isolation."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.checks.2", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Name only the one-row, bounded and actual synchronization guarantees tested; no claim of universal transaction isolation, fairness or durability."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.example", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "isolation-3", "isolation-3"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/part9.js", "field": "project.command", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "make check-examples PART=10"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.0", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "rewrite", "Chapter 40 · Practice", "Chapter 48 · Practice"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h1.1", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Specify the behavior of concurrent reads before changing the locking strategy", "Specify the behavior of concurrent reads before changing the locking strategy"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.2", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Extend the example from Defining and testing an isolation contract.", "Specify exact read/commit observations before naming an isolation level."], ["s2", "remove", "The tasks below are changes for you to make; the page does not implement them automatically.", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Extend the example from Defining and testing an isolation contract."], ["a2", "add", null, "The tasks below are changes for you to make; the page does not implement them automatically."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.4", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Defining and testing an isolation contract"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h2.5", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Your task"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.6", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the native two-account reader/writer example with initial 90,10."], ["a2", "add", null, "Check paired observations, exact final balances and the invariant."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.7", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the stale-version model, then refresh the second version; compare both fields and the saturation rejection."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.8", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the statement versus saved-copy schedule with changed value and same value; compare versions separately."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.9", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Check which committed versions each read may observe and whether the account total stays constant; name only the isolation guarantees your tests specify.", "Use the five fixed anomaly/conflict histories in 48.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome."], ["a2", "add", null, "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}."], ["a3", "add", null, "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit."], ["a4", "add", null, "These are model/learner tasks, not a full SQL isolation implementation."], ["a5", "add", null, "Choose Open Browser Linux and run make check-examples PART=10 for the existing actual fixtures."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h2.10", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Implement your changes"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.11", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "The editor continues your saved draft of the chapter example."], ["a2", "add", null, "Changes here also appear when you return to that lesson."], ["a3", "add", null, "Edit the source, choose Run code, and inspect Console."], ["a4", "add", null, "Use Input for any test input your program reads."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h2.12", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Check your work"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.13", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Reads and writers use the intended lock scopes; exact final values and each observed pair fit the contract."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.14", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Reject stale or saturated versions with no logical mutation."], ["a2", "add", null, "Repeated equal values alone do not establish snapshot isolation."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.15", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Name only the one-row, bounded and actual synchronization guarantees tested; no claim of universal transaction isolation, fairness or durability."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.16", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "The audit command checks the documented portable target and fixtures."], ["a2", "add", null, "Test any additional services and guarantees you add."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.section.17.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Execution environment"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.h2.18", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run in Browser Linux"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.p.19", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Choose Open Browser Linux, then Run lab in Linux on that page."], ["a2", "add", null, "The course prepares the tools and files automatically and sends the selected command to the terminal."], ["a3", "add", null, "Wait for Linux is ready, then inspect the terminal output."], ["a4", "add", null, "No account or local installation is required."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.p.20", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the portable audit and inspect its independent fixtures in Browser Linux."]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.pre.21", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "make check-examples PART=10"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.a.22", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Open Browser Linux"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.button.23", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Copy command"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.a.24", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "View source and instructions"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.p.26", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "The Linux system loads when you start it."], ["a2", "add", null, "Its files are temporary; export a work archive before closing or reloading the terminal."], ["a3", "add", null, "Browser environments and saving work →"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/execution.js", "field": "project.a.27", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Browser environments and saving work →"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.label.28", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.nav.30.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "PreviousDefining and testing an isolation contract"]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.32", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 49Snapshot reads"]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line17", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "thread error %d\\n", null]]},
+    {"route": "#/chapter/isolation/1", "source": "dist/part9.js", "field": "topics.1.code.output.line65", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "consistent=%d final_total=%d\\n", null]]},
+    {"route": "#/chapter/isolation/2", "source": "dist/part9.js", "field": "topics.2.code.output.line25", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "remove", "first=%d stale_rejected=%d value=%d version=%u\\n", null]]},
+    {"route": "#/chapter/isolation/3", "source": "dist/part9.js", "field": "topics.3.code.output.line26", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "remove", "statement_reads=%d,%d repeatable=%d\\n", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Defining and testing an isolation contract", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h2.4", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Your task", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.li.5", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Write fixed schedules for a nonrepeatable read, a stale write, and a two-account transfer before choosing an isolation label.", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h2.6", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Implement your changes", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.7", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "The editor continues your saved draft of the chapter example.", null], ["s2", "remove", "Changes here also appear when you return to that lesson.", null], ["s3", "remove", "Edit the source, choose Run code, and inspect Console.", null], ["s4", "remove", "Use Input for any test input your program reads.", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.h2.8", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Check your work", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.p.10", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "The original example’s output is a baseline, not a test of your extension.", null], ["s2", "remove", "Run the cases above and compare their results with your expectations.", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.label.11", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Mark practice complete", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.nav.13.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Lesson sequence", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.14", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "PreviousDefining and testing an isolation contract", null]]},
+    {"route": "#/chapter/isolation/practice", "source": "dist/readings.js", "field": "project.a.15", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 41Snapshot reads", null]]}
   ]
 }

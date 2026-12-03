@@ -1,258 +1,1753 @@
 {
-  "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
+  "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 43,
   "part": 9,
-  "reviewedItems": 275,
+  "reviewedItems": 122,
   "routes": {
-    "#/chapter/richer-queries": {
-      "prerequisites": [],
-      "reviewedItems": 11
-    },
-    "#/chapter/richer-queries/1": {
+    "#/chapter/simd-layout": {
       "prerequisites": [
-        "Read composite key and exact prepared binding"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 65
+      "reviewedItems": 7
     },
-    "#/chapter/richer-queries/2": {
+    "#/chapter/simd-layout/1": {
       "prerequisites": [
-        "Distinguish estimated frequency, actual scan and stale histogram"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 68
+      "reviewedItems": 45
     },
-    "#/chapter/richer-queries/3": {
+    "#/chapter/simd-layout/2": {
       "prerequisites": [
-        "Compare full pairs, sorted index and counted work"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 64
+      "reviewedItems": 38
     },
-    "#/chapter/richer-queries/practice": {
+    "#/chapter/simd-layout/practice": {
       "prerequisites": [
-        "Verify richer operators with independent expected identities"
+        "#/chapter/structured-data/3",
+        "#/chapter/simd-memory/2"
       ],
-      "reviewedItems": 67
+      "reviewedItems": 32
     }
   },
   "rationales": {
-    "retained": "The wording, example or label supports the stated objective and agrees with the lesson source.",
-    "chapter0": "Separate bounded query operators, actual identities and work counts.",
-    "chapter1": "Check exact shape/bind rejection and all order identities including missing and duplicate keys.",
-    "chapter2": "Validate histogram domain before access, compare actual stale and refreshed counts, preserve all bins.",
-    "chapter3": "Build actual sorted copy and compare complete duplicate pair identities, separate query and construction comparisons.",
-    "chapter4": "Run actual edits and independent results before interpreting logical counters."
+    "chapter": "Actual row/object layout, copied initialized columns, safe block width and exact tail.",
+    "navigation": "Register the complete chapter, lesson order and practice in the current registry.",
+    "reference": "Use the included C reference plan and separate optional reference task.",
+    "interaction": "Rendered model, question feedback, prediction and source draft distinguish the original example from learner edits."
   },
   "evidence": {
-    "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
-    "example": "tests/part1-chapters-browser.cjs checks the C runner with the starter, edits and restores. make check-examples PART=9 checks native C output.",
-    "practice": "The browser walkthrough checks the associated practice and graded cases, including any new documented cases.",
-    "model": "Compare the accessible model or table with the stated example. The browser walkthrough checks source-model lines, state values and output against expected results.",
-    "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links."
+    "native": "Independent literal original/edited output checker tools/check_simd_applications.py, actual target layout and selected/forced portable path diagnostics.",
+    "route": "Collected actual current route inventory and DOM fields using tests/course-audit.cjs.",
+    "reference": "dist/references.js, native reading mirror and tests/references.cjs.",
+    "review": "Reviewed authored text, quiz, code, output, bounds and target claims against the specific chapter contracts in docs/simd-applications-coverage.md.",
+    "browser": "tests/simd-applications-browser.cjs checks literal output, model state where applicable, responsive UI, saved transfer/draft and export."
   },
   "fields": [
-    {"route": "#/chapter/richer-queries", "source": "dist/part9.js", "field": "intro", "severity": "moderate", "rationale": "chapter0", "evidence": "navigation", "items": [["s1", "rewrite", "Add query capabilities with explicit key ordering, typed parameters, and evidence that optimized execution preserves results.", "Compare richer query operators using full result identities and independently measured work units."], ["a2", "add", null, "Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons."], ["a3", "add", null, "These small in-memory operators do not extend the full SQL grammar."], ["a4", "add", null, "Continue the learner-owned application with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project."]]},
-    {"route": "#/chapter/richer-queries", "source": "dist/part9.js", "field": "outcomes.0", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Use a composite key consistently for ordering and lookup.", "Use a composite key consistently for ordering and lookup."]]},
-    {"route": "#/chapter/richer-queries", "source": "dist/part9.js", "field": "outcomes.1", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Bind typed parameters rather than concatenating SQL strings.", "Bind typed parameters rather than concatenating SQL strings."]]},
-    {"route": "#/chapter/richer-queries", "source": "dist/part9.js", "field": "outcomes.2", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Compare estimated and measured work without changing query results.", "Compare estimated and measured work without changing query results."]]},
-    {"route": "#/chapter/richer-queries", "source": "dist/course.js", "field": "project", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Compare richer query plans using correctness tests and measured work.", "Compare richer query plans using correctness tests and measured work."]]},
-    {"route": "#/chapter/richer-queries", "source": "dist/course.js", "field": "title", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Richer queries", "Richer queries"]]},
-    {"route": "#/chapter/richer-queries", "source": "dist/course.js", "field": "execution.reason", "severity": "none", "rationale": "retained", "evidence": "navigation", "items": [["s1", "pass", "Run compatible examples inline.", "Run compatible examples inline."], ["s2", "pass", "Use the Browser Linux terminal for the chapter project, full compiler tools, or Linux APIs.", "Use the Browser Linux terminal for the chapter project, full compiler tools, or Linux APIs."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/course.js", "field": "topics.1.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Joins, composite indexes, and prepared statements", "Joins, composite indexes, and prepared statements"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.", "Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "The fixture supports one exact prepared query shape, deliberately not a general SQL preparer.", "The sorted customer array has unique composite (tenant,id) keys."], ["s2", "rewrite", "It binds tenant and ID as unsigned values and executes a composite-key binary search.", "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints."], ["s3", "rewrite", "The same lookup serves an indexed join from orders to customers, preserving one output per matching order.", "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it."], ["s4", "rewrite", "Adding these capabilities to the earlier SQL grammar is an assembly exercise with new parser and validation tests.", "Execute on an unbound object returns no row."], ["a5", "add", null, "The known binding (1,2) finds Grace."], ["a6", "add", null, "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result."], ["a7", "add", null, "This lower-bound one-row lookup requires unique sorted customer keys; Chapter 43.3 instead enumerates a sorted range and retains every matching duplicate row."], ["a8", "add", null, "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match."], ["a9", "add", null, "Borrowed customer pointers remain valid while the fixed array lives and is unchanged."], ["a10", "add", null, "No general SQL grammar or authentication is implemented."], ["a11", "add", null, "In the continuous TinyDB project, do not confuse the index key with a selected column position."], ["a12", "add", null, "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar."], ["a13", "add", null, "See checkpoint 9 after SIMD layout."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line45", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "unbound_missing=%d invalid_bind_preserved=%d wrong_shape_cleared=%d\\n"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line46", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "prepared=%s\\n"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line51", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "missing_bound=%d original_preserved=%d\\n"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line59", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "join=%u:%u:%u:%s:%u\\n"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line62", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "matches=%zu missing=%zu\\n"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.expected", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "prepared=Grace\njoin=Ada:20\njoin=Ada:30\njoin=Ken:40", "unbound_missing=1 invalid_bind_preserved=1 wrong_shape_cleared=1\nprepared=Grace\nmissing_bound=1 original_preserved=1\njoin=100:1:1:Ada:20\njoin=101:1:1:Ada:30\njoin=102:2:1:Ken:40\nmatches=3 missing=1"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.walkthrough", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "The original bind(&p, 1, 2) selects Grace using tenant 1 and ID 2.", "The first flags check unbound execution and failed preparation/binding policies."], ["s2", "rewrite", "The join uses its own order keys, so two orders for Ada produce two join rows independently of the prepared lookup.", "The prepared result is Grace; the separate missing-bound and original-preserved flags are both1."], ["a3", "add", null, "Each join line prints order:tenant:customer-id:name:total."], ["a4", "add", null, "Three of four orders match, including both Ada orders, and a tenant2 query cannot accidentally use tenant1 ID2."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.pitfall", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "A composite index on (tenant,id) does not directly provide global ordering by id alone.", "A composite key lookup is not an authorization or general SQL parser."], ["a2", "add", null, "An invalid bind leaves the old valid binding in this model, so always check the returned status; don't execute as if a rejected new parameter was bound."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.question", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Why bind values instead of appending them into SQL text?", "Why bind values instead of appending them into SQL text?"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.choices.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "To keep data separate from the prepared syntax", "To keep data separate from the prepared syntax"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.choices.1", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "To bypass schema validation", "To bypass schema validation"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.why", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Typed binding retains the query structure while validating values separately.", "Typed binding retains the query structure while validating values separately."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.tryit", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "rewrite", "In main.c, change bind(&p, 1, 2) to bind(&p, 2, 1).", "Change bind(&p,1,2) to bind(&p,2,1)."], ["s2", "rewrite", "Run code and compare prepared= with all join= lines.", "Run code: prepared=Ken, with all flags, including the independent missing-key and original-binding checks and all three join lines unchanged."], ["s3", "rewrite", "Which row changes when the known query’s two bound values change?", "Then restore the starter."], ["a4", "add", null, "Explain why the binding change affects only the prepared lookup and why tenant is part of the key."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.runtime", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "native", "native"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.browser.note", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["a1", "add", null, "This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux."], ["a2", "add", null, "Counts are logical work, not physical timing."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.caption", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Actual inner join results and missing order"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.headings.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Order ID"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.headings.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Composite lookup key"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.headings.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Result"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.0.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "100"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.0.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "(1,1)"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.0.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Ada / 20"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.1.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "101"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.1.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "(1,1)"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.1.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Ada / 30"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.2.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "102"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.2.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "(2,1)"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.2.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "Ken / 40"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.3.0", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "103"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.3.1", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "(2,2)"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.exampleTable.rows.3.2", "severity": "moderate", "rationale": "chapter1", "evidence": "model", "items": [["a1", "add", null, "No matched row"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "links.prepared.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: prepared statements", "Course notes: prepared statements"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "links.prepared.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Read preparation and statement lifecycle contracts; these are design comparisons, not TinyDB APIs.", "Read preparation and statement lifecycle contracts; these are design comparisons, not TinyDB APIs."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "links.planner.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: query planning", "Course notes: query planning"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "links.planner.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare scans, index lookups, sorting, and cost choices; TinyDB implements a smaller model.", "Compare scans, index lookups, sorting, and cost choices; TinyDB implements a smaller model."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "external.prepared.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite C interface: prepared statements", "SQLite C interface: prepared statements"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "external.planner.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: query planning", "SQLite documentation: query planning"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "chapter.exercise.question", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Does preparing a statement automatically mean every value is a safe parameter, or that the program can ignore its lifecycle?", "Does preparing a statement automatically mean every value is a safe parameter, or that the program can ignore its lifecycle?"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/references.js", "field": "chapter.exercise.answer", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "No.", "No."], ["s2", "pass", "Read the API’s prepare, bind, step, reset, and finalize contracts.", "Read the API’s prepare, bind, step, reset, and finalize contracts."], ["s3", "pass", "Preparation, parameter binding, and resource ownership are distinct responsibilities.", "Preparation, parameter binding, and resource ownership are distinct responsibilities."]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/course.js", "field": "topics.2.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Better statistics and query planning", "Better statistics and query planning"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Better statistics model the distribution that predicates actually encounter.", "Better statistics model the distribution that predicates actually encounter."], ["s2", "pass", "Histograms can represent skew that a uniform estimate misses.", "Histograms can represent skew that a uniform estimate misses."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "The histogram counts each stored score instead of assuming ten possible score values are equally frequent.", "A uniform estimate assumes eight rows spread equally across ten possible score values, so predicts 0.8 rows for 1."], ["s2", "rewrite", "The figure compares both estimates with the actual row counts.", "The bounded histogram instead validates each score 0–9 and counts actual occurrences into a temporary array, then copies all ten bins on success."], ["s3", "rewrite", "These statistics describe this snapshot of data; updates can make them stale, and independent single-column histograms still miss correlations between columns.", "The independent scan counts ones."], ["a4", "add", null, "Mutate score at index6 from1 to9; the old histogram is now stale (7), actual count is6, rebuilt count is6."], ["a5", "add", null, "Score10 is outside the represented domain; reject before indexing and leave all previous bins unchanged."], ["a6", "add", null, "The histogram rejects a row count above UINT_MAX before counting, so each bin fits unsigned."], ["a7", "add", null, "The independent scan is used only for this eight-row fixture."], ["a8", "add", null, "These statistics describe a snapshot, not correlations between columns or future data."], ["a9", "add", null, "A separate independent fixture {0,9,0,9} verifies both accepted domain endpoints and every interior bin is zero."], ["a10", "add", null, "Apply the same snapshot distinction to the owned ID/score columns."], ["a11", "add", null, "Predict masks and complete selected row identities for scores 90,20,90,0,100,80,79,85,80 at inclusive threshold 80; a one-row tail is not four rows."], ["a12", "add", null, "Updating ID 10 changes a new application action, not the earlier copy."], ["a13", "add", null, "The independent checkpoint 9 transfer checks both results."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.code.output.line27", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "uniform=%.2f histogram=%u actual=%u\\n"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.code.output.line30", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "stale=%u actual_after=%u refreshed=%u\\n"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.code.output.line36", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "out_of_domain_rejected=%d preserved=%d\\n"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.code.output.line41", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "score0=%u score9=%u middle_zero=%d\\n"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.expected", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "uniform=0.80 histogram=7 actual=7", "uniform=0.80 histogram=7 actual=7\nstale=7 actual_after=6 refreshed=6\nout_of_domain_rejected=1 preserved=1\nscore0=2 score9=2 middle_zero=1"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.walkthrough", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "The histogram matches this known dataset’s count.", "The first frequency7 matches actual."], ["s2", "rewrite", "Its accuracy does not eliminate the need to measure execution or refresh after changes.", "Changing one known score leaves the old estimate7; refreshed histogram reports6."], ["a3", "add", null, "The invalid score is rejected without changing the valid histogram."], ["a4", "add", null, "The endpoint fixture prints score0=2 score9=2 middle_zero=1."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.pitfall", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "Collecting statistics may have its own cost and locking or snapshot requirements.", "An out-of-domain score must not be used as an array index."], ["a2", "add", null, "An accurate single-column histogram may still miss correlated predicates; stale counts cannot be assumed current after mutations."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.question", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Why is the uniform estimate poor here?", "Why is the uniform estimate poor here?"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.choices.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "All tables always have ten equally likely values", "All tables always have ten equally likely values"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.choices.1", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "The values are heavily skewed", "The values are heavily skewed"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.why", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "The distribution assumption disagrees with the stored data.", "The distribution assumption disagrees with the stored data."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.tryit", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "rewrite", "In main.c, replace two of the seven 1s in scores with 9s and run.", "In main.c change the first two initial 1s in scores[] to 9, leaving index6 unchanged initially."], ["s2", "rewrite", "Compare uniform=, histogram=, and actual=.", "Run code: uniform=0.80 histogram=5 actual=5; stale=5 actual_after=4 refreshed=4; rejection and preservation stay1; the separate endpoint check stays 2,2,1."], ["s3", "rewrite", "Which estimate can reflect the changed frequency of 1?", "Explain which estimate uses actual observed distribution."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.runtime", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "native", "native"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.browser.note", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["a1", "add", null, "This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux."], ["a2", "add", null, "Counts are logical work, not physical timing."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.title", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Data frequency changes the match estimate", "Data frequency changes the match estimate"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.caption", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "The same eight rows support very different estimates under uniform and observed frequencies.", "The same eight rows support very different estimates under uniform and observed frequencies."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.description", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "There are eight score rows: seven have score one and one has score nine.", "Eight rows give uniform estimate0.8 for score1."], ["s2", "rewrite", "A uniform model over ten possible score values predicts eight divided by ten, or zero point eight matches for either queried value.", "Before mutation seven ones: actual and histogram7."], ["s3", "rewrite", "A histogram counted from the same rows predicts seven matches for score one and one match for score nine, equal to the actual counts in this fixture.", "After changing score at index6 to9, the old histogram remains7 but actual is6; rebuilding gives6."], ["s4", "rewrite", "The row total is eight in both cases.", "Independent counters describe this data, not hardware timings."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.note", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "The histogram is built from this fixed data.", "Actual counts for the original fixture; stale statistics and correlations need separate policies."], ["s2", "rewrite", "Later updates can make it stale, and single-column counts do not capture correlations between fields.", "Out-of-domain values reject before bin indexing."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.headings.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Queried score", "State"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.headings.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Uniform estimate", "Uniform model"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.headings.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "Histogram estimate", "Stored histogram for 1"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.headings.3", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "Actual matches", "Actual matches"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.0.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "1", "Before update"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.0.1", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "0.8 rows", "0.8 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.0.2", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "7 rows", "7 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.0.3", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "7 rows", "7 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.1.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "9", "After update, old statistics"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.1.1", "severity": "none", "rationale": "retained", "evidence": "model", "items": [["s1", "pass", "0.8 rows", "0.8 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.1.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "1 row", "7 rows (stale)"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.1.3", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["s1", "rewrite", "1 row", "6 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.2.0", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "After refresh"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.2.1", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "0.8 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.2.2", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "6 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/concepts.js", "field": "skew-estimates.data.rows.2.3", "severity": "moderate", "rationale": "chapter2", "evidence": "model", "items": [["a1", "add", null, "6 rows"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/references.js", "field": "links.planner.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: query planning", "Course notes: query planning"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/references.js", "field": "links.planner.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare scans, index lookups, sorting, and cost choices; TinyDB implements a smaller model.", "Compare scans, index lookups, sorting, and cost choices; TinyDB implements a smaller model."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/references.js", "field": "links.prepared.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: prepared statements", "Course notes: prepared statements"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/references.js", "field": "links.prepared.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Read preparation and statement lifecycle contracts; these are design comparisons, not TinyDB APIs.", "Read preparation and statement lifecycle contracts; these are design comparisons, not TinyDB APIs."]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/references.js", "field": "external.planner.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: query planning", "SQLite documentation: query planning"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/references.js", "field": "external.prepared.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite C interface: prepared statements", "SQLite C interface: prepared statements"]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/course.js", "field": "topics.3.title", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Explaining and measuring execution choices", "Explaining and measuring execution choices"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.intro", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "An optimized plan must first return the same logical result.", "An optimized plan must first return the same logical result."], ["s2", "pass", "Instrument matching units when comparing its work with a baseline.", "Instrument matching units when comparing its work with a baseline."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.explanation", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "The fixture joins three lookup keys against eight ordered IDs.", "The baseline enumerates every one of five query keys against eight rows."], ["s2", "rewrite", "The nested baseline compares every pair; the indexed path counts ordering comparisons plus its final equality checks.", "The index is actually built by insertion-sorting a separate row copy on composite (tenant,key), counting key comparisons during construction."], ["s3", "rewrite", "Its result count agrees with the baseline.", "Query lower-bound finds the start of a matching run, then checks every equal row and the first nonmatch if present."], ["s4", "rewrite", "Equal counts alone do not establish equal result rows; the chapter project checks those rows including duplicates.", "Both paths append complete (query ID,row ID) pairs; duplicate keys on either side produce distinct pairs, cross-tenant keys remain separate and missing keys produce none."], ["s5", "rewrite", "These are comparison counts, not page reads or elapsed time; the index’s construction and maintenance costs are separate.", "Sort both pair arrays into canonical ID order for verification, compare count and every field, and print all pairs."], ["a6", "add", null, "The bounded arrays fit at most ROWS×QUERIES pairs."], ["a7", "add", null, "Query comparisons count composite comparator invocations, not individual field comparisons, page I/O, final verification sort or elapsed time."], ["a8", "add", null, "Build comparisons are counted separately."], ["a9", "add", null, "A batch mask is a logical selection, not a measured runtime or necessarily a CPU vector instruction."], ["a10", "add", null, "Compare the checkpoint 9 portable and optional compiled x86-64 SSE2 paths with identical count, storage-order indices, IDs, masks and sum; include validation and snapshot-copy costs when interpreting work."], ["a11", "add", null, "A portable-only AUTO implementation is valid for the normal learner target; the separate reference caller checks its compiled specialization."], ["a12", "add", null, "A forced portable mode and scalar tail remain required."], ["a13", "add", null, "No speedup is promised; use actual compiler evidence and the independent checkpoint 9 caller."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.code.output.line63", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "pairs="]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.code.output.line64", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "%s%u:%u"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.code.output.line65", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "\\nnested=%zu indexed=%zu index_build=%zu results=%zu pairs_equal=%d\\n"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.expected", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "nested=24 indexed=13 results=3", "pairs=11:102,11:103,12:202,12:203,13:102,13:103,14:208\nnested=40 indexed=28 index_build=18 results=7 pairs_equal=1"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.walkthrough", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Thirteen counted comparisons replace twenty-four in this fixture.", "Query11 and13 each match rows102 and103; tenant2 query12 matches202 and203; query14 matches208; query15 has no tenant1 key8."], ["s2", "rewrite", "Smaller or differently ordered workloads may have different tradeoffs.", "Full pair sets agree, nested uses40, indexed28 and building the index18."], ["a3", "add", null, "On this tiny one-shot fixture 28+18 exceeds40; repeated queries or different datasets change costs."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.pitfall", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "Mixing comparator calls in one plan with only successful matches in another produces an invalid comparison.", "Equal counts can hide missing and duplicated identities."], ["a2", "add", null, "Compare all pairs first, and include index build and maintenance costs when judging a real workload."], ["a3", "add", null, "These counters are not hardware timings or page reads."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.question", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "What must match before comparing performance?", "What must match before comparing performance?"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.choices.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "The query’s logical results", "The query’s logical results"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.choices.1", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "The chosen operator names", "The chosen operator names"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.why", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "A faster plan that drops or duplicates rows is incorrect.", "A faster plan that drops or duplicates rows is incorrect."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.tryit", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "rewrite", "In main.c, replace the last query key 8 with 9 and run.", "Change query {2,8,14} to {2,9,14}."], ["s2", "rewrite", "Compare nested=, indexed=, and results=.", "Run code: omit pair14:208, results=6, pairs_equal=1, nested=40 indexed=27 index_build=18."], ["s3", "rewrite", "What correctness evidence comes before interpreting the modeled comparison counts?", "Explain why both absent and duplicate matches must be tested before interpreting counts."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.runtime", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "native", "native"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.browser.note", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["a1", "add", null, "This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux."], ["a2", "add", null, "Counts are logical work, not physical timing."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.extension", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "An index also has a build cost.", "An index also has a build cost."], ["s2", "pass", "A larger experiment can separately count comparisons to build the index and answer queries on the same dataset.", "A larger experiment can separately count comparisons to build the index and answer queries on the same dataset."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.caption", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Actual original canonical result pairs grouped by query ID"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.headings.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Query ID"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.headings.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Composite key"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.headings.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "Matching row IDs"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.0.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "11"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.0.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "(1,2)"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.0.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "102, 103"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.1.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "12"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.1.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "(2,2)"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.1.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "202, 203"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.2.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "13"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.2.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "(1,2)"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.2.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "102, 103"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.3.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "14"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.3.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "(2,8)"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.3.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "208"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.4.0", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "15"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.4.1", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "(1,8)"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.exampleTable.rows.4.2", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["a1", "add", null, "none"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/references.js", "field": "links.explain.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: EXPLAIN QUERY PLAN", "Course notes: EXPLAIN QUERY PLAN"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/references.js", "field": "links.explain.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare a plan explanation with measured execution work.", "Compare a plan explanation with measured execution work."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/references.js", "field": "links.planner.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Course notes: query planning", "Course notes: query planning"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/references.js", "field": "links.planner.note", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "Compare scans, index lookups, sorting, and cost choices; TinyDB implements a smaller model.", "Compare scans, index lookups, sorting, and cost choices; TinyDB implements a smaller model."]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/references.js", "field": "external.explain.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: EXPLAIN QUERY PLAN", "SQLite documentation: EXPLAIN QUERY PLAN"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/references.js", "field": "external.planner.title", "severity": "none", "rationale": "retained", "evidence": "reference", "items": [["s1", "pass", "SQLite documentation: query planning", "SQLite documentation: query planning"]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "none", "rationale": "retained", "evidence": "example", "items": [["s1", "pass", "Check your understanding", "Check your understanding"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.goal", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Compare richer query plans using correctness tests and measured work.", "Verify richer queries with complete result identities and separately counted build/query work."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.tasks.0", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Compare complete result multisets including duplicates, then add index-build cost and page-cache counters.", "Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser."], ["a2", "add", null, "Verify the separate absent-key bound copy preserves the original successful binding and result."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.tasks.1", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Run baseline and indexed joins on duplicate keys, missing keys, and keys from different tenants.", "Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score."], ["a2", "add", null, "Verify the independent 0/9 fixture and all interior bins."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.tasks.2", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the nested/indexed edit with missing target; compare every canonical pair before counts."], ["a2", "add", null, "Add a separate duplicate request and tenant case and independently list expected pairs."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.tasks.3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Choose Open Browser Linux and run make check-examples PART=9."], ["a2", "add", null, "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model."], ["a3", "add", null, "Then complete checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting."], ["a4", "add", null, "Save all nine modules in your archive and verify in a separate fresh guest."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.checks.0", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Compare complete result pairs including duplicates before comparing query work; count index construction separately.", "Check complete order and query/row pair identities, not only counts."], ["a2", "add", null, "Independent lookup and comparison rules must preserve tenant distinctions."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.checks.1", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O."], ["a2", "add", null, "In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths."], ["a3", "add", null, "Check old snapshot versus fresh action and unchanged outputs on rejected input."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.example", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "richer-queries-3", "richer-queries-3"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/part9.js", "field": "project.command", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "make check-examples PART=9"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.p.0", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Chapter 43 · Practice", "Chapter 43 · Practice"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h1.1", "severity": "none", "rationale": "retained", "evidence": "practice", "items": [["s1", "pass", "Compare richer query plans using correctness tests and measured work", "Compare richer query plans using correctness tests and measured work"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.p.2", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Extend the example from Explaining and measuring execution choices.", "Verify richer queries with complete result identities and separately counted build/query work."], ["s2", "remove", "The tasks below are changes for you to make; the page does not implement them automatically.", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.p.3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Extend the example from Explaining and measuring execution choices."], ["a2", "add", null, "The tasks below are changes for you to make; the page does not implement them automatically."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.4", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Explaining and measuring execution choices"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h2.5", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Your task"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.6", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "Run baseline and indexed joins on duplicate keys, missing keys, and keys from different tenants.", "Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser."], ["a2", "add", null, "Verify the separate absent-key bound copy preserves the original successful binding and result."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.7", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score."], ["a2", "add", null, "Verify the independent 0/9 fixture and all interior bins."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.8", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the nested/indexed edit with missing target; compare every canonical pair before counts."], ["a2", "add", null, "Add a separate duplicate request and tenant case and independently list expected pairs."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.9", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Choose Open Browser Linux and run make check-examples PART=9."], ["a2", "add", null, "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model."], ["a3", "add", null, "Then complete checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting."], ["a4", "add", null, "Save all nine modules in your archive and verify in a separate fresh guest."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h2.10", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Implement your changes"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.p.11", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "rewrite", "The original example’s output is a baseline, not a test of your extension.", "The editor continues your saved draft of the chapter example."], ["s2", "rewrite", "Run the cases above and compare their results with your expectations.", "Changes here also appear when you return to that lesson."], ["a3", "add", null, "Edit the source, choose Run code, and inspect Console."], ["a4", "add", null, "Use Input for any test input your program reads."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h2.12", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Check your work"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.13", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Check complete order and query/row pair identities, not only counts."], ["a2", "add", null, "Independent lookup and comparison rules must preserve tenant distinctions."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.14", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Distinguish index build from query comparisons, stale histogram from current counts, and logical work from timing or I/O."], ["a2", "add", null, "In checkpoint 9, compare masks, selected indices and full IDs, count and sum in both portable and automatic paths."], ["a3", "add", null, "Check old snapshot versus fresh action and unchanged outputs on rejected input."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.p.15", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "The audit command checks the documented portable target and fixtures."], ["a2", "add", null, "Test any additional services and guarantees you add."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.section.16.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Execution environment"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.h2.17", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run in Browser Linux"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.p.18", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Choose Open Browser Linux, then Run lab in Linux on that page."], ["a2", "add", null, "The course prepares the tools and files automatically and sends the selected command to the terminal."], ["a3", "add", null, "Wait for Linux is ready, then inspect the terminal output."], ["a4", "add", null, "No account or local installation is required."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.p.19", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Run the portable audit and inspect its independent fixtures in Browser Linux."]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.pre.20", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "make check-examples PART=9"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.a.21", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Open Browser Linux"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.button.22", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Copy command"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.a.23", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "View source and instructions"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.p.25", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "The Linux system loads when you start it."], ["a2", "add", null, "Its files are temporary; export a work archive before closing or reloading the terminal."], ["a3", "add", null, "Browser environments and saving work →"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/execution.js", "field": "project.a.26", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Browser environments and saving work →"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.label.27", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Mark practice complete"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.nav.29.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.30", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "PreviousExplaining and measuring execution choices"]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.31", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["a1", "add", null, "Next lesson · Chapter 44Concurrent workloads and contention measurements"]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line64", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "prepared=%s\\n", null]]},
-    {"route": "#/chapter/richer-queries/1", "source": "dist/part9.js", "field": "topics.1.code.output.line71", "severity": "moderate", "rationale": "chapter1", "evidence": "example", "items": [["s1", "remove", "join=%s:%u\\n", null]]},
-    {"route": "#/chapter/richer-queries/2", "source": "dist/part9.js", "field": "topics.2.code.output.line16", "severity": "moderate", "rationale": "chapter2", "evidence": "example", "items": [["s1", "remove", "uniform=%.2f histogram=%u actual=%u\\n", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/part9.js", "field": "topics.3.code.output.line35", "severity": "moderate", "rationale": "chapter3", "evidence": "example", "items": [["s1", "remove", "nested=%u indexed=%u results=%u\\n", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.title", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "A query passes through distinct responsibilities", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.caption", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "Parsing syntax is different from validating and executing it.", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.description", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "A SQL source string is tokenized and parsed into a statement representation.", null], ["s2", "remove", "Validation checks supported operations and schema rules.", null], ["s3", "remove", "Planning chooses a strategy such as a scan or index lookup.", null], ["s4", "remove", "Execution performs that strategy and produces rows or an error.", null], ["s5", "remove", "These boxes name responsibilities; small implementations can combine some stages.", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.note", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "A conceptual pipeline, not evidence that every SQL feature or optimizer transformation is implemented.", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.0.label", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "1 · Input", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.0.value", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "SQL text", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.1.label", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "2 · Parse", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.1.value", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "statement", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.2.label", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "3 · Validate", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.2.value", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "supported + meaningful", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.3.label", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "4 · Plan", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.3.value", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "scan or index", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.4.label", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "5 · Execute", null]]},
-    {"route": "#/chapter/richer-queries/3", "source": "dist/concepts.js", "field": "query.data.4.value", "severity": "moderate", "rationale": "chapter3", "evidence": "model", "items": [["s1", "remove", "rows or error", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.3", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Explaining and measuring execution choices", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h2.4", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Your task", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.5", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Compare complete result multisets including duplicates, then add index-build cost and page-cache counters.", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h2.7", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Implement your changes", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.p.8", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "The editor continues your saved draft of the chapter example.", null], ["s2", "remove", "Changes here also appear when you return to that lesson.", null], ["s3", "remove", "Edit the source, choose Run code, and inspect Console.", null], ["s4", "remove", "Use Input for any test input your program reads.", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.h2.9", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Check your work", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.li.10", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Compare complete result pairs including duplicates before comparing query work; count index construction separately.", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.label.12", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Mark practice complete", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.nav.14.aria-label", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Lesson sequence", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.15", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "PreviousExplaining and measuring execution choices", null]]},
-    {"route": "#/chapter/richer-queries/practice", "source": "dist/readings.js", "field": "project.a.16", "severity": "moderate", "rationale": "chapter4", "evidence": "practice", "items": [["s1", "remove", "Next lesson · Chapter 44Concurrent workloads and contention measurements", null]]}
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/part10.js",
+      "field": "intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Keep row identity while changing how fields occupy memory."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/part10.js",
+      "field": "outcomes.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare actual object sizes and member stride."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/part10.js",
+      "field": "outcomes.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Copy initialized rows into separate contiguous columns."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/part10.js",
+      "field": "outcomes.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Partition a count into blocks and an exact tail."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/course.js",
+      "field": "project",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transform row storage into columns and compare both results."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/course.js",
+      "field": "title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Data layout and blocks"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Rows and contiguous columns"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A row stores its fields together; columns store each field in its own array."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use sizeof and offsetof to ask the implementation about actual object representation."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The native and browser targets may differ."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "A struct array advances by sizeof(struct row), including padding."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Separate arrays advance by sizeof their element."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "Neither arrangement guarantees speed."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "See struct padding."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line16",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "row=%zu score offset=%zu column stride=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line20",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "%\" PRId32 \":%u%s"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line21",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "row stride equals sizeof row: %d\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "30:90 10:20 50:90\nrow stride equals sizeof row: 1"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The pair at position 1 remains ID 10 and score 20."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The separate score array has contiguous unsigned char elements, whereas adjacent row scores are separated by the full row size."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Define REPORT_LAYOUT in a native build to print actual byte counts."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Never assume rows have no padding or reinterpret a struct array as a score array."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A C byte is not universally eight bits."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict the copied pairs before compiling."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "What is the stride between adjacent row scores?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "sizeof(struct row)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "sizeof(unsigned char)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Always five bytes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Each score is at the same member offset in consecutive struct objects."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change {10,20} to {10,80}."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict 30:90 10:80 50:90."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Inspect actual representation"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.body",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "In Browser Linux, from the repository root, observe the compiler target, row size, member offset and column element size."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The copied starter is not your unsaved inline draft."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.command",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -DREPORT_LAYOUT native/examples/simd-layout-1.c -o \"$d/layout\"\n\"$d/layout\""
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "links.structs.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: structures"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "links.structs.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find member access, layout constraints, and padding rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: arrays"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check array bounds, element types, and array-to-pointer conversion."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "external.structs.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: structures"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: arrays"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "What determines the stride of adjacent structures in an array?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The size of a complete structure includes any padding; consecutive array elements are separated by that size."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Each score is at the same member offset in consecutive struct objects."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Each score is at the same member offset in consecutive struct objects."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Blocking without padding reads"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Partition contiguous fields into blocks, then process just the remaining initialized elements."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Blocking changes visitation boundaries but not row identities."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Here four is a modeled block width, not an instruction width."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The bound test uses n - i; a separate tail never assumes extra storage."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Compare mask and tail handling."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line4",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "width must be positive"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line7",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "block %zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line8",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %d"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line12",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "tail %zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line13",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %d"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "block 0: 30 10 50 20\nblock 4: 40 60 70 80\ntail 8: 90\ntail 0:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Two complete blocks fit in nine elements; the tail starts at position eight."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "An empty input visits no array element."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Zero width would prevent progress; the function rejects it before entering the loop."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A block base is an array index, not a row identifier."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict the second block and tail."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Where does the scalar tail start for nine elements and width four?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "4"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "8"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "9"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Two complete four-element blocks consume eight elements."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change width to 2; predict four complete blocks and tail at 8."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Then try width 0: both calls report width must be positive and return without visiting elements."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "links.structs.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: structures"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "links.structs.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find member access, layout constraints, and padding rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: arrays"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check array bounds, element types, and array-to-pointer conversion."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "external.structs.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: structures"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: arrays"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Two complete four-element blocks consume eight elements."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Two complete four-element blocks consume eight elements."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.goal",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transform row storage into columns and compare both results."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run both examples."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Edit the score in row 1 from 20 to 80."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change the block width to 2 and verify all rows are visited."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The same values and row order survive the transformation."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Actual layout is implementation dependent."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No incomplete block is read as a complete vector."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/part10.js",
+      "field": "project.example",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "simd-layout-2"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Chapter 43 · Practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transform row storage into columns and compare both results"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Extend the example from Blocking without padding reads."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The tasks below are changes for you to make; the page does not implement them automatically."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.3",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Blocking without padding reads"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.4",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Your task"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.5",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run both examples."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Edit the score in row 1 from 20 to 80."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change the block width to 2 and verify all rows are visited."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Implement your changes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The editor continues your saved draft of the chapter example."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Changes here also appear when you return to that lesson."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Edit the source, choose Run code, and inspect Console."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Use Input for any test input your program reads."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your work"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The same values and row order survive the transformation."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Actual layout is implementation dependent."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No incomplete block is read as a complete vector."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The original example’s output is a baseline, not a test of your extension."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Run the cases above and compare their results with your expectations."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Mark practice complete"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Lesson sequence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "PreviousBlocking without padding reads"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Next lesson · Chapter 44Masks to stable row positions"
+        ]
+      ]
+    }
   ]
 }

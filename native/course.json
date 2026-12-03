@@ -8,8 +8,8 @@
     "Make the database faster and more reliable",
     "Writing portable C",
     "Concurrency in C",
-    "Advanced TinyDB",
-    "SIMD foundations in C"
+    "SIMD programming in C",
+    "Advanced TinyDB"
   ],
   "chapters": [
     {
@@ -1757,10 +1757,244 @@
       "status": "ready"
     },
     {
-      "id": "multi-client",
-      "title": "Multiple clients, one safe writer",
+      "id": "simd-lanes",
+      "title": "SIMD lanes and arithmetic",
       "part": 8,
       "number": 39,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Independent lanes and unsigned wrap",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Batch widths and leftover elements",
+          "status": "ready"
+        }
+      ],
+      "project": "Implement a portable lane-width experiment.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
+      },
+      "workspace": "native/chapters/simd-lanes",
+      "command": "make chapter CHAPTER=simd-lanes",
+      "status": "ready"
+    },
+    {
+      "id": "simd-compiler",
+      "title": "Compiler vectorization evidence",
+      "part": 8,
+      "number": 40,
+      "topics": [
+        {
+          "id": "1",
+          "title": "From a scalar loop to target code",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Restricted pointers and valid overlap",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare compiler decisions for two valid array loops.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
+      },
+      "workspace": "native/chapters/simd-compiler",
+      "command": "make chapter CHAPTER=simd-compiler",
+      "status": "ready"
+    },
+    {
+      "id": "simd-memory",
+      "title": "Memory bounds, alignment and masks",
+      "part": 8,
+      "number": 41,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Contiguous elements and safe bounds",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Predicate masks and stable selection",
+          "status": "ready"
+        }
+      ],
+      "project": "Implement a stable bounded selection oracle.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
+      },
+      "workspace": "native/chapters/simd-memory",
+      "command": "make chapter CHAPTER=simd-memory",
+      "status": "ready"
+    },
+    {
+      "id": "simd-reductions",
+      "title": "Reductions and numeric order",
+      "part": 8,
+      "number": 42,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Wide integer sum, minimum and maximum",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Floating-point grouping and rounded results",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare two grouping contracts with independent expected results.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
+      },
+      "workspace": "native/chapters/simd-reductions",
+      "command": "make chapter CHAPTER=simd-reductions",
+      "status": "ready"
+    },
+    {
+      "id": "simd-layout",
+      "title": "Data layout and blocks",
+      "part": 8,
+      "number": 43,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Rows and contiguous columns",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Blocking without padding reads",
+          "status": "ready"
+        }
+      ],
+      "project": "Transform row storage into columns and compare both results.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+      },
+      "workspace": "native/chapters/simd-layout",
+      "command": "make chapter CHAPTER=simd-layout",
+      "status": "ready"
+    },
+    {
+      "id": "simd-selection",
+      "title": "Selection, gather and reduction",
+      "part": 8,
+      "number": 44,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Masks to stable row positions",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Gather selected IDs and aggregate",
+          "status": "ready"
+        }
+      ],
+      "project": "Build and check a stable selection over a column.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+      },
+      "workspace": "native/chapters/simd-selection",
+      "command": "make chapter CHAPTER=simd-selection",
+      "status": "ready"
+    },
+    {
+      "id": "simd-dispatch",
+      "title": "Target-specific SIMD and dispatch",
+      "part": 8,
+      "number": 45,
+      "topics": [
+        {
+          "id": "1",
+          "title": "A guarded x86-64 SSE2 predicate",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "NEON, Wasm SIMD and scalable vectors",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Optional AVX2 runtime dispatch",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare scalar and supported target paths with a complete output oracle.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "both",
+        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+      },
+      "workspace": "native/chapters/simd-dispatch",
+      "command": "make chapter CHAPTER=simd-dispatch",
+      "status": "ready"
+    },
+    {
+      "id": "richer-queries",
+      "title": "Richer queries",
+      "part": 9,
+      "number": 46,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Joins, composite indexes, and prepared statements",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Better statistics and query planning",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Explaining and measuring execution choices",
+          "status": "ready"
+        }
+      ],
+      "project": "Compare richer query plans using correctness tests and measured work.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "both",
+        "reason": "Run compatible examples inline. Use the Browser Linux terminal for the chapter project, full compiler tools, or Linux APIs."
+      },
+      "workspace": "native/chapters/richer-queries",
+      "command": "make chapter CHAPTER=richer-queries",
+      "status": "ready"
+    },
+    {
+      "id": "multi-client",
+      "title": "Multiple clients, one safe writer",
+      "part": 9,
+      "number": 47,
       "topics": [
         {
           "id": "1",
@@ -1792,8 +2026,8 @@
     {
       "id": "isolation",
       "title": "Concurrent readers and isolation",
-      "part": 8,
-      "number": 40,
+      "part": 9,
+      "number": 48,
       "topics": [
         {
           "id": "1",
@@ -1825,8 +2059,8 @@
     {
       "id": "snapshots",
       "title": "Snapshots and versioned records",
-      "part": 8,
-      "number": 41,
+      "part": 9,
+      "number": 49,
       "topics": [
         {
           "id": "1",
@@ -1858,8 +2092,8 @@
     {
       "id": "maintenance",
       "title": "Recovery and maintenance",
-      "part": 8,
-      "number": 42,
+      "part": 9,
+      "number": 50,
       "topics": [
         {
           "id": "1",
@@ -1889,43 +2123,10 @@
       "status": "ready"
     },
     {
-      "id": "richer-queries",
-      "title": "Richer queries",
-      "part": 8,
-      "number": 43,
-      "topics": [
-        {
-          "id": "1",
-          "title": "Joins, composite indexes, and prepared statements",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Better statistics and query planning",
-          "status": "ready"
-        },
-        {
-          "id": "3",
-          "title": "Explaining and measuring execution choices",
-          "status": "ready"
-        }
-      ],
-      "project": "Compare richer query plans using correctness tests and measured work.",
-      "labs": [],
-      "nativeDemo": "tinydb",
-      "execution": {
-        "mode": "both",
-        "reason": "Run compatible examples inline. Use the Browser Linux terminal for the chapter project, full compiler tools, or Linux APIs."
-      },
-      "workspace": "native/chapters/richer-queries",
-      "command": "make chapter CHAPTER=richer-queries",
-      "status": "ready"
-    },
-    {
       "id": "reliability",
       "title": "Performance and reliability",
-      "part": 8,
-      "number": 44,
+      "part": 9,
+      "number": 51,
       "topics": [
         {
           "id": "1",
@@ -1952,207 +2153,6 @@
       },
       "workspace": "native/chapters/reliability",
       "command": "make chapter CHAPTER=reliability",
-      "status": "ready"
-    },
-    {
-      "id": "simd-lanes",
-      "title": "SIMD lanes and arithmetic",
-      "part": 9,
-      "number": 45,
-      "topics": [
-        {
-          "id": "1",
-          "title": "Independent lanes and unsigned wrap",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Batch widths and leftover elements",
-          "status": "ready"
-        }
-      ],
-      "project": "Implement a portable lane-width experiment.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
-      },
-      "workspace": "native/chapters/simd-lanes",
-      "command": "make chapter CHAPTER=simd-lanes",
-      "status": "ready"
-    },
-    {
-      "id": "simd-compiler",
-      "title": "Compiler vectorization evidence",
-      "part": 9,
-      "number": 46,
-      "topics": [
-        {
-          "id": "1",
-          "title": "From a scalar loop to target code",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Restricted pointers and valid overlap",
-          "status": "ready"
-        }
-      ],
-      "project": "Compare compiler decisions for two valid array loops.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
-      },
-      "workspace": "native/chapters/simd-compiler",
-      "command": "make chapter CHAPTER=simd-compiler",
-      "status": "ready"
-    },
-    {
-      "id": "simd-memory",
-      "title": "Memory bounds, alignment and masks",
-      "part": 9,
-      "number": 47,
-      "topics": [
-        {
-          "id": "1",
-          "title": "Contiguous elements and safe bounds",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Predicate masks and stable selection",
-          "status": "ready"
-        }
-      ],
-      "project": "Implement a stable bounded selection oracle.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
-      },
-      "workspace": "native/chapters/simd-memory",
-      "command": "make chapter CHAPTER=simd-memory",
-      "status": "ready"
-    },
-    {
-      "id": "simd-reductions",
-      "title": "Reductions and numeric order",
-      "part": 9,
-      "number": 48,
-      "topics": [
-        {
-          "id": "1",
-          "title": "Wide integer sum, minimum and maximum",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Floating-point grouping and rounded results",
-          "status": "ready"
-        }
-      ],
-      "project": "Compare two grouping contracts with independent expected results.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
-      },
-      "workspace": "native/chapters/simd-reductions",
-      "command": "make chapter CHAPTER=simd-reductions",
-      "status": "ready"
-    },
-    {
-      "id": "simd-layout",
-      "title": "Data layout and blocks",
-      "part": 9,
-      "number": 49,
-      "topics": [
-        {
-          "id": "1",
-          "title": "Rows and contiguous columns",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Blocking without padding reads",
-          "status": "ready"
-        }
-      ],
-      "project": "Transform row storage into columns and compare both results.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
-      },
-      "workspace": "native/chapters/simd-layout",
-      "command": "make chapter CHAPTER=simd-layout",
-      "status": "ready"
-    },
-    {
-      "id": "simd-selection",
-      "title": "Selection, gather and reduction",
-      "part": 9,
-      "number": 50,
-      "topics": [
-        {
-          "id": "1",
-          "title": "Masks to stable row positions",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "Gather selected IDs and aggregate",
-          "status": "ready"
-        }
-      ],
-      "project": "Build and check a stable selection over a column.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
-      },
-      "workspace": "native/chapters/simd-selection",
-      "command": "make chapter CHAPTER=simd-selection",
-      "status": "ready"
-    },
-    {
-      "id": "simd-dispatch",
-      "title": "Target-specific SIMD and dispatch",
-      "part": 9,
-      "number": 51,
-      "topics": [
-        {
-          "id": "1",
-          "title": "A guarded x86-64 SSE2 predicate",
-          "status": "ready"
-        },
-        {
-          "id": "2",
-          "title": "NEON, Wasm SIMD and scalable vectors",
-          "status": "ready"
-        },
-        {
-          "id": "3",
-          "title": "Optional AVX2 runtime dispatch",
-          "status": "ready"
-        }
-      ],
-      "project": "Compare scalar and supported target paths with a complete output oracle.",
-      "labs": [],
-      "nativeDemo": null,
-      "execution": {
-        "mode": "both",
-        "reason": "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
-      },
-      "workspace": "native/chapters/simd-dispatch",
-      "command": "make chapter CHAPTER=simd-dispatch",
       "status": "ready"
     }
   ]

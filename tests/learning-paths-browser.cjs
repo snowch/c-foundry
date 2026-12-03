@@ -30,7 +30,7 @@ const checkpoints=[
   await open();
   assert.deepEqual(await arch.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/architecture',...machine.map(([id])=>'#/architecture/'+id),'#/architecture/multicore']);
   assert.deepEqual(await db.locator('[data-path-destination]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#/capstone',...checkpoints.map(([id])=>'#/capstone/tinydb-checkpoint-'+id)]);
-  assert.deepEqual(await drawer.locator('[data-outline-part="10"] [data-outline-chapter]').evaluateAll(a=>a.map(x=>x.dataset.outlineChapter)),['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch']);
+  assert.deepEqual(await drawer.locator('[data-outline-part="9"] [data-outline-chapter]').evaluateAll(a=>a.map(x=>x.dataset.outlineChapter)),['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch']);
   assert.deepEqual(await page.evaluate(()=>Object.keys(cMachine.slices).sort()),machine.map(([id])=>id).sort());
   assert.deepEqual(await page.evaluate(()=>Object.values(cMulticore.specs).map(s=>s.anchor).sort()),multicore.map(([anchor])=>anchor).sort());
   for(const [id,anchor,title] of machine){

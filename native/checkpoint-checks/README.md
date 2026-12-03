@@ -7,7 +7,7 @@ python3 tools/check_checkpoint_protocol.py --compiler gcc
 python3 tools/check_checkpoint_protocol.py --compiler clang
 ```
 
-The replay driver calls the actual typed Chapter 42.1 function with independent
+The replay driver calls the actual typed Chapter 50.1 function with independent
 expected status, value, applied position, skipped and processed counts. Cases:
 zero transaction ID, nested BEGIN, wrong transaction ID, a supplied checkpoint
 inside a retained transaction (the suffix COMMIT cannot match a BEGIN),
@@ -15,7 +15,7 @@ last representable committed LSN and an invalid wrapped suffix. Replay trusts
 the initial checkpoint and its skipped prefix; it cannot authenticate an
 arbitrary checkpoint or a missing prefix.
 
-The second driver links the actual Chapter 42.2 program with **test-only**
+The second driver links the actual Chapter 50.2 program with **test-only**
 wrappers. Each run uses a new automatically created scratch directory; it
 returns a known EIO at one boundary and otherwise calls the real syscall.
 The old log, snapshot and temp bytes are inspected independently after the

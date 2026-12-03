@@ -21,7 +21,7 @@ const traces={
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
   const page=await context.newPage(),other=await context.newPage(),errors=[];
   for(const p of [page,other])p.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url+'#/part/10');await expect(page.getByRole('heading',{name:'SIMD foundations in C'})).toBeVisible();
+  await page.goto(url+'#/part/9');await expect(page.getByRole('heading',{name:'SIMD programming in C'})).toBeVisible();
   for(const [route,[original,edits,expected]] of Object.entries(cases)){
    await page.goto(url+'#/chapter/'+route);
    const editor=page.locator('#editor'),prediction=page.locator('#course-prediction');

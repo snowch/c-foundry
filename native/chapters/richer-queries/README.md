@@ -1,8 +1,8 @@
-# Chapter 43: Richer queries
+# Chapter 46: Richer queries
 
-Part 9: Advanced TinyDB. Teaching baseline: C17.
+Part 10: Advanced TinyDB. Teaching baseline: C17.
 
-Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar. Continue the learner-owned application with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project.
+Compare richer query operators using full result identities and independently measured work units. Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons. These small in-memory operators do not extend the full SQL grammar. Before the query experiments, start Advanced TinyDB with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project.
 
 ## Outcomes
 
@@ -10,13 +10,13 @@ Compare richer query operators using full result identities and independently me
 - Bind typed parameters rather than concatenating SQL strings.
 - Compare estimated and measured work without changing query results.
 
-## 43.1 Joins, composite indexes, and prepared statements
+## 46.1 Joins, composite indexes, and prepared statements
 
 Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.
 
 Also editable and runnable inline in the browser course. This bounded in-memory operator runs in the inline C17 toolchain; the same native source is available in Browser Linux. Counts are logical work, not physical timing.
 
-The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 43.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See [checkpoint 9](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-nine) after SIMD layout.
+The sorted customer array has unique composite (tenant,id) keys. Lower-bound compares tenant first, then ID without subtracting unsigned endpoints. The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it. Execute on an unbound object returns no row. The known binding (1,2) finds Grace. A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result. This lower-bound one-row lookup requires unique sorted customer keys; Chapter 46.3 instead enumerates a sorted range and retains every matching duplicate row. The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match. Borrowed customer pointers remain valid while the fixed array lives and is unchanged. No general SQL grammar or authentication is implemented. In the continuous TinyDB project, do not confuse the index key with a selected column position. The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar. See [checkpoint 9](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-nine) after SIMD layout.
 
 ### main.c
 
@@ -153,7 +153,7 @@ make example EXAMPLE=richer-queries-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.2 Better statistics and query planning
+## 46.2 Better statistics and query planning
 
 Better statistics model the distribution that predicates actually encounter. Histograms can represent skew that a uniform estimate misses.
 
@@ -264,7 +264,7 @@ make example EXAMPLE=richer-queries-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 43.3 Explaining and measuring execution choices
+## 46.3 Explaining and measuring execution choices
 
 An optimized plan must first return the same logical result. Instrument matching units when comparing its work with a baseline.
 
@@ -407,7 +407,7 @@ Verify richer queries with complete result identities and separately counted bui
 1. Run the prepared binding edit and inspect all order:tenant:id:name:total results; distinguish exact shape/typed bindings from a general SQL parser. Verify the separate absent-key bound copy preserves the original successful binding and result.
 2. Run the histogram edit; compare uniform, original, stale and refreshed estimates plus preserved bins on rejected score. Verify the independent 0/9 fixture and all interior bins.
 3. Run the nested/indexed edit with missing target; compare every canonical pair before counts. Add a separate duplicate request and tenant case and independently list expected pairs.
-4. Choose Open Browser Linux and run make check-examples PART=9. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model. Then complete checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting. Save all nine modules in your archive and verify in a separate fresh guest.
+4. Choose Open Browser Linux and run make check-examples PART=10. Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model. Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting. Save all nine modules in your archive and verify in a separate fresh guest.
 
 ### Check your work
 
@@ -417,7 +417,7 @@ Verify richer queries with complete result identities and separately counted bui
 Audit command (checks the documented portable target, not every extension):
 
 ```sh
-make check-examples PART=9
+make check-examples PART=10
 ```
 
 Chapter workspace command: `make chapter CHAPTER=richer-queries`.

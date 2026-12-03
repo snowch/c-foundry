@@ -1,57 +1,66 @@
 {
-  "baseline": "f16294af5228bf13f061cab2c00700a8f4f6c2a4",
+  "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 45,
-  "part": 10,
-  "reviewedItems": 211,
+  "part": 9,
+  "reviewedItems": 188,
   "routes": {
-    "#/chapter/simd-lanes": {
+    "#/chapter/simd-dispatch": {
       "prerequisites": [
-        "#/chapter/values/5",
-        "#/chapter/arrays-strings/1",
-        "#/architecture/simd"
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 8
+      "reviewedItems": 7
     },
-    "#/chapter/simd-lanes/1": {
+    "#/chapter/simd-dispatch/1": {
       "prerequisites": [
-        "#/chapter/values/5",
-        "#/chapter/arrays-strings/1",
-        "#/architecture/simd"
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 65
+      "reviewedItems": 49
     },
-    "#/chapter/simd-lanes/2": {
+    "#/chapter/simd-dispatch/2": {
       "prerequisites": [
-        "#/chapter/values/5",
-        "#/chapter/arrays-strings/1",
-        "#/architecture/simd"
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 104
+      "reviewedItems": 46
     },
-    "#/chapter/simd-lanes/practice": {
+    "#/chapter/simd-dispatch/3": {
       "prerequisites": [
-        "#/chapter/values/5",
-        "#/chapter/arrays-strings/1",
-        "#/architecture/simd"
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 34
+      "reviewedItems": 54
+    },
+    "#/chapter/simd-dispatch/practice": {
+      "prerequisites": [
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
+      ],
+      "reviewedItems": 32
     }
   },
   "rationales": {
-    "chapter": "Modulo arithmetic and independent lanes; positive-width complete batches and scalar suffix.",
-    "navigation": "Register new chapter, readings and practice consistently in the current curriculum.",
-    "reference": "The included C references and optional documentation task support the lesson contract.",
-    "interaction": "Current rendered labels, feedback and source trace identify the original model and distinguish learner edits."
+    "chapter": "Target-specific SSE2/NEON/Wasm instructions, optional AVX2 runtime gate, complete prefix oracle and portable fallback.",
+    "navigation": "Register the complete chapter, lesson order and practice in the current registry.",
+    "reference": "Use the included C reference plan and separate optional reference task.",
+    "interaction": "Rendered model, question feedback, prediction and source draft distinguish the original example from learner edits."
   },
   "evidence": {
-    "native": "Native mirrored source and independent literal original/edited outputs: tools/check_simd_foundations.py; actual local GCC -O0/-O2/-O3.",
-    "route": "Collected current route inventory and rendered fields by tests/course-audit.cjs; browser verification separately recorded.",
-    "reference": "Reference plan in dist/references.js and native chapter README; tests/references.cjs checks actual links.",
-    "review": "Authored reading and practice inspected against the literal C examples and lesson-specific numerical/bounds contracts."
+    "native": "Independent literal original/edited output checker tools/check_simd_applications.py, actual target layout and selected/forced portable path diagnostics.",
+    "route": "Collected actual current route inventory and DOM fields using tests/course-audit.cjs.",
+    "reference": "dist/references.js, native reading mirror and tests/references.cjs.",
+    "review": "Reviewed authored text, quiz, code, output, bounds and target claims against the specific chapter contracts in docs/simd-applications-coverage.md.",
+    "browser": "tests/simd-applications-browser.cjs checks literal output, model state where applicable, responsive UI, saved transfer/draft and export."
   },
   "fields": [
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/part10.js",
       "field": "intro",
       "severity": "none",
@@ -62,18 +71,12 @@
           "a1",
           "add",
           null,
-          "Begin with the observable C result before discussing packed machine instructions."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Relate independent array elements to a modeled batch of lanes."
+          "Choose supported instructions without changing the selection contract."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/part10.js",
       "field": "outcomes.0",
       "severity": "none",
@@ -84,12 +87,12 @@
           "a1",
           "add",
           null,
-          "Trace independent elements through a fixed-width lane model."
+          "Distinguish compile-time target support and runtime feature checks."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/part10.js",
       "field": "outcomes.1",
       "severity": "none",
@@ -100,12 +103,12 @@
           "a1",
           "add",
           null,
-          "Explain modulo arithmetic without relying on signed overflow."
+          "Compare an actual packed predicate and forced scalar route."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/part10.js",
       "field": "outcomes.2",
       "severity": "none",
@@ -116,12 +119,12 @@
           "a1",
           "add",
           null,
-          "Check empty, short, exact-width and leftover batches."
+          "Explain fixed versus scalable vector widths."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/course.js",
       "field": "project",
       "severity": "none",
@@ -132,12 +135,12 @@
           "a1",
           "add",
           null,
-          "Implement a portable lane-width experiment."
+          "Compare scalar and supported target paths with a complete output oracle."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/course.js",
       "field": "title",
       "severity": "none",
@@ -148,12 +151,12 @@
           "a1",
           "add",
           null,
-          "SIMD lanes and arithmetic"
+          "Target-specific SIMD and dispatch"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes",
+      "route": "#/chapter/simd-dispatch",
       "source": "dist/course.js",
       "field": "execution.reason",
       "severity": "none",
@@ -164,12 +167,12 @@
           "a1",
           "add",
           null,
-          "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
+          "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/course.js",
       "field": "topics.1.title",
       "severity": "none",
@@ -180,12 +183,12 @@
           "a1",
           "add",
           null,
-          "Independent lanes and unsigned wrap"
+          "A guarded x86-64 SSE2 predicate"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.intro",
       "severity": "none",
@@ -196,18 +199,12 @@
           "a1",
           "add",
           null,
-          "A SIMD instruction can apply one operation to several independent data elements."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Start with a portable C loop and the five-element case."
+          "An intrinsic is implementation-specific, so keep the portable C predicate available."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.explanation",
       "severity": "none",
@@ -218,96 +215,152 @@
           "a1",
           "add",
           null,
-          "The scalar reference uses uint32_t (exactly 32 value bits where provided)."
+          "On the guarded GCC/Clang x86-64 target, SSE2 is a baseline feature."
         ],
         [
           "a2",
           "add",
           null,
-          "A lane is one element in a packed operation, not a thread or a core."
+          "The complete four-element input is copied into a vector object with memcpy, avoiding a stricter alignment assumption."
         ],
         [
           "a3",
           "add",
           null,
-          "The modeled width is four elements; the fifth element still needs a result."
+          "Compare signed int32 lanes using greater-than or equality, then extract the four sign bits."
         ],
         [
           "a4",
           "add",
           null,
-          "A conversion to uint32_t keeps the low 32 bits."
+          "The scalar path is also executed for every prefix."
         ],
         [
           "a5",
           "add",
           null,
-          "See unsigned arithmetic and the architecture SIMD model."
+          "AVX2 has eight int32 lanes in a 256-bit vector but is not a baseline x86-64 feature: an AVX2 implementation needs an independently compiled target function and runtime support detection including OS vector-state support; this example never executes AVX2."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line12",
+      "field": "topics.1.code.output.line81",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "%s%"
+          "n=%zu:"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line82",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %zu"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line86",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.expected",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "1,0,10,8,6"
+          "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.walkthrough",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Each addition is widened before the sum, then converted to the 32-bit unsigned result."
+          "The packed comparison yields all-one or all-zero lanes; extracting their sign bits produces a mask."
         ],
         [
           "a2",
           "add",
           null,
-          "The first sum is 4294967297, which becomes 1; the fourth becomes 8."
+          "For every count zero through nine, both implementations must produce the same original positions."
         ],
         [
           "a3",
           "add",
           null,
-          "The scalar loop defines the reference, regardless of the compiler lowering."
+          "The independent expected listing checks every emitted position."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.pitfall",
       "severity": "none",
@@ -318,18 +371,18 @@
           "a1",
           "add",
           null,
-          "Do not transfer modulo behavior to signed overflow, which is undefined in C."
+          "Never globally enable AVX2 in a binary intended to run on baseline machines, and do not load a full vector from a short tail."
         ],
         [
           "a2",
           "add",
           null,
-          "Do not assume the CPU actually used a packed instruction."
+          "The inline browser compiler can choose the scalar preprocessor path."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.prediction",
       "severity": "none",
@@ -340,12 +393,12 @@
           "a1",
           "add",
           null,
-          "Predict all five results, including the first and fourth conversions."
+          "Predict the complete n=9 index list."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.question",
       "severity": "none",
@@ -356,12 +409,12 @@
           "a1",
           "add",
           null,
-          "Which lane depends on an earlier lane result?"
+          "Why does this code guard the SSE2 header and function?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.0",
       "severity": "none",
@@ -372,12 +425,12 @@
           "a1",
           "add",
           null,
-          "None"
+          "To make all targets x86-64"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.1",
       "severity": "none",
@@ -388,12 +441,12 @@
           "a1",
           "add",
           null,
-          "The fifth"
+          "To use a portable path on other targets"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.2",
       "severity": "none",
@@ -404,12 +457,12 @@
           "a1",
           "add",
           null,
-          "Every lane"
+          "To ignore the tail"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.why",
       "severity": "none",
@@ -420,42 +473,80 @@
           "a1",
           "add",
           null,
-          "Each result reads only the input pair at the same index."
+          "Only the explicitly supported target builds and uses the SSE2 branch."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
       "field": "topics.1.tryit",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Change the first 2 in b to 1."
+          "Change limit to 81; predict n=9: 0 2 4 7."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Native path observation"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.body",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use the guest compiler target, then build both paths with actual diagnostics."
         ],
         [
           "a2",
           "add",
           null,
-          "Predict 0,0,10,8,6 and run."
+          "The guest is emulated, not a measurement of a physical CPU."
         ],
         [
           "a3",
           "add",
           null,
-          "Then restore the starter."
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.caption",
+      "field": "topics.1.guide.0.command",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -464,396 +555,76 @@
           "a1",
           "add",
           null,
-          "Modeled lanes, width four (not a hardware measurement)"
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-1.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-1.c -o \"$d/scalar\"\n\"$d/scalar\""
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.headings.0",
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Position"
+          "Course notes: preprocessing"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.headings.1",
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "A"
+          "Find inclusion, conditional compilation, and macro replacement rules."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.headings.2",
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.memcpy.title",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "B"
+          "Read memcpy(3)"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.headings.3",
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.memcpy.note",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Low 32 bits"
+          "Check byte counts, valid object ranges, and the non-overlap requirement."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.0.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.0.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4294967295"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.0.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.0.3",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.1.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.1.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.1.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.1.3",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.2.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.2.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "7"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.2.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.2.3",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "10"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.3.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.3.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "9"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.3.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4294967295"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.3.3",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.4.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "tail 4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.4.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.4.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.exampleTable.rows.4.3",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "6"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/references.js",
       "field": "links.fixed.title",
       "severity": "none",
@@ -869,7 +640,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/references.js",
       "field": "links.fixed.note",
       "severity": "none",
@@ -885,9 +656,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/references.js",
-      "field": "links.conversions.title",
+      "field": "external.preprocessor.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -896,28 +667,12 @@
           "a1",
           "add",
           null,
-          "Course notes: conversions"
+          "C reference: preprocessing"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/references.js",
-      "field": "links.conversions.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check integer promotions, usual arithmetic conversions, and narrowing."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/references.js",
       "field": "external.fixed.title",
       "severity": "none",
@@ -933,60 +688,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/references.js",
-      "field": "external.conversions.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: conversions"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.question",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "What does the exact-width unsigned type guarantee?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.answer",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "When uint32_t is provided, it has exactly 32 value bits; conversion to that type gives the value modulo 2 to the power of 32."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -997,12 +704,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -1014,17 +721,17 @@
           "a2",
           "add",
           null,
-          "Each result reads only the input pair at the same index."
+          "Only the explicitly supported target builds and uses the SSE2 branch."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -1035,12 +742,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -1052,17 +759,17 @@
           "a2",
           "add",
           null,
-          "Each result reads only the input pair at the same index."
+          "Only the explicitly supported target builds and uses the SSE2 branch."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -1073,12 +780,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/1",
+      "route": "#/chapter/simd-dispatch/1",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -1089,7 +796,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/course.js",
       "field": "topics.2.title",
       "severity": "none",
@@ -1100,12 +807,12 @@
           "a1",
           "add",
           null,
-          "Batch widths and leftover elements"
+          "NEON, Wasm SIMD and scalable vectors"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.intro",
       "severity": "none",
@@ -1116,12 +823,12 @@
           "a1",
           "add",
           null,
-          "Changing a modeled lane width changes the partition, not the elementwise arithmetic."
+          "The same predicate can use different instruction families, but only when the compilation and execution environment support them."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.explanation",
       "severity": "none",
@@ -1132,100 +839,140 @@
           "a1",
           "add",
           null,
-          "Use a positive width and compute how many elements remain before deciding whether a complete batch fits."
+          "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module."
         ],
         [
           "a2",
           "add",
           null,
-          "The final scalar loop handles a leftover suffix."
+          "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable."
         ],
         [
           "a3",
           "add",
           null,
-          "This is a portable loop, not an intrinsic or a promise of vector instructions."
+          "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line24",
+      "field": "topics.2.code.output.line92",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "n=%zu full=%zu tail=%zu:"
+          "n=%zu:"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line25",
+      "field": "topics.2.code.output.line93",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          " %"
+          " %zu"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line97",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.expected",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "n=0 full=0 tail=0:\nn=1 full=0 tail=1: 1\nn=2 full=0 tail=2: 1 0\nn=3 full=0 tail=3: 1 0 10\nn=4 full=1 tail=0: 1 0 10 8\nn=5 full=1 tail=1: 1 0 10 8 6"
+          "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.walkthrough",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The loop invariant is i <= n."
+          "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction."
         ],
         [
           "a2",
           "add",
           null,
-          "The full-batch test uses n - i instead of i + width, avoiding overflow in the bound test."
+          "Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header."
         ],
         [
           "a3",
           "add",
           null,
-          "For n=0, neither loop reads input."
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.pitfall",
       "severity": "none",
@@ -1236,12 +983,18 @@
           "a1",
           "add",
           null,
-          "Width zero is outside this example’s contract; it would prevent progress and make division invalid."
+          "A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.prediction",
       "severity": "none",
@@ -1252,12 +1005,12 @@
           "a1",
           "add",
           null,
-          "For n=5 and width=4, predict the number of complete batches and leftover elements."
+          "Predict whether the equality at index 8 changes when switching instruction families."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.question",
       "severity": "none",
@@ -1268,12 +1021,12 @@
           "a1",
           "add",
           null,
-          "For a novel seven-element input at width 3, which indexes are in the scalar tail?"
+          "What is different about SVE?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.0",
       "severity": "none",
@@ -1284,12 +1037,12 @@
           "a1",
           "add",
           null,
-          "0,1,2"
+          "It always has four lanes"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.1",
       "severity": "none",
@@ -1300,12 +1053,12 @@
           "a1",
           "add",
           null,
-          "6"
+          "Its active vector length is scalable"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.2",
       "severity": "none",
@@ -1316,12 +1069,12 @@
           "a1",
           "add",
           null,
-          "3,4,5"
+          "It changes the predicate to strict greater-than"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.why",
       "severity": "none",
@@ -1332,36 +1085,36 @@
           "a1",
           "add",
           null,
-          "Two complete batches cover indices 0–5, leaving only index 6."
+          "Scalable vectors do not fix the number of int32 lanes at four."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
       "field": "topics.2.tryit",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "native",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Change width to 2."
+          "Change limit to 81."
         ],
         [
           "a2",
           "add",
           null,
-          "Predict n=5 full=2 tail=1 and verify that every value stays unchanged."
+          "Predict the same n=9: 0 2 4 7 on every supported path."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.title",
+      "field": "topics.2.guide.0.title",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1370,14 +1123,14 @@
           "a1",
           "add",
           null,
-          "Follow the five-element call"
+          "Observe the compiled target and portable path"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.scope",
+      "field": "topics.2.guide.0.body",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1386,20 +1139,32 @@
           "a1",
           "add",
           null,
-          "This model follows the original source at n=5, width=4; it is not a CPU trace."
+          "These commands run the actual guest compiler target."
         ],
         [
           "a2",
           "add",
           null,
-          "Edit width above to explore another partition."
+          "A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.stateLabels.0",
+      "field": "topics.2.guide.0.command",
       "severity": "none",
       "rationale": "chapter",
       "evidence": "review",
@@ -1408,828 +1173,44 @@
           "a1",
           "add",
           null,
-          "i"
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-2.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-2.c -o \"$d/scalar\"\n\"$d/scalar\""
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.stateLabels.1",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Remaining"
+          "Course notes: preprocessing"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.stateLabels.2",
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
       "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
+      "rationale": "reference",
+      "evidence": "reference",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Written values"
+          "Find inclusion, conditional compilation, and macro replacement rules."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.0.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "A full batch fits."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.0.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "5 - 0 >= 4."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.0.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.0.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.0.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "none"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.0.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Previous calls already printed n=0 through n=4."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.1.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Write positions 0 through 3."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.1.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Each input pair is independent."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.1.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.1.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.1.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1,0,10,8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.1.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No new output from add."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.2.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Advance by four elements."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.2.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Exactly one element remains."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.2.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.2.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.2.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1,0,10,8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.2.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No new output from add."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.3.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Write the scalar remainder."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.3.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Index 4 is still within n."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.3.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.3.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.3.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1,0,10,8,6"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.3.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "No new output from add."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.4.what",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Print the five computed values."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.4.why",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The bounds of this print loop are the same logical count."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.4.values.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "5"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.4.values.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.4.values.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1,0,10,8,6"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.sourceTrace.steps.4.output",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "n=5 full=1 tail=1: 1 0 10 8 6"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.caption",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Partitions of five positions for selected model widths; change width in the starter to test each row"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.headings.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Width"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.headings.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Complete batches"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.headings.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Tail"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.0.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "1"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.0.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0; 1; 2; 3; 4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.0.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "none"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.1.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.1.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,1; 2,3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.1.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.2.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.2.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,1,2"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.2.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "3,4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.3.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.3.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,1,2,3"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.3.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.4.0",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "8"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.4.1",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "none"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.exampleTable.rows.4.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "0,1,2,3,4"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/references.js",
       "field": "links.fixed.title",
       "severity": "none",
@@ -2245,7 +1226,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/references.js",
       "field": "links.fixed.note",
       "severity": "none",
@@ -2261,9 +1242,9 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/references.js",
-      "field": "links.conversions.title",
+      "field": "external.preprocessor.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -2272,28 +1253,12 @@
           "a1",
           "add",
           null,
-          "Course notes: conversions"
+          "C reference: preprocessing"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/references.js",
-      "field": "links.conversions.note",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Check integer promotions, usual arithmetic conversions, and narrowing."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/references.js",
       "field": "external.fixed.title",
       "severity": "none",
@@ -2309,28 +1274,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/references.js",
-      "field": "external.conversions.title",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "C reference: conversions"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2341,12 +1290,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2358,17 +1307,17 @@
           "a2",
           "add",
           null,
-          "Two complete batches cover indices 0–5, leaving only index 6."
+          "Scalable vectors do not fix the number of int32 lanes at four."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2379,12 +1328,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2396,17 +1345,17 @@
           "a2",
           "add",
           null,
-          "Two complete batches cover indices 0–5, leaving only index 6."
+          "Scalable vectors do not fix the number of int32 lanes at four."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2417,92 +1366,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.0",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 1 of 5 · line 9"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.1",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 2 of 5 · line 11"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.2",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 3 of 5 · line 12"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.3",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 4 of 5 · line 15"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.position.4",
-      "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Step 5 of 5 · line 25"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-lanes/2",
+      "route": "#/chapter/simd-dispatch/2",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "route",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2513,167 +1382,661 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.sourceLabel.0",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
       "severity": "none",
-      "rationale": "interaction",
+      "rationale": "navigation",
       "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Original main.c"
+          "Optional AVX2 runtime dispatch"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.controlsLabel.0",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.intro",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Source steps"
+          "An optional x86 feature must be detected before entering its specialized function."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.buttons.0",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.explanation",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Previous step"
+          "GCC and Clang on x86-64 can compile an individually targeted AVX2 function."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Keep the rest of the program at the baseline target."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The compiler CPU-support builtin checks AVX2 availability on the running environment, including operating-system vector-state support."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Only a true result permits the specialized call."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "A separate forced portable build omits the target function entirely."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Eight int32 lanes fit in a 256-bit vector; only complete groups enter the function."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.buttons.1",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line89",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Next step"
+          "n=%zu:"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.0",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line90",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "What"
+          " %zu"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.1",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line94",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Why"
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.2",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.expected",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "i"
+          "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.3",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.walkthrough",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Remaining"
+          "For n=9, one eight-element group and one scalar tail fit."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The selected positions must match the independent literal result whether the specialized branch runs or not."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "For n below eight, no specialized call is needed."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "The ordinary reference is exercised on every prefix."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 2 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.stepLabels.4",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.pitfall",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Written values"
+          "Do not compile the entire program with -mavx2 or assume it is safe merely because the compiler accepted an intrinsic."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The target attribute and the runtime gate serve different roles."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "A compiler or platform outside this guard uses the scalar fallback."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/2",
-      "source": "dist/readings.js",
-      "field": "sourceTrace.outputLabel.0",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.prediction",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "route",
+      "rationale": "chapter",
+      "evidence": "review",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Modeled output"
+          "Predict the full list for n=8 and n=9 before running."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "When may the AVX2 function be called?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Whenever the header compiles"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Only for a complete group after runtime support was detected"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "For every partial tail"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The runtime gate and the full-width bound are both necessary."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81; compare all prefix outputs and predict n=9: 0 2 4 7."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check actual optional feature dispatch"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.body",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Build at the default target, then inspect both the automatically selected and forced portable routes."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "An emulated guest may report unavailable despite a host supporting AVX2."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Do not add -mavx2 globally."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.command",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-3.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-3.c -o \"$d/scalar\"\n\"$d/scalar\""
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find inclusion, conditional compilation, and macro replacement rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Does a conditional compilation directive prove an optional instruction can run on the current machine?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Target compilation and runtime feature availability are separate contracts."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The runtime gate and the full-width bound are both necessary."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The runtime gate and the full-width bound are both necessary."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.goal",
       "severity": "none",
@@ -2684,12 +2047,12 @@
           "a1",
           "add",
           null,
-          "Implement a portable lane-width experiment."
+          "Compare scalar and supported target paths with a complete output oracle."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.0",
       "severity": "none",
@@ -2700,12 +2063,12 @@
           "a1",
           "add",
           null,
-          "Run both readings unchanged."
+          "Run the portable result in the browser."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.1",
       "severity": "none",
@@ -2716,18 +2079,12 @@
           "a1",
           "add",
           null,
-          "Change the modeled width from 4 to 2, then try 1, 3 and 8."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Keep the positive-width contract."
+          "Build the native examples with the documented target guards and print the observed path."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.2",
       "severity": "none",
@@ -2738,12 +2095,12 @@
           "a1",
           "add",
           null,
-          "Compare the per-element results across widths; add an empty and a singleton input."
+          "Change limit to 81 and compare all prefix lengths."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.checks.0",
       "severity": "none",
@@ -2754,12 +2111,12 @@
           "a1",
           "add",
           null,
-          "No element is read or written past its count."
+          "Scalar and selected path agree element by element."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.checks.1",
       "severity": "none",
@@ -2770,12 +2127,12 @@
           "a1",
           "add",
           null,
-          "The five-element sum remains 1,0,10,8,6 for every positive width."
+          "Unsupported targets use the fallback, not an unsupported instruction."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.checks.2",
       "severity": "none",
@@ -2786,12 +2143,12 @@
           "a1",
           "add",
           null,
-          "Explain why the model is not evidence of native SIMD instructions."
+          "No speed or hardware observation is inferred from a model or compile flag."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/part10.js",
       "field": "project.example",
       "severity": "none",
@@ -2802,17 +2159,17 @@
           "a1",
           "add",
           null,
-          "simd-lanes-2"
+          "simd-dispatch-3"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.p.0",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2823,34 +2180,34 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.h1.1",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Implement a portable lane-width experiment"
+          "Compare scalar and supported target paths with a complete output oracle"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.p.2",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Extend the example from Batch widths and leftover elements."
+          "Extend the example from Optional AVX2 runtime dispatch."
         ],
         [
           "a2",
@@ -2861,28 +2218,28 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.a.3",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Batch widths and leftover elements"
+          "Optional AVX2 runtime dispatch"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.h2.4",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2893,66 +2250,60 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.li.5",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Run both readings unchanged."
+          "Run the portable result in the browser."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.li.6",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Change the modeled width from 4 to 2, then try 1, 3 and 8."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "Keep the positive-width contract."
+          "Build the native examples with the documented target guards and print the observed path."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.li.7",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Compare the per-element results across widths; add an empty and a singleton input."
+          "Change limit to 81 and compare all prefix lengths."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.h2.8",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2963,12 +2314,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.p.9",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -2997,12 +2348,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.h2.10",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -3013,60 +2364,60 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.li.11",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "No element is read or written past its count."
+          "Scalar and selected path agree element by element."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.li.12",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The five-element sum remains 1,0,10,8,6 for every positive width."
+          "Unsupported targets use the fallback, not an unsupported instruction."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.li.13",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Explain why the model is not evidence of native SIMD instructions."
+          "No speed or hardware observation is inferred from a model or compile flag."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.p.14",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -3083,12 +2434,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.label.15",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -3099,12 +2450,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.nav.17.aria-label",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
@@ -3115,34 +2466,34 @@
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.a.18",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "PreviousBatch widths and leftover elements"
+          "PreviousOptional AVX2 runtime dispatch"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-lanes/practice",
+      "route": "#/chapter/simd-dispatch/practice",
       "source": "dist/readings.js",
       "field": "project.a.19",
       "severity": "none",
-      "rationale": "navigation",
-      "evidence": "route",
+      "rationale": "interaction",
+      "evidence": "browser",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Next lesson · Chapter 46From a scalar loop to target code"
+          "Next lesson · Chapter 46Joins, composite indexes, and prepared statements"
         ]
       ]
     }

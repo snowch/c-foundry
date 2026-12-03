@@ -4,7 +4,7 @@
 
 A browser-only C, algorithms, and database course with **ten parts, 51 chapters, and 242 authored topic lessons**. Every topic includes an explanation, complete program, expected output, walkthrough, pitfall, understanding check, and an experiment. **206 examples run inline; the remaining 36 run in Browser Linux.** Fifteen separate practice exercises provide 82 output cases.
 
-The dedicated SIMD part covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
+Part 9, SIMD programming in C, covers lane arithmetic, compiler vectorization evidence, memory bounds, masks, reductions, row/column layout, selection and guarded target dispatch. See [the foundations](docs/simd-foundations-coverage.md) and [application evidence](docs/simd-applications-coverage.md).
 
 | Part | Chapters | Lessons | Focus |
 | --- | ---: | ---: | --- |
@@ -16,8 +16,8 @@ The dedicated SIMD part covers lane arithmetic, compiler vectorization evidence,
 | 6 | 5 | 32 | Pages, indexes, planning, recovery, optional GDB repair |
 | 7 | 4 | 27 | Standards, numeric boundaries, portability and file exchange |
 | 8 | 4 | 14 | Threads, locks, atomics, concurrent storage — Browser Linux |
-| 9 | 6 | 18 | Isolation, snapshots, maintenance, richer queries, reliability |
-| 10 | 7 | 15 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
+| 9 | 7 | 15 | SIMD arithmetic, compiler evidence, bounds, reductions, data layout, selection and guarded dispatch |
+| 10 | 6 | 18 | Advanced TinyDB: copied columns and richer queries, multiple clients, isolation, snapshots, maintenance, reliability |
 
 ## Everything runs in a browser
 

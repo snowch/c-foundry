@@ -34,7 +34,7 @@ const ledgers = [
   ['planning', '28'],
   ['recovery', '29'],
   ['ship', '30'],
-  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['multi-client', '39'], ['isolation', '40'], ['snapshots', '41'], ['maintenance', '42'], ['richer-queries', '43'], ['reliability', '44'], ['simd-lanes','45'], ['simd-compiler','46'], ['simd-memory','47'], ['simd-reductions','48'], ['simd-layout','49'], ['simd-selection','50'], ['simd-dispatch','51']
+  ['standards-evolution', '31'], ['c-guarantees', '32'], ['portable-c', '33'], ['hardening-tinydb', '34'], ['threads', '35'], ['coordination', '36'], ['atomics', '37'], ['concurrent-storage', '38'], ['simd-lanes','39'], ['simd-compiler','40'], ['simd-memory','41'], ['simd-reductions','42'], ['simd-layout','43'], ['simd-selection','44'], ['simd-dispatch','45'], ['richer-queries','46'], ['multi-client','47'], ['isolation','48'], ['snapshots','49'], ['maintenance','50'], ['reliability','51']
 ];
 const parts = Array.from({ length: 10 }, (_, i) => 'part' + (i + 1));
 const files = ['course', 'lessons', ...parts, 'references', 'concepts', 'manual-pages', 'manuals', 'execution', 'readings'];
@@ -101,7 +101,7 @@ function collect(chapterId, revision, overrides = {}) {
     const chapter = window.COURSE.chapters.find(chapter => chapter.id === chapterId);
     if (!chapter && revision) return { routes: [], rows: new Map() };
     const authored = window.authoredLessons.content[chapterId];
-    const authoredSource = 'dist/part' + (chapter.part + 1) + '.js';
+    const authoredSource = 'dist/part' + (window.authoredLessons.sourcePart?.(chapter) ?? chapter.part + 1) + '.js';
     const rows = new Map();
     const routes = new Set();
     const key = (route, source, field) => [route, source, field].join(' ');
@@ -282,7 +282,7 @@ function collect(chapterId, revision, overrides = {}) {
         read('editedRun.source', model.querySelector('.memory-source'));
         read('editedRun.description', model.querySelector('.concept-text p'));
       }
-      if (chapter.part === 9) {
+      if (chapter.id.startsWith('simd-')) {
         const marker=rendered.querySelector('[data-simd-transfer]');
         assert.ok(marker,route+' transfer status');
         const storageKey='c-foundry:simd-transfer:v1:'+chapter.id+'/'+topic.id;
@@ -737,9 +737,33 @@ if (mode === '--diff') {
     assert.equal(audit.reviewedItems, Object.values(counts).reduce((sum, count) => sum + count, 0));
   }
 
+  const reorder = JSON.parse(fs.readFileSync('docs/course-audit/curriculum-reorder-delta.json','utf8'));
+  const reorderIds = ['simd-lanes','simd-compiler','simd-memory','simd-reductions','simd-layout','simd-selection','simd-dispatch','richer-queries','multi-client','isolation','snapshots','maintenance','reliability'];
+  assert.deepEqual(reorder.order, reorderIds.map((id,i)=>({id,previous:[45,46,47,48,49,50,51,43,39,40,41,42,44][i],current:39+i})));
+  const reorderRows = new Map(reorder.items.map(r=>[JSON.stringify([r.chapter,r.route,r.source,r.field]),r]));
+  assert.equal(reorderRows.size,reorder.items.length);
+  for (const r of reorder.items) assert.notDeepEqual(r.original,r.replacement);
   for (const [chapterId, number] of ledgers) {
     const audit = JSON.parse(fs.readFileSync('docs/course-audit/chapter-' + number + '.json', 'utf8'));
     const chapter = collect(chapterId);
+    const changed = reorder.items.filter(r=>r.chapter===chapterId);
+    for(const r of changed){
+      assert.deepEqual(chapter.rows.get(chapter.key(r.route,r.source,r.field))?.sentences||[],r.replacement);
+      assert.ok(audit.fields.some(f=>f.route===r.route&&f.source===r.source&&f.field===r.field));
+    }
+    if(mode==='--reorder-baseline'||mode==='--baseline'){
+      const original=collect(chapterId,reorder.baseline);
+      const expected=[];
+      for(const k of new Set([...original.rows.keys(),...chapter.rows.keys()])){
+        const before=original.rows.get(k),after=chapter.rows.get(k);
+        if(JSON.stringify(before?.sentences||[])!==JSON.stringify(after?.sentences||[])){
+          const {route,source,field}=after||before;
+          expected.push({chapter:chapterId,route,source,field,original:before?.sentences||[],replacement:after?.sentences||[]});
+        }
+      }
+      const ordered=rows=>rows.map(r=>JSON.stringify(r)).sort();
+      assert.deepEqual(ordered(changed),ordered(expected),chapterId+' complete accepted-predecessor reorder delta');
+    }
     reconcile(chapter, chapterId, audit, mode === '--baseline');
     console.log('PASS Chapter ' + audit.chapter + ' audit reconciles ' + audit.fields.length + ' fields and ' +
       audit.reviewedItems + ' current items on ' + chapter.routes.length + ' routes');
@@ -870,12 +894,12 @@ if (mode === '--diff') {
   const changedOwned=mutate(fs.readFileSync(ownedTool,'utf8'),'exactly_once=1','unreviewed release result');
   assert.throws(() => reconcile(collect('concurrent-storage',undefined,{[ownedTool]:changedOwned}),
     'concurrent-storage',storageAudit),/tools\/check_owned_requests\.py line/);
-  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-39.json','utf8'));
+  const admissionAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-47.json','utf8'));
   const admissionTool='tools/check_admission.py';
   const changedAdmission=mutate(fs.readFileSync(admissionTool,'utf8'),'available-space timed waits','unreviewed wait result');
   assert.throws(() => reconcile(collect('multi-client',undefined,{[admissionTool]:changedAdmission}),
     'multi-client',admissionAudit),/tools\/check_admission\.py line/);
-  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-42.json','utf8'));
+  const checkpointAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-50.json','utf8'));
   const checkpointTool='tools/check_checkpoint_fixture.py';
   const changedCheckpoint=mutate(fs.readFileSync(checkpointTool,'utf8'),'PASS independent checkpoint bytes','unreviewed checkpoint diagnostic');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[checkpointTool]:changedCheckpoint}),
@@ -883,7 +907,7 @@ if (mode === '--diff') {
   const protocolTool='tools/check_checkpoint_protocol.py';
   const changedProtocol=mutate(fs.readFileSync(protocolTool,'utf8'),'PASS controlled syscall-return boundaries','unreviewed test message');
   assert.throws(()=>reconcile(collect('maintenance',undefined,{[protocolTool]:changedProtocol}), 'maintenance',checkpointAudit),/tools\/check_checkpoint_protocol\.py line/);
-  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-44.json','utf8'));
+  const reliabilityAudit=JSON.parse(fs.readFileSync('docs/course-audit/chapter-51.json','utf8'));
   const contentionTool='tools/check_contention.py';
   const changedContention=mutate(fs.readFileSync(contentionTool,'utf8'),'PASS injected non-EBUSY return','unreviewed error result');
   assert.throws(()=>reconcile(collect('reliability',undefined,{[contentionTool]:changedContention}), 'reliability',reliabilityAudit),/tools\/check_contention\.py line/);

@@ -30,6 +30,17 @@ async function layout(page){
   await expect(page.locator('#hub-count')).toHaveText('0 / 10 parts complete (all readings marked, not mastery)');
   await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-outline-title')).toBeFocused();
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
+  // Independent prerequisite and boundary oracle for the current curriculum.
+  // The generic preceding-part rule applies only to Parts 2–8.
+  const requirements=[
+   'No previous programming experience required.',
+   ...Array.from({length:7},(_,i)=>'Assumes the material in Part '+(i+1)),
+   'Assumes arrays and unsigned arithmetic from Part 1, alignment from Part 2, and C guarantees from Part 7.',
+   'Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8) and SIMD (Part 9). Start with the copied-column checkpoint.'
+  ];
+  assert.deepEqual(parts.slice(8).map(p=>[p.title,p.ids.length,p.ids[0]]),[
+   ['SIMD programming in C',15,'simd-lanes/1'],['Advanced TinyDB',18,'richer-queries/1']
+  ]);
   const metrics=[];fs.mkdirSync('test-results',{recursive:true});
   for(const theme of ['light','dark'])for(const width of [320,390,768,820,1280,1440]){
    await page.setViewportSize({width,height:width>=820?1000:900});await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
@@ -65,7 +76,12 @@ async function layout(page){
     await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[i].title);
     await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
     await expect(page.locator('.course-companions')).toBeHidden();
-    await expect(page.locator('.foundry-lab-intro')).toContainText(i===9?'Assumes arrays and unsigned arithmetic from Part 1':i?'Assumes the material in Part '+i:'No previous programming experience required.');
+    await expect(page.locator('.foundry-lab-intro')).toContainText(requirements[i]);
+    if(i===9){
+     const checkpoint=page.locator('.foundry-lab-intro a[href="#/capstone/tinydb-checkpoint-nine"]');
+     await expect(checkpoint).toHaveText('Begin Advanced TinyDB: checkpoint 9 — filter copied columns');
+     await expect(page.locator('.foundry-lab-intro')).toContainText('The earlier eight checkpoints remain independent of SIMD.');
+    }
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'part '+(i+1)+' '+width+' '+theme);
     assert.deepEqual(await page.locator('.foundry-lab-outline li a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),parts[i].ids.map(id=>'#/chapter/'+id));
     const sequence=page.locator('.part-sequence a');await expect(sequence).toHaveCount(2);

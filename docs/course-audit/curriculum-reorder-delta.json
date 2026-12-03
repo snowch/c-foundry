@@ -1,0 +1,980 @@
+{
+  "baseline": "8613865a8896dd4dae96d23f262515fb22809852",
+  "order": [
+    {
+      "id": "simd-lanes",
+      "previous": 45,
+      "current": 39
+    },
+    {
+      "id": "simd-compiler",
+      "previous": 46,
+      "current": 40
+    },
+    {
+      "id": "simd-memory",
+      "previous": 47,
+      "current": 41
+    },
+    {
+      "id": "simd-reductions",
+      "previous": 48,
+      "current": 42
+    },
+    {
+      "id": "simd-layout",
+      "previous": 49,
+      "current": 43
+    },
+    {
+      "id": "simd-selection",
+      "previous": 50,
+      "current": 44
+    },
+    {
+      "id": "simd-dispatch",
+      "previous": 51,
+      "current": 45
+    },
+    {
+      "id": "richer-queries",
+      "previous": 43,
+      "current": 46
+    },
+    {
+      "id": "multi-client",
+      "previous": 39,
+      "current": 47
+    },
+    {
+      "id": "isolation",
+      "previous": 40,
+      "current": 48
+    },
+    {
+      "id": "snapshots",
+      "previous": 41,
+      "current": 49
+    },
+    {
+      "id": "maintenance",
+      "previous": 42,
+      "current": 50
+    },
+    {
+      "id": "reliability",
+      "previous": 44,
+      "current": 51
+    }
+  ],
+  "items": [
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/4",
+      "source": "dist/part8.js",
+      "field": "topics.4.explanation",
+      "original": [
+        "Each independently initialized run starts a producer and consumer.",
+        "The producer copies eight IDs, closes twice, and returns.",
+        "The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output.",
+        "Only then does it destroy synchronization objects.",
+        "The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1.",
+        "This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules.",
+        "Read the optional ThreadSanitizer note for detector scope and limitations.",
+        "Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure.",
+        "The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown.",
+        "A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner.",
+        "No owner should release an already transferred object.",
+        "That policy and asynchronous cancellation are not implemented here.",
+        "In the owner-log experiment, main joins both producers, closes the queue, then joins the owner before reading its table, replies or stream, checking I/O and destroying the queue.",
+        "Thread safety is not async-signal safety: do not run this formatting/logging sequence or mutex operations in an asynchronous signal handler.",
+        "A stream log is not a transaction log or a durable commit; transaction isolation needs a separate application protocol (introduced in Chapter 39, transaction ownership)."
+      ],
+      "replacement": [
+        "Each independently initialized run starts a producer and consumer.",
+        "The producer copies eight IDs, closes twice, and returns.",
+        "The consumer drains accepted IDs until closed-and-empty. main waits for both joins, verifies every ID in order and the count and total, then checks that further offers reject and empty takes preserve output.",
+        "Only then does it destroy synchronization objects.",
+        "The actual blocked wait/close behavior is separately tested by tools/check_coordination.py at capacities 4,3,1.",
+        "This fixture teaches cooperative closure, not asynchronous cancellation; a cancelled thread needs separately designed cleanup/ownership rules.",
+        "Read the optional ThreadSanitizer note for detector scope and limitations.",
+        "Distinguish rejected execution (the worker can report an error and release its request) from worker/infrastructure failure.",
+        "The CHECK macro exits the demonstration process on a nonzero pthread result; it does not implement recoverable shutdown.",
+        "A recoverable coordinator must detect the failure, close and broadcast to wake blocked participants, join all remaining users, account for each queued and in-flight request, and either produce an explicit failure reply and release it or transfer it to a new safe owner.",
+        "No owner should release an already transferred object.",
+        "That policy and asynchronous cancellation are not implemented here.",
+        "In the owner-log experiment, main joins both producers, closes the queue, then joins the owner before reading its table, replies or stream, checking I/O and destroying the queue.",
+        "Thread safety is not async-signal safety: do not run this formatting/logging sequence or mutex operations in an asynchronous signal handler.",
+        "A stream log is not a transaction log or a durable commit; transaction isolation needs a separate application protocol (introduced in Chapter 47, transaction ownership)."
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.35",
+      "original": [
+        "Next lesson · Chapter 39Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 39Independent lanes and unsigned wrap"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [
+        "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object.",
+        "Its first statement also reads the live value 10 at version 1.",
+        "Another logical session commits 20 at version 2; a second independent statement reads that new committed value.",
+        "The private saved copy remains 10 at version 1, so two reads from it agree.",
+        "Print both value and version; a commit can keep the same numeric value while changing the version.",
+        "This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance.",
+        "The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit.",
+        "A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it.",
+        "The following fixed histories are reasoning models, not an implementation of SQL isolation levels.",
+        "Revisit the Chapter 22 table API workshop for the independent full-row oracle.",
+        "A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 40.2; a consistency invariant is a required property of the committed state.",
+        "A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions)."
+      ],
+      "replacement": [
+        "This sequential fixture begins a reader with a private copy of a simple two-field Versioned object.",
+        "Its first statement also reads the live value 10 at version 1.",
+        "Another logical session commits 20 at version 2; a second independent statement reads that new committed value.",
+        "The private saved copy remains 10 at version 1, so two reads from it agree.",
+        "Print both value and version; a commit can keep the same numeric value while changing the version.",
+        "This distinguishes two precise one-row policies, not general READ COMMITTED or repeatable-read conformance.",
+        "The actual 10@1 then20@2 is a nonrepeatable read: the same logical item changes between statements after another commit.",
+        "A dirty read would observe another transaction's uncommitted working value; a phantom is a change in the set of rows satisfying a repeated predicate; write skew occurs when transactions read a shared invariant and commit disjoint changes whose combination violates it.",
+        "The following fixed histories are reasoning models, not an implementation of SQL isolation levels.",
+        "Revisit the Chapter 22 table API workshop for the independent full-row oracle.",
+        "A write conflict is an incompatible attempt to change the same item, such as the stale version rejected in 48.2; a consistency invariant is a required property of the committed state.",
+        "A saved snapshot by itself does not establish serializability (equivalence to some serial order of whole transactions)."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.21",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [
+        "Use the five fixed anomaly/conflict histories in 40.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=9 for the existing actual fixtures."
+      ],
+      "replacement": [
+        "Use the five fixed anomaly/conflict histories in 48.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=10 for the existing actual fixtures."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 41Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 49Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [
+        "Use the five fixed anomaly/conflict histories in 40.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=9 for the existing actual fixtures."
+      ],
+      "replacement": [
+        "Use the five fixed anomaly/conflict histories in 48.3: for each, record exact initial state, observed values/IDs, final state and which stated policy forbids the observation or outcome.",
+        "In the phantom model use the actual earlier Chapter22 table API (native/examples/tables-5.c, make example EXAMPLE=tables-5); create ID1 Ada90, take the first predicate result, insert ID2 Grace85 in a separate logical session and compare expected IDs {1} then {1,2}.",
+        "In the explicit conflict history verify the rejected stale write leaves11@2; in a separate design, check the write-skew invariant after each proposed commit.",
+        "These are model/learner tasks, not a full SQL isolation implementation.",
+        "Choose Open Browser Linux and run make check-examples PART=10 for the existing actual fixtures."
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 40 · Practice"
+      ],
+      "replacement": [
+        "Chapter 48 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.21",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Extend your own pager and log only after defining complete reachability, publication and retention contracts."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Extend your own pager and log only after defining complete reachability, publication and retention contracts."
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 43Joins, composite indexes, and prepared statements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 51Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Extend your own pager and log only after defining complete reachability, publication and retention contracts."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Extend your own pager and log only after defining complete reachability, publication and retention contracts."
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 42 · Practice"
+      ],
+      "replacement": [
+        "Chapter 50 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "native/checkpoint-checks/README.md",
+      "field": "line10",
+      "original": [
+        "The replay driver calls the actual typed Chapter 42.1 function with independent"
+      ],
+      "replacement": [
+        "The replay driver calls the actual typed Chapter 50.1 function with independent"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "native/checkpoint-checks/README.md",
+      "field": "line18",
+      "original": [
+        "The second driver links the actual Chapter 42.2 program with **test-only**"
+      ],
+      "replacement": [
+        "The second driver links the actual Chapter 50.2 program with **test-only**"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/sync_readings.cjs",
+      "field": "line48",
+      "original": [
+        " markdown+=`Chapter workspace command: \\`${chapter.command}\\`.\\n\\nGenerated from dist/part${chapter.part+1}.js by tools/sync_readings.cjs. Full reading: https://snowch.github.io/c-foundry/#/chapter/${chapter.id}\\n`;"
+      ],
+      "replacement": [
+        " markdown+=`Chapter workspace command: \\`${chapter.command}\\`.\\n\\nGenerated from dist/part${context.authoredLessons.sourcePart(chapter)}.js by tools/sync_readings.cjs. Full reading: https://snowch.github.io/c-foundry/#/chapter/${chapter.id}\\n`;"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.16",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.5",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability."
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 40Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 48Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Design a persistent session/request result retention contract for your database, without claiming the in-memory ledger supplies durability."
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 39 · Practice"
+      ],
+      "replacement": [
+        "Chapter 47 · Practice"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "native/admission-checks/README.md",
+      "field": "line25",
+      "original": [
+        "Compile the actual Chapter 39.3 admission and queue source separately from the"
+      ],
+      "replacement": [
+        "Compile the actual Chapter 47.3 admission and queue source separately from the"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.extension",
+      "original": [
+        "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang.",
+        "On native Linux with the supported linker, run the Chapter 42 controlled checkpoint protocol checks separately.",
+        "Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime."
+      ],
+      "replacement": [
+        "In Browser Linux run make example EXAMPLE=reliability-3 CC=gcc and CC=clang.",
+        "On native Linux with the supported linker, run the Chapter 50 controlled checkpoint protocol checks separately.",
+        "Retain compiler versions, named passing cases, expected data and untested modes; a sanitizer run checks only executed paths on a supported runtime."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.20",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 42 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ],
+      "replacement": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 50 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9 with GCC and CC=clang.",
+        "For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes.",
+        "Report actual measurements only when executed on the specified native hardware."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10 with GCC and CC=clang.",
+        "For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes.",
+        "Report actual measurements only when executed on the specified native hardware."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 45Independent lanes and unsigned wrap"
+      ],
+      "replacement": [
+        "Course overviewAll parts"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 42 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ],
+      "replacement": [
+        "Check reliability-3 recovery prefixes, full row sentinel and known grammar results.",
+        "Use independent expected fixtures and retain any actually observed failures as named regressions.",
+        "Run the Chapter 50 host-only checkpoint failure-return harness separately; do not label it a crash or power-loss test."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9 with GCC and CC=clang.",
+        "For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes.",
+        "Report actual measurements only when executed on the specified native hardware."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10 with GCC and CC=clang.",
+        "For your integrated project, document complete row/response/transaction expectations, controlled concurrency schedules, actual file vs modeled checks, compiler/host, logical counters and unsupported failure modes.",
+        "Report actual measurements only when executed on the specified native hardware."
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 44 · Practice"
+      ],
+      "replacement": [
+        "Chapter 51 · Practice"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "native/contention-checks/README.md",
+      "field": "line10",
+      "original": [
+        "Compile the actual Chapter 44.1 example with strict shadow/initialization"
+      ],
+      "replacement": [
+        "Compile the actual Chapter 51.1 example with strict shadow/initialization"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "tools/check_contention.py",
+      "field": "line2",
+      "original": [
+        "\"\"\"Check actual Chapter 44.1 POSIX return outcomes on native Linux.\"\"\""
+      ],
+      "replacement": [
+        "\"\"\"Check actual Chapter 51.1 POSIX return outcomes on native Linux.\"\"\""
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "original": [
+        "Compare richer query operators using full result identities and independently measured work units.",
+        "Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons.",
+        "These small in-memory operators do not extend the full SQL grammar.",
+        "Continue the learner-owned application with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project."
+      ],
+      "replacement": [
+        "Compare richer query operators using full result identities and independently measured work units.",
+        "Separate fixed prepared query shape from typed bindings, composite keys from row IDs, histogram estimates from actual counts, and index construction from query comparisons.",
+        "These small in-memory operators do not extend the full SQL grammar.",
+        "Before the query experiments, start Advanced TinyDB with a copied ID/score column snapshot and inclusive batch filtering in checkpoint 9 of Your TinyDB project."
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [
+        "The sorted customer array has unique composite (tenant,id) keys.",
+        "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints.",
+        "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it.",
+        "Execute on an unbound object returns no row.",
+        "The known binding (1,2) finds Grace.",
+        "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result.",
+        "This lower-bound one-row lookup requires unique sorted customer keys; Chapter 43.3 instead enumerates a sorted range and retains every matching duplicate row.",
+        "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match.",
+        "Borrowed customer pointers remain valid while the fixed array lives and is unchanged.",
+        "No general SQL grammar or authentication is implemented.",
+        "In the continuous TinyDB project, do not confuse the index key with a selected column position.",
+        "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar.",
+        "See checkpoint 9 after SIMD layout."
+      ],
+      "replacement": [
+        "The sorted customer array has unique composite (tenant,id) keys.",
+        "Lower-bound compares tenant first, then ID without subtracting unsigned endpoints.",
+        "The fixture accepts exactly one literal prepared query shape, clears the prepared object on another shape, binds only positive unsigned fields and preserves the previous binding on invalid bind; the caller must check rejection before reusing it.",
+        "Execute on an unbound object returns no row.",
+        "The known binding (1,2) finds Grace.",
+        "A separate prepared copy binds the absent (2,2) and executes to NULL, preserving the original successful binding and result.",
+        "This lower-bound one-row lookup requires unique sorted customer keys; Chapter 46.3 instead enumerates a sorted range and retains every matching duplicate row.",
+        "The inner join visits every order and records order ID and both customer key fields; orders100/101 share Ada's key but remain distinct results, order102 matches tenant2 Ken, order103 has no (2,2) match.",
+        "Borrowed customer pointers remain valid while the fixed array lives and is unchanged.",
+        "No general SQL grammar or authentication is implemented.",
+        "In the continuous TinyDB project, do not confuse the index key with a selected column position.",
+        "The copied snapshot owns separate initialized IDs and scores, preserves insertion order, and exposes a typed filter action without extending the existing SQL grammar.",
+        "See checkpoint 9 after SIMD layout."
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.20",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Then complete checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting.",
+        "Save all nine modules in your archive and verify in a separate fresh guest."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting.",
+        "Save all nine modules in your archive and verify in a separate fresh guest."
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 44Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 47Request scheduling"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Then complete checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting.",
+        "Save all nine modules in your archive and verify in a separate fresh guest."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Extend your query grammar or index only after specifying result identities and build/maintenance costs; page-cache counters are a separate model.",
+        "Revisit checkpoint 9 using your existing learner-owned app: predict independently, implement column.c and run make project PROJECT=tinydb-column; compare the separate reference only after attempting.",
+        "Save all nine modules in your archive and verify in a separate fresh guest."
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 43 · Practice"
+      ],
+      "replacement": [
+        "Chapter 46 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 47Contiguous elements and safe bounds"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 41Contiguous elements and safe bounds"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 46 · Practice"
+      ],
+      "replacement": [
+        "Chapter 40 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Course overviewAll parts"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 46Joins, composite indexes, and prepared statements"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 51 · Practice"
+      ],
+      "replacement": [
+        "Chapter 45 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 46From a scalar loop to target code"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 40From a scalar loop to target code"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 45 · Practice"
+      ],
+      "replacement": [
+        "Chapter 39 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 50Masks to stable row positions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 44Masks to stable row positions"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 49 · Practice"
+      ],
+      "replacement": [
+        "Chapter 43 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 48Wide integer sum, minimum and maximum"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 42Wide integer sum, minimum and maximum"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 47 · Practice"
+      ],
+      "replacement": [
+        "Chapter 41 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 49Rows and contiguous columns"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 43Rows and contiguous columns"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 48 · Practice"
+      ],
+      "replacement": [
+        "Chapter 42 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 51A guarded x86-64 SSE2 predicate"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 45A guarded x86-64 SSE2 predicate"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 50 · Practice"
+      ],
+      "replacement": [
+        "Chapter 44 · Practice"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.21",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [
+        "make check-examples PART=9"
+      ],
+      "replacement": [
+        "make check-examples PART=10"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation."
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 42Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 50Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [
+        "Choose Open Browser Linux and run make check-examples PART=9.",
+        "Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation."
+      ],
+      "replacement": [
+        "Choose Open Browser Linux and run make check-examples PART=10.",
+        "Design how your single writer or a common mutex will protect registry and compaction for a concurrent implementation."
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 41 · Practice"
+      ],
+      "replacement": [
+        "Chapter 49 · Practice"
+      ]
+    }
+  ]
+}
