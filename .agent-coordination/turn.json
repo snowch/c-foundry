@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 118,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-03T12:19:19.055Z",
   "role": "review",
   "started_at": "2026-12-03T12:19:19.055Z",
-  "heartbeat_at": "2026-12-03T12:19:19.055Z",
-  "expires_at": "2026-12-03T12:39:19.055Z",
-  "finished_at": null,
-  "outcome": "Review #129 final exact-head gates and guarded merge",
+  "heartbeat_at": "2026-12-03T12:20:24.465Z",
+  "expires_at": null,
+  "finished_at": "2026-12-03T12:20:24.465Z",
+  "outcome": "#129 merged after verified 16/16 gates and exact-head approval; hosted named learning paths, cumulative offline recovery and aggregate identity inspected; post-deployment acceptance and dependent packages remain open",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13",
     "https://github.com/snowch/c-foundry/issues/78",
@@ -419,7 +419,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47090466897",
     "https://github.com/snowch/c-foundry/pull/129#issuecomment-7376381023",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7376726725",
-    "https://github.com/snowch/c-foundry/actions/runs/47084560375/job/144213438826"
+    "https://github.com/snowch/c-foundry/actions/runs/47084560375/job/144213438826",
+    "https://github.com/snowch/c-foundry/commit/0f0d6ed9dfd367d428344879300ebacbd47af496",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7378044283"
   ],
   "recovery_history": [
     {
@@ -441,5 +443,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-03T12:19:19.055Z"
+  "updated_at": "2026-12-03T12:20:24.465Z"
 }
