@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 147,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T02:56:58.418Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T02:56:58.418Z",
-  "heartbeat_at": "2026-12-04T02:57:35.157Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T02:57:35.157Z",
-  "outcome": "PR #134 exact 92816ac276b449cb98b32683bb7055a4ed9578d8 remains pending; per-ref concurrency blocked by superseded run 47252931105 (old 9c33e44, static-check failed). Requested cancellation of obsolete run only, GitHub accepted; no current CI cancellation/retry or source/gate change. Current exact 47253061438 pending as last observed; E1 ready handoff unchanged.",
+  "epoch": 148,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T03:18:00.977Z",
+  "role": "review",
+  "started_at": "2026-12-04T03:18:00.977Z",
+  "heartbeat_at": "2026-12-04T03:18:00.977Z",
+  "expires_at": "2026-12-04T03:38:00.977Z",
+  "finished_at": null,
+  "outcome": "Review #134 exact E1 head",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
     "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
@@ -53,5 +53,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T02:57:35.157Z"
+  "updated_at": "2026-12-04T03:18:00.977Z"
 }
