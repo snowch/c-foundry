@@ -2699,6 +2699,77 @@
       "workspace": "native/chapters/reliability",
       "command": "make chapter CHAPTER=reliability",
       "status": "ready"
+    },
+    {
+      "id": "service-frames",
+      "title": "Bounded TinyDB wire frames",
+      "part": 10,
+      "number": 70,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Split a validated request frame",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Consume coalesced frames and reject invalid length",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Encode exact copied response fields",
+          "status": "ready"
+        }
+      ],
+      "project": "Implement the portable codec for actual checkpoint 16.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "linux",
+        "reason": "Run the explicitly reference-linked portable codec or actual POSIX local service comparison in Browser Linux; edit your own project separately."
+      },
+      "workspace": "native/chapters/service-frames",
+      "command": "make chapter CHAPTER=service-frames",
+      "status": "ready"
+    },
+    {
+      "id": "local-db-service",
+      "title": "Bounded local TinyDB service",
+      "part": 10,
+      "number": 71,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Dispatch SQL through the same journal owner",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Serve one real local stream",
+          "status": "ready"
+        },
+        {
+          "id": "3",
+          "title": "Serve two local clients with explicit ownership",
+          "status": "ready"
+        },
+        {
+          "id": "4",
+          "title": "Separate acknowledgement from committed state",
+          "status": "ready"
+        }
+      ],
+      "project": "Complete actual local checkpoint 16.",
+      "labs": [],
+      "nativeDemo": "tinydb",
+      "execution": {
+        "mode": "linux",
+        "reason": "Run the explicitly reference-linked portable codec or actual POSIX local service comparison in Browser Linux; edit your own project separately."
+      },
+      "workspace": "native/chapters/local-db-service",
+      "command": "make chapter CHAPTER=local-db-service",
+      "status": "ready"
     }
   ]
 }

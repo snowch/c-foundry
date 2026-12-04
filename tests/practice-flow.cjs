@@ -40,7 +40,7 @@ for(const chapter of w.COURSE.chapters){
  assert.equal($('#preview-content .page-navigation a:last-child').getAttribute('href'),next);
  assert.equal($('[data-project-complete]').checked,false);$('[data-project-complete]').click();go('/course');go(project.href.slice(1));assert.equal($('[data-project-complete]').checked,true);projects++;
 }
-assert.equal(projects,61);
+assert.equal(projects,63);
 // Browser Linux keeps a stable return to the project, including after a direct reload.
 go('/chapter/larger-programs/practice');const launch=$('[data-linux-command]');assert.ok(launch.getAttribute('href').endsWith('/practice'));launch.click();assert.equal($('#linux-return').getAttribute('href'),'#/chapter/larger-programs/practice');$('#linux-return').click();assert.ok($('[data-project-complete]'));
 go('/linux/larger-programs/'+encodeURIComponent('make project PROJECT=record-store')+'/practice');assert.equal($('#linux-return').getAttribute('href'),'#/chapter/larger-programs/practice');
@@ -101,4 +101,4 @@ verifyChangedWorkshop('queues','5','2');
 t.dom.window.close();
 const failed=setup({fail:'c-foundry:practice-done:'});failed.go('/lesson/hello');failed.$('#practice-complete').click();assert.match(failed.$('#practice-completion-note').textContent,/session only/);assert.throws(()=>failed.w.cFoundryApp.saveForRestart(),/completion/);failed.dom.window.close();
 const readingFailed=setup({fail:'c-foundry:lesson-done:'});readingFailed.$('[data-lesson-complete]').click();readingFailed.$('#preview-content .page-navigation a:last-child').click();assert.equal(readingFailed.w.location.hash,'#/lesson/hello');assert.match(readingFailed.$('#practice-reading-note').textContent,/session only/);readingFailed.dom.window.close();
-console.log('PASS reading→practice→next lesson across all 17 exercises and 61 projects, return/drafts, explicit independent marks, storage/reload/tab reconciliation, output-check separation and save-failure feedback');
+console.log('PASS reading→practice→next lesson across all 17 exercises and 63 projects, return/drafts, explicit independent marks, storage/reload/tab reconciliation, output-check separation and save-failure feedback');

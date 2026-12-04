@@ -36,6 +36,8 @@ static void codec(void){
     DbFrameDecoder dec={0};DbServicePayload p={0};size_t used=0;
     CHECK(db_frame_feed(&dec,joined,sizeof joined,&used,&p)==FRAME_READY&&used==43&&p.length==41&&!memcmp(p.bytes,a+2,41));
     CHECK(db_frame_feed(&dec,joined+used,sizeof joined-used,&used,&p)==FRAME_READY&&used==36&&p.length==34);
+    CHECK(db_frame_feed(&dec,c,sizeof c-1,&used,&p)==FRAME_READY&&used==42&&p.length==40&&!memcmp(p.bytes,c+2,40));
+    CHECK(db_frame_feed(&dec,d,sizeof d-1,&used,&p)==FRAME_READY&&used==37&&p.length==35&&!memcmp(p.bytes,d+2,35));
     const unsigned char invalids[][2]={{0,0},{0,129},{1,0},{255,255}};
     for(size_t k=0;k<sizeof invalids/sizeof invalids[0];++k){
         DbFrameDecoder bad={0};DbServicePayload old=p;

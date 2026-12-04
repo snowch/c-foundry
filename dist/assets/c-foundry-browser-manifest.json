@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1612995,
-  "sha256": "276a3322588ac64d79c0373cc8bdc15876f3fded5d25ebb4298bb568f0098084",
+  "bytes": 1646481,
+  "sha256": "a0827b08346fbf4581232c7f02767ea4d2d5745d62686865b7bd49bbb6886adf",
   "files": [
     {
       "path": "LICENSE",
@@ -11,13 +11,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 6295,
-      "sha256": "a4369e512a85cf8d9c781b952ae4ab183c123da9ccff240db294a4291a18b06b"
+      "bytes": 6400,
+      "sha256": "b1114a9e6ad81f745253149de14f308b76a6005bcfba37f061139bdd8744fd37"
     },
     {
       "path": "README.md",
       "bytes": 16000,
-      "sha256": "b3e87786dd3e772d3291396541929710dde7eab5eaca78d76e43e6cf6d13259e"
+      "sha256": "23525326f8411a553dd8c76da943883e2cad82f04d2b3feaef22fc24a99e18e8"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -636,8 +636,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 102940,
-      "sha256": "62aefcc176af3fb12b7003012f8a38c5da59def65515576ea49ecac92abb4e90"
+      "bytes": 104246,
+      "sha256": "bf6c70fd92fa560d1de323f51a56a5acdbac2c8cc6a688ff44545832855ae4ad"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -1100,6 +1100,11 @@
       "sha256": "fc1285f83f263452403251a6a3078f425dd51476a6ce36b8d23930f56d6e7176"
     },
     {
+      "path": "native/chapters/local-db-service/README.md",
+      "bytes": 33339,
+      "sha256": "017f7776ffcf8297d1d45226d5c653f2576b691e6d9fd972794bc28ed83b9074"
+    },
+    {
       "path": "native/chapters/maintenance/README.md",
       "bytes": 31079,
       "sha256": "eee25ac68725471ee2831537b61860db2e3d75ccd44c8066e4e74533c53d0f4f"
@@ -1265,6 +1270,11 @@
       "sha256": "38b8070c3e40c961431e1cb117eb88ef2c19044fe18839ab912be722df6c6317"
     },
     {
+      "path": "native/chapters/service-frames/README.md",
+      "bytes": 12831,
+      "sha256": "8e7bece3f7c999f5190d67437c71e1470be633c3398fa3e3b8af318bc262a1af"
+    },
+    {
       "path": "native/chapters/ship/README.md",
       "bytes": 73823,
       "sha256": "34441ad13602f8c13d2e26b52d45a676100dbe13de4b28f73c2266faa355ae9d"
@@ -1426,8 +1436,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 77715,
-      "sha256": "2e986cf6583c798cf4026dc7473f9b4aaa7a3af96d4a0992e8f5e406ae087614"
+      "bytes": 79888,
+      "sha256": "84f2632db6004222f3630621a80182e75d9fffff09e8279d027a7c47532170cf"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -2950,6 +2960,366 @@
       "sha256": "5ee52551bbe56aea38da627511ab4ba68cb385e62d3740609fa568f87e0967a9"
     },
     {
+      "path": "native/examples/local-db-service-1/README.md",
+      "bytes": 6974,
+      "sha256": "f9ace5982f7d1897ea07a94ab298bd53470fb85e0a67984485528de54471009e"
+    },
+    {
+      "path": "native/examples/local-db-service-1/main.c",
+      "bytes": 1557,
+      "sha256": "8e0eaa888e971a5007de6e47f7bd93de2409f86d1b1b0751ded80c93e31fe0dc"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_analytics.c",
+      "bytes": 115,
+      "sha256": "1edb4978532520c566846a24f059e271a25cb1fbf3fb98f4a513f0f1afcd40e6"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_app.c",
+      "bytes": 109,
+      "sha256": "e03f960d1d953d05b336f7489e178f6f69cd92f143163ce5daa3a049c28417f4"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_column.c",
+      "bytes": 112,
+      "sha256": "0e4c30e87bb787a7ab3b413189cf74e48b8f23189b8b8eaecaab293fcc7978f6"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_coordinator.c",
+      "bytes": 117,
+      "sha256": "768e2e5229dc662c07b92bf8d3322b47d301486fe830809278e72bb259a37169"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_index.c",
+      "bytes": 111,
+      "sha256": "28577f9aa9ad45b6ba72742d9c2b982486e7377dba08cb3807b96a3e5115aede"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_journal.c",
+      "bytes": 113,
+      "sha256": "c85b36c57786b12a9e99c90ae61e613f4d911813465c594af8b0bae860efbae6"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_operators.c",
+      "bytes": 115,
+      "sha256": "36df7bf7a2e297fca65e5d8ff5036d609b5d4923e9462795393965374c31e0a0"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_pager.c",
+      "bytes": 111,
+      "sha256": "cb8c3c11bc907534a652e8dadeaca42773b452d370d80a166ea0ac9774055500"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_persistence.c",
+      "bytes": 117,
+      "sha256": "574d1d3b8f1b6ee0f28eabf3b7ab78d5d8e86cc837d0d3c3718a82dea1a9f51a"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_planner.c",
+      "bytes": 113,
+      "sha256": "c37b618928fe3305594aed4040890cd2b808fb4e4b9d55e4c9d65875b1862b73"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_query.c",
+      "bytes": 111,
+      "sha256": "baf208f5676ea502d8fbdd2cc99f3973a9b92c11557ef0181ac155cb65189b25"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_recovery.c",
+      "bytes": 114,
+      "sha256": "a8d4ef8efb00899422e072dfedb35958654c7f84fb3479cf998d367d9b25e397"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_table.c",
+      "bytes": 111,
+      "sha256": "24bd50d69e8a26dd10a171ed94d98fdc81046c8e1db39e816bc2900f1e3c745d"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_transaction.c",
+      "bytes": 117,
+      "sha256": "94e6199d4816b69814da217ac87b98b617aaa6e38f506323bb67d488619f5a27"
+    },
+    {
+      "path": "native/examples/local-db-service-1/reference_versions.c",
+      "bytes": 114,
+      "sha256": "129266713ffb19d9e48418580bf204b7044f1080bc5b9135c54af82d99f2dddc"
+    },
+    {
+      "path": "native/examples/local-db-service-2/README.md",
+      "bytes": 7541,
+      "sha256": "500f81424bfeff8d0250c1cfc7fac955dd74d204080ed8fbdec3971479ada8d8"
+    },
+    {
+      "path": "native/examples/local-db-service-2/main.c",
+      "bytes": 2228,
+      "sha256": "4c894ef548a006bfccf656ece088676801ebad02f64006bbc719672caacf75f9"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_analytics.c",
+      "bytes": 115,
+      "sha256": "1edb4978532520c566846a24f059e271a25cb1fbf3fb98f4a513f0f1afcd40e6"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_app.c",
+      "bytes": 109,
+      "sha256": "e03f960d1d953d05b336f7489e178f6f69cd92f143163ce5daa3a049c28417f4"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_column.c",
+      "bytes": 112,
+      "sha256": "0e4c30e87bb787a7ab3b413189cf74e48b8f23189b8b8eaecaab293fcc7978f6"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_coordinator.c",
+      "bytes": 117,
+      "sha256": "768e2e5229dc662c07b92bf8d3322b47d301486fe830809278e72bb259a37169"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_index.c",
+      "bytes": 111,
+      "sha256": "28577f9aa9ad45b6ba72742d9c2b982486e7377dba08cb3807b96a3e5115aede"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_journal.c",
+      "bytes": 113,
+      "sha256": "c85b36c57786b12a9e99c90ae61e613f4d911813465c594af8b0bae860efbae6"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_operators.c",
+      "bytes": 115,
+      "sha256": "36df7bf7a2e297fca65e5d8ff5036d609b5d4923e9462795393965374c31e0a0"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_pager.c",
+      "bytes": 111,
+      "sha256": "cb8c3c11bc907534a652e8dadeaca42773b452d370d80a166ea0ac9774055500"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_persistence.c",
+      "bytes": 117,
+      "sha256": "574d1d3b8f1b6ee0f28eabf3b7ab78d5d8e86cc837d0d3c3718a82dea1a9f51a"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_planner.c",
+      "bytes": 113,
+      "sha256": "c37b618928fe3305594aed4040890cd2b808fb4e4b9d55e4c9d65875b1862b73"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_query.c",
+      "bytes": 111,
+      "sha256": "baf208f5676ea502d8fbdd2cc99f3973a9b92c11557ef0181ac155cb65189b25"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_recovery.c",
+      "bytes": 114,
+      "sha256": "a8d4ef8efb00899422e072dfedb35958654c7f84fb3479cf998d367d9b25e397"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_table.c",
+      "bytes": 111,
+      "sha256": "24bd50d69e8a26dd10a171ed94d98fdc81046c8e1db39e816bc2900f1e3c745d"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_transaction.c",
+      "bytes": 117,
+      "sha256": "94e6199d4816b69814da217ac87b98b617aaa6e38f506323bb67d488619f5a27"
+    },
+    {
+      "path": "native/examples/local-db-service-2/reference_versions.c",
+      "bytes": 114,
+      "sha256": "129266713ffb19d9e48418580bf204b7044f1080bc5b9135c54af82d99f2dddc"
+    },
+    {
+      "path": "native/examples/local-db-service-3/README.md",
+      "bytes": 9239,
+      "sha256": "64998a7c3352738d63c9f1a6c9e32e30059e2683a464eaaf1b7e3b1de1f4379b"
+    },
+    {
+      "path": "native/examples/local-db-service-3/main.c",
+      "bytes": 3722,
+      "sha256": "384f31d35495d1b72814b568a9f36fa1178f229e56b85ea9c59831eccd14eb73"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_analytics.c",
+      "bytes": 115,
+      "sha256": "1edb4978532520c566846a24f059e271a25cb1fbf3fb98f4a513f0f1afcd40e6"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_app.c",
+      "bytes": 109,
+      "sha256": "e03f960d1d953d05b336f7489e178f6f69cd92f143163ce5daa3a049c28417f4"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_column.c",
+      "bytes": 112,
+      "sha256": "0e4c30e87bb787a7ab3b413189cf74e48b8f23189b8b8eaecaab293fcc7978f6"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_coordinator.c",
+      "bytes": 117,
+      "sha256": "768e2e5229dc662c07b92bf8d3322b47d301486fe830809278e72bb259a37169"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_index.c",
+      "bytes": 111,
+      "sha256": "28577f9aa9ad45b6ba72742d9c2b982486e7377dba08cb3807b96a3e5115aede"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_journal.c",
+      "bytes": 113,
+      "sha256": "c85b36c57786b12a9e99c90ae61e613f4d911813465c594af8b0bae860efbae6"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_operators.c",
+      "bytes": 115,
+      "sha256": "36df7bf7a2e297fca65e5d8ff5036d609b5d4923e9462795393965374c31e0a0"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_pager.c",
+      "bytes": 111,
+      "sha256": "cb8c3c11bc907534a652e8dadeaca42773b452d370d80a166ea0ac9774055500"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_persistence.c",
+      "bytes": 117,
+      "sha256": "574d1d3b8f1b6ee0f28eabf3b7ab78d5d8e86cc837d0d3c3718a82dea1a9f51a"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_planner.c",
+      "bytes": 113,
+      "sha256": "c37b618928fe3305594aed4040890cd2b808fb4e4b9d55e4c9d65875b1862b73"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_query.c",
+      "bytes": 111,
+      "sha256": "baf208f5676ea502d8fbdd2cc99f3973a9b92c11557ef0181ac155cb65189b25"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_recovery.c",
+      "bytes": 114,
+      "sha256": "a8d4ef8efb00899422e072dfedb35958654c7f84fb3479cf998d367d9b25e397"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_table.c",
+      "bytes": 111,
+      "sha256": "24bd50d69e8a26dd10a171ed94d98fdc81046c8e1db39e816bc2900f1e3c745d"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_transaction.c",
+      "bytes": 117,
+      "sha256": "94e6199d4816b69814da217ac87b98b617aaa6e38f506323bb67d488619f5a27"
+    },
+    {
+      "path": "native/examples/local-db-service-3/reference_versions.c",
+      "bytes": 114,
+      "sha256": "129266713ffb19d9e48418580bf204b7044f1080bc5b9135c54af82d99f2dddc"
+    },
+    {
+      "path": "native/examples/local-db-service-4/README.md",
+      "bytes": 8025,
+      "sha256": "a026dc7d68001e90c08ca6924e72c00cdd75a6037b7d4d73250111fd833cde89"
+    },
+    {
+      "path": "native/examples/local-db-service-4/main.c",
+      "bytes": 2096,
+      "sha256": "cbbc29780581f6bce971a5ce72c61d765880016247e01952d6615198c0f4a86c"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_analytics.c",
+      "bytes": 115,
+      "sha256": "1edb4978532520c566846a24f059e271a25cb1fbf3fb98f4a513f0f1afcd40e6"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_app.c",
+      "bytes": 109,
+      "sha256": "e03f960d1d953d05b336f7489e178f6f69cd92f143163ce5daa3a049c28417f4"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_column.c",
+      "bytes": 112,
+      "sha256": "0e4c30e87bb787a7ab3b413189cf74e48b8f23189b8b8eaecaab293fcc7978f6"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_coordinator.c",
+      "bytes": 117,
+      "sha256": "768e2e5229dc662c07b92bf8d3322b47d301486fe830809278e72bb259a37169"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_index.c",
+      "bytes": 111,
+      "sha256": "28577f9aa9ad45b6ba72742d9c2b982486e7377dba08cb3807b96a3e5115aede"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_journal.c",
+      "bytes": 113,
+      "sha256": "c85b36c57786b12a9e99c90ae61e613f4d911813465c594af8b0bae860efbae6"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_operators.c",
+      "bytes": 115,
+      "sha256": "36df7bf7a2e297fca65e5d8ff5036d609b5d4923e9462795393965374c31e0a0"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_pager.c",
+      "bytes": 111,
+      "sha256": "cb8c3c11bc907534a652e8dadeaca42773b452d370d80a166ea0ac9774055500"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_persistence.c",
+      "bytes": 117,
+      "sha256": "574d1d3b8f1b6ee0f28eabf3b7ab78d5d8e86cc837d0d3c3718a82dea1a9f51a"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_planner.c",
+      "bytes": 113,
+      "sha256": "c37b618928fe3305594aed4040890cd2b808fb4e4b9d55e4c9d65875b1862b73"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_query.c",
+      "bytes": 111,
+      "sha256": "baf208f5676ea502d8fbdd2cc99f3973a9b92c11557ef0181ac155cb65189b25"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_recovery.c",
+      "bytes": 114,
+      "sha256": "a8d4ef8efb00899422e072dfedb35958654c7f84fb3479cf998d367d9b25e397"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_table.c",
+      "bytes": 111,
+      "sha256": "24bd50d69e8a26dd10a171ed94d98fdc81046c8e1db39e816bc2900f1e3c745d"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_transaction.c",
+      "bytes": 117,
+      "sha256": "94e6199d4816b69814da217ac87b98b617aaa6e38f506323bb67d488619f5a27"
+    },
+    {
+      "path": "native/examples/local-db-service-4/reference_versions.c",
+      "bytes": 114,
+      "sha256": "129266713ffb19d9e48418580bf204b7044f1080bc5b9135c54af82d99f2dddc"
+    },
+    {
       "path": "native/examples/maintenance-1/README.md",
       "bytes": 6796,
       "sha256": "10fc13e85969161ac05a0c5ac65b4ce6116655587551294a923c74f94a27592f"
@@ -4015,6 +4385,51 @@
       "sha256": "e447fa07f4a051d1f4e35b08f0ffdae766fce6e153d906046f03c593da15ddb0"
     },
     {
+      "path": "native/examples/service-frames-1/README.md",
+      "bytes": 3886,
+      "sha256": "e07e808e47569b4655ecb8aecbbdf3cb501f12e9559003f9d09e2cf9e295fcb1"
+    },
+    {
+      "path": "native/examples/service-frames-1/main.c",
+      "bytes": 618,
+      "sha256": "716ab8118c8ed50153f04581d45c6f5a490068ce50fd8b263d93dd19775e7e09"
+    },
+    {
+      "path": "native/examples/service-frames-1/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
+      "path": "native/examples/service-frames-2/README.md",
+      "bytes": 3817,
+      "sha256": "b2c5dfff1f1e69164a967dc7a96818f05316de624821778f7126674e21a47961"
+    },
+    {
+      "path": "native/examples/service-frames-2/main.c",
+      "bytes": 641,
+      "sha256": "7b8061334218bb2df6d1961e2725484318e6e6cce39085187cfd315c2424b9ba"
+    },
+    {
+      "path": "native/examples/service-frames-2/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
+      "path": "native/examples/service-frames-3/README.md",
+      "bytes": 3990,
+      "sha256": "6999adbc1d07dd1c226dea0d223a480aff238e8140a3c063a89e121aaf395b8a"
+    },
+    {
+      "path": "native/examples/service-frames-3/main.c",
+      "bytes": 493,
+      "sha256": "b67998980789ba15b9003ab1f3e303c14dfb2a265779d8d5eefe221be77747f3"
+    },
+    {
+      "path": "native/examples/service-frames-3/reference_service.c",
+      "bytes": 113,
+      "sha256": "7ec0f1616959920814deca36ca58148df462abba1517495a16dd29e753dbc384"
+    },
+    {
       "path": "native/examples/ship-1/README.md",
       "bytes": 13925,
       "sha256": "d39285161df435fa58e138ec9ed8a3c4e0cf20b4e90d975f574ec11255c5bd18"
@@ -4606,8 +5021,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 70629,
-      "sha256": "5e2e0e2ea56d3305227de5f0fa172e1dfeb147b79fbf1fdd2879dbfa88c23006"
+      "bytes": 76574,
+      "sha256": "8e1fd0d27069cd3f6636292dc1f81d1496f9ee69e6e1cc01e60c155c358b6fce"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -5790,6 +6205,11 @@
       "sha256": "dbdb08b3111753af7bab337488ade7bed5e737530f320e736742e93f7ff0b7ba"
     },
     {
+      "path": "native/projects/tinydb/.reference/service.c",
+      "bytes": 11340,
+      "sha256": "01298dff0fac41c8d3facb82969f803bcf0769aa720332b0f100697dcffc1bdc"
+    },
+    {
       "path": "native/projects/tinydb/.reference/table.c",
       "bytes": 1776,
       "sha256": "ef698f8913e1825b12c9b2a9c4236a40d69425f3f0451d35ad70b9fd6a3e2fb4"
@@ -5831,8 +6251,8 @@
     },
     {
       "path": "native/projects/tinydb/JOURNAL.md",
-      "bytes": 4799,
-      "sha256": "dd346eb64576190ecafc63af739b37761ad6085f034f00b97b3e79960ce0475a"
+      "bytes": 4983,
+      "sha256": "b609e079f6c189bc6f6e507b429bd4e8c4a24d470320fc4aa19cf2f04db5f264"
     },
     {
       "path": "native/projects/tinydb/OPERATORS.md",
@@ -5868,6 +6288,11 @@
       "path": "native/projects/tinydb/RECOVERY.md",
       "bytes": 3835,
       "sha256": "c64bd43516078d8d7855250d5bd78bd67dc2cb1d3d0b0bd904428ed3a0307813"
+    },
+    {
+      "path": "native/projects/tinydb/SERVICE.md",
+      "bytes": 5816,
+      "sha256": "e876fb8ffa790759df55551fbf072a30a055aaa145e9f41d29769c1b6f880f0d"
     },
     {
       "path": "native/projects/tinydb/TRANSACTION.md",
@@ -6128,6 +6553,31 @@
       "path": "native/projects/tinydb/recovery.h",
       "bytes": 1169,
       "sha256": "3f0cb76467ad709f55391fc79bbd057e0f5d3f948ab0c01bb54ea9adb9819f97"
+    },
+    {
+      "path": "native/projects/tinydb/service-test-adapter.c",
+      "bytes": 1028,
+      "sha256": "b0052d312cf06fb887114d9522ee9620dd69c431a50c283f8a3136efb335845e"
+    },
+    {
+      "path": "native/projects/tinydb/service-test-hooks.h",
+      "bytes": 314,
+      "sha256": "6aadc4d702a4a080a717746b9ef65037a875a758cddbd5964ed167e3ae75acbd"
+    },
+    {
+      "path": "native/projects/tinydb/service-tests.c",
+      "bytes": 16150,
+      "sha256": "29596c0ed5293ad7d580d0ebac75e4256989ec058cbbc14b723a0865c9fe29e6"
+    },
+    {
+      "path": "native/projects/tinydb/service.c",
+      "bytes": 1226,
+      "sha256": "95dadd433298107552c9c743aa3fb7a5b986061046ebc8b0d885032668d81d2e"
+    },
+    {
+      "path": "native/projects/tinydb/service.h",
+      "bytes": 3576,
+      "sha256": "a5e0b37cf14a4d74c2f00a1a49f45fe2968782404bdae6d9f86a9515b291689b"
     },
     {
       "path": "native/projects/tinydb/table.c",
@@ -6396,8 +6846,8 @@
     },
     {
       "path": "tools/check_portability.py",
-      "bytes": 15764,
-      "sha256": "3aea268289f234ba84affbefd7398d674bcfd03073bc43a6f4dd631395210d30"
+      "bytes": 17611,
+      "sha256": "ef400774e8b15af9deed29fc81f61202298833fa151247367029dafec68068ea"
     },
     {
       "path": "tools/check_project_object_reuse.py",
@@ -6470,6 +6920,11 @@
       "sha256": "df06a5c27957bde6ac492d47424d3eaa0281285d94885210b01b5be7eb91eb42"
     },
     {
+      "path": "tools/check_tinydb_f5.py",
+      "bytes": 3989,
+      "sha256": "c10670a237d4f0365db10304afe916fef2fd0c7da7abef0dc4264501d6375359"
+    },
+    {
       "path": "tools/check_tinydb_index.py",
       "bytes": 4465,
       "sha256": "5e0f8a95fb544194d2a31307caa94fec33606af081d9cff2a4233cfe6d29e27f"
@@ -6532,7 +6987,7 @@
     {
       "path": "tools/lab.py",
       "bytes": 5535,
-      "sha256": "77956e8fdaa0ac2efe8be6122832b5556fab555d7e053d713a44a283dd129580"
+      "sha256": "9d632252af726a6611339360025afa0eaacd4618b41785f5678c7dfa7f671c5b"
     },
     {
       "path": "tools/local-linux/build.py",
@@ -6581,8 +7036,8 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 6580,
-      "sha256": "85712253c63068bf8b311e6eeffa7da7af29bf91fd2a0e473d5ef5ebb379b645"
+      "bytes": 7128,
+      "sha256": "e12cc7937a3d2bad2257aa8d9fa7eea246554316e3c37b117a7c12400074b388"
     },
     {
       "path": "tools/project_object_reuse.py",

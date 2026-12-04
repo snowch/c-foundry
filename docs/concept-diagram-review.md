@@ -714,3 +714,14 @@ The seven examples are intermediate illustrations tied to the actual learner-own
 | [65.3 Collect unique tickets and close safely](https://snowch.github.io/c-foundry/#/chapter/bounded-coordinator/3) | Show exact exhaustion/stale outcome and sentinel result; no drawing equating physical slots with ticket identity. |
 | [66.1 Split aligned column slices and reassemble](https://snowch.github.io/c-foundry/#/chapter/snapshot-workers/1) | Use the accessible two-slice masks/count/sum table and full actual ordered result including tail; no hardware or simultaneous-execution picture. |
 | [66.2 Verify ordinary fallback and joined results](https://snowch.github.io/c-foundry/#/chapter/snapshot-workers/2) | Check actual cut, job flag, exact row-oracle result and edited boundary at eight rows, not a physical throughput plot. |
+
+
+## Actual bounded local TinyDB stream service (F5 provisional)
+
+- [service-frames/1](https://snowch.github.io/c-foundry/#/chapter/service-frames/1): show actual consumed counts and deferred copied output; no packet diagram implying read boundaries.
+- [service-frames/2](https://snowch.github.io/c-foundry/#/chapter/service-frames/2): explicit coalesced frame values and invalid-length preserved output; no speculative recovery arrow.
+- [service-frames/3](https://snowch.github.io/c-foundry/#/chapter/service-frames/3): accessible exact hex field table distinguishes length from score; use actual portable reference decoder.
+- [local-db-service/1](https://snowch.github.io/c-foundry/#/chapter/local-db-service/1): actual journal commit and copied SELECT generation output; no toy server diagram.
+- [local-db-service/2](https://snowch.github.io/c-foundry/#/chapter/local-db-service/2): exact local byte response and split counts; avoid implying packet boundaries.
+- [local-db-service/3](https://snowch.github.io/c-foundry/#/chapter/local-db-service/3): actual two connected local clients and same copied row; no remote topology.
+- [local-db-service/4](https://snowch.github.io/c-foundry/#/chapter/local-db-service/4): show actual generation versus zero complete replies; no rollback or exactly-once claim.

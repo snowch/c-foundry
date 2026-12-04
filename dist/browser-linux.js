@@ -18,6 +18,7 @@
     if(['columnar-pipeline','columnar-aggregates'].includes(chapter.id))result.add('make project PROJECT=tinydb-analytics');
     if(['typed-selection','typed-joins'].includes(chapter.id))result.add('make project PROJECT=tinydb-operators');
     if(chapter.id==='typed-transactions')result.add('make project PROJECT=tinydb-transaction');
+    if(['service-frames','local-db-service'].includes(chapter.id))result.add('make project PROJECT=tinydb-service');
     if(['bounded-coordinator','snapshot-workers'].includes(chapter.id))result.add('make project PROJECT=tinydb-coordinator');
     for(const topic of chapter.topics){const t=data.topics[topic.id];const command=t.command||`make example EXAMPLE=${chapter.id}-${topic.id}`;result.add(command);result.add(command+' RUN_ONLY=1');if(t.lab)result.add(t.lab.command);}
     if(data.nativePractice)result.add(`make project PROJECT=${data.nativePractice.id}`);
@@ -82,7 +83,8 @@
     'tinydb-analytics':'native/projects/tinydb/analytics.c',
     'tinydb-operators':'native/projects/tinydb/operators.c',
     'tinydb-transaction':'native/projects/tinydb/transaction.c',
-    'tinydb-coordinator':'native/projects/tinydb/coordinator.c'
+    'tinydb-coordinator':'native/projects/tinydb/coordinator.c',
+    'tinydb-service':'native/projects/tinydb/service.c'
   };
   function defaultSource(){
     const {chapter,command}=sourceContext;

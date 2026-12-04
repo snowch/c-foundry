@@ -2662,5 +2662,175 @@
         "reliability-3/test_parser.c"
       ]
     }
+  ],
+  "service-frames-1": [
+    {
+      "name": "Split a validated request frame",
+      "input": "",
+      "expected": "first_more=1 first_used=1 published=0\nready=1 next_used=35 payload=34 eof=1",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "service-frames-1/main.c",
+        "service-frames-1/reference_service.c"
+      ]
+    }
+  ],
+  "service-frames-2": [
+    {
+      "name": "Consume coalesced frames and reject invalid length",
+      "input": "",
+      "expected": "frame1 consumed=3 value=X\nframe2 consumed=3 value=Y\ninvalid=1 consumed=2 preserved=Y",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "service-frames-2/main.c",
+        "service-frames-2/reference_service.c"
+      ]
+    }
+  ],
+  "service-frames-3": [
+    {
+      "name": "Encode exact copied response fields",
+      "input": "",
+      "expected": "00 0a 01 00 00 00 08 0a 03 4c 69 6e\nrow=8,Lin,10",
+      "flags": [
+        "-Inative/projects/tinydb"
+      ],
+      "sources": [
+        "service-frames-3/main.c",
+        "service-frames-3/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-1": [
+    {
+      "name": "Dispatch SQL through the same journal owner",
+      "input": "",
+      "expected": "code=0\ncode=1 row=8,Lin,10\ngeneration=1",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-1/main.c",
+        "local-db-service-1/reference_table.c",
+        "local-db-service-1/reference_query.c",
+        "local-db-service-1/reference_persistence.c",
+        "local-db-service-1/reference_pager.c",
+        "local-db-service-1/reference_index.c",
+        "local-db-service-1/reference_planner.c",
+        "local-db-service-1/reference_recovery.c",
+        "local-db-service-1/reference_app.c",
+        "local-db-service-1/reference_column.c",
+        "local-db-service-1/reference_analytics.c",
+        "local-db-service-1/reference_operators.c",
+        "local-db-service-1/reference_transaction.c",
+        "local-db-service-1/reference_coordinator.c",
+        "local-db-service-1/reference_versions.c",
+        "local-db-service-1/reference_journal.c",
+        "local-db-service-1/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-2": [
+    {
+      "name": "Serve one real local stream",
+      "input": "",
+      "expected": "sent_parts=1,42 reply=00 01 00 frames=1 eof=1",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-2/main.c",
+        "local-db-service-2/reference_table.c",
+        "local-db-service-2/reference_query.c",
+        "local-db-service-2/reference_persistence.c",
+        "local-db-service-2/reference_pager.c",
+        "local-db-service-2/reference_index.c",
+        "local-db-service-2/reference_planner.c",
+        "local-db-service-2/reference_recovery.c",
+        "local-db-service-2/reference_app.c",
+        "local-db-service-2/reference_column.c",
+        "local-db-service-2/reference_analytics.c",
+        "local-db-service-2/reference_operators.c",
+        "local-db-service-2/reference_transaction.c",
+        "local-db-service-2/reference_coordinator.c",
+        "local-db-service-2/reference_versions.c",
+        "local-db-service-2/reference_journal.c",
+        "local-db-service-2/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-3": [
+    {
+      "name": "Serve two local clients with explicit ownership",
+      "input": "",
+      "expected": "clients=2 replies=1,1 same=1 score=10",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-3/main.c",
+        "local-db-service-3/reference_table.c",
+        "local-db-service-3/reference_query.c",
+        "local-db-service-3/reference_persistence.c",
+        "local-db-service-3/reference_pager.c",
+        "local-db-service-3/reference_index.c",
+        "local-db-service-3/reference_planner.c",
+        "local-db-service-3/reference_recovery.c",
+        "local-db-service-3/reference_app.c",
+        "local-db-service-3/reference_column.c",
+        "local-db-service-3/reference_analytics.c",
+        "local-db-service-3/reference_operators.c",
+        "local-db-service-3/reference_transaction.c",
+        "local-db-service-3/reference_coordinator.c",
+        "local-db-service-3/reference_versions.c",
+        "local-db-service-3/reference_journal.c",
+        "local-db-service-3/reference_service.c"
+      ]
+    }
+  ],
+  "local-db-service-4": [
+    {
+      "name": "Separate acknowledgement from committed state",
+      "input": "",
+      "expected": "requests=1 complete_replies=0 generation=1 row=8,Lin,10",
+      "flags": [
+        "-Inative/projects/tinydb",
+        "-pthread",
+        "-DDB_SERVICE_POSIX",
+        "-DDB_COORDINATOR_JOURNAL"
+      ],
+      "sources": [
+        "local-db-service-4/main.c",
+        "local-db-service-4/reference_table.c",
+        "local-db-service-4/reference_query.c",
+        "local-db-service-4/reference_persistence.c",
+        "local-db-service-4/reference_pager.c",
+        "local-db-service-4/reference_index.c",
+        "local-db-service-4/reference_planner.c",
+        "local-db-service-4/reference_recovery.c",
+        "local-db-service-4/reference_app.c",
+        "local-db-service-4/reference_column.c",
+        "local-db-service-4/reference_analytics.c",
+        "local-db-service-4/reference_operators.c",
+        "local-db-service-4/reference_transaction.c",
+        "local-db-service-4/reference_coordinator.c",
+        "local-db-service-4/reference_versions.c",
+        "local-db-service-4/reference_journal.c",
+        "local-db-service-4/reference_service.c"
+      ]
+    }
   ]
 }

@@ -880,6 +880,16 @@
       "answer": "The shared objects, synchronization primitives, and storage they access. Signal shutdown, let workers finish, join them, then destroy or free resources according to the API contracts."
     }
   },
+  "service-frames": {
+    "refs": ["arrays","strings","limits"],
+    "exerciseAt":"3",
+    "exercise":{"reference":"limits","question":"Why check decoded wire ID against the host INT_MAX?","answer":"Four wire octets are not necessarily representable as an int. Validate before converting and publishing the copied row."}
+  },
+  "local-db-service": {
+    "refs": ["pthread","mutex","isolation"],
+    "exerciseAt":"4",
+    "exercise":{"reference":"isolation","question":"Why cannot an I/O failure undo a published transaction?","answer":"Logical commit precedes response transport; a missing acknowledgement does not establish that live state rolled back. Observe committed state separately."}
+  },
   "typed-transactions": {
     "refs": ["isolation","arrays","limits"],
     "exerciseAt": "2",
