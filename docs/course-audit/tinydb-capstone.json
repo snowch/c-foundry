@@ -42362,9 +42362,9 @@
       "field": "line 1",
       "kind": "runner",
       "original": null,
-      "replacement": "\"\"\"Optional disposable-run profiling; never reuse objects or test outcomes.\"\"\"",
+      "replacement": "\"\"\"Optional disposable-run profiling; fresh link and test on every invocation.\"\"\"",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42373,7 +42373,7 @@
       "original": null,
       "replacement": "import hashlib",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42382,7 +42382,7 @@
       "original": null,
       "replacement": "import json",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42391,7 +42391,7 @@
       "original": null,
       "replacement": "import os",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42400,7 +42400,7 @@
       "original": null,
       "replacement": "from pathlib import Path",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42409,7 +42409,7 @@
       "original": null,
       "replacement": "import subprocess",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42418,7 +42418,7 @@
       "original": null,
       "replacement": "import tempfile",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42427,7 +42427,7 @@
       "original": null,
       "replacement": "import time",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42436,7 +42436,7 @@
       "original": null,
       "replacement": "def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42445,7 +42445,7 @@
       "original": null,
       "replacement": "\"\"\"Keep the original compile/link and fresh scratch test invocations.\"\"\"",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42454,7 +42454,7 @@
       "original": null,
       "replacement": "destination = os.environ.get(\"FOUNDRY_PROJECT_PROFILE_FILE\")",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42463,7 +42463,7 @@
       "original": null,
       "replacement": "record = {",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42472,7 +42472,7 @@
       "original": null,
       "replacement": "\"schema\": 1, \"project\": project, \"reference\": reference,",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42481,7 +42481,7 @@
       "original": null,
       "replacement": "\"compiler\": compiler, \"inputs\": inputs, \"flags\": flags, \"sanitize\": sanitize,",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42490,7 +42490,7 @@
       "original": null,
       "replacement": "\"compile_link_ms\": None, \"compile_exit\": None, \"test_run_ms\": None,",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42499,7 +42499,7 @@
       "original": null,
       "replacement": "\"test_exit\": None,",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42508,7 +42508,7 @@
       "original": null,
       "replacement": "}",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42517,7 +42517,7 @@
       "original": null,
       "replacement": "try:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42526,7 +42526,7 @@
       "original": null,
       "replacement": "# Record exact selected translation-unit bytes only for explicit",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42535,7 +42535,7 @@
       "original": null,
       "replacement": "# profiling. These are reuse candidates, not a dependency/cache key.",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42544,7 +42544,7 @@
       "original": null,
       "replacement": "if destination:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42553,7 +42553,7 @@
       "original": null,
       "replacement": "record[\"input_sha256\"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42562,7 +42562,7 @@
       "original": null,
       "replacement": "for name, source in zip(inputs, source_paths)}",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42571,7 +42571,7 @@
       "original": null,
       "replacement": "# Conservative project header inventory, not a resolved compiler",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42580,7 +42580,7 @@
       "original": null,
       "replacement": "# dependency graph (system headers/conditional includes not inferred).",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42589,7 +42589,7 @@
       "original": null,
       "replacement": "record[\"project_header_sha256\"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42598,7 +42598,7 @@
       "original": null,
       "replacement": "for header in sorted(project_folder.rglob(\"*.h\"))}",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42607,7 +42607,7 @@
       "original": null,
       "replacement": "started = time.monotonic_ns()",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
@@ -42616,223 +42616,3445 @@
       "original": null,
       "replacement": "try:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 32",
       "kind": "runner",
       "original": null,
-      "replacement": "compiled = subprocess.run(command, check=True)",
+      "replacement": "if destination and os.environ.get(\"FOUNDRY_RESTORED_OBJECT_DIR\"):",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 33",
       "kind": "runner",
       "original": null,
-      "replacement": "record[\"compile_exit\"] = compiled.returncode",
+      "replacement": "# Existing uncached scratch fixtures copy just this helper.",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 34",
       "kind": "runner",
       "original": null,
-      "replacement": "except subprocess.CalledProcessError as error:",
+      "replacement": "# Resolve the optional dependency only for the explicit pilot.",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 35",
       "kind": "runner",
       "original": null,
-      "replacement": "record[\"compile_exit\"] = error.returncode",
+      "replacement": "from project_object_reuse import compile_project",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 36",
       "kind": "runner",
       "original": null,
-      "replacement": "raise",
+      "replacement": "record[\"object_reuse\"] = {}",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 37",
       "kind": "runner",
       "original": null,
-      "replacement": "finally:",
+      "replacement": "compiled = compile_project(command, binary, project=project, reference=reference,",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 38",
       "kind": "runner",
       "original": null,
-      "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "replacement": "sanitize=sanitize, compiler=compiler, flags=flags, inputs=inputs,",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 39",
       "kind": "runner",
       "original": null,
-      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
+      "replacement": "source_paths=source_paths, evidence=record[\"object_reuse\"])",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 40",
       "kind": "runner",
       "original": null,
-      "replacement": "started = time.monotonic_ns()",
+      "replacement": "else:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 41",
       "kind": "runner",
       "original": null,
-      "replacement": "try:",
+      "replacement": "compiled = subprocess.run(command, check=True)",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 42",
       "kind": "runner",
       "original": null,
-      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "replacement": "record[\"compile_exit\"] = compiled.returncode",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 43",
       "kind": "runner",
       "original": null,
-      "replacement": "record[\"test_exit\"] = result.returncode",
+      "replacement": "except subprocess.CalledProcessError as error:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 44",
       "kind": "runner",
       "original": null,
-      "replacement": "return result",
+      "replacement": "record[\"compile_exit\"] = error.returncode",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 45",
       "kind": "runner",
       "original": null,
-      "replacement": "finally:",
+      "replacement": "raise",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 46",
       "kind": "runner",
       "original": null,
-      "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "replacement": "finally:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 47",
       "kind": "runner",
       "original": null,
-      "replacement": "finally:",
+      "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 48",
       "kind": "runner",
       "original": null,
-      "replacement": "if destination:",
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 49",
       "kind": "runner",
       "original": null,
-      "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
+      "replacement": "started = time.monotonic_ns()",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 50",
       "kind": "runner",
       "original": null,
-      "replacement": "# work archive. Local opt-in can supply another absolute path.",
+      "replacement": "try:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 51",
       "kind": "runner",
       "original": null,
-      "replacement": "path = Path(destination)",
+      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 52",
       "kind": "runner",
       "original": null,
-      "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
+      "replacement": "record[\"test_exit\"] = result.returncode",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 53",
       "kind": "runner",
       "original": null,
-      "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
+      "replacement": "return result",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 54",
       "kind": "runner",
       "original": null,
-      "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "replacement": "finally:",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
     },
     {
       "source": "tools/project_profile.py",
       "field": "line 55",
       "kind": "runner",
       "original": null,
+      "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 56",
+      "kind": "runner",
+      "original": null,
+      "replacement": "finally:",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 57",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if destination:",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 58",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 59",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# work archive. Local opt-in can supply another absolute path.",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 60",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path = Path(destination)",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 61",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 62",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 63",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "disposition": "add",
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 64",
+      "kind": "runner",
+      "original": null,
       "replacement": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
       "disposition": "add",
-      "rationale": "Verify explicit optional profiling, unchanged actual compiler invocation, fresh scratch execution, measured exits and isolated report writes; no cache."
+      "rationale": "Verify explicit optional profiling, default original compile, bounded restored-only objects and fresh scratch test execution; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 1",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"\"\"Private restored-GCC pilot: reuse only verified translation-unit objects.\"\"\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 2",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import hashlib",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 3",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import json",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 4",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import os",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 5",
+      "kind": "runner",
+      "original": null,
+      "replacement": "from pathlib import Path",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 6",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import re",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 7",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import shutil",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 8",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import stat",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 9",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import subprocess",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 10",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import sys",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 11",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import tempfile",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 12",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import time",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 14",
+      "kind": "runner",
+      "original": null,
+      "replacement": "ENV = \"FOUNDRY_RESTORED_OBJECT_DIR\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 15",
+      "kind": "runner",
+      "original": null,
+      "replacement": "BASE_FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-g\", \"-O1\"]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 16",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# GNU make's command-variable propagation is not a GCC input. All other",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 17",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# environment entries (including PATH, CPATH, locale and loader settings) are",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 18",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# hashed without publishing their values. Only the actual gcc driver is eligible.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 19",
+      "kind": "runner",
+      "original": null,
+      "replacement": "MAKE_METADATA = {\"MAKEFLAGS\", \"MFLAGS\", \"MAKEOVERRIDES\", \"MAKELEVEL\", \"PROJECT\", \"CC\"}",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 20",
+      "kind": "runner",
+      "original": null,
+      "replacement": "PATH_TOKEN = re.compile(r\"^/[A-Za-z0-9_./+@-]+$\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 21",
+      "kind": "runner",
+      "original": null,
+      "replacement": "VOLATILE = re.compile(rb\"\\b__(?:DATE|TIME|TIMESTAMP)__\\b\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 24",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def sha(data):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 25",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return hashlib.sha256(data).hexdigest()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 28",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def digest(value):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 29",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return sha(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode())",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 32",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def file_sha(path):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 33",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with Path(path).open(\"rb\") as handle:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 34",
+      "kind": "runner",
+      "original": null,
+      "replacement": "h = hashlib.sha256()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 35",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for chunk in iter(lambda: handle.read(1024 * 1024), b\"\"):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 36",
+      "kind": "runner",
+      "original": null,
+      "replacement": "h.update(chunk)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 37",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return h.hexdigest()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 40",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def run_capture(command):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 41",
+      "kind": "runner",
+      "original": null,
+      "replacement": "result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 42",
+      "kind": "runner",
+      "original": null,
+      "replacement": "check=True, timeout=60)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 43",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if result.stderr:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 44",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"candidate compiler emitted diagnostics\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 45",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return result.stdout",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 48",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def executable(name):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 49",
+      "kind": "runner",
+      "original": null,
+      "replacement": "located = shutil.which(name)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 50",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not located:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 51",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"compiler component not resolved\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 52",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path = Path(located).resolve(strict=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 53",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not path.is_file():",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 54",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"compiler component not regular\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 55",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with path.open(\"rb\") as handle:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 56",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if handle.read(4) != b\"\\x7fELF\":",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 57",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"unsupported compiler wrapper or object model\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 58",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return [str(path), file_sha(path)]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 61",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def compiler_identity():",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 62",
+      "kind": "runner",
+      "original": null,
+      "replacement": "driver = executable(\"gcc\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 63",
+      "kind": "runner",
+      "original": null,
+      "replacement": "cc = \"gcc\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 64",
+      "kind": "runner",
+      "original": null,
+      "replacement": "tools = [driver]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 65",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for program in (\"cc1\", \"as\"):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 66",
+      "kind": "runner",
+      "original": null,
+      "replacement": "name = run_capture([cc, \"-print-prog-name=\" + program]).decode().strip()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 67",
+      "kind": "runner",
+      "original": null,
+      "replacement": "tools.append(executable(name))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 68",
+      "kind": "runner",
+      "original": null,
+      "replacement": "target = run_capture([cc, \"-dumpmachine\"]).decode().strip()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 69",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not re.fullmatch(r\"[a-zA-Z0-9_.-]+\", target):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 70",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"unknown compiler target\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 71",
+      "kind": "runner",
+      "original": null,
+      "replacement": "identity = digest({\"tools\": tools, \"target\": target,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 72",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"version\": sha(run_capture([cc, \"--version\"])),",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 73",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"specs\": sha(run_capture([cc, \"-dumpspecs\"])),",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 74",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"search\": sha(run_capture([cc, \"-print-search-dirs\"]))})",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 75",
+      "kind": "runner",
+      "original": null,
+      "replacement": "environment = digest({k: v for k, v in os.environ.items() if k not in MAKE_METADATA})",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 76",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return cc, {\"target\": target, \"toolchain_sha256\": identity,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 77",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"environment_sha256\": environment}",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 80",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def cache_directory(value):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 81",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path = Path(value)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 82",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if (path.parent != Path(\"/tmp\") or",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 83",
+      "kind": "runner",
+      "original": null,
+      "replacement": "not re.fullmatch(r\"foundry-restored-objects-[0-9a-f]{32}\", path.name) or",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 84",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path.resolve(strict=True) != path):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 85",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"not a private restored-phase directory\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 86",
+      "kind": "runner",
+      "original": null,
+      "replacement": "info = path.lstat()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 87",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 88",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"restored-phase directory ownership/mode\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 89",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return path",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 92",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def eligible(compiler, flags, reference, sanitize, project):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 93",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not sys.platform.startswith(\"linux\") or compiler != [\"gcc\"] or reference or sanitize or not project.startswith(\"tinydb\"):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 94",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return False",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 95",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if flags[:len(BASE_FLAGS)] != BASE_FLAGS:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 96",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return False",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 97",
+      "kind": "runner",
+      "original": null,
+      "replacement": "includes = flags[len(BASE_FLAGS):]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 98",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return (len(includes) in (2, 4) and",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 99",
+      "kind": "runner",
+      "original": null,
+      "replacement": "all(includes[i] == \"-I\" and PATH_TOKEN.fullmatch(includes[i + 1])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 100",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for i in range(0, len(includes), 2)))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 103",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def dependency_snapshot(names):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 104",
+      "kind": "runner",
+      "original": null,
+      "replacement": "records = []",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 105",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for name in names:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 106",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path = Path(name)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 107",
+      "kind": "runner",
+      "original": null,
+      "replacement": "resolved = path.resolve(strict=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 108",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not resolved.is_file():",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 109",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"non-regular dependency\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 110",
+      "kind": "runner",
+      "original": null,
+      "replacement": "content = resolved.read_bytes()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 111",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Avoid a preprocessor/codegen time race, even with SOURCE_DATE_EPOCH.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 112",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if VOLATILE.search(content):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 113",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"time-dependent macro in dependency\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 114",
+      "kind": "runner",
+      "original": null,
+      "replacement": "records.append([name, str(resolved), sha(content)])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 115",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return records",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 118",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def candidate(cc, identity, flags, source, work):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 119",
+      "kind": "runner",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 120",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not PATH_TOKEN.fullmatch(source):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 121",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"unsupported source path\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 122",
+      "kind": "runner",
+      "original": null,
+      "replacement": "dep = work / \"deps\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 123",
+      "kind": "runner",
+      "original": null,
+      "replacement": "preprocessed = run_capture([cc] + flags + [\"-Wdate-time\", \"-E\", \"-MD\", \"-MF\", str(dep),",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 124",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"-MT\", \"foundry-deps\", source])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 125",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# GCC's complete dependency list includes system headers. Refuse escaped or",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 126",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# otherwise ambiguous Make syntax instead of guessing how a path parses.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 127",
+      "kind": "runner",
+      "original": null,
+      "replacement": "text = dep.read_text().replace(\"\\\\\\n\", \" \")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 128",
+      "kind": "runner",
+      "original": null,
+      "replacement": "prefix = \"foundry-deps:\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 129",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not text.startswith(prefix):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 130",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"dependency rule missing\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 131",
+      "kind": "runner",
+      "original": null,
+      "replacement": "names = text[len(prefix):].split()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 132",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if (source not in names or len(names) != len(set(names)) or",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 133",
+      "kind": "runner",
+      "original": null,
+      "replacement": "not all(PATH_TOKEN.fullmatch(name) for name in names)):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 134",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"ambiguous dependencies\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 135",
+      "kind": "runner",
+      "original": null,
+      "replacement": "snapshot = dependency_snapshot(names)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 136",
+      "kind": "runner",
+      "original": null,
+      "replacement": "detail = {\"source\": source, \"flags\": flags, \"cwd\": str(Path.cwd().resolve()),",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 137",
+      "kind": "runner",
+      "original": null,
+      "replacement": "**identity, \"dependencies\": snapshot, \"preprocessed_sha256\": sha(preprocessed)}",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 138",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return detail, {",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 139",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"key\": digest(detail), \"dependency_count\": len(snapshot),",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 140",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"dependency_sha256\": digest(snapshot), \"preprocessed_sha256\": detail[\"preprocessed_sha256\"],",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 141",
+      "kind": "runner",
+      "original": null,
+      "replacement": "**identity, \"preprocess_ms\": (time.monotonic_ns() - started) / 1_000_000,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 142",
+      "kind": "runner",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 145",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def cached_object(cache, key):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 146",
+      "kind": "runner",
+      "original": null,
+      "replacement": "obj, metadata = cache / (key + \".o\"), cache / (key + \".json\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 147",
+      "kind": "runner",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 148",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if (obj.is_symlink() or metadata.is_symlink() or not obj.is_file() or not metadata.is_file()):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 149",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return None",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 150",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record = json.loads(metadata.read_text())",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 151",
+      "kind": "runner",
+      "original": null,
+      "replacement": "actual = file_sha(obj)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 152",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if obj.stat().st_size and record == {\"key\": key, \"sha256\": actual}:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 153",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return obj, actual",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 154",
+      "kind": "runner",
+      "original": null,
+      "replacement": "except (OSError, ValueError):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 155",
+      "kind": "runner",
+      "original": null,
+      "replacement": "pass",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 156",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return None",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 159",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def compile_project(command, binary, *, project, reference, sanitize, compiler, flags,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 160",
+      "kind": "runner",
+      "original": null,
+      "replacement": "inputs, source_paths, evidence):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 161",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"\"\"Only opt-in restored runs call this. Never reuse the linked test binary.\"\"\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 162",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence.update(schema=1, mode=\"fallback\", units=[], linked=False, link_ms=None, preprocess_attempts=0, identity_ms=None)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 163",
+      "kind": "runner",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 164",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not eligible(compiler, flags, reference, sanitize, project):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 165",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"unsupported invocation\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 166",
+      "kind": "runner",
+      "original": null,
+      "replacement": "cache = cache_directory(os.environ[ENV])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 167",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"scope\"] = cache.name",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 168",
+      "kind": "runner",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 169",
+      "kind": "runner",
+      "original": null,
+      "replacement": "cc, identity = compiler_identity()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 170",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"identity_ms\"] = (time.monotonic_ns()-started)/1_000_000",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 171",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"probe-\", dir=cache) as tmp:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 172",
+      "kind": "runner",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 173",
+      "kind": "runner",
+      "original": null,
+      "replacement": "candidates = []",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 174",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for source in source_paths:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 175",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"preprocess_attempts\"] += 1",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 176",
+      "kind": "runner",
+      "original": null,
+      "replacement": "candidates.append(candidate(cc, identity, flags, source, work))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 177",
+      "kind": "runner",
+      "original": null,
+      "replacement": "except (OSError, ValueError, subprocess.SubprocessError) as error:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 178",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Original strict compiler still runs and reports its own diagnostics.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 179",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# No partially selected or cached result is used on an ambiguous key.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 180",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"reason\"] = type(error).__name__",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 181",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"units\"] = [{\"input\": name, \"status\": \"fallback\"} for name in inputs]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 182",
+      "kind": "runner",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 183",
+      "kind": "runner",
+      "original": null,
+      "replacement": "result = subprocess.run(command, check=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 184",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence.update(linked=True, fallback_compile_link_ms=(time.monotonic_ns()-started)/1_000_000)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 185",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return result",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 187",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"mode\"] = \"objects\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 188",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"link-\", dir=cache) as tmp:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 189",
+      "kind": "runner",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 190",
+      "kind": "runner",
+      "original": null,
+      "replacement": "objects = []",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 191",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for index, (name, source, (detail, record)) in enumerate(zip(inputs, source_paths, candidates)):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 192",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record.update(input=name, status=\"miss\", compile_ms=0, admitted=False)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 193",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence[\"units\"].append(record)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 194",
+      "kind": "runner",
+      "original": null,
+      "replacement": "key = record[\"key\"]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 195",
+      "kind": "runner",
+      "original": null,
+      "replacement": "existing = cached_object(cache, key)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 196",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if existing:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 197",
+      "kind": "runner",
+      "original": null,
+      "replacement": "obj, actual = existing",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 198",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record.update(status=\"hit\", admitted=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 199",
+      "kind": "runner",
+      "original": null,
+      "replacement": "else:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 200",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Compile original C, not preprocessed text. Replay actual",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 201",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# diagnostics and admit only a silent successful compilation.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 202",
+      "kind": "runner",
+      "original": null,
+      "replacement": "output = work / (str(index) + \".o\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 203",
+      "kind": "runner",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 204",
+      "kind": "runner",
+      "original": null,
+      "replacement": "compiled = subprocess.run([cc] + flags + [\"-c\", source, \"-o\", str(output)],",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 205",
+      "kind": "runner",
+      "original": null,
+      "replacement": "stdout=subprocess.PIPE, stderr=subprocess.PIPE)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 206",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if compiled.stdout:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 207",
+      "kind": "runner",
+      "original": null,
+      "replacement": "sys.stdout.buffer.write(compiled.stdout)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 208",
+      "kind": "runner",
+      "original": null,
+      "replacement": "sys.stdout.buffer.flush()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 209",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if compiled.stderr:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 210",
+      "kind": "runner",
+      "original": null,
+      "replacement": "sys.stderr.buffer.write(compiled.stderr)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 211",
+      "kind": "runner",
+      "original": null,
+      "replacement": "sys.stderr.buffer.flush()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 212",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record[\"compile_ms\"] = (time.monotonic_ns()-started)/1_000_000",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 213",
+      "kind": "runner",
+      "original": null,
+      "replacement": "compiled.check_returncode()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 214",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if dependency_snapshot([r[0] for r in detail[\"dependencies\"]]) != detail[\"dependencies\"]:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 215",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"dependency changed during compilation\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 216",
+      "kind": "runner",
+      "original": null,
+      "replacement": "actual = file_sha(output)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 217",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not output.stat().st_size:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 218",
+      "kind": "runner",
+      "original": null,
+      "replacement": "raise ValueError(\"empty compiled object\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 219",
+      "kind": "runner",
+      "original": null,
+      "replacement": "obj = output",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 220",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if not compiled.stdout and not compiled.stderr:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 221",
+      "kind": "runner",
+      "original": null,
+      "replacement": "obj = cache / (key + \".o\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 222",
+      "kind": "runner",
+      "original": null,
+      "replacement": "metadata = work / (str(index) + \".json\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 223",
+      "kind": "runner",
+      "original": null,
+      "replacement": "metadata.write_text(json.dumps({\"key\": key, \"sha256\": actual}))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 224",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.replace(output, obj)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 225",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.replace(metadata, cache / (key + \".json\"))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 226",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record[\"admitted\"] = True",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 227",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record[\"object_sha256\"] = actual",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 228",
+      "kind": "runner",
+      "original": null,
+      "replacement": "objects.append(str(obj))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 229",
+      "kind": "runner",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 230",
+      "kind": "runner",
+      "original": null,
+      "replacement": "result = subprocess.run([cc] + flags + objects + [\"-o\", str(binary)], check=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 231",
+      "kind": "runner",
+      "original": null,
+      "replacement": "evidence.update(linked=True, link_ms=(time.monotonic_ns()-started)/1_000_000)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 232",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return result",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 1",
+      "kind": "runner",
+      "original": null,
+      "replacement": "#!/usr/bin/env python3",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 2",
+      "kind": "runner",
+      "original": null,
+      "replacement": "\"\"\"Actual compiler/diagnostic and fresh-execution tests for the private pilot.\"\"\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 3",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import json",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 4",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import os",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 5",
+      "kind": "runner",
+      "original": null,
+      "replacement": "from pathlib import Path",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 6",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import shutil",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 7",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import subprocess",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 8",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import tempfile",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 9",
+      "kind": "runner",
+      "original": null,
+      "replacement": "import uuid",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 11",
+      "kind": "runner",
+      "original": null,
+      "replacement": "from project_object_reuse import BASE_FLAGS, ENV, candidate, compiler_identity",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 12",
+      "kind": "runner",
+      "original": null,
+      "replacement": "from project_profile import execute_project",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 15",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def private_cache():",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 16",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path = Path(\"/tmp/foundry-restored-objects-\" + uuid.uuid4().hex)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 17",
+      "kind": "runner",
+      "original": null,
+      "replacement": "path.mkdir(mode=0o700)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 18",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return path",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 21",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def verify(root, caches):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 22",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source, caller = root / \"unit.c\", root / \"caller.c\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 23",
+      "kind": "runner",
+      "original": null,
+      "replacement": "header, system = root / \"macro.h\", root / \"system\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 24",
+      "kind": "runner",
+      "original": null,
+      "replacement": "system.mkdir()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 25",
+      "kind": "runner",
+      "original": null,
+      "replacement": "fixture = system / \"fixture.h\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 26",
+      "kind": "runner",
+      "original": null,
+      "replacement": "marker, runtime, profile = root / \"ran\", root / \"runtime\", root / \"profile.jsonl\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 27",
+      "kind": "runner",
+      "original": null,
+      "replacement": "binary = root / \"test\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 28",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# C_INCLUDE_PATH is an actual GCC system-header search path.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 29",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ[\"C_INCLUDE_PATH\"] = str(system)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 30",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ[\"FOUNDRY_PROJECT_PROFILE_FILE\"] = str(profile)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 31",
+      "kind": "runner",
+      "original": null,
+      "replacement": "cache = private_cache()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 32",
+      "kind": "runner",
+      "original": null,
+      "replacement": "caches.append(cache)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 33",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ[ENV] = str(cache)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 34",
+      "kind": "runner",
+      "original": null,
+      "replacement": "flags = BASE_FLAGS + [\"-I\", str(root)]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 35",
+      "kind": "runner",
+      "original": null,
+      "replacement": "inputs = [\"unit.c\", \"caller.c\"]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 36",
+      "kind": "runner",
+      "original": null,
+      "replacement": "paths = [str(source), str(caller)]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 37",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source.write_text('#include \"macro.h\"\\nint f(void){return VALUE;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 38",
+      "kind": "runner",
+      "original": null,
+      "replacement": "header.write_text('#include <fixture.h>\\n#define VALUE SYSTEM_VALUE\\n')",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 39",
+      "kind": "runner",
+      "original": null,
+      "replacement": "fixture.write_text(\"#define SYSTEM_VALUE 3\\n\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 40",
+      "kind": "runner",
+      "original": null,
+      "replacement": "caller.write_text('#include <stdio.h>\\nint f(void);\\nint main(void){int n;FILE *in=fopen('+",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 41",
+      "kind": "runner",
+      "original": null,
+      "replacement": "json.dumps(str(runtime))+',\"r\");if(!in)return 2;if(fscanf(in,\"%d\",&n)!=1){fclose(in);return 3;}fclose(in);'",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 42",
+      "kind": "runner",
+      "original": null,
+      "replacement": "'FILE *out=fopen('+json.dumps(str(marker))+',\"w\");if(!out)return 4;fprintf(out,\"%d\\\\n\",f()+n);return fclose(out)!=0;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 44",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def run(expect, statuses, *, chosen=flags, compiler=\"gcc\", failure=False):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 45",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if marker.exists():",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 46",
+      "kind": "runner",
+      "original": null,
+      "replacement": "marker.unlink()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 47",
+      "kind": "runner",
+      "original": null,
+      "replacement": "command = [compiler] + chosen + paths + [\"-o\", str(binary)]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 48",
+      "kind": "runner",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 49",
+      "kind": "runner",
+      "original": null,
+      "replacement": "result = execute_project(command, binary, project=\"tinydb-app\", reference=False,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 50",
+      "kind": "runner",
+      "original": null,
+      "replacement": "compiler=[compiler], inputs=inputs, source_paths=paths, flags=chosen,",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 51",
+      "kind": "runner",
+      "original": null,
+      "replacement": "sanitize=False, root=root, project_folder=root)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 52",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert not failure and result.returncode == 0",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 53",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert marker.read_text() == str(expect) + \"\\n\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 54",
+      "kind": "runner",
+      "original": null,
+      "replacement": "except subprocess.CalledProcessError:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 55",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert failure and not marker.exists(), \"failed compile ran stale test\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 56",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record = json.loads(profile.read_text().splitlines()[-1])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 57",
+      "kind": "runner",
+      "original": null,
+      "replacement": "reuse = record[\"object_reuse\"]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 58",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert [u[\"status\"] for u in reuse[\"units\"]] == statuses, reuse",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 59",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert reuse[\"linked\"] is not failure",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 60",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert (record[\"test_exit\"] == 0) is (not failure)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 61",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if failure:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 62",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert record[\"test_exit\"] is None and record[\"compile_exit\"] != 0",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 63",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for unit in reuse[\"units\"]:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 64",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if unit.get(\"key\") and not unit.get(\"admitted\"):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 65",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert not (Path(os.environ[ENV])/(unit[\"key\"]+\".o\")).exists(), \"failed object admitted\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 66",
+      "kind": "runner",
+      "original": null,
+      "replacement": "return reuse",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 68",
+      "kind": "runner",
+      "original": null,
+      "replacement": "runtime.write_text(\"10\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 69",
+      "kind": "runner",
+      "original": null,
+      "replacement": "first = run(13, [\"miss\", \"miss\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 70",
+      "kind": "runner",
+      "original": null,
+      "replacement": "runtime.write_text(\"20\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 71",
+      "kind": "runner",
+      "original": null,
+      "replacement": "repeat = run(23, [\"hit\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 72",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert [u[\"key\"] for u in first[\"units\"]] == [u[\"key\"] for u in repeat[\"units\"]]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 73",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Dependency bytes, not mtime/size/preprocessed tokens alone, determine equality.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 74",
+      "kind": "runner",
+      "original": null,
+      "replacement": "old = fixture.stat()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 75",
+      "kind": "runner",
+      "original": null,
+      "replacement": "fixture.write_text(\"#define SYSTEM_VALUE 4\\n\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 76",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.utime(fixture, ns=(old.st_atime_ns, old.st_mtime_ns))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 77",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert fixture.stat().st_size == old.st_size",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 78",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 79",
+      "kind": "runner",
+      "original": null,
+      "replacement": "header.write_text(header.read_text()+\"/* transitive project header edit */\\n\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 80",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 81",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source.write_text(source.read_text()+\"/* source bytes changed */\\n\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 82",
+      "kind": "runner",
+      "original": null,
+      "replacement": "record = run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 83",
+      "kind": "runner",
+      "original": null,
+      "replacement": "corrupt = cache / (record[\"units\"][0][\"key\"] + \".o\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 84",
+      "kind": "runner",
+      "original": null,
+      "replacement": "corrupt.write_bytes(b\"not a compiled object\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 85",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 86",
+      "kind": "runner",
+      "original": null,
+      "replacement": "extra = root / \"empty\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 87",
+      "kind": "runner",
+      "original": null,
+      "replacement": "extra.mkdir()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 88",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"miss\"], chosen=flags+[\"-I\", str(extra)])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 89",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"fallback\", \"fallback\"], chosen=[*flags, \"-O2\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 90",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# The actual compiler's environment affects search; cannot reuse a prior key.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 91",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ[\"C_INCLUDE_PATH\"] = str(system)+\":\"+str(extra)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 92",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"miss\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 94",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Missing dependency must not execute a cached or prior linked test.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 95",
+      "kind": "runner",
+      "original": null,
+      "replacement": "saved = fixture.read_text()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 96",
+      "kind": "runner",
+      "original": null,
+      "replacement": "fixture.unlink()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 97",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(None, [\"fallback\", \"fallback\"], failure=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 98",
+      "kind": "runner",
+      "original": null,
+      "replacement": "fixture.write_text(saved)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 100",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Coherent token-only preprocessing is insufficient for warning provenance.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 101",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source.write_text('#include \"macro.h\"\\nint f(void){int x=2;if(x) DO(x) NEXT(x);return x;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 102",
+      "kind": "runner",
+      "original": null,
+      "replacement": "good = \"#define DO(x) x++;\\n#define NEXT(x) x++\\n\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 103",
+      "kind": "runner",
+      "original": null,
+      "replacement": "bad = \"#define DO(x) x++; x++\\n#define NEXT(x)\\n\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 104",
+      "kind": "runner",
+      "original": null,
+      "replacement": "width = max(len(good), len(bad)) + 1",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 105",
+      "kind": "runner",
+      "original": null,
+      "replacement": "good, bad = good.ljust(width-1)+\"\\n\", bad.ljust(width-1)+\"\\n\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 106",
+      "kind": "runner",
+      "original": null,
+      "replacement": "header.write_text(good)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 107",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 108",
+      "kind": "runner",
+      "original": null,
+      "replacement": "before = header.stat()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 109",
+      "kind": "runner",
+      "original": null,
+      "replacement": "header.write_text(bad)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 110",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.utime(header, ns=(before.st_atime_ns, before.st_mtime_ns))",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 111",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Failure can occur on the first miss; no linked binary/test is used.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 112",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(None, [\"miss\"], failure=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 113",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(None, [\"miss\"], failure=True)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 114",
+      "kind": "runner",
+      "original": null,
+      "replacement": "header.write_text(good)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 115",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"hit\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 117",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# Time-dependent inputs are deliberately never reused. The probe's",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 118",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# additional warning is not a change to the original compiler invocation.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 119",
+      "kind": "runner",
+      "original": null,
+      "replacement": "original_source = source.read_text()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 120",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source.write_text('int f(void){return __TIME__[0] ? 4 : 0;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 121",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"fallback\", \"fallback\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 122",
+      "kind": "runner",
+      "original": null,
+      "replacement": "source.write_text(original_source)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 124",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# A different compiler identity must change the candidate key, even though",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 125",
+      "kind": "runner",
+      "original": null,
+      "replacement": "# this bounded pilot will only use the actual resolved GCC identity.",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 126",
+      "kind": "runner",
+      "original": null,
+      "replacement": "cc, identity = compiler_identity()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 127",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(dir=cache) as tmp:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 128",
+      "kind": "runner",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 129",
+      "kind": "runner",
+      "original": null,
+      "replacement": "_, original = candidate(cc, identity, flags, paths[0], work)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 130",
+      "kind": "runner",
+      "original": null,
+      "replacement": "_, changed = candidate(cc, {**identity, \"toolchain_sha256\": \"a\"*64}, flags, paths[0], work)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 131",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert original[\"key\"] != changed[\"key\"]",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 132",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if shutil.which(\"clang\"):",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 133",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"fallback\", \"fallback\"], compiler=\"clang\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 134",
+      "kind": "runner",
+      "original": null,
+      "replacement": "else:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 135",
+      "kind": "runner",
+      "original": null,
+      "replacement": "print(\"Clang unavailable locally; hosted native/guest coverage remains required\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 136",
+      "kind": "runner",
+      "original": null,
+      "replacement": "fresh = private_cache()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 137",
+      "kind": "runner",
+      "original": null,
+      "replacement": "caches.append(fresh)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 138",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ[ENV] = str(fresh)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 139",
+      "kind": "runner",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"miss\"])",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 140",
+      "kind": "runner",
+      "original": null,
+      "replacement": "assert not any(root.rglob(\"*.o\")), \"private cache leaked into learner fixture\"",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 141",
+      "kind": "runner",
+      "original": null,
+      "replacement": "print(\"PASS restored object pilot: exact hits, independent fresh runtime, source/transitive/system changes, flags/environment/toolchain, corrupt object, missing dependency, strict same-token warning rejection, fresh scope\")",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 144",
+      "kind": "runner",
+      "original": null,
+      "replacement": "def main():",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 145",
+      "kind": "runner",
+      "original": null,
+      "replacement": "original = os.environ.copy()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 146",
+      "kind": "runner",
+      "original": null,
+      "replacement": "caches = []",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 147",
+      "kind": "runner",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 148",
+      "kind": "runner",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"foundry-reuse-fixture-\") as temp:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 149",
+      "kind": "runner",
+      "original": null,
+      "replacement": "verify(Path(temp), caches)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 150",
+      "kind": "runner",
+      "original": null,
+      "replacement": "finally:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 151",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ.clear()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 152",
+      "kind": "runner",
+      "original": null,
+      "replacement": "os.environ.update(original)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 153",
+      "kind": "runner",
+      "original": null,
+      "replacement": "for cache in caches:",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 154",
+      "kind": "runner",
+      "original": null,
+      "replacement": "shutil.rmtree(cache)",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 157",
+      "kind": "runner",
+      "original": null,
+      "replacement": "if __name__ == \"__main__\":",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 158",
+      "kind": "runner",
+      "original": null,
+      "replacement": "main()",
+      "disposition": "add",
+      "rationale": "Verify restored-only private object reuse, resolved GCC/dependency/diagnostic identity, verified objects, fresh link and negative controls; no reused test outcomes."
     },
     {
       "source": "Makefile",

@@ -24,7 +24,7 @@ function expectedRecords(modules,phase){
  return expected;
 }
 
-function verifyProfile(raw,modules,phase){
+function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
  assert.ok(raw.endsWith('\n'),'Profile JSONL is incomplete');
  const lines=raw.slice(0,-1).split('\n');
  const records=lines.map(line=>JSON.parse(line));
@@ -32,6 +32,8 @@ function verifyProfile(raw,modules,phase){
  assert.equal(records.length,expected.length,'Wrong number of actual project invocations');
  const totals={compileLinkMs:0,testRunMs:0,translationUnits:0,linkedInvocations:0,projectHeaderSnapshots:0,repeatedUnitCandidates:0};
  const seenUnits=new Set();
+ const seenObjects=new Map();
+ if(expectedScope){assert.equal(phase,"restored");assert.match(expectedScope,/^foundry-restored-objects-[0-9a-f]{32}$/);totals.objectReuse={scope:expectedScope,hits:0,misses:0,fallbackUnits:0,logicalUnits:0,physicalCompiledUnits:0,preprocessAttempts:0,preprocessMs:0,identityMs:0,objectCompileMs:0,linkMs:0,fallbackCompileLinkMs:0,freshLinks:0};}
  for(const [i,want] of expected.entries()){
   const r=records[i];
   assert.equal(r.schema,1);assert.equal(r.project,want.project,'Wrong profiled project');
@@ -68,8 +70,45 @@ function verifyProfile(raw,modules,phase){
   assert.ok(Number.isInteger(r.test_exit)&&r.test_exit>=0);
   assert.equal(r.test_exit===0,want.pass,'Profile result does not match intended starter/reference/edited outcome');
   for(const value of [r.compile_link_ms,r.test_run_ms])assert.ok(Number.isFinite(value)&&value>=0,'Missing/invalid actual elapsed time');
+  if(expectedScope){
+   const reuse=r.object_reuse,t=totals.objectReuse;
+   assert.equal(reuse?.schema,1,'Missing restored object evidence');
+   assert.equal(reuse.scope,expectedScope,'Wrong private restoration scope');
+   assert.equal(reuse.linked,true,'Missing fresh link');
+   assert.ok(['objects','fallback'].includes(reuse.mode));
+   assert.ok(Number.isInteger(reuse.preprocess_attempts)&&reuse.preprocess_attempts>=0&&reuse.preprocess_attempts<=want.inputs.length);
+   t.preprocessAttempts+=reuse.preprocess_attempts;
+   if(reuse.identity_ms!==null){assert.ok(Number.isFinite(reuse.identity_ms)&&reuse.identity_ms>=0);t.identityMs+=reuse.identity_ms;}
+   if(reuse.mode==='objects'){
+    assert.equal(reuse.preprocess_attempts,want.inputs.length);
+    assert.ok(Number.isFinite(reuse.link_ms)&&reuse.link_ms>=0);t.linkMs+=reuse.link_ms;
+   }else{
+    assert.equal(reuse.link_ms,null);assert.ok(Number.isFinite(reuse.fallback_compile_link_ms)&&reuse.fallback_compile_link_ms>=0);t.fallbackCompileLinkMs+=reuse.fallback_compile_link_ms;
+   }
+   assert.deepEqual(reuse.units.map(u=>u.input),want.inputs,'Wrong logical object order');
+   t.freshLinks++;t.logicalUnits+=reuse.units.length;
+   for(const u of reuse.units){
+    if(reuse.mode==='fallback'){
+     assert.equal(u.status,'fallback');assert.ok(reuse.reason);t.fallbackUnits++;t.physicalCompiledUnits++;continue;
+    }
+    for(const key of ['key','dependency_sha256','preprocessed_sha256','toolchain_sha256','environment_sha256','object_sha256'])assert.match(u[key],/^[0-9a-f]{64}$/);
+    assert.ok(Number.isInteger(u.dependency_count)&&u.dependency_count>0);
+    assert.match(u.target,/^[a-zA-Z0-9_.-]+$/);
+    for(const key of ['preprocess_ms','compile_ms'])assert.ok(Number.isFinite(u[key])&&u[key]>=0);
+    const identity=JSON.stringify([u.input,u.dependency_count,u.dependency_sha256,u.preprocessed_sha256,u.target,u.toolchain_sha256,u.environment_sha256,r.flags,u.object_sha256]);
+    if(u.status==='hit'){
+     assert.equal(u.compile_ms,0,'Hit must not claim a compile');assert.equal(u.admitted,true);
+     assert.equal(seenObjects.get(u.key),identity,'Hit without an earlier identical verified miss in the fresh cache');
+     t.hits++;
+    }else{
+     assert.equal(u.status,'miss');assert.equal(typeof u.admitted,'boolean');if(u.admitted)seenObjects.set(u.key,identity);else seenObjects.delete(u.key);t.misses++;t.physicalCompiledUnits++;
+    }
+    t.preprocessMs+=u.preprocess_ms;t.objectCompileMs+=u.compile_ms;
+   }
+  }else assert.equal(r.object_reuse,undefined,'Object reuse outside the explicit restored phase');
   totals.compileLinkMs+=r.compile_link_ms;totals.testRunMs+=r.test_run_ms;totals.translationUnits+=r.inputs.length;totals.linkedInvocations++;totals.projectHeaderSnapshots+=headers.length;
  }
+ if(expectedScope){const t=totals.objectReuse;assert.equal(t.logicalUnits,totals.translationUnits);assert.equal(t.physicalCompiledUnits+t.hits,t.logicalUnits);assert.equal(t.freshLinks,expected.length);}
  return {phase,records,totals};
 }
 
@@ -83,18 +122,27 @@ async function startProjectProfile(send,frame){
  return file;
 }
 
-async function collectProjectProfile(page,send,file,modules,phase,output='test-results/tinydb-project-profile-'+phase+'.json'){
+async function startProjectObjectCache(send,frame){
+ const token=randomBytes(16).toString('hex'),scope='foundry-restored-objects-'+token;
+ const directory='/tmp/'+scope,marker='__FOUNDRY_RESTORED_OBJECTS_'+token+'__';
+ // mkdir, not mkdir -p: an existing directory must not be accepted as fresh.
+ await send("mkdir -m 700 '"+directory+"' && test -z \"$(ls -A '"+directory+"')\" && export FOUNDRY_RESTORED_OBJECT_DIR='"+directory+"' && printf '\\n%s%s\\n' '__FOUNDRY_RESTORED_OBJECTS_' '"+token+"__'");
+ await frame.waitForFunction(marker=>foundryLinux.getTranscript().split('\n').slice(0,-1).some(line=>line.replace(/\r$/,'')===marker),marker,{timeout:30000});
+ return scope;
+}
+
+async function collectProjectProfile(page,send,file,modules,phase,output='test-results/tinydb-project-profile-'+phase+'.json',options={}){
  assert.match(file,/^\/tmp\/foundry-project-profile-[0-9a-f]{32}\.jsonl$/);
  const downloaded=page.waitForEvent('download',{timeout:90000});
  await send('export_file '+file);
  const download=await downloaded;
  assert.equal(download.suggestedFilename(),path.basename(file));
  const raw=await fs.readFile(await download.path(),'utf8');
- const report=verifyProfile(raw,modules,phase);
+ const report=verifyProfile(raw,modules,phase,options);
  await fs.mkdir(path.dirname(output),{recursive:true});
  await fs.writeFile(output,JSON.stringify(report,null,2));
  console.log('TinyDB actual project profile '+JSON.stringify({phase,invocations:report.records.length,...report.totals}));
  return report;
 }
 
-module.exports={expectedRecords,verifyProfile,startProjectProfile,collectProjectProfile};
+module.exports={expectedRecords,verifyProfile,startProjectProfile,startProjectObjectCache,collectProjectProfile};
