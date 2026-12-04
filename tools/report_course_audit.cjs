@@ -77,7 +77,7 @@ const lines=[
  '## Remaining epic scope',
  '',
  '- Reconcile Browser Linux (terminal and work archive controls), and shared runtime header controls, dialogs, errors, status, offline and recovery controls. Chapter-specific coverage of a control does not certify every shared runtime state.',
- '- Extend independent transfer exercises, useful prerequisite/search paths and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
+ '- Local concept search and optional prerequisite retrieval in Course contents are covered by the shared-navigation ledger; extend remaining independent transfer exercises and novice walkthroughs. Physical mobile/tablet UX and educational effectiveness remain unverified.',
  '- Complete advanced C/OS and the remaining continuous learner-owned TinyDB milestones beyond checkpoint 9 (copied columns) described in [#13](https://github.com/snowch/c-foundry/issues/13). Chapter-audit completion is not architecture or epic completion.',
  '',
  'Regenerate after an intentional reviewed change with `node tools/report_course_audit.cjs --write`; the ordinary check verifies this document against the pinned current data.',

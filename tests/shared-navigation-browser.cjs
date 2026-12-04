@@ -2,6 +2,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
  try{
+  await require('./course-search-browser.cjs').checkCourseSearch(browser,url);
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),other=await context.newPage(),errors=[];
   for(const p of [page,other])p.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));

@@ -160978,6 +160978,1842 @@
       "rationale": "Check the authored title, navigation destination, control name, expanded state or focus against the actual course contents and keyboard path."
     },
     {
+      "route": "contents search empty",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "search form/ol[3]@hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "(empty)",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search empty",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/p[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "5 matches",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/pointers",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[0]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Pointers",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[0]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter · Part 2 · Chapter 6",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[1]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/pointers/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[1]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Arrays, pointers, and pointer arithmetic",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[1]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Pointers · Lesson 3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[2]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/structured-data/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[2]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[2]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Structured data · Lesson 3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[2]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[2]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/pointers/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[2]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Arrays, pointers, and pointer arithmetic",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[3]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/stride",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[3]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Array: element index, byte stride, load",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[3]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Subject · C source, data and instructions",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[3]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[3]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/pointers/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[3]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Arrays, pointers, and pointer arithmetic",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[4]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/layout",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[4]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Struct layout: member offsets, alignment and record stride",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[4]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Subject · C source, data and instructions",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[4]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[4]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/structured-data/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "search form/ol[3]/li[4]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Padding, alignment, and sizeof",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "pointer stride",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search pointer stride",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/p[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "7 matches",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/execution/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[0]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Filtering with WHERE",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[0]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Query execution · Lesson 2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[1]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-memory",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[1]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Memory bounds, alignment and masks",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[1]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter · Part 9 · Chapter 46",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Predicate masks and stable selection",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Memory bounds, alignment and masks · Lesson 2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/execution/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Filtering with WHERE",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/div[1]/#text[3]",
+      "kind": "text",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/div[1]/a[4]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-lanes/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[2]/div[1]/a[4]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Batch widths and leftover elements",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[3]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-selection",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[3]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Selection, gather and reduction",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[3]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter · Part 9 · Chapter 49",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[4]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-selection/1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[4]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Masks to stable row positions",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[4]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Selection, gather and reduction · Lesson 1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[4]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[4]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-memory/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[4]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Predicate masks and stable selection",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[5]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-selection/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[5]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Gather selected IDs and aggregate",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[5]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Selection, gather and reduction · Lesson 2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[5]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[5]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/simd-selection/1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[5]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Masks to stable row positions",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[6]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/architecture/simd",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[6]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "SIMD: compare four scores and select rows",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[6]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Subject · CPU execution and scheduling",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[6]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[6]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/execution/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "search form/ol[3]/li[6]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Filtering with WHERE",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search predicate mask",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/p[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "16 matches",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[0]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Transactions and recovery",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[0]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter · Part 6 · Chapter 29",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[1]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/4",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[1]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Write-ahead logging",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[1]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Transactions and recovery · Lesson 4",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[2]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/5",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[2]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Recovery after an interrupted write",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[2]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Transactions and recovery · Lesson 5",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-seven",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Checkpoint 7: replay complete transactions",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Project · Learner-owned TinyDB",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/4",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Write-ahead logging",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/div[1]/#text[3]",
+      "kind": "text",
+      "original": null,
+      "replacement": "·",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/div[1]/a[4]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/capstone/tinydb-checkpoint-six",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[3]/div[1]/a[4]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Checkpoint 6: choose a row access path",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[4]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/ship/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[4]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Fault injection and recovery tests",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[4]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Final project: ship your database · Lesson 3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[5]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/maintenance",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[5]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Recovery and maintenance",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[5]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Chapter · Part 11 · Chapter 61",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[6]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/reliability/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[6]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Fault injection, fuzzing, and recovery testing",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[6]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Performance and reliability · Lesson 3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[7]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[7]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Atomicity, consistency, isolation, and durability",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[7]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Transactions and recovery · Lesson 1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[8]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[8]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "A single-writer transaction model",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[8]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Transactions and recovery · Lesson 2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[9]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[9]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "BEGIN, COMMIT, and ROLLBACK",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[9]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Transactions and recovery · Lesson 3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[10]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/6",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[10]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Browser storage guarantees and their limits",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[10]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Transactions and recovery · Lesson 6",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[11]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/recovery/practice",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[11]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Recover committed changes after simulated interruptions",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[11]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice · Transactions and recovery",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[12]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/maintenance/1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[12]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Extending the write-ahead log",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[12]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Recovery and maintenance · Lesson 1",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[13]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/maintenance/2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[13]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Checkpoints and log truncation",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[13]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Recovery and maintenance · Lesson 2",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[14]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/maintenance/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[14]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Free-page reuse, compaction, and integrity checking",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[14]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Recovery and maintenance · Lesson 3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[15]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/maintenance/practice",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[15]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Extend the earlier pager and log with a tested checkpoint protocol",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "search form/ol[3]/li[15]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Practice · Recovery and maintenance",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "recovery",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search recovery",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/p[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "1 match",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/ol[3]/li[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/first-program/6",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/ol[3]/li[0]/a[0]/strong[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Finding and reading C documentation",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/ol[3]/li[0]/a[0]/small[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Reading · Your first C program · Lesson 6",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/ol[3]/li[0]/div[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Review first (optional):",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/ol[3]/li[0]/div[1]/a[2]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/chapter/first-program/3",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "search form/ol[3]/li[0]/div[1]/a[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Printing with printf",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "printf documentation",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search printf documentation",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "search form/p[2]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "No matching topics. Try a different concept or clear search.",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "no-such-concept-zzzz",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search no-such-concept-zzzz",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Search course contents",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "search",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form/label[0]@for",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form/label[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Find a concept or lesson",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form/div[1]/input[0]@aria-controls",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "course-search-results",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form/div[1]/button[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Clear",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form/p[2]@role",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "status",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "search form/ol[3]@hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "input placeholder",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "e.g. pointer stride, predicate mask",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "query",
+      "kind": "state",
+      "original": null,
+      "replacement": "(empty)",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "browse hidden",
+      "kind": "state",
+      "original": null,
+      "replacement": "false",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
+      "route": "contents search cleared",
+      "field": "focus",
+      "kind": "state",
+      "original": null,
+      "replacement": "course-search-input",
+      "disposition": "add",
+      "rationale": "Inventory the actual local search query, results, optional preparation routes, no-result/clear and focus states without inferring completion or mastery."
+    },
+    {
       "route": "active shell",
       "field": "part summary/1/span[0]/span[0]/#text[0]",
       "kind": "text",

@@ -163,6 +163,95 @@
     const project=checkpoints.length?'<details class="learning-path" data-learning-path="tinydb"><summary>Your learner-owned TinyDB project</summary><p>Follow the cumulative project in Browser Linux. These links do not mark readings or checkpoints complete.</p><a data-path-destination href="#/capstone">TinyDB project overview</a><ol>'+checkpoints.map(c=>'<li><a data-path-destination href="'+escape(c.href)+'">'+escape(c.title)+'</a></li>').join("")+'</ol></details>':"";
     return '<section class="learning-paths" aria-label="Learning paths"><h2>Learning paths</h2>'+arch+project+'</section>';
   }
+  // Search the actual current course destinations, not a separate curriculum.
+  // A small, explicit synonym/prerequisite map connects concepts whose source
+  // titles use different words. Links remain optional retrieval, not gates.
+  const conceptAliases={
+    "#/chapter/pointers":"pointer stride address arithmetic",
+    "#/chapter/pointers/3":"pointer stride byte offset array index",
+    "#/architecture/stride":"pointer stride array indexing byte offset",
+    "#/chapter/structured-data/3":"pointer stride struct padding alignment sizeof",
+    "#/architecture/layout":"pointer stride struct record alignment",
+    "#/chapter/execution/2":"predicate mask where filter selected rows",
+    "#/architecture/simd":"predicate mask lanes selection where filter",
+    "#/chapter/simd-memory":"predicate mask safe bounds alignment",
+    "#/chapter/simd-memory/2":"predicate mask lane filter",
+    "#/chapter/simd-selection":"predicate mask stable selection gather",
+    "#/chapter/simd-selection/1":"predicate mask stable row position",
+    "#/chapter/simd-selection/2":"predicate mask gather selected ids aggregation",
+    "#/chapter/recovery":"recovery transactions WAL crash",
+    "#/chapter/recovery/4":"recovery WAL write ahead log",
+    "#/chapter/recovery/5":"recovery replay interrupted write crash",
+    "#/capstone/tinydb-checkpoint-seven":"recovery replay transactions WAL",
+    "#/chapter/first-program/3":"printf format output",
+    "#/chapter/first-program/6":"printf documentation manual return value",
+    "#/manual":"manual documentation man reference"
+  };
+  const conceptPrep={
+    "#/chapter/first-program/6":["#/chapter/first-program/3"],
+    "#/chapter/structured-data/3":["#/chapter/pointers/3"],
+    "#/architecture/stride":["#/chapter/pointers/3"],
+    "#/architecture/layout":["#/chapter/structured-data/3"],
+    "#/architecture/simd":["#/chapter/execution/2"],
+    "#/chapter/simd-memory/2":["#/chapter/execution/2","#/chapter/simd-lanes/2"],
+    "#/chapter/simd-selection/1":["#/chapter/simd-memory/2"],
+    "#/chapter/simd-selection/2":["#/chapter/simd-selection/1"],
+    "#/capstone/tinydb-checkpoint-seven":["#/chapter/recovery/4","#/capstone/tinydb-checkpoint-six"]
+  };
+  const searchEntries=new Map();
+  const addSearch=(href,title,kind,context="")=>{
+    if(!title||searchEntries.has(href))return;
+    searchEntries.set(href,{href,title,kind,context,aliases:conceptAliases[href]||""});
+  };
+  for(const part of courseParts){
+    addSearch(part.href,part.title,"Part","Part "+part.number);
+    for(const chapter of part.chapters){
+      addSearch(chapter.href,chapter.title,"Chapter","Part "+part.number+" · Chapter "+chapter.number);
+      for(const lesson of chapter.lessons)addSearch(lesson.href,lesson.title,"Reading",chapter.title+" · Lesson "+lesson.number);
+      for(const practice of authoredLessons.practices(COURSE.chapters.find(c=>c.id===chapter.id)))addSearch(practice.href,practice.title,"Practice",chapter.title);
+    }
+  }
+  if(window.cMachine)addSearch("#/architecture",window.cMachine.introduction.title,"Subject","Machine execution");
+  for(const group of machineGroups)for(const entry of group.entries)addSearch(entry.href,entry.title,"Subject",group.title);
+  if(multicoreTitle)addSearch("#/architecture/multicore",multicoreTitle,"Subject","Multicore, coherence and ordering");
+  addSearch("#/capstone","TinyDB project overview","Project");
+  for(const checkpoint of checkpoints)addSearch(checkpoint.href,checkpoint.title,"Project","Learner-owned TinyDB");
+  addSearch("#/manual","C library manuals","Reference","Offline documentation");
+  addSearch("#/workspace","Command workspace","Workspace","Independent C programs");
+  addSearch("#/linux","Browser Linux","Workspace","Native C tools");
+  const normalizeSearch=value=>String(value).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  function searchCourse(query){
+    const normalized=normalizeSearch(query),terms=normalized.split(" ").filter(Boolean);
+    if(!terms.length)return [];
+    const matches=words=>terms.every(term=>words.some(word=>word.startsWith(term)));
+    return [...searchEntries.values()].map(entry=>{
+      const title=normalizeSearch(entry.title),aliases=normalizeSearch(entry.aliases),context=normalizeSearch(entry.context);
+      const all=(title+" "+aliases+" "+context).split(" ");
+      if(!matches(all))return null;
+      const rank=title===normalized?0:aliases.includes(normalized)?1:matches(title.split(" "))?2:matches(aliases.split(" "))?3:4;
+      return {entry,rank};
+    }).filter(Boolean).sort((a,b)=>a.rank-b.rank).map(x=>x.entry);
+  }
+  function searchMarkup(){
+    return '<form id="course-search" role="search" aria-label="Search course contents"><label for="course-search-input">Find a concept or lesson</label><div class="course-search-controls"><input id="course-search-input" type="search" autocomplete="off" placeholder="e.g. pointer stride, predicate mask" aria-controls="course-search-results"><button type="button" id="course-search-clear">Clear</button></div><p id="course-search-status" role="status"></p><ol id="course-search-results" hidden></ol></form>';
+  }
+  function updateSearch(){
+    const input=$("course-search-input"),results=$("course-search-results"),status=$("course-search-status"),browse=$("course-outline-browse");
+    if(!input)return;
+    const query=input.value.trim(),active=!!query;
+    browse.hidden=active;results.hidden=!active;
+    if(!active){results.replaceChildren();status.textContent="";return;}
+    const matches=searchCourse(query),visible=matches.slice(0,20);
+    status.textContent=!matches.length?"No matching topics. Try a different concept or clear search.":matches.length>20?"Showing 20 of "+matches.length+" matches. Narrow your search.":matches.length+" "+(matches.length===1?"match":"matches");
+    results.innerHTML=visible.map(entry=>{
+      const prep=(conceptPrep[entry.href]||[]).map(href=>searchEntries.get(href)).filter(Boolean);
+      return '<li><a class="course-search-destination" href="'+escape(entry.href)+'"><strong>'+escape(entry.title)+'</strong><small>'+escape(entry.kind+(entry.context?" · "+entry.context:""))+'</small></a>'+
+        (prep.length?'<div class="course-search-prep"><span>Review first (optional):</span> '+prep.map(p=>'<a href="'+escape(p.href)+'">'+escape(p.title)+'</a>').join(' · ')+'</div>':'')+'</li>';
+    }).join("");
+  }
+  function resetSearch(){
+    if($("course-search-input")){$("course-search-input").value="";updateSearch();}
+  }
   function chapterModels(chapter){
     const entries=modelEntries.filter(e=>e.anchor.split("/")[0]===chapter.id);
     return entries.length?'<div class="chapter-model-links"><strong>Machine topics in this chapter</strong>'+entries.map(e=>'<a href="'+e.href+'">'+escape(e.title)+'</a>').join("")+'</div>':"";
@@ -312,7 +401,7 @@
     // Native disclosure groups keep one part and one chapter per part open.
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
-      learningPathHtml()+`<div class="course-part-list">${courseParts.map(p=>`
+      searchMarkup()+'<div id="course-outline-browse">'+learningPathHtml()+`<div class="course-part-list">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}">
           <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
           <div class="outline-part-body"><a class="outline-part-overview" href="${p.href}">Part overview ${materialSymbol('chevron_right')}</a>
@@ -320,7 +409,10 @@
             const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
             return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
           }).join('')}</div></div>
-        </details>`).join('')}</div><details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
+        </details>`).join('')}</div><details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details></div>`;
+    $("course-search-input").addEventListener("input",updateSearch);
+    $("course-search-clear").onclick=()=>{resetSearch();$("course-search-input").focus();};
+    $("course-search").onsubmit=event=>{event.preventDefault();$("course-search-results").querySelector("a")?.focus();};
     const partNodes = [...contents.querySelectorAll('.outline-part')];
     courseParts.forEach((part,i)=>{
       const node=partNodes[i];
@@ -391,11 +483,16 @@
       setCurrent(link,link.getAttribute('href')===location.hash);
 
   }
-  button.onclick = () => {
+  button.onclick = (event) => {
     const opening = $("course-contents").hidden;
     button.setAttribute("aria-expanded", String(opening));
     $("course-contents").hidden = !opening;
-    if (opening) outline();
+    if (opening) {
+      outline();
+      // Keyboard activation enters the search/browse surface; a touch does
+      // not force the virtual keyboard open before the learner chooses search.
+      if(event.detail===0)$("course-search-input").focus();
+    }
   };
   $("course-contents").addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
@@ -636,6 +733,7 @@
   }
   function render() {
     close();
+    resetSearch();
     const current = route();
     hub();
     row.hidden = false;

@@ -184,3 +184,19 @@ body{font:17px/1.65 var(--sans)}a{color:var(--accent)}h1{font-size:clamp(38px,4v
 .chapter-model-links strong{display:block;margin-block:4px;font-size:14px;color:var(--muted)}
 #capstone-view .capstone-checkpoint h2[id]{scroll-margin-top:120px}
 @media(max-width:560px){.learning-path>summary,.learning-path-group>summary{padding:12px}.learning-path>p,.learning-path>a,.learning-path>ol,.learning-path-group{margin-inline:8px}.learning-path ul,.learning-path ol{padding-inline-start:18px}}
+
+/* Compact local concept search; the established contents disclosures remain below it. */
+#course-search{margin:0 0 20px}
+#course-search>label{display:block;font-weight:600;margin-bottom:6px}
+.course-search-controls{display:flex;align-items:center;gap:8px;max-width:44rem}
+.course-search-controls input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:8px 12px;border:1px solid var(--line);border-radius:7px;font:inherit}
+.course-search-controls button{flex:none;margin:0;min-height:44px}
+#course-search-status{margin:8px 0;color:var(--muted);font-size:14px}
+#course-search-status:empty{display:none}
+#course-search-results{list-style:none;padding:0;margin:0;max-width:50rem}
+#course-search-results>li{border-bottom:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.course-search-destination{display:flex;flex-direction:column;justify-content:center;min-height:44px;border-radius:6px;padding:8px;text-decoration:none}
+.course-search-destination:hover{background:var(--soft)}
+.course-search-destination small{display:block;color:var(--muted);font-size:14px}
+.course-search-prep{padding:0 8px 4px;font-size:14px;color:var(--muted)}
+.course-search-prep a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
