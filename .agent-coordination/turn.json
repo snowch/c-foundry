@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 182,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T18:31:09.685Z",
   "role": "implementation",
   "started_at": "2026-12-04T18:31:09.685Z",
-  "heartbeat_at": "2026-12-04T18:35:18.365Z",
-  "expires_at": "2026-12-04T18:55:18.365Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T18:35:31.793Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T18:35:31.793Z",
+  "outcome": "#140 accepted by reviewer main e21ad74d859a1b42405875e4e5f58b9c068b0e5b. Integrated exact current main into #139 a29b73435d7ed74e16f31b6cd9a2ba1e44451875 and #141 f28f2af53a11482800ac9e38fcd4b28646049cbf non-force, conflict-free, incoming five runtime paths only. Local mapping/edited checker/bundle/current site/Chromium recovery and route browser pass; actual new-base G1 guest archive/matched confirmation/cancel and fresh hash restore pass; exact CI 47398719600 and 47398733885 queued. #139 prior old-base 16/16 passed; #141 prior guest failure log unavailable, no stale retry or inferred code fault. #143 current-base queued, only four generated path overlaps with #139 identified for future reconciliation. Three slots full; no self-merge, #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -112,7 +112,11 @@
     "https://github.com/snowch/c-foundry/pull/143",
     "https://github.com/snowch/c-foundry/pull/143#issuecomment-7420344961",
     "https://github.com/snowch/c-foundry/actions/runs/47396979257",
-    "https://github.com/snowch/c-foundry/tree/56d3a18b37bdcc2ef1027d6ec02f3fba00858d9b/integrated-b5f84aa"
+    "https://github.com/snowch/c-foundry/tree/56d3a18b37bdcc2ef1027d6ec02f3fba00858d9b/integrated-b5f84aa",
+    "https://github.com/snowch/c-foundry/pull/139#issuecomment-7420588693",
+    "https://github.com/snowch/c-foundry/actions/runs/47398719600",
+    "https://github.com/snowch/c-foundry/pull/141#issuecomment-7420637205",
+    "https://github.com/snowch/c-foundry/actions/runs/47398733885"
   ],
   "recovery_history": [
     {
@@ -134,5 +138,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T18:35:18.365Z"
+  "updated_at": "2026-12-04T18:35:31.793Z"
 }
