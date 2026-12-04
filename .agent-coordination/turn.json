@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 176,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T16:32:58.619Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T16:32:58.619Z",
-  "heartbeat_at": "2026-12-04T16:47:46.161Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T16:47:46.161Z",
-  "outcome": "#138 accepted on main c3cf9306f5efc8ec986157fb3a2e9448b8eca67c by reviewer. Integrated exact main into #139 0dc6729d329b522ef27973f642d43dd0b9143fd7 and #140 02a66207887927640e5d9cc0c710dc7fe72d7454, only incoming profile files, focused checks passed and exact CI queued. #139 superseded changes-requested d2a3946 CI cancelled only to release blocked current run, confirmed latest queued. Opened independent G1 #141 exact 7e4307bde72afbf9568bcdbe9be88f30b7645eec; actual isolated guest upload/download binary/C bytes, cancel preserves scratch, explicit confirmed fresh restore hashes pass; all existing checks held, new CI queued. Three slots full, next E2.4/F work dependent and #104 cumulative optimization plan locally prepared; #13/#104 open. No self-merge.",
+  "epoch": 177,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T17:12:28.006Z",
+  "role": "review",
+  "started_at": "2026-12-04T17:12:28.006Z",
+  "heartbeat_at": "2026-12-04T17:12:28.006Z",
+  "expires_at": "2026-12-04T17:32:28.006Z",
+  "finished_at": null,
+  "outcome": "Review active",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -115,5 +115,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T16:47:46.161Z"
+  "updated_at": "2026-12-04T17:12:28.006Z"
 }
