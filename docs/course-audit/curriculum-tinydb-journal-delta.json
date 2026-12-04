@@ -382,7 +382,7 @@
       "field": "topics.1.explanation",
       "original": [],
       "replacement": [
-        "Read transaction log records and native/projects/tinydb/RECOVERY.md.",
+        "Read write-ahead logging concepts and native/projects/tinydb/RECOVERY.md.",
         "The old base is TDB3 with big-endian row IDs; TDL1 uses little-endian four-byte row IDs, two-byte nonzero per-log transaction ID and explicit score/name length.",
         "Never write native struct padding.",
         "This excerpt encodes the known single UPDATE42/Eve71 transaction after verified reset; actual journal.c validates all typed operations and bounds, stages BEGIN/ops/COMMIT and only then publishes complete bytes.",

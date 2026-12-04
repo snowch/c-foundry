@@ -14,7 +14,7 @@ Encode actual typed committed transactions into bounded TDL1 bytes and use the a
 
 An actual typed transaction becomes complete bounded TDL1 bytes.
 
-Read [transaction log records](https://snowch.github.io/c-foundry/#/chapter/recovery/1) and native/projects/tinydb/RECOVERY.md. The old base is TDB3 with big-endian row IDs; TDL1 uses little-endian four-byte row IDs, two-byte nonzero per-log transaction ID and explicit score/name length. Never write native struct padding. This excerpt encodes the known single UPDATE42/Eve71 transaction after verified reset; actual journal.c validates all typed operations and bounds, stages BEGIN/ops/COMMIT and only then publishes complete bytes. Implement this stage in your same learner project at [checkpoint 15](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-fifteen).
+Read [write-ahead logging concepts](https://snowch.github.io/c-foundry/#/chapter/recovery/4) and native/projects/tinydb/RECOVERY.md. The old base is TDB3 with big-endian row IDs; TDL1 uses little-endian four-byte row IDs, two-byte nonzero per-log transaction ID and explicit score/name length. Never write native struct padding. This excerpt encodes the known single UPDATE42/Eve71 transaction after verified reset; actual journal.c validates all typed operations and bounds, stages BEGIN/ops/COMMIT and only then publishes complete bytes. Implement this stage in your same learner project at [checkpoint 15](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-fifteen).
 
 ### main.c
 
