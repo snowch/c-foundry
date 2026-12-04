@@ -219,9 +219,14 @@
   addSearch("#/manual","C library manuals","Reference","Offline documentation");
   addSearch("#/workspace","Command workspace","Workspace","Independent C programs");
   addSearch("#/linux","Browser Linux","Workspace","Native C tools");
+  const MAX_SEARCH_CHARS=120,MAX_SEARCH_TERMS=12;
   const normalizeSearch=value=>String(value).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  function searchCourse(query){
-    const normalized=normalizeSearch(query),terms=normalized.split(" ").filter(Boolean);
+  // Bound raw input before normalization; repeated words do not multiply the
+  // fixed corpus scan or alter result ordering. Distinct overlong queries ask
+  // for refinement rather than quietly dropping terms.
+  const searchTerms=query=>[...new Set(normalizeSearch(query.slice(0,MAX_SEARCH_CHARS)).split(" ").filter(Boolean))];
+  function searchCourse(terms){
+    const normalized=terms.join(" ");
     if(!terms.length)return [];
     const matches=words=>terms.every(term=>words.some(word=>word.startsWith(term)));
     return [...searchEntries.values()].map(entry=>{
@@ -233,16 +238,25 @@
     }).filter(Boolean).sort((a,b)=>a.rank-b.rank).map(x=>x.entry);
   }
   function searchMarkup(){
-    return '<form id="course-search" role="search" aria-label="Search course contents"><label for="course-search-input">Find a concept or lesson</label><div class="course-search-controls"><input id="course-search-input" type="search" autocomplete="off" placeholder="e.g. pointer stride, predicate mask" aria-controls="course-search-results"><button type="button" id="course-search-clear">Clear</button></div><p id="course-search-status" role="status"></p><ol id="course-search-results" hidden></ol></form>';
+    return '<form id="course-search" role="search" aria-label="Search course contents"><label for="course-search-input">Find a concept or lesson</label><div class="course-search-controls"><input id="course-search-input" type="search" autocomplete="off" maxlength="'+MAX_SEARCH_CHARS+'" placeholder="e.g. pointer stride, predicate mask" aria-controls="course-search-results"><button type="button" id="course-search-clear">Clear</button></div><p id="course-search-status" role="status"></p><ol id="course-search-results" hidden></ol></form>';
   }
   function updateSearch(){
     const input=$("course-search-input"),results=$("course-search-results"),status=$("course-search-status"),browse=$("course-outline-browse");
     if(!input)return;
-    const query=input.value.trim(),active=!!query;
+    // maxlength handles ordinary typing/paste; also clamp a value supplied
+    // programmatically before doing any normalization or search work.
+    if(input.value.length>MAX_SEARCH_CHARS)input.value=input.value.slice(0,MAX_SEARCH_CHARS);
+    const query=input.value.trim(),active=!!query,atLimit=input.value.length===MAX_SEARCH_CHARS;
     browse.hidden=active;results.hidden=!active;
     if(!active){results.replaceChildren();status.textContent="";return;}
-    const matches=searchCourse(query),visible=matches.slice(0,20);
-    status.textContent=!matches.length?"No matching topics. Try a different concept or clear search.":matches.length>20?"Showing 20 of "+matches.length+" matches. Narrow your search.":matches.length+" "+(matches.length===1?"match":"matches");
+    const terms=searchTerms(query),notice=atLimit?"Search limited to "+MAX_SEARCH_CHARS+" characters. ":"";
+    if(terms.length>MAX_SEARCH_TERMS){
+      results.replaceChildren();
+      status.textContent=notice+"Use up to "+MAX_SEARCH_TERMS+" different words. Shorten or clear your search.";
+      return;
+    }
+    const matches=searchCourse(terms),visible=matches.slice(0,20);
+    status.textContent=notice+(!matches.length?"No matching topics. Try a different concept or clear search.":matches.length>20?"Showing 20 of "+matches.length+" matches. Narrow your search.":matches.length+" "+(matches.length===1?"match":"matches"));
     results.innerHTML=visible.map(entry=>{
       const prep=(conceptPrep[entry.href]||[]).map(href=>searchEntries.get(href)).filter(Boolean);
       return '<li><a class="course-search-destination" href="'+escape(entry.href)+'"><strong>'+escape(entry.title)+'</strong><small>'+escape(entry.kind+(entry.context?" · "+entry.context:""))+'</small></a>'+

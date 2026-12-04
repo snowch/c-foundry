@@ -13,7 +13,22 @@ exports.checkCourseSearch=async function(browser,url){
   await trigger.focus();await page.keyboard.press('Enter');await expect(search).toBeFocused();
   await expect(search).toHaveAccessibleName('Find a concept or lesson');
   await expect(browse).toBeVisible();await expect(results).toBeHidden();
-  await search.fill('Pointer stride');assert.deepEqual((await destinations()).sort(),expectedPointer);await expect(status).toHaveText('5 matches');
+  await search.fill('Pointer stride');const pointerOrder=await destinations();assert.deepEqual([...pointerOrder].sort(),expectedPointer);await expect(status).toHaveText('5 matches');
+  // Duplicate terms must not multiply matching work or change result order.
+  await search.fill('pointer stride pointer stride pointer stride');assert.deepEqual(await destinations(),pointerOrder);
+  await expect(search).toHaveAttribute('maxlength','120');
+  const oversized='pointer stride '.repeat(150);
+  await context.grantPermissions(['clipboard-read','clipboard-write']);await page.bringToFront();
+  await page.evaluate(text=>navigator.clipboard.writeText(text),oversized);
+  await search.focus();await page.keyboard.press('Control+a');await page.keyboard.press('Control+v');
+  await expect.poll(async()=>(await search.inputValue()).length).toBe(120);
+  await expect(status).toContainText('Search limited to 120 characters');assert.deepEqual(await destinations(),pointerOrder);
+  // Programmatically supplied values also obey the same cap.
+  await search.evaluate((input,text)=>{input.value=text;input.dispatchEvent(new Event('input',{bubbles:true}));},oversized);
+  await expect.poll(async()=>(await search.inputValue()).length).toBe(120);assert.deepEqual(await destinations(),pointerOrder);
+  await search.fill('one two three four five six seven eight nine ten eleven twelve thirteen');
+  await expect(status).toContainText('Use up to 12 different words');await expect(results.locator('li')).toHaveCount(0);
+  await search.fill('Pointer stride');
   console.log('PASS literal pointer-stride results');await expect(browse).toBeHidden();await expect(results.locator('li:has(> a.course-search-destination[href="#/architecture/stride"]) .course-search-prep a')).toHaveAttribute('href','#/chapter/pointers/3');
   // Live cross-tab reading marks must not replace the active search/focus.
   await other.goto(url+'#/chapter/pointers/3');await other.locator('[data-lesson-complete]').check();

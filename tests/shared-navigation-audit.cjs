@@ -52,13 +52,14 @@ function inventory({baseline=false,mutation=null,short=false}={}){
    open();const input=q('#course-search-input'),form=q('#course-search'),browse=q('#course-outline-browse');
    const searchState=label=>{
     const route='contents search '+label;walk(route,form,'search form');
-    add(route,'input placeholder',input.placeholder,'attribute');
+    add(route,'input placeholder',input.placeholder,'attribute');add(route,'input maximum length',input.maxLength,'attribute');
     add(route,'query',input.value||'(empty)','state');add(route,'browse hidden',browse.hidden,'state');add(route,'focus',focusValue(),'state');
    };
    searchState('empty');
-   for(const term of ['pointer stride','predicate mask','recovery','printf documentation','no-such-concept-zzzz']){
+   for(const term of ['pointer stride','predicate mask','recovery','printf documentation','no-such-concept-zzzz','pointer stride pointer stride','one two three four five six seven eight nine ten eleven twelve thirteen']){
     input.value=term;input.focus();input.dispatchEvent(new w.Event('input'));searchState(term);
    }
+   input.value='pointer stride '.repeat(150);input.dispatchEvent(new w.Event('input'));searchState('oversized paste');
    q('#course-search-clear').click();searchState('cleared');
    q('#course-menu-button').click();
   }

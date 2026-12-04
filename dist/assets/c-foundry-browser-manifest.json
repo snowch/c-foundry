@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1511799,
-  "sha256": "bcd9693b8e35f84c628c997ba267f6273131401fb35dc48a9d9328f1c9a1db84",
+  "bytes": 1511879,
+  "sha256": "56fee2074a53c4a3380c73546b4d7d9f611e1e8f443f433dca2840f25538bcf3",
   "files": [
     {
       "path": "LICENSE",
@@ -661,8 +661,8 @@
     },
     {
       "path": "docs/course-discovery-design.md",
-      "bytes": 1959,
-      "sha256": "2b9bbd665c0194361a4b3de7b1d69d150386201cbe5cc8d359fdc94248312718"
+      "bytes": 2202,
+      "sha256": "8a7dec633e3305d884a7631d897beedf2ad3b78d15f22aed95241cb1b98a827f"
     },
     {
       "path": "docs/course-style.md",
