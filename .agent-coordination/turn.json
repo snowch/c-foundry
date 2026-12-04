@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 159,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T07:32:37.243Z",
   "role": "implementation",
   "started_at": "2026-12-04T07:32:37.243Z",
-  "heartbeat_at": "2026-12-04T07:48:58.111Z",
-  "expires_at": "2026-12-04T08:08:58.111Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T07:51:43.561Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T07:51:43.561Z",
+  "outcome": "PR #136 E2.1 whole POSIX process chapter exact 90628435465de31e4cbdfa31119bd84cb5ea9a02 against accepted #135 main. Native normal and sanitizer Part 8, actual GCC/Clang emulated guest originals/edits/failures, final browser/navigation, complete npm/build/audits and deterministic archive pass; exact hosted CI in progress. READY_FOR_REVIEW posted; no competing registry/runner PR; E2.2/E2.3/E2.4/F/G remain prepared, #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -28,7 +28,10 @@
     "https://github.com/snowch/c-foundry/pull/135#issuecomment-7404580381",
     "https://github.com/snowch/c-foundry/commit/8a4e1327a6dd08df9c7368dd08609702f04b62c8",
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7404589709",
-    "https://github.com/snowch/c-foundry/actions/runs/47288603733"
+    "https://github.com/snowch/c-foundry/actions/runs/47288603733",
+    "https://github.com/snowch/c-foundry/pull/136",
+    "https://github.com/snowch/c-foundry/pull/136#issuecomment-7405183545",
+    "https://github.com/snowch/c-foundry/actions/runs/47292362506"
   ],
   "recovery_history": [
     {
@@ -50,5 +53,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T07:48:58.111Z"
+  "updated_at": "2026-12-04T07:51:43.561Z"
 }
