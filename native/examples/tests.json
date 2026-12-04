@@ -1733,6 +1733,26 @@
       "expected": "ok=1 total=3.75\nwrong count=0 retained=3.75\npromoted float total=3.75"
     }
   ],
+  "os-processes-1": [
+    {
+      "name": "Separate process state and pipe bytes",
+      "input": "",
+      "expected": "parent=3 bytes=4 message=C17! child_status=7",
+      "sources": [
+        "os-processes-1/main.c"
+      ]
+    }
+  ],
+  "os-processes-2": [
+    {
+      "name": "Replacing a child program and collecting status",
+      "input": "",
+      "expected": "child_status=9 exec_demo_ok=1",
+      "sources": [
+        "os-processes-2/main.c"
+      ]
+    }
+  ],
   "threads-1": [
     {
       "name": "Concurrency versus parallelism",

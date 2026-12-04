@@ -1,0 +1,2198 @@
+{
+  "baseline": "8a4e1327a6dd08df9c7368dd08609702f04b62c8",
+  "scope": "One new POSIX processes chapter and exact current order/ordinal changes; all earlier history retained.",
+  "items": [
+    {
+      "chapter": "advanced-interfaces",
+      "route": "#/chapter/advanced-interfaces/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 38Concurrency versus parallelism"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 38Separate process state and pipe bytes"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 41C11 threading facilities versus POSIX threads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 42C11 threading facilities versus POSIX threads"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 40 · Practice"
+      ],
+      "replacement": [
+        "Chapter 41 · Practice"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.35",
+      "original": [
+        "Next lesson · Chapter 42Independent lanes and unsigned wrap"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 43Independent lanes and unsigned wrap"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 41 · Practice"
+      ],
+      "replacement": [
+        "Chapter 42 · Practice"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 40Atomic operations and happens-before relationships"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 41Atomic operations and happens-before relationships"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 39 · Practice"
+      ],
+      "replacement": [
+        "Chapter 40 · Practice"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 58Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 59Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 57 · Practice"
+      ],
+      "replacement": [
+        "Chapter 58 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 60Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 61Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 59 · Practice"
+      ],
+      "replacement": [
+        "Chapter 60 · Practice"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 57Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 58Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 56 · Practice"
+      ],
+      "replacement": [
+        "Chapter 57 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "These examples use actual POSIX process APIs in Browser Linux or a supported native POSIX host.",
+        "The inline ISO C runner does not provide fork, exec or wait."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Observe bytes and child status separately in a bounded POSIX program."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Processes, pipes, and child status"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/part8.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "A process is a running program with its own virtual address space and operating-system resources.",
+        "Explore the POSIX user/kernel boundary using a bounded child, a pipe and a collected termination status.",
+        "Unlike the earlier visual memory models, these examples run actual POSIX calls in Browser Linux or a supported native POSIX system.",
+        "The inline ISO C runner cannot execute them.",
+        "No scheduling order or physical hardware measurement is implied."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/part8.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Distinguish a C executable from a running process and the kernel services it requests."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/part8.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Collect child data through a pipe without treating ordinary process variables as shared state."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes",
+      "source": "dist/part8.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Observe replacement of a child program and collect its termination status, including failure."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Separate process state and pipe bytes"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "The child assignment to private_value"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "The kernel-managed pipe"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "A promised child-first schedule"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.code.output.line50",
+      "original": [],
+      "replacement": [
+        "parent=%d bytes=%zu message=%.4s child_status=%d\\n"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Three independent observations"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Observation"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Source"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Expected"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "Parent value"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "Parent local object"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "3"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "Message"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "Pipe bytes"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "C17!"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "Status"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "waitpid and WEXITSTATUS"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "7"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "parent=3 bytes=4 message=C17! child_status=7"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Read fork(2) and pipe(2) in the bundled manuals.",
+        "On a supported POSIX system, pipe requests two file descriptors from the operating system and fork creates a child.",
+        "The child receives copies of the process state and descriptor references.",
+        "Each process has its own virtual address space; changing an ordinary local variable in the child does not change the parent variable.",
+        "A kernel-managed pipe carries bytes between the two processes.",
+        "The child closes its unused read descriptor and the parent closes its unused write descriptor; EOF is possible after all write descriptors close.",
+        "The bounded reader accepts short reads, retries EINTR and checks the total before using the data. waitpid collects the specific child; only after WIFEXITED succeeds may WEXITSTATUS be used.",
+        "The output order follows the parent program, not an inferred scheduler order."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "fork creates a child process; ordinary automatic objects are not a shared communication channel."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not expect ordinary heap or stack writes in a child to appear in its parent.",
+        "Do not keep an unused pipe write descriptor open while waiting for EOF.",
+        "A read does not have to deliver the entire message.",
+        "Native POSIX APIs are not ISO C or guaranteed on every C host."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the parent value, four bytes and exit status independently."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "What communicates the four bytes to the parent?"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change \"C17!\"",
+        "to \"C23?\"",
+        "and the success status from 7 to 9.",
+        "Predict parent=3 bytes=4 message=C23?",
+        "child_status=9.",
+        "In Browser Linux edit native/examples/os-processes-1/main.c, then run make example EXAMPLE=os-processes-1 RUN_ONLY=1."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "The child sets its copy of private_value to 8, transfers four initialized bytes and closes the write descriptor.",
+        "The parent receives the four bytes and observes EOF, closes the read descriptor, then waits for that child and prints its own unchanged variable and the collected status.",
+        "The checked exit status is separate from the pipe bytes."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The processes have separate ordinary objects; file descriptors reference a pipe that carries the bytes."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The processes have separate ordinary objects; file descriptors reference a pipe that carries the bytes."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The processes have separate ordinary objects; file descriptors reference a pipe that carries the bytes."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "external.lifetime.title",
+      "original": [],
+      "replacement": [
+        "C reference: object lifetime"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "external.main.title",
+      "original": [],
+      "replacement": [
+        "C reference: main"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "links.lifetime.note",
+      "original": [],
+      "replacement": [
+        "Check when an object exists and when access through a pointer becomes invalid."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "links.lifetime.title",
+      "original": [],
+      "replacement": [
+        "Course notes: object lifetime"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "links.main.note",
+      "original": [],
+      "replacement": [
+        "Check the supported forms of main and what returning a status means."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/1",
+      "source": "dist/references.js",
+      "field": "links.main.title",
+      "original": [],
+      "replacement": [
+        "Course notes: main"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Replacing a child program and collecting status"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "The line runs only when the exec call returns with failure"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "It runs after the new image exits"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "It restarts the parent"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.code.output.line23",
+      "original": [],
+      "replacement": [
+        "child_status=%d exec_demo_ok=%d\\n"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "child_status=9 exec_demo_ok=1"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "The child calls execl with the exact executable path supplied by the local test invocation and one fixed argument.",
+        "That argument selects the bounded child-demo branch of the same program, so no shell command or external target is involved.",
+        "A successful exec never returns to the old child code.",
+        "If exec returns, the child uses _exit(127); it does not accidentally continue the parent path or flush inherited stdio buffers.",
+        "The parent retries an interrupted wait, checks normal termination and compares the resulting code to the expected child-demo result.",
+        "A collected status alone does not prove that arbitrary programs ran successfully: 127 is a convention for this particular failure path, not a universal proof about an unknown program.",
+        "Run the compiled executable by its path, as the documented example command does."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "exec replaces the calling process image on success; waitpid observes termination, not successful replacement by itself."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not pass arbitrary strings through a shell or treat a successful fork as a successful exec.",
+        "The success branch of execl does not return.",
+        "A failed wait or signal termination must not be decoded as a normal exit."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Which status will the parent print, and does the old child continue after successful exec?"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Why is _exit(127) immediately after execl in the child?"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change the child-demo return from 9 to 6 and both result == 9 comparisons to result == 6.",
+        "Predict child_status=6 exec_demo_ok=1, then run only the edited example in Browser Linux."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "fork creates a child which replaces its image with the same bounded executable and argument.",
+        "The new program returns 9.",
+        "The parent verifies the child exited normally, extracts 9 and returns success only for that expected code.",
+        "The failure adapter in the checker uses the directory / as the exec pathname, which cannot be executed as a regular program; the parent reports 127 and returns failure."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "On success exec replaces the process image and does not return.",
+        "A returning exec indicates failure, so the child terminates explicitly."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "On success exec replaces the process image and does not return.",
+        "A returning exec indicates failure, so the child terminates explicitly."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "On success exec replaces the process image and does not return.",
+        "A returning exec indicates failure, so the child terminates explicitly."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "Check the expected status and explicit failure path; the POSIX wait contract is separate from ISO C main."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Does a collected child status prove all exec calls succeeded?"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "external.behavior.title",
+      "original": [],
+      "replacement": [
+        "C reference: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "external.lifetime.title",
+      "original": [],
+      "replacement": [
+        "C reference: object lifetime"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "external.main.title",
+      "original": [],
+      "replacement": [
+        "C reference: main"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.note",
+      "original": [],
+      "replacement": [
+        "Distinguish undefined, unspecified, and implementation-defined behavior."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "links.behavior.title",
+      "original": [],
+      "replacement": [
+        "Course notes: behavior categories"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "links.lifetime.note",
+      "original": [],
+      "replacement": [
+        "Check when an object exists and when access through a pointer becomes invalid."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "links.lifetime.title",
+      "original": [],
+      "replacement": [
+        "Course notes: object lifetime"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "links.main.note",
+      "original": [],
+      "replacement": [
+        "Check the supported forms of main and what returning a status means."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/2",
+      "source": "dist/references.js",
+      "field": "links.main.title",
+      "original": [],
+      "replacement": [
+        "Course notes: main"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.14",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.16",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.19",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.15",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.12",
+      "original": [],
+      "replacement": [
+        "Edit the chapter example in Browser Linux and run the command with your changes.",
+        "Keep RUN_ONLY=1 to see changed output instead of checking against the original output."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.18",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.13",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_os_processes.py --compiler gcc"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.9.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "The parent variable stays 3 even after the child assigns 8."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "The four message bytes and exit status are checked separately."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.2",
+      "original": [],
+      "replacement": [
+        "An exec failure cannot count as a successful replacement; the child exits and the parent reaps it."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_os_processes.py --compiler gcc"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "os-processes-1"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Explain and check a bounded process lifecycle without assuming a schedule."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Predict the parent variable, four pipe bytes and child status before running the first example."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Edit the child payload and status, run only the edited example and compare with a separately written expected line."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Run the self-exec example, then use the independent checker to verify controlled failure and successful child collection."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.28",
+      "original": [],
+      "replacement": [
+        "PreviousReplacing a child program and collecting status"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.29",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 39Concurrency versus parallelism"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Separate process state and pipe bytes"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Observe bytes and child status separately in a bounded POSIX program"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.20",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.25",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.21",
+      "original": [],
+      "replacement": [
+        "The parent variable stays 3 even after the child assigns 8."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.22",
+      "original": [],
+      "replacement": [
+        "The four message bytes and exit status are checked separately."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.23",
+      "original": [],
+      "replacement": [
+        "An exec failure cannot count as a successful replacement; the child exits and the parent reaps it."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Predict the parent variable, four pipe bytes and child status before running the first example."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Edit the child payload and status, run only the edited example and compare with a separately written expected line."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Run the self-exec example, then use the independent checker to verify controlled failure and successful child collection."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.27.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 38 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Explain and check a bounded process lifecycle without assuming a schedule."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.24",
+      "original": [],
+      "replacement": [
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Separate process state and pipe bytes.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "#!/usr/bin/env python3"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-O2\"]"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "def main():"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "    parser = argparse.ArgumentParser()"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line14",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument(\"--compiler\", default=\"gcc\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line15",
+      "original": [],
+      "replacement": [
+        "    args = parser.parse_args()"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "    cc = shlex.split(args.compiler)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-processes-\") as folder:"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "        folder = pathlib.Path(folder)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line19",
+      "original": [],
+      "replacement": [
+        "        source, exe = folder / \"main.c\", folder / \"example\""
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "\"\"\"Actual bounded POSIX process checks; no shell or external target.\"\"\""
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line20",
+      "original": [],
+      "replacement": [
+        "        def check(code, expected, status=0):"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "            source.write_text(code)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "            subprocess.run(cc + FLAGS + [str(source), \"-o\", str(exe)], check=True, timeout=60)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "            result = subprocess.run([str(exe)], capture_output=True, text=True, timeout=15)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "            assert (result.returncode, result.stdout.rstrip(\"\\n\"), result.stderr) == (status, expected, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "        first = (ROOT / \"native/examples/os-processes-1/main.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "        second = (ROOT / \"native/examples/os-processes-2/main.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "        check(first, \"parent=3 bytes=4 message=C17! child_status=7\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "        check(first.replace('\"C17!\"', '\"C23?\"').replace(\"? 7 : 4\", \"? 9 : 4\"), \"parent=3 bytes=4 message=C23? child_status=9\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2 independent original/edit: os-processes-1\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "import argparse"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "        check(second, \"child_status=9 exec_demo_ok=1\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line31",
+      "original": [],
+      "replacement": [
+        "        check(second.replace(\"return 9;\", \"return 6;\").replace(\"result == 9\", \"result == 6\"), \"child_status=6 exec_demo_ok=1\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2 independent original/edit: os-processes-2\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "        # Actual failure: a directory is not an executable program."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "        check(second.replace('execl(argv[0],', 'execl(\"/\",'), \"child_status=127 exec_demo_ok=0\", 5)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "        # Controlled fork failure: no child exists; both descriptors close in topic 1."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "        check(first.replace(\"pid_t child = fork();\", \"pid_t child = -1;\"), \"\", 2)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "        check(second.replace(\"pid_t child = fork();\", \"pid_t child = -1;\"), \"\", 3)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line38",
+      "original": [],
+      "replacement": [
+        "        # EOF before the expected four bytes is a failure, not a valid partial result."
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line39",
+      "original": [],
+      "replacement": [
+        "        check(first.replace(\"sizeof payload - 1\", \"2\"), \"\", 4)"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "import pathlib"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2 controlled fork/exec failure and truncated pipe rejection\")"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line42",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line43",
+      "original": [],
+      "replacement": [
+        "    main()"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "import shlex"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "import subprocess"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "import tempfile"
+      ]
+    },
+    {
+      "chapter": "os-processes",
+      "route": "#/chapter/os-processes/practice",
+      "source": "tools/check_os_processes.py",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "ROOT = pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 51Row, column and tiled order"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 52Row, column and tiled order"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 50 · Practice"
+      ],
+      "replacement": [
+        "Chapter 51 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 53Amdahl and fixed work"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 54Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 52 · Practice"
+      ],
+      "replacement": [
+        "Chapter 53 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 55Joins, composite indexes, and prepared statements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 56Joins, composite indexes, and prepared statements"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 54 · Practice"
+      ],
+      "replacement": [
+        "Chapter 55 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 52Event totals, rates and IPC"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 53Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 51 · Practice"
+      ],
+      "replacement": [
+        "Chapter 52 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 50Compare equivalent C reductions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 51Compare equivalent C reductions"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 49 · Practice"
+      ],
+      "replacement": [
+        "Chapter 50 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 54A synthetic Roofline bound"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 55A synthetic Roofline bound"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 53 · Practice"
+      ],
+      "replacement": [
+        "Chapter 54 · Practice"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 60 · Practice"
+      ],
+      "replacement": [
+        "Chapter 61 · Practice"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 56Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 57Request scheduling"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 55 · Practice"
+      ],
+      "replacement": [
+        "Chapter 56 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 44Contiguous elements and safe bounds"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 45Contiguous elements and safe bounds"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 43 · Practice"
+      ],
+      "replacement": [
+        "Chapter 44 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 49Equivalent work before timing"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 50Equivalent work before timing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 48 · Practice"
+      ],
+      "replacement": [
+        "Chapter 49 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 43From a scalar loop to target code"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 44From a scalar loop to target code"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 42 · Practice"
+      ],
+      "replacement": [
+        "Chapter 43 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 47Masks to stable row positions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 48Masks to stable row positions"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 46 · Practice"
+      ],
+      "replacement": [
+        "Chapter 47 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 45Wide integer sum, minimum and maximum"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 46Wide integer sum, minimum and maximum"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 44 · Practice"
+      ],
+      "replacement": [
+        "Chapter 45 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 46Rows and contiguous columns"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 47Rows and contiguous columns"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 45 · Practice"
+      ],
+      "replacement": [
+        "Chapter 46 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 48A guarded x86-64 SSE2 predicate"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 49A guarded x86-64 SSE2 predicate"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 47 · Practice"
+      ],
+      "replacement": [
+        "Chapter 48 · Practice"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 59Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 60Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 58 · Practice"
+      ],
+      "replacement": [
+        "Chapter 59 · Practice"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [
+        "Next lesson · Chapter 39Mutexes and condition variables"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 40Mutexes and condition variables"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 38 · Practice"
+      ],
+      "replacement": [
+        "Chapter 39 · Practice"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,94 @@
 window.PART_EIGHT = {
+  "os-processes": {
+    "intro": "A process is a running program with its own virtual address space and operating-system resources. Explore the POSIX user/kernel boundary using a bounded child, a pipe and a collected termination status. Unlike the earlier visual memory models, these examples run actual POSIX calls in Browser Linux or a supported native POSIX system. The inline ISO C runner cannot execute them. No scheduling order or physical hardware measurement is implied.",
+    "outcomes": [
+      "Distinguish a C executable from a running process and the kernel services it requests.",
+      "Collect child data through a pipe without treating ordinary process variables as shared state.",
+      "Observe replacement of a child program and collect its termination status, including failure."
+    ],
+    "practicePlan": {
+      "goal": "Explain and check a bounded process lifecycle without assuming a schedule.",
+      "tasks": [
+        "Predict the parent variable, four pipe bytes and child status before running the first example.",
+        "Edit the child payload and status, run only the edited example and compare with a separately written expected line.",
+        "Run the self-exec example, then use the independent checker to verify controlled failure and successful child collection."
+      ],
+      "checks": [
+        "The parent variable stays 3 even after the child assigns 8.",
+        "The four message bytes and exit status are checked separately.",
+        "An exec failure cannot count as a successful replacement; the child exits and the parent reaps it."
+      ],
+      "example": "os-processes-1",
+      "command": "python3 tools/check_os_processes.py --compiler gcc"
+    },
+    "topics": {
+      "1": {
+        "intro": "fork creates a child process; ordinary automatic objects are not a shared communication channel.",
+        "explanation": "Read <a href=\"#/manual/fork.2\">fork(2)</a> and <a href=\"#/manual/pipe.2\">pipe(2)</a> in the bundled manuals. On a supported POSIX system, pipe requests two file descriptors from the operating system and fork creates a child. The child receives copies of the process state and descriptor references. Each process has its own virtual address space; changing an ordinary local variable in the child does not change the parent variable. A kernel-managed pipe carries bytes between the two processes. The child closes its unused read descriptor and the parent closes its unused write descriptor; EOF is possible after all write descriptors close. The bounded reader accepts short reads, retries EINTR and checks the total before using the data. waitpid collects the specific child; only after WIFEXITED succeeds may WEXITSTATUS be used. The output order follows the parent program, not an inferred scheduler order.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <errno.h>\n#include <stdio.h>\n#include <string.h>\n#include <sys/wait.h>\n#include <unistd.h>\n\nstatic int write_frame(int fd, const char *data, size_t size) {\n    size_t done = 0;\n    while (done < size) {\n        ssize_t n = write(fd, data + done, size - done);\n        if (n < 0 && errno == EINTR) continue;\n        if (n <= 0) return 0;\n        done += (size_t)n;\n    }\n    return 1;\n}\nint main(void) {\n    int ends[2], private_value = 3, status;\n    const char payload[] = \"C17!\";\n    if (pipe(ends) == -1) return 1;\n    pid_t child = fork();\n    if (child == -1) {\n        close(ends[0]); close(ends[1]);\n        return 2;\n    }\n    if (child == 0) {\n        close(ends[0]);\n        private_value = 8;\n        int ok = write_frame(ends[1], payload, sizeof payload - 1);\n        close(ends[1]);\n        _exit(ok && private_value == 8 ? 7 : 4);\n    }\n    close(ends[1]);\n    char received[5] = {0};\n    size_t done = 0;\n    int ok = 1;\n    while (done < sizeof received) {\n        ssize_t n = read(ends[0], received + done, sizeof received - done);\n        if (n < 0 && errno == EINTR) continue;\n        if (n < 0) { ok = 0; break; }\n        if (n == 0) break;\n        done += (size_t)n;\n    }\n    close(ends[0]);\n    pid_t waited;\n    do { waited = waitpid(child, &status, 0); } while (waited == -1 && errno == EINTR);\n    if (waited != child || !WIFEXITED(status)) return 3;\n    if (!ok || done != 4 || memcmp(received, payload, 4) != 0) return 4;\n    printf(\"parent=%d bytes=%zu message=%.4s child_status=%d\\n\",\n           private_value, done, received, WEXITSTATUS(status));\n    return 0;\n}\n",
+        "expected": "parent=3 bytes=4 message=C17! child_status=7",
+        "walkthrough": "The child sets its copy of private_value to 8, transfers four initialized bytes and closes the write descriptor. The parent receives the four bytes and observes EOF, closes the read descriptor, then waits for that child and prints its own unchanged variable and the collected status. The checked exit status is separate from the pipe bytes.",
+        "pitfall": "Do not expect ordinary heap or stack writes in a child to appear in its parent. Do not keep an unused pipe write descriptor open while waiting for EOF. A read does not have to deliver the entire message. Native POSIX APIs are not ISO C or guaranteed on every C host.",
+        "prediction": "Predict the parent value, four bytes and exit status independently.",
+        "question": "What communicates the four bytes to the parent?",
+        "choices": [
+          "The child assignment to private_value",
+          "The kernel-managed pipe",
+          "A promised child-first schedule"
+        ],
+        "answer": 1,
+        "why": "The processes have separate ordinary objects; file descriptors reference a pipe that carries the bytes.",
+        "tryit": "Change \"C17!\" to \"C23?\" and the success status from 7 to 9. Predict parent=3 bytes=4 message=C23? child_status=9. In Browser Linux edit native/examples/os-processes-1/main.c, then run make example EXAMPLE=os-processes-1 RUN_ONLY=1.",
+        "input": "",
+        "runtime": "native",
+        "exampleTable": {
+          "caption": "Three independent observations",
+          "headings": [
+            "Observation",
+            "Source",
+            "Expected"
+          ],
+          "rows": [
+            [
+              "Parent value",
+              "Parent local object",
+              "3"
+            ],
+            [
+              "Message",
+              "Pipe bytes",
+              "C17!"
+            ],
+            [
+              "Status",
+              "waitpid and WEXITSTATUS",
+              "7"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "exec replaces the calling process image on success; waitpid observes termination, not successful replacement by itself.",
+        "explanation": "The child calls execl with the exact executable path supplied by the local test invocation and one fixed argument. That argument selects the bounded child-demo branch of the same program, so no shell command or external target is involved. A successful exec never returns to the old child code. If exec returns, the child uses _exit(127); it does not accidentally continue the parent path or flush inherited stdio buffers. The parent retries an interrupted wait, checks normal termination and compares the resulting code to the expected child-demo result. A collected status alone does not prove that arbitrary programs ran successfully: 127 is a convention for this particular failure path, not a universal proof about an unknown program. Run the compiled executable by its path, as the documented example command does.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <errno.h>\n#include <stdio.h>\n#include <string.h>\n#include <sys/wait.h>\n#include <unistd.h>\n\nint main(int argc, char **argv) {\n    if (argc == 2 && strcmp(argv[1], \"child-demo\") == 0)\n        return 9;\n    if (argc != 1) return 2;\n    pid_t child = fork();\n    if (child == -1) return 3;\n    if (child == 0) {\n        execl(argv[0], argv[0], \"child-demo\", (char *)0);\n        _exit(127);\n    }\n    int status;\n    pid_t waited;\n    do { waited = waitpid(child, &status, 0); } while (waited == -1 && errno == EINTR);\n    if (waited != child || !WIFEXITED(status)) return 4;\n    int result = WEXITSTATUS(status);\n    printf(\"child_status=%d exec_demo_ok=%d\\n\", result, result == 9);\n    return result == 9 ? 0 : 5;\n}\n",
+        "expected": "child_status=9 exec_demo_ok=1",
+        "walkthrough": "fork creates a child which replaces its image with the same bounded executable and argument. The new program returns 9. The parent verifies the child exited normally, extracts 9 and returns success only for that expected code. The failure adapter in the checker uses the directory / as the exec pathname, which cannot be executed as a regular program; the parent reports 127 and returns failure.",
+        "pitfall": "Do not pass arbitrary strings through a shell or treat a successful fork as a successful exec. The success branch of execl does not return. A failed wait or signal termination must not be decoded as a normal exit.",
+        "prediction": "Which status will the parent print, and does the old child continue after successful exec?",
+        "question": "Why is _exit(127) immediately after execl in the child?",
+        "choices": [
+          "The line runs only when the exec call returns with failure",
+          "It runs after the new image exits",
+          "It restarts the parent"
+        ],
+        "answer": 0,
+        "why": "On success exec replaces the process image and does not return. A returning exec indicates failure, so the child terminates explicitly.",
+        "tryit": "Change the child-demo return from 9 to 6 and both result == 9 comparisons to result == 6. Predict child_status=6 exec_demo_ok=1, then run only the edited example in Browser Linux.",
+        "input": "",
+        "runtime": "native"
+      }
+    }
+  },
   "threads": {
     "intro": "Start POSIX workers using live argument objects, join before reading results, and distinguish concurrency, parallelism and a logical lost update. Threads in one process share its address space; this chapter exercises threads, not process creation or interprocess communication. These native Linux examples verify completed work without claiming simultaneous scheduling or deliberately executing an ordinary C data race.",
     "outcomes": [

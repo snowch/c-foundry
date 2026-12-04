@@ -664,3 +664,10 @@ rather than reusing a generic architecture animation.
 | [36.2 Bit-fields, initialization and byte encoding](https://snowch.github.io/c-foundry/#/chapter/advanced-objects/2) | Compare explicit encoded field values and copies; a raw bit-field layout image would imply a portable allocation order. |
 | [37.1 Generic selection and macro tokens](https://snowch.github.io/c-foundry/#/chapter/advanced-interfaces/1) | Use exact single-evaluation output and preprocessing token text; no speculative instruction sequence. |
 | [37.2 Variadic promotions and typed contracts](https://snowch.github.io/c-foundry/#/chapter/advanced-interfaces/2) | Keep the typed wrapper, actual accepted and rejected result and linker probe; no diagram that implies missing arguments can be inspected safely. |
+
+## POSIX process lifecycle — E2.1
+
+| Lesson | Decision |
+| --- | --- |
+| [38.1 Separate process state and pipe bytes](https://snowch.github.io/c-foundry/#/chapter/os-processes/1) | Keep the accessible three-observation table and actual separate state, pipe bytes and collected status. A schedule diagram would suggest an order the OS does not promise. |
+| [38.2 Replacing a child program and collecting status](https://snowch.github.io/c-foundry/#/chapter/os-processes/2) | Use actual fixed local exec and checked failure output; no invented timeline or universal interpretation of an exit code. |

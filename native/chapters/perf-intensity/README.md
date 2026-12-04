@@ -1,4 +1,4 @@
-# Chapter 54: Arithmetic intensity and resource bounds
+# Chapter 55: Arithmetic intensity and resource bounds
 
 Part 10: Performance engineering. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Use explicitly stated operation and payload-byte models to interpret resource li
 - Separate logical payload from actual traffic and instructions.
 - Distinguish different workloads from equivalent benchmark candidates.
 
-## 54.1 A synthetic Roofline bound
+## 55.1 A synthetic Roofline bound
 
 Arithmetic intensity describes the amount of modeled work relative to a stated byte count.
 
@@ -99,7 +99,7 @@ make example EXAMPLE=perf-intensity-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 54.2 Logical operations and payload bytes
+## 55.2 Logical operations and payload bytes
 
 Count logical operations and requested bytes explicitly before asking a profiler about physical traffic.
 
