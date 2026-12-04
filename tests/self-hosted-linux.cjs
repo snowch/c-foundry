@@ -162,6 +162,9 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
     await runTinydbStage(send,frame,perfReport,'os_processes_'+cc,'python3 -u tools/check_os_processes.py --compiler '+cc,180000,{compiler:cc},'test-results/performance-guest.json',lines=>{
      for(const marker of ['PASS E2 independent original/edit: os-processes-1','PASS E2 independent original/edit: os-processes-2','PASS E2 controlled fork/exec failure and truncated pipe rejection','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-1','PASS E2 signal child rejection and removed WIFEXITED guard: os-processes-2'])assert.equal(lines.filter(line=>line===marker).length,1);
     });
+    await runTinydbStage(send,frame,perfReport,'os_fd_io_'+cc,'python3 -u tools/check_os_fd_io.py --compiler '+cc,240000,{compiler:cc},'test-results/performance-guest.json',lines=>{
+     for(const marker of ['PASS E2.2 actual pipe original/edit, short reads, EOF and invalid descriptor','PASS E2.2 scripted write original/edit and literal accepted bytes','PASS E2.2 five safe wrong-offset/interruption/partial/status/zero mutations rejected'])assert.equal(lines.filter(line=>line===marker).length,1);
+    });
    }
    await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls','python3 -u tools/check_project_object_reuse.py',420000,{compiler:'gcc',scope:'isolated-controls'},'test-results/performance-guest.json',lines=>{
     assert.equal(lines.filter(line=>line.startsWith('PASS restored object pilot: exact hits, independent fresh runtime, source/transitive/system changes')).length,1);

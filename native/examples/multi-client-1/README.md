@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 57.1 Request scheduling
+## 58.1 Request scheduling
 
 Multiple clients need a request order that storage can enforce and responses can identify. Arrival time is not necessarily admission order.
 

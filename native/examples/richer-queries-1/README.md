@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 56.1 Joins, composite indexes, and prepared statements
+## 57.1 Joins, composite indexes, and prepared statements
 
 Composite indexes compare the first tuple field, then the second to break a tie; prepared statements separate a fixed query shape from typed parameters; joins can use the same key lookup.
 

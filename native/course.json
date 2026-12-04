@@ -1728,10 +1728,38 @@
       "status": "ready"
     },
     {
+      "id": "os-fd-io",
+      "title": "File descriptors and partial I/O",
+      "part": 7,
+      "number": 39,
+      "topics": [
+        {
+          "id": "1",
+          "title": "Descriptor ownership, short reads and EOF",
+          "status": "ready"
+        },
+        {
+          "id": "2",
+          "title": "Recoverable interruption and partial writes",
+          "status": "ready"
+        }
+      ],
+      "project": "Transfer bounded bytes and preserve exact progress when I/O cannot finish.",
+      "labs": [],
+      "nativeDemo": null,
+      "execution": {
+        "mode": "linux",
+        "reason": "Run actual POSIX descriptor operations and a controlled write adapter in Browser Linux or a supported native POSIX host. The inline ISO C runner is not a POSIX descriptor environment."
+      },
+      "workspace": "native/chapters/os-fd-io",
+      "command": "make chapter CHAPTER=os-fd-io",
+      "status": "ready"
+    },
+    {
       "id": "threads",
       "title": "Threads, lifetimes, and shared state",
       "part": 7,
-      "number": 39,
+      "number": 40,
       "topics": [
         {
           "id": "1",
@@ -1764,7 +1792,7 @@
       "id": "coordination",
       "title": "Locks and coordination",
       "part": 7,
-      "number": 40,
+      "number": 41,
       "topics": [
         {
           "id": "1",
@@ -1797,7 +1825,7 @@
       "id": "atomics",
       "title": "Atomics and the C memory model",
       "part": 7,
-      "number": 41,
+      "number": 42,
       "topics": [
         {
           "id": "1",
@@ -1835,7 +1863,7 @@
       "id": "concurrent-storage",
       "title": "Build a concurrent storage service",
       "part": 7,
-      "number": 42,
+      "number": 43,
       "topics": [
         {
           "id": "1",
@@ -1873,7 +1901,7 @@
       "id": "simd-lanes",
       "title": "SIMD lanes and arithmetic",
       "part": 8,
-      "number": 43,
+      "number": 44,
       "topics": [
         {
           "id": "1",
@@ -1901,7 +1929,7 @@
       "id": "simd-compiler",
       "title": "Compiler vectorization evidence",
       "part": 8,
-      "number": 44,
+      "number": 45,
       "topics": [
         {
           "id": "1",
@@ -1929,7 +1957,7 @@
       "id": "simd-memory",
       "title": "Memory bounds, alignment and masks",
       "part": 8,
-      "number": 45,
+      "number": 46,
       "topics": [
         {
           "id": "1",
@@ -1957,7 +1985,7 @@
       "id": "simd-reductions",
       "title": "Reductions and numeric order",
       "part": 8,
-      "number": 46,
+      "number": 47,
       "topics": [
         {
           "id": "1",
@@ -1985,7 +2013,7 @@
       "id": "simd-layout",
       "title": "Data layout and blocks",
       "part": 8,
-      "number": 47,
+      "number": 48,
       "topics": [
         {
           "id": "1",
@@ -2013,7 +2041,7 @@
       "id": "simd-selection",
       "title": "Selection, gather and reduction",
       "part": 8,
-      "number": 48,
+      "number": 49,
       "topics": [
         {
           "id": "1",
@@ -2041,7 +2069,7 @@
       "id": "simd-dispatch",
       "title": "Target-specific SIMD and dispatch",
       "part": 8,
-      "number": 49,
+      "number": 50,
       "topics": [
         {
           "id": "1",
@@ -2074,7 +2102,7 @@
       "id": "perf-method",
       "title": "Performance experiments and correctness",
       "part": 9,
-      "number": 50,
+      "number": 51,
       "topics": [
         {
           "id": "1",
@@ -2107,7 +2135,7 @@
       "id": "perf-compiler",
       "title": "Compiler effects and measurement",
       "part": 9,
-      "number": 51,
+      "number": 52,
       "topics": [
         {
           "id": "1",
@@ -2135,7 +2163,7 @@
       "id": "perf-locality",
       "title": "Locality and bounded traversals",
       "part": 9,
-      "number": 52,
+      "number": 53,
       "topics": [
         {
           "id": "1",
@@ -2163,7 +2191,7 @@
       "id": "perf-counters",
       "title": "Counters and profiling evidence",
       "part": 9,
-      "number": 53,
+      "number": 54,
       "topics": [
         {
           "id": "1",
@@ -2191,7 +2219,7 @@
       "id": "perf-scaling",
       "title": "Parallel scaling and work partitioning",
       "part": 9,
-      "number": 54,
+      "number": 55,
       "topics": [
         {
           "id": "1",
@@ -2219,7 +2247,7 @@
       "id": "perf-intensity",
       "title": "Arithmetic intensity and resource bounds",
       "part": 9,
-      "number": 55,
+      "number": 56,
       "topics": [
         {
           "id": "1",
@@ -2247,7 +2275,7 @@
       "id": "richer-queries",
       "title": "Richer queries",
       "part": 10,
-      "number": 56,
+      "number": 57,
       "topics": [
         {
           "id": "1",
@@ -2280,7 +2308,7 @@
       "id": "multi-client",
       "title": "Multiple clients, one safe writer",
       "part": 10,
-      "number": 57,
+      "number": 58,
       "topics": [
         {
           "id": "1",
@@ -2313,7 +2341,7 @@
       "id": "isolation",
       "title": "Concurrent readers and isolation",
       "part": 10,
-      "number": 58,
+      "number": 59,
       "topics": [
         {
           "id": "1",
@@ -2346,7 +2374,7 @@
       "id": "snapshots",
       "title": "Snapshots and versioned records",
       "part": 10,
-      "number": 59,
+      "number": 60,
       "topics": [
         {
           "id": "1",
@@ -2379,7 +2407,7 @@
       "id": "maintenance",
       "title": "Recovery and maintenance",
       "part": 10,
-      "number": 60,
+      "number": 61,
       "topics": [
         {
           "id": "1",
@@ -2412,7 +2440,7 @@
       "id": "reliability",
       "title": "Performance and reliability",
       "part": 10,
-      "number": 61,
+      "number": 62,
       "topics": [
         {
           "id": "1",
