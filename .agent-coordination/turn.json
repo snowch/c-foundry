@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 150,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T04:01:00.145Z",
   "role": "implementation",
   "started_at": "2026-12-04T04:01:00.145Z",
-  "heartbeat_at": "2026-12-04T04:01:00.145Z",
-  "expires_at": "2026-12-04T04:21:00.145Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T04:01:28.705Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T04:01:28.705Z",
+  "outcome": "PR #134 revised exact 409be696f1fa5e2865ea7c35cf578a27ca1b9bac CI pending after 25m behind review-rejected superseded 92816ac run 47253061438 with only cumulative guest active after 62m. Requested cancellation of obsolete run only; GitHub accepted, pending terminal confirmation. No current CI/gate mutation or retry. Current READY_FOR_REVIEW unchanged.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
     "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
@@ -35,7 +35,8 @@
     "https://github.com/snowch/c-foundry/pull/134#issuecomment-7399944470",
     "https://github.com/snowch/c-foundry/actions/runs/47253061438/job/144781796847",
     "https://github.com/snowch/c-foundry/pull/134#issuecomment-7400334310",
-    "https://github.com/snowch/c-foundry/actions/runs/47260359050"
+    "https://github.com/snowch/c-foundry/actions/runs/47260359050",
+    "https://github.com/snowch/c-foundry/pull/134#issuecomment-7400735428"
   ],
   "recovery_history": [
     {
@@ -57,5 +58,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T04:01:00.145Z"
+  "updated_at": "2026-12-04T04:01:28.705Z"
 }
