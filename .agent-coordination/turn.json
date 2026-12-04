@@ -2,20 +2,23 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 154,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T05:58:03.570Z",
   "role": "implementation",
   "started_at": "2026-12-04T05:58:03.570Z",
-  "heartbeat_at": "2026-12-04T06:06:08.565Z",
-  "expires_at": "2026-12-04T06:26:08.565Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T06:06:38.165Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T06:06:38.165Z",
+  "outcome": "PR #135 exact 911329aa727db831806fab5d53ef0a601b2dca3c fixes native scratch ModuleNotFoundError; actual native normal+sanitizer all nine, guest controls and exact two equal outputs, full npm/build/delta pass. New exact CI active, obsolete old cancelled. READY_FOR_REVIEW posted. #104 remains open for full hosted restored profile; E2/F/G shared bundle/runner conflict.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
     "https://github.com/snowch/c-foundry/pull/135",
     "https://github.com/snowch/c-foundry/pull/135#issuecomment-7402710719",
-    "https://github.com/snowch/c-foundry/actions/runs/47276146918"
+    "https://github.com/snowch/c-foundry/actions/runs/47276146918",
+    "https://github.com/snowch/c-foundry/pull/135#issuecomment-7403078623",
+    "https://github.com/snowch/c-foundry/actions/runs/47277952941",
+    "https://github.com/snowch/c-foundry/actions/runs/47276146918/job/144850267169"
   ],
   "recovery_history": [
     {
@@ -37,5 +40,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T06:06:08.565Z"
+  "updated_at": "2026-12-04T06:06:38.165Z"
 }
