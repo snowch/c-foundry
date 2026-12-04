@@ -24,7 +24,9 @@ class PagesCI(unittest.TestCase):
         self.assertEqual(old_guest, GUEST_LOCAL)
         self.assertEqual({name: plan[name] for name in GUEST_SHARDS}, {
             "guest-upload-checks": [["node", "tests/linux-upload-guest.cjs"]],
-            "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "architecture"]],
+            "guest-simd-checks": [["node", "tests/self-hosted-linux.cjs", "c", "simd"]],
+            "guest-performance-checks": [["node", "tests/self-hosted-linux.cjs", "c", "performance"]],
+            "guest-architecture-checks": [["node", "tests/self-hosted-linux.cjs", "c", "machine"]],
             "guest-checks": [["node", "tests/self-hosted-linux.cjs", "c", "tinydb"]],
             "guest-help-checks": [["node", "tests/help-practice-browser.cjs"]],
         })
@@ -73,6 +75,11 @@ class PagesCI(unittest.TestCase):
         self.assertEqual(runner.count("journey.begin('bootstrap')"), 1)
         self.assertEqual(runner.count("journey.complete()"), 1)
         self.assertEqual(runner.count("journey.verify()"), 1)
+        # The invoked JS test checks all these hosted modes for exactly-once
+        # substantive coverage and repeated bootstrap.
+        hosted_modes = [command[-1] for command in GUEST_SHARDS.values()
+                        if command[:3] == GUEST_LOCAL[1]]
+        self.assertCountEqual(hosted_modes, ["simd", "performance", "machine", "tinydb"])
 
     def test_same_ref_pr_only_cancellation(self):
         workflow = Path(".github/workflows/pages.yml").read_text()
