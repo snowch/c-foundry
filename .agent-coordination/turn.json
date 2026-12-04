@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 185,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T19:47:25.062Z",
   "role": "implementation",
   "started_at": "2026-12-04T19:47:25.062Z",
-  "heartbeat_at": "2026-12-04T19:47:25.062Z",
-  "expires_at": "2026-12-04T20:07:25.062Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T19:47:40.369Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T19:47:40.369Z",
+  "outcome": "#143 exact corrected e140d80bf639b7e246dc74bab8fc243638ef08e3 full CI 47400312237 succeeded all 16 required contexts; verified accepted main e21ad74d behind 0, formally renewed READY_FOR_REVIEW as reviewer requested. No source changes. #139 exact all gates previously passed; #141 guest still in progress at inspection. All 3 slots occupied; await independent guarded merges, #13 remains open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -124,7 +124,8 @@
     "https://github.com/snowch/c-foundry/pull/139#issuecomment-7421568878",
     "https://github.com/snowch/c-foundry/pull/141#issuecomment-7421570840",
     "https://github.com/snowch/c-foundry/pull/143#issuecomment-7421446227",
-    "https://github.com/snowch/c-foundry/actions/runs/47395152384"
+    "https://github.com/snowch/c-foundry/actions/runs/47395152384",
+    "https://github.com/snowch/c-foundry/pull/143#issuecomment-7422389899"
   ],
   "recovery_history": [
     {
@@ -146,5 +147,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T19:47:25.062Z"
+  "updated_at": "2026-12-04T19:47:40.369Z"
 }
