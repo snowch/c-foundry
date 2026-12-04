@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 161,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T08:28:50.371Z",
   "role": "implementation",
   "started_at": "2026-12-04T08:28:50.371Z",
-  "heartbeat_at": "2026-12-04T08:36:55.637Z",
-  "expires_at": "2026-12-04T08:56:55.637Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T08:37:22.184Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T08:37:22.184Z",
+  "outcome": "PR #136 CHANGES_REQUESTED #1 addressed exact 8c9820f6ac09bd4b9d9e87f83199514dbc81461f. Reproduced old eight fixtures accepting removed guards; native and actual GCC/Clang guest both reject signal child without normal status and both guard mutants fail. Full npm, normal/sanitizer Part 8, focused browser, build and exact audit pass. New CI in progress, obsolete run cancelled. READY_FOR_REVIEW response posted; no competing PR, #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -34,7 +34,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47292362506",
     "https://github.com/snowch/c-foundry/pull/136#issuecomment-7405761538",
     "https://github.com/snowch/c-foundry/actions/runs/47288603733/job/144915174891",
-    "https://github.com/snowch/c-foundry/actions/runs/47288603733/job/144891252778"
+    "https://github.com/snowch/c-foundry/actions/runs/47288603733/job/144891252778",
+    "https://github.com/snowch/c-foundry/pull/136#issuecomment-7406179813",
+    "https://github.com/snowch/c-foundry/actions/runs/47298655781"
   ],
   "recovery_history": [
     {
@@ -56,5 +58,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T08:36:55.637Z"
+  "updated_at": "2026-12-04T08:37:22.184Z"
 }
