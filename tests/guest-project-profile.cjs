@@ -95,7 +95,8 @@ function verifyProfile(raw,modules,phase,{expectedScope=null}={}){
     assert.ok(Number.isInteger(u.dependency_count)&&u.dependency_count>0);
     assert.match(u.target,/^[a-zA-Z0-9_.-]+$/);
     for(const key of ['preprocess_ms','compile_ms'])assert.ok(Number.isFinite(u[key])&&u[key]>=0);
-    const identity=JSON.stringify([u.input,u.dependency_count,u.dependency_sha256,u.preprocessed_sha256,u.target,u.toolchain_sha256,u.environment_sha256,r.flags,u.object_sha256]);
+    // Bind the hit to the raw translation-unit bytes reported for this invocation too.
+    const identity=JSON.stringify([u.input,r.input_sha256[u.input],u.dependency_count,u.dependency_sha256,u.preprocessed_sha256,u.target,u.toolchain_sha256,u.environment_sha256,r.flags,u.object_sha256]);
     if(u.status==='hit'){
      assert.equal(u.compile_ms,0,'Hit must not claim a compile');assert.equal(u.admitted,true);
      assert.equal(seenObjects.get(u.key),identity,'Hit without an earlier identical verified miss in the fresh cache');
