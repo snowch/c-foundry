@@ -92,7 +92,8 @@ async function checkScrolledPanel(page,theme,{viewport,touch=false}={}){
  const beforeRuntime=await runtime(),initial=await metrics();
  // Real wheel input on an exposed page margin, not on the panel's scrollbar.
  const wheel=async()=>{await page.mouse.move(5,initial.height-10);await page.mouse.wheel(0,900);};
- const scrolled=async()=>{await expect.poll(async()=>{const m=await metrics();return m.scrollY>=700&&m.anchorBottom<0&&m.top>=7&&m.bottom<=m.height-7&&m.focusVisible;}).toBe(true);};
+ // At 200% zoom the same physical wheel delta becomes fewer CSS pixels.
+ const scrolled=async()=>{await expect.poll(async()=>{const m=await metrics();return m.scrollY>=300&&m.anchorBottom<0&&m.top>=7&&m.bottom<=m.height-7&&m.focusVisible;}).toBe(true);};
  await wheel();await scrolled();
  await expect(panel).toBeVisible();await expect(runner).toHaveAttribute('aria-expanded','true');await expect(close).toBeFocused();
  await page.screenshot({path:path.join(evidence,`runner-panel-page-scrolled-${initial.width}x${initial.height}-${theme}.png`)});
