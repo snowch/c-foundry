@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 175,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T16:13:51.526Z",
   "role": "review",
   "started_at": "2026-12-04T16:13:51.526Z",
-  "heartbeat_at": "2026-12-04T16:13:51.526Z",
-  "expires_at": "2026-12-04T16:33:51.526Z",
-  "finished_at": null,
-  "outcome": "Review active",
+  "heartbeat_at": "2026-12-04T16:16:44.336Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T16:16:44.336Z",
+  "outcome": "#138 exact approved 4f980f81bc3d09dfcdbd0b68f185b4542b271188 verified 16/16 required CI and aggregate tested current main, guarded squash merged c3cf9306f5efc8ec986157fb3a2e9448b8eca67c; push 47373758920 queued. #139 correction source approved exact 0a18070cefd7d32de7873123ac4c27a3c5f549ef after independent GCC/Clang 12 copied-example cases and reference inspection, CI pending. #140 targeted retry 16/16 passed but aggregate tested old base; behind main, nonmergeable at inspection; both remaining PRs need current-main integrated CI and new head re-review. No new competing work, no other mutations; #13/#104 open.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -80,7 +80,12 @@
     "https://github.com/snowch/c-foundry/pull/139#issuecomment-7416259985",
     "https://github.com/snowch/c-foundry/actions/runs/47367307444",
     "https://github.com/snowch/c-foundry/pull/140#issuecomment-7416157638",
-    "https://github.com/snowch/c-foundry/actions/runs/47353695386/attempts/2"
+    "https://github.com/snowch/c-foundry/actions/runs/47353695386/attempts/2",
+    "https://github.com/snowch/c-foundry/commit/c3cf9306f5efc8ec986157fb3a2e9448b8eca67c",
+    "https://github.com/snowch/c-foundry/actions/runs/47352513210/job/145154066771",
+    "https://github.com/snowch/c-foundry/actions/runs/47373758920",
+    "https://github.com/snowch/c-foundry/pull/139#issuecomment-7417149058",
+    "https://github.com/snowch/c-foundry/pull/140#issuecomment-7417157563"
   ],
   "recovery_history": [
     {
@@ -102,5 +107,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T16:13:51.526Z"
+  "updated_at": "2026-12-04T16:16:44.336Z"
 }
