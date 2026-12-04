@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1552784,
-  "sha256": "a89ea9c4a04d9588f60eb89ec4ff10675b60f768d14995067d8072621db986bc",
+  "bytes": 1597851,
+  "sha256": "598b9cc1a0a93db37055c109ba6e93d1dca6f28c164502916689777dbe05a30d",
   "files": [
     {
       "path": "LICENSE",
@@ -11,13 +11,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 5810,
-      "sha256": "beabb679d0c576e794cc3fbb072fd1e2d881b60202a60dfb53c6e03e7273c2a5"
+      "bytes": 6079,
+      "sha256": "a592226d3f477a397d2b037fc321a449f607b1d166bbdeba962b91bf06d4db19"
     },
     {
       "path": "README.md",
       "bytes": 16000,
-      "sha256": "0e9780683a2a16cb16b47492e45d1911fa6d5c35a562b142dff0ba459a196808"
+      "sha256": "b3e87786dd3e772d3291396541929710dde7eab5eaca78d76e43e6cf6d13259e"
     },
     {
       "path": "dist/assets/tinydb-sample.tdb",
@@ -636,8 +636,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 100347,
-      "sha256": "1094c48e26f348a348ad4aa5ae308f1cdb5d6edd2c22142baa633fde1dc6b884"
+      "bytes": 102940,
+      "sha256": "62aefcc176af3fb12b7003012f8a38c5da59def65515576ea49ecac92abb4e90"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -995,6 +995,11 @@
       "sha256": "535fa3d9f7445fa889ce69b7d9642c6940d7a7b9380db1c756d2d8de002ad51b"
     },
     {
+      "path": "native/chapters/bounded-coordinator/README.md",
+      "bytes": 21776,
+      "sha256": "d5a6dc6d975311bea7c68b779ecf5522554bd996825ee24e360c5022ea21f2f7"
+    },
+    {
       "path": "native/chapters/bplus-trees/README.md",
       "bytes": 64722,
       "sha256": "a5ee9e8942f262b84888521ab01fc11a6e153bf83e7741aa5435aa2b796ef3c5"
@@ -1097,7 +1102,7 @@
     {
       "path": "native/chapters/maintenance/README.md",
       "bytes": 31079,
-      "sha256": "ef8c42f5b29ac196eac60c5b0b867f65b0c0ba2b81f901ac02100651027d63b7"
+      "sha256": "eee25ac68725471ee2831537b61860db2e3d75ccd44c8066e4e74533c53d0f4f"
     },
     {
       "path": "native/chapters/multi-client/README.md",
@@ -1247,7 +1252,7 @@
     {
       "path": "native/chapters/reliability/README.md",
       "bytes": 33251,
-      "sha256": "ded30787ee439e3a9d9f1dda4cb403ae19d5504902b05007e12207136063970d"
+      "sha256": "555db0739d0a5eae7601d9f82375da8e592b53b6e9aac99a6082283e7dab7b4a"
     },
     {
       "path": "native/chapters/richer-queries/README.md",
@@ -1310,9 +1315,14 @@
       "sha256": "fd0d82e19318e97b55da1477d0e0120c8f8f9ba4815f6c2a19ed36b6297cd7c6"
     },
     {
+      "path": "native/chapters/snapshot-workers/README.md",
+      "bytes": 15367,
+      "sha256": "ed7f523abbb62199242eca49d48ab03713432ba6631075a8ea61b64e59faf2e3"
+    },
+    {
       "path": "native/chapters/snapshots/README.md",
       "bytes": 27888,
-      "sha256": "1d717db4c0e36a57c2cf61aa0f5f05c33fa71f3d4d4b15ee056c61d2cd7e7739"
+      "sha256": "cdc8465625e02f82cb8a24f3d5b950ce47f3821102bb65abdaa929467cf1c962"
     },
     {
       "path": "native/chapters/sorting/README.md",
@@ -1358,6 +1368,11 @@
       "path": "native/chapters/typed-selection/README.md",
       "bytes": 14898,
       "sha256": "ddf96495ee9a359c0fe019b6904aae516ebf59e9740cd23814b6fa506277e4b7"
+    },
+    {
+      "path": "native/chapters/typed-transactions/README.md",
+      "bytes": 20620,
+      "sha256": "4b386a3997739860f7a291739e294f2be419077d358d08882c1827a6085d0c64"
     },
     {
       "path": "native/chapters/values/README.md",
@@ -1411,8 +1426,8 @@
     },
     {
       "path": "native/course.json",
-      "bytes": 74844,
-      "sha256": "27485fe06ee523d9372f1a3f15736f2702b06cd858b5a215bbb2d4fbb32875a5"
+      "bytes": 77715,
+      "sha256": "2e986cf6583c798cf4026dc7473f9b4aaa7a3af96d4a0992e8f5e406ae087614"
     },
     {
       "path": "native/debugging/basics/.reference/main.c",
@@ -1668,6 +1683,231 @@
       "path": "native/examples/big-o-7.c",
       "bytes": 416,
       "sha256": "450bd861b8cded6b4b1eee96e74e33244e6f8c1a89c3bc64ee12f9cc38afdae5"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/README.md",
+      "bytes": 6982,
+      "sha256": "02a3ddc771321bdd25157337a2da704522590b2a8c327d58762b0a137cb13725"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/main.c",
+      "bytes": 1571,
+      "sha256": "d91383e2a88a59ec30799af5f3c0816efef458d664b1365242b12746b8c05de2"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_coordinator.c",
+      "bytes": 120,
+      "sha256": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-1/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/README.md",
+      "bytes": 6587,
+      "sha256": "c777e8bc0d52618465d089153e8e56425c40fef817feeb03f53bf5026b2d5196"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/main.c",
+      "bytes": 1355,
+      "sha256": "557f3f06b18e041d2bd946123fdfb940a3f87c1a9ed49974ccce093269766384"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_coordinator.c",
+      "bytes": 120,
+      "sha256": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-2/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/README.md",
+      "bytes": 6926,
+      "sha256": "5c7cfb563602b5f09c6613eccf56ac137263beec9f2923a3e984e08981ca5684"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/main.c",
+      "bytes": 1388,
+      "sha256": "29804947a6a09b491b1166b6a463aea7ced52995ffdbf98c5c5ab97d9463d95e"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_coordinator.c",
+      "bytes": 120,
+      "sha256": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/bounded-coordinator-3/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
     },
     {
       "path": "native/examples/bplus-trees-1/README.md",
@@ -2712,7 +2952,7 @@
     {
       "path": "native/examples/maintenance-1/README.md",
       "bytes": 6796,
-      "sha256": "11253216026010dfaa277323a38aecbf742e0304e1a3826681d0bc8d5954e0a1"
+      "sha256": "10fc13e85969161ac05a0c5ac65b4ce6116655587551294a923c74f94a27592f"
     },
     {
       "path": "native/examples/maintenance-1/main.c",
@@ -2722,7 +2962,7 @@
     {
       "path": "native/examples/maintenance-2/README.md",
       "bytes": 8955,
-      "sha256": "81af2da2c821a3ad80c3d4e5cab350a85836b1f393b78cc114129ad52d819ead"
+      "sha256": "9f07b540314a32cee1a3ed516100057b82f37194cfc0288f918a1a34d6dd34e2"
     },
     {
       "path": "native/examples/maintenance-2/main.c",
@@ -2732,7 +2972,7 @@
     {
       "path": "native/examples/maintenance-3/README.md",
       "bytes": 12667,
-      "sha256": "50182c2f9e75355779fc86197550b988913336471cf710a69a0e5edec7232a3a"
+      "sha256": "fa69d04f399119d5e40f5b1be90fb2ca0dc06990979d2b3512234b8b95d2ab60"
     },
     {
       "path": "native/examples/maintenance-3/main.c",
@@ -3652,7 +3892,7 @@
     {
       "path": "native/examples/reliability-1/README.md",
       "bytes": 6981,
-      "sha256": "5e4b65e98ec5ac09192974522fb6dd5e7986dd43851ac89bf39aa797977d0c4c"
+      "sha256": "d0934ab986b12b5a8eecd4c00bc0c72a880726ccb4c6f2f85a9878e4f6d77195"
     },
     {
       "path": "native/examples/reliability-1/main.c",
@@ -3662,7 +3902,7 @@
     {
       "path": "native/examples/reliability-2/README.md",
       "bytes": 9396,
-      "sha256": "54b20a021cb97cd0a2074d6981e1c857337f833a8edc5247e44907f60ceb4e08"
+      "sha256": "6d06d86e08133a8c30d588c8e792866b1b1f22b33b93f31ea3f8ea7f85508e70"
     },
     {
       "path": "native/examples/reliability-2/cache.c",
@@ -3692,7 +3932,7 @@
     {
       "path": "native/examples/reliability-3/README.md",
       "bytes": 14349,
-      "sha256": "42585f13c31ef1187af69483855daaf5756ea7958d79c713c78077a58b0ab5cc"
+      "sha256": "ae8b10eeae2ddb5763e00c3533fce7d6e9bbcea1548cf064307fc476153ea0d1"
     },
     {
       "path": "native/examples/reliability-3/checks.h",
@@ -4010,9 +4250,159 @@
       "sha256": "9cfe5ee86a8c89bd6a96aef90183eb1465f745a5a17430b3077d84eed26bff42"
     },
     {
+      "path": "native/examples/snapshot-workers-1/README.md",
+      "bytes": 6671,
+      "sha256": "2feac136a6208a72fb92b6abf169994eb707e18180b9a5aa51219714196dbf1b"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/main.c",
+      "bytes": 1153,
+      "sha256": "5b17afb0ed898f755df27b0022f7eb9c4a122c94025bd876e335d2f151b68c37"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_coordinator.c",
+      "bytes": 120,
+      "sha256": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/snapshot-workers-1/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/README.md",
+      "bytes": 7253,
+      "sha256": "2d205591f44035fbc445c8824d9e02144fdfd8a894dc0546908302bf6c40c210"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/main.c",
+      "bytes": 1323,
+      "sha256": "c9e6145519990ea35e93a2804be89025c3bc22828536ce0bc15b7d0ffc6db708"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_coordinator.c",
+      "bytes": 120,
+      "sha256": "4e7f255212a4dfdefb8c0192d9e82e6166cd0b86307c6e21c015012ebd5074bf"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/snapshot-workers-2/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+    },
+    {
       "path": "native/examples/snapshots-1/README.md",
       "bytes": 5164,
-      "sha256": "3fb8ddfa48a788d7d14a92c75d9e86b01f2b36e93465aba3dd46e03c5d2c3209"
+      "sha256": "cb930ef30c08523a390d8dcc902840a2269f609cf5cda18ad4174c57edd82211"
     },
     {
       "path": "native/examples/snapshots-1/main.c",
@@ -4032,7 +4422,7 @@
     {
       "path": "native/examples/snapshots-2/README.md",
       "bytes": 6898,
-      "sha256": "d526589f93e8712d10d98a3e02c2e4cff8fd059758f5f607869e58a11a405a59"
+      "sha256": "0254b9e336781032b5d95ee7d1d2a42d6949fb94d870129f8ab1d1713816a82d"
     },
     {
       "path": "native/examples/snapshots-2/main.c",
@@ -4052,7 +4442,7 @@
     {
       "path": "native/examples/snapshots-3/README.md",
       "bytes": 13987,
-      "sha256": "7359ea4c64dba0ab80c295ef102db39b56466ab2b78e45a0d5a560189157679d"
+      "sha256": "a33678ad7e9f67da865287c75156776ec12245b62e6f974cf958316b3a28234a"
     },
     {
       "path": "native/examples/snapshots-3/main.c",
@@ -4216,8 +4606,8 @@
     },
     {
       "path": "native/examples/tests.json",
-      "bytes": 62663,
-      "sha256": "b95029b11ef0f78249a2a65af694822f674f5c2a19f88ceab29361d618888297"
+      "bytes": 70629,
+      "sha256": "5e2e0e2ea56d3305227de5f0fa172e1dfeb147b79fbf1fdd2879dbfa88c23006"
     },
     {
       "path": "native/examples/threads-1/README.md",
@@ -4313,6 +4703,216 @@
       "path": "native/examples/typed-selection-3.c",
       "bytes": 624,
       "sha256": "f4e91e44c76d2d47536b3be2bb759ecf6477f4f0dff6a05998c16ca87264fc36"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/README.md",
+      "bytes": 6345,
+      "sha256": "75b82afa5c73e38cfea17b1fe625212e7ab8e16c34d5c4d1fb99e96830eb7cbd"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/main.c",
+      "bytes": 1114,
+      "sha256": "a1da8ead0cb1754623233533bb078fd1461983858becb7b7c5e6cc738242be23"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/typed-transactions-1/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/README.md",
+      "bytes": 6586,
+      "sha256": "46b43ec5c956083da10ea9960ae5adfe9fafcb8e7b7173b4f7557499fe01e164"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/main.c",
+      "bytes": 858,
+      "sha256": "e5c97c1dc7dd6fa371d8593a1713482ebbdc246967df4247c5e01fb25de88bda"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/typed-transactions-2/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/README.md",
+      "bytes": 6536,
+      "sha256": "08643c63d320d3b8b476787b69ca2919baa316f02665579d42c5d4fbd30d449e"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/main.c",
+      "bytes": 1331,
+      "sha256": "3d06069886153be82df6419c950c63a07245ffb1ebc046f2b29315e12d270636"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_analytics.c",
+      "bytes": 118,
+      "sha256": "33af3bfc6a8e91f6ebafb2dd9f918c4f050d6edc1ec6832d691bfb238f33e092"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_app.c",
+      "bytes": 112,
+      "sha256": "2ea41010ac299bf16627a1e72c73dac047f103a33e65fd4e3bb1b65853bf5c95"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_column.c",
+      "bytes": 115,
+      "sha256": "3c874c60a7a0de0d1711c857d18805ade7a5a54647bd79baa581668135c11c1b"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_index.c",
+      "bytes": 114,
+      "sha256": "0c1d783938463d122dba6585d27a39246479a7dee2255e91869b951bf9a68037"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_operators.c",
+      "bytes": 118,
+      "sha256": "af61cce8cd746c3827e60b8dfefbfabcff38ffae3552ac553fcf5997470eeb48"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_pager.c",
+      "bytes": 114,
+      "sha256": "1c5f636f57388fdb906931182b054f35ee1eb6225025e7738d8e4864ca009aa7"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_persistence.c",
+      "bytes": 120,
+      "sha256": "3ff7d467ba5813b503c77b24ae56064a083187dcae6433e7d1436cf32ef3440a"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_planner.c",
+      "bytes": 116,
+      "sha256": "1d48dd1b5852b1d35de491e7aacd2252dc7902cb8c83308097d910aee5accf79"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_query.c",
+      "bytes": 114,
+      "sha256": "a4993e5b393f6f1411d6c4db8f368f37dab33e5052cf964a934278bebbb86272"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_recovery.c",
+      "bytes": 117,
+      "sha256": "86073e74d6ed0d189281993a67439a87aed6c6922a6296c3294c64641f8cf354"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_table.c",
+      "bytes": 114,
+      "sha256": "92467ffe96ff23266cafb2677ef9e14b952a688198c3886f1796b97b8d863b66"
+    },
+    {
+      "path": "native/examples/typed-transactions-3/reference_transaction.c",
+      "bytes": 120,
+      "sha256": "d46ccd55c2c5f87b293cb4925e2dffadc34a57a85968323e16b2e287eb3ef722"
     },
     {
       "path": "native/examples/values-1.c",
@@ -5145,6 +5745,11 @@
       "sha256": "1b35207ce87b392372fdc4a0a2a6a666e8297db64b05692fc730e9cacb80d7e0"
     },
     {
+      "path": "native/projects/tinydb/.reference/coordinator.c",
+      "bytes": 10274,
+      "sha256": "755f1e9c97125ce29c5af1970025fa65ee6d0b39e142c2cb248eaf532ecb845a"
+    },
+    {
       "path": "native/projects/tinydb/.reference/index.c",
       "bytes": 4296,
       "sha256": "9b970a69cf880bb196831ee49b807336719ed11498ee3f923d4c4cc6a322ea97"
@@ -5185,6 +5790,11 @@
       "sha256": "ef698f8913e1825b12c9b2a9c4236a40d69425f3f0451d35ad70b9fd6a3e2fb4"
     },
     {
+      "path": "native/projects/tinydb/.reference/transaction.c",
+      "bytes": 2023,
+      "sha256": "93c74bfcd115c30994a331e32ed5597bc9be020c3bb659651d4699fcad58a769"
+    },
+    {
       "path": "native/projects/tinydb/ANALYTICS.md",
       "bytes": 5070,
       "sha256": "545830d33a110fea4a2129e67404b32cb1330ea077849985b2e2f5cd0286de9d"
@@ -5200,14 +5810,19 @@
       "sha256": "1cf5e5aef7e6412cc9a731e290dd45303188bed799d30d136b704313426cf850"
     },
     {
+      "path": "native/projects/tinydb/COORDINATOR.md",
+      "bytes": 5656,
+      "sha256": "4acf56f5eadc2f06a8e628826208301acb1bc11e864006704931212b0c94a26b"
+    },
+    {
       "path": "native/projects/tinydb/INDEX.md",
       "bytes": 6447,
       "sha256": "0f121dc7c9550ef5aebed50c8f9cd98772d90159097dce97be23a8e51eee065a"
     },
     {
       "path": "native/projects/tinydb/OPERATORS.md",
-      "bytes": 9611,
-      "sha256": "5a1376a8f8b05329c4bc3492e72b07d16dc1a2812d9c8aee4f88186430751cb1"
+      "bytes": 9750,
+      "sha256": "16a97497183cbcb4377af3943e21e99295f67e86f3f22eb49696f3a9834ac696"
     },
     {
       "path": "native/projects/tinydb/PAGER.md",
@@ -5238,6 +5853,11 @@
       "path": "native/projects/tinydb/RECOVERY.md",
       "bytes": 3835,
       "sha256": "c64bd43516078d8d7855250d5bd78bd67dc2cb1d3d0b0bd904428ed3a0307813"
+    },
+    {
+      "path": "native/projects/tinydb/TRANSACTION.md",
+      "bytes": 2807,
+      "sha256": "031bfcafe7972f745f4ed790a02d876c888972293921d72b9b67e6771b3f8de7"
     },
     {
       "path": "native/projects/tinydb/analytics-column-observer.c",
@@ -5293,6 +5913,31 @@
       "path": "native/projects/tinydb/column.h",
       "bytes": 1941,
       "sha256": "bd0dc9e2fe7d499582a102a7e8cb765605f4f234d6af07273c7475d868300041"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-test-adapter.c",
+      "bytes": 4260,
+      "sha256": "f6a9882b0f5f2310f33c071cc7cbe9bc34af8dce9099593a031ee2a565fba487"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-test-hooks.h",
+      "bytes": 871,
+      "sha256": "1cf552c04c6e15ef666930b06346bedcf5a2dfa30ec355965e4d77cb24015c29"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator-tests.c",
+      "bytes": 18054,
+      "sha256": "aa6442c1cc9a00c019fb615bf1be9ecb83e9e01e00c148916ff8a07f065834a2"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator.c",
+      "bytes": 2117,
+      "sha256": "389e308d96886d3f8b4266c5940a82df1aab0f0d9353c14302dfd6f43dde084f"
+    },
+    {
+      "path": "native/projects/tinydb/coordinator.h",
+      "bytes": 4769,
+      "sha256": "05d0571219654601b5321ba10c00852531db1360f6519755f96e330c9a632c6b"
     },
     {
       "path": "native/projects/tinydb/index-tests.c",
@@ -5445,6 +6090,21 @@
       "sha256": "5310d7875954dfba0e8c7805475e302a3695fbc24374ed1c96d4bdf36ece06f7"
     },
     {
+      "path": "native/projects/tinydb/transaction-tests.c",
+      "bytes": 6750,
+      "sha256": "005fccc5907b5b182b4e60465eec448c322e020850ae147718f89ceba94b5c7c"
+    },
+    {
+      "path": "native/projects/tinydb/transaction.c",
+      "bytes": 834,
+      "sha256": "c2a909d4d792954b7f47d5a4d5ca01cc0d6642d4094489fc36d3f54154775f99"
+    },
+    {
+      "path": "native/projects/tinydb/transaction.h",
+      "bytes": 1854,
+      "sha256": "5a2225dc33edcb0bc95e448c35c4beb91e94411e3e8359e2f1b6c0897bfb9f32"
+    },
+    {
       "path": "tools/bench_tinydb_operators.py",
       "bytes": 1401,
       "sha256": "9626edde342bbed19230ccb0c23d39d16acdd04055118a90aa08ad9a24ca0e15"
@@ -5502,7 +6162,7 @@
     {
       "path": "tools/check_examples.py",
       "bytes": 12273,
-      "sha256": "c95b0d5631df9448f1e9ff45de315bc5322f9cd3f0cc9035db932d0f37a941bc"
+      "sha256": "79141652700c232a5c8349744966220b5ad982340b5823f94796b83fef63f721"
     },
     {
       "path": "tools/check_file_errors.py",
@@ -5666,8 +6326,8 @@
     },
     {
       "path": "tools/check_portability.py",
-      "bytes": 14428,
-      "sha256": "11208b988cfb63959008b303829dabfa2ded9b512598f9aeeec9ce10b81d62c6"
+      "bytes": 15764,
+      "sha256": "3aea268289f234ba84affbefd7398d674bcfd03073bc43a6f4dd631395210d30"
     },
     {
       "path": "tools/check_project_object_reuse.py",
@@ -5723,6 +6383,16 @@
       "path": "tools/check_tinydb_column.py",
       "bytes": 6958,
       "sha256": "8d2d23e1789bbc72bc95c8f734ed57867d4afcf851ba40722b35159ed6bb0478"
+    },
+    {
+      "path": "tools/check_tinydb_f3.py",
+      "bytes": 7185,
+      "sha256": "eb656cf457132e610a516bdd99b28914d152ae66e9df3957983822f561bb86f3"
+    },
+    {
+      "path": "tools/check_tinydb_f3_examples.py",
+      "bytes": 2457,
+      "sha256": "e1e3592fc310a297e1260f9fcd2e8e30ecf343425021e2f2df93f1bb7dfc94a6"
     },
     {
       "path": "tools/check_tinydb_index.py",
@@ -5787,7 +6457,7 @@
     {
       "path": "tools/lab.py",
       "bytes": 5535,
-      "sha256": "de364f8d303f7b891e9a5572adf66478ebf24f00d26e0e0f92705f127997a6c7"
+      "sha256": "77956e8fdaa0ac2efe8be6122832b5556fab555d7e053d713a44a283dd129580"
     },
     {
       "path": "tools/local-linux/build.py",
@@ -5836,13 +6506,13 @@
     },
     {
       "path": "tools/project.py",
-      "bytes": 4483,
-      "sha256": "70f8484b630ca0ad912b89f7b8e1afca93925f884c91d12809cd62571e0e3119"
+      "bytes": 5445,
+      "sha256": "48750468533fc1813ef624eeeb99d5667471560ef4dc3175ce1bdaf782ad2e62"
     },
     {
       "path": "tools/project_object_reuse.py",
       "bytes": 10398,
-      "sha256": "edec6d329d93d19100a163f6dd4c69d28ed1bd9e2a18cb8dd8ac89fabaa2bd92"
+      "sha256": "464e1221dec8fe36f12f675b5d86a55f89c6fba0a6445a1baecbbbe3d54b489c"
     },
     {
       "path": "tools/project_profile.py",

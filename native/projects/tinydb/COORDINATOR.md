@@ -32,7 +32,7 @@ reply. The output is preserved on all failed calls.
 
 Close admission, drain admitted work, then join without holding the
 mutex required by the worker. A separate lifecycle controller calls
-start/close/join/destroy; all callers must finish before destruction.
+start/close/join/destroy; all caller threads must finish their API calls before destruction. Forced pthread cancellation (including pthread_cancel while a caller waits on a condition variable) is not supported by this teaching contract; use cooperative close, drain, collect and join instead.
 Destroy requires closed and joined (or never started), no reserved slots
 and no live users. Allocation/init/create/lock errors return separate
 codes, not fabricated DbStatus. Unexpected internal mutex/cond errors
