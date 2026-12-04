@@ -2,15 +2,18 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 152,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T05:16:38.950Z",
   "role": "review",
   "started_at": "2026-12-04T05:16:38.950Z",
-  "heartbeat_at": "2026-12-04T05:16:38.950Z",
-  "expires_at": "2026-12-04T05:36:38.950Z",
-  "finished_at": null,
-  "outcome": "Review exact-head final CI and guarded merge #134",
-  "handoffs": [],
+  "heartbeat_at": "2026-12-04T05:17:57.702Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T05:17:57.702Z",
+  "outcome": "Verified #134 exact approved head 409be696f1fa5e2865ea7c35cf578a27ca1b9bac all 16 checks green, guarded squash merged 7e4d30462315b6e693440c5fceb9895d536226d9. Actual aggregate/browser/architecture/offline logs read. #104 bounded reuse pilot priority, E2/F/G prepared; main deploy running. No local test or gate bypass.",
+  "handoffs": [
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
+    "https://github.com/snowch/c-foundry/actions/runs/47272747892"
+  ],
   "recovery_history": [
     {
       "revoked_run_id": "review-2026-11-30T19:13:27Z",
@@ -31,5 +34,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T05:16:38.950Z"
+  "updated_at": "2026-12-04T05:17:57.702Z"
 }
