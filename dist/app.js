@@ -35,6 +35,9 @@
   const PRACTICE=COURSE.chapters.flatMap(c=>c.labs).map(id=>LESSONS.find(l=>l.id===id&&!l.isExample));
   let selected=Math.max(0,LESSONS.findIndex(l=>l.id===state.selected));
   let worker,timer,busy=false,mode='run',runLesson,runSnapshot,toastTimer,view='lab',currentRoute='',inlineActive=false,activeFile='main.c',hasOutput=false;
+  // Current check evidence is session-local. The existing completed IDs remain
+  // a historical union of successful output checks, never a current-draft proof.
+  let checkPhase='unchecked',checkCounts=null,checkSignature=null;
   const assessments={hello:'Explain what main and printf each do.',loops:'Explain why the loop includes n and what happens for n = 0.',pointers:'Explain why temp must keep its own copy of the first value.',heap:'Output checks cannot verify ownership. Confirm that every successful allocation is freed exactly once, including error paths.',search:'Output checks cannot establish that you used binary search. Explain the sorted-input requirement and how every iteration shrinks the interval.',sort:'Output checks cannot establish insertion sort or its complexity. Explain the sorted-prefix invariant and why shifting can take quadratic time.',rows:'Explain the width limit and the zero terminator in the name field.',query:'Explain why find_row returns an index, how duplicates are detected, and what happens when the table is full.'};
   let baseline=JSON.parse(JSON.stringify(state));
   function reportDraftSave(warning){
@@ -95,6 +98,7 @@
       $('input-dot').textContent=input?'•':'';
     }
     if(changedFiles||previousInput!==input)draftChanged();
+    else renderCheckState();
     $('undo-replace-button').hidden=!state.replacements[active.id];
     const value=JSON.stringify(state);
     // Startup prefers a session draft over the persistent copy. A successful
@@ -141,8 +145,49 @@
     $('output-context').hidden=!message;
     $('output-context').textContent=message;
   }
+  function draftSignature(){
+    return JSON.stringify({files:sourceFiles(),input:$('stdin').value});
+  }
+  function renderCheckState(){
+    const l=LESSONS[selected],historical=!l.isExample&&state.completed.includes(l.id);
+    const prefix=historical?'Earlier output check passed · ':'';
+    const ratio=checkCounts?checkCounts.passed+'/'+checkCounts.total:'';
+    const labels={
+      unchecked:'Current draft not checked',running:'Checking current draft…',
+      passed:'✓ Current draft output checks passed',failed:'Current draft checks failed',
+      stale:'Current draft not checked',error:'Current draft checks did not finish',
+      cancelled:'Current draft checks stopped'
+    };
+    const notes={
+      unchecked:'Current draft not checked. Choose Check output.',
+      running:'Checking current draft…',
+      passed:'Current draft checked: '+ratio+' cases passed.',
+      failed:'Current draft checks failed: '+ratio+' cases passed.',
+      stale:checkCounts?'Previous check results below are for earlier code or input. Current draft not checked. Choose Check output again.':'The earlier check attempt does not check this draft. Choose Check output again.',
+      error:'Current draft checks did not finish. Read Console and retry.',
+      cancelled:'Current draft checks stopped. Choose Check output to retry.'
+    };
+    const label=l.isExample?(checkPhase==='passed'?'Example output checked':''):
+      checkPhase==='passed'?labels.passed:prefix+labels[checkPhase];
+    const note=l.isExample&&checkPhase==='unchecked'?'':notes[checkPhase];
+    const count=checkPhase==='stale'&&ratio?ratio+' previous':
+      (checkPhase==='passed'||checkPhase==='failed')?ratio:checkPhase==='error'?'error':'';
+    // Avoid repeated live-region announcements on an unchanged save/merge.
+    for(const [id,value] of [['lesson-status',label],['test-context',note],['test-count',count]])
+      if($(id).textContent!==value)$(id).textContent=value;
+    $('tests-pane').dataset.checkState=checkPhase;
+  }
   function draftChanged(){
     if(hasOutput)outputContext('This result used earlier code or input. Choose Run code to run your current draft.');
+    if(checkPhase!=='unchecked'&&checkPhase!=='running')checkPhase='stale';
+    renderCheckState();
+  }
+  function checkStopped(){
+    if(mode==='check'&&checkPhase==='running'){
+      checkPhase='cancelled';checkCounts=null;
+      $('test-results').textContent='Checks stopped. Choose Check output to retry.';
+      renderCheckState();
+    }
   }
   function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
   function chapterProgress(chapter){return chapter.status==='ready'?`<span class="chapter-progress" data-chapter-progress="${chapter.id}"></span>`:'';}
@@ -217,7 +262,7 @@
     }
   }
   function nav(){
-    $('drawer-progress').textContent=`${state.completed.length} of ${PRACTICE.length} available exercises checked`;
+    $('drawer-progress').textContent=`${state.completed.length} of ${PRACTICE.length} available exercises checked previously`;
     const route=location.hash.split('/');
     const activeChapter=route[1]==='chapter'?COURSE.chapters.find(c=>c.id===route[2]):view==='lab'?COURSE.chapters.find(c=>c.id===LESSONS[selected].chapterId||c.labs.includes(LESSONS[selected].id)):null;
     const topicId=route[1]==='chapter'?route[3]:null;
@@ -251,7 +296,7 @@
     $('lesson-title').textContent=l.title;$('lesson-concept').textContent=l.concept;
     $('lesson-body').innerHTML=l.body;$('lesson-detail').innerHTML=l.detail;$('lesson-task').innerHTML=l.task;$('lesson-hint').textContent=l.hint;
     $('sample-input').textContent=l.input||'(no input)';$('expected-output').textContent=l.tests[0].expected;
-    $('lesson-status').textContent=state.completed.includes(l.id)?'✓ Output checked':'';
+    checkPhase='unchecked';checkCounts=null;checkSignature=null;renderCheckState();
     renderSourceTabs();$('stdin').value=state.inputs[l.id]??l.input;
     $('undo-replace-button').hidden=!state.replacements[l.id];
     $('input-dot').textContent=$('stdin').value?'•':'';$('lesson-counter').innerHTML=`<a href="#/chapter/${chapter.id}">Chapter ${chapter.number}: ${escape(chapter.title)}</a>`;
@@ -260,7 +305,7 @@
     $('reference-code').textContent=l.solution;
     const previous=state.results[l.id];hasOutput=Boolean(previous);outputContext(previous?'Previous program output. Choose Run code to check the current draft.':'');$('engine-status').textContent='';
     $('run-warning').hidden=true;$('run-diagnostics').hidden=true;$('runtime-reload').hidden=true;
-    $('output').textContent=previous?.output||'Run code to see the output.';$('output').className='';$('test-results').textContent='Choose Check output to run the practice cases.';$('test-count').textContent='';
+    $('output').textContent=previous?.output||'Run code to see the output.';$('output').className='';$('test-results').textContent='Choose Check output to run the practice cases.';
     window.lessonVisuals.show(l.id);document.querySelector('.worked-example').hidden=!!l.isExample;document.querySelector('#lab-view .prediction').hidden=!!l.isExample;document.querySelector('.hint').open=false;document.querySelector('.reference-solution').open=false;consoleTab('output');lines();save();showView('lab');
   }
   function renderMap(){
@@ -347,7 +392,7 @@
   }
   function setBusy(value){busy=value;$('run-button').disabled=value;$('check-button').disabled=value;$('stop-button').hidden=!value;$('editor').readOnly=value;$('stdin').readOnly=value;$('reset-button').disabled=value;$('undo-replace-button').disabled=value;$('solution-button').disabled=value;document.querySelectorAll('[data-source-file]').forEach(b=>b.disabled=value);updateExerciseNavigation();}
   function finish(){clearTimeout(timer);setBusy(false);}
-  function stop(reason='Stopped. You can continue editing.'){worker?.terminate();worker=null;finish();$('engine-status').textContent=reason;if(!hasOutput)$('output').textContent=reason;else outputContext('Previous output is kept. The last attempt was stopped.');consoleTab('output');}
+  function stop(reason='Stopped. You can continue editing.'){worker?.terminate();worker=null;finish();checkStopped();$('engine-status').textContent=reason;if(!hasOutput)$('output').textContent=reason;else outputContext('Previous output is kept. The last attempt was stopped.');consoleTab('output');}
   function getWorker() {
     if(worker)return worker;
     worker = window.cFoundryRunner?window.cFoundryRunner.createWorker():new Worker('compiler/worker.js');
@@ -356,7 +401,7 @@
         const names={loading:'Preparing compiler…',compiling:'Compiling C → Wasm…',running:'Running your program…'};
         $('engine-status').textContent=names[data.stage]||data.stage;
         if(data.stage==='running'){clearTimeout(timer);timer=setTimeout(()=>stop('Execution stopped after 5 seconds. Check for an infinite loop.'),5000);}
-      } else if(data.type==='cancelled'){finish();$('engine-status').textContent=data.message;if(hasOutput)outputContext('Previous output is kept. The last attempt was cancelled.');
+      } else if(data.type==='cancelled'){finish();checkStopped();$('engine-status').textContent=data.message;if(hasOutput)outputContext('Previous output is kept. The last attempt was cancelled.');
       } else if(data.type==='done') {
         finish();
         const results=data.results;
@@ -366,20 +411,26 @@
         if(mode==='run'&&runSnapshot)window.dispatchEvent(new CustomEvent('c-foundry:program-run',{detail:{...runSnapshot,output:results[0].actual}}));
         if(mode==='check') {
           const passed=results.filter(r=>r.pass).length;
-          $('test-count').textContent=`${passed}/${results.length}`;
           $('test-results').innerHTML=results.map(r=>`<div class="test-row ${r.pass?'pass':'fail'}"><span>${r.pass?'✓':'×'}</span><span>${escape(r.name)}</span><span style="margin-left:auto">${r.pass?'PASSED':'TRY AGAIN'}</span>${r.pass?'':`<pre>Expected: ${escape(r.expected)}\nReceived: ${escape(r.actual||'(empty output)')}</pre>`}</div>`).join('');
-          consoleTab('tests');
-          if(passed===results.length) {
+          checkCounts={passed,total:results.length};
+          const allPassed=passed===results.length;
+          if(allPassed) {
             if(!runLesson.isExample&&!state.completed.includes(runLesson.id))state.completed.push(runLesson.id);
-            save();nav();$('lesson-status').textContent=runLesson.isExample?'Example output checked':'✓ Output checked';toast('Output checks passed. Review your approach with the note below the editor.');
+            save();nav();
           }
+          // Save may adopt another tab's source/input while the compiler was
+          // running. A successful check still records historical evidence, but
+          // never labels a different adopted draft as current.
+          checkPhase=checkSignature===draftSignature()?(allPassed?'passed':'failed'):'stale';
+          renderCheckState();consoleTab('tests');
+          if(allPassed)toast(checkPhase==='passed'?'Output checks passed. Review your approach with the note below the editor.':'Earlier output checks passed; the current draft changed. Check output again.');
         }
       } else if(data.type==='error') {
         finish();$('engine-status').textContent=data.runtimeLoad?'Code runner files could not be loaded.':'Run did not finish';const details=[data.diagnostics,data.output,data.message].filter(Boolean).join('\n\n');
         $('run-warning').hidden=false;$('run-warning').textContent=data.runtimeLoad?'The compiler files could not be loaded. Your code and previous output are kept.':'This attempt failed. Read Compiler and execution messages below.';
         $('run-diagnostics').hidden=false;$('run-diagnostics').open=!data.runtimeLoad;$('run-diagnostics').querySelector('pre').textContent=details;$('runtime-reload').hidden=!data.runtimeLoad;
         if(!hasOutput){$('output').textContent='';}else outputContext('Previous successful output is shown below. This attempt failed; it did not replace that output.');consoleTab('output');
-        if(mode==='check'){$('test-count').textContent='error';$('test-results').textContent='Checks could not finish. Fix the compiler or runtime error shown in Console.';}
+        if(mode==='check'){checkPhase=checkSignature===draftSignature()?'error':'stale';checkCounts=null;$('test-results').textContent='Checks could not finish. Fix the compiler or runtime error shown in Console.';renderCheckState();}
         worker.terminate();worker=null;
       }
     };
@@ -394,7 +445,14 @@
     $('run-warning').hidden=true;$('run-diagnostics').hidden=true;$('runtime-reload').hidden=true;
     $('engine-status').textContent='Preparing compiler…';$('output').className='';
     if(!hasOutput)$('output').textContent='Preparing the local C compiler…';
-    $('test-results').textContent=check?'Compiling and running the checks…':'Run Check output to test this version of your code.'; $('test-count').textContent=''; consoleTab('output');
+    if(check){
+      checkPhase='running';checkCounts=null;checkSignature=draftSignature();
+      $('test-results').textContent='Compiling and running the checks…';renderCheckState();
+    }else if(runLesson.isExample){
+      checkPhase='unchecked';checkCounts=null;
+      $('test-results').textContent='Run Check output to test this version of your code.';renderCheckState();
+    }
+    consoleTab('output');
     timer=setTimeout(()=>stop('Compiler preparation timed out. Check your connection and try again.'),120000);
     const request={code:sourceFiles()['main.c'],files:runLesson.files?sourceFiles():undefined,input:$('stdin').value,tests:check?runLesson.tests:undefined};runSnapshot={lessonId:runLesson.id,code:request.code,input:request.input};
     if (mode === 'run') window.dispatchEvent(new CustomEvent('c-foundry:program-start', {detail: runSnapshot}));

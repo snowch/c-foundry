@@ -7,7 +7,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 1. Learn the language | 5 | 26 | 37 | 2550 |
 | 2. Understand memory and practical C | 5 | 27 | 39 | 2356 |
 | 3. Learn to reason about algorithms | 5 | 28 | 43 | 2400 |
-| 4. Build data structures in C | 5 | 28 | 41 | 2566 |
+| 4. Build data structures in C | 5 | 28 | 41 | 2579 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
 | 7. Writing portable C | 7 | 33 | 48 | 3303 |
@@ -15,7 +15,7 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
 | 11. Advanced TinyDB | 6 | 18 | 30 | 2311 |
-| **Total** | **62** | **265** | **402** | **24478** |
+| **Total** | **62** | **265** | **402** | **24491** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -36,9 +36,9 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [13. Sorting](chapter-13.json) | 11 | 645 |
 | [14. Recursion and divide and conquer](chapter-14.json) | 7 | 355 |
 | [15. Problem-solving strategies](chapter-15.json) | 7 | 399 |
-| [16. Dynamic arrays and linked lists](chapter-16.json) | 8 | 505 |
-| [17. Stacks and queues](chapter-17.json) | 8 | 496 |
-| [18. Hash tables](chapter-18.json) | 9 | 496 |
+| [16. Dynamic arrays and linked lists](chapter-16.json) | 8 | 509 |
+| [17. Stacks and queues](chapter-17.json) | 8 | 500 |
+| [18. Hash tables](chapter-18.json) | 9 | 501 |
 | [19. Trees, heaps, and ordered data](chapter-19.json) | 8 | 487 |
 | [20. Graphs](chapter-20.json) | 8 | 582 |
 | [21. A database from first principles](chapter-21.json) | 7 | 366 |

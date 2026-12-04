@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1523842,
-  "sha256": "70757ef58d3d35263b54df8ea21e41ac1b62d398bb004fd30eefb04fe07778f4",
+  "bytes": 1524293,
+  "sha256": "a2951563093a4817063088195df2b3ff4558f506630726c775fe4d14818ab6cc",
   "files": [
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "dist/lessons.js",
-      "bytes": 86696,
-      "sha256": "bba6d5d7e1012f1f44c3ab122a05c4f6e136813e262c03ff23e644cd5320346d"
+      "bytes": 87709,
+      "sha256": "7ec500e3c3afdda39cbe4270d06f38fe6006daba58c8e43925294f18a27c84a0"
     },
     {
       "path": "dist/manuals/NOTICE.md",
@@ -636,8 +636,8 @@
     },
     {
       "path": "docs/collection-transfer-design.md",
-      "bytes": 3340,
-      "sha256": "14200bf58414cd03a9eaad6fe935c5d2c34fd2265170821506a6682655d38af8"
+      "bytes": 3953,
+      "sha256": "b3e4936eb98acd3588a268b313e1c12d2fa0385cddf24f2e08768741e8c56014"
     },
     {
       "path": "docs/concept-diagram-review.md",
@@ -5351,8 +5351,8 @@
     },
     {
       "path": "tools/check_collection_transfer.py",
-      "bytes": 7453,
-      "sha256": "1c9f70fec3f04b8bf90a5767c46d8c4e6818efc9d1ab86a9d846775d55498880"
+      "bytes": 7458,
+      "sha256": "d5552a7043ab360d3d1427f72d45fdae3a572762aa6966fedf1701bf0e566993"
     },
     {
       "path": "tools/check_contention.py",

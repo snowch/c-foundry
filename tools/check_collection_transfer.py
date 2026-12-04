@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent portable caller and literal output checks for the three G4A practices."""
+"""Maintainer pristine-source audit: separate callers and selected reference/sample edits."""
 import argparse
 import json
 from pathlib import Path

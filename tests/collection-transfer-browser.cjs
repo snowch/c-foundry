@@ -33,6 +33,8 @@ exports.checkCollectionTransfer=async function(browser,url){
    assert.notEqual(edited,await page.evaluate(id=>LESSONS.find(l=>l.id===id).solution,task.id));
    await expect(page.locator('#practice-complete')).not.toBeChecked();
    await expect(page.locator('#practice-reading-complete')).not.toBeChecked();
+   await expect(page.locator('#worked-title')).toHaveText('Prediction fixture');
+   await expect(page.locator('.example-note')).toContainText('different from the graded sample');
    // Unseen retrieval case: learners predict before running the editable TODO.
    await page.locator('#prediction-options input').nth((task.answer+1)%3).check();await page.locator('#prediction-check').tap();
    await expect(page.locator('#prediction-feedback')).toContainText('Not quite');
@@ -42,12 +44,38 @@ exports.checkCollectionTransfer=async function(browser,url){
    await run(task.starter+'/'+task.cases,task.id==='list-extract');await expect(page.locator('.test-row.fail').first()).toBeVisible();
    await expect(page.locator('#run-diagnostics')).toBeHidden();
    await editor.fill(edited);await run(task.cases+'/'+task.cases);
+   const header=page.locator('#lesson-status'),testContext=page.locator('#test-context'),pane=page.locator('#tests-pane');
+   await expect(header).toHaveText('✓ Current draft output checks passed');
+   await expect(header).toHaveAttribute('role','status');await expect(testContext).toHaveAttribute('role','status');
+   await expect(testContext).toContainText('Current draft checked:');
+   const currentColor=await page.locator('.test-row.pass').first().evaluate(e=>getComputedStyle(e).color);
    await expect(page.locator('#practice-complete')).not.toBeChecked();
    await expect(page.locator('#practice-reading-complete')).not.toBeChecked();
-   assert.ok(edited.includes(task.wrong[0]));await editor.fill(edited.replace(...task.wrong));
+   // Editing even only the manual input invalidates current-check evidence.
+   await page.locator('[data-console="input"]').tap();const stdin=page.locator('#stdin'),priorInput=await stdin.inputValue();
+   await stdin.fill(priorInput+' ');await expect(header).toContainText('Earlier output check passed · Current draft not checked');
+   await expect(count).toHaveText(task.cases+'/'+task.cases+' previous');
+   await stdin.fill(priorInput);await page.locator('[data-console="tests"]').tap();
+   await expect(testContext).toContainText('Previous check results below');await expect(pane).toHaveAttribute('data-check-state','stale');
+   await run(task.cases+'/'+task.cases);
+   assert.ok(edited.includes(task.wrong[0]));const wrong=edited.replace(...task.wrong);await editor.fill(wrong);
+   await expect(header).toHaveText('Earlier output check passed · Current draft not checked');
+   await expect(testContext).toContainText('Current draft not checked');await expect(pane).toHaveAttribute('data-check-state','stale');
+   await expect(count).toHaveText(task.cases+'/'+task.cases+' previous');
+   await expect(page.locator('.test-row.pass')).toHaveCount(task.cases);
+   assert.notEqual(await page.locator('.test-row.pass').first().evaluate(e=>getComputedStyle(e).color),currentColor);
+   await page.locator('#tests-pane').scrollIntoViewIfNeeded();
+   await page.screenshot({path:'test-results/g4a-collection/'+task.id+'-stale-phone.png'});
    await check.tap();await expect(check).toBeEnabled({timeout:120000});
    assert.notEqual(await count.textContent(),task.cases+'/'+task.cases);
    await expect(page.locator('.test-row.fail').first()).toBeVisible();
+   await expect(header).toHaveText('Earlier output check passed · Current draft checks failed');
+   await expect(testContext).toContainText('Current draft checks failed');await expect(pane).toHaveAttribute('data-check-state','failed');
+   await expect(page.locator('#practice-complete')).not.toBeChecked();
+   await page.reload();await expect(editor).toHaveValue(wrong);
+   await expect(header).toHaveText('Earlier output check passed · Current draft not checked');
+   await page.locator('[data-console="tests"]').tap();await expect(testContext).toContainText('Current draft not checked');
+   await expect(count).toHaveText('');await expect(page.locator('.test-row')).toHaveCount(0);
    await expect(page.locator('#practice-complete')).not.toBeChecked();
    await editor.fill(edited);await run(task.cases+'/'+task.cases);
    await page.locator('#tests-pane').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/g4a-collection/'+task.id+'-checked-phone.png'});
@@ -62,7 +90,7 @@ exports.checkCollectionTransfer=async function(browser,url){
    await page.locator('[data-course-paging] a[href="#/lesson/'+task.id+'"]').tap();await expect(editor).toHaveValue(edited);
    await page.locator('#practice-return').tap();await expect(editor).toHaveValue(readingDraft);
    await expect(page.locator('[data-lesson-complete]')).not.toBeChecked();
-   console.log('PASS actual '+task.id+' starter, independent edit, wrong-result control, retrieval, export, separate marks and workshop/reading/practice drafts');
+   console.log('PASS actual '+task.id+' starter, independent edit, stale source/input, fresh failure/reload, retrieval, export, separate marks and workshop/reading/practice drafts');
   }
   await page.goto(url+'#/lesson/probe-lookup');
   for(const theme of ['light','dark'])for(const width of [320,390,820,1440]){

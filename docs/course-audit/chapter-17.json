@@ -2,7 +2,7 @@
   "baseline": "c16d5f33ba559425f3ad4e0def5c2a91f44a8e9d",
   "chapter": 17,
   "part": 4,
-  "reviewedItems": 496,
+  "reviewedItems": 500,
   "routes": {
     "#/chapter/queues": {
       "prerequisites": [],
@@ -44,7 +44,7 @@
         "Understand ring head/count and modulo wrap",
         "Revisit circular buffers and bounded rejection (lessons 2–3)"
       ],
-      "reviewedItems": 63
+      "reviewedItems": 67
     },
     "#/chapter/queues/practice": {
       "prerequisites": [
@@ -453,7 +453,7 @@
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.tag", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Independent collection transfer"]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.concept", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Move the source front to the destination tail in one all-or-none sequential operation."]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.body", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Review circular buffers and bounded rejection."], ["a2", "add", null, "Two separate caller-owned rings have initialized slots, head and count."]]},
-    {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.detail", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Each ring has capacity four."], ["a2", "add", null, "Count controls logical membership; the next destination slot is (head + count) modulo capacity."], ["a3", "add", null, "Move only when the source is nonempty and the destination has room."], ["a4", "add", null, "On success copy the moved int to the output, advance source head/count and increment destination count."], ["a5", "add", null, "On rejection leave both complete rings and the output sentinel unchanged."], ["a6", "add", null, "This is a single-threaded contract, not synchronization or hardware atomicity."]]},
+    {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.detail", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Each ring has capacity four."], ["a2", "add", null, "The moved output designates a separate caller-owned int, disjoint from both rings; all input integers fit int."], ["a3", "add", null, "Count controls logical membership; the next destination slot is (head + count) modulo capacity."], ["a4", "add", null, "Move only when the source is nonempty and the destination has room."], ["a5", "add", null, "On success copy the moved int to the output, advance source head/count and increment destination count."], ["a6", "add", null, "On rejection leave both complete rings and the output sentinel unchanged."], ["a7", "add", null, "This is a single-threaded contract, not synchronization or hardware atomicity."]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.task", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Predict the unfamiliar state below."], ["a2", "add", null, "Fill only move_front."], ["a3", "add", null, "Input is source head/count, destination head/count, then each ring’s logical values in FIFO order."], ["a4", "add", null, "Run the sample and inspect both full sequences, then try full destination or empty source."], ["a5", "add", null, "Check output on all cases; the starter intentionally fails moves but correctly rejects some cases."], ["a6", "add", null, "Read the optional reference after attempting."]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.hint", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Reject before removing anything. Read the source front and compute the destination tail while both counts are valid, then publish the two updates and output."]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.code.line12", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "TODO: check both preconditions before changing either ring or output."]]},
@@ -488,7 +488,9 @@
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.tests.5.name", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Repeated zeros"]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.tests.5.input", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "0 2 3 1 0 0 -1"]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.tests.5.expected", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "ok=1 moved=0 src_head=1 src_count=1 src=0 dst_head=3 dst_count=2 dst=-1,0 rejected_unchanged=1 valid=1"]]},
-    {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.assessment", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The harness compares full logical sequences, head/count and all named fields/slots on rejection, not struct padding."], ["a2", "add", null, "The separate native caller checks selected independent fixtures; no concurrency or memory-safety proof follows from the finite checks."]]},
+    {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.assessment", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "The harness compares full logical sequences, head/count and all named fields/slots on rejection, not struct padding."], ["a2", "add", null, "The maintainer native caller audits pristine/reference/sample-edit variants, not your arbitrary draft; no concurrency or memory-safety proof follows from the finite checks."]]},
+    {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.example.title", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Prediction fixture"]]},
+    {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.example.note", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "Unfamiliar input, different from the graded sample below."], ["a2", "add", null, "Predict before checking the answer."]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.example.code.line1", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "capacity = 4; move_front(&source, &destination, &out);"]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.example.html", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "source: head=2 count=2 [8, 9]"], ["a2", "add", null, "destination: head=1 count=4 [1, 2, 3, 4]"], ["a3", "add", null, "out = -999"]]},
     {"route": "#/lesson/queue-move", "source": "dist/lessons.js", "field": "queue-move.example.question", "severity": "none", "rationale": "g4a", "evidence": "g4a", "items": [["a1", "add", null, "What should happen in this unfamiliar full-destination case?"]]},

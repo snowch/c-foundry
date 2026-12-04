@@ -146303,7 +146303,7 @@
       "field": "rendered drawer/p[1]/#text[0]",
       "kind": "text",
       "original": "0 of 17 available exercises checked",
-      "replacement": "0 of 20 available exercises checked",
+      "replacement": "0 of 20 available exercises checked previously",
       "disposition": "revise",
       "rationale": "Retain the base app fallback separately from the active course-contents adapter; do not represent an inactive drawer as the current UI."
     },

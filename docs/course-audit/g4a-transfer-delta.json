@@ -85,6 +85,7 @@
       "original": [],
       "replacement": [
         "The caller supplies a valid acyclic chain of zero to six live local nodes.",
+        "Input integers must be representable as int; the fixture is not an arbitrary-number parser.",
         "The head slot and every predecessor next slot are possible links to redirect.",
         "Return the actual first matching Node pointer and clear only its next link; do not allocate, free, copy or change node values or labels.",
         "On missing value, return NULL and leave the list unchanged."
@@ -475,7 +476,28 @@
       "original": [],
       "replacement": [
         "The fixture compares the returned and traversed pointers with known live nodes, bounds traversal and checks unchanged labels/values.",
-        "Finite output cases and the independent native caller do not prove all memory safety or algorithm properties; never free the local fixture nodes."
+        "Finite output cases and the maintainer native caller audit of pristine/reference/sample edits (not your arbitrary draft) do not prove all memory safety or algorithm properties; never free the local fixture nodes."
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "lists",
+      "route": "#/lesson/list-extract",
+      "source": "dist/lessons.js",
+      "field": "list-extract.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
       ]
     },
     {
@@ -641,6 +663,7 @@
       "original": [],
       "replacement": [
         "Each ring has capacity four.",
+        "The moved output designates a separate caller-owned int, disjoint from both rings; all input integers fit int.",
         "Count controls logical membership; the next destination slot is (head + count) modulo capacity.",
         "Move only when the source is nonempty and the destination has room.",
         "On success copy the moved int to the output, advance source head/count and increment destination count.",
@@ -1001,7 +1024,28 @@
       "original": [],
       "replacement": [
         "The harness compares full logical sequences, head/count and all named fields/slots on rejection, not struct padding.",
-        "The separate native caller checks selected independent fixtures; no concurrency or memory-safety proof follows from the finite checks."
+        "The maintainer native caller audits pristine/reference/sample-edit variants, not your arbitrary draft; no concurrency or memory-safety proof follows from the finite checks."
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "queues",
+      "route": "#/lesson/queue-move",
+      "source": "dist/lessons.js",
+      "field": "queue-move.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
       ]
     },
     {
@@ -1159,6 +1203,8 @@
       "original": [],
       "replacement": [
         "The input table is caller-owned and unchanged.",
+        "The index and probes outputs designate separate unsigned objects, disjoint from the table and each other.",
+        "Input target and slot keys fit int; the fixture does not parse arbitrary-sized numbers.",
         "The home index is key modulo eight.",
         "Inspect at most eight slots in wraparound order.",
         "EMPTY terminates a missing search; DELETED is a tombstone with possibly stale key bytes, not a live match and not a stopping condition.",
@@ -1479,8 +1525,29 @@
       "original": [],
       "replacement": [
         "Probe counts are logical slot examinations, not hardware memory/cache events or measured complexity.",
-        "The fixture compares literal results and unchanged table fields; an independent native caller checks full missing/wrapped cases.",
+        "The fixture compares literal results and unchanged table fields; a maintainer native caller audits full missing/wrapped cases on pristine/reference/sample-edit variants, not your arbitrary draft.",
         "Output checks are not proof of a specific algorithm or memory safety."
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.title",
+      "original": [],
+      "replacement": [
+        "Prediction fixture"
+      ]
+    },
+    {
+      "chapter": "hash-tables",
+      "route": "#/lesson/probe-lookup",
+      "source": "dist/lessons.js",
+      "field": "probe-lookup.example.note",
+      "original": [],
+      "replacement": [
+        "Unfamiliar input, different from the graded sample below.",
+        "Predict before checking the answer."
       ]
     },
     {
