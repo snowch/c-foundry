@@ -696,3 +696,12 @@ lifecycle cleanup. The frame decoder is ISO C; actual readiness, signal and
 socketpair behavior is POSIX-only. No timing or external-network behavior is
 inferred from a controlled adapter. The E2.4 regression checks the tables and
 transfer status over responsive emulated viewports and both themes.
+
+| Lesson | Visual decision |
+| --- | --- |
+| [41.1 Poll and buffered EOF](https://snowch.github.io/c-foundry/#/chapter/os-readiness/1) | Keep the actual local-pipe table: empty live pipe, readable bytes, drain after writer close, then EOF. Do not draw a fixed event-bit combination or imply readiness returns message bytes. |
+| [41.2 Nonblocking flags and bounded retries](https://snowch.github.io/c-foundry/#/chapter/os-readiness/2) | Use the explicitly scripted offset/publication table alongside actual would-block and EOF observations; do not depict the script as observed syscall interruption. |
+| [41.3 Signal dispositions and interruption policy](https://snowch.github.io/c-foundry/#/chapter/os-readiness/3) | Keep the stage-and-owner table, raw flag versus Boolean printed check, and requested restart policy; no timing or automatic restart animation. |
+| [42.1 Bounded byte frame decoding](https://snowch.github.io/c-foundry/#/chapter/os-ipc/1) | Use the chunk-by-chunk pending/published frame table with exact header and payload bytes, bounded lengths and a distinct incomplete-EOF state. No packet-boundary inference. |
+| [42.2 Local socketpair and directional shutdown](https://snowch.github.io/c-foundry/#/chapter/os-ipc/2) | Use the two-direction half-close table and actual reply/EOF/EPIPE output; do not imply stream writes define message boundaries or shutdown closes the descriptor. |
+| [42.3 A bounded exchange and cleanup](https://snowch.github.io/c-foundry/#/chapter/os-ipc/3) | Use the outcome table for retained offsets, validated publication, bounded retry/error/timeout and exact cleanup. Keep scripted failure separate from the successful actual local exchange. |
