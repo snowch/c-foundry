@@ -11,6 +11,10 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
    const root=page.locator('.topic-content');
    await expect(root).toBeVisible();await expect(root.locator('.original-output')).not.toHaveAttribute('open','');
    await expect(root.locator('.coding-panel')).toHaveCount(0);
+   await root.locator('.lesson-references > summary').click();
+   await expect(root.locator('.lesson-references a[href="#/manual/mmap.2"]').first()).toBeVisible();
+   await expect(root.locator('.lesson-references a[href="#/reference/msync"]').first()).toBeVisible();
+   if(id==='2')await expect(root.locator('.lesson-references a[href="#/manual/fsync.2"]').first()).toBeVisible();
    const source=root.locator('.native-source');await source.locator('summary').click();
    assert.equal(await source.locator('pre code').textContent(),fs.readFileSync('native/examples/os-mapping-'+id+'/main.c','utf8'));
    await root.locator('.original-output summary').tap();await expect(root.locator('.original-output pre')).toHaveText(output);
@@ -33,7 +37,20 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   }
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await expect(page.locator('[data-advanced-transfer]')).toHaveText('Transfer checked previously in this browser.');
-  await page.goto(url+'#/chapter/os-mapping/practice');await expect(page.locator('.practice-content')).toBeVisible();await expect(page.locator('.practice-content')).toContainText('check_os_mapping.py');
+  await page.goto(url+'#/manual/mmap.2');
+  await expect(page.locator('.manual-reader')).toContainText('mmap, munmap');
+  await expect(page.locator('.manual-reader')).toContainText('MAP_FAILED');
+  await page.goto(url+'#/reference/msync');
+  await expect(page.locator('.manual-reader')).toContainText('not a bundled msync manual');
+  await expect(page.locator('.manual-reader')).toContainText('A failed sync does not roll back a store');
+  await page.goto(url+'#/manual/fsync.2');
+  await expect(page.locator('.manual-reader')).toContainText('fsync');
+  await page.goto(url+'#/chapter/os-mapping/practice');await expect(page.locator('.practice-content')).toBeVisible();await expect(page.locator('.practice-content')).toContainText('python3 tools/check_os_mapping.py --compiler gcc --learner-edited');
+  await expect(page.locator('.practice-content')).toContainText('do not run it on edited work or restore over your drafts');
+  await expect(page.locator('.practice-content')).toContainText('Transfer both edited example files to the same Browser Linux session');
+  await page.getByRole('link',{name:'Open Browser Linux'}).click();
+  await expect(page.locator('#linux-command')).toHaveText('python3 tools/check_os_mapping.py --compiler gcc --learner-edited');
+  await page.goto(url+'#/chapter/os-mapping/practice');
   await expect(page.locator('[data-project-complete]')).not.toBeChecked();assert.deepEqual(errors,[]);
   await context.close();console.log('PASS E2.3 mapping routes, exact native source/command, independent transfer, responsive table and offline practice');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

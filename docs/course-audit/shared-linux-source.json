@@ -44992,77 +44992,77 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/linux-source-status",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/linux-context",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/linux-context",
       "original": null,
       "replacement": "Chapter 40: Mapped files, visibility and synchronization",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/linux-command",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/linux-command",
       "original": null,
-      "replacement": "python3 tools/check_os_mapping.py --compiler gcc",
+      "replacement": "python3 tools/check_os_mapping.py --compiler gcc --learner-edited",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/linux-return",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/linux-return",
       "original": null,
       "replacement": "← Return to Mapped files, visibility and synchronization",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/linux-source-apply",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/linux-source-apply",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/linux-source-export",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/linux-source-export",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/return destination",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/return destination",
       "original": null,
       "replacement": "#/chapter/os-mapping",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/selected path",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/selected path",
       "original": null,
       "replacement": "",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/editor enabled",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/editor enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/apply enabled",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/apply enabled",
       "original": null,
       "replacement": "false",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
-      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc/retry visible",
+      "field": "launch/os-mapping/python3 tools/check_os_mapping.py --compiler gcc --learner-edited/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",

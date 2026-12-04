@@ -229063,6 +229063,132 @@
       "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
     },
     {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Course location",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs/span[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs/span[0]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "All parts",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs/span[1]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs/span[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs/span[1]/span[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/mmap generic route",
+      "field": "breadcrumbs/span[1]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "mmap(2)",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs@aria-label",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "Course location",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs/span[0]/a[0]@href",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "#/course",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs/span[0]/a[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "All parts",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs/span[1]/span[0]@aria-hidden",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "true",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs/span[1]/span[0]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "/",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs/span[1]/span[1]@aria-current",
+      "kind": "attribute",
+      "original": null,
+      "replacement": "page",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
+      "route": "#/reference/msync generic route",
+      "field": "breadcrumbs/span[1]/span[1]/#text[0]",
+      "kind": "text",
+      "original": null,
+      "replacement": "Course notes: POSIX synchronization: msync(2)",
+      "disposition": "add",
+      "rationale": "Represent the actual location and stable route hierarchy, with current page and accessible home links."
+    },
+    {
       "route": "fallback",
       "field": "rendered drawer/nav[3]/details[6]/div[5]/a[0]@href",
       "kind": "attribute",

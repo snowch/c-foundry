@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1517002,
-  "sha256": "8901f4b3301326aec16e6e9cddf3dfa31685344ec0212d7211ddd352c00c08f3",
+  "bytes": 1518758,
+  "sha256": "185611eb5794ac3b9cf4ba270d4663e050fc77969c192235887b4d62a25f6bcb",
   "files": [
     {
       "path": "LICENSE",
@@ -1101,8 +1101,8 @@
     },
     {
       "path": "native/chapters/os-mapping/README.md",
-      "bytes": 13095,
-      "sha256": "b7df239ed8cf9e5a3d216f5266abf0b4facb0a274ed928acdb0aed598942fdfa"
+      "bytes": 14230,
+      "sha256": "ba8956822ea6e9f1d02cf2661b7ec795bb2b5daa13e39240ba36d781cb714086"
     },
     {
       "path": "native/chapters/os-processes/README.md",
@@ -2796,8 +2796,8 @@
     },
     {
       "path": "native/examples/os-mapping-1/README.md",
-      "bytes": 6275,
-      "sha256": "70c98a4071477a91ed203b5fc4986b57053df1119feaaeb4956f927c27baa2c7"
+      "bytes": 6458,
+      "sha256": "29f9bf010d5d8fe33798d90ebd23699c81565f624f99101f966ab5cdbc045b3e"
     },
     {
       "path": "native/examples/os-mapping-1/main.c",
@@ -2806,8 +2806,8 @@
     },
     {
       "path": "native/examples/os-mapping-2/README.md",
-      "bytes": 4954,
-      "sha256": "cf4eacd200cee85796f7f638b20d9bc345c9c32a86fb8a9b2d9902d481c0c78f"
+      "bytes": 5315,
+      "sha256": "f1b362794ce19ad488fc98f4d952ee1427697c4ef44380321cb95000a53e569f"
     },
     {
       "path": "native/examples/os-mapping-2/main.c",
@@ -5496,8 +5496,8 @@
     },
     {
       "path": "tools/check_os_mapping.py",
-      "bytes": 4554,
-      "sha256": "323a6a9d025c8a1742f6c5ccec38654958fb5433696c5ef25803f22e1138295d"
+      "bytes": 8581,
+      "sha256": "e1fe3a7ac9585b77036549fd67ab479ebd0d375c40e840f0eabb70f2353dc92a"
     },
     {
       "path": "tools/check_os_processes.py",

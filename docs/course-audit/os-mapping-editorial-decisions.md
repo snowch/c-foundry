@@ -17,3 +17,18 @@ historical ledgers rather than replacing prior rationale.
 - Responsive contract table, independent understanding checks and practice,
   actual native mirror, current-version offline route. Remaining IPC,
   readiness and local networking are subsequent scope.
+
+## Independent review corrections
+
+- The former practice edit-then-check sequence incorrectly used the
+  pristine mutation audit on edited source: independently reproduced the
+  failure after the documented X-to-Y changes. The learner command now
+  explicitly uses --learner-edited, compares independent literal output
+  from copies of both current files, and never restores or rewrites them.
+  A disposable copy of the actual workspace runs that CLI with both edits
+  and a wrong-but-in-bounds Z result; byte preservation is checked for
+  success and failure. Keep the original maintainer audit separate.
+- Replace generic C references with actual bundled mmap(2)/munmap
+  documentation and fsync(2), plus an offline authored msync contract
+  with optional POSIX online reference. Do not claim a bundled msync page.
+  Native reading mirrors and both chapter and shared audit ledgers agree.

@@ -246,6 +246,16 @@
     "note": "Read the predicate-loop and mutex rules for waiting on a condition variable.",
     "man": "man 3 pthread_cond_wait"
   },
+  "mmap": {
+    "title": "Linux/POSIX manual: mmap(2), munmap(2)",
+    "url": "https://man7.org/linux/man-pages/man2/mmap.2.html",
+    "note": "Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release. A mapping does not extend the logical file length."
+  },
+  "msync": {
+    "title": "POSIX synchronization: msync(2)",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/msync.html",
+    "note": "Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error. Use an aligned mapped address and a valid range. A failed sync does not roll back a store; success is not an observed power-loss test. Read-only or private mappings do not establish shared-file persistence. This is a course note, not a bundled msync manual."
+  },
   "fsync": {
     "title": "Linux/POSIX manual: fsync(2)",
     "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
@@ -803,7 +813,7 @@
       "answer": "No. Integer promotions and the usual arithmetic conversions depend on rank and representable range. Work through the types and values before deciding how the comparison is evaluated."
     }
   },
-  "os-mapping": {"refs":["behavior","strings","main"],"exerciseAt":"2","exercise":{"reference":"behavior","question":"Does a successful file read establish crash durability?","answer":"No. It verifies observed bytes, not survival after a power loss."}},
+  "os-mapping": {"refs":["mmap","msync","fsync"],"exerciseAt":"2","exercise":{"reference":"msync","question":"Does a successful synchronization request establish crash durability?","answer":"No. It reports the request outcome, not survival after a power loss."}},
   "os-fd-io": {"refs":["behavior","strings","main"],"exerciseAt":"2","exercise":{"reference":"behavior","question":"Can a partial write be counted as a complete transfer?","answer":"No. Advance only by the returned positive count; report remaining work and errors."}},
   "os-processes": {"refs":["main","lifetime","behavior"],"exerciseAt":"2","exercise":{"reference":"main","question":"Does a collected child status prove all exec calls succeeded?","answer":"No. Check the expected status and explicit failure path; the POSIX wait contract is separate from ISO C main."}},
   "advanced-declarations": {"refs":["arrays","pointers","behavior"],"exerciseAt":"1","exercise":{"reference":"arrays","question":"What type does the outer array parameter adjust to?","answer":"A pointer to its first row, not a pointer to a pointer."}},
@@ -1021,6 +1031,7 @@
 };
   const apiNames = ['printf','fgets','realloc','malloc','free','qsort','strtol','strtod','strcmp','memcpy','fopen','fread','fwrite','fflush','ferror'];
   const overrides = {
+    'os-mapping/1':['mmap','msync'], 'os-mapping/2':['mmap','msync','fsync'],
     'values/2':['init','types'], 'values/3':['operators'], 'values/4':['conversions'], 'values/5':['limits','behavior'],
     'control-flow/3':['statements'], 'control-flow/4':['statements'],
     'arrays-strings/3':['arrays','strings'], 'arrays-strings/4':['arrays','strtol','strcmp'],

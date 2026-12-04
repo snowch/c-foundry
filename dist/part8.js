@@ -891,9 +891,9 @@ window.PART_EIGHT = {
     "practicePlan": {
       "goal": "Defend a bounded file-mapping contract using independent bytes and failures.",
       "tasks": [
-        "Predict the shared file bytes and three rejected requests. Edit the written character and compare independently predicted bytes.",
-        "Predict private and file bytes separately; repeat with a different character. Explain why MAP_PRIVATE is not a durable update.",
-        "Run the independent checker with GCC or Clang in Browser Linux; inspect the safe invalid descriptor, sync-failure and private-versus-shared controls.",
+        "Predict the shared file bytes and three rejected requests. In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done). Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged.",
+        "Predict private and file bytes separately. In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done). Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD. Explain why MAP_PRIVATE is not a durable update.",
+        "After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux. It compiles copies of your current files and checks both literal edited results without changing them. If an output differs, inspect and fix the edit, then rerun. The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts.",
         "Describe the distinction between visibility, a successful synchronization request and physical persistence after a crash."
       ],
       "checks": [
@@ -902,7 +902,8 @@ window.PART_EIGHT = {
         "Private writes change the local view, not the backing file. Unmap and close each acquired resource."
       ],
       "example": "os-mapping-1",
-      "command": "python3 tools/check_os_mapping.py --compiler gcc"
+      "command": "python3 tools/check_os_mapping.py --compiler gcc --learner-edited",
+      "reason": "Transfer both edited example files to the same Browser Linux session before running the edited checker. It checks the two literal edited outputs without modifying your files."
     },
     "topics": {
       "1": {

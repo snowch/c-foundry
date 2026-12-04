@@ -109,15 +109,12 @@ The logical backing length bounds our contract; page rounding does not extend it
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
-- Course notes: behavior categories (included in the explanation above) — Distinguish undefined, unspecified, and implementation-defined behavior.
-- [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
-- Course notes: main (included in the explanation above) — Check the supported forms of main and what returning a status means.
+- [Read mmap(2)](../../manuals/mmap.2.txt) (included) — Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release. A mapping does not extend the logical file length.
+- Course notes: msync(2) (included in the explanation above) — Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error. Use an aligned mapped address and a valid range. A failed sync does not roll back a store; success is not an observed power-loss test. Read-only or private mappings do not establish shared-file persistence. This is a course note, not a bundled msync manual.
 
 **Optional further reading (internet required):**
 
-- [C reference: behavior categories](https://en.cppreference.com/w/c/language/behavior.html)
-- [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
-- [C reference: main](https://en.cppreference.com/w/c/language/main_function.html)
+- [POSIX synchronization: msync(2)](https://pubs.opengroup.org/onlinepubs/9799919799/functions/msync.html)
 
 Native source: `native/examples/os-mapping-1/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 
@@ -201,21 +198,19 @@ Neither alone; a durability protocol and its failure assumptions must be tested.
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
-- Course notes: behavior categories (included in the explanation above) — Distinguish undefined, unspecified, and implementation-defined behavior.
-- [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
-- Course notes: main (included in the explanation above) — Check the supported forms of main and what returning a status means.
+- Course notes: msync(2) (included in the explanation above) — Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error. Use an aligned mapped address and a valid range. A failed sync does not roll back a store; success is not an observed power-loss test. Read-only or private mappings do not establish shared-file persistence. This is a course note, not a bundled msync manual.
+- [Read mmap(2)](../../manuals/mmap.2.txt) (included) — Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release. A mapping does not extend the logical file length.
+- [Read fsync(2)](../../manuals/fsync.2.txt) (included) — Compare an OS synchronization request with C stream flushing; read filesystem-specific limitations.
 
 **Optional further reading (internet required):**
 
-- [C reference: behavior categories](https://en.cppreference.com/w/c/language/behavior.html)
-- [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
-- [C reference: main](https://en.cppreference.com/w/c/language/main_function.html)
+- [POSIX synchronization: msync(2)](https://pubs.opengroup.org/onlinepubs/9799919799/functions/msync.html)
 
-**Use the documentation (optional):** Does a successful file read establish crash durability?
+**Use the documentation (optional):** Does a successful synchronization request establish crash durability?
 
 <details><summary>Compare your answer</summary>
 
-No. It verifies observed bytes, not survival after a power loss.
+No. It reports the request outcome, not survival after a power loss.
 
 </details>
 
@@ -231,9 +226,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 Defend a bounded file-mapping contract using independent bytes and failures.
 
-1. Predict the shared file bytes and three rejected requests. Edit the written character and compare independently predicted bytes.
-2. Predict private and file bytes separately; repeat with a different character. Explain why MAP_PRIVATE is not a durable update.
-3. Run the independent checker with GCC or Clang in Browser Linux; inspect the safe invalid descriptor, sync-failure and private-versus-shared controls.
+1. Predict the shared file bytes and three rejected requests. In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done). Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged.
+2. Predict private and file bytes separately. In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done). Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD. Explain why MAP_PRIVATE is not a durable update.
+3. After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux. It compiles copies of your current files and checks both literal edited results without changing them. If an output differs, inspect and fix the edit, then rerun. The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts.
 4. Describe the distinction between visibility, a successful synchronization request and physical persistence after a crash.
 
 ### Check your work
@@ -245,7 +240,7 @@ Defend a bounded file-mapping contract using independent bytes and failures.
 Audit command (checks the documented portable target, not every extension):
 
 ```sh
-python3 tools/check_os_mapping.py --compiler gcc
+python3 tools/check_os_mapping.py --compiler gcc --learner-edited
 ```
 
 Chapter workspace command: `make chapter CHAPTER=os-mapping`.

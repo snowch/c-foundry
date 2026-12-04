@@ -101,15 +101,12 @@ The logical backing length bounds our contract; page rounding does not extend it
 
 Offline C manuals: run `python3 tools/man.py 3 printf` at the repository root, or use [the bundled manual reader](https://snowch.github.io/c-foundry/#/manual). Browser Linux also provides `man 3 printf` and `man -k keyword`.
 
-- Course notes: behavior categories (included in the explanation above) — Distinguish undefined, unspecified, and implementation-defined behavior.
-- [Read strlen(3)](../../manuals/strlen.3.txt) (included) — strlen - calculate the length of a string
-- Course notes: main (included in the explanation above) — Check the supported forms of main and what returning a status means.
+- [Read mmap(2)](../../manuals/mmap.2.txt) (included) — Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release. A mapping does not extend the logical file length.
+- Course notes: msync(2) (included in the explanation above) — Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error. Use an aligned mapped address and a valid range. A failed sync does not roll back a store; success is not an observed power-loss test. Read-only or private mappings do not establish shared-file persistence. This is a course note, not a bundled msync manual.
 
 **Optional further reading (internet required):**
 
-- [C reference: behavior categories](https://en.cppreference.com/w/c/language/behavior.html)
-- [C reference: byte strings](https://en.cppreference.com/w/c/string/byte.html)
-- [C reference: main](https://en.cppreference.com/w/c/language/main_function.html)
+- [POSIX synchronization: msync(2)](https://pubs.opengroup.org/onlinepubs/9799919799/functions/msync.html)
 
 Native source: `native/examples/os-mapping-1/`. The command below builds that source and prints its output in the terminal. Run from the repository root:
 

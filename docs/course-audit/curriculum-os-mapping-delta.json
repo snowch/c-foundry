@@ -624,90 +624,55 @@
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/1",
       "source": "dist/references.js",
-      "field": "external.behavior.title",
+      "field": "external.msync.title",
       "original": [],
       "replacement": [
-        "C reference: behavior categories"
+        "POSIX synchronization: msync(2)"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/1",
       "source": "dist/references.js",
-      "field": "external.main.title",
+      "field": "links.mmap.note",
       "original": [],
       "replacement": [
-        "C reference: main"
+        "Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release.",
+        "A mapping does not extend the logical file length."
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/1",
       "source": "dist/references.js",
-      "field": "external.strings.title",
+      "field": "links.mmap.title",
       "original": [],
       "replacement": [
-        "C reference: byte strings"
+        "Read mmap(2)"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/1",
       "source": "dist/references.js",
-      "field": "links.behavior.note",
+      "field": "links.msync.note",
       "original": [],
       "replacement": [
-        "Distinguish undefined, unspecified, and implementation-defined behavior."
+        "Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error.",
+        "Use an aligned mapped address and a valid range.",
+        "A failed sync does not roll back a store; success is not an observed power-loss test.",
+        "Read-only or private mappings do not establish shared-file persistence.",
+        "This is a course note, not a bundled msync manual."
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/1",
       "source": "dist/references.js",
-      "field": "links.behavior.title",
+      "field": "links.msync.title",
       "original": [],
       "replacement": [
-        "Course notes: behavior categories"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/1",
-      "source": "dist/references.js",
-      "field": "links.main.note",
-      "original": [],
-      "replacement": [
-        "Check the supported forms of main and what returning a status means."
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/1",
-      "source": "dist/references.js",
-      "field": "links.main.title",
-      "original": [],
-      "replacement": [
-        "Course notes: main"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/1",
-      "source": "dist/references.js",
-      "field": "links.strings.note",
-      "original": [],
-      "replacement": [
-        "strlen - calculate the length of a string"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/1",
-      "source": "dist/references.js",
-      "field": "links.strings.title",
-      "original": [],
-      "replacement": [
-        "Read strlen(3)"
+        "Course notes: msync(2)"
       ]
     },
     {
@@ -945,7 +910,7 @@
       "original": [],
       "replacement": [
         "No.",
-        "It verifies observed bytes, not survival after a power loss."
+        "It reports the request outcome, not survival after a power loss."
       ]
     },
     {
@@ -955,97 +920,82 @@
       "field": "chapter.exercise.question",
       "original": [],
       "replacement": [
-        "Does a successful file read establish crash durability?"
+        "Does a successful synchronization request establish crash durability?"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "external.behavior.title",
+      "field": "external.msync.title",
       "original": [],
       "replacement": [
-        "C reference: behavior categories"
+        "POSIX synchronization: msync(2)"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "external.main.title",
+      "field": "links.fsync.note",
       "original": [],
       "replacement": [
-        "C reference: main"
+        "Compare an OS synchronization request with C stream flushing; read filesystem-specific limitations."
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "external.strings.title",
+      "field": "links.fsync.title",
       "original": [],
       "replacement": [
-        "C reference: byte strings"
+        "Read fsync(2)"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "links.behavior.note",
+      "field": "links.mmap.note",
       "original": [],
       "replacement": [
-        "Distinguish undefined, unspecified, and implementation-defined behavior."
+        "Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release.",
+        "A mapping does not extend the logical file length."
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "links.behavior.title",
+      "field": "links.mmap.title",
       "original": [],
       "replacement": [
-        "Course notes: behavior categories"
+        "Read mmap(2)"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "links.main.note",
+      "field": "links.msync.note",
       "original": [],
       "replacement": [
-        "Check the supported forms of main and what returning a status means."
+        "Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error.",
+        "Use an aligned mapped address and a valid range.",
+        "A failed sync does not roll back a store; success is not an observed power-loss test.",
+        "Read-only or private mappings do not establish shared-file persistence.",
+        "This is a course note, not a bundled msync manual."
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/2",
       "source": "dist/references.js",
-      "field": "links.main.title",
+      "field": "links.msync.title",
       "original": [],
       "replacement": [
-        "Course notes: main"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/2",
-      "source": "dist/references.js",
-      "field": "links.strings.note",
-      "original": [],
-      "replacement": [
-        "strlen - calculate the length of a string"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/2",
-      "source": "dist/references.js",
-      "field": "links.strings.title",
-      "original": [],
-      "replacement": [
-        "Read strlen(3)"
+        "Course notes: msync(2)"
       ]
     },
     {
@@ -1118,8 +1068,8 @@
       "field": "project.p.13",
       "original": [],
       "replacement": [
-        "Edit the chapter example in Browser Linux and run the command with your changes.",
-        "Keep RUN_ONLY=1 to see changed output instead of checking against the original output."
+        "Transfer both edited example files to the same Browser Linux session before running the edited checker.",
+        "It checks the two literal edited outputs without modifying your files."
       ]
     },
     {
@@ -1141,7 +1091,7 @@
       "field": "project.pre.14",
       "original": [],
       "replacement": [
-        "python3 tools/check_os_mapping.py --compiler gcc"
+        "python3 tools/check_os_mapping.py --compiler gcc --learner-edited"
       ]
     },
     {
@@ -1192,7 +1142,7 @@
       "field": "project.command",
       "original": [],
       "replacement": [
-        "python3 tools/check_os_mapping.py --compiler gcc"
+        "python3 tools/check_os_mapping.py --compiler gcc --learner-edited"
       ]
     },
     {
@@ -1219,11 +1169,23 @@
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/practice",
       "source": "dist/part8.js",
+      "field": "project.reason",
+      "original": [],
+      "replacement": [
+        "Transfer both edited example files to the same Browser Linux session before running the edited checker.",
+        "It checks the two literal edited outputs without modifying your files."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
       "field": "project.tasks.0",
       "original": [],
       "replacement": [
         "Predict the shared file bytes and three rejected requests.",
-        "Edit the written character and compare independently predicted bytes."
+        "In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged."
       ]
     },
     {
@@ -1233,7 +1195,9 @@
       "field": "project.tasks.1",
       "original": [],
       "replacement": [
-        "Predict private and file bytes separately; repeat with a different character.",
+        "Predict private and file bytes separately.",
+        "In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD.",
         "Explain why MAP_PRIVATE is not a durable update."
       ]
     },
@@ -1244,7 +1208,10 @@
       "field": "project.tasks.2",
       "original": [],
       "replacement": [
-        "Run the independent checker with GCC or Clang in Browser Linux; inspect the safe invalid descriptor, sync-failure and private-versus-shared controls."
+        "After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux.",
+        "It compiles copies of your current files and checks both literal edited results without changing them.",
+        "If an output differs, inspect and fix the edit, then rerun.",
+        "The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts."
       ]
     },
     {
@@ -1366,7 +1333,8 @@
       "original": [],
       "replacement": [
         "Predict the shared file bytes and three rejected requests.",
-        "Edit the written character and compare independently predicted bytes."
+        "In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged."
       ]
     },
     {
@@ -1376,7 +1344,9 @@
       "field": "project.li.7",
       "original": [],
       "replacement": [
-        "Predict private and file bytes separately; repeat with a different character.",
+        "Predict private and file bytes separately.",
+        "In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD.",
         "Explain why MAP_PRIVATE is not a durable update."
       ]
     },
@@ -1387,7 +1357,10 @@
       "field": "project.li.8",
       "original": [],
       "replacement": [
-        "Run the independent checker with GCC or Clang in Browser Linux; inspect the safe invalid descriptor, sync-failure and private-versus-shared controls."
+        "After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux.",
+        "It compiles copies of your current files and checks both literal edited results without changing them.",
+        "If an output differs, inspect and fix the edit, then rerun.",
+        "The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts."
       ]
     },
     {
@@ -1469,7 +1442,307 @@
       "field": "line10",
       "original": [],
       "replacement": [
-        "FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-O2\"]"
+        "import tempfile"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line101",
+      "original": [],
+      "replacement": [
+        "        # Execute the learner's actual documented post-edit command from a"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line102",
+      "original": [],
+      "replacement": [
+        "        # disposable copy of the workspace; this tests the separate CLI mode."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line103",
+      "original": [],
+      "replacement": [
+        "        workspace = folder / \"learner\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line104",
+      "original": [],
+      "replacement": [
+        "        tool = workspace / \"tools/check_os_mapping.py\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "        tool.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line106",
+      "original": [],
+      "replacement": [
+        "        shutil.copyfile(__file__, tool)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "        sources = ["
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "            (workspace / \"native/examples/os-mapping-1/main.c\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "             replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 1, 'Y')\")),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "            (workspace / \"native/examples/os-mapping-2/main.c\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "             replace_once(private, \"view[1] = 'X';\", \"view[1] = 'Y';\")),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "        ]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line113",
+      "original": [],
+      "replacement": [
+        "        for path, code in sources:"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "            path.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "            path.write_text(code)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line116",
+      "original": [],
+      "replacement": [
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\", \"native/examples/tests.json\"):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line117",
+      "original": [],
+      "replacement": [
+        "            shutil.copyfile(ROOT / relative, workspace / relative)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line118",
+      "original": [],
+      "replacement": [
+        "        # Follow the same two Run Only commands from the practice, using"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line119",
+      "original": [],
+      "replacement": [
+        "        # the requested compiler in the disposable learner tree."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "ROOT = pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line120",
+      "original": [],
+      "replacement": [
+        "        # The audit itself may run under make check-examples. Do not"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line121",
+      "original": [],
+      "replacement": [
+        "        # inherit its jobserver, print-directory flags or target overrides."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line122",
+      "original": [],
+      "replacement": [
+        "        make_env = os.environ.copy()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line123",
+      "original": [],
+      "replacement": [
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\", \"SANITIZE\", \"KEEP_FILES\"):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line124",
+      "original": [],
+      "replacement": [
+        "            make_env.pop(key, None)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line125",
+      "original": [],
+      "replacement": [
+        "        for example, expected in ((\"os-mapping-1\", changed),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line126",
+      "original": [],
+      "replacement": [
+        "                                  (\"os-mapping-2\", \"private=AYCD file=ABCD\")):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line127",
+      "original": [],
+      "replacement": [
+        "            made = subprocess.run([\"make\", \"example\", \"EXAMPLE=\" + example,"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line128",
+      "original": [],
+      "replacement": [
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line129",
+      "original": [],
+      "replacement": [
+        "                                  cwd=workspace, env=make_env, capture_output=True, text=True, timeout=90)"
       ]
     },
     {
@@ -1479,6 +1752,186 @@
       "field": "line13",
       "original": [],
       "replacement": [
+        "FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-O2\"]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line130",
+      "original": [],
+      "replacement": [
+        "            assert made.returncode == 0 and made.stdout.splitlines()[-1] == expected and not made.stderr"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line131",
+      "original": [],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in sources)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line132",
+      "original": [],
+      "replacement": [
+        "        command = [sys.executable, str(tool), \"--compiler\", args.compiler, \"--learner-edited\"]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line133",
+      "original": [],
+      "replacement": [
+        "        verified = subprocess.run(command, cwd=workspace, capture_output=True, text=True, timeout=150)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line134",
+      "original": [],
+      "replacement": [
+        "        assert (verified.returncode, verified.stdout.strip(), verified.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line135",
+      "original": [],
+      "replacement": [
+        "            0, \"PASS E2.3 documented learner edits; sources unchanged\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line136",
+      "original": [],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in sources)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line137",
+      "original": [],
+      "replacement": [
+        "        # A wrong but in-bounds learner value must not be accepted or replaced."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line138",
+      "original": [],
+      "replacement": [
+        "        wrong = replace_once(sources[0][1], \"edit(fd, length, 1, 'Y')\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line139",
+      "original": [],
+      "replacement": [
+        "                             \"edit(fd, length, 1, 'Z')\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line140",
+      "original": [],
+      "replacement": [
+        "        sources[0][0].write_text(wrong)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line141",
+      "original": [],
+      "replacement": [
+        "        rejected = subprocess.run(command, cwd=workspace, capture_output=True, text=True, timeout=150)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line142",
+      "original": [],
+      "replacement": [
+        "        assert rejected.returncode == 1 and \"Check your X-to-Y edit\" in rejected.stderr"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line143",
+      "original": [],
+      "replacement": [
+        "        assert sources[0][0].read_text() == wrong and sources[1][0].read_text() == sources[1][1]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line144",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 actual learner CLI accepts both edits, rejects wrong bytes, preserves sources\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line147",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line148",
+      "original": [],
+      "replacement": [
+        "    main()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
         "def replace_once(code, old, new):"
       ]
     },
@@ -1486,7 +1939,7 @@
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/practice",
       "source": "tools/check_os_mapping.py",
-      "field": "line14",
+      "field": "line17",
       "original": [],
       "replacement": [
         "    assert code.count(old) == 1, old"
@@ -1496,30 +1949,10 @@
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/practice",
       "source": "tools/check_os_mapping.py",
-      "field": "line15",
-      "original": [],
-      "replacement": [
-        "    return code.replace(old, new)"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
       "field": "line18",
       "original": [],
       "replacement": [
-        "def main():"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
-      "field": "line19",
-      "original": [],
-      "replacement": [
-        "    parser = argparse.ArgumentParser()"
+        "    return code.replace(old, new)"
       ]
     },
     {
@@ -1536,20 +1969,10 @@
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/practice",
       "source": "tools/check_os_mapping.py",
-      "field": "line20",
-      "original": [],
-      "replacement": [
-        "    parser.add_argument(\"--compiler\", default=\"gcc\")"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
       "field": "line21",
       "original": [],
       "replacement": [
-        "    args = parser.parse_args()"
+        "def main():"
       ]
     },
     {
@@ -1559,7 +1982,7 @@
       "field": "line22",
       "original": [],
       "replacement": [
-        "    cc = shlex.split(args.compiler)"
+        "    parser = argparse.ArgumentParser()"
       ]
     },
     {
@@ -1569,7 +1992,7 @@
       "field": "line23",
       "original": [],
       "replacement": [
-        "    with tempfile.TemporaryDirectory(prefix=\"foundry-mapping-\") as name:"
+        "    parser.add_argument(\"--compiler\", default=\"gcc\")"
       ]
     },
     {
@@ -1579,7 +2002,7 @@
       "field": "line24",
       "original": [],
       "replacement": [
-        "        folder = pathlib.Path(name)"
+        "    parser.add_argument(\"--learner-edited\", action=\"store_true\","
       ]
     },
     {
@@ -1589,7 +2012,17 @@
       "field": "line25",
       "original": [],
       "replacement": [
-        "        source, exe = folder / \"main.c\", folder / \"example\""
+        "                        help=\"Verify the two documented X-to-Y edits without modifying source files\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "    args = parser.parse_args()"
       ]
     },
     {
@@ -1599,7 +2032,7 @@
       "field": "line27",
       "original": [],
       "replacement": [
-        "        def run(code):"
+        "    cc = shlex.split(args.compiler)"
       ]
     },
     {
@@ -1609,7 +2042,7 @@
       "field": "line28",
       "original": [],
       "replacement": [
-        "            source.write_text(code)"
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-mapping-\") as name:"
       ]
     },
     {
@@ -1619,7 +2052,7 @@
       "field": "line29",
       "original": [],
       "replacement": [
-        "            subprocess.run(cc + FLAGS + [str(source), \"-o\", str(exe)], check=True, timeout=60)"
+        "        folder = pathlib.Path(name)"
       ]
     },
     {
@@ -1639,17 +2072,7 @@
       "field": "line30",
       "original": [],
       "replacement": [
-        "            proc = subprocess.run([str(exe)], cwd=folder, capture_output=True, text=True, timeout=15)"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
-      "field": "line31",
-      "original": [],
-      "replacement": [
-        "            assert sorted(p.name for p in folder.iterdir()) == [\"example\", \"main.c\"]"
+        "        source, exe = folder / \"main.c\", folder / \"example\""
       ]
     },
     {
@@ -1659,7 +2082,17 @@
       "field": "line32",
       "original": [],
       "replacement": [
-        "            return proc.returncode, proc.stdout.rstrip(\"\\n\"), proc.stderr"
+        "        def run(code):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "            source.write_text(code)"
       ]
     },
     {
@@ -1669,7 +2102,7 @@
       "field": "line34",
       "original": [],
       "replacement": [
-        "        def check(code, expected, status=0):"
+        "            subprocess.run(cc + FLAGS + [str(source), \"-o\", str(exe)], check=True, timeout=60)"
       ]
     },
     {
@@ -1679,7 +2112,17 @@
       "field": "line35",
       "original": [],
       "replacement": [
-        "            assert run(code) == (status, expected, \"\")"
+        "            proc = subprocess.run([str(exe)], cwd=folder, capture_output=True, text=True, timeout=15)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "            assert sorted(p.name for p in folder.iterdir()) == [\"example\", \"main.c\"]"
       ]
     },
     {
@@ -1689,17 +2132,7 @@
       "field": "line37",
       "original": [],
       "replacement": [
-        "        shared = (ROOT / \"native/examples/os-mapping-1/main.c\").read_text()"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
-      "field": "line38",
-      "original": [],
-      "replacement": [
-        "        private = (ROOT / \"native/examples/os-mapping-2/main.c\").read_text()"
+        "            return proc.returncode, proc.stdout.rstrip(\"\\n\"), proc.stderr"
       ]
     },
     {
@@ -1709,7 +2142,7 @@
       "field": "line39",
       "original": [],
       "replacement": [
-        "        original = \"bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\""
+        "        def check(code, expected, status=0):"
       ]
     },
     {
@@ -1719,7 +2152,7 @@
       "field": "line4",
       "original": [],
       "replacement": [
-        "import pathlib"
+        "import os"
       ]
     },
     {
@@ -1729,17 +2162,7 @@
       "field": "line40",
       "original": [],
       "replacement": [
-        "        changed = \"bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\""
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
-      "field": "line41",
-      "original": [],
-      "replacement": [
-        "        check(shared, original)"
+        "            assert run(code) == (status, expected, \"\")"
       ]
     },
     {
@@ -1749,7 +2172,7 @@
       "field": "line42",
       "original": [],
       "replacement": [
-        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 1, 'Y')\"), changed)"
+        "        shared = (ROOT / \"native/examples/os-mapping-1/main.c\").read_text()"
       ]
     },
     {
@@ -1759,7 +2182,7 @@
       "field": "line43",
       "original": [],
       "replacement": [
-        "        # Instrument the actual mmap call site: rejected lengths and indices"
+        "        private = (ROOT / \"native/examples/os-mapping-2/main.c\").read_text()"
       ]
     },
     {
@@ -1769,7 +2192,7 @@
       "field": "line44",
       "original": [],
       "replacement": [
-        "        # must never reach it. Only the valid edit maps."
+        "        original = \"bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\""
       ]
     },
     {
@@ -1779,7 +2202,7 @@
       "field": "line45",
       "original": [],
       "replacement": [
-        "        counted = replace_once(shared, \"static int edit(\", \"static unsigned maps;\\nstatic int edit(\")"
+        "        changed = \"bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\""
       ]
     },
     {
@@ -1789,7 +2212,7 @@
       "field": "line46",
       "original": [],
       "replacement": [
-        "        counted = replace_once(counted, \"char *bytes = mmap(\", \"++maps;\\n    char *bytes = mmap(\")"
+        "        if args.learner_edited:"
       ]
     },
     {
@@ -1799,7 +2222,7 @@
       "field": "line47",
       "original": [],
       "replacement": [
-        "        counted = replace_once(counted, \"if (!zero && !outside && !oversize && ok &&\","
+        "            # Compile copies of the current files, not generated mutations."
       ]
     },
     {
@@ -1809,7 +2232,7 @@
       "field": "line48",
       "original": [],
       "replacement": [
-        "                               \"if (maps == 1 && !zero && !outside && !oversize && ok &&\")"
+        "            # This mode is meaningful after the two documented edits."
       ]
     },
     {
@@ -1819,7 +2242,7 @@
       "field": "line49",
       "original": [],
       "replacement": [
-        "        check(counted, original)"
+        "            for label, code, expected in ["
       ]
     },
     {
@@ -1829,7 +2252,7 @@
       "field": "line5",
       "original": [],
       "replacement": [
-        "import shlex"
+        "import pathlib"
       ]
     },
     {
@@ -1839,7 +2262,7 @@
       "field": "line50",
       "original": [],
       "replacement": [
-        "        # Valid first and last index, independent readback rather than trusting edit()."
+        "                (\"os-mapping-1\", shared, changed),"
       ]
     },
     {
@@ -1849,7 +2272,7 @@
       "field": "line51",
       "original": [],
       "replacement": [
-        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 0, 'X')\"),"
+        "                (\"os-mapping-2\", private, \"private=AYCD file=ABCD\"),"
       ]
     },
     {
@@ -1859,7 +2282,7 @@
       "field": "line52",
       "original": [],
       "replacement": [
-        "              \"bytes=XBCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\")"
+        "            ]:"
       ]
     },
     {
@@ -1869,7 +2292,7 @@
       "field": "line53",
       "original": [],
       "replacement": [
-        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, length - 1, 'X')\"),"
+        "                actual = run(code)"
       ]
     },
     {
@@ -1879,7 +2302,7 @@
       "field": "line54",
       "original": [],
       "replacement": [
-        "              \"bytes=ABCX zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\")"
+        "                if actual != (0, expected, \"\"):"
       ]
     },
     {
@@ -1889,7 +2312,7 @@
       "field": "line55",
       "original": [],
       "replacement": [
-        "        # Wrong but in-range store; no access outside mappings."
+        "                    raise SystemExit(f\"{label}: expected {expected!r}, observed {actual!r}. \""
       ]
     },
     {
@@ -1899,7 +2322,7 @@
       "field": "line56",
       "original": [],
       "replacement": [
-        "        assert run(replace_once(shared, \"bytes[index] = value;\", \"bytes[0] = value;\")) != (0, original, \"\")"
+        "                                     \"Check your X-to-Y edit. Your source files were not changed.\")"
       ]
     },
     {
@@ -1909,17 +2332,17 @@
       "field": "line57",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2.3 shared mapping original/edit and bounded rejections\")"
+        "            print(\"PASS E2.3 documented learner edits; sources unchanged\")"
       ]
     },
     {
       "chapter": "os-mapping",
       "route": "#/chapter/os-mapping/practice",
       "source": "tools/check_os_mapping.py",
-      "field": "line59",
+      "field": "line58",
       "original": [],
       "replacement": [
-        "        # Invalid descriptor fails fstat, and a valid descriptor with an"
+        "            return"
       ]
     },
     {
@@ -1929,7 +2352,7 @@
       "field": "line6",
       "original": [],
       "replacement": [
-        "import subprocess"
+        "import shlex"
       ]
     },
     {
@@ -1939,7 +2362,7 @@
       "field": "line60",
       "original": [],
       "replacement": [
-        "        # unaligned offset fails mmap before any pointer is accessed."
+        "        # Maintainer audit: expects pristine lesson sources."
       ]
     },
     {
@@ -1949,7 +2372,7 @@
       "field": "line61",
       "original": [],
       "replacement": [
-        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(-1, length, 1, 'X')\"), \"\", 3)"
+        "        check(shared, original)"
       ]
     },
     {
@@ -1959,7 +2382,7 @@
       "field": "line62",
       "original": [],
       "replacement": [
-        "        check(replace_once(shared, \"MAP_SHARED, fd, 0);\", \"MAP_SHARED, fd, 1);\"), \"\", 3)"
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 1, 'Y')\"), changed)"
       ]
     },
     {
@@ -1969,7 +2392,7 @@
       "field": "line63",
       "original": [],
       "replacement": [
-        "        # POSIX rejects combining synchronous and asynchronous modes."
+        "        # Instrument the actual mmap call site: rejected lengths and indices"
       ]
     },
     {
@@ -1979,7 +2402,7 @@
       "field": "line64",
       "original": [],
       "replacement": [
-        "        sync_fail = replace_once(shared, \"MS_SYNC) == 0;\", \"MS_SYNC | MS_ASYNC) == 0;\")"
+        "        # must never reach it. Only the valid edit maps."
       ]
     },
     {
@@ -1989,7 +2412,7 @@
       "field": "line65",
       "original": [],
       "replacement": [
-        "        check(sync_fail, \"\", 3)"
+        "        counted = replace_once(shared, \"static int edit(\", \"static unsigned maps;\\nstatic int edit(\")"
       ]
     },
     {
@@ -1999,7 +2422,7 @@
       "field": "line66",
       "original": [],
       "replacement": [
-        "        # Don't convert failure into success. Use an explicit failure oracle."
+        "        counted = replace_once(counted, \"char *bytes = mmap(\", \"++maps;\\n    char *bytes = mmap(\")"
       ]
     },
     {
@@ -2009,7 +2432,7 @@
       "field": "line67",
       "original": [],
       "replacement": [
-        "        masked = replace_once(sync_fail, \"return synced && unmapped;\", \"(void)synced; return unmapped;\")"
+        "        counted = replace_once(counted, \"if (!zero && !outside && !oversize && ok &&\","
       ]
     },
     {
@@ -2019,7 +2442,7 @@
       "field": "line68",
       "original": [],
       "replacement": [
-        "        assert run(masked)[0] == 0"
+        "                               \"if (maps == 1 && !zero && !outside && !oversize && ok &&\")"
       ]
     },
     {
@@ -2029,7 +2452,7 @@
       "field": "line69",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2.3 actual mapping and synchronization failures\")"
+        "        check(counted, original)"
       ]
     },
     {
@@ -2039,7 +2462,17 @@
       "field": "line7",
       "original": [],
       "replacement": [
-        "import tempfile"
+        "import shutil"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line70",
+      "original": [],
+      "replacement": [
+        "        # Valid first and last index, independent readback rather than trusting edit()."
       ]
     },
     {
@@ -2049,7 +2482,7 @@
       "field": "line71",
       "original": [],
       "replacement": [
-        "        check(private, \"private=AXCD file=ABCD\")"
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 0, 'X')\"),"
       ]
     },
     {
@@ -2059,7 +2492,7 @@
       "field": "line72",
       "original": [],
       "replacement": [
-        "        check(replace_once(private, \"view[1] = 'X';\", \"view[1] = 'Y';\"), \"private=AYCD file=ABCD\")"
+        "              \"bytes=XBCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\")"
       ]
     },
     {
@@ -2069,7 +2502,7 @@
       "field": "line73",
       "original": [],
       "replacement": [
-        "        shared_view = replace_once(private, \"MAP_PRIVATE\", \"MAP_SHARED\")"
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, length - 1, 'X')\"),"
       ]
     },
     {
@@ -2079,7 +2512,7 @@
       "field": "line74",
       "original": [],
       "replacement": [
-        "        shared_view = replace_once(shared_view, \"int unmapped = munmap(view, length) == 0;\","
+        "              \"bytes=ABCX zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\")"
       ]
     },
     {
@@ -2089,7 +2522,7 @@
       "field": "line75",
       "original": [],
       "replacement": [
-        "                                   \"int synced = msync(view, length, MS_SYNC) == 0;\\n\""
+        "        # Wrong but in-range store; no access outside mappings."
       ]
     },
     {
@@ -2099,7 +2532,7 @@
       "field": "line76",
       "original": [],
       "replacement": [
-        "                                   \"            int unmapped = munmap(view, length) == 0;\\n\""
+        "        assert run(replace_once(shared, \"bytes[index] = value;\", \"bytes[0] = value;\")) != (0, original, \"\")"
       ]
     },
     {
@@ -2109,17 +2542,7 @@
       "field": "line77",
       "original": [],
       "replacement": [
-        "                                   \"            if (!synced) unmapped = 0;\")"
-      ]
-    },
-    {
-      "chapter": "os-mapping",
-      "route": "#/chapter/os-mapping/practice",
-      "source": "tools/check_os_mapping.py",
-      "field": "line78",
-      "original": [],
-      "replacement": [
-        "        check(shared_view, \"private=AXCD file=AXCD\")"
+        "        print(\"PASS E2.3 shared mapping original/edit and bounded rejections\")"
       ]
     },
     {
@@ -2129,7 +2552,37 @@
       "field": "line79",
       "original": [],
       "replacement": [
-        "        print(\"PASS E2.3 private original/edit and shared discriminator\")"
+        "        # Invalid descriptor fails fstat, and a valid descriptor with an"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "import sys"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "        # unaligned offset fails mmap before any pointer is accessed."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(-1, length, 1, 'X')\"), \"\", 3)"
       ]
     },
     {
@@ -2139,7 +2592,7 @@
       "field": "line82",
       "original": [],
       "replacement": [
-        "if __name__ == \"__main__\":"
+        "        check(replace_once(shared, \"MAP_SHARED, fd, 0);\", \"MAP_SHARED, fd, 1);\"), \"\", 3)"
       ]
     },
     {
@@ -2149,7 +2602,67 @@
       "field": "line83",
       "original": [],
       "replacement": [
-        "    main()"
+        "        # POSIX rejects combining synchronous and asynchronous modes."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "        sync_fail = replace_once(shared, \"MS_SYNC) == 0;\", \"MS_SYNC | MS_ASYNC) == 0;\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "        check(sync_fail, \"\", 3)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line86",
+      "original": [],
+      "replacement": [
+        "        # Don't convert failure into success. Use an explicit failure oracle."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line87",
+      "original": [],
+      "replacement": [
+        "        masked = replace_once(sync_fail, \"return synced && unmapped;\", \"(void)synced; return unmapped;\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line88",
+      "original": [],
+      "replacement": [
+        "        assert run(masked)[0] == 0"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line89",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 actual mapping and synchronization failures\")"
       ]
     },
     {
@@ -2159,7 +2672,97 @@
       "field": "line9",
       "original": [],
       "replacement": [
-        "ROOT = pathlib.Path(__file__).resolve().parent.parent"
+        "import subprocess"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line91",
+      "original": [],
+      "replacement": [
+        "        check(private, \"private=AXCD file=ABCD\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line92",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(private, \"view[1] = 'X';\", \"view[1] = 'Y';\"), \"private=AYCD file=ABCD\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line93",
+      "original": [],
+      "replacement": [
+        "        shared_view = replace_once(private, \"MAP_PRIVATE\", \"MAP_SHARED\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line94",
+      "original": [],
+      "replacement": [
+        "        shared_view = replace_once(shared_view, \"int unmapped = munmap(view, length) == 0;\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line95",
+      "original": [],
+      "replacement": [
+        "                                   \"int synced = msync(view, length, MS_SYNC) == 0;\\n\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line96",
+      "original": [],
+      "replacement": [
+        "                                   \"            int unmapped = munmap(view, length) == 0;\\n\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line97",
+      "original": [],
+      "replacement": [
+        "                                   \"            if (!synced) unmapped = 0;\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line98",
+      "original": [],
+      "replacement": [
+        "        check(shared_view, \"private=AXCD file=AXCD\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line99",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 private original/edit and shared discriminator\")"
       ]
     },
     {
