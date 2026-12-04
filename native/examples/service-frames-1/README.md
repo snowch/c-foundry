@@ -2,11 +2,11 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 70.1 Split a validated request frame
+## 73.1 Split a validated request frame
 
 An arbitrary stream read need not contain a complete frame.
 
-Revisit E3 local stream framing (os-ipc/2) and partial I/O in [file descriptors](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/2). The actual service header has two big-endian octets and payload 1..128, distinct from the prerequisite small one-byte frame. One complete SQL SELECT has 34 bytes. Keep one decoder per stream; the first call consumes only a header part or partial body, the next publishes complete copied text. The learner must retain unconsumed following bytes. Complete the learner module at [checkpoint 16](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-sixteen). This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source.
+Revisit E3 local stream framing (os-ipc/2) and partial I/O in [file descriptors](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/2). Supported codec targets have CHAR_BIT=8 and uint32_t. The actual service header has two big-endian octets and payload 1..128, distinct from the prerequisite small one-byte frame. One complete SQL SELECT has 34 bytes. Keep one decoder per stream; the first call consumes only a header part or partial body, the next publishes complete copied text. The learner must retain unconsumed following bytes. Complete the learner module at [checkpoint 16](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-sixteen). This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source.
 
 ### main.c
 

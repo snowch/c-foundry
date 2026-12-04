@@ -10,12 +10,12 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 4. Build data structures in C | 5 | 28 | 38 | 2372 |
 | 5. Build TinyDB | 5 | 27 | 38 | 2015 |
 | 6. Make the database faster and more reliable | 5 | 32 | 42 | 2290 |
-| 7. Writing portable C | 7 | 33 | 48 | 3381 |
+| 7. Writing portable C | 7 | 33 | 48 | 3447 |
 | 8. Concurrency in C | 6 | 18 | 30 | 2046 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
-| 11. Advanced TinyDB | 13 | 39 | 65 | 3815 |
-| **Total** | **69** | **286** | **434** | **25866** |
+| 11. Advanced TinyDB | 18 | 54 | 90 | 4861 |
+| **Total** | **74** | **301** | **459** | **26978** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -53,8 +53,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [30. Final project: ship your database](chapter-30.json) | 10 | 605 |
 | [31. How C has evolved](chapter-31.json) | 5 | 329 |
 | [32. What C guarantees](chapter-32.json) | 13 | 833 |
-| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 886 |
-| [34. TinyDB portability audit](chapter-34.json) | 7 | 814 |
+| [33. Portable files, text, and platform interfaces](chapter-33.json) | 11 | 919 |
+| [34. TinyDB portability audit](chapter-34.json) | 7 | 847 |
 | [35. Advanced declarations and qualifiers](chapter-35.json) | 4 | 147 |
 | [36. Owned flexible objects and explicit representations](chapter-36.json) | 4 | 115 |
 | [37. Typed interfaces and composition](chapter-37.json) | 4 | 257 |
@@ -89,13 +89,19 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [66. Joined analytics on immutable snapshots](chapter-66.json) | 4 | 204 |
 | [67. Snapshots and versioned records](chapter-67.json) | 5 | 335 |
 | [68. Recovery and maintenance](chapter-68.json) | 5 | 657 |
-| [69. Performance and reliability](chapter-69.json) | 5 | 326 |
+| [69. Retained versions and pin ownership](chapter-69.json) | 5 | 195 |
+| [70. Journal bytes and independent recovery](chapter-70.json) | 5 | 188 |
+| [71. Verified checkpoint and continued replay](chapter-71.json) | 4 | 150 |
+| [72. Performance and reliability](chapter-72.json) | 5 | 326 |
+| [73. Bounded TinyDB wire frames](chapter-73.json) | 5 | 208 |
+| [74. Bounded local TinyDB service](chapter-74.json) | 6 | 305 |
 
 ## Other audited surfaces
 
 - [Advanced C declarations, representation and interfaces](advanced-c-editorial-decisions.md): chapters 35–37; defined C17 examples, independent outputs, compile-only diagnostics, actual separate objects and library linkage. [Exact E1 delta](curriculum-advanced-c-delta.json).
 - [POSIX process lifecycle](os-processes-editorial-decisions.md): chapter 38; actual local process, pipe bytes, child status, controlled failures and explicit runtime boundary. [Exact E2.1 delta](curriculum-os-processes-delta.json).
 - [POSIX descriptor I/O](os-fd-io-editorial-decisions.md): chapter 39; actual bounded pipe, short reads and explicit partial/error write adapter. [Exact E2.2 delta](curriculum-os-fd-io-delta.json).
+- [Retained versions and verified journal](tinydb-f4-provisional.md): checkpoints 14/15, bounded pin/history, actual same-owner typed journal and independent complete recovery/readback. [Exact provisional curriculum delta](curriculum-tinydb-journal-delta.json).
 - [Typed selection and joins](typed-operators-editorial-decisions.md): Part 11 checkpoint 11, actual typed app actions, nested/merge/hash joins and controlled native evidence. [Exact provisional curriculum delta](curriculum-typed-operators-delta.json).
 - [Composed column ranges and aggregates](column-analytics-editorial-decisions.md): Part 11, checkpoint 10, independently checked actual learner collaboration, exact unsigned aggregates and source-level work counts. [Exact curriculum delta](curriculum-column-analytics-delta.json).
 - [Dedicated SIMD foundations](../simd-foundations-coverage.md): current chapters 42–45, with separate literal C oracle, actual compiler invocations, modeled traces and transfer checks.
@@ -103,19 +109,19 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 52–54; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
 - [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): current chapters 49–51, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 7381 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+- [Manual and reference navigation](shared-manual-navigation.json): 7743 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
-- [Landing and part hubs](shared-course-hubs.json): 3028 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
+- [Landing and part hubs](shared-course-hubs.json): 3173 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 
 - [Setup and Linux guide](shared-setup.json): 161 current fields across setup, guide, README and actual runtime command sources. See [contextual decisions and live evidence](setup-editorial-decisions.md).
 
-- [Browser Linux source editor](shared-linux-source.json): 7722 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
+- [Browser Linux source editor](shared-linux-source.json): 8184 current fields across actual launch commands, source selection, markup, browser storage, import, reset and focus states. See [contextual decisions](linux-source-editorial-decisions.md). Terminal/archive and app-status controls remain separate.
 
 - [Command workspace](shared-workspace.json): 350 current fields across actual route labels, authored runtime templates, deterministic handler/storage fixtures and exported bytes. See [contextual decisions](workspace-editorial-decisions.md).
 
-- [Course navigation and breadcrumbs](shared-navigation.json): 24839 current fields across 785 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
+- [Course navigation and breadcrumbs](shared-navigation.json): 26170 current fields across 821 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
-- [TinyDB capstone / checkpoints 1–11](tinydb-capstone.json): 8048 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column/analytics/operators starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
+- [TinyDB capstone / checkpoints 1–11](tinydb-capstone.json): 9786 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column/analytics/operators starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
 - [Optional ThreadSanitizer reading](shared-tsan.json): 112 current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).
 

@@ -43,7 +43,9 @@
     "chapter4": "Run exact native and inline edits, independent checker and explicit protocol constraints.",
     "f1": "Teach the actual bounded column composition, independent row oracle, exact aggregate presence and fresh action; no hardware speed claim. Navigation changes preserve semantic lesson identity.",
     "f2": "Update current route order and chapter ordinal after inserting the coherent typed operator sequence; keep prior authored wording and historical original sentences.",
-    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim."
+    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim.",
+    "f4": "Preserve prior historical original sentences; reconcile actual runner/navigation changes from adding F4.",
+    "f5": "Verify actual bounded local stream codec, same journal owner, literal request and response data, separate acknowledgement and publication, selected learner source and no remote/production guarantee."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -53,7 +55,9 @@
     "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
     "f1": "Original and isolated edit results are independently specified in tests/tinydb-analytics-browser.cjs and tools/check_tinydb_analytics.py; native modules, portable branch and current links are checked separately.",
     "f2": "Provisional F1 dependency: actual selected operators.c, independent row/pair caller and collaborators, native transfer outputs, generated mirrors and focused browser regression; exact integrated review/hosted gates remain mandatory.",
-    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
+    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates.",
+    "f4": "Exact native learner/reference and actual same-owner checks; independent row/byte fixtures, original/edited illustrations and transfer marker regression. Provisional F3 dependency, final accepted-base and hosted verification mandatory.",
+    "f5": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
   },
   "fields": [
     {"route":"#/chapter/maintenance","source":"dist/part9.js","field":"intro","severity":"moderate","rationale":"chapter0","evidence":"navigation","items":[["s1","rewrite","Make recovery work with snapshots, log positions, and reusable storage without freeing data that remains referenced.","Maintain ordered recovery and safe storage reuse."],["a2","add",null,"Replay a typed log suffix from a known committed checkpoint, verify an actual isolated POSIX checkpoint publication before retiring the old log, and separate page integrity from generation-tagged reachability and reader/log pins."],["a3","add",null,"These bounded fixtures are not a complete crash-recovery or concurrent allocator implementation."]]},
@@ -245,7 +249,7 @@
     {"route":"#/chapter/maintenance/practice","source":"dist/readings.js","field":"project.label.28","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"Mark practice complete"]]},
     {"route":"#/chapter/maintenance/practice","source":"dist/readings.js","field":"project.nav.30.aria-label","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"Lesson sequence"]]},
     {"route":"#/chapter/maintenance/practice","source":"dist/readings.js","field":"project.a.31","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"PreviousFree-page reuse, compaction, and integrity checking"]]},
-    {"route":"#/chapter/maintenance/practice","source":"dist/readings.js","field":"project.a.32","severity":"moderate","rationale":"f3","evidence":"f3","items":[["a1","add",null,"Next lesson · Chapter 69Concurrent workloads and contention measurements"]]},
+    {"route":"#/chapter/maintenance/practice","source":"dist/readings.js","field":"project.a.32","severity":"moderate","rationale":"f4","evidence":"f4","items":[["a1","add",null,"Next lesson · Chapter 69Retain complete generation copies"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/check_checkpoint_fixture.py","field":"line1","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"#!/usr/bin/env python3"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/check_checkpoint_fixture.py","field":"line2","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"\"\"\"Check independent expected bytes of the isolated SNP1/WAL teaching files.\"\"\""]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/check_checkpoint_fixture.py","field":"line3","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"import argparse"]]},
@@ -529,7 +533,7 @@
     {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line96","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"    print('make example EXAMPLE=values-1  Compare the example with its original output')"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line97","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"    print('make example EXAMPLE=values-1 RUN_ONLY=1  Print the result of the current source')"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line98","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"    print('make project PROJECT=record-store  Run your Part 2 project checks')"]]},
-    {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line99","severity":"moderate","rationale":"f3","evidence":"f3","items":[["a1","add",null,"    print('make check-examples        Compile and run all 286 authored programs')"]]},
+    {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line99","severity":"moderate","rationale":"f5","evidence":"f5","items":[["a1","add",null,"    print('make check-examples        Compile and run all 301 authored programs')"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line100","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"    print('make debug-lab LAB=basics   Optional GDB investigation; use LAB=tinydb for repair')"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line101","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"    print('make debug-gdb LAB=basics   Launch the guided GDB session')"]]},
     {"route":"#/chapter/maintenance/practice","source":"tools/lab.py","field":"line102","severity":"moderate","rationale":"chapter4","evidence":"practice","items":[["a1","add",null,"    print('make debug-check LAB=basics  Run student regression checks (initially fail)')"]]},

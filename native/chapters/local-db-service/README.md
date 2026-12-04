@@ -1,4 +1,4 @@
-# Chapter 71: Bounded local TinyDB service
+# Chapter 74: Bounded local TinyDB service
 
 Part 11: Advanced TinyDB. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Add the final actual bounded local service over the same journaled single writer
 - Run finite local socketpair and IPv4 loopback comparisons with explicit shutdown.
 - Distinguish acknowledgement, BUSY and committed-state uncertainty after I/O failure.
 
-## 71.1 Dispatch SQL through the same journal owner
+## 74.1 Dispatch SQL through the same journal owner
 
 Dispatch existing SQL without bypassing the owner.
 
@@ -210,7 +210,7 @@ make example EXAMPLE=local-db-service-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 71.2 Serve one real local stream
+## 74.2 Serve one real local stream
 
 A real socketpair carries the exact framed request and response.
 
@@ -416,7 +416,7 @@ make example EXAMPLE=local-db-service-2 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 71.3 Serve two local clients with explicit ownership
+## 74.3 Serve two local clients with explicit ownership
 
 Two real local clients observe committed state, not an unbounded daemon.
 
@@ -607,7 +607,7 @@ Output:
 clients=2 replies=1,1 same=1 score=10
 ```
 
-Both copied SELECT responses contain the same committed row, independent of thread scheduling. The local listener closes before worker processing.
+Both copied SELECT responses contain the same committed row, independent of thread scheduling. The local listener closes before worker processing. Exceptional early returns in this standalone comparison rely on process-exit descriptor reclamation; the actual library explicitly closes its accepted descriptors.
 
 **Watch for:** Localhost and finite fixture do not imply production security. A port number is not a message boundary, and readiness does not mean a complete frame.
 
@@ -645,7 +645,7 @@ make example EXAMPLE=local-db-service-3 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 71.4 Separate acknowledgement from committed state
+## 74.4 Commit versus reply delivery
 
 A missing acknowledgement is not a rollback.
 
@@ -813,7 +813,7 @@ requests=1 complete_replies=0 generation=1 row=8,Lin,10
 
 The request was complete before peer close. Actual writer commits one generation, but no complete reply reaches the peer. A separately copied SELECT sees the row.
 
-**Watch for:** A failed response is not a new DB failure status and cannot undo already published journal state. Exactly-once delivery is not established.
+**Watch for:** A failed response is not a new DB failure status and cannot undo already published journal state. An unexpected owner failure after admission may leave a ticket or outcome unresolved; WIRE_ERROR is not rollback proof. Exactly-once delivery is not established.
 
 **Check:** After response transfer fails, what does the client know?
 

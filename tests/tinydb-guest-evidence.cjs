@@ -20,6 +20,9 @@ const restoredModules = [
  ['tinydb-operators', 'operators.c', 'operators verification edit'],
  ['tinydb-transaction', 'transaction.c', 'transaction verification edit'],
  ['tinydb-coordinator', 'coordinator.c', 'coordinator verification edit'],
+ ['tinydb-versions', 'versions.c', 'versions verification edit'],
+ ['tinydb-journal', 'journal.c', 'journal verification edit'],
+ ['tinydb-service', 'service.c', 'service verification edit'],
 ];
 
 async function runTinydbStage(send, frame, report, label, body, timeout, fields = {}, file = 'test-results/tinydb-framed-guest.json', verify = () => {}) {
@@ -292,8 +295,59 @@ async function verifyCheckpoint12(send,frame,report,file='test-results/tinydb-ch
 async function verifyCheckpoint13(send,frame,report,file='test-results/tinydb-checkpoint13-framed-guest.json'){
  return verifyF3Checkpoint(send,frame,report,13,'coordinator',assertCoordinatorStarter,assertCoordinatorJourney,file);
 }
+const versionsOutput=[
+ 'versions: pins g0/g1 sums170/179; full g2 sum180; release/reclaim then g3 sum181',
+ 'PASS TinyDB checkpoint 14: retained full generations, two pins, horizon, stale handles and atomic staging'
+];
+const journalOutput=[
+ 'journal bytes: literal 47 TDL1 bytes; replay complete/short/open offsets 4,19,34,44,44,47',
+ 'checkpoint: actual verified 24-byte candidate; old 47-byte log retained, in-memory reset 4; suffix22 generation3',
+ 'PASS TinyDB checkpoint 15: actual TDL1 encoding, independent recovery, failed checkpoint preservation and verified base selection'
+];
+const journalOwnerOutput=[
+ 'PASS actual F3 drain/join/destroy, owned generation1 handoff, journal generation2 and verified base; no second live owner',
+ 'PASS same F3 worker/lock journal mode: g0/g1 pins, version/log-full preserve publication, reclaim g3, quiesced verified checkpoint'
+];
+function assertVersionsJourney(lines){assert.deepEqual(lines.filter(x=>/^(versions:|PASS TinyDB checkpoint 14)/.test(x)),versionsOutput);}
+function assertJournalJourney(lines){assert.deepEqual(lines.filter(x=>/^(journal bytes:|checkpoint:|PASS TinyDB checkpoint 15)/.test(x)),journalOutput);}
+function assertJournalOwnerJourney(lines){assert.deepEqual(lines.filter(x=>/^(PASS actual F3 drain|PASS same F3 worker)/.test(x)),journalOwnerOutput);}
+function assertVersionsStarter(lines){assert.ok(lines.some(x=>x.startsWith('FAIL line ')&&x.includes('db_versions_init(&initial,UINTMAX_MAX,&s).code==VERSION_OK')));}
+function assertJournalStarter(lines){assert.ok(lines.some(x=>x.startsWith('FAIL line ')&&x.includes('db_journal_init(&initial,"base.tdb",DB_RECOVERY_LOG_MAX,UINTMAX_MAX,&journal).code==JOURNAL_OK')));}
+async function verifyCheckpoint14(send,frame,report,file='test-results/tinydb-checkpoint14-framed-guest.json'){
+ return verifyF3Checkpoint(send,frame,report,14,'versions',assertVersionsStarter,assertVersionsJourney,file);
+}
+async function verifyCheckpoint15(send,frame,report,file='test-results/tinydb-checkpoint15-framed-guest.json'){
+ return verifyF3Checkpoint(send,frame,report,15,'journal',assertJournalStarter,assertJournalJourney,file);
+}
+// No independent new learner module for the optional owner target. It compiles
+// the same previously edited coordinator.c in journal mode, plus both new
+// edited sources. Keep actual reference and learner targets for each compiler.
+async function verifyJournalOwner(send,frame,report,file='test-results/tinydb-journal-owner-framed-guest.json'){
+ for(const cc of ['gcc','clang']){
+  await runTinydbStage(send,frame,report,'journal_owner_reference_'+cc,`make project PROJECT=tinydb-journal-owner REFERENCE=1 CC=${cc}`,240000,
+   {project:'tinydb-journal-owner',phase:'reference',compiler:cc},file,assertJournalOwnerJourney);
+  await runTinydbStage(send,frame,report,'journal_owner_edited_'+cc,`make project PROJECT=tinydb-journal-owner CC=${cc}`,240000,
+   {project:'tinydb-journal-owner',phase:'edited',compiler:cc},file,assertJournalOwnerJourney);
+ }
+}
+const serviceOutput=[
+ 'service codec: all 1..128 lengths and every split, coalesced frames, exact SELECT bytes, status and rejection preservation',
+ 'service streams: local socketpair + IPv4 loopback, 1-byte I/O/EINTR/EAGAIN, two clients, literal replies, journal replay and verified restart generation=1',
+ 'service capacity: reserved queue pressure and journal full => BUSY; actual table full => DB_FULL; no mutation on rejection',
+ 'service failures: zero/partial response EPIPE leaves generation=2 and no complete acknowledgements; invalid length, clean EOF and bounded timeout dispatch nothing',
+ 'PASS TinyDB checkpoint 16: bounded local stream service, actual journal owner and verified restart'
+];
+function assertServiceJourney(lines){
+ assert.deepEqual(lines.filter(line=>/^(service codec:|service streams:|service capacity:|service failures:|PASS TinyDB checkpoint 16)/.test(line)),serviceOutput,'Exact local service and journal restart outcomes');
+}
+function assertServiceStarter(lines){
+ assert.ok(lines.some(line=>line.startsWith('FAIL line ')&&line.includes('used==cut')),'Service starter must fail intended portable frame contract');
+}
+async function verifyCheckpoint16(send,frame,report,file='test-results/tinydb-checkpoint16-framed-guest.json'){
+ return verifyF3Checkpoint(send,frame,report,16,'service',assertServiceStarter,assertServiceJourney,file);
+}
 async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
- // Preserve existing per-stage bounds and the full thirteen-module sequence.
+ // Preserve existing per-stage bounds and the full fifteen-module sequence.
  for (const [project, source, edit] of restoredModules) {
   const reference=source==='column.c'?'column-portable.c':source;
   const content=await fs.readFile('native/projects/tinydb/.reference/'+reference,'utf8');
@@ -302,8 +356,10 @@ async function verifyRestoredTinydb(send, frame, report, file='test-results/tiny
  }
  if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
-  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:project==='tinydb-transaction'?assertTransactionJourney:project==='tinydb-coordinator'?assertCoordinatorJourney:undefined);
+  await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:project==='tinydb-analytics'?assertAnalyticsJourney:project==='tinydb-operators'?assertOperatorsJourney:project==='tinydb-transaction'?assertTransactionJourney:project==='tinydb-coordinator'?assertCoordinatorJourney:project==='tinydb-versions'?assertVersionsJourney:project==='tinydb-journal'?assertJournalJourney:project==='tinydb-service'?assertServiceJourney:undefined);
+  if(project==='tinydb-journal')await runTinydbStage(send,frame,report,'restored_contract_tinydb-journal-owner','make project PROJECT=tinydb-journal-owner CC=gcc',240000,{project:'tinydb-journal-owner',phase:'contract'},file,assertJournalOwnerJourney);
  }
+
 }
 
-module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter,assertOperatorsJourney,assertOperatorsStarter,assertTransactionJourney,assertTransactionStarter,assertCoordinatorJourney,assertCoordinatorStarter};
+module.exports={restoredModules,runTinydbStage,verifyCheckpoint7,verifyCheckpoint8,verifyCheckpoint9,verifyCheckpoint10,verifyCheckpoint11,verifyCheckpoint12,verifyCheckpoint13,verifyCheckpoint14,verifyCheckpoint15,verifyJournalOwner,verifyCheckpoint16,verifyRestoredTinydb,assertRecoveryReference,assertRecoveryEdited,assertAppJourney,assertAppStarter,assertColumnJourney,assertColumnStarter,assertColumnReference,columnReferenceCommand,assertAnalyticsJourney,assertAnalyticsStarter,assertOperatorsJourney,assertOperatorsStarter,assertTransactionJourney,assertTransactionStarter,assertCoordinatorJourney,assertCoordinatorStarter,assertVersionsJourney,assertJournalJourney,assertJournalOwnerJourney,assertVersionsStarter,assertJournalStarter,assertServiceStarter,assertServiceJourney};

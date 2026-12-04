@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 71.1 Dispatch SQL through the same journal owner
+## 74.1 Dispatch SQL through the same journal owner
 
 Dispatch existing SQL without bypassing the owner.
 

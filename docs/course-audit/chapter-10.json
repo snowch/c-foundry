@@ -77,7 +77,9 @@
     "chapter8": "Verify the binary-record project’s launch, native source, fixtures and runner feedback.",
     "part2-error-contract": "Check each documented failure indicator, save the original POSIX error before closing once, report separate cleanup failures, distinguish EOF from I/O error and preserve the no-durability guarantee.",
     "recoveryMatrix": "Reconcile the shared runner line positions and additional Chapter 29 reference fixture. Keep the chapter’s own lesson and existing portability checks.",
-    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim."
+    "f3": "Teach staged transactions, copied owner admission and generation coherent parallel snapshot processing, actual native source, exact output, and no hardware performance or production durability claim.",
+    "f4": "Preserve prior historical original sentences; reconcile actual runner/navigation changes from adding F4.",
+    "f5": "Verify actual bounded local stream codec, same journal owner, literal request and response data, separate acknowledgement and publication, selected learner source and no remote/production guarantee."
   },
   "evidence": {
     "navigation": "Verified Chapter overview, original topic links and associated practice links in the rendered course.",
@@ -87,7 +89,9 @@
     "reference": "Reviewed the linked course note and relevant manual guidance. tests/references.cjs checks authored reading links.",
     "part2-error-contract": "The native mirror and tools/check_file_errors.py exercise the original, clean EOF, negative seek, read-only Linux failure including absent errno in the guest, and the diagnostic negative control. tests/help-practice-browser.cjs checks the lesson, local manual links, guest GCC and Clang, and the real File I/O browser editor through the original, negative seek, restore and unrelated drafts.",
     "recoveryMatrix": "The project targets remain separate. The portability runner compiles and runs the same literal reference recovery caller in an isolated directory.",
-    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
+    "f3": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates.",
+    "f4": "Exact native learner/reference and actual same-owner checks; independent row/byte fixtures, original/edited illustrations and transfer marker regression. Provisional F3 dependency, final accepted-base and hosted verification mandatory.",
+    "f5": "Verified authored native worked comparison, independent cumulative project caller and exact current source inventory; actual full hosted and offline acceptance remain separate release gates."
   },
   "fields": [
     {"route":"#/chapter/files-bytes","source":"dist/part2.js","field":"intro","severity":"moderate","rationale":"chapter0","evidence":"navigation","items":[["s1","rewrite","Move from in-memory objects to explicitly encoded bytes.","Read and write C streams, work with bits, and encode records as specified bytes."],["s2","rewrite","Check stream operations, investigate invariants with native tools, and finish with a documented record format.","Build on arrays, unsigned values, ownership, structs and multiple source files."],["a3","add",null,"Browser Linux runs the file project and the optional GDB investigation."],["a4","add",null,"Export a work archive to keep files from the guest."]]},
@@ -511,6 +515,7 @@
     {"route":"#/chapter/files-bytes/1","source":"dist/part2.js","field":"topics.1.code.output.line9","severity":"moderate","rationale":"part2-error-contract","evidence":"part2-error-contract","items":[["a1","add",null,"%s: %s\\n"]]},
     {"route":"#/chapter/files-bytes/1","source":"dist/part2.js","field":"topics.1.code.output.line11","severity":"moderate","rationale":"part2-error-contract","evidence":"part2-error-contract","items":[["a1","add",null,"%s failed (no error number supplied)\\n"]]},
     {"route":"#/chapter/files-bytes/1","source":"dist/part2.js","field":"topics.1.code.output.line33","severity":"moderate","rationale":"part2-error-contract","evidence":"part2-error-contract","items":[["a1","add",null,"%s"]]},
-    {"route":"#/chapter/files-bytes/practice","source":"tools/project.py","field":"exit.line49","severity":"moderate","rationale":"f3","evidence":"f3","items":[["a1","add",null,"Project checks failed."],["a2","add",null,"Complete the TODOs or compare the documented reference."]]}
+    {"route":"#/chapter/files-bytes/practice","source":"tools/project.py","field":"exit.line49","severity":"moderate","rationale":"f4","evidence":"f4","items":[]},
+    {"route":"#/chapter/files-bytes/practice","source":"tools/project.py","field":"exit.line53","severity":"moderate","rationale":"f5","evidence":"f5","items":[["a1","add",null,"Project checks failed."],["a2","add",null,"Complete the TODOs or compare the documented reference."]]}
   ]
 }

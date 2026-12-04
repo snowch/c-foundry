@@ -41480,7 +41480,7 @@
     {
       "field": "launch/reliability/make chapter CHAPTER=reliability/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41557,7 +41557,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41634,7 +41634,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41711,7 +41711,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41788,7 +41788,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41865,7 +41865,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41942,7 +41942,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -54694,6 +54694,1854 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=retained-versions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/linux-return",
+      "original": null,
+      "replacement": "← Return to Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-1.c ~/work/c-foundry/native/examples/retained-versions-1.c && cd ~/work/c-foundry && make chapter CHAPTER=retained-versions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make chapter CHAPTER=retained-versions/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-versions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/linux-return",
+      "original": null,
+      "replacement": "← Return to Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__versions.c ~/work/c-foundry/native/projects/tinydb/versions.c && cd ~/work/c-foundry && make project PROJECT=tinydb-versions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/versions.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/versions.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make project PROJECT=tinydb-versions/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=retained-versions-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Retain complete generation copies",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-1.c ~/work/c-foundry/native/examples/retained-versions-1.c && cd ~/work/c-foundry && make example EXAMPLE=retained-versions-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=retained-versions-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Retain complete generation copies",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-1.c ~/work/c-foundry/native/examples/retained-versions-1.c && cd ~/work/c-foundry && make example EXAMPLE=retained-versions-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=retained-versions-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Compute conservative reclamation horizon",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-2.c ~/work/c-foundry/native/examples/retained-versions-2.c && cd ~/work/c-foundry && make example EXAMPLE=retained-versions-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=retained-versions-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Compute conservative reclamation horizon",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-2.c ~/work/c-foundry/native/examples/retained-versions-2.c && cd ~/work/c-foundry && make example EXAMPLE=retained-versions-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=retained-versions-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Publish whole owner state only on success",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-3.c ~/work/c-foundry/native/examples/retained-versions-3.c && cd ~/work/c-foundry && make example EXAMPLE=retained-versions-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 69: Retained versions and pin ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=retained-versions-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Publish whole owner state only on success",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__retained-versions-3.c ~/work/c-foundry/native/examples/retained-versions-3.c && cd ~/work/c-foundry && make example EXAMPLE=retained-versions-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/retained-versions-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/retained-versions/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/retained-versions-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/retained-versions/make example EXAMPLE=retained-versions-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=journal-replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/linux-return",
+      "original": null,
+      "replacement": "← Return to Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-1.c ~/work/c-foundry/native/examples/journal-replay-1.c && cd ~/work/c-foundry && make chapter CHAPTER=journal-replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make chapter CHAPTER=journal-replay/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-journal",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/linux-return",
+      "original": null,
+      "replacement": "← Return to Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__journal.c ~/work/c-foundry/native/projects/tinydb/journal.c && cd ~/work/c-foundry && make project PROJECT=tinydb-journal",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/journal.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/journal.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-journal-owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/linux-return",
+      "original": null,
+      "replacement": "← Return to Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__coordinator.c ~/work/c-foundry/native/projects/tinydb/coordinator.c && cd ~/work/c-foundry && make project PROJECT=tinydb-journal-owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make project PROJECT=tinydb-journal-owner/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=journal-replay-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Encode complete typed log records",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-1.c ~/work/c-foundry/native/examples/journal-replay-1.c && cd ~/work/c-foundry && make example EXAMPLE=journal-replay-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=journal-replay-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Encode complete typed log records",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-1.c ~/work/c-foundry/native/examples/journal-replay-1.c && cd ~/work/c-foundry && make example EXAMPLE=journal-replay-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=journal-replay-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Predict complete and incomplete replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-2.c ~/work/c-foundry/native/examples/journal-replay-2.c && cd ~/work/c-foundry && make example EXAMPLE=journal-replay-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=journal-replay-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Predict complete and incomplete replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-2.c ~/work/c-foundry/native/examples/journal-replay-2.c && cd ~/work/c-foundry && make example EXAMPLE=journal-replay-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=journal-replay-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Validate full visible state before checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-3.c ~/work/c-foundry/native/examples/journal-replay-3.c && cd ~/work/c-foundry && make example EXAMPLE=journal-replay-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 70: Journal bytes and independent recovery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=journal-replay-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Validate full visible state before checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__journal-replay-3.c ~/work/c-foundry/native/examples/journal-replay-3.c && cd ~/work/c-foundry && make example EXAMPLE=journal-replay-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/journal-replay-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/journal-replay/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/journal-replay-3.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/journal-replay/make example EXAMPLE=journal-replay-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=verified-checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/linux-return",
+      "original": null,
+      "replacement": "← Return to Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__verified-checkpoint-1.c ~/work/c-foundry/native/examples/verified-checkpoint-1.c && cd ~/work/c-foundry && make chapter CHAPTER=verified-checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/verified-checkpoint-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/selected path",
+      "original": null,
+      "replacement": "native/examples/verified-checkpoint-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make chapter CHAPTER=verified-checkpoint/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-journal",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/linux-return",
+      "original": null,
+      "replacement": "← Return to Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__journal.c ~/work/c-foundry/native/projects/tinydb/journal.c && cd ~/work/c-foundry && make project PROJECT=tinydb-journal",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/journal.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/journal.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-journal-owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/linux-return",
+      "original": null,
+      "replacement": "← Return to Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__coordinator.c ~/work/c-foundry/native/projects/tinydb/coordinator.c && cd ~/work/c-foundry && make project PROJECT=tinydb-journal-owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make project PROJECT=tinydb-journal-owner/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=verified-checkpoint-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Validate fresh candidate before selection",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__verified-checkpoint-1.c ~/work/c-foundry/native/examples/verified-checkpoint-1.c && cd ~/work/c-foundry && make example EXAMPLE=verified-checkpoint-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/verified-checkpoint-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/selected path",
+      "original": null,
+      "replacement": "native/examples/verified-checkpoint-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Validate fresh candidate before selection",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__verified-checkpoint-1.c ~/work/c-foundry/native/examples/verified-checkpoint-1.c && cd ~/work/c-foundry && make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/verified-checkpoint-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/verified-checkpoint-1.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=verified-checkpoint-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Reset only in-memory log and continue generation",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__verified-checkpoint-2.c ~/work/c-foundry/native/examples/verified-checkpoint-2.c && cd ~/work/c-foundry && make example EXAMPLE=verified-checkpoint-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/verified-checkpoint-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/selected path",
+      "original": null,
+      "replacement": "native/examples/verified-checkpoint-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 71: Verified checkpoint and continued replay",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Reset only in-memory log and continue generation",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__verified-checkpoint-2.c ~/work/c-foundry/native/examples/verified-checkpoint-2.c && cd ~/work/c-foundry && make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/verified-checkpoint-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/verified-checkpoint/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/verified-checkpoint-2.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/verified-checkpoint/make example EXAMPLE=verified-checkpoint-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
       "field": "launch/reliability/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
@@ -54703,7 +56551,7 @@
     {
       "field": "launch/reliability/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 69: Performance and reliability",
+      "replacement": "Chapter 72: Performance and reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -54765,6 +56613,1392 @@
     },
     {
       "field": "launch/reliability/make check-examples PART=11/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-1__main.c ~/work/c-foundry/native/examples/service-frames-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make chapter CHAPTER=service-frames/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__service.c ~/work/c-foundry/native/projects/tinydb/service.c && cd ~/work/c-foundry && make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make project PROJECT=tinydb-service/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Split a validated request frame",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-1__main.c ~/work/c-foundry/native/examples/service-frames-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Split a validated request frame",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-1__main.c ~/work/c-foundry/native/examples/service-frames-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Consume coalesced frames and reject invalid length",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-2__main.c ~/work/c-foundry/native/examples/service-frames-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Consume coalesced frames and reject invalid length",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-2__main.c ~/work/c-foundry/native/examples/service-frames-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Encode exact copied response fields",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-3__main.c ~/work/c-foundry/native/examples/service-frames-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 73: Bounded TinyDB wire frames",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=service-frames-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Encode exact copied response fields",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__service-frames-3__main.c ~/work/c-foundry/native/examples/service-frames-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=service-frames-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/service-frames/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/service-frames-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/service-frames/make example EXAMPLE=service-frames-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-1__main.c ~/work/c-foundry/native/examples/local-db-service-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make chapter CHAPTER=local-db-service/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__service.c ~/work/c-foundry/native/projects/tinydb/service.c && cd ~/work/c-foundry && make project PROJECT=tinydb-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/service.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make project PROJECT=tinydb-service/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Dispatch SQL through the same journal owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-1__main.c ~/work/c-foundry/native/examples/local-db-service-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Dispatch SQL through the same journal owner",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-1__main.c ~/work/c-foundry/native/examples/local-db-service-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve one real local stream",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-2__main.c ~/work/c-foundry/native/examples/local-db-service-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve one real local stream",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-2__main.c ~/work/c-foundry/native/examples/local-db-service-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve two local clients with explicit ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-3__main.c ~/work/c-foundry/native/examples/local-db-service-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Serve two local clients with explicit ownership",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-3__main.c ~/work/c-foundry/native/examples/local-db-service-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-return",
+      "original": null,
+      "replacement": "← Return to Commit versus reply delivery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-4__main.c ~/work/c-foundry/native/examples/local-db-service-4/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 74: Bounded local TinyDB service",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=local-db-service-4 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Commit versus reply delivery",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__local-db-service-4__main.c ~/work/c-foundry/native/examples/local-db-service-4/main.c && cd ~/work/c-foundry && make example EXAMPLE=local-db-service-4 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/local-db-service/4",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/local-db-service-4/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/local-db-service/make example EXAMPLE=local-db-service-4 RUN_ONLY=1/retry visible",
       "original": null,
       "replacement": "false",
       "decision": "add",

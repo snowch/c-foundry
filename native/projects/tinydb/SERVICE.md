@@ -8,7 +8,7 @@ a second SQL grammar, or apply an INSERT directly to a live table.
 
 ## Wire contract
 
-Two length octets (big-endian) then 1..128 payload bytes. The payload is one
+On supported codec targets CHAR_BIT is 8 and uint32_t exists. Two length octets (big-endian) then 1..128 payload bytes. The payload is one
 complete statement in QUERY.md, without a wire NUL. Arbitrary extra spaces
 can make an otherwise grammatical statement exceed the transport bound.
 The fixed decoder copies at most one complete frame, reports the consumed
@@ -59,13 +59,13 @@ with a monotonic absolute socket-I/O deadline, nonblocking readiness and
 offset advancement, clean EOF/partial frame status. The bounded worker/job
 count and actual four reserved queue slots are separate limits. Each worker
 waits for its own copied journal reply; this logical owner wait is not an
-OS scheduling or wall-clock guarantee. No forced cancellation. Workers
+OS scheduling or wall-clock guarantee. No forced cancellation. Unexpected owner-lock/collection failure after admission may leave a ticket or outcome unresolved: WIRE_ERROR is not rollback proof. The owner controller must resolve the uncertain lifecycle rather than destroy a possibly live owner. The ordinary valid lifecycle is tested separately. Workers
 block SIGPIPE in their own thread only; no global signal disposition change.
 
 After the finite client workers have joined, close admission to the actual
 owner, allow its worker to drain, collect any outstanding admitted replies,
 join and only then destroy. This is cooperative finite local shutdown, not
-an indefinitely accepting daemon. The caller owns the owner lifetime; the
+an indefinitely accepting daemon. The small worked standalone programs exit immediately on exceptional setup or I/O failure, so process exit reclaims their descriptors; this is not explicit cleanup on every error path. The library itself explicitly closes accepted descriptors. The caller owns the owner lifetime; the
 service consumes only accepted connected descriptors. The independent
 socketpair and loopback caller checks real partial byte transfers, full
 literal responses, capacity, actual journal copy/replay and checked

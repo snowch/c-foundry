@@ -1,8 +1,8 @@
-# Separate acknowledgement from committed state
+# Commit versus reply delivery
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 71.4 Separate acknowledgement from committed state
+## 74.4 Commit versus reply delivery
 
 A missing acknowledgement is not a rollback.
 
@@ -170,7 +170,7 @@ requests=1 complete_replies=0 generation=1 row=8,Lin,10
 
 The request was complete before peer close. Actual writer commits one generation, but no complete reply reaches the peer. A separately copied SELECT sees the row.
 
-**Watch for:** A failed response is not a new DB failure status and cannot undo already published journal state. Exactly-once delivery is not established.
+**Watch for:** A failed response is not a new DB failure status and cannot undo already published journal state. An unexpected owner failure after admission may leave a ticket or outcome unresolved; WIRE_ERROR is not rollback proof. Exactly-once delivery is not established.
 
 **Check:** After response transfer fails, what does the client know?
 

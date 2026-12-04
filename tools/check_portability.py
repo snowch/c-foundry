@@ -280,22 +280,33 @@ if not msvc and sys.platform in ('linux','darwin'):
 else:
     print('POSIX coordinator unavailable on this portability target; portable transaction/analytics tested')
 
-# Portable F4 source and F5 wire codec are required on every supported C17
-# platform; only the actual POSIX owner and local sockets are conditional.
+# Portable retained history and actual journal/recovery on every existing C17 target.
 versions_sources = transaction_sources + [tinydb / '.reference' / 'versions.c']
-versions = compile_sources('tinydb-fourteen-module-versions', versions_sources + [tinydb/'versions-tests.c'], includes=[tinydb])
-assert 'PASS TinyDB checkpoint 14' in run(versions)
-journal_sources = versions_sources + [tinydb / '.reference' / 'journal.c']
-journal = compile_sources('tinydb-fifteen-module-journal', [p for p in journal_sources if p.name!='persistence.c'] +
-    [tinydb/'journal-persistence-observer.c',tinydb/'journal-tests.c'], includes=[tinydb/'.reference',tinydb])
+versions = compile_sources('tinydb-retained-versions', versions_sources + [
+    tinydb / 'versions-tests.c'], includes=[tinydb])
+with tempfile.TemporaryDirectory(prefix='c foundry versions ') as work:
+    assert 'PASS TinyDB checkpoint 14' in run(versions, cwd=work)
+journal_sources = [tinydb / 'journal-persistence-observer.c' if path.name == 'persistence.c' else path
+                   for path in versions_sources] + [tinydb / '.reference' / 'journal.c', tinydb / 'journal-tests.c']
+journal = compile_sources('tinydb-verified-journal',journal_sources,includes=[tinydb / '.reference',tinydb])
 with tempfile.TemporaryDirectory(prefix='c foundry journal ') as work:
     assert 'PASS TinyDB checkpoint 15' in run(journal,cwd=work)
-print('PASS TinyDB portable retained versions and journal')
+print('PASS TinyDB portable retained history and verified journal')
+if not msvc and sys.platform in ('linux','darwin'):
+    journal_owner = compile_sources('tinydb-same-journal-owner',versions_sources + [
+        tinydb / '.reference' / 'coordinator.c',tinydb / '.reference' / 'journal.c',tinydb / 'journal-owner-tests.c'],
+        includes=[tinydb],defines=['DB_COORDINATOR_JOURNAL'],extra_flags=['-pthread'])
+    with tempfile.TemporaryDirectory(prefix='c foundry owner ') as work:
+        assert 'PASS same F3 worker/lock journal mode' in run(journal_owner,cwd=work)
+    print('PASS TinyDB actual same POSIX owner journal mode')
+else:
+    print('POSIX journal owner unavailable on this target; portable journal contract tested')
+
 codec = compile_sources('tinydb-service-portable-codec',[tinydb/'.reference/service.c',tinydb/'service-tests.c'],includes=[tinydb])
 assert 'PASS TinyDB portable service frame' in run(codec)
 print('PASS TinyDB portable bounded wire codec')
 if not msvc and sys.platform in ('linux','darwin'):
-    service = compile_sources('tinydb-sixteen-module-service',journal_sources + [tinydb/'.reference/coordinator.c',
+    service = compile_sources('tinydb-sixteen-module-service',versions_sources + [tinydb/'.reference/journal.c',tinydb/'.reference/coordinator.c',
         tinydb/'service-test-adapter.c',tinydb/'service-tests.c'],includes=[tinydb/'.reference',tinydb],
         defines=['DB_COORDINATOR_JOURNAL','DB_SERVICE_POSIX'],extra_flags=['-pthread'])
     with tempfile.TemporaryDirectory(prefix='c foundry local service ') as work:

@@ -1,0 +1,4499 @@
+{
+  "baseline": "315616a1a3d14cc0a398db19309d7fa68dc90e0c",
+  "scope": "Provisional F5 after exact frozen F4. Reconcile finally accepted cumulative base before publication.",
+  "items": [
+    {
+      "chapter": "larger-programs",
+      "route": "#/chapter/larger-programs/practice",
+      "source": "tools/project.py",
+      "field": "exit.line51",
+      "original": [
+        "Project checks failed.",
+        "Complete the TODOs or compare the documented reference."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "larger-programs",
+      "route": "#/chapter/larger-programs/practice",
+      "source": "tools/project.py",
+      "field": "exit.line53",
+      "original": [],
+      "replacement": [
+        "Project checks failed.",
+        "Complete the TODOs or compare the documented reference."
+      ]
+    },
+    {
+      "chapter": "files-bytes",
+      "route": "#/chapter/files-bytes/practice",
+      "source": "tools/project.py",
+      "field": "exit.line51",
+      "original": [
+        "Project checks failed.",
+        "Complete the TODOs or compare the documented reference."
+      ],
+      "replacement": []
+    },
+    {
+      "chapter": "files-bytes",
+      "route": "#/chapter/files-bytes/practice",
+      "source": "tools/project.py",
+      "field": "exit.line53",
+      "original": [],
+      "replacement": [
+        "Project checks failed.",
+        "Complete the TODOs or compare the documented reference."
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line305",
+      "original": [],
+      "replacement": [
+        "codec = compile_sources('tinydb-service-portable-codec',[tinydb/'.reference/service.c',tinydb/'service-tests.c'],includes=[tinydb])"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line306",
+      "original": [],
+      "replacement": [
+        "assert 'PASS TinyDB portable service frame' in run(codec)"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line307",
+      "original": [],
+      "replacement": [
+        "print('PASS TinyDB portable bounded wire codec')"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line308",
+      "original": [],
+      "replacement": [
+        "if not msvc and sys.platform in ('linux','darwin'):"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line309",
+      "original": [],
+      "replacement": [
+        "    service = compile_sources('tinydb-sixteen-module-service',versions_sources + [tinydb/'.reference/journal.c',tinydb/'.reference/coordinator.c',"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line310",
+      "original": [],
+      "replacement": [
+        "        tinydb/'service-test-adapter.c',tinydb/'service-tests.c'],includes=[tinydb/'.reference',tinydb],"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line311",
+      "original": [],
+      "replacement": [
+        "        defines=['DB_COORDINATOR_JOURNAL','DB_SERVICE_POSIX'],extra_flags=['-pthread'])"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line312",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix='c foundry local service ') as work:"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line313",
+      "original": [],
+      "replacement": [
+        "        assert 'PASS TinyDB checkpoint 16' in run(service,cwd=work)"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line314",
+      "original": [],
+      "replacement": [
+        "    print('PASS TinyDB actual POSIX socketpair/IPv4 loopback service and journal restart')"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line315",
+      "original": [],
+      "replacement": [
+        "else:"
+      ]
+    },
+    {
+      "chapter": "portable-c",
+      "route": "#/chapter/portable-c/practice",
+      "source": "tools/check_portability.py",
+      "field": "line316",
+      "original": [],
+      "replacement": [
+        "    print('POSIX local service unavailable on this target; portable bounded codec tested')"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line305",
+      "original": [],
+      "replacement": [
+        "codec = compile_sources('tinydb-service-portable-codec',[tinydb/'.reference/service.c',tinydb/'service-tests.c'],includes=[tinydb])"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line306",
+      "original": [],
+      "replacement": [
+        "assert 'PASS TinyDB portable service frame' in run(codec)"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line307",
+      "original": [],
+      "replacement": [
+        "print('PASS TinyDB portable bounded wire codec')"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line308",
+      "original": [],
+      "replacement": [
+        "if not msvc and sys.platform in ('linux','darwin'):"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line309",
+      "original": [],
+      "replacement": [
+        "    service = compile_sources('tinydb-sixteen-module-service',versions_sources + [tinydb/'.reference/journal.c',tinydb/'.reference/coordinator.c',"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line310",
+      "original": [],
+      "replacement": [
+        "        tinydb/'service-test-adapter.c',tinydb/'service-tests.c'],includes=[tinydb/'.reference',tinydb],"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line311",
+      "original": [],
+      "replacement": [
+        "        defines=['DB_COORDINATOR_JOURNAL','DB_SERVICE_POSIX'],extra_flags=['-pthread'])"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line312",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix='c foundry local service ') as work:"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line313",
+      "original": [],
+      "replacement": [
+        "        assert 'PASS TinyDB checkpoint 16' in run(service,cwd=work)"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line314",
+      "original": [],
+      "replacement": [
+        "    print('PASS TinyDB actual POSIX socketpair/IPv4 loopback service and journal restart')"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line315",
+      "original": [],
+      "replacement": [
+        "else:"
+      ]
+    },
+    {
+      "chapter": "hardening-tinydb",
+      "route": "#/chapter/hardening-tinydb/practice",
+      "source": "tools/check_portability.py",
+      "field": "line316",
+      "original": [],
+      "replacement": [
+        "    print('POSIX local service unavailable on this target; portable bounded codec tested')"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "tools/lab.py",
+      "field": "line99",
+      "original": [
+        "    print('make check-examples        Compile and run all 286 authored programs')"
+      ],
+      "replacement": [
+        "    print('make check-examples        Compile and run all 301 authored programs')"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Course overviewAll parts"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 73Split a validated request frame"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Use the actual portable codec of the final bounded local TinyDB service.",
+        "It validates copied bytes and reports exactly one complete frame, independent of socket reads and native data layout."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/part9.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Track partial header and payload across arbitrary splits."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/part9.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Stop at a complete frame and preserve remaining bytes for the next frame."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/part9.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Encode and decode exact copied row/status bytes, not a native struct."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Implement the portable codec for actual checkpoint 16."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Bounded TinyDB wire frames"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run the explicitly reference-linked portable codec or actual POSIX local service comparison in Browser Linux; edit your own project separately."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Split a validated request frame"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "An arbitrary stream read need not contain a complete frame."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Revisit E3 local stream framing (os-ipc/2) and partial I/O in file descriptors.",
+        "Supported codec targets have CHAR_BIT=8 and uint32_t.",
+        "The actual service header has two big-endian octets and payload 1..128, distinct from the prerequisite small one-byte frame.",
+        "One complete SQL SELECT has 34 bytes.",
+        "Keep one decoder per stream; the first call consumes only a header part or partial body, the next publishes complete copied text.",
+        "The learner must retain unconsumed following bytes.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line9",
+      "original": [],
+      "replacement": [
+        "first_more=%d first_used=%zu published=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line11",
+      "original": [],
+      "replacement": [
+        "ready=%d next_used=%zu payload=%zu eof=%d\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "first_more=1 first_used=1 published=0\nready=1 next_used=35 payload=34 eof=1"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "Cut1 consumes the first length octet; 35 bytes remain.",
+        "No output before completion.",
+        "The completed frame does not include a wire terminator."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not assume one read equals one statement.",
+        "Append the local terminator only after a complete payload with no embedded NUL."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "After reading only the first of two length bytes, what can be published?"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "The first length byte is a complete zero-length request."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "Nothing; retain the partial header."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "A successful SELECT acknowledgement."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "Only FRAME_READY publishes a payload."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change cut=1 to cut=3.",
+        "Predict first_used=3, next_used=33, payload=34."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Explain the unchanged completed payload despite a different split."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.main.c.output.line9",
+      "original": [],
+      "replacement": [
+        "first_more=%d first_used=%zu published=%zu\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.main.c.output.line11",
+      "original": [],
+      "replacement": [
+        "ready=%d next_used=%zu payload=%zu eof=%d\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "links.strings.title",
+      "original": [],
+      "replacement": [
+        "Read strlen(3)"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "links.strings.note",
+      "original": [],
+      "replacement": [
+        "strlen - calculate the length of a string"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "external.strings.title",
+      "original": [],
+      "replacement": [
+        "C reference: byte strings"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Only FRAME_READY publishes a payload."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Only FRAME_READY publishes a payload."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Consume coalesced frames and reject invalid length"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "One read can hold two frames and part of the next."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "The actual decoder stops at one frame and reports the exact number of consumed bytes.",
+        "Feed the remainder from the same input buffer.",
+        "A malformed length poisons this decoder: close, do not try to guess a boundary.",
+        "Here two simple byte payloads exercise framing independently of SQL semantics; neither is dispatched to the DB.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line9",
+      "original": [],
+      "replacement": [
+        "frame%zu consumed=%zu value=%c\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line12",
+      "original": [],
+      "replacement": [
+        "invalid=%d consumed=%zu preserved=%c\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "frame1 consumed=3 value=X\nframe2 consumed=3 value=Y\ninvalid=1 consumed=2 preserved=Y"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "Two independent frames each use three bytes.",
+        "The remaining two-byte 129 length rejects without overwriting the copied payload."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Length zero and 129 are invalid before copying a payload.",
+        "Never scan forward looking for a new header after invalid length."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "What happens to the previous completed payload when the third length is invalid?"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "It is reset before validation."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "The decoder discards the old result and scans for another header."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "It remains Y; the stream is invalid and must stop."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "No result publishes on invalid framing."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change the second payload Y to Z.",
+        "Predict the last preserved value Z."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Explain why invalid trailing length does not modify a prior result."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.main.c.output.line9",
+      "original": [],
+      "replacement": [
+        "frame%zu consumed=%zu value=%c\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.main.c.output.line12",
+      "original": [],
+      "replacement": [
+        "invalid=%d consumed=%zu preserved=%c\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "links.strings.title",
+      "original": [],
+      "replacement": [
+        "Read strlen(3)"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "links.strings.note",
+      "original": [],
+      "replacement": [
+        "strlen - calculate the length of a string"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "external.strings.title",
+      "original": [],
+      "replacement": [
+        "C reference: byte strings"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "No result publishes on invalid framing."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "No result publishes on invalid framing."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Encode exact copied response fields"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "A response has an explicit wire code and optional copied row."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "SELECT_OK is code 01, ID four big-endian octets, score, name length, then name bytes.",
+        "Non-SELECT responses are status-only.",
+        "The exact expected bytes for (8,Lin,10) are independent of C layout; portable decode validates all fields and exact length before replacing output.",
+        "No native padding or enum bytes are sent.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line8",
+      "original": [],
+      "replacement": [
+        "%s%02x"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line9",
+      "original": [],
+      "replacement": [
+        "\\nrow=%d,%s,%d\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "00 0a 01 00 00 00 08 0a 03 4c 69 6e\nrow=8,Lin,10"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "Payload length is ten, so 00 0a.",
+        "The two 0a bytes have different meanings: the header length and score10.",
+        "The last three ASCII octets spell Lin."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not serialize sizeof(DbRow).",
+        "An INVALID response has no row bytes."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "If the score changes to 11, which bytes change?"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "Only the score payload byte (0a→0b)."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "The length header becomes 00 0b as well."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "The ID and code bytes must change too."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "One score octet changes; the encoded row extent stays ten."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change score10 to 11.",
+        "Predict the second 0a becomes 0b; decoded row=8,Lin,11."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "Distinguish the header length from the score byte."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.main.c.output.line8",
+      "original": [],
+      "replacement": [
+        "%s%02x"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.main.c.output.line9",
+      "original": [],
+      "replacement": [
+        "\\nrow=%d,%s,%d\\n"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Literal SELECT response field layout"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Octets (hex)"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Meaning"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "00 0a"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "Payload extent 10"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "01"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "SELECT_OK"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "00 00 00 08"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "ID8"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "0a"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "Score10"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.4.0",
+      "original": [],
+      "replacement": [
+        "03 4c 69 6e"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.exampleTable.rows.4.1",
+      "original": [],
+      "replacement": [
+        "Three copied name bytes"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "links.limits.title",
+      "original": [],
+      "replacement": [
+        "Course notes: numeric limits"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "links.limits.note",
+      "original": [],
+      "replacement": [
+        "Find the macros that describe the selected implementation’s ranges."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.title",
+      "original": [],
+      "replacement": [
+        "Course notes: arrays"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "links.arrays.note",
+      "original": [],
+      "replacement": [
+        "Check array bounds, element types, and array-to-pointer conversion."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "links.strings.title",
+      "original": [],
+      "replacement": [
+        "Read strlen(3)"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "links.strings.note",
+      "original": [],
+      "replacement": [
+        "strlen - calculate the length of a string"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "external.limits.title",
+      "original": [],
+      "replacement": [
+        "C reference: numeric limits"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "external.arrays.title",
+      "original": [],
+      "replacement": [
+        "C reference: arrays"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "external.strings.title",
+      "original": [],
+      "replacement": [
+        "C reference: byte strings"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Why check decoded wire ID against the host INT_MAX?"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "Four wire octets are not necessarily representable as an int.",
+        "Validate before converting and publishing the copied row."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "One score octet changes; the encoded row extent stays ten."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "One score octet changes; the encoded row extent stays ten."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Implement and test the actual portable service codec."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Write literal frame/response bytes for the example SELECT and score edit before running."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Implement db_frame_feed, db_frame_eof and db_response_encode/decode in your own service.c without native struct bytes."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Compare all split positions, complete/coalesced and invalid lengths.",
+        "On POSIX run the actual learner project; initially later transport tests remain unfinished."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Complete outputs only at validated frame/response boundaries; no unconsumed bytes lost."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "Portable codec remains usable without POSIX and malformed lengths do not dispatch."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "service-frames-3"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-service"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 73 · Practice"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Implement the portable codec for actual checkpoint 16"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Implement and test the actual portable service codec."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Encode exact copied response fields.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Encode exact copied response fields"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Write literal frame/response bytes for the example SELECT and score edit before running."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Implement db_frame_feed, db_frame_eof and db_response_encode/decode in your own service.c without native struct bytes."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Compare all split positions, complete/coalesced and invalid lengths.",
+        "On POSIX run the actual learner project; initially later transport tests remain unfinished."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.9.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.10",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.11",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.12",
+      "original": [],
+      "replacement": [
+        "Edit the chapter example in Browser Linux and run the command with your changes.",
+        "Keep RUN_ONLY=1 to see changed output instead of checking against the original output."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.13",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-service"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.14",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.15",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.16",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.18",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.19",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.20",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.21",
+      "original": [],
+      "replacement": [
+        "Complete outputs only at validated frame/response boundaries; no unconsumed bytes lost."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.22",
+      "original": [],
+      "replacement": [
+        "Portable codec remains usable without POSIX and malformed lengths do not dispatch."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.23",
+      "original": [],
+      "replacement": [
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.24",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.26.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.27",
+      "original": [],
+      "replacement": [
+        "PreviousEncode exact copied response fields"
+      ]
+    },
+    {
+      "chapter": "service-frames",
+      "route": "#/chapter/service-frames/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.28",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 74Dispatch SQL through the same journal owner"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/part9.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "Add the final actual bounded local service over the same journaled single writer.",
+        "It accepts only local connected sockets, dispatches existing grammar and reads owned snapshots.",
+        "No remote endpoint, production database/network correctness or physical durability claim."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/part9.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Dispatch bounded complete SQL to actual F4 journal owner or copied snapshot."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/part9.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Run finite local socketpair and IPv4 loopback comparisons with explicit shutdown."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/part9.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Distinguish acknowledgement, BUSY and committed-state uncertainty after I/O failure."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Complete actual local checkpoint 16."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Bounded local TinyDB service"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "Run the explicitly reference-linked portable codec or actual POSIX local service comparison in Browser Linux; edit your own project separately."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Dispatch SQL through the same journal owner"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "Dispatch existing SQL without bypassing the owner."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "From your F4 retained versions and journal checkpoint, create the actual same coordinator in journal mode.",
+        "INSERT uses the parsed query to offer a typed transaction and collect the journal result; SELECT runs the real executor on one owned snapshot.",
+        "Read reserved queue slots first.",
+        "No new grammar or live mutable pointer.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line25",
+      "original": [],
+      "replacement": [
+        "code=%d"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line25.2",
+      "original": [],
+      "replacement": [
+        " row=%d,%s,%d"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.code.output.line28",
+      "original": [],
+      "replacement": [
+        "generation=%\" PRIuMAX \"\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "code=0\ncode=1 row=8,Lin,10\ngeneration=1"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "The actual journal INSERT advances one generation.",
+        "SELECT uses the copied snapshot and does not create another commit."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not execute INSERT on a copied snapshot or an unlocked live table; both would violate the actual journal contract."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "Why is SELECT not a writer queue transaction here?"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "It bypasses synchronization using a live row pointer."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "It executes against one complete snapshot copied under the owner lock."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "The wire format guarantees isolation by itself."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "The copied app generation is coherent and read execution does not change the live table."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Change the INSERT score10 to 11; expect code=1 row=8,Lin,11 and generation=1."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Explain why the row changes but the generation count does not."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.flags.1",
+      "original": [],
+      "replacement": [
+        "-pthread"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.flags.2",
+      "original": [],
+      "replacement": [
+        "-DDB_SERVICE_POSIX"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.flags.3",
+      "original": [],
+      "replacement": [
+        "-DDB_COORDINATOR_JOURNAL"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.main.c.output.line25",
+      "original": [],
+      "replacement": [
+        "code=%d"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.main.c.output.line25.2",
+      "original": [],
+      "replacement": [
+        " row=%d,%s,%d"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.main.c.output.line28",
+      "original": [],
+      "replacement": [
+        "generation=%\" PRIuMAX \"\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_table.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_query.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_persistence.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_pager.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_index.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_planner.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_recovery.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_app.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_column.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_analytics.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_operators.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_transaction.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_coordinator.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_versions.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_journal.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "links.pthread.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_create(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "links.pthread.note",
+      "original": [],
+      "replacement": [
+        "Read thread start arguments, error returns, and the required native threading environment."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "links.mutex.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_cond_wait(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "links.mutex.note",
+      "original": [],
+      "replacement": [
+        "Read the predicate-loop and mutex rules for waiting on a condition variable."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "links.isolation.title",
+      "original": [],
+      "replacement": [
+        "Course notes: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "links.isolation.note",
+      "original": [],
+      "replacement": [
+        "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/references.js",
+      "field": "external.isolation.title",
+      "original": [],
+      "replacement": [
+        "SQLite documentation: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The copied app generation is coherent and read execution does not change the live table."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The copied app generation is coherent and read execution does not change the live table."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Serve one real local stream"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "A real socketpair carries the exact framed request and response."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "Revisit E3 os-ipc/2 and os-readiness/2: stream boundaries are not message boundaries.",
+        "The caller sends a complete SQL INSERT in two writes, half-closes its write direction, then hands the peer to the actual bounded service.",
+        "The response is small, copied and read after joined service cleanup.",
+        "No remote destination.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.code.output.line35",
+      "original": [],
+      "replacement": [
+        "sent_parts=%zu,%zu reply=%02x %02x %02x frames=%zu eof=%d\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "sent_parts=1,42 reply=00 01 00 frames=1 eof=1"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "First write contains one header byte, second carries the rest.",
+        "Neither write is guaranteed to map to a read.",
+        "The actual decoder drives one commit and one exact response."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "A successful shutdown(SHUT_WR) permits reading the response; do not close both directions before reading."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "What does the split prove about the OS stream?"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "It preserves two original message-sized reads."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "It always merges both writes into one read."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Neither boundary is guaranteed; the application decoder handles both."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "The decoder tracks bytes across arbitrary received chunks."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change cut=1 to cut=8; expect sent_parts=8,35 and unchanged reply/frames/eof."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "The request is identical, independent of send chunking."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.flags.1",
+      "original": [],
+      "replacement": [
+        "-pthread"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.flags.2",
+      "original": [],
+      "replacement": [
+        "-DDB_SERVICE_POSIX"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.flags.3",
+      "original": [],
+      "replacement": [
+        "-DDB_COORDINATOR_JOURNAL"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.main.c.output.line35",
+      "original": [],
+      "replacement": [
+        "sent_parts=%zu,%zu reply=%02x %02x %02x frames=%zu eof=%d\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_table.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_query.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_persistence.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_pager.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_index.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_planner.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_recovery.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_app.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_column.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_analytics.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_operators.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_transaction.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_coordinator.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_versions.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_journal.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "links.pthread.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_create(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "links.pthread.note",
+      "original": [],
+      "replacement": [
+        "Read thread start arguments, error returns, and the required native threading environment."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "links.mutex.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_cond_wait(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "links.mutex.note",
+      "original": [],
+      "replacement": [
+        "Read the predicate-loop and mutex rules for waiting on a condition variable."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "links.isolation.title",
+      "original": [],
+      "replacement": [
+        "Course notes: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "links.isolation.note",
+      "original": [],
+      "replacement": [
+        "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/references.js",
+      "field": "external.isolation.title",
+      "original": [],
+      "replacement": [
+        "SQLite documentation: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The decoder tracks bytes across arbitrary received chunks."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The decoder tracks bytes across arbitrary received chunks."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "original": [],
+      "replacement": [
+        "Serve two local clients with explicit ownership"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.intro",
+      "original": [],
+      "replacement": [
+        "Two real local clients observe committed state, not an unbounded daemon."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.explanation",
+      "original": [],
+      "replacement": [
+        "Revisit E3 os-loopback/1: bind IPv4 127.0.0.1 to port zero, discover the actual assigned port, connect nonblocking to that endpoint, wait for accept readiness and close the listener.",
+        "Also open an AF_UNIX pair.",
+        "The actual service accepts at most two connected descriptors.",
+        "Both request copied SELECT after a completed INSERT.",
+        "There is no arbitrary host, fixed public port or external endpoint.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.code.output.line58",
+      "original": [],
+      "replacement": [
+        "clients=2 replies=%zu,%zu same=%d score=%u\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.expected",
+      "original": [],
+      "replacement": [
+        "clients=2 replies=1,1 same=1 score=10"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.walkthrough",
+      "original": [],
+      "replacement": [
+        "Both copied SELECT responses contain the same committed row, independent of thread scheduling.",
+        "The local listener closes before worker processing.",
+        "Exceptional early returns in this standalone comparison rely on process-exit descriptor reclamation; the actual library explicitly closes its accepted descriptors."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.pitfall",
+      "original": [],
+      "replacement": [
+        "Localhost and finite fixture do not imply production security.",
+        "A port number is not a message boundary, and readiness does not mean a complete frame."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.question",
+      "original": [],
+      "replacement": [
+        "What is established by the two matching responses?"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.0",
+      "original": [],
+      "replacement": [
+        "Both observed the same prior committed row in this bounded fixture."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.1",
+      "original": [],
+      "replacement": [
+        "A physical network latency benchmark and universal isolation guarantee."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Every possible concurrent schedule gives identical responses."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.why",
+      "original": [],
+      "replacement": [
+        "The known prior commit and two owned reads make the fixture deterministic."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.tryit",
+      "original": [],
+      "replacement": [
+        "Change the initial INSERT score10 to 11; expect score=11 and same=1."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.prediction",
+      "original": [],
+      "replacement": [
+        "Show why an explicit pre-commit boundary removes scheduling dependence."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.flags.1",
+      "original": [],
+      "replacement": [
+        "-pthread"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.flags.2",
+      "original": [],
+      "replacement": [
+        "-DDB_SERVICE_POSIX"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.flags.3",
+      "original": [],
+      "replacement": [
+        "-DDB_COORDINATOR_JOURNAL"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.main.c.output.line58",
+      "original": [],
+      "replacement": [
+        "clients=2 replies=%zu,%zu same=%d score=%u\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_table.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_query.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_persistence.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_pager.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_index.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_planner.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_recovery.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_app.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_column.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_analytics.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_operators.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_transaction.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_coordinator.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_versions.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_journal.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "links.pthread.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_create(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "links.pthread.note",
+      "original": [],
+      "replacement": [
+        "Read thread start arguments, error returns, and the required native threading environment."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "links.mutex.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_cond_wait(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "links.mutex.note",
+      "original": [],
+      "replacement": [
+        "Read the predicate-loop and mutex rules for waiting on a condition variable."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "links.isolation.title",
+      "original": [],
+      "replacement": [
+        "Course notes: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "links.isolation.note",
+      "original": [],
+      "replacement": [
+        "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/references.js",
+      "field": "external.isolation.title",
+      "original": [],
+      "replacement": [
+        "SQLite documentation: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The known prior commit and two owned reads make the fixture deterministic."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The known prior commit and two owned reads make the fixture deterministic."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/course.js",
+      "field": "topics.4.title",
+      "original": [],
+      "replacement": [
+        "Commit versus reply delivery"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.intro",
+      "original": [],
+      "replacement": [
+        "A missing acknowledgement is not a rollback."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.explanation",
+      "original": [],
+      "replacement": [
+        "Before the local service starts, a client writes a complete INSERT and closes its descriptor.",
+        "The service reads the complete request, offers the actual journal writer and may commit despite an output error.",
+        "Its own worker blocks SIGPIPE and the caller later observes the generation and row.",
+        "The independent caller also injects a bounded zero/partial write failure, verifies actual replay and restarts from a verified F4 checkpoint.",
+        "Do not automatically retry an unknown outcome.",
+        "Complete the learner module at checkpoint 16.",
+        "This native worked comparison explicitly links the separate reference translation units; the ordinary project builds your own source."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.code.output.line33",
+      "original": [],
+      "replacement": [
+        "requests=%zu complete_replies=%zu generation=%\" PRIuMAX \" row=%d,%s,%d\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.expected",
+      "original": [],
+      "replacement": [
+        "requests=1 complete_replies=0 generation=1 row=8,Lin,10"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.walkthrough",
+      "original": [],
+      "replacement": [
+        "The request was complete before peer close.",
+        "Actual writer commits one generation, but no complete reply reaches the peer.",
+        "A separately copied SELECT sees the row."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.pitfall",
+      "original": [],
+      "replacement": [
+        "A failed response is not a new DB failure status and cannot undo already published journal state.",
+        "An unexpected owner failure after admission may leave a ticket or outcome unresolved; WIRE_ERROR is not rollback proof.",
+        "Exactly-once delivery is not established."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.question",
+      "original": [],
+      "replacement": [
+        "After response transfer fails, what does the client know?"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.0",
+      "original": [],
+      "replacement": [
+        "The INSERT necessarily rolled back."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.1",
+      "original": [],
+      "replacement": [
+        "The outcome is unknown; observe committed state separately instead of automatic retry."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "It necessarily received the success acknowledgement."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.why",
+      "original": [],
+      "replacement": [
+        "Only a complete acknowledgement establishes the response; commit may have already happened."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.tryit",
+      "original": [],
+      "replacement": [
+        "Change INSERT score10 to 11 and expect row=8,Lin,11, same generation=1 and complete_replies=0."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.prediction",
+      "original": [],
+      "replacement": [
+        "Explain commit and transfer as separate boundaries."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.flags.0",
+      "original": [],
+      "replacement": [
+        "-Inative/projects/tinydb"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.flags.1",
+      "original": [],
+      "replacement": [
+        "-pthread"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.flags.2",
+      "original": [],
+      "replacement": [
+        "-DDB_SERVICE_POSIX"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.flags.3",
+      "original": [],
+      "replacement": [
+        "-DDB_COORDINATOR_JOURNAL"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.main.c.output.line33",
+      "original": [],
+      "replacement": [
+        "requests=%zu complete_replies=%zu generation=%\" PRIuMAX \" row=%d,%s,%d\\n"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_table.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_query.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_persistence.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_pager.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_index.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_planner.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_recovery.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_app.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_column.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_analytics.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_operators.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_transaction.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_coordinator.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_versions.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_journal.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.files.reference_service.c.line1",
+      "original": [],
+      "replacement": [
+        "Explicit worked comparison, not the learner project."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "links.isolation.title",
+      "original": [],
+      "replacement": [
+        "Course notes: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "links.isolation.note",
+      "original": [],
+      "replacement": [
+        "Compare committed visibility and snapshot behavior with the lesson’s explicit contract."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "links.pthread.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_create(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "links.pthread.note",
+      "original": [],
+      "replacement": [
+        "Read thread start arguments, error returns, and the required native threading environment."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "links.mutex.title",
+      "original": [],
+      "replacement": [
+        "Read pthread_cond_wait(3)"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "links.mutex.note",
+      "original": [],
+      "replacement": [
+        "Read the predicate-loop and mutex rules for waiting on a condition variable."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "external.isolation.title",
+      "original": [],
+      "replacement": [
+        "SQLite documentation: isolation"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Why cannot an I/O failure undo a published transaction?"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "Logical commit precedes response transport; a missing acknowledgement does not establish that live state rolled back.",
+        "Observe committed state separately."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Only a complete acknowledgement establishes the response; commit may have already happened."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Only a complete acknowledgement establishes the response; commit may have already happened."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/4",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Complete the actual sixteenth learner module, not a toy replacement service."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Implement service.c actual parser dispatch through F4 journal coordinator, and SELECT on owned copies.",
+        "Predict all four literal request/response pairs in SERVICE.md."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Run make project PROJECT=tinydb-service and retain independent complete row/status/generation/log checks.",
+        "Distinguish BUSY vs DB_FULL, partial I/O and zero/partial acknowledgement."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "Compare actual local socketpair and loopback fixtures, finite close/drain/join, checked checkpoint/restart and explicit read after unknown response.",
+        "No external network target."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Export service.c and full sixteen-module source archive; restore in a fresh separate guest and rerun all sixteen ordinary module contracts, with F4 same-owner path."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "One success generation and one complete literal TDL1 transaction for the original four requests."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "The selected actual source and earlier modules build; reference never overwrites learner files.",
+        "No physical durability or network benchmark claim."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "local-db-service-4"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/part9.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-service"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 74 · Practice"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Complete actual local checkpoint 16"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Complete the actual sixteenth learner module, not a toy replacement service."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Commit versus reply delivery.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Commit versus reply delivery"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Implement service.c actual parser dispatch through F4 journal coordinator, and SELECT on owned copies.",
+        "Predict all four literal request/response pairs in SERVICE.md."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Run make project PROJECT=tinydb-service and retain independent complete row/status/generation/log checks.",
+        "Distinguish BUSY vs DB_FULL, partial I/O and zero/partial acknowledgement."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "Compare actual local socketpair and loopback fixtures, finite close/drain/join, checked checkpoint/restart and explicit read after unknown response.",
+        "No external network target."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Export service.c and full sixteen-module source archive; restore in a fresh separate guest and rerun all sixteen ordinary module contracts, with F4 same-owner path."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.10.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.12",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.13",
+      "original": [],
+      "replacement": [
+        "Edit the chapter example in Browser Linux and run the command with your changes.",
+        "Keep RUN_ONLY=1 to see changed output instead of checking against the original output."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.14",
+      "original": [],
+      "replacement": [
+        "make project PROJECT=tinydb-service"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.15",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.16",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.17",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.19",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.21",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.22",
+      "original": [],
+      "replacement": [
+        "One success generation and one complete literal TDL1 transaction for the original four requests."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.23",
+      "original": [],
+      "replacement": [
+        "The selected actual source and earlier modules build; reference never overwrites learner files.",
+        "No physical durability or network benchmark claim."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.24",
+      "original": [],
+      "replacement": [
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.25",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.27.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.28",
+      "original": [],
+      "replacement": [
+        "PreviousCommit versus reply delivery"
+      ]
+    },
+    {
+      "chapter": "local-db-service",
+      "route": "#/chapter/local-db-service/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.29",
+      "original": [],
+      "replacement": [
+        "Course overviewAll parts"
+      ]
+    }
+  ]
+}

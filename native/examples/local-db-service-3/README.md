@@ -2,7 +2,7 @@
 
 Complete Linux example, ready to edit and run in the browser terminal.
 
-## 71.3 Serve two local clients with explicit ownership
+## 74.3 Serve two local clients with explicit ownership
 
 Two real local clients observe committed state, not an unbounded daemon.
 
@@ -193,7 +193,7 @@ Output:
 clients=2 replies=1,1 same=1 score=10
 ```
 
-Both copied SELECT responses contain the same committed row, independent of thread scheduling. The local listener closes before worker processing.
+Both copied SELECT responses contain the same committed row, independent of thread scheduling. The local listener closes before worker processing. Exceptional early returns in this standalone comparison rely on process-exit descriptor reclamation; the actual library explicitly closes its accepted descriptors.
 
 **Watch for:** Localhost and finite fixture do not imply production security. A port number is not a message boundary, and readiness does not mean a complete frame.
 

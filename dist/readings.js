@@ -123,11 +123,12 @@
   const operatorsChapter=chapter=>chapter==='typed-selection'||chapter==='typed-joins';
   const serviceChapter=chapter=>['service-frames','local-db-service'].includes(chapter);
   const ownerChapter=chapter=>['typed-transactions','bounded-coordinator','snapshot-workers'].includes(chapter);
-  const transferKind=chapter=>serviceChapter(chapter)?'service':ownerChapter(chapter)?'owner':operatorsChapter(chapter)?'operators':(chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io'))?'advanced':chapter.startsWith('perf-')?'perf':'simd';
+  const journalChapter=chapter=>['retained-versions','journal-replay','verified-checkpoint'].includes(chapter);
+  const transferKind=chapter=>serviceChapter(chapter)?'service':journalChapter(chapter)?'journal':ownerChapter(chapter)?'owner':operatorsChapter(chapter)?'operators':(chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io'))?'advanced':chapter.startsWith('perf-')?'perf':'simd';
   const transferKey=(chapter,topic)=>'c-foundry:'+transferKind(chapter)+'-transfer:v1:'+chapter+'/'+topic;
-  const transferChapter=chapter=>serviceChapter(chapter)||ownerChapter(chapter)||operatorsChapter(chapter)||chapter.startsWith('simd-')||chapter.startsWith('perf-')||chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io');
-  const transferMarker=()=>document.querySelector('[data-simd-transfer],[data-perf-transfer],[data-advanced-transfer],[data-operators-transfer],[data-owner-transfer],[data-service-transfer]');
-  const markerIdentity=marker=>marker?.dataset.simdTransfer??marker?.dataset.perfTransfer??marker?.dataset.advancedTransfer??marker?.dataset.operatorsTransfer??marker?.dataset.ownerTransfer??marker?.dataset.serviceTransfer;
+  const transferChapter=chapter=>serviceChapter(chapter)||journalChapter(chapter)||ownerChapter(chapter)||operatorsChapter(chapter)||chapter.startsWith('simd-')||chapter.startsWith('perf-')||chapter.startsWith('advanced-')||(chapter==='os-processes'||chapter==='os-fd-io');
+  const transferMarker=()=>document.querySelector('[data-simd-transfer],[data-perf-transfer],[data-advanced-transfer],[data-operators-transfer],[data-owner-transfer],[data-journal-transfer],[data-service-transfer]');
+  const markerIdentity=marker=>marker?.dataset.simdTransfer??marker?.dataset.perfTransfer??marker?.dataset.advancedTransfer??marker?.dataset.operatorsTransfer??marker?.dataset.ownerTransfer??marker?.dataset.journalTransfer??marker?.dataset.serviceTransfer;
   function transferStatus(chapter,topic){
     try{return localStorage.getItem(transferKey(chapter,topic))==='true'?'Transfer checked previously in this browser.':'No transfer check recorded.';}
     catch(_){return 'Transfer storage unavailable.';}
