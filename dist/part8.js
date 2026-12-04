@@ -880,5 +880,102 @@ window.PART_EIGHT = {
       "example": "concurrent-storage-4",
       "command": "make check-examples PART=8"
     }
+  },
+  "os-mapping": {
+    "intro": "A file mapping associates a range of virtual addresses with bytes of a file. The operating system manages the backing pages; the program still owns its logical bounds and cleanup. Compare real shared and private mappings on a disposable file in Browser Linux or native POSIX. Neither a mapped store nor a successful sync in this example is proof of survival after power loss.",
+    "outcomes": [
+      "Distinguish virtual addresses, file offsets, logical length and page permissions.",
+      "Check mapping and synchronization results, reject invalid bounds and release resources.",
+      "Compare shared and private mappings using separate file reads and distinguish visibility from physical durability."
+    ],
+    "practicePlan": {
+      "goal": "Defend a bounded file-mapping contract using independent bytes and failures.",
+      "tasks": [
+        "Predict the shared file bytes and three rejected requests. In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done). Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged.",
+        "Predict private and file bytes separately. In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done). Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD. Explain why MAP_PRIVATE is not a durable update.",
+        "After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux. It compiles copies of your current files and checks both literal edited results without changing them. If an output differs, inspect and fix the edit, then rerun. The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts.",
+        "Describe the distinction between visibility, a successful synchronization request and physical persistence after a crash."
+      ],
+      "checks": [
+        "Only access live mapped bytes within the validated logical length, regardless of page rounding.",
+        "The file read independently verifies observed shared bytes; do not equate this with a power-loss test.",
+        "Private writes change the local view, not the backing file. Unmap and close each acquired resource."
+      ],
+      "example": "os-mapping-1",
+      "command": "python3 tools/check_os_mapping.py --compiler gcc --learner-edited",
+      "reason": "Transfer both edited example files to the same Browser Linux session before running the edited checker. It checks the two literal edited outputs without modifying your files."
+    },
+    "topics": {
+      "1": {
+        "intro": "A file-backed mapping gives access to real file bytes within a checked range.",
+        "explanation": "Revisit the <a href=\"#/architecture/virtual\">virtual-address model</a>. POSIX mmap returns a pointer to a live mapped region or MAP_FAILED, not NULL on failure. The offset is zero here; other offsets must respect the platform page alignment. PROT_READ and PROT_WRITE request readable and writable pages. MAP_SHARED associates changes with the backing object. A page-rounded mapping does not give permission to read beyond the logical file length; a file truncated by another process may invalidate assumptions. This fixture owns one temporary file and does not allow another process to truncate it. The helper checks the actual size with fstat, rejects zero length and out-of-range indices before mapping, and checks MAP_FAILED before dereferencing. The file is initialized with four bytes; a short initial write or file read is a failure in this bounded fixture. For general transfers use the previous chapter’s partial-I/O loop.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <sys/mman.h>\n#include <sys/stat.h>\n#include <unistd.h>\n\nstatic int edit(int fd, size_t length, size_t index, char value) {\n    struct stat st;\n    if (fstat(fd, &st) == -1 || st.st_size < 0 ||\n        length == 0 || index >= length ||\n        (uintmax_t)length > (uintmax_t)st.st_size)\n        return 0;\n    char *bytes = mmap(NULL, length, PROT_READ | PROT_WRITE,\n                       MAP_SHARED, fd, 0);\n    if (bytes == MAP_FAILED) return 0;\n    bytes[index] = value;\n    int synced = msync(bytes, length, MS_SYNC) == 0;\n    int unmapped = munmap(bytes, length) == 0;\n    return synced && unmapped;\n}\n\nint main(void) {\n    char path[] = \"mapping-XXXXXX\";\n    const char initial[] = \"ABCD\";\n    const size_t length = sizeof initial - 1;\n    int fd = mkstemp(path);\n    if (fd == -1) return 1;\n    if (unlink(path) == -1) { close(fd); return 2; }\n    int result = 3;\n    if (ftruncate(fd, (off_t)length) == 0 &&\n        pwrite(fd, initial, length, 0) == (ssize_t)length) {\n        int zero = edit(fd, 0, 0, 'Z');\n        int outside = edit(fd, length, length, 'Z');\n        int oversize = edit(fd, length + 1, 0, 'Z');\n        int ok = edit(fd, length, 1, 'X');\n        char observed[4];\n        if (!zero && !outside && !oversize && ok &&\n            pread(fd, observed, length, 0) == (ssize_t)length) {\n            printf(\"bytes=%.4s zero_rejected=%d end_rejected=%d oversize_rejected=%d sync_ok=%d\\n\",\n                   observed, !zero, !outside, !oversize, ok);\n            result = 0;\n        }\n    }\n    if (close(fd) == -1) result = 4;\n    return result;\n}\n",
+        "expected": "bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1",
+        "walkthrough": "mkstemp creates a unique disposable file in the current writable directory. Unlinking its name leaves the open descriptor usable until cleanup. ftruncate sets the length, pwrite initializes four bytes, then the checked edit changes index 1. msync with MS_SYNC requests synchronized updates and its return is checked; munmap releases the mapping even if synchronization reports failure. pread reads the backing file separately after unmapping. The code never uses the pointer after unmap.",
+        "pitfall": "Do not use MAP_FAILED as a pointer, touch bytes outside the logical length or access a mapping after munmap. Do not infer that a mapping keeps a file from being truncated by other actors. No deliberate protection or out-of-bounds fault is needed. A sync failure may leave data modified; it does not roll a store back.",
+        "prediction": "Predict the four file bytes and whether the three invalid requests are rejected before accessing a mapping.",
+        "question": "Why check the requested length against the file size even when address pages are larger?",
+        "choices": [
+          "The page rounding makes every byte a valid file byte",
+          "The logical backing length bounds our contract; page rounding does not extend it",
+          "The mmap call initializes new file bytes automatically"
+        ],
+        "answer": 1,
+        "why": "A mapping deals in virtual pages, but the program must respect the logical backing range and its lifetime.",
+        "tryit": "Edit the value in edit(fd, length, 1, 'X') to Y. Predict AYCD with all flags unchanged. In Browser Linux edit native/examples/os-mapping-1/main.c and run make example EXAMPLE=os-mapping-1 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": "",
+        "exampleTable": {
+          "caption": "Mapping contract boundaries",
+          "headings": [
+            "Stage",
+            "Check",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Before mapping",
+              "Length and index",
+              "Reject invalid logical range"
+            ],
+            [
+              "Map",
+              "MAP_FAILED",
+              "No valid pointer on failure"
+            ],
+            [
+              "Sync",
+              "MS_SYNC result",
+              "Report request outcome, not crash survival"
+            ],
+            [
+              "Release",
+              "munmap then close",
+              "Stop using the mapping"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "A private mapping can change its local bytes without changing the backing file.",
+        "explanation": "MAP_PRIVATE provides a private copy-on-write view for this fixture. The OS may initially share backing pages, then supply private storage when a process writes; this mechanism is not a promise about the number of physical copies. The four initialized bytes are mapped with read/write protection, index 1 is modified, and a copy is made before unmapping. The independent pread reads the file through its descriptor. With no other writer the file still contains ABCD. Compare this to lesson 1. MAP_SHARED allows updates to the backing object; a successful MS_SYNC result reports the requested synchronization, not a physical-device crash test. POSIX fsync requests synchronization of file data and relevant metadata; durable replacement and directory entries, filesystem semantics, hardware and failure assumptions require separate protocols. Neither this guest nor a native scratch-file run tests power loss.",
+        "code": "#define _POSIX_C_SOURCE 200809L\n#include <stdio.h>\n#include <stdlib.h>\n#include <sys/mman.h>\n#include <unistd.h>\n\nint main(void) {\n    char path[] = \"private-XXXXXX\";\n    const char initial[] = \"ABCD\";\n    const size_t length = sizeof initial - 1;\n    int fd = mkstemp(path);\n    if (fd == -1) return 1;\n    if (unlink(path) == -1) { close(fd); return 2; }\n    int result = 3;\n    if (ftruncate(fd, (off_t)length) == 0 &&\n        pwrite(fd, initial, length, 0) == (ssize_t)length) {\n        char *view = mmap(NULL, length, PROT_READ | PROT_WRITE,\n                          MAP_PRIVATE, fd, 0);\n        if (view != MAP_FAILED) {\n            view[1] = 'X';\n            char local[4], file[4];\n            for (size_t i = 0; i < length; ++i) local[i] = view[i];\n            int unmapped = munmap(view, length) == 0;\n            if (unmapped &&\n                pread(fd, file, length, 0) == (ssize_t)length) {\n                printf(\"private=%.4s file=%.4s\\n\", local, file);\n                result = 0;\n            }\n        }\n    }\n    if (close(fd) == -1) result = 4;\n    return result;\n}\n",
+        "expected": "private=AXCD file=ABCD",
+        "walkthrough": "The private view changes from ABCD to AXCD. The local array records that view while it is still live. The following file read returns the original bytes after the view is released. Both arrays are printed with explicit four-byte precision.",
+        "pitfall": "Do not assume private writes reach the file. Do not use a pointer after unmapping. Do not claim a durable transaction from a mapped store, a readback or a successful synchronization call.",
+        "prediction": "Predict the private bytes and the file bytes; identify which one changes.",
+        "question": "Which observation is evidence of crash durability?",
+        "choices": [
+          "A mapped write is visible through a pointer",
+          "A separate read returns the bytes before a crash",
+          "Neither alone; a durability protocol and its failure assumptions must be tested"
+        ],
+        "answer": 2,
+        "why": "Visibility and synchronization status are not equivalent to survival after power loss.",
+        "tryit": "Change view[1] from X to Y. Predict private=AYCD file=ABCD. Run the edited example using make example EXAMPLE=os-mapping-2 RUN_ONLY=1.",
+        "runtime": "native",
+        "input": ""
+      }
+    }
   }
 };
