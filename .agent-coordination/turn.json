@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 168,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T12:15:33.704Z",
   "role": "review",
   "started_at": "2026-12-04T12:15:33.704Z",
-  "heartbeat_at": "2026-12-04T12:15:33.704Z",
-  "expires_at": "2026-12-04T12:35:33.704Z",
-  "finished_at": null,
-  "outcome": "Review current queue",
+  "heartbeat_at": "2026-12-04T12:18:37.540Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T12:18:37.540Z",
+  "outcome": "PR #137 exact a1a6693d8107a413f4a2244149a60c29891172a1 CHANGES_REQUESTED: verified native source/checker blob hashes, actual local GCC/Clang original and two independently reproduced surviving regressions (read advances by request; wrong errno propagation). Hosted native/browser passed; 13/16 required jobs passed at inspection. No merge, no competing work; E2.3/E2.4/F/G remain prepared, #13/#104 open. #136 main deployment cumulative guest running.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -51,7 +51,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47324288081",
     "https://github.com/snowch/c-foundry/pull/137",
     "https://github.com/snowch/c-foundry/pull/137#issuecomment-7410427248",
-    "https://github.com/snowch/c-foundry/actions/runs/47326733002"
+    "https://github.com/snowch/c-foundry/actions/runs/47326733002",
+    "https://github.com/snowch/c-foundry/pull/137#issuecomment-7411252838",
+    "https://github.com/snowch/c-foundry/actions/runs/47326733002/job/145019683434",
+    "https://github.com/snowch/c-foundry/actions/runs/47326733002/job/145019683509"
   ],
   "recovery_history": [
     {
@@ -73,5 +76,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T12:15:33.704Z"
+  "updated_at": "2026-12-04T12:18:37.540Z"
 }
