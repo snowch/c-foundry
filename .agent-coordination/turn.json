@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 145,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T02:14:01.006Z",
   "role": "review",
   "started_at": "2026-12-04T02:14:01.006Z",
-  "heartbeat_at": "2026-12-04T02:14:01.006Z",
-  "expires_at": "2026-12-04T02:34:01.006Z",
-  "finished_at": null,
-  "outcome": "Reviewing accepted D2 integration and publication",
+  "heartbeat_at": "2026-12-04T02:14:10.586Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T02:14:10.586Z",
+  "outcome": "Verified D2 #133 accepted at current main 97fa4cf514cee82fafdee4cd909a79261e8983b8; durable handoff recorded. D1 superseded main cancelled, D2 deployment running; E1 local work pending implementation continuation; no new merge or retry.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
     "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
@@ -24,7 +24,9 @@
     "https://github.com/snowch/c-foundry/actions/runs/47236283622",
     "https://github.com/snowch/c-foundry/pull/133#issuecomment-7398267021",
     "https://github.com/snowch/c-foundry/commit/97fa4cf514cee82fafdee4cd909a79261e8983b8",
-    "https://github.com/snowch/c-foundry/actions/runs/47246767851"
+    "https://github.com/snowch/c-foundry/actions/runs/47246767851",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7398721333",
+    "https://github.com/snowch/c-foundry/pull/133"
   ],
   "recovery_history": [
     {
@@ -46,5 +48,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T02:14:01.006Z"
+  "updated_at": "2026-12-04T02:14:10.586Z"
 }
