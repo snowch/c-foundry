@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 148,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T03:18:00.977Z",
   "role": "review",
   "started_at": "2026-12-04T03:18:00.977Z",
-  "heartbeat_at": "2026-12-04T03:18:00.977Z",
-  "expires_at": "2026-12-04T03:38:00.977Z",
-  "finished_at": null,
-  "outcome": "Review #134 exact E1 head",
+  "heartbeat_at": "2026-12-04T03:19:31.997Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T03:19:31.997Z",
+  "outcome": "PR #134 exact 92816ac276b449cb98b32683bb7055a4ed9578d8 CHANGES_REQUESTED: independently reproduced surviving wrong-status setter mutant on local GCC; original passes added invalid-index scratch probe. Require opaque library failure/release/bounds tests and two small C prose corrections. 12 required jobs passed, three running, aggregate pending at review; D2 main deployment guest pending. No merge/retry.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/pull/132#issuecomment-7395445696",
     "https://github.com/snowch/c-foundry/actions/runs/47220934782/job/144662674407",
@@ -31,7 +31,9 @@
     "https://github.com/snowch/c-foundry/pull/134#issuecomment-7399216940",
     "https://github.com/snowch/c-foundry/actions/runs/47253061438",
     "https://github.com/snowch/c-foundry/pull/134#issuecomment-7399528666",
-    "https://github.com/snowch/c-foundry/actions/runs/47252931105"
+    "https://github.com/snowch/c-foundry/actions/runs/47252931105",
+    "https://github.com/snowch/c-foundry/pull/134#issuecomment-7399944470",
+    "https://github.com/snowch/c-foundry/actions/runs/47253061438/job/144781796847"
   ],
   "recovery_history": [
     {
@@ -53,5 +55,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T03:18:00.977Z"
+  "updated_at": "2026-12-04T03:19:31.997Z"
 }
