@@ -1,4 +1,4 @@
-# Chapter 46: Memory bounds, alignment and masks
+# Chapter 47: Memory bounds, alignment and masks
 
 Part 9: SIMD programming in C. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Learn how a contiguous batch relates to actual objects and how a predicate creat
 - Partition full batches and scalar tails without overreading.
 - Convert a modeled mask into stable selected indices.
 
-## 46.1 Contiguous elements and safe bounds
+## 47.1 Contiguous elements and safe bounds
 
 Adjacent array elements have a known stride; the starting address and object bounds are separate questions.
 
@@ -94,7 +94,7 @@ make example EXAMPLE=simd-memory-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 46.2 Predicate masks and stable selection
+## 47.2 Predicate masks and stable selection
 
 A lane comparison creates a yes/no result for each active element. Model those results as bits of an unsigned mask.
 

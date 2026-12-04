@@ -80,6 +80,7 @@ check-examples:
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 7,$(PART)),:,python3 tools/check_advanced_c.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_processes.py --compiler '$(CC)'))
 	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_fd_io.py --compiler '$(CC)'))
+	$(if $(filter 1,$(SANITIZE)),:,$(if $(filter-out 8,$(PART)),:,python3 tools/check_os_mapping.py --compiler '$(CC)'))
 
 check-structures:
 	python3 tools/check_structures.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)

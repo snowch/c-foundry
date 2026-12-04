@@ -5,8 +5,8 @@ w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialog
 w.localStorage.setItem('c-foundry:lesson-done:v1:pointers/1','true');
 for(const file of ['lessons','course','completion','part1','part2','part3','part4','part5','part6','part7','part8','part9','part10','part11','references','concepts','readings','visuals','execution','browser-linux','app'])w.eval(fs.readFileSync('dist/'+file+'.js','utf8'));
 const $=s=>w.document.querySelector(s),go=route=>{w.history.pushState(null,'','#'+route);w.dispatchEvent(new w.HashChangeEvent('hashchange'));};
-assert.equal(w.COURSE.chapters.filter(c=>c.status==='ready').length,62);assert.equal(w.lessonCompletion.total().available,265);assert.equal(w.lessonCompletion.total().done,1);
-const manifest=JSON.parse(fs.readFileSync('native/examples/tests.json','utf8'));assert.equal(Object.keys(manifest).length,265);assert.equal(w.LESSONS.filter(l=>l.isExample).length,Object.values(w.authoredLessons.content).flatMap(c=>Object.values(c.topics)).filter(t=>t.runtime!=='native'||t.browser).length);
+assert.equal(w.COURSE.chapters.filter(c=>c.status==='ready').length,63);assert.equal(w.lessonCompletion.total().available,267);assert.equal(w.lessonCompletion.total().done,1);
+const manifest=JSON.parse(fs.readFileSync('native/examples/tests.json','utf8'));assert.equal(Object.keys(manifest).length,267);assert.equal(w.LESSONS.filter(l=>l.isExample).length,Object.values(w.authoredLessons.content).flatMap(c=>Object.values(c.topics)).filter(t=>t.runtime!=='native'||t.browser).length);
 let newTopics=0,browser=0,native=0,marked=0;
 for(const chapter of w.COURSE.chapters.filter(c=>c.part>=2)){
  go('/chapter/'+chapter.id);assert.ok(!$('#preview-content').textContent.includes('Preview page'));assert.ok($('#preview-content').textContent.includes(chapter.project.replace(/\.$/,'')));assert.ok($('#preview-content a[href="#/chapter/'+chapter.id+'/practice"]'));
@@ -42,12 +42,12 @@ for(const topic of [1,2,3])for(const file of ['version.h','version.c']){
  assert.equal(w.authoredLessons.content['snapshots'].topics[String(topic)].files[file],canonical);
  assert.equal(fs.readFileSync('native/examples/snapshots-'+topic+'/'+file,'utf8'),canonical);
 }
-assert.equal(newTopics,212);assert.equal(browser+native,212);assert.equal(w.lessonCompletion.total().done,marked+1);
+assert.equal(newTopics,214);assert.equal(browser+native,214);assert.equal(w.lessonCompletion.total().done,marked+1);
 go('/chapter/persistence/5');const artifact=$('a[download]');assert.equal(artifact.getAttribute('href'),'assets/tinydb-sample.tdb');const sample=fs.readFileSync('dist/'+artifact.getAttribute('href'));assert.equal(sample.length,88);assert.equal(sample.subarray(0,4).toString(),'TDB1');assert.equal(sample[6],2);assert.equal(sample.readUInt32LE(8),1);assert.equal(sample.readUInt32LE(48),2);
 go('/chapter/concurrent-storage/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/simd-lanes/1');
 go('/chapter/simd-dispatch/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/perf-method/1');
 go('/chapter/perf-locality/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/perf-counters/1');
 go('/chapter/perf-intensity/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/richer-queries/1');
 go('/chapter/reliability/3');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/chapter/reliability/practice');go('/chapter/reliability/practice');assert.equal($('.page-navigation a:last-child').getAttribute('href'),'#/course');assert.ok($('.practice-content'));
-go('/course');assert.equal(w.document.querySelectorAll('.course-part li').length,62);assert.ok(!$('#course-cards').textContent.includes('planned topics'));assert.match($('#course-cards [data-chapter-progress="reliability"]').textContent,/2\/3 done/);
-console.log('PASS remaining 212 authored routes, questions, inline/native examples, source/command parity, all chapter workshops, expanded completion tracking and downloadable database fixture');dom.window.close();
+go('/course');assert.equal(w.document.querySelectorAll('.course-part li').length,63);assert.ok(!$('#course-cards').textContent.includes('planned topics'));assert.match($('#course-cards [data-chapter-progress="reliability"]').textContent,/2\/3 done/);
+console.log('PASS remaining 214 authored routes, questions, inline/native examples, source/command parity, all chapter workshops, expanded completion tracking and downloadable database fixture');dom.window.close();

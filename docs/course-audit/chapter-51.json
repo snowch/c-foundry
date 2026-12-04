@@ -1,193 +1,2501 @@
 {
-  "baseline": "78314ecc62b36b095cfc5588915bc4527371ca6c",
+  "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
   "chapter": 51,
-  "part": 10,
-  "reviewedItems": 195,
+  "part": 9,
+  "reviewedItems": 188,
   "routes": {
-    "#/chapter/perf-method": {
+    "#/chapter/simd-dispatch": {
       "prerequisites": [
-        "Read Big O and defined arithmetic; distinguish logical counts from elapsed evidence."
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
-      "reviewedItems": 8
+      "reviewedItems": 7
     },
-    "#/chapter/perf-method/1": {
+    "#/chapter/simd-dispatch/1": {
       "prerequisites": [
-        "Read Big O and defined arithmetic; distinguish logical counts from elapsed evidence."
-      ],
-      "reviewedItems": 65
-    },
-    "#/chapter/perf-method/2": {
-      "prerequisites": [
-        "Read Big O and defined arithmetic; distinguish logical counts from elapsed evidence."
-      ],
-      "reviewedItems": 41
-    },
-    "#/chapter/perf-method/3": {
-      "prerequisites": [
-        "Read Big O and defined arithmetic; distinguish logical counts from elapsed evidence."
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
       "reviewedItems": 49
     },
-    "#/chapter/perf-method/practice": {
+    "#/chapter/simd-dispatch/2": {
       "prerequisites": [
-        "Read Big O and defined arithmetic; distinguish logical counts from elapsed evidence."
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
+      ],
+      "reviewedItems": 46
+    },
+    "#/chapter/simd-dispatch/3": {
+      "prerequisites": [
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
+      ],
+      "reviewedItems": 54
+    },
+    "#/chapter/simd-dispatch/practice": {
+      "prerequisites": [
+        "#/chapter/simd-selection",
+        "#/chapter/simd-compiler",
+        "#/chapter/simd-reductions"
       ],
       "reviewedItems": 32
     }
   },
   "rationales": {
-    "performance": "New scoped performance lesson: defined C, independent correctness and explicit logical/model/compiler/measurement distinction."
+    "chapter": "Target-specific SSE2/NEON/Wasm instructions, optional AVX2 runtime gate, complete prefix oracle and portable fallback.",
+    "navigation": "Register the complete chapter, lesson order and practice in the current registry.",
+    "reference": "Use the included C reference plan and separate optional reference task.",
+    "interaction": "Rendered model, question feedback, prediction and source draft distinguish the original example from learner edits."
   },
   "evidence": {
-    "source": "Complete authored C source and independent expected original/edited results; current native mirror.",
-    "browser": "Actual route, logical source trace and independent transfer; no reading completion implied.",
-    "native": "Separate actual compiler/target and optional clock experiment; check all outputs and unsupported boundaries."
+    "native": "Independent literal original/edited output checker tools/check_simd_applications.py, actual target layout and selected/forced portable path diagnostics.",
+    "route": "Collected actual current route inventory and DOM fields using tests/course-audit.cjs.",
+    "reference": "dist/references.js, native reading mirror and tests/references.cjs.",
+    "review": "Reviewed authored text, quiz, code, output, bounds and target claims against the specific chapter contracts in docs/simd-applications-coverage.md.",
+    "browser": "tests/simd-applications-browser.cjs checks literal output, model state where applicable, responsive UI, saved transfer/draft and export."
   },
   "fields": [
-    {"route": "#/chapter/perf-method", "source": "dist/part11.js", "field": "intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Learn to separate equivalent logical work, synthetic sample models and actual timing."], ["a2", "add", null, "Establish correctness and bounds before comparing any performance."]]},
-    {"route": "#/chapter/perf-method", "source": "dist/part11.js", "field": "outcomes.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Specify fixed input and independent result."]]},
-    {"route": "#/chapter/perf-method", "source": "dist/part11.js", "field": "outcomes.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Summarize repeated correct trials and variation."]]},
-    {"route": "#/chapter/perf-method", "source": "dist/part11.js", "field": "outcomes.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Reject invalid sizes and clock readings before publishing results."]]},
-    {"route": "#/chapter/perf-method", "source": "dist/course.js", "field": "project", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Design a reproducible scan comparison."]]},
-    {"route": "#/chapter/perf-method", "source": "dist/course.js", "field": "title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Performance experiments and correctness"]]},
-    {"route": "#/chapter/perf-method", "source": "dist/course.js", "field": "execution.reason", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Run portable C inline; use a supported native host for actual compiler listings and optional elapsed samples."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/course.js", "field": "topics.1.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Equivalent work before timing"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Start with a hypothesis and a correctness contract."], ["a2", "add", null, "Two traversals of the same initialized matrix must visit the same elements and compute the same result."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.explanation", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Here the elements are the integers 1 through 12 in one flat row-major array."], ["a2", "add", null, "The row traversal varies the column inside each row; the column traversal varies the row inside each column."], ["a3", "add", null, "The index is r * COLS + c."], ["a4", "add", null, "Both loops count logical visits and sum the values in an unsigned type."], ["a5", "add", null, "This small fixed matrix fits that type."], ["a6", "add", null, "These counts are not clock readings, CPU instructions or cache misses."], ["a7", "add", null, "A performance comparison would keep input and outputs fixed, then vary only traversal order."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.code.output.line18", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "row=%lu visits=%zu\\n"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.code.output.line19", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "column=%lu visits=%zu\\n"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.expected", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "row=78 visits=12\ncolumn=78 visits=12"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.walkthrough", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Summing the literal values gives 78."], ["a2", "add", null, "Each traversal visits 12 positions."], ["a3", "add", null, "The traversal order changes addresses visited consecutively, not the result."], ["a4", "add", null, "The independent expected value is 78, rather than merely checking that the two implementations agree."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.pitfall", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "An equal sum and count are necessary here but not sufficient for arbitrary data: two wrong permutations could share them."], ["a2", "add", null, "Validate exact coordinates separately in the locality chapter."], ["a3", "add", null, "Do not infer measured speed from this output."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.prediction", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Predict both sums and visit counts."], ["a2", "add", null, "Which traversal touches adjacent unsigned objects consecutively?"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.question", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "What can these outputs establish?"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.choices.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "A logical result and visit count for the fixture"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.choices.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Measured cache misses"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.choices.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "A guaranteed native speedup"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.why", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "The program does not read a clock or a hardware event counter."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.tryit", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Change the last 12 to 20."], ["a2", "add", null, "Predict both sums 86 and both visit counts 12 before running."], ["a3", "add", null, "Then restore."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.caption", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Fixed input: logical rows, not a physical cache layout"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.headings.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Row"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.headings.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Column 0"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.headings.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Column 1"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.headings.3", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Column 2"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.headings.4", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Column 3"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.0.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "0"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.0.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "1"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.0.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "2"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.0.3", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "3"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.0.4", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "4"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.1.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "1"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.1.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "5"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.1.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "6"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.1.3", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "7"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.1.4", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "8"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.2.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "2"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.2.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "9"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.2.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "10"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.2.3", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "11"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/part11.js", "field": "topics.1.exampleTable.rows.2.4", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "12"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/references.js", "field": "links.behavior.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: behavior categories"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/references.js", "field": "links.behavior.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Distinguish undefined, unspecified, and implementation-defined behavior."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/references.js", "field": "links.limits.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: numeric limits"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/references.js", "field": "links.limits.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Find the macros that describe the selected implementation’s ranges."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/references.js", "field": "external.behavior.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "C reference: behavior categories"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/references.js", "field": "external.limits.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "C reference: numeric limits"]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/readings.js", "field": "transfer.empty", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "No transfer check recorded."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/readings.js", "field": "transfer.wrong", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Not quite."], ["a2", "add", null, "The program does not read a clock or a hardware event counter."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/readings.js", "field": "transfer.saved", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Transfer checked previously in this browser."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/readings.js", "field": "transfer.correct", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Correct."], ["a2", "add", null, "The program does not read a clock or a hardware event counter."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/readings.js", "field": "transfer.cleared", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "No transfer check recorded."]]},
-    {"route": "#/chapter/perf-method/1", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Check your understanding"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/course.js", "field": "topics.2.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Verify repeated trials"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Check every trial before comparing durations."], ["a2", "add", null, "Repeated trials expose variation instead of turning a single observation into a claim."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.explanation", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "These are fixed illustrative records, not measured data."], ["a2", "add", null, "The verifier checks a required trial count, each checksum, and each visit count."], ["a3", "add", null, "Only after correctness succeeds does it summarize elapsed units."], ["a4", "add", null, "Sort the small three-element copied set and report the median and range."], ["a5", "add", null, "In an actual experiment, collect independent warm-ups separately, rotate run order, record input and configuration, and retain all samples."], ["a6", "add", null, "A faster wrong result must be rejected, not ranked."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.code.output.line25", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "illustrative valid=%d median=%u range=%u\\n"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.code.output.line28", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "wrong result accepted=%d retained=%u,%u\\n"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.code.output.line30", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "wrong trial count accepted=%d\\n"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.expected", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "illustrative valid=1 median=5 range=6\nwrong result accepted=0 retained=5,6\nwrong trial count accepted=0"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.walkthrough", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "The sorted illustrative samples are 2,5,8."], ["a2", "add", null, "The median is 5 and range 6."], ["a3", "add", null, "The second invocation rejects a wrong checksum despite the smaller tick value; the output arguments remain unchanged."], ["a4", "add", null, "The third rejects two records."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.pitfall", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Do not report these invented ticks as measurements."], ["a2", "add", null, "Never omit a slow correct trial simply to improve a result."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.prediction", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Predict the median and range, then predict what happens to the output arguments on rejection."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.question", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "What should happen when a faster trial produces an incorrect checksum?"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.choices.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Include it as the best trial"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.choices.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Reject the comparison"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.choices.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Replace the checksum with the expected value"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.why", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Only equivalent correct work is eligible for measurement comparison."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/part11.js", "field": "topics.2.tryit", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Change the first sample's 8 to 11."], ["a2", "add", null, "Predict median 5, range 9; the rejected results preserve those values."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/references.js", "field": "links.behavior.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: behavior categories"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/references.js", "field": "links.behavior.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Distinguish undefined, unspecified, and implementation-defined behavior."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/references.js", "field": "links.limits.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: numeric limits"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/references.js", "field": "links.limits.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Find the macros that describe the selected implementation’s ranges."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/references.js", "field": "external.behavior.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "C reference: behavior categories"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/references.js", "field": "external.limits.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "C reference: numeric limits"]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/readings.js", "field": "transfer.empty", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "No transfer check recorded."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/readings.js", "field": "transfer.wrong", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Not quite."], ["a2", "add", null, "Only equivalent correct work is eligible for measurement comparison."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/readings.js", "field": "transfer.saved", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Transfer checked previously in this browser."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/readings.js", "field": "transfer.correct", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Correct."], ["a2", "add", null, "Only equivalent correct work is eligible for measurement comparison."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/readings.js", "field": "transfer.cleared", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "No transfer check recorded."]]},
-    {"route": "#/chapter/perf-method/2", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Check your understanding"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/course.js", "field": "topics.3.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Sizes and clock boundaries"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.intro", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Validate the problem size and the clock contract before any measurement."], ["a2", "add", null, "A zero interval is a resolution limitation, not proof of instant work."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.explanation", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Use division before multiplication to detect an unrepresentable extent."], ["a2", "add", null, "A zero dimension means zero logical elements."], ["a3", "add", null, "The elapsed helper accepts two synthetic unsigned timestamps and a success indicator, rejects failed or decreasing reads, and only then subtracts."], ["a4", "add", null, "A live host adapter uses a monotonic clock and checks each return; this example deliberately does not access a hardware timer."], ["a5", "add", null, "Before allocating actual buffers, also check element-count times sizeof(element)."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line19", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "extent=%d size=%zu\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line21", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "overflow=%d retained=%zu\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line23", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "empty=%d size=%zu\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line26", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "elapsed=%d ticks=%u\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line28", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "reversed=%d retained=%u\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line30", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "failed=%d retained=%u\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.code.output.line32", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "zero=%d ticks=%u\\n"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.expected", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "extent=1 size=12\noverflow=0 retained=12\nempty=1 size=0\nelapsed=1 ticks=5\nreversed=0 retained=5\nfailed=0 retained=5\nzero=1 ticks=0"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.walkthrough", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "The overflow case is rejected before multiplication."], ["a2", "add", null, "Decreasing and failed readings do not publish an interval; equal timestamps are allowed."], ["a3", "add", null, "A duration of zero cannot serve as a denominator for a rate."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.pitfall", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Never do the overflow-prone multiplication first."], ["a2", "add", null, "Wall-clock time can change; clock choice and resolution must be documented."], ["a3", "add", null, "The synthetic timestamps are not real timing evidence."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.prediction", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Predict the overflow and reversed cases, then explain the zero interval."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.question", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "What can a zero measured interval establish?"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.choices.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "An infinitely fast implementation"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.choices.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "The work took exactly no time"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.choices.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "No positive duration was resolved by this observation"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.why", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "A clock may be too coarse to resolve a small interval; a rate requiring a positive duration is unavailable."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.tryit", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Change the positive end from 15 to 18."], ["a2", "add", null, "Confirm 8 ticks and 8 retained on both rejected readings."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/part11.js", "field": "topics.3.extension", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "On a native POSIX host, the separate performance harness uses CLOCK_MONOTONIC only after verifying a real supported adapter."], ["a2", "add", null, "Run python3 tools/check_performance.py --compiler gcc --measure."], ["a3", "add", null, "Report the clock and samples; Browser Linux and the inline runner are not physical-native timing evidence."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "links.limits.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: numeric limits"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "links.limits.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Find the macros that describe the selected implementation’s ranges."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "links.behavior.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Course notes: behavior categories"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "links.behavior.note", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Distinguish undefined, unspecified, and implementation-defined behavior."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "external.limits.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "C reference: numeric limits"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "external.behavior.title", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "C reference: behavior categories"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "chapter.exercise.question", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Why check a size bound before multiplication?"]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/references.js", "field": "chapter.exercise.answer", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "An unrepresentable unsigned product wraps; checking before multiplication prevents using a smaller invalid extent."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/readings.js", "field": "transfer.empty", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "No transfer check recorded."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/readings.js", "field": "transfer.wrong", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Not quite."], ["a2", "add", null, "A clock may be too coarse to resolve a small interval; a rate requiring a positive duration is unavailable."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/readings.js", "field": "transfer.saved", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Transfer checked previously in this browser."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/readings.js", "field": "transfer.correct", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Correct."], ["a2", "add", null, "A clock may be too coarse to resolve a small interval; a rate requiring a positive duration is unavailable."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/readings.js", "field": "transfer.cleared", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "No transfer check recorded."]]},
-    {"route": "#/chapter/perf-method/3", "source": "dist/readings.js", "field": "prediction.heading.0", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Check your understanding"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.goal", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Design a reproducible scan comparison."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.tasks.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Run the original row and column traversal; change the last value and calculate the result independently."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.tasks.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Change one illustrative sample and explain why wrong work cannot win."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.tasks.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Predict zero and reversed-clock cases; describe which timing evidence is real."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.checks.0", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Both traversals have complete logical counts and independent checksums."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.checks.1", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "A failed result or impossible clock does not publish a sample."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.checks.2", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "Explain why zero elapsed does not imply instant work."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/part11.js", "field": "project.example", "severity": "moderate", "rationale": "performance", "evidence": "source", "items": [["a1", "add", null, "perf-method-3"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.p.0", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Chapter 51 · Practice"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.h1.1", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Design a reproducible scan comparison"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.p.2", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Extend the example from Sizes and clock boundaries."], ["a2", "add", null, "The tasks below are changes for you to make; the page does not implement them automatically."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.a.3", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Sizes and clock boundaries"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.h2.4", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Your task"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.li.5", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Run the original row and column traversal; change the last value and calculate the result independently."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.li.6", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Change one illustrative sample and explain why wrong work cannot win."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.li.7", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Predict zero and reversed-clock cases; describe which timing evidence is real."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.h2.8", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Implement your changes"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.p.9", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "The editor continues your saved draft of the chapter example."], ["a2", "add", null, "Changes here also appear when you return to that lesson."], ["a3", "add", null, "Edit the source, choose Run code, and inspect Console."], ["a4", "add", null, "Use Input for any test input your program reads."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.h2.10", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Check your work"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.li.11", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Both traversals have complete logical counts and independent checksums."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.li.12", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "A failed result or impossible clock does not publish a sample."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.li.13", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Explain why zero elapsed does not imply instant work."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.p.14", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "The original example’s output is a baseline, not a test of your extension."], ["a2", "add", null, "Run the cases above and compare their results with your expectations."]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.label.15", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Mark practice complete"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.nav.17.aria-label", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Lesson sequence"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.a.18", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "PreviousSizes and clock boundaries"]]},
-    {"route": "#/chapter/perf-method/practice", "source": "dist/readings.js", "field": "project.a.19", "severity": "moderate", "rationale": "performance", "evidence": "browser", "items": [["a1", "add", null, "Next lesson · Chapter 52Compare equivalent C reductions"]]}
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Choose supported instructions without changing the selection contract."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "outcomes.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Distinguish compile-time target support and runtime feature checks."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "outcomes.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare an actual packed predicate and forced scalar route."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/part10.js",
+      "field": "outcomes.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Explain fixed versus scalable vector widths."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/course.js",
+      "field": "project",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare scalar and supported target paths with a complete output oracle."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/course.js",
+      "field": "title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Target-specific SIMD and dispatch"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A guarded x86-64 SSE2 predicate"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "An intrinsic is implementation-specific, so keep the portable C predicate available."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "On the guarded GCC/Clang x86-64 target, SSE2 is a baseline feature."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The complete four-element input is copied into a vector object with memcpy, avoiding a stricter alignment assumption."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Compare signed int32 lanes using greater-than or equality, then extract the four sign bits."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "The scalar path is also executed for every prefix."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "AVX2 has eight int32 lanes in a 256-bit vector but is not a baseline x86-64 feature: an AVX2 implementation needs an independently compiled target function and runtime support detection including OS vector-state support; this example never executes AVX2."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line81",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=%zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line82",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %zu"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.code.output.line86",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The packed comparison yields all-one or all-zero lanes; extracting their sign bits produces a mask."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "For every count zero through nine, both implementations must produce the same original positions."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The independent expected listing checks every emitted position."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Never globally enable AVX2 in a binary intended to run on baseline machines, and do not load a full vector from a short tail."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The inline browser compiler can choose the scalar preprocessor path."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict the complete n=9 index list."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Why does this code guard the SSE2 header and function?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "To make all targets x86-64"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "To use a portable path on other targets"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "To ignore the tail"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Only the explicitly supported target builds and uses the SSE2 branch."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81; predict n=9: 0 2 4 7."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Native path observation"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.body",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Use the guest compiler target, then build both paths with actual diagnostics."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The guest is emulated, not a measurement of a physical CPU."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/part10.js",
+      "field": "topics.1.guide.0.command",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-1.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-1.c -o \"$d/scalar\"\n\"$d/scalar\""
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find inclusion, conditional compilation, and macro replacement rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.memcpy.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Read memcpy(3)"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.memcpy.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check byte counts, valid object ranges, and the non-overlap requirement."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Only the explicitly supported target builds and uses the SSE2 branch."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Only the explicitly supported target builds and uses the SSE2 branch."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "NEON, Wasm SIMD and scalable vectors"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The same predicate can use different instruction families, but only when the compilation and execution environment support them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The AArch64 NEON path is compiled only for a NEON-enabled target; the Wasm path only for a SIMD-enabled Wasm module."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A host must support the module feature before instantiation; a scalar module is a separate fallback when SIMD is unavailable."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "SVE is scalable: the number of lanes is determined by the active vector length, and predication can handle a partial suffix."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "This example has no SVE or AVX execution, and its four-lane model cannot stand in for scalable hardware."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line92",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=%zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line93",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %zu"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.code.output.line97",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "NEON compares four signed 32-bit lanes and stores the result lane flags; Wasm SIMD uses a bitmask instruction."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Both translate lane bits exactly as the SSE2 example does, while the ordinary C fallback has no ISA-specific header."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 8 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "A compile-time macro says what the compilation target permits; it is not a general runtime CPU feature probe."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Do not run a target-specific module on an unsupported engine or infer physical measurements from an emulator."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict whether the equality at index 8 changes when switching instruction families."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "What is different about SVE?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "It always has four lanes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Its active vector length is scalable"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "It changes the predicate to strict greater-than"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Scalable vectors do not fix the number of int32 lanes at four."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict the same n=9: 0 2 4 7 on every supported path."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.guide.0.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Observe the compiled target and portable path"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.guide.0.body",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "These commands run the actual guest compiler target."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "A displayed scalar route does not demonstrate NEON or Wasm SIMD execution; those need the appropriate supported compiler and execution environment."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/part10.js",
+      "field": "topics.2.guide.0.command",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-2.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-2.c -o \"$d/scalar\"\n\"$d/scalar\""
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find inclusion, conditional compilation, and macro replacement rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Scalable vectors do not fix the number of int32 lanes at four."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Scalable vectors do not fix the number of int32 lanes at four."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/course.js",
+      "field": "topics.3.title",
+      "severity": "none",
+      "rationale": "navigation",
+      "evidence": "route",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Optional AVX2 runtime dispatch"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.intro",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "An optional x86 feature must be detected before entering its specialized function."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.explanation",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "GCC and Clang on x86-64 can compile an individually targeted AVX2 function."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Keep the rest of the program at the baseline target."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The compiler CPU-support builtin checks AVX2 availability on the running environment, including operating-system vector-state support."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Only a true result permits the specialized call."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "A separate forced portable build omits the target function entirely."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "Eight int32 lanes fit in a 256-bit vector; only complete groups enter the function."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line89",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=%zu:"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line90",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          " %zu"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.code.output.line94",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "capability=%s packed-auto=%zu packed-forced=%zu\\n"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.expected",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "n=0:\nn=1: 0\nn=2: 0\nn=3: 0 2\nn=4: 0 2\nn=5: 0 2 4\nn=6: 0 2 4 5\nn=7: 0 2 4 5\nn=8: 0 2 4 5 7\nn=9: 0 2 4 5 7 8"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.walkthrough",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "For n=9, one eight-element group and one scalar tail fit."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The selected positions must match the independent literal result whether the specialized branch runs or not."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "For n below eight, no specialized call is needed."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "The ordinary reference is exercised on every prefix."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "REPORT_PATH reports target capability separately from actual packed-kernel entries."
+        ],
+        [
+          "a6",
+          "add",
+          null,
+          "For prefixes zero through nine, a supported automatic path enters the packed kernel 2 times; the forced scalar path enters zero times."
+        ],
+        [
+          "a7",
+          "add",
+          null,
+          "An unsupported target reports zero packed entries for both."
+        ],
+        [
+          "a8",
+          "add",
+          null,
+          "Entry counts describe calls in this program, not measured instruction throughput."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.pitfall",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Do not compile the entire program with -mavx2 or assume it is safe merely because the compiler accepted an intrinsic."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The target attribute and the runtime gate serve different roles."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "A compiler or platform outside this guard uses the scalar fallback."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.prediction",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Predict the full list for n=8 and n=9 before running."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.question",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "When may the AVX2 function be called?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Whenever the header compiles"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Only for a complete group after runtime support was detected"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.choices.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "For every partial tail"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.why",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The runtime gate and the full-width bound are both necessary."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.tryit",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81; compare all prefix outputs and predict n=9: 0 2 4 7."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.title",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check actual optional feature dispatch"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.body",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Build at the default target, then inspect both the automatically selected and forced portable routes."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "An emulated guest may report unavailable despite a host supporting AVX2."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Do not add -mavx2 globally."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Compare capability with packed-auto and packed-forced counts."
+        ],
+        [
+          "a5",
+          "add",
+          null,
+          "A supported capability alone does not prove the packed function was entered."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/part10.js",
+      "field": "topics.3.guide.0.command",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -O2 -DREPORT_PATH native/examples/simd-dispatch-3.c -o \"$d/auto\"\n\"$d/auto\"\ncc -std=c17 -O2 -DREPORT_PATH -DFORCE_PORTABLE native/examples/simd-dispatch-3.c -o \"$d/scalar\"\n\"$d/scalar\""
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.preprocessor.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Find inclusion, conditional compilation, and macro replacement rules."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Course notes: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "links.fixed.note",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check when exact-width types exist and which format macros match them."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "external.preprocessor.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: preprocessing"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "external.fixed.title",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "C reference: fixed-width integers"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Does a conditional compilation directive prove an optional instruction can run on the current machine?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Target compilation and runtime feature availability are separate contracts."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Not quite."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The runtime gate and the full-width bound are both necessary."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Transfer checked previously in this browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Correct."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The runtime gate and the full-width bound are both necessary."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No transfer check recorded."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/3",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your understanding"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.goal",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare scalar and supported target paths with a complete output oracle."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run the portable result in the browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Build the native examples with the documented target guards and print the observed path."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.tasks.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81 and compare all prefix lengths."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.0",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Scalar and selected path agree element by element."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.1",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Unsupported targets use the fallback, not an unsupported instruction."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.checks.2",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No speed or hardware observation is inferred from a model or compile flag."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/part10.js",
+      "field": "project.example",
+      "severity": "none",
+      "rationale": "chapter",
+      "evidence": "review",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "simd-dispatch-3"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Chapter 51 · Practice"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Compare scalar and supported target paths with a complete output oracle"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Extend the example from Optional AVX2 runtime dispatch."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "The tasks below are changes for you to make; the page does not implement them automatically."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.3",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Optional AVX2 runtime dispatch"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.4",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Your task"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.5",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Run the portable result in the browser."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Build the native examples with the documented target guards and print the observed path."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Change limit to 81 and compare all prefix lengths."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.8",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Implement your changes"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.9",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The editor continues your saved draft of the chapter example."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Changes here also appear when you return to that lesson."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Edit the source, choose Run code, and inspect Console."
+        ],
+        [
+          "a4",
+          "add",
+          null,
+          "Use Input for any test input your program reads."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.10",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Check your work"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.11",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Scalar and selected path agree element by element."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.12",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Unsupported targets use the fallback, not an unsupported instruction."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.13",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "No speed or hardware observation is inferred from a model or compile flag."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.14",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "The original example’s output is a baseline, not a test of your extension."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Run the cases above and compare their results with your expectations."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.15",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Mark practice complete"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.17.aria-label",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Lesson sequence"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "PreviousOptional AVX2 runtime dispatch"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "severity": "none",
+      "rationale": "interaction",
+      "evidence": "browser",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Next lesson · Chapter 52Equivalent work before timing"
+        ]
+      ]
+    }
   ]
 }

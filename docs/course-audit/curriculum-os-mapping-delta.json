@@ -1,0 +1,3165 @@
+{
+  "baseline": "4cdb22a8dff2dfbeb6038e876a340df4cb87fa7b",
+  "scope": "One new POSIX mapped files chapter and exact current order/ordinal changes; all earlier history retained.",
+  "items": [
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 43C11 threading facilities versus POSIX threads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 44C11 threading facilities versus POSIX threads"
+      ]
+    },
+    {
+      "chapter": "atomics",
+      "route": "#/chapter/atomics/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 42 · Practice"
+      ],
+      "replacement": [
+        "Chapter 43 · Practice"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.35",
+      "original": [
+        "Next lesson · Chapter 44Independent lanes and unsigned wrap"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 45Independent lanes and unsigned wrap"
+      ]
+    },
+    {
+      "chapter": "concurrent-storage",
+      "route": "#/chapter/concurrent-storage/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 43 · Practice"
+      ],
+      "replacement": [
+        "Chapter 44 · Practice"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 42Atomic operations and happens-before relationships"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 43Atomic operations and happens-before relationships"
+      ]
+    },
+    {
+      "chapter": "coordination",
+      "route": "#/chapter/coordination/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 41 · Practice"
+      ],
+      "replacement": [
+        "Chapter 42 · Practice"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 60Snapshot reads"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 61Snapshot reads"
+      ]
+    },
+    {
+      "chapter": "isolation",
+      "route": "#/chapter/isolation/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 59 · Practice"
+      ],
+      "replacement": [
+        "Chapter 60 · Practice"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 62Concurrent workloads and contention measurements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 63Concurrent workloads and contention measurements"
+      ]
+    },
+    {
+      "chapter": "maintenance",
+      "route": "#/chapter/maintenance/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 61 · Practice"
+      ],
+      "replacement": [
+        "Chapter 62 · Practice"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.33",
+      "original": [
+        "Next lesson · Chapter 59Reader/writer locking"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 60Reader/writer locking"
+      ]
+    },
+    {
+      "chapter": "multi-client",
+      "route": "#/chapter/multi-client/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 58 · Practice"
+      ],
+      "replacement": [
+        "Chapter 59 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-fd-io",
+      "route": "#/chapter/os-fd-io/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [
+        "Next lesson · Chapter 40Concurrency versus parallelism"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 40Mapping bounded file bytes"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/course.js",
+      "field": "execution.reason",
+      "original": [],
+      "replacement": [
+        "These examples use POSIX mmap, munmap and file operations in Browser Linux or a supported native POSIX host.",
+        "The inline ISO C runner does not provide file-backed mappings."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/course.js",
+      "field": "project",
+      "original": [],
+      "replacement": [
+        "Compare shared and private file mappings with independently read bytes and explicit bounds."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/course.js",
+      "field": "title",
+      "original": [],
+      "replacement": [
+        "Mapped files, visibility and synchronization"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/part8.js",
+      "field": "intro",
+      "original": [],
+      "replacement": [
+        "A file mapping associates a range of virtual addresses with bytes of a file.",
+        "The operating system manages the backing pages; the program still owns its logical bounds and cleanup.",
+        "Compare real shared and private mappings on a disposable file in Browser Linux or native POSIX.",
+        "Neither a mapped store nor a successful sync in this example is proof of survival after power loss."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/part8.js",
+      "field": "outcomes.0",
+      "original": [],
+      "replacement": [
+        "Distinguish virtual addresses, file offsets, logical length and page permissions."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/part8.js",
+      "field": "outcomes.1",
+      "original": [],
+      "replacement": [
+        "Check mapping and synchronization results, reject invalid bounds and release resources."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping",
+      "source": "dist/part8.js",
+      "field": "outcomes.2",
+      "original": [],
+      "replacement": [
+        "Compare shared and private mappings using separate file reads and distinguish visibility from physical durability."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/course.js",
+      "field": "topics.1.title",
+      "original": [],
+      "replacement": [
+        "Mapping bounded file bytes"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.0",
+      "original": [],
+      "replacement": [
+        "The page rounding makes every byte a valid file byte"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.1",
+      "original": [],
+      "replacement": [
+        "The logical backing length bounds our contract; page rounding does not extend it"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "The mmap call initializes new file bytes automatically"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.code.output.line42",
+      "original": [],
+      "replacement": [
+        "bytes=%.4s zero_rejected=%d end_rejected=%d oversize_rejected=%d sync_ok=%d\\n"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.caption",
+      "original": [],
+      "replacement": [
+        "Mapping contract boundaries"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.0",
+      "original": [],
+      "replacement": [
+        "Stage"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.1",
+      "original": [],
+      "replacement": [
+        "Check"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.headings.2",
+      "original": [],
+      "replacement": [
+        "Meaning"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.0",
+      "original": [],
+      "replacement": [
+        "Before mapping"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.1",
+      "original": [],
+      "replacement": [
+        "Length and index"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.0.2",
+      "original": [],
+      "replacement": [
+        "Reject invalid logical range"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.0",
+      "original": [],
+      "replacement": [
+        "Map"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.1",
+      "original": [],
+      "replacement": [
+        "MAP_FAILED"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.1.2",
+      "original": [],
+      "replacement": [
+        "No valid pointer on failure"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.0",
+      "original": [],
+      "replacement": [
+        "Sync"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.1",
+      "original": [],
+      "replacement": [
+        "MS_SYNC result"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.2.2",
+      "original": [],
+      "replacement": [
+        "Report request outcome, not crash survival"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.3.0",
+      "original": [],
+      "replacement": [
+        "Release"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.3.1",
+      "original": [],
+      "replacement": [
+        "munmap then close"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.exampleTable.rows.3.2",
+      "original": [],
+      "replacement": [
+        "Stop using the mapping"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.expected",
+      "original": [],
+      "replacement": [
+        "bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.explanation",
+      "original": [],
+      "replacement": [
+        "Revisit the virtual-address model.",
+        "POSIX mmap returns a pointer to a live mapped region or MAP_FAILED, not NULL on failure.",
+        "The offset is zero here; other offsets must respect the platform page alignment.",
+        "PROT_READ and PROT_WRITE request readable and writable pages.",
+        "MAP_SHARED associates changes with the backing object.",
+        "A page-rounded mapping does not give permission to read beyond the logical file length; a file truncated by another process may invalidate assumptions.",
+        "This fixture owns one temporary file and does not allow another process to truncate it.",
+        "The helper checks the actual size with fstat, rejects zero length and out-of-range indices before mapping, and checks MAP_FAILED before dereferencing.",
+        "The file is initialized with four bytes; a short initial write or file read is a failure in this bounded fixture.",
+        "For general transfers use the previous chapter’s partial-I/O loop."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.intro",
+      "original": [],
+      "replacement": [
+        "A file-backed mapping gives access to real file bytes within a checked range."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not use MAP_FAILED as a pointer, touch bytes outside the logical length or access a mapping after munmap.",
+        "Do not infer that a mapping keeps a file from being truncated by other actors.",
+        "No deliberate protection or out-of-bounds fault is needed.",
+        "A sync failure may leave data modified; it does not roll a store back."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the four file bytes and whether the three invalid requests are rejected before accessing a mapping."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.question",
+      "original": [],
+      "replacement": [
+        "Why check the requested length against the file size even when address pages are larger?"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.tryit",
+      "original": [],
+      "replacement": [
+        "Edit the value in edit(fd, length, 1, 'X') to Y.",
+        "Predict AYCD with all flags unchanged.",
+        "In Browser Linux edit native/examples/os-mapping-1/main.c and run make example EXAMPLE=os-mapping-1 RUN_ONLY=1."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.walkthrough",
+      "original": [],
+      "replacement": [
+        "mkstemp creates a unique disposable file in the current writable directory.",
+        "Unlinking its name leaves the open descriptor usable until cleanup. ftruncate sets the length, pwrite initializes four bytes, then the checked edit changes index 1. msync with MS_SYNC requests synchronized updates and its return is checked; munmap releases the mapping even if synchronization reports failure. pread reads the backing file separately after unmapping.",
+        "The code never uses the pointer after unmap."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/part8.js",
+      "field": "topics.1.why",
+      "original": [],
+      "replacement": [
+        "A mapping deals in virtual pages, but the program must respect the logical backing range and its lifetime."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "A mapping deals in virtual pages, but the program must respect the logical backing range and its lifetime."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "A mapping deals in virtual pages, but the program must respect the logical backing range and its lifetime."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/references.js",
+      "field": "external.msync.title",
+      "original": [],
+      "replacement": [
+        "POSIX synchronization: msync(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/references.js",
+      "field": "links.mmap.note",
+      "original": [],
+      "replacement": [
+        "Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release.",
+        "A mapping does not extend the logical file length."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/references.js",
+      "field": "links.mmap.title",
+      "original": [],
+      "replacement": [
+        "Read mmap(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/references.js",
+      "field": "links.msync.note",
+      "original": [],
+      "replacement": [
+        "Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error.",
+        "Use an aligned mapped address and a valid range.",
+        "A failed sync does not roll back a store; success is not an observed power-loss test.",
+        "Read-only or private mappings do not establish shared-file persistence.",
+        "This is a course note, not a bundled msync manual."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/1",
+      "source": "dist/references.js",
+      "field": "links.msync.title",
+      "original": [],
+      "replacement": [
+        "Course notes: msync(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/course.js",
+      "field": "topics.2.title",
+      "original": [],
+      "replacement": [
+        "Private mappings and the durability boundary"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.0",
+      "original": [],
+      "replacement": [
+        "A mapped write is visible through a pointer"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.1",
+      "original": [],
+      "replacement": [
+        "A separate read returns the bytes before a crash"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Neither alone; a durability protocol and its failure assumptions must be tested"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.code.output.line26",
+      "original": [],
+      "replacement": [
+        "private=%.4s file=%.4s\\n"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.expected",
+      "original": [],
+      "replacement": [
+        "private=AXCD file=ABCD"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.explanation",
+      "original": [],
+      "replacement": [
+        "MAP_PRIVATE provides a private copy-on-write view for this fixture.",
+        "The OS may initially share backing pages, then supply private storage when a process writes; this mechanism is not a promise about the number of physical copies.",
+        "The four initialized bytes are mapped with read/write protection, index 1 is modified, and a copy is made before unmapping.",
+        "The independent pread reads the file through its descriptor.",
+        "With no other writer the file still contains ABCD.",
+        "Compare this to lesson 1.",
+        "MAP_SHARED allows updates to the backing object; a successful MS_SYNC result reports the requested synchronization, not a physical-device crash test.",
+        "POSIX fsync requests synchronization of file data and relevant metadata; durable replacement and directory entries, filesystem semantics, hardware and failure assumptions require separate protocols.",
+        "Neither this guest nor a native scratch-file run tests power loss."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.intro",
+      "original": [],
+      "replacement": [
+        "A private mapping can change its local bytes without changing the backing file."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.pitfall",
+      "original": [],
+      "replacement": [
+        "Do not assume private writes reach the file.",
+        "Do not use a pointer after unmapping.",
+        "Do not claim a durable transaction from a mapped store, a readback or a successful synchronization call."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.prediction",
+      "original": [],
+      "replacement": [
+        "Predict the private bytes and the file bytes; identify which one changes."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.question",
+      "original": [],
+      "replacement": [
+        "Which observation is evidence of crash durability?"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.runtime",
+      "original": [],
+      "replacement": [
+        "native"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.tryit",
+      "original": [],
+      "replacement": [
+        "Change view[1] from X to Y.",
+        "Predict private=AYCD file=ABCD.",
+        "Run the edited example using make example EXAMPLE=os-mapping-2 RUN_ONLY=1."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.walkthrough",
+      "original": [],
+      "replacement": [
+        "The private view changes from ABCD to AXCD.",
+        "The local array records that view while it is still live.",
+        "The following file read returns the original bytes after the view is released.",
+        "Both arrays are printed with explicit four-byte precision."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/part8.js",
+      "field": "topics.2.why",
+      "original": [],
+      "replacement": [
+        "Visibility and synchronization status are not equivalent to survival after power loss."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/readings.js",
+      "field": "prediction.heading.0",
+      "original": [],
+      "replacement": [
+        "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Visibility and synchronization status are not equivalent to survival after power loss."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Visibility and synchronization status are not equivalent to survival after power loss."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "original": [],
+      "replacement": [
+        "No.",
+        "It reports the request outcome, not survival after a power loss."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "original": [],
+      "replacement": [
+        "Does a successful synchronization request establish crash durability?"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "external.msync.title",
+      "original": [],
+      "replacement": [
+        "POSIX synchronization: msync(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "links.fsync.note",
+      "original": [],
+      "replacement": [
+        "Compare an OS synchronization request with C stream flushing; read filesystem-specific limitations."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "links.fsync.title",
+      "original": [],
+      "replacement": [
+        "Read fsync(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "links.mmap.note",
+      "original": [],
+      "replacement": [
+        "Study the included mmap(2) page, including munmap: offset alignment, protections, MAP_SHARED and MAP_PRIVATE, MAP_FAILED, and release.",
+        "A mapping does not extend the logical file length."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "links.mmap.title",
+      "original": [],
+      "replacement": [
+        "Read mmap(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "links.msync.note",
+      "original": [],
+      "replacement": [
+        "Offline contract: msync(addr, length, MS_SYNC) requests synchronized updates for a shared file mapping; zero means success and -1 reports an error.",
+        "Use an aligned mapped address and a valid range.",
+        "A failed sync does not roll back a store; success is not an observed power-loss test.",
+        "Read-only or private mappings do not establish shared-file persistence.",
+        "This is a course note, not a bundled msync manual."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/2",
+      "source": "dist/references.js",
+      "field": "links.msync.title",
+      "original": [],
+      "replacement": [
+        "Course notes: msync(2)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.15",
+      "original": [],
+      "replacement": [
+        "Open Browser Linux"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.17",
+      "original": [],
+      "replacement": [
+        "View source and instructions"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.a.20",
+      "original": [],
+      "replacement": [
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.button.16",
+      "original": [],
+      "replacement": [
+        "Copy command"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.h2.11",
+      "original": [],
+      "replacement": [
+        "Run in Browser Linux"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.12",
+      "original": [],
+      "replacement": [
+        "Choose Open Browser Linux, then Run lab in Linux on that page.",
+        "The course prepares the tools and files automatically and sends the selected command to the terminal.",
+        "Wait for Linux is ready, then inspect the terminal output.",
+        "No account or local installation is required."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.13",
+      "original": [],
+      "replacement": [
+        "Transfer both edited example files to the same Browser Linux session before running the edited checker.",
+        "It checks the two literal edited outputs without modifying your files."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.p.19",
+      "original": [],
+      "replacement": [
+        "The Linux system loads when you start it.",
+        "Its files are temporary; export a work archive before closing or reloading the terminal.",
+        "Browser environments and saving work →"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.pre.14",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_os_mapping.py --compiler gcc --learner-edited"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/execution.js",
+      "field": "project.section.10.aria-label",
+      "original": [],
+      "replacement": [
+        "Execution environment"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.0",
+      "original": [],
+      "replacement": [
+        "Only access live mapped bytes within the validated logical length, regardless of page rounding."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.1",
+      "original": [],
+      "replacement": [
+        "The file read independently verifies observed shared bytes; do not equate this with a power-loss test."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.checks.2",
+      "original": [],
+      "replacement": [
+        "Private writes change the local view, not the backing file.",
+        "Unmap and close each acquired resource."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.command",
+      "original": [],
+      "replacement": [
+        "python3 tools/check_os_mapping.py --compiler gcc --learner-edited"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.example",
+      "original": [],
+      "replacement": [
+        "os-mapping-1"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.goal",
+      "original": [],
+      "replacement": [
+        "Defend a bounded file-mapping contract using independent bytes and failures."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.reason",
+      "original": [],
+      "replacement": [
+        "Transfer both edited example files to the same Browser Linux session before running the edited checker.",
+        "It checks the two literal edited outputs without modifying your files."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.0",
+      "original": [],
+      "replacement": [
+        "Predict the shared file bytes and three rejected requests.",
+        "In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.1",
+      "original": [],
+      "replacement": [
+        "Predict private and file bytes separately.",
+        "In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD.",
+        "Explain why MAP_PRIVATE is not a durable update."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.2",
+      "original": [],
+      "replacement": [
+        "After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux.",
+        "It compiles copies of your current files and checks both literal edited results without changing them.",
+        "If an output differs, inspect and fix the edit, then rerun.",
+        "The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/part8.js",
+      "field": "project.tasks.3",
+      "original": [],
+      "replacement": [
+        "Describe the distinction between visibility, a successful synchronization request and physical persistence after a crash."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.29",
+      "original": [],
+      "replacement": [
+        "PreviousPrivate mappings and the durability boundary"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [],
+      "replacement": [
+        "Next lesson · Chapter 41Concurrency versus parallelism"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.4",
+      "original": [],
+      "replacement": [
+        "Mapping bounded file bytes"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.h1.1",
+      "original": [],
+      "replacement": [
+        "Compare shared and private file mappings with independently read bytes and explicit bounds"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.21",
+      "original": [],
+      "replacement": [
+        "Check your work"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.h2.5",
+      "original": [],
+      "replacement": [
+        "Your task"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.label.26",
+      "original": [],
+      "replacement": [
+        "Mark practice complete"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.22",
+      "original": [],
+      "replacement": [
+        "Only access live mapped bytes within the validated logical length, regardless of page rounding."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.23",
+      "original": [],
+      "replacement": [
+        "The file read independently verifies observed shared bytes; do not equate this with a power-loss test."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.24",
+      "original": [],
+      "replacement": [
+        "Private writes change the local view, not the backing file.",
+        "Unmap and close each acquired resource."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.6",
+      "original": [],
+      "replacement": [
+        "Predict the shared file bytes and three rejected requests.",
+        "In native/examples/os-mapping-1/main.c change the value in edit(fd, length, 1, 'X') to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-1 RUN_ONLY=1 and compare AYCD with all flags unchanged."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.7",
+      "original": [],
+      "replacement": [
+        "Predict private and file bytes separately.",
+        "In native/examples/os-mapping-2/main.c change view[1] from X to Y (or keep that edit if already done).",
+        "Run make example EXAMPLE=os-mapping-2 RUN_ONLY=1 and compare private=AYCD file=ABCD.",
+        "Explain why MAP_PRIVATE is not a durable update."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.8",
+      "original": [],
+      "replacement": [
+        "After both edits, run python3 tools/check_os_mapping.py --compiler gcc --learner-edited in Browser Linux.",
+        "It compiles copies of your current files and checks both literal edited results without changing them.",
+        "If an output differs, inspect and fix the edit, then rerun.",
+        "The separate maintainer mutation audit (without --learner-edited) needs pristine starter files; do not run it on edited work or restore over your drafts."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.li.9",
+      "original": [],
+      "replacement": [
+        "Describe the distinction between visibility, a successful synchronization request and physical persistence after a crash."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.nav.28.aria-label",
+      "original": [],
+      "replacement": [
+        "Lesson sequence"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [],
+      "replacement": [
+        "Chapter 40 · Practice"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.2",
+      "original": [],
+      "replacement": [
+        "Defend a bounded file-mapping contract using independent bytes and failures."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.25",
+      "original": [],
+      "replacement": [
+        "The audit command checks the documented portable target and fixtures.",
+        "Test any additional services and guarantees you add."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.3",
+      "original": [],
+      "replacement": [
+        "Extend the example from Mapping bounded file bytes.",
+        "The tasks below are changes for you to make; the page does not implement them automatically."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line1",
+      "original": [],
+      "replacement": [
+        "#!/usr/bin/env python3"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line10",
+      "original": [],
+      "replacement": [
+        "import tempfile"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line101",
+      "original": [],
+      "replacement": [
+        "        # Execute the learner's actual documented post-edit command from a"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line102",
+      "original": [],
+      "replacement": [
+        "        # disposable copy of the workspace; this tests the separate CLI mode."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line103",
+      "original": [],
+      "replacement": [
+        "        workspace = folder / \"learner\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line104",
+      "original": [],
+      "replacement": [
+        "        tool = workspace / \"tools/check_os_mapping.py\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line105",
+      "original": [],
+      "replacement": [
+        "        tool.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line106",
+      "original": [],
+      "replacement": [
+        "        shutil.copyfile(__file__, tool)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line107",
+      "original": [],
+      "replacement": [
+        "        sources = ["
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line108",
+      "original": [],
+      "replacement": [
+        "            (workspace / \"native/examples/os-mapping-1/main.c\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line109",
+      "original": [],
+      "replacement": [
+        "             replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 1, 'Y')\")),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line110",
+      "original": [],
+      "replacement": [
+        "            (workspace / \"native/examples/os-mapping-2/main.c\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line111",
+      "original": [],
+      "replacement": [
+        "             replace_once(private, \"view[1] = 'X';\", \"view[1] = 'Y';\")),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line112",
+      "original": [],
+      "replacement": [
+        "        ]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line113",
+      "original": [],
+      "replacement": [
+        "        for path, code in sources:"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line114",
+      "original": [],
+      "replacement": [
+        "            path.parent.mkdir(parents=True)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line115",
+      "original": [],
+      "replacement": [
+        "            path.write_text(code)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line116",
+      "original": [],
+      "replacement": [
+        "        for relative in (\"Makefile\", \"tools/lab.py\", \"native/course.json\", \"native/examples/tests.json\"):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line117",
+      "original": [],
+      "replacement": [
+        "            shutil.copyfile(ROOT / relative, workspace / relative)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line118",
+      "original": [],
+      "replacement": [
+        "        # Follow the same two Run Only commands from the practice, using"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line119",
+      "original": [],
+      "replacement": [
+        "        # the requested compiler in the disposable learner tree."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line12",
+      "original": [],
+      "replacement": [
+        "ROOT = pathlib.Path(__file__).resolve().parent.parent"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line120",
+      "original": [],
+      "replacement": [
+        "        # The audit itself may run under make check-examples. Do not"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line121",
+      "original": [],
+      "replacement": [
+        "        # inherit its jobserver, print-directory flags or target overrides."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line122",
+      "original": [],
+      "replacement": [
+        "        make_env = os.environ.copy()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line123",
+      "original": [],
+      "replacement": [
+        "        for key in (\"MAKEFLAGS\", \"MFLAGS\", \"MAKELEVEL\", \"MAKEOVERRIDES\", \"SANITIZE\", \"KEEP_FILES\"):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line124",
+      "original": [],
+      "replacement": [
+        "            make_env.pop(key, None)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line125",
+      "original": [],
+      "replacement": [
+        "        for example, expected in ((\"os-mapping-1\", changed),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line126",
+      "original": [],
+      "replacement": [
+        "                                  (\"os-mapping-2\", \"private=AYCD file=ABCD\")):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line127",
+      "original": [],
+      "replacement": [
+        "            made = subprocess.run([\"make\", \"example\", \"EXAMPLE=\" + example,"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line128",
+      "original": [],
+      "replacement": [
+        "                                   \"RUN_ONLY=1\", \"CC=\" + args.compiler],"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line129",
+      "original": [],
+      "replacement": [
+        "                                  cwd=workspace, env=make_env, capture_output=True, text=True, timeout=90)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line13",
+      "original": [],
+      "replacement": [
+        "FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-O2\"]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line130",
+      "original": [],
+      "replacement": [
+        "            assert made.returncode == 0 and made.stdout.splitlines()[-1] == expected and not made.stderr"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line131",
+      "original": [],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in sources)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line132",
+      "original": [],
+      "replacement": [
+        "        command = [sys.executable, str(tool), \"--compiler\", args.compiler, \"--learner-edited\"]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line133",
+      "original": [],
+      "replacement": [
+        "        verified = subprocess.run(command, cwd=workspace, capture_output=True, text=True, timeout=150)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line134",
+      "original": [],
+      "replacement": [
+        "        assert (verified.returncode, verified.stdout.strip(), verified.stderr) == ("
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line135",
+      "original": [],
+      "replacement": [
+        "            0, \"PASS E2.3 documented learner edits; sources unchanged\", \"\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line136",
+      "original": [],
+      "replacement": [
+        "        assert all(path.read_text() == code for path, code in sources)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line137",
+      "original": [],
+      "replacement": [
+        "        # A wrong but in-bounds learner value must not be accepted or replaced."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line138",
+      "original": [],
+      "replacement": [
+        "        wrong = replace_once(sources[0][1], \"edit(fd, length, 1, 'Y')\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line139",
+      "original": [],
+      "replacement": [
+        "                             \"edit(fd, length, 1, 'Z')\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line140",
+      "original": [],
+      "replacement": [
+        "        sources[0][0].write_text(wrong)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line141",
+      "original": [],
+      "replacement": [
+        "        rejected = subprocess.run(command, cwd=workspace, capture_output=True, text=True, timeout=150)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line142",
+      "original": [],
+      "replacement": [
+        "        assert rejected.returncode == 1 and \"Check your X-to-Y edit\" in rejected.stderr"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line143",
+      "original": [],
+      "replacement": [
+        "        assert sources[0][0].read_text() == wrong and sources[1][0].read_text() == sources[1][1]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line144",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 actual learner CLI accepts both edits, rejects wrong bytes, preserves sources\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line147",
+      "original": [],
+      "replacement": [
+        "if __name__ == \"__main__\":"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line148",
+      "original": [],
+      "replacement": [
+        "    main()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line16",
+      "original": [],
+      "replacement": [
+        "def replace_once(code, old, new):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line17",
+      "original": [],
+      "replacement": [
+        "    assert code.count(old) == 1, old"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line18",
+      "original": [],
+      "replacement": [
+        "    return code.replace(old, new)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line2",
+      "original": [],
+      "replacement": [
+        "\"\"\"Actual bounded POSIX mappings and independent file readback; scratch only.\"\"\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line21",
+      "original": [],
+      "replacement": [
+        "def main():"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line22",
+      "original": [],
+      "replacement": [
+        "    parser = argparse.ArgumentParser()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line23",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument(\"--compiler\", default=\"gcc\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line24",
+      "original": [],
+      "replacement": [
+        "    parser.add_argument(\"--learner-edited\", action=\"store_true\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line25",
+      "original": [],
+      "replacement": [
+        "                        help=\"Verify the two documented X-to-Y edits without modifying source files\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line26",
+      "original": [],
+      "replacement": [
+        "    args = parser.parse_args()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line27",
+      "original": [],
+      "replacement": [
+        "    cc = shlex.split(args.compiler)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line28",
+      "original": [],
+      "replacement": [
+        "    with tempfile.TemporaryDirectory(prefix=\"foundry-mapping-\") as name:"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line29",
+      "original": [],
+      "replacement": [
+        "        folder = pathlib.Path(name)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line3",
+      "original": [],
+      "replacement": [
+        "import argparse"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line30",
+      "original": [],
+      "replacement": [
+        "        source, exe = folder / \"main.c\", folder / \"example\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line32",
+      "original": [],
+      "replacement": [
+        "        def run(code):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line33",
+      "original": [],
+      "replacement": [
+        "            source.write_text(code)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line34",
+      "original": [],
+      "replacement": [
+        "            subprocess.run(cc + FLAGS + [str(source), \"-o\", str(exe)], check=True, timeout=60)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line35",
+      "original": [],
+      "replacement": [
+        "            proc = subprocess.run([str(exe)], cwd=folder, capture_output=True, text=True, timeout=15)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line36",
+      "original": [],
+      "replacement": [
+        "            assert sorted(p.name for p in folder.iterdir()) == [\"example\", \"main.c\"]"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line37",
+      "original": [],
+      "replacement": [
+        "            return proc.returncode, proc.stdout.rstrip(\"\\n\"), proc.stderr"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line39",
+      "original": [],
+      "replacement": [
+        "        def check(code, expected, status=0):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line4",
+      "original": [],
+      "replacement": [
+        "import os"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line40",
+      "original": [],
+      "replacement": [
+        "            assert run(code) == (status, expected, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line42",
+      "original": [],
+      "replacement": [
+        "        shared = (ROOT / \"native/examples/os-mapping-1/main.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line43",
+      "original": [],
+      "replacement": [
+        "        private = (ROOT / \"native/examples/os-mapping-2/main.c\").read_text()"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line44",
+      "original": [],
+      "replacement": [
+        "        original = \"bytes=AXCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line45",
+      "original": [],
+      "replacement": [
+        "        changed = \"bytes=AYCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line46",
+      "original": [],
+      "replacement": [
+        "        if args.learner_edited:"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line47",
+      "original": [],
+      "replacement": [
+        "            # Compile copies of the current files, not generated mutations."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line48",
+      "original": [],
+      "replacement": [
+        "            # This mode is meaningful after the two documented edits."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line49",
+      "original": [],
+      "replacement": [
+        "            for label, code, expected in ["
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line5",
+      "original": [],
+      "replacement": [
+        "import pathlib"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line50",
+      "original": [],
+      "replacement": [
+        "                (\"os-mapping-1\", shared, changed),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line51",
+      "original": [],
+      "replacement": [
+        "                (\"os-mapping-2\", private, \"private=AYCD file=ABCD\"),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line52",
+      "original": [],
+      "replacement": [
+        "            ]:"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line53",
+      "original": [],
+      "replacement": [
+        "                actual = run(code)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line54",
+      "original": [],
+      "replacement": [
+        "                if actual != (0, expected, \"\"):"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line55",
+      "original": [],
+      "replacement": [
+        "                    raise SystemExit(f\"{label}: expected {expected!r}, observed {actual!r}. \""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line56",
+      "original": [],
+      "replacement": [
+        "                                     \"Check your X-to-Y edit. Your source files were not changed.\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line57",
+      "original": [],
+      "replacement": [
+        "            print(\"PASS E2.3 documented learner edits; sources unchanged\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line58",
+      "original": [],
+      "replacement": [
+        "            return"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line6",
+      "original": [],
+      "replacement": [
+        "import shlex"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line60",
+      "original": [],
+      "replacement": [
+        "        # Maintainer audit: expects pristine lesson sources."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line61",
+      "original": [],
+      "replacement": [
+        "        check(shared, original)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line62",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 1, 'Y')\"), changed)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line63",
+      "original": [],
+      "replacement": [
+        "        # Instrument the actual mmap call site: rejected lengths and indices"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line64",
+      "original": [],
+      "replacement": [
+        "        # must never reach it. Only the valid edit maps."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line65",
+      "original": [],
+      "replacement": [
+        "        counted = replace_once(shared, \"static int edit(\", \"static unsigned maps;\\nstatic int edit(\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line66",
+      "original": [],
+      "replacement": [
+        "        counted = replace_once(counted, \"char *bytes = mmap(\", \"++maps;\\n    char *bytes = mmap(\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line67",
+      "original": [],
+      "replacement": [
+        "        counted = replace_once(counted, \"if (!zero && !outside && !oversize && ok &&\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line68",
+      "original": [],
+      "replacement": [
+        "                               \"if (maps == 1 && !zero && !outside && !oversize && ok &&\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line69",
+      "original": [],
+      "replacement": [
+        "        check(counted, original)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line7",
+      "original": [],
+      "replacement": [
+        "import shutil"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line70",
+      "original": [],
+      "replacement": [
+        "        # Valid first and last index, independent readback rather than trusting edit()."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line71",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, 0, 'X')\"),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line72",
+      "original": [],
+      "replacement": [
+        "              \"bytes=XBCD zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line73",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(fd, length, length - 1, 'X')\"),"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line74",
+      "original": [],
+      "replacement": [
+        "              \"bytes=ABCX zero_rejected=1 end_rejected=1 oversize_rejected=1 sync_ok=1\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line75",
+      "original": [],
+      "replacement": [
+        "        # Wrong but in-range store; no access outside mappings."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line76",
+      "original": [],
+      "replacement": [
+        "        assert run(replace_once(shared, \"bytes[index] = value;\", \"bytes[0] = value;\")) != (0, original, \"\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line77",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 shared mapping original/edit and bounded rejections\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line79",
+      "original": [],
+      "replacement": [
+        "        # Invalid descriptor fails fstat, and a valid descriptor with an"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line8",
+      "original": [],
+      "replacement": [
+        "import sys"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line80",
+      "original": [],
+      "replacement": [
+        "        # unaligned offset fails mmap before any pointer is accessed."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line81",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(shared, \"edit(fd, length, 1, 'X')\", \"edit(-1, length, 1, 'X')\"), \"\", 3)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line82",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(shared, \"MAP_SHARED, fd, 0);\", \"MAP_SHARED, fd, 1);\"), \"\", 3)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line83",
+      "original": [],
+      "replacement": [
+        "        # POSIX rejects combining synchronous and asynchronous modes."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line84",
+      "original": [],
+      "replacement": [
+        "        sync_fail = replace_once(shared, \"MS_SYNC) == 0;\", \"MS_SYNC | MS_ASYNC) == 0;\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line85",
+      "original": [],
+      "replacement": [
+        "        check(sync_fail, \"\", 3)"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line86",
+      "original": [],
+      "replacement": [
+        "        # Don't convert failure into success. Use an explicit failure oracle."
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line87",
+      "original": [],
+      "replacement": [
+        "        masked = replace_once(sync_fail, \"return synced && unmapped;\", \"(void)synced; return unmapped;\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line88",
+      "original": [],
+      "replacement": [
+        "        assert run(masked)[0] == 0"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line89",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 actual mapping and synchronization failures\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line9",
+      "original": [],
+      "replacement": [
+        "import subprocess"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line91",
+      "original": [],
+      "replacement": [
+        "        check(private, \"private=AXCD file=ABCD\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line92",
+      "original": [],
+      "replacement": [
+        "        check(replace_once(private, \"view[1] = 'X';\", \"view[1] = 'Y';\"), \"private=AYCD file=ABCD\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line93",
+      "original": [],
+      "replacement": [
+        "        shared_view = replace_once(private, \"MAP_PRIVATE\", \"MAP_SHARED\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line94",
+      "original": [],
+      "replacement": [
+        "        shared_view = replace_once(shared_view, \"int unmapped = munmap(view, length) == 0;\","
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line95",
+      "original": [],
+      "replacement": [
+        "                                   \"int synced = msync(view, length, MS_SYNC) == 0;\\n\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line96",
+      "original": [],
+      "replacement": [
+        "                                   \"            int unmapped = munmap(view, length) == 0;\\n\""
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line97",
+      "original": [],
+      "replacement": [
+        "                                   \"            if (!synced) unmapped = 0;\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line98",
+      "original": [],
+      "replacement": [
+        "        check(shared_view, \"private=AXCD file=AXCD\")"
+      ]
+    },
+    {
+      "chapter": "os-mapping",
+      "route": "#/chapter/os-mapping/practice",
+      "source": "tools/check_os_mapping.py",
+      "field": "line99",
+      "original": [],
+      "replacement": [
+        "        print(\"PASS E2.3 private original/edit and shared discriminator\")"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 53Row, column and tiled order"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 54Row, column and tiled order"
+      ]
+    },
+    {
+      "chapter": "perf-compiler",
+      "route": "#/chapter/perf-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 52 · Practice"
+      ],
+      "replacement": [
+        "Chapter 53 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 55Amdahl and fixed work"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 56Amdahl and fixed work"
+      ]
+    },
+    {
+      "chapter": "perf-counters",
+      "route": "#/chapter/perf-counters/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 54 · Practice"
+      ],
+      "replacement": [
+        "Chapter 55 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 57Joins, composite indexes, and prepared statements"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 58Joins, composite indexes, and prepared statements"
+      ]
+    },
+    {
+      "chapter": "perf-intensity",
+      "route": "#/chapter/perf-intensity/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 56 · Practice"
+      ],
+      "replacement": [
+        "Chapter 57 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 54Event totals, rates and IPC"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 55Event totals, rates and IPC"
+      ]
+    },
+    {
+      "chapter": "perf-locality",
+      "route": "#/chapter/perf-locality/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 53 · Practice"
+      ],
+      "replacement": [
+        "Chapter 54 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 52Compare equivalent C reductions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 53Compare equivalent C reductions"
+      ]
+    },
+    {
+      "chapter": "perf-method",
+      "route": "#/chapter/perf-method/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 51 · Practice"
+      ],
+      "replacement": [
+        "Chapter 52 · Practice"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.18",
+      "original": [
+        "Next lesson · Chapter 56A synthetic Roofline bound"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 57A synthetic Roofline bound"
+      ]
+    },
+    {
+      "chapter": "perf-scaling",
+      "route": "#/chapter/perf-scaling/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 55 · Practice"
+      ],
+      "replacement": [
+        "Chapter 56 · Practice"
+      ]
+    },
+    {
+      "chapter": "reliability",
+      "route": "#/chapter/reliability/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 62 · Practice"
+      ],
+      "replacement": [
+        "Chapter 63 · Practice"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.31",
+      "original": [
+        "Next lesson · Chapter 58Request scheduling"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 59Request scheduling"
+      ]
+    },
+    {
+      "chapter": "richer-queries",
+      "route": "#/chapter/richer-queries/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 57 · Practice"
+      ],
+      "replacement": [
+        "Chapter 58 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 46Contiguous elements and safe bounds"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 47Contiguous elements and safe bounds"
+      ]
+    },
+    {
+      "chapter": "simd-compiler",
+      "route": "#/chapter/simd-compiler/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 45 · Practice"
+      ],
+      "replacement": [
+        "Chapter 46 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 51Equivalent work before timing"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 52Equivalent work before timing"
+      ]
+    },
+    {
+      "chapter": "simd-dispatch",
+      "route": "#/chapter/simd-dispatch/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 50 · Practice"
+      ],
+      "replacement": [
+        "Chapter 51 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 45From a scalar loop to target code"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 46From a scalar loop to target code"
+      ]
+    },
+    {
+      "chapter": "simd-lanes",
+      "route": "#/chapter/simd-lanes/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 44 · Practice"
+      ],
+      "replacement": [
+        "Chapter 45 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 49Masks to stable row positions"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 50Masks to stable row positions"
+      ]
+    },
+    {
+      "chapter": "simd-layout",
+      "route": "#/chapter/simd-layout/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 48 · Practice"
+      ],
+      "replacement": [
+        "Chapter 49 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 47Wide integer sum, minimum and maximum"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 48Wide integer sum, minimum and maximum"
+      ]
+    },
+    {
+      "chapter": "simd-memory",
+      "route": "#/chapter/simd-memory/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 46 · Practice"
+      ],
+      "replacement": [
+        "Chapter 47 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 48Rows and contiguous columns"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 49Rows and contiguous columns"
+      ]
+    },
+    {
+      "chapter": "simd-reductions",
+      "route": "#/chapter/simd-reductions/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 47 · Practice"
+      ],
+      "replacement": [
+        "Chapter 48 · Practice"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.19",
+      "original": [
+        "Next lesson · Chapter 50A guarded x86-64 SSE2 predicate"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 51A guarded x86-64 SSE2 predicate"
+      ]
+    },
+    {
+      "chapter": "simd-selection",
+      "route": "#/chapter/simd-selection/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 49 · Practice"
+      ],
+      "replacement": [
+        "Chapter 50 · Practice"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.32",
+      "original": [
+        "Next lesson · Chapter 61Extending the write-ahead log"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 62Extending the write-ahead log"
+      ]
+    },
+    {
+      "chapter": "snapshots",
+      "route": "#/chapter/snapshots/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 60 · Practice"
+      ],
+      "replacement": [
+        "Chapter 61 · Practice"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.a.30",
+      "original": [
+        "Next lesson · Chapter 41Mutexes and condition variables"
+      ],
+      "replacement": [
+        "Next lesson · Chapter 42Mutexes and condition variables"
+      ]
+    },
+    {
+      "chapter": "threads",
+      "route": "#/chapter/threads/practice",
+      "source": "dist/readings.js",
+      "field": "project.p.0",
+      "original": [
+        "Chapter 40 · Practice"
+      ],
+      "replacement": [
+        "Chapter 41 · Practice"
+      ]
+    }
+  ]
+}
