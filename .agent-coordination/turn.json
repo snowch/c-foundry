@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "repository": "snowch/c-foundry",
-  "epoch": 183,
-  "status": "IDLE",
-  "run_id": "implementation-2026-12-04T18:37:23.162Z",
-  "role": "implementation",
-  "started_at": "2026-12-04T18:37:23.162Z",
-  "heartbeat_at": "2026-12-04T18:42:58.480Z",
-  "expires_at": null,
-  "finished_at": "2026-12-04T18:42:58.480Z",
-  "outcome": "Corrected independent #143 finding 7420629929 at same PR head e140d80bf639b7e246dc74bab8fc243638ef08e3. Actual constructor refusal and cold-source validation regressions, production build, dedicated/shared real Chromium, archive and CI map controls PASS. New required CI 47400312237 pending; requested cancellation of superseded old run 47396979257 only, not inferred cancelled. Correction reply 7420809774, evidence durable. Per reviewer hold READY_FOR_REVIEW until corrected full CI succeeds; no self-approval or merge. #139/#141 untouched.",
+  "epoch": 184,
+  "status": "RUNNING",
+  "run_id": "review-2026-12-04T19:13:21.710Z",
+  "role": "review",
+  "started_at": "2026-12-04T19:13:21.710Z",
+  "heartbeat_at": "2026-12-04T19:13:21.710Z",
+  "expires_at": "2026-12-04T19:33:21.710Z",
+  "finished_at": null,
+  "outcome": "Review integrated PR heads and CI",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -142,5 +142,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T18:42:58.480Z"
+  "updated_at": "2026-12-04T19:13:21.710Z"
 }
