@@ -1,0 +1,42 @@
+[
+  {
+    "badge": "busy",
+    "phase": "Starting"
+  },
+  {
+    "badge": "ready",
+    "phase": "Ready"
+  },
+  {
+    "badge": "busy",
+    "phase": "Starting"
+  },
+  {
+    "badge": "ready",
+    "phase": "Ready"
+  },
+  {
+    "badge": "busy",
+    "phase": "Starting"
+  },
+  {
+    "badge": "ready",
+    "phase": "Ready"
+  },
+  {
+    "badge": "busy",
+    "phase": "Starting"
+  },
+  {
+    "badge": "neutral",
+    "phase": "Run stopped. Your code and previous results are kept."
+  },
+  {
+    "badge": "busy",
+    "phase": "Starting"
+  },
+  {
+    "badge": "ready",
+    "phase": "Ready"
+  }
+]

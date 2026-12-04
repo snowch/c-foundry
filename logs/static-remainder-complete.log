@@ -1,0 +1,633 @@
+Resuming remaining npm test commands after separately regenerated and checked shared-navigation audit; 52 commands
+PASS capstone audit: 5128 current fields and 5135 exact delta rows, contract/source/link and mutation checks
+PASS exact TinyDB query delta: 788 fields against prior checkpoint inventory
+PASS exact TinyDB persistence delta: 1287 fields against prior checkpoint inventory
+PASS exact TinyDB pager delta: 1924 fields against prior checkpoint inventory
+PASS exact TinyDB index delta: 2497 fields against prior checkpoint inventory
+PASS exact TinyDB planner delta: 2989 fields against prior checkpoint inventory
+PASS exact TinyDB recovery delta: 3529 fields against prior checkpoint inventory
+PASS exact restored-only object reuse runner delta: 383 fields; accepted ninth checkpoint reconstructed
+PASS exact TinyDB column delta: 627 changed fields; prior eight-module/profile snapshot reconstructed
+PASS exact profiling-only runner delta: 81 changed fields; accepted checkpoint 8 inventory retained
+PASS exact TinyDB app delta: 4102 fields against prior checkpoint inventory
+PASS TSan reading audit: 112 current fields, 132 exact baseline delta rows and source/metadata mutations
+PASS TSan probe distinguishes known missing linker support, unexpected compile failures, successful runs, detector reports and failed execution (including actual shell stubs)
+PASS audit coverage: 62 chapters, 265 readings, 399 chapter routes, 24284 chapter items
+PASS original diagrams across all nine parts, 92 valid placements, accessible text, local assets, model counts, native reading parity and preserved editor/completion state
+PASS recorded source SHA, full listings, all sixteen input paths and complete independent state oracles, boundaries, transfer checks and local progress
+PASS predictor negative control: wrong threshold
+PASS predictor negative control: no update
+PASS predictor negative control: wrap at limits
+PASS predictor negative control: update before predict
+PASS literal predictor states, actual C evidence, independent transfer and four wrong-result controls
+PASS negative control: incorrect set division
+PASS negative control: incorrect tag division
+PASS negative control: wrong boundary byte
+PASS negative control: FIFO on hit
+PASS negative control: all revisits conflict
+PASS literal geometry, residents, LRU eviction, classification, transfer and both traversal traces
+PASS guest transcript regression: echoed/partial marker, stale compiler/invocation, missing/wrong outputs, nonzero exit and negative-control evidence
+PASS checkpoint-7 and all nine restore stage frame/contract controls
+PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line
+PASS column caller frame rejects missing or wrong named outputs and starter failure
+PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence
+PASS actual cache route and embedded layout coexistence, every literal worked step, independent transfer and compiler evidence hashes
+PASS negative control: swapped root extraction
+PASS negative control: incorrect offset
+PASS negative control: ignore permission on TLB hit
+PASS negative control: FIFO instead of LRU
+PASS negative control: refresh denied hit
+PASS negative control: fill denied walk
+PASS literal two-level translation, TLB hit/fault, permissions, LRU and independent transfer
+PASS mapping guest oracle rejects wrong/missing values, nonzero status, skipped guest mapping; page size is observed
+PASS actual TLB route and embedded virtual model coexistence, literal worked states, independent transfer and compiler evidence hashes
+TinyDB restored_contract_tinydb-recovery: exit=1 elapsed=0 ms
+TinyDB guest tail: "__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_5f4a054c108553f552f2e0b836b0e814:BEGIN\r\n__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_5f4a054c108553f552f2e0b836b0e814:EXIT:1\r\n"
+Cache geometry guest tail: "__FOUNDRY_CACHE_gcc_edda3586555cd511615b36c4a1095364:BEGIN\r\n__FOUNDRY_CACHE_gcc_edda3586555cd511615b36c4a1095364:EXIT:0\r\n"
+PASS failed restored contract retains raw evidence and does not advance lastCompleted
+PASS early guest failure records per-compiler escaped diagnostic artifact before any archive restore
+PASS actual recorded sources/artifacts, independent 3-case build states, missing link stop, transfer and all five progress flags
+PASS actual source/listing and independent 24 ABI model states, call/return boundaries and transfer
+PASS actual recorded listings and independent complete four loop traces, zero/one/repeated paths, flags, next instruction and transfer
+PASS actual layout/listings and independent 24 field states, static byte ranges/padding, targets, boundary and novel transfer
+PASS actual locality source/listings and 52 independent source-access/cache states, stable matrix, boundaries and novel transfer
+PASS actual pipeline source/listing evidence, 44 independent cycle states, schedule and ready values, transfer and boundaries
+PASS all eight literal issue/ready/retire schedules and independent early/FIFO/retirement/latency/arithmetic/publication controls
+PASS actual standalone and embedded scheduler DOM, source listing identity, all model states, prediction and independent transfer
+PASS independent multicore literal context schedules, pending-store visibility and placement traces; early issue, admission, state and wrong-result controls
+PASS multicore actual source hashes, compiler listing, complete model DOM state, transfer and separate persisted checks
+PASS independent virtual translation states, faults, backward/boundary, transfer and mutation controls
+PASS independent SIMD masks, tail and ordered row indices, all model steps, transfer and wrong-result controls
+PASS independent line ownership and joined totals, all model states and wrong-result controls
+PASS machine audit inventory: 37677 actual authored fields and dynamic states
+PASS stride delta against prior machine inventory: 1896 exact source/field decisions
+PASS width delta against prior machine inventory: 3087 exact source/field decisions
+PASS build delta against prior machine inventory: 4008 exact source/field decisions
+PASS call delta against prior machine inventory: 5035 exact source/field decisions
+PASS loop delta against prior machine inventory: 6842 exact source/field decisions
+PASS layout delta against prior machine inventory: 9657 exact source/field decisions
+PASS locality delta against prior machine inventory: 14982 exact source/field decisions
+PASS pipeline delta against prior machine inventory: 17378 exact source/field decisions
+PASS virtual-address delta against prior machine inventory: 18609 exact source/field decisions
+PASS SIMD delta against prior machine inventory: 20196 exact source/field decisions
+PASS coherence delta against prior machine inventory: 21232 exact source/field decisions
+PASS predictor delta against prior machine inventory: 23210 exact source/field decisions
+PASS cache geometry delta against prior machine inventory: 26770 exact source/field decisions
+PASS TLB delta against prior machine inventory: 28715 exact source/field decisions
+PASS changed-only scheduler delta: 6206 reviewed changes, exact prior inventory reconstructed
+PASS changed-only multicore delta: 2820 decisions; exact accepted scheduler inventory reconstructed
+PASS Part 2: 27 readings, 25 inline examples, 2 native tool examples, 2 project links, knowledge checks, direct topic navigation and all practice links
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 1.
+Disallowing rAF since exit code is 0.
+PASS multi-file inline editing, saved drafts/reload, reset, selected-file export, header/source edits, link diagnostics and recovery
+PASS explicit/reversible reading completion, native lessons, persistence, per-key tab reconciliation, TOC and chapter counts, unsaved feedback, preserved drafts/focus/quiz, and independent exercise checks
+PASS reading→practice→next lesson across all 17 exercises and 54 projects, return/drafts, explicit independent marks, storage/reload/tab reconciliation, output-check separation and save-failure feedback
+PASS remaining 212 authored routes, questions, inline/native examples, source/command parity, all chapter workshops, expanded completion tracking and downloadable database fixture
+PASS optional GDB lesson placement, native commands/source guides, skip links, editable/reference separation, questions and TOC completion
+PASS practical portability syllabus, nine portable C lessons, questions, audit command/files, completion and cross-host producer/consumer workflow
+Disallowing rAF since exit code is 0.
+PASS Your first C program (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Variables & loops (3 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers & memory (4 cases)
+Disallowing rAF since exit code is 0.
+PASS Allocate & release (3 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary search (4 cases)
+Disallowing rAF since exit code is 0.
+PASS Insertion sort (5 cases)
+Disallowing rAF since exit code is 0.
+PASS Merge two sorted runs (5 cases)
+Disallowing rAF since exit code is 0.
+PASS Partition around the last value (5 cases)
+Disallowing rAF since exit code is 0.
+PASS Your first database row (2 cases)
+Disallowing rAF since exit code is 0.
+PASS Insert & query rows (6 cases)
+Disallowing rAF since exit code is 0.
+PASS Calculate a total and a share (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a guessing game (7 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a rectangle calculator (6 cases)
+Disallowing rAF since exit code is 0.
+PASS Count characters and words (6 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a growable int array (8 cases)
+Disallowing rAF since exit code is 0.
+PASS Update a record collection (7 cases)
+Disallowing rAF since exit code is 0.
+PASS Build a checked integer calculator (24 cases)
+Disallowing rAF since exit code is 0.
+PASS Run your first C program (1 cases)
+Disallowing rAF since exit code is 0.
+PASS main, statements, comments, and return values (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Printing with printf (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Reading compiler errors (1 cases)
+Disallowing rAF since exit code is 0.
+PASS How the browser runs C (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Finding and reading C documentation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Integers, floating-point numbers, characters, and Boolean values (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Variables, initialization, and constants (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Operators and precedence (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Conversions and casts (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Integer ranges, signed overflow, and unsigned arithmetic (1 cases)
+Disallowing rAF since exit code is 0.
+PASS if, else, and switch (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Logical expressions and short-circuit evaluation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS for and while loops (1 cases)
+Disallowing rAF since exit code is 0.
+PASS break and continue (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Number guessing and input validation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Parameters, return values, and prototypes (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Passing arguments by value (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Scope, lifetime, and storage duration (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Decomposing a problem into functions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Testing functions independently (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Array indexing and bounds (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Character arrays and zero termination (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Reading lines with fgets (1 cases)
+Disallowing rAF since exit code is 0.
+PASS String comparison, copying, and parsing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Text statistics and word counting (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Addresses, dereferencing, and null pointers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers as function arguments (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Arrays, pointers, and pointer arithmetic (1 cases)
+Disallowing rAF since exit code is 0.
+PASS const and pointer declarations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Swapping values through pointers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Stack storage and heap allocation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS malloc, calloc, realloc, and free (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Allocation failure and size calculations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Leaks, dangling pointers, and double frees (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A growing array and string builder (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Structs, initialization, and member access (1 cases)
+Disallowing rAF since exit code is 0.
+PASS typedef, enums, and tagged unions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Padding, alignment, and sizeof (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers to structs and linked objects (1 cases)
+Disallowing rAF since exit code is 0.
+PASS An in-memory record collection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Header files and separate compilation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Declarations, definitions, linkage, and static (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Include guards and the preprocessor (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Function pointers and callbacks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Interfaces, ownership contracts, and error reporting (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fixed-width integers, bitwise operations, and masks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Endianness and explicit serialization (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Undefined behavior, assertions, and debugging (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Testing, sanitizers, portability, and browser runtime limits (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A portable binary record format (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Input size and counting work (1 cases)
+Disallowing rAF since exit code is 0.
+PASS O, Θ, and Ω notation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Constant, logarithmic, linear, linearithmic, and quadratic growth (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Best, average, and worst cases (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Time, auxiliary space, and amortized analysis (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Loop invariants and correctness arguments (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Predict growth before measuring it (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Linear search (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary search and its sorted-input requirement (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inclusive versus half-open search intervals (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Lower bounds, upper bounds, and duplicate values (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Searching a sorted record collection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Selection sort and insertion sort (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Merge sort (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Quicksort and pivot selection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Stability, in-place algorithms, and memory costs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Using qsort safely (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Comparisons, moves, and input order (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Base cases and recursive progress (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Drawing the call stack (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recursive versus iterative implementations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recursion trees and simple recurrences (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recursive directory-like tree traversal (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Brute force and backtracking (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Greedy choices and counterexamples (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bottom-up dynamic programming (1 cases)
+Disallowing rAF since exit code is 0.
+PASS One-dimensional and two-dimensional state (1 cases)
+Disallowing rAF since exit code is 0.
+PASS 0/1 knapsack and update order (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Capacity growth and amortized append (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Singly and doubly linked lists (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Insertion, removal, and traversal (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Ownership and iterator invalidation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Locality, memory overhead, and operation costs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Array-backed stack operations (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Circular buffers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bounded queue rejection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bracket matching (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Expression evaluation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Hash functions for integers and strings (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Separate chaining and open addressing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Collisions, load factor, and resizing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Deletion and tombstones (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Average versus worst-case complexity (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A word-frequency index (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary trees and traversals (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary search trees (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Why balancing matters (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Rotations and a balanced-tree implementation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Binary heaps and priority queues (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A task scheduler (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Adjacency matrices and adjacency lists (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Breadth-first and depth-first search (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Connected components and cycle detection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Topological sorting (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Dijkstra’s shortest-path algorithm (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Route finding with a priority queue (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Records, tables, schemas, and keys (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Storage, indexes, and query execution (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Designing a deliberately small database (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Building a command loop (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Defining behavior and writing acceptance tests (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Representing rows with structs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inserting and selecting records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Duplicate IDs and capacity limits (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Updating and deleting rows (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A working in-memory database (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Tokens, keywords, identifiers, and literals (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Whitespace, quoted strings, and malformed input (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A small SQL grammar (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Building a statement representation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Clear syntax and validation errors (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Table scans (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Filtering with WHERE (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Selecting columns (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Ordering and limiting results (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Simple aggregation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Separating parsing, validation, and execution (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Encoding a file header and schema (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Serializing rows without dumping raw structs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Browser-backed files, import, and export (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Page IDs, headers, and record offsets (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fixed-length and variable-length records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Slotted pages (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Free space and deleted records (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A bounded page cache (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inspecting a validated in-memory page (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Why databases use page-oriented trees (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Leaf pages and internal pages (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Searching and ordered traversal (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Inserting keys and splitting pages (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Range queries and linked leaves (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Deletion, redistribution, and merging (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Table scans versus index lookups (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Simple cost estimates and selectivity (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Index-assisted filtering and ordering (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Implementing EXPLAIN (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Measuring page reads and comparisons (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Optional: nested-loop joins (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Atomicity, consistency, isolation, and durability (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A single-writer transaction model (1 cases)
+Disallowing rAF since exit code is 0.
+PASS BEGIN, COMMIT, and ROLLBACK (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Recovery after an interrupted write (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Browser storage guarantees and their limits (1 cases)
+Disallowing rAF since exit code is 0.
+PASS End-to-end SQL tests (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Property tests and fuzzing the parser (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fault injection and recovery tests (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Counting scan work before benchmarking (1 cases)
+Disallowing rAF since exit code is 0.
+PASS C89/C90, C99, C11, C17, and C23 (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Language standards versus compiler extensions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Choosing a baseline and checking feature support (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Defined, implementation-defined, unspecified, and undefined behavior (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Integer representation, alignment, object lifetime, and aliasing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Why code can behave differently under optimization (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Signed/unsigned comparisons and integer promotions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Narrowing conversions and range-checked casts (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Checked addition, subtraction, and multiplication (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Division, remainder, and negating INT_MIN (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fixed-width types, endianness, and binary compatibility (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Feature detection and conditional compilation (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Text and binary streams, LF and CRLF (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Paths, filenames, case, and bounded construction (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Encodings, locale, and safe byte classification (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bounded records and reliable numeric parsing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Auditing assumptions about types and memory (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Multiple compilers and warning settings (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Sanitizers and portability checks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Audit and exchange TinyDB files across platforms (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Pointers to rows and arrays of pointers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Read-only access and pointer qualifiers (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Flexible array ownership and overlap (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Bit-fields, initialization and byte encoding (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Generic selection and macro tokens (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Variadic promotions and typed contracts (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Independent lanes and unsigned wrap (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Batch widths and leftover elements (1 cases)
+Disallowing rAF since exit code is 0.
+PASS From a scalar loop to target code (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Restricted pointers and valid overlap (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Contiguous elements and safe bounds (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Predicate masks and stable selection (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Wide integer sum, minimum and maximum (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Floating-point grouping and rounded results (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Rows and contiguous columns (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Blocking without padding reads (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Masks to stable row positions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Gather selected IDs and aggregate (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A guarded x86-64 SSE2 predicate (1 cases)
+Disallowing rAF since exit code is 0.
+PASS NEON, Wasm SIMD and scalable vectors (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Optional AVX2 runtime dispatch (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Equivalent work before timing (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Verify repeated trials (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Sizes and clock boundaries (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Compare equivalent C reductions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Keep measured work observable (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Row, column and tiled order (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Verify partial tiles and coverage (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Event totals, rates and IPC (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Sample attribution and call stacks (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Amdahl and fixed work (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Partition workers and verify ownership (1 cases)
+Disallowing rAF since exit code is 0.
+PASS A synthetic Roofline bound (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Logical operations and payload bytes (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Joins, composite indexes, and prepared statements (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Better statistics and query planning (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Explaining and measuring execution choices (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Transaction boundaries (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Lost updates and inconsistent reads (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Defining and testing an isolation contract (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Snapshot reads (1 cases)
+Disallowing rAF since exit code is 0.
+PASS An introduction to MVCC (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Visibility rules and reclaiming old versions (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Extending the write-ahead log (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Free-page reuse, compaction, and integrity checking (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Cache behavior and allocation costs (1 cases)
+Disallowing rAF since exit code is 0.
+PASS Fault injection, fuzzing, and recovery testing (1 cases)
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+PASS documentation predictions: newline, literal percent, and printf return counts
+Disallowing rAF since exit code is 0.
+PASS binary floating-point: decimal tenth exposes approximation while one half is exact
+Disallowing rAF since exit code is 0.
+PASS learner compiler warnings remain visible
+Disallowing rAF since exit code is 1.
+PASS compiler diagnostics
+Disallowing rAF since exit code is 0.
+PASS arbitrary C after compile failure
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 7.
+PASS nonzero exit status
+Disallowing rAF since exit code is 0.
+PASS incorrect solution is rejected
+Disallowing rAF since exit code is 0.
+PASS checked string parsing rejects "42x"
+Disallowing rAF since exit code is 0.
+PASS checked string parsing rejects ""
+Disallowing rAF since exit code is 0.
+PASS checked string parsing rejects "999999999999999999999999999999"
+Disallowing rAF since exit code is 0.
+PASS unfinished numbers is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished guess is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished functions is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished textstats is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished grow is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished records is rejected
+Disallowing rAF since exit code is 0.
+PASS unfinished arithmetic is rejected
+Disallowing rAF since exit code is 0.
+PASS infinite program can be terminated
+PASS workspace IndexedDB reload, unique draft copies, arguments, nonzero commit, cross-tab conflict, Stop, storage failure, explicit edits and independent lesson state
+PASS workspace actual route and handler states/templates: 350 current fields
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 7.
+Disallowing rAF since exit code is 7.
+Disallowing rAF since exit code is 1.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 0.
+Disallowing rAF since exit code is 1.
+PASS Part 5 browser CLI export/import and damaged-file rejection
+Disallowing rAF since exit code is 2.
+Disallowing rAF since exit code is 2.
+Disallowing rAF since exit code is 2.
+Disallowing rAF since exit code is 3.
+Disallowing rAF since exit code is 3.
+PASS command grammar, real multi-file compilation, argv/stdin UTF-8, file append/EOF, nonzero exits, failed builds, and TinyDB CRUD/import/temp preservation
+Disallowing rAF since exit code is 0.
+PASS bundled TinyDB matches its C source and reproducible Wasm build
+PASS browser Linux bundle: 1137 files, 1510959 bytes, reproducible and source-only
+PASS exact browser bundle provenance, safe archive paths, all eighteen process/concurrency sources, GDB starters/references, projects and editable C source parity
