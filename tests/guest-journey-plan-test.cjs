@@ -5,19 +5,36 @@ const {createGuestJourney}=require('./guest-journey-plan.cjs');
  assert.deepEqual(full.expected,['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive']);
  assert.deepEqual(architecture.expected,['bootstrap','simd-foundations','performance','architecture','manual']);
  assert.deepEqual(tinydb.expected,['bootstrap','tinydb','archive']);
- assert.deepEqual([...new Set([...architecture.expected,...tinydb.expected])].sort(),[...full.expected].sort());
- assert.deepEqual(architecture.expected.filter(s=>tinydb.expected.includes(s)),['bootstrap']);
+ // Every full journey stage remains required. The bootstrap is deliberately
+ // repeated, all other stages execute exactly once across the hosted modes.
+ const hostedModes=['simd','performance','machine','tinydb'];
+ const hosted=hostedModes.map(mode=>createGuestJourney('c',mode).expected);
+ assert.deepEqual(hosted,[['bootstrap','simd-foundations'],['bootstrap','performance'],
+  ['bootstrap','architecture','manual'],['bootstrap','tinydb','archive']]);
+ const counts=Object.fromEntries(full.expected.map(stage=>[stage,hosted.flat().filter(s=>s===stage).length]));
+ assert.deepEqual(counts,{bootstrap:4,'simd-foundations':1,performance:1,architecture:1,tinydb:1,manual:1,archive:1});
+ assert.deepEqual([...new Set(hosted.flat())].sort(),[...full.expected].sort());
  assert.deepEqual(createGuestJourney('go').expected,['bootstrap','archive']);
  for(const args of [['c','smoke'],['go','tinydb'],['invalid','all'],['c','constructor']])assert.throws(()=>createGuestJourney(...args),/Unknown guest journey/);
  const stages=['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive'];
  assert.deepEqual(createGuestJourney('c','simd').expected,['bootstrap','simd-foundations']);
- for(const mode of ['all','architecture','tinydb','simd']){
+ for(const mode of ['all','architecture',...hostedModes]){
   const calls=[],journey=createGuestJourney('c',mode,()=>123);
   for(const stage of stages)await journey.run(stage,async()=>calls.push(stage));
   journey.verify();
   assert.deepEqual(calls,journey.expected);
   assert.deepEqual(journey.report().completed,journey.expected);
   assert.ok(journey.report().stages.every(s=>s.status==='success'&&s.elapsedMs===0));
+ }
+ // Each individual hosted shard rejects incomplete or failed actual callbacks.
+ for(const mode of hostedModes){
+  const empty=createGuestJourney('c',mode);
+  empty.begin('bootstrap');empty.complete();
+  assert.throws(()=>empty.verify(),/Missing guest stage/);
+  const broken=createGuestJourney('c',mode);
+  broken.begin('bootstrap');broken.complete();
+  await assert.rejects(broken.run(broken.expected[1],async()=>{throw Error('intentional shard failure');}),/intentional shard failure/);
+  assert.throws(()=>broken.verify(),/Missing guest stage/);
  }
  const missed=createGuestJourney('c','architecture');missed.begin('bootstrap');missed.complete();
  assert.throws(()=>missed.verify(),/Missing guest stage/);

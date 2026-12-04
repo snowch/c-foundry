@@ -7,9 +7,12 @@ const {performance}=require('node:perf_hooks');
 const plans=Object.freeze({
  c:Object.freeze({
   all:Object.freeze(['bootstrap','simd-foundations','performance','architecture','tinydb','manual','archive']),
+  // Retain the former all-architecture diagnostic command for local use.
   architecture:Object.freeze(['bootstrap','simd-foundations','performance','architecture','manual']),
   tinydb:Object.freeze(['bootstrap','tinydb','archive']),
-  simd:Object.freeze(['bootstrap','simd-foundations'])
+  simd:Object.freeze(['bootstrap','simd-foundations']),
+  performance:Object.freeze(['bootstrap','performance']),
+  machine:Object.freeze(['bootstrap','architecture','manual'])
  }),
  go:Object.freeze({all:Object.freeze(['bootstrap','archive'])})
 });
