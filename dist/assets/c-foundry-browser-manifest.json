@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1484983,
-  "sha256": "da0d3a9dbb9a9bf40dd42d9a18c19790471fcf3a6ae1e8c2230f6b5a07b754a0",
+  "bytes": 1485377,
+  "sha256": "ab9d06c8e4af5d7a7b8a9c1197215286618470c81672594132810432fc9d546d",
   "files": [
     {
       "path": "LICENSE",
@@ -631,8 +631,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 94452,
-      "sha256": "c0aa50403cec692e28a892cc0d0b7a1f31eada9373c57a820f3a5958777e85a3"
+      "bytes": 95968,
+      "sha256": "06520efb9832167197b20befe93da5b7897eba3a2ef383dd0a107e34fe4bf3eb"
     },
     {
       "path": "docs/concept-diagrams.md",
