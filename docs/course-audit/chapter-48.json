@@ -1,54 +1,53 @@
 {
-  "baseline": "ae685d0485672bef1bc2c9204cb0bd86591baf87",
+  "baseline": "f16294af5228bf13f061cab2c00700a8f4f6c2a4",
   "chapter": 48,
   "part": 9,
-  "reviewedItems": 122,
+  "reviewedItems": 114,
   "routes": {
-    "#/chapter/simd-layout": {
+    "#/chapter/simd-reductions": {
       "prerequisites": [
-        "#/chapter/structured-data/3",
-        "#/chapter/simd-memory/2"
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
       ],
-      "reviewedItems": 7
+      "reviewedItems": 8
     },
-    "#/chapter/simd-layout/1": {
+    "#/chapter/simd-reductions/1": {
       "prerequisites": [
-        "#/chapter/structured-data/3",
-        "#/chapter/simd-memory/2"
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
       ],
-      "reviewedItems": 45
+      "reviewedItems": 34
     },
-    "#/chapter/simd-layout/2": {
+    "#/chapter/simd-reductions/2": {
       "prerequisites": [
-        "#/chapter/structured-data/3",
-        "#/chapter/simd-memory/2"
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
       ],
       "reviewedItems": 38
     },
-    "#/chapter/simd-layout/practice": {
+    "#/chapter/simd-reductions/practice": {
       "prerequisites": [
-        "#/chapter/structured-data/3",
-        "#/chapter/simd-memory/2"
+        "#/chapter/simd-lanes",
+        "#/chapter/c-guarantees/8"
       ],
-      "reviewedItems": 32
+      "reviewedItems": 34
     }
   },
   "rationales": {
-    "chapter": "Actual row/object layout, copied initialized columns, safe block width and exact tail.",
-    "navigation": "Register the complete chapter, lesson order and practice in the current registry.",
-    "reference": "Use the included C reference plan and separate optional reference task.",
-    "interaction": "Rendered model, question feedback, prediction and source draft distinguish the original example from learner edits."
+    "chapter": "Widened integer accumulation, absent extrema, binary32 rounding and grouping scope.",
+    "navigation": "Register new chapter, readings and practice consistently in the current curriculum.",
+    "reference": "The included C references and optional documentation task support the lesson contract.",
+    "interaction": "Current rendered labels, feedback and source trace identify the original model and distinguish learner edits."
   },
   "evidence": {
-    "native": "Independent literal original/edited output checker tools/check_simd_applications.py, actual target layout and selected/forced portable path diagnostics.",
-    "route": "Collected actual current route inventory and DOM fields using tests/course-audit.cjs.",
-    "reference": "dist/references.js, native reading mirror and tests/references.cjs.",
-    "review": "Reviewed authored text, quiz, code, output, bounds and target claims against the specific chapter contracts in docs/simd-applications-coverage.md.",
-    "browser": "tests/simd-applications-browser.cjs checks literal output, model state where applicable, responsive UI, saved transfer/draft and export."
+    "native": "Native mirrored source and independent literal original/edited outputs: tools/check_simd_foundations.py; actual local GCC -O0/-O2/-O3.",
+    "route": "Collected current route inventory and rendered fields by tests/course-audit.cjs; browser verification separately recorded.",
+    "reference": "Reference plan in dist/references.js and native chapter README; tests/references.cjs checks actual links.",
+    "review": "Authored reading and practice inspected against the literal C examples and lesson-specific numerical/bounds contracts."
   },
   "fields": [
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/part10.js",
       "field": "intro",
       "severity": "none",
@@ -59,12 +58,18 @@
           "a1",
           "add",
           null,
-          "Keep row identity while changing how fields occupy memory."
+          "Unlike elementwise operations, reductions combine values across elements."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Establish a scalar oracle and explicit numerical contract before grouping."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/part10.js",
       "field": "outcomes.0",
       "severity": "none",
@@ -75,12 +80,12 @@
           "a1",
           "add",
           null,
-          "Compare actual object sizes and member stride."
+          "Widen integer inputs before accumulation."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/part10.js",
       "field": "outcomes.1",
       "severity": "none",
@@ -91,12 +96,12 @@
           "a1",
           "add",
           null,
-          "Copy initialized rows into separate contiguous columns."
+          "Represent empty and nonempty min/max results explicitly."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/part10.js",
       "field": "outcomes.2",
       "severity": "none",
@@ -107,12 +112,12 @@
           "a1",
           "add",
           null,
-          "Partition a count into blocks and an exact tail."
+          "Explain why floating-point grouping can change a rounded result."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/course.js",
       "field": "project",
       "severity": "none",
@@ -123,12 +128,12 @@
           "a1",
           "add",
           null,
-          "Transform row storage into columns and compare both results."
+          "Compare two grouping contracts with independent expected results."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/course.js",
       "field": "title",
       "severity": "none",
@@ -139,12 +144,12 @@
           "a1",
           "add",
           null,
-          "Data layout and blocks"
+          "Reductions and numeric order"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout",
+      "route": "#/chapter/simd-reductions",
       "source": "dist/course.js",
       "field": "execution.reason",
       "severity": "none",
@@ -155,12 +160,12 @@
           "a1",
           "add",
           null,
-          "Run portable examples inline; use Browser Linux to observe actual compiler target and supported native path."
+          "Run portable examples inline; use Browser Linux for actual compiler reports and native target observations."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/course.js",
       "field": "topics.1.title",
       "severity": "none",
@@ -171,12 +176,12 @@
           "a1",
           "add",
           null,
-          "Rows and contiguous columns"
+          "Wide integer sum, minimum and maximum"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.intro",
       "severity": "none",
@@ -187,12 +192,12 @@
           "a1",
           "add",
           null,
-          "A row stores its fields together; columns store each field in its own array."
+          "A sum merges several elements into one value; a lane operation does not automatically define the accumulator width."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.explanation",
       "severity": "none",
@@ -203,134 +208,94 @@
           "a1",
           "add",
           null,
-          "Use sizeof and offsetof to ask the implementation about actual object representation."
+          "For this three-element fixture, uint64_t holds the sum of all uint32_t values."
         ],
         [
           "a2",
           "add",
           null,
-          "The native and browser targets may differ."
+          "The same guarantee requires a count bound in general."
         ],
         [
           "a3",
           "add",
           null,
-          "A struct array advances by sizeof(struct row), including padding."
-        ],
-        [
-          "a4",
-          "add",
-          null,
-          "Separate arrays advance by sizeof their element."
-        ],
-        [
-          "a5",
-          "add",
-          null,
-          "Neither arrangement guarantees speed."
-        ],
-        [
-          "a6",
-          "add",
-          null,
-          "See struct padding."
+          "Use a separate boolean result for an empty minimum or maximum instead of a sentinel that is also a valid value."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line16",
+      "field": "topics.1.code.output.line24",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "row=%zu score offset=%zu column stride=%zu\\n"
+          "empty=%d sum=%\" PRIu64 \" unchanged=%d\\n"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
-      "field": "topics.1.code.output.line20",
+      "field": "topics.1.code.output.line26",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "%\" PRId32 \":%u%s"
+          "sum=%\" PRIu64 \" min=%\" PRIu32 \" max=%\" PRIu32 \"\\n"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.code.output.line21",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "row stride equals sizeof row: %d\\n"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.expected",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "30:90 10:20 50:90\nrow stride equals sizeof row: 1"
+          "empty=1 sum=0 unchanged=1\nsum=8589934591 min=1 max=4294967295"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.walkthrough",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The pair at position 1 remains ID 10 and score 20."
+          "The two maxima contribute 8589934590; the middle value contributes 1."
         ],
         [
           "a2",
           "add",
           null,
-          "The separate score array has contiguous unsigned char elements, whereas adjacent row scores are separated by the full row size."
-        ],
-        [
-          "a3",
-          "add",
-          null,
-          "Define REPORT_LAYOUT in a native build to print actual byte counts."
+          "The empty path sets sum to zero and leaves the extrema outputs unchanged."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.pitfall",
       "severity": "none",
@@ -341,18 +306,18 @@
           "a1",
           "add",
           null,
-          "Never assume rows have no padding or reinterpret a struct array as a score array."
+          "Converting a narrow already-wrapped sum to uint64_t cannot recover lost high bits."
         ],
         [
           "a2",
           "add",
           null,
-          "A C byte is not universally eight bits."
+          "For arbitrary lengths, check accumulator range before summing."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.prediction",
       "severity": "none",
@@ -363,12 +328,12 @@
           "a1",
           "add",
           null,
-          "Predict the copied pairs before compiling."
+          "Predict the sum and extrema separately, including the empty contract."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.question",
       "severity": "none",
@@ -379,12 +344,12 @@
           "a1",
           "add",
           null,
-          "What is the stride between adjacent row scores?"
+          "What should the caller do with extrema when reduce returns false?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.0",
       "severity": "none",
@@ -395,12 +360,12 @@
           "a1",
           "add",
           null,
-          "sizeof(struct row)"
+          "Treat them as zero"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.1",
       "severity": "none",
@@ -411,12 +376,12 @@
           "a1",
           "add",
           null,
-          "sizeof(unsigned char)"
+          "Ignore them; no extrema exist"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.choices.2",
       "severity": "none",
@@ -427,12 +392,12 @@
           "a1",
           "add",
           null,
-          "Always five bytes"
+          "Treat 77 as the minimum"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.why",
       "severity": "none",
@@ -443,90 +408,36 @@
           "a1",
           "add",
           null,
-          "Each score is at the same member offset in consecutive struct objects."
+          "The false result explicitly indicates absent extrema."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/part10.js",
       "field": "topics.1.tryit",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Change {10,20} to {10,80}."
+          "Change the middle 1 to 2."
         ],
         [
           "a2",
           "add",
           null,
-          "Predict 30:90 10:80 50:90."
+          "Predict sum=8589934592 min=2 max=4294967295."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.guide.0.title",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "Inspect actual representation"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.guide.0.body",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "In Browser Linux, from the repository root, observe the compiler target, row size, member offset and column element size."
-        ],
-        [
-          "a2",
-          "add",
-          null,
-          "The copied starter is not your unsaved inline draft."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/1",
-      "source": "dist/part10.js",
-      "field": "topics.1.guide.0.command",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "cc -dumpmachine\nd=$(mktemp -d)\ncc -std=c17 -DREPORT_LAYOUT native/examples/simd-layout-1.c -o \"$d/layout\"\n\"$d/layout\""
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/references.js",
-      "field": "links.structs.title",
+      "field": "links.floating.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -535,14 +446,14 @@
           "a1",
           "add",
           null,
-          "Course notes: structures"
+          "Course notes: floating-point limits"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/references.js",
-      "field": "links.structs.note",
+      "field": "links.floating.note",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -551,14 +462,14 @@
           "a1",
           "add",
           null,
-          "Find member access, layout constraints, and padding rules."
+          "Find precision, exponent-range, and subnormal-support macros."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/references.js",
-      "field": "links.arrays.title",
+      "field": "links.fixed.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -567,14 +478,14 @@
           "a1",
           "add",
           null,
-          "Course notes: arrays"
+          "Course notes: fixed-width integers"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/references.js",
-      "field": "links.arrays.note",
+      "field": "links.fixed.note",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -583,14 +494,14 @@
           "a1",
           "add",
           null,
-          "Check array bounds, element types, and array-to-pointer conversion."
+          "Check when exact-width types exist and which format macros match them."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/references.js",
-      "field": "external.structs.title",
+      "field": "external.floating.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -599,14 +510,14 @@
           "a1",
           "add",
           null,
-          "C reference: structures"
+          "C reference: floating-point limits"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/references.js",
-      "field": "external.arrays.title",
+      "field": "external.fixed.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -615,49 +526,17 @@
           "a1",
           "add",
           null,
-          "C reference: arrays"
+          "C reference: fixed-width integers"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.question",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "What determines the stride of adjacent structures in an array?"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/1",
-      "source": "dist/references.js",
-      "field": "chapter.exercise.answer",
-      "severity": "none",
-      "rationale": "reference",
-      "evidence": "reference",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "The size of a complete structure includes any padding; consecutive array elements are separated by that size."
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -668,12 +547,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -685,17 +564,17 @@
           "a2",
           "add",
           null,
-          "Each score is at the same member offset in consecutive struct objects."
+          "The false result explicitly indicates absent extrema."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -706,12 +585,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -723,17 +602,17 @@
           "a2",
           "add",
           null,
-          "Each score is at the same member offset in consecutive struct objects."
+          "The false result explicitly indicates absent extrema."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -744,12 +623,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/1",
+      "route": "#/chapter/simd-reductions/1",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -760,7 +639,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/course.js",
       "field": "topics.2.title",
       "severity": "none",
@@ -771,12 +650,12 @@
           "a1",
           "add",
           null,
-          "Blocking without padding reads"
+          "Floating-point grouping and rounded results"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.intro",
       "severity": "none",
@@ -787,12 +666,12 @@
           "a1",
           "add",
           null,
-          "Partition contiguous fields into blocks, then process just the remaining initialized elements."
+          "Two parenthesizations of the same mathematical sum can round differently on real targets."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.explanation",
       "severity": "none",
@@ -803,148 +682,106 @@
           "a1",
           "add",
           null,
-          "Blocking changes visitation boundaries but not row identities."
+          "On an implementation with binary32 float and round-to-nearest ties-to-even, 16777216 is exactly representable but 16777217 rounds to 16777216."
         ],
         [
           "a2",
           "add",
           null,
-          "Here four is a modeled block width, not an instruction width."
+          "This example uses volatile float intermediate objects so each grouping stores its intermediate in float."
         ],
         [
           "a3",
           "add",
           null,
-          "The bound test uses n - i; a separate tail never assumes extra storage."
+          "It checks the target format and rounding mode indicator before showing a comparison."
         ],
         [
           "a4",
           "add",
           null,
-          "Compare mask and tail handling."
+          "See floating-point rounding."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line4",
+      "field": "topics.2.code.output.line6",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "width must be positive"
+          "target outside example contract"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
-      "field": "topics.2.code.output.line7",
+      "field": "topics.2.code.output.line16",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "block %zu:"
+          "left=%.0f right=%.0f\\n"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line8",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          " %d"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line12",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "tail %zu:"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.code.output.line13",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          " %d"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.expected",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "block 0: 30 10 50 20\nblock 4: 40 60 70 80\ntail 8: 90\ntail 0:"
+          "left=0 right=1"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.walkthrough",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Two complete blocks fit in nine elements; the tail starts at position eight."
+          "The left intermediate rounds away the 1 before cancellation."
         ],
         [
           "a2",
           "add",
           null,
-          "An empty input visits no array element."
+          "The right intermediate is -16777215, exactly representable in binary32, so the final cancellation leaves 1."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "The format and rounding-mode guard checks radix, precision and rounding direction; the illustrated values assume ties-to-even, as on the tested targets."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.pitfall",
       "severity": "none",
@@ -955,18 +792,18 @@
           "a1",
           "add",
           null,
-          "Zero width would prevent progress; the function rejects it before entering the loop."
+          "Do not use fast-math or claim a floating reduction is always associative."
         ],
         [
           "a2",
           "add",
           null,
-          "A block base is an array index, not a row identifier."
+          "Preserve the accumulator’s stated order or specify a justified numerical tolerance."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.prediction",
       "severity": "none",
@@ -977,12 +814,12 @@
           "a1",
           "add",
           null,
-          "Predict the second block and tail."
+          "On a binary32 ties-to-even target, predict the two displayed sums."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.question",
       "severity": "none",
@@ -993,12 +830,12 @@
           "a1",
           "add",
           null,
-          "Where does the scalar tail start for nine elements and width four?"
+          "Can a regrouped floating reduction be assumed bitwise identical?"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.0",
       "severity": "none",
@@ -1009,12 +846,12 @@
           "a1",
           "add",
           null,
-          "4"
+          "Yes"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.choices.1",
       "severity": "none",
@@ -1025,28 +862,12 @@
           "a1",
           "add",
           null,
-          "8"
+          "No"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
-      "source": "dist/part10.js",
-      "field": "topics.2.choices.2",
-      "severity": "none",
-      "rationale": "chapter",
-      "evidence": "review",
-      "items": [
-        [
-          "a1",
-          "add",
-          null,
-          "9"
-        ]
-      ]
-    },
-    {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.why",
       "severity": "none",
@@ -1057,36 +878,42 @@
           "a1",
           "add",
           null,
-          "Two complete four-element blocks consume eight elements."
+          "Rounding happens at intermediate operations, so regrouping can change the result."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/part10.js",
       "field": "topics.2.tryit",
       "severity": "none",
       "rationale": "chapter",
-      "evidence": "review",
+      "evidence": "native",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Change width to 2; predict four complete blocks and tail at 8."
+          "Change x to 8.0f and z to -8.0f."
         ],
         [
           "a2",
           "add",
           null,
-          "Then try width 0: both calls report width must be positive and return without visiting elements."
+          "Predict left=1 right=1."
+        ],
+        [
+          "a3",
+          "add",
+          null,
+          "Restore the original values."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/references.js",
-      "field": "links.structs.title",
+      "field": "links.floating.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1095,14 +922,14 @@
           "a1",
           "add",
           null,
-          "Course notes: structures"
+          "Course notes: floating-point limits"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/references.js",
-      "field": "links.structs.note",
+      "field": "links.floating.note",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1111,14 +938,14 @@
           "a1",
           "add",
           null,
-          "Find member access, layout constraints, and padding rules."
+          "Find precision, exponent-range, and subnormal-support macros."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/references.js",
-      "field": "links.arrays.title",
+      "field": "links.fixed.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1127,14 +954,14 @@
           "a1",
           "add",
           null,
-          "Course notes: arrays"
+          "Course notes: fixed-width integers"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/references.js",
-      "field": "links.arrays.note",
+      "field": "links.fixed.note",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1143,14 +970,14 @@
           "a1",
           "add",
           null,
-          "Check array bounds, element types, and array-to-pointer conversion."
+          "Check when exact-width types exist and which format macros match them."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/references.js",
-      "field": "external.structs.title",
+      "field": "external.floating.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1159,14 +986,14 @@
           "a1",
           "add",
           null,
-          "C reference: structures"
+          "C reference: floating-point limits"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/references.js",
-      "field": "external.arrays.title",
+      "field": "external.fixed.title",
       "severity": "none",
       "rationale": "reference",
       "evidence": "reference",
@@ -1175,17 +1002,49 @@
           "a1",
           "add",
           null,
-          "C reference: arrays"
+          "C reference: fixed-width integers"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.question",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Why is the mathematical associative law not enough for float operands?"
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
+      "source": "dist/references.js",
+      "field": "chapter.exercise.answer",
+      "severity": "none",
+      "rationale": "reference",
+      "evidence": "reference",
+      "items": [
+        [
+          "a1",
+          "add",
+          null,
+          "Floating-point operations can round at intermediate steps, so different groupings can produce different rounded results on the same target."
+        ]
+      ]
+    },
+    {
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/readings.js",
       "field": "transfer.empty",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1196,12 +1055,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/readings.js",
       "field": "transfer.wrong",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1213,17 +1072,17 @@
           "a2",
           "add",
           null,
-          "Two complete four-element blocks consume eight elements."
+          "Rounding happens at intermediate operations, so regrouping can change the result."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/readings.js",
       "field": "transfer.saved",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1234,12 +1093,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/readings.js",
       "field": "transfer.correct",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1251,17 +1110,17 @@
           "a2",
           "add",
           null,
-          "Two complete four-element blocks consume eight elements."
+          "Rounding happens at intermediate operations, so regrouping can change the result."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/readings.js",
       "field": "transfer.cleared",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1272,12 +1131,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/2",
+      "route": "#/chapter/simd-reductions/2",
       "source": "dist/readings.js",
       "field": "prediction.heading.0",
       "severity": "none",
       "rationale": "interaction",
-      "evidence": "browser",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1288,7 +1147,7 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.goal",
       "severity": "none",
@@ -1299,12 +1158,12 @@
           "a1",
           "add",
           null,
-          "Transform row storage into columns and compare both results."
+          "Compare two grouping contracts with independent expected results."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.0",
       "severity": "none",
@@ -1315,12 +1174,12 @@
           "a1",
           "add",
           null,
-          "Run both examples."
+          "Run the wide integer and grouping examples unchanged."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.1",
       "severity": "none",
@@ -1331,12 +1190,12 @@
           "a1",
           "add",
           null,
-          "Edit the score in row 1 from 20 to 80."
+          "Add the empty input case to your own reduction tests."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.tasks.2",
       "severity": "none",
@@ -1347,12 +1206,18 @@
           "a1",
           "add",
           null,
-          "Change the block width to 2 and verify all rows are visited."
+          "In the floating example change x to 8.0f and z to -8.0f."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict both groupings for the documented binary32 target."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.checks.0",
       "severity": "none",
@@ -1363,12 +1228,12 @@
           "a1",
           "add",
           null,
-          "The same values and row order survive the transformation."
+          "The wide unsigned sum is 8589934591."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.checks.1",
       "severity": "none",
@@ -1379,12 +1244,12 @@
           "a1",
           "add",
           null,
-          "Actual layout is implementation dependent."
+          "Empty has sum zero and no minimum or maximum."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.checks.2",
       "severity": "none",
@@ -1395,12 +1260,12 @@
           "a1",
           "add",
           null,
-          "No incomplete block is read as a complete vector."
+          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/part10.js",
       "field": "project.example",
       "severity": "none",
@@ -1411,17 +1276,17 @@
           "a1",
           "add",
           null,
-          "simd-layout-2"
+          "simd-reductions-2"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.p.0",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1432,34 +1297,34 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.h1.1",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Transform row storage into columns and compare both results"
+          "Compare two grouping contracts with independent expected results"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.p.2",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Extend the example from Blocking without padding reads."
+          "Extend the example from Floating-point grouping and rounded results."
         ],
         [
           "a2",
@@ -1470,28 +1335,28 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.a.3",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Blocking without padding reads"
+          "Floating-point grouping and rounded results"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.h2.4",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1502,60 +1367,66 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.li.5",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Run both examples."
+          "Run the wide integer and grouping examples unchanged."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.li.6",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Edit the score in row 1 from 20 to 80."
+          "Add the empty input case to your own reduction tests."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.li.7",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Change the block width to 2 and verify all rows are visited."
+          "In the floating example change x to 8.0f and z to -8.0f."
+        ],
+        [
+          "a2",
+          "add",
+          null,
+          "Predict both groupings for the documented binary32 target."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.h2.8",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1566,12 +1437,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.p.9",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1600,12 +1471,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.h2.10",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1616,60 +1487,60 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.li.11",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "The same values and row order survive the transformation."
+          "The wide unsigned sum is 8589934591."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.li.12",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Actual layout is implementation dependent."
+          "Empty has sum zero and no minimum or maximum."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.li.13",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "No incomplete block is read as a complete vector."
+          "Floating output is labeled as an actual target observation; do not infer equality across arbitrary regrouping."
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.p.14",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1686,12 +1557,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.label.15",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1702,12 +1573,12 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.nav.17.aria-label",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
@@ -1718,34 +1589,34 @@
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.a.18",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "PreviousBlocking without padding reads"
+          "PreviousFloating-point grouping and rounded results"
         ]
       ]
     },
     {
-      "route": "#/chapter/simd-layout/practice",
+      "route": "#/chapter/simd-reductions/practice",
       "source": "dist/readings.js",
       "field": "project.a.19",
       "severity": "none",
-      "rationale": "interaction",
-      "evidence": "browser",
+      "rationale": "navigation",
+      "evidence": "route",
       "items": [
         [
           "a1",
           "add",
           null,
-          "Next lesson · Chapter 49Masks to stable row positions"
+          "Next lesson · Chapter 49Rows and contiguous columns"
         ]
       ]
     }

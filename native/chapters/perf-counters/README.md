@@ -1,4 +1,4 @@
-# Chapter 54: Counters and profiling evidence
+# Chapter 55: Counters and profiling evidence
 
 Part 10: Performance engineering. Teaching baseline: C17.
 
@@ -10,7 +10,7 @@ Distinguish event ratios and sampling attribution from logical work and time. Us
 - Summarize illustrative sampled stacks and distinguish inclusive versus leaf attribution.
 - Record capability/error evidence without fabricated samples.
 
-## 54.1 Event totals, rates and IPC
+## 55.1 Event totals, rates and IPC
 
 An event total is not a rate. Before interpreting counters, name the numerator, denominator and observed interval.
 
@@ -106,7 +106,7 @@ make example EXAMPLE=perf-counters-1 RUN_ONLY=1
 
 Remove RUN_ONLY=1 to compare the starter with its original output.
 
-## 54.2 Sample attribution and call stacks
+## 55.2 Sample attribution and call stacks
 
 Sampling a call stack attributes observations, not an exact count of calls or time in each function.
 
