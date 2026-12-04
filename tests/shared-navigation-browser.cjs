@@ -18,8 +18,23 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const search=contentsView.getByRole('searchbox');
   await search.fill('pointer');
   await expect(contentsView.locator('#contents-results a').first()).toContainText(/pointer/i);
+  const result=contentsView.locator('#contents-results a').first();
+  await result.click();
+  await page.goBack();await expect(search).toHaveValue('pointer');await expect(result).toBeVisible();
+  await page.reload();await expect(search).toHaveValue('pointer');await expect(result).toBeVisible();
   await search.fill('');await expect(sorting.locator('li a').first()).toBeVisible();
   await sorting.locator('summary').click();await expect(selected.locator('.outline-chapter[open]')).toHaveCount(0);
+  await selected.locator(':scope > summary').click();
+  await expect(page).toHaveURL(/#\/course\/contents$/);await expect(selected).toHaveCount(0);
+  await page.reload();await expect(selected).toHaveCount(0);
+  await page.goBack();await expect(selected).toHaveAttribute('data-outline-part','3');
+  await page.goForward();await expect(selected).toHaveCount(0);
+  for(const invalid of ['/99','/3/first-program','/3/searching/extra']) {
+   await page.goto(url+'#/course/contents'+invalid);
+   await expect(page.getByRole('heading',{level:1,name:'Contents location not found'})).toBeVisible();
+   await page.getByRole('link',{name:'Browse all parts'}).click();await expect(selected).toHaveCount(0);
+  }
+  await contentsView.locator('[data-outline-part="3"] > summary').click();
   await page.setViewportSize({width:390,height:900});
   await selected.locator('.contents-all-parts').click();
   await expect(contentsView.locator('.outline-part > summary:visible')).toHaveCount(11);
@@ -38,6 +53,15 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   const c=await page.evaluate(()=>{const cs=COURSE.chapters.filter(c=>c.part===1);const c=cs.find((c,i)=>i>0&&authoredLessons.practices(c).length);return {id:c.id,topic:c.topics[0].id,practice:authoredLessons.practices(c)[0]};});
   const href='#/chapter/'+c.id+'/'+c.topic,chapter=panel.locator('[data-outline-chapter="'+c.id+'"]'),reading=chapter.locator('.outline-chapter-body > ol > li > a[href="'+href+'"]'),practice=chapter.locator('.outline-chapter-body > ol > li > a[href="'+c.practice.href+'"]'),workspaces=panel.locator('.outline-workspaces');
   await button.tap();
+  await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
+  const fullLink=panel.getByRole('link',{name:'Open full course contents'});
+  await expect(fullLink).toHaveAttribute('href','#/course/contents/1/first-program');
+  await part2Summary.click();await chapter.locator('summary').click();
+  await expect(fullLink).toHaveAttribute('href','#/course/contents/2/'+c.id);
+  await fullLink.click();await expect(selected).toHaveAttribute('data-outline-part','2');
+  await expect(selected.locator('.outline-chapter[open]')).toHaveAttribute('data-outline-chapter',c.id);
+  await expect(fullLink).toHaveCount(0);
+  await page.goBack();await expect(page.locator('#editor')).toHaveValue(draft);await button.tap();
   const rows=panel.locator('.outline-part'),part1=rows.first(),part1Summary=part1.locator(':scope > summary');
   const expected=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,chapters:COURSE.chapters.filter(c=>c.part===i&&c.status==='ready').map(c=>({id:c.id,title:c.title,number:c.number,lessons:c.topics.map((t,j)=>({href:'#/chapter/'+c.id+'/'+t.id,title:t.title,number:j+1})),practices:authoredLessons.practices(c)}))})));
   await expect(rows).toHaveCount(expected.length);

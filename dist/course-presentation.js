@@ -190,7 +190,8 @@
   matchMedia("(max-width:900px)").addEventListener("change", arrange);
   arrange();
   function route() {
-    const segments = location.hash.replace(/^#\/?/, "").split("/");
+    const hash = catalogueRoute() ? location.hash.split("?")[0] : location.hash;
+    const segments = hash.replace(/^#\/?/, "").split("/");
     const chapter =
       segments[0] === "chapter"
         ? COURSE.chapters.find((c) => c.id === segments[1])
@@ -311,19 +312,26 @@
   catalogue.hidden = true;
   $("curriculum-view").prepend(catalogue);
   const contentsPath = "#/course/contents";
-  const catalogueRoute = () => location.hash.split("/").slice(0,3).join("/") === contentsPath;
+  function catalogueRoute() {
+    return /^#\/course\/contents(?:[/?]|$)/.test(location.hash);
+  }
   const narrow = matchMedia("(max-width:680px)");
   const allReadings = courseParts.flatMap(part => part.lessons);
-  function selectedPart() {
-    return contents.querySelector(".outline-part[open]");
-  }
-  function setChapterLocation() {
-    if (!catalogueRoute()) return;
-    const part = selectedPart();
+  function browsedContentsPath() {
+    const part = contents.querySelector(".outline-part[open]");
     const chapter = part?.querySelector(".outline-chapter[open]");
-    const path = contentsPath + (part ? "/" + part.dataset.outlinePart : "") +
-      (chapter ? "/" + chapter.dataset.outlineChapter : "");
-    if (location.hash !== path) history.pushState(null, "", path);
+    const query = $("contents-search").value;
+    return contentsPath + (part ? "/" + part.dataset.outlinePart : "") +
+      (chapter ? "/" + chapter.dataset.outlineChapter : "") +
+      (query.trim() ? "?" + new URLSearchParams({q:query}) : "");
+  }
+  function updateContentsLocation(replace = false) {
+    const path = browsedContentsPath();
+    $("contents-full-link").href = path;
+    if (catalogueRoute() && location.hash !== path) {
+      if (replace) history.replaceState(history.state, "", path);
+      else history.pushState(null, "", path);
+    }
   }
   function clearSearch() {
     $("contents-search").value = "";
@@ -352,7 +360,7 @@
     // Native disclosure groups keep one part and one chapter per part open.
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
-      `<header class="contents-cover"><div><h1 tabindex="-1">Course contents</h1><p>${courseParts.length} parts · ${courseParts.reduce((n,p)=>n+p.chapters.length,0)} chapters · ${allReadings.length} lessons</p></div><a class="contents-resume" href="#/chapter/first-program/1">Start first lesson</a></header>
+      `<header class="contents-cover"><div><h2 class="contents-title" tabindex="-1">Course contents</h2><p>${courseParts.length} parts · ${courseParts.reduce((n,p)=>n+p.chapters.length,0)} chapters · ${allReadings.length} lessons</p></div><a class="contents-resume" href="#/chapter/first-program/1">Start first lesson</a><a class="contents-full-link" id="contents-full-link" href="#/course/contents">Open full course contents</a></header>
       <div class="contents-search-row"><label class="contents-search"><span class="sr-only">Search lesson titles</span><input type="search" id="contents-search" placeholder="Search lesson titles"></label></div><section id="contents-results" aria-label="Lesson search results" hidden></section>
       <div class="parts-map-heading"><h2 id="parts-map-title" tabindex="-1">All parts</h2><p id="course-row-progress" role="status"></p></div><div class="course-part-list" style="--part-count:${courseParts.length}">${courseParts.map(p=>`
         <details class="outline-part" name="course-parts" data-outline-part="${p.id}" style="--part-row:${p.number}">
@@ -363,7 +371,10 @@
             return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">Ch ${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span><span class="chapter-length">${c.lessons.length} lessons</span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
           }).join('')}</div></div>
         </details>`).join('')}</div>` + learningPathHtml() + `<details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
-    $("contents-search").oninput = searchLessons;
+    $("contents-search").oninput = () => {
+      searchLessons();
+      updateContentsLocation(true);
+    };
     const partNodes = [...contents.querySelectorAll('.outline-part')];
     courseParts.forEach((part,i)=>{
       const node=partNodes[i];
@@ -440,7 +451,8 @@
     outline();
   }
   function enterCatalogue() {
-    location.hash = contentsPath;
+    const initialPart = courseParts.find(part => part.lessons.some(lesson => lesson.id === last())) || courseParts[0];
+    location.hash = narrow.matches ? contentsPath : contentsPath + "/" + initialPart.id;
   }
   button.onclick = () => contents.hidden ? openContents() : close();
   $("course-outline-button").onclick = enterCatalogue;
@@ -449,7 +461,7 @@
     if (back) {
       const part = back.closest(".outline-part");
       part.open = false;
-      setChapterLocation();
+      updateContentsLocation();
       part.querySelector("summary").focus();
       return;
     }
@@ -458,7 +470,11 @@
       const detail = summary.parentElement;
       event.preventDefault();
       detail.open = !detail.open;
-      setChapterLocation();
+      if (catalogueRoute() && detail.matches(".outline-part")) {
+        for (const chapter of contents.querySelectorAll(".outline-part:not([open]) .outline-chapter[open]"))
+          chapter.open = false;
+      }
+      updateContentsLocation();
       if (detail.open && narrow.matches && detail.matches(".outline-part"))
         detail.querySelector(".contents-all-parts").focus();
       return;
@@ -719,18 +735,42 @@
       remember(current.chapter.id + "/" + current.topic.id);
     breadcrumbs(current);
     outline(true);
+    const level = dedicated ? "h1" : "h2";
+    const title = contents.querySelector(".contents-title");
+    if (title.localName !== level) {
+      const heading = document.createElement(level);
+      heading.className = title.className;
+      heading.tabIndex = -1;
+      heading.textContent = title.textContent;
+      title.replaceWith(heading);
+    }
+    $("contents-full-link").hidden = dedicated;
+    catalogue.querySelector(".contents-error")?.remove();
     if (dedicated) {
       const [, , number, chapterId] = current.segments;
-      const part = courseParts.find(p=>p.id === number) ||
-        (!narrow.matches && (courseParts.find(p=>p.lessons.some(l=>l.id===last())) || courseParts[0]));
-      if (part) {
-        const group = outlineParts.find(entry=>entry.part===part);
-        group.node.open = true;
-        const chapter = outlineChapters.find(entry=>entry.part===part && entry.chapter.id===chapterId);
+      const part = outlineParts.find(entry => entry.part.id === number);
+      const chapter = outlineChapters.find(entry => entry.part === part?.part && entry.chapter.id === chapterId);
+      const invalid = current.segments.length > 4 || (number !== undefined && !part) ||
+        (chapterId !== undefined && !chapter);
+      if (invalid) {
+        const error = document.createElement("section");
+        error.className = "contents-error";
+        error.innerHTML = '<h1 tabindex="-1">Contents location not found</h1><p><a href="' + contentsPath + '">Browse all parts</a></p>';
+        catalogue.prepend(error);
+        document.title = "Contents location not found · C Foundry";
+      } else {
+        if (part) part.node.open = true;
         if (chapter) chapter.node.open = true;
+        const query = new URLSearchParams(location.hash.split("?").slice(1).join("?")).get("q");
+        if (query) {
+          $("contents-search").value = query;
+          searchLessons();
+        }
+        contents.hidden = false;
+        document.title = "Course contents · C Foundry";
       }
-      contents.hidden = false;
-      document.title = "Course contents · C Foundry";
+    } else {
+      $("contents-full-link").href = browsedContentsPath();
     }
     document.querySelector("main .reading-breadcrumb")?.remove();
     document.querySelector("main .chapter-controls")?.remove();
