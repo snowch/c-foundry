@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 160,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T08:16:42.750Z",
   "role": "review",
   "started_at": "2026-12-04T08:16:42.750Z",
-  "heartbeat_at": "2026-12-04T08:16:42.750Z",
-  "expires_at": "2026-12-04T08:36:42.750Z",
-  "finished_at": null,
-  "outcome": "Review PR #136",
+  "heartbeat_at": "2026-12-04T08:18:27.460Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T08:18:27.460Z",
+  "outcome": "PR #136 exact 90628435465de31e4cbdfa31119bd84cb5ea9a02 CHANGES_REQUESTED: independent GCC reproduction confirmed all eight current fixture checks survive removal of WIFEXITED; signal-terminated child distinguishes original from mutant. Requested both signal negative controls, native/guest evidence. #135 production deployed exact 8a4e1327a6dd08df9c7368dd08609702f04b62c8, all nine fresh offline restored contracts pass. No merge or competing branch.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -31,7 +31,10 @@
     "https://github.com/snowch/c-foundry/actions/runs/47288603733",
     "https://github.com/snowch/c-foundry/pull/136",
     "https://github.com/snowch/c-foundry/pull/136#issuecomment-7405183545",
-    "https://github.com/snowch/c-foundry/actions/runs/47292362506"
+    "https://github.com/snowch/c-foundry/actions/runs/47292362506",
+    "https://github.com/snowch/c-foundry/pull/136#issuecomment-7405761538",
+    "https://github.com/snowch/c-foundry/actions/runs/47288603733/job/144915174891",
+    "https://github.com/snowch/c-foundry/actions/runs/47288603733/job/144891252778"
   ],
   "recovery_history": [
     {
@@ -53,5 +56,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T08:16:42.750Z"
+  "updated_at": "2026-12-04T08:18:27.460Z"
 }
