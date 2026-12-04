@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 180,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T18:11:26.523Z",
   "role": "review",
   "started_at": "2026-12-04T18:11:26.523Z",
-  "heartbeat_at": "2026-12-04T18:11:26.523Z",
-  "expires_at": "2026-12-04T18:31:26.523Z",
-  "finished_at": null,
-  "outcome": null,
+  "heartbeat_at": "2026-12-04T18:12:37.811Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T18:12:37.811Z",
+  "outcome": "Guarded exact-head squash #140 approved 02a66207887927640e5d9cc0c710dc7fe72d7454; 16/16 CI success, exact aggregate log inspected; verified merge e21ad74d859a1b42405875e4e5f58b9c068b0e5b. #138 production retry all 17 success. #139/#141 now behind main 1; no stale retries. #142 prepared candidate shares generated paths with #139; one slot available only if safely reconciled. Handoff on #13. No local execution, no direct production rendering.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -104,7 +104,10 @@
     "https://github.com/snowch/c-foundry/pull/139#issuecomment-7419417729",
     "https://github.com/snowch/c-foundry/actions/runs/47377334350/attempts/2",
     "https://github.com/snowch/c-foundry/pull/140#issuecomment-7419873567",
-    "https://github.com/snowch/c-foundry/actions/runs/47377346960/attempts/2"
+    "https://github.com/snowch/c-foundry/actions/runs/47377346960/attempts/2",
+    "https://github.com/snowch/c-foundry/actions/runs/47377346960/job/145253631877",
+    "https://github.com/snowch/c-foundry/commit/e21ad74d859a1b42405875e4e5f58b9c068b0e5b",
+    "https://github.com/snowch/c-foundry/issues/13#issuecomment-7420073966"
   ],
   "recovery_history": [
     {
@@ -126,5 +129,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T18:11:26.523Z"
+  "updated_at": "2026-12-04T18:12:37.811Z"
 }
