@@ -678,3 +678,14 @@ rather than reusing a generic architecture animation.
 | --- | --- |
 | [39.1 Descriptor ownership, short reads and EOF](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/1) | Retain actual pipe output and accessible read-contract table; no drawing implies a fixed kernel read split. |
 | [39.2 Recoverable interruption and partial writes](https://snowch.github.io/c-foundry/#/chapter/os-fd-io/2) | Keep the finite scripted adapter, exact transferred bytes and remaining/error result; do not depict a simulated interrupt as an observed device event. |
+
+## Advanced TinyDB — composed column analytics (F1)
+
+| Reading | Contextual decision |
+| --- | --- |
+| [57.1 Intersect inclusive range masks](https://snowch.github.io/c-foundry/#/chapter/columnar-pipeline/1) | Use the accessible three-batch score/mask table and exact actual C output, including the single active tail lane. The edited upper bound removes the exclusion mask; do not depict a fixed four-row tail or imply a particular machine instruction. |
+| [57.2 Gather stable row identities](https://snowch.github.io/c-foundry/#/chapter/columnar-pipeline/2) | Show the exact storage index:ID pairs before and after the mask edit. A diagram sorted by ID would conceal the required original order and the nonzero batch base. |
+| [57.3 Check with an independent row oracle](https://snowch.github.io/c-foundry/#/chapter/columnar-pipeline/3) | Compare the literal ordered index fixture with direct row predicates and actual mismatch after reordering. No picture should imply that equal count, membership or sum proves equal ordered results. |
+| [58.1 Reduce selected scores](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/1) | Retain the exact count/sum/min/max/presence output and separate empty versus selected-zero transfer. A bar chart would hide the empty distinction because both can have zero numeric fields. |
+| [58.2 Retain a snapshot, refresh an app action](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/2) | Keep the before/after copied value output and literal full-project old/fresh result. This bounded example copies values, not a concurrently shared row pointer; no fabricated concurrency timeline. |
+| [58.3 Count work without claiming hardware speed](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates/3) | Show the exact logical calls, comparisons, mask intersections, lane checks, reductions and payload elements. No throughput plot for a sixteen-row bound or inference about physical cache or instruction behavior. |
