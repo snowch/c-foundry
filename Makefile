@@ -78,6 +78,7 @@ check-projects:
 	python3 tools/check_tinydb_operators.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
 	python3 tools/check_tinydb_f3.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
 	python3 tools/check_tinydb_f4.py --compiler '$(CC)'
+	python3 tools/check_tinydb_f3_examples.py --compiler '$(CC)'
 
 check-part2:
 	python3 tools/check_examples.py --part 2 --compiler '$(CC)'

@@ -692,13 +692,13 @@ rather than reusing a generic architecture animation.
 
 ## F2 typed operators (provisional F1-dependent chapter pair)
 
-- typed-selection/1: explicit full-row listing is the identity/field oracle; extra artwork would obscure canonical ID order.
-- typed-selection/2: actual candidate-set table shows intersecting predicates and distinguishes first candidates from final rows.
-- typed-selection/3: numeric estimate and exact candidate comparison show the skew error and tie; no made-up cost chart.
-- typed-joins/1: ordered printed pair listing shows repeated-score Cartesian multiplicity; each pair remains visible.
-- typed-joins/2: trace the sorted run heads in the displayed code and raw emission listing; canonical output is explicitly separate.
-- typed-joins/3: bucket table uses actual five right rows with four distinct scores colliding in bucket zero; edited output demonstrates repeated matches.
-- typed-joins/4: separately named work quantities and optional measured native trials; unlike counters must not share an invented unit or speed chart.
+- [typed-selection/1](https://snowch.github.io/c-foundry/#/chapter/typed-selection/1): explicit full-row listing is the identity/field oracle; extra artwork would obscure canonical ID order.
+- [typed-selection/2](https://snowch.github.io/c-foundry/#/chapter/typed-selection/2): actual candidate-set table shows intersecting predicates and distinguishes first candidates from final rows.
+- [typed-selection/3](https://snowch.github.io/c-foundry/#/chapter/typed-selection/3): numeric estimate and exact candidate comparison show the skew error and tie; no made-up cost chart.
+- [typed-joins/1](https://snowch.github.io/c-foundry/#/chapter/typed-joins/1): ordered printed pair listing shows repeated-score Cartesian multiplicity; each pair remains visible.
+- [typed-joins/2](https://snowch.github.io/c-foundry/#/chapter/typed-joins/2): trace the sorted run heads in the displayed code and raw emission listing; canonical output is explicitly separate.
+- [typed-joins/3](https://snowch.github.io/c-foundry/#/chapter/typed-joins/3): bucket table uses actual five right rows with four distinct scores colliding in bucket zero; edited output demonstrates repeated matches.
+- [typed-joins/4](https://snowch.github.io/c-foundry/#/chapter/typed-joins/4): separately named work quantities and optional measured native trials; unlike counters must not share an invented unit or speed chart.
 
 The seven examples are intermediate illustrations tied to the actual learner-owned operators.c contract. No physical cache claim. Responsive browser viewport and source-transfer checks are separate from real device or guest execution.
 

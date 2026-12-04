@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1612017,
-  "sha256": "4e15fdaaa7ea514fdd26af466ac7a7cfa8e33ae63a05deae289e0be23078b35f",
+  "bytes": 1612995,
+  "sha256": "276a3322588ac64d79c0373cc8bdc15876f3fded5d25ebb4298bb568f0098084",
   "files": [
     {
       "path": "LICENSE",
@@ -11,8 +11,8 @@
     },
     {
       "path": "Makefile",
-      "bytes": 6233,
-      "sha256": "1144f8a1c0f8984dbe76c72500ee3f9ec1e884aa1488eb6cbd326a9c04f876af"
+      "bytes": 6295,
+      "sha256": "a4369e512a85cf8d9c781b952ae4ab183c123da9ccff240db294a4291a18b06b"
     },
     {
       "path": "README.md",
@@ -636,8 +636,8 @@
     },
     {
       "path": "docs/concept-diagram-review.md",
-      "bytes": 102494,
-      "sha256": "56869ec9e13a40d956e3babbb92a0b9dcb7ba6cab3f37c06628c6ec7a01c8bc1"
+      "bytes": 102940,
+      "sha256": "62aefcc176af3fb12b7003012f8a38c5da59def65515576ea49ecac92abb4e90"
     },
     {
       "path": "docs/concept-diagrams.md",
@@ -5821,8 +5821,8 @@
     },
     {
       "path": "native/projects/tinydb/COORDINATOR.md",
-      "bytes": 5433,
-      "sha256": "45bf4e20124e10917d5d205e2fa2492ec98a1cfc967f05b67c5e9acfe59dfa9c"
+      "bytes": 5656,
+      "sha256": "4acf56f5eadc2f06a8e628826208301acb1bc11e864006704931212b0c94a26b"
     },
     {
       "path": "native/projects/tinydb/INDEX.md",
@@ -6458,6 +6458,11 @@
       "path": "tools/check_tinydb_f3.py",
       "bytes": 7185,
       "sha256": "eb656cf457132e610a516bdd99b28914d152ae66e9df3957983822f561bb86f3"
+    },
+    {
+      "path": "tools/check_tinydb_f3_examples.py",
+      "bytes": 2457,
+      "sha256": "e1e3592fc310a297e1260f9fcd2e8e30ecf343425021e2f2df93f1bb7dfc94a6"
     },
     {
       "path": "tools/check_tinydb_f4.py",

@@ -39632,7 +39632,7 @@
     {
       "field": "launch/snapshots/make chapter CHAPTER=snapshots/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39709,7 +39709,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39786,7 +39786,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39863,7 +39863,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -39940,7 +39940,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40017,7 +40017,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40094,7 +40094,7 @@
     {
       "field": "launch/snapshots/make example EXAMPLE=snapshots-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 41: Snapshots and versioned records",
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40248,7 +40248,7 @@
     {
       "field": "launch/maintenance/make chapter CHAPTER=maintenance/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40325,7 +40325,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40402,7 +40402,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40479,7 +40479,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40556,7 +40556,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-2 KEEP_FILES=1 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40633,7 +40633,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -40710,7 +40710,7 @@
     {
       "field": "launch/maintenance/make example EXAMPLE=maintenance-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 42: Recovery and maintenance",
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41480,7 +41480,7 @@
     {
       "field": "launch/reliability/make chapter CHAPTER=reliability/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41557,7 +41557,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41634,7 +41634,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-1 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41711,7 +41711,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41788,7 +41788,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-2 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41865,7 +41865,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -41942,7 +41942,7 @@
     {
       "field": "launch/reliability/make example EXAMPLE=reliability-3 RUN_ONLY=1/linux-context",
       "original": "Chapter 44: Performance and reliability",
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "revise",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52846,6 +52846,1700 @@
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
     {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=typed-transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/linux-return",
+      "original": null,
+      "replacement": "← Return to Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-1__main.c ~/work/c-foundry/native/examples/typed-transactions-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=typed-transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make chapter CHAPTER=typed-transactions/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-transaction",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/linux-return",
+      "original": null,
+      "replacement": "← Return to Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__transaction.c ~/work/c-foundry/native/projects/tinydb/transaction.c && cd ~/work/c-foundry && make project PROJECT=tinydb-transaction",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/transaction.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/transaction.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make project PROJECT=tinydb-transaction/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=typed-transactions-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Stage ordered typed operations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-1__main.c ~/work/c-foundry/native/examples/typed-transactions-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=typed-transactions-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=typed-transactions-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Stage ordered typed operations",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-1__main.c ~/work/c-foundry/native/examples/typed-transactions-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=typed-transactions-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=typed-transactions-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Discard the entire failed candidate",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-2__main.c ~/work/c-foundry/native/examples/typed-transactions-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=typed-transactions-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=typed-transactions-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Discard the entire failed candidate",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-2__main.c ~/work/c-foundry/native/examples/typed-transactions-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=typed-transactions-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=typed-transactions-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Query retained and fresh owned snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-3__main.c ~/work/c-foundry/native/examples/typed-transactions-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=typed-transactions-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 64: Typed staged transactions",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=typed-transactions-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Query retained and fresh owned snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__typed-transactions-3__main.c ~/work/c-foundry/native/examples/typed-transactions-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=typed-transactions-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/typed-transactions-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/typed-transactions/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/typed-transactions-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/typed-transactions/make example EXAMPLE=typed-transactions-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=bounded-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-1__main.c ~/work/c-foundry/native/examples/bounded-coordinator-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=bounded-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make chapter CHAPTER=bounded-coordinator/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/linux-return",
+      "original": null,
+      "replacement": "← Return to Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__coordinator.c ~/work/c-foundry/native/projects/tinydb/coordinator.c && cd ~/work/c-foundry && make project PROJECT=tinydb-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make project PROJECT=tinydb-coordinator/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=bounded-coordinator-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Publish with one POSIX writer",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-1__main.c ~/work/c-foundry/native/examples/bounded-coordinator-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=bounded-coordinator-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Publish with one POSIX writer",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-1__main.c ~/work/c-foundry/native/examples/bounded-coordinator-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=bounded-coordinator-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Reserve request and response slots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-2__main.c ~/work/c-foundry/native/examples/bounded-coordinator-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=bounded-coordinator-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Reserve request and response slots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-2__main.c ~/work/c-foundry/native/examples/bounded-coordinator-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=bounded-coordinator-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/linux-return",
+      "original": null,
+      "replacement": "← Return to Collect unique tickets and close safely",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-3__main.c ~/work/c-foundry/native/examples/bounded-coordinator-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=bounded-coordinator-3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 65: Bounded copied request coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Collect unique tickets and close safely",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__bounded-coordinator-3__main.c ~/work/c-foundry/native/examples/bounded-coordinator-3/main.c && cd ~/work/c-foundry && make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/bounded-coordinator-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/bounded-coordinator/3",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/bounded-coordinator-3/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/bounded-coordinator/make example EXAMPLE=bounded-coordinator-3 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/linux-context",
+      "original": null,
+      "replacement": "Chapter 66: Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/linux-command",
+      "original": null,
+      "replacement": "make chapter CHAPTER=snapshot-workers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/linux-return",
+      "original": null,
+      "replacement": "← Return to Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__snapshot-workers-1__main.c ~/work/c-foundry/native/examples/snapshot-workers-1/main.c && cd ~/work/c-foundry && make chapter CHAPTER=snapshot-workers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/snapshot-workers-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshot-workers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/selected path",
+      "original": null,
+      "replacement": "native/examples/snapshot-workers-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make chapter CHAPTER=snapshot-workers/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/linux-context",
+      "original": null,
+      "replacement": "Chapter 66: Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/linux-command",
+      "original": null,
+      "replacement": "make project PROJECT=tinydb-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/linux-return",
+      "original": null,
+      "replacement": "← Return to Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__projects__tinydb__coordinator.c ~/work/c-foundry/native/projects/tinydb/coordinator.c && cd ~/work/c-foundry && make project PROJECT=tinydb-coordinator",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshot-workers",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/selected path",
+      "original": null,
+      "replacement": "native/projects/tinydb/coordinator.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make project PROJECT=tinydb-coordinator/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/linux-context",
+      "original": null,
+      "replacement": "Chapter 66: Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=snapshot-workers-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/linux-return",
+      "original": null,
+      "replacement": "← Return to Split aligned column slices and reassemble",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__snapshot-workers-1__main.c ~/work/c-foundry/native/examples/snapshot-workers-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=snapshot-workers-1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/snapshot-workers-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshot-workers/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/selected path",
+      "original": null,
+      "replacement": "native/examples/snapshot-workers-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 66: Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Split aligned column slices and reassemble",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__snapshot-workers-1__main.c ~/work/c-foundry/native/examples/snapshot-workers-1/main.c && cd ~/work/c-foundry && make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/snapshot-workers-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshot-workers/1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/snapshot-workers-1/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-1 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/linux-context",
+      "original": null,
+      "replacement": "Chapter 66: Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=snapshot-workers-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/linux-return",
+      "original": null,
+      "replacement": "← Return to Verify ordinary fallback and joined results",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__snapshot-workers-2__main.c ~/work/c-foundry/native/examples/snapshot-workers-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=snapshot-workers-2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/snapshot-workers-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshot-workers/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/selected path",
+      "original": null,
+      "replacement": "native/examples/snapshot-workers-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/linux-source-status",
+      "original": null,
+      "replacement": "Original source displayed. Edits are saved as a browser draft when storage is available.",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/linux-context",
+      "original": null,
+      "replacement": "Chapter 66: Joined analytics on immutable snapshots",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/linux-command",
+      "original": null,
+      "replacement": "make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/linux-return",
+      "original": null,
+      "replacement": "← Return to Verify ordinary fallback and joined results",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/linux-source-apply",
+      "original": null,
+      "replacement": "cp ~/native__examples__snapshot-workers-2__main.c ~/work/c-foundry/native/examples/snapshot-workers-2/main.c && cd ~/work/c-foundry && make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/linux-source-export",
+      "original": null,
+      "replacement": "export_file ~/work/c-foundry/native/examples/snapshot-workers-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/return destination",
+      "original": null,
+      "replacement": "#/chapter/snapshot-workers/2",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/selected path",
+      "original": null,
+      "replacement": "native/examples/snapshot-workers-2/main.c",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/editor enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/apply enabled",
+      "original": null,
+      "replacement": "true",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
+      "field": "launch/snapshot-workers/make example EXAMPLE=snapshot-workers-2 RUN_ONLY=1/retry visible",
+      "original": null,
+      "replacement": "false",
+      "decision": "add",
+      "rationale": "Verify current allowed command, explicit source selection and return context."
+    },
+    {
       "field": "launch/snapshots/make check-examples PART=11/linux-source-status",
       "original": null,
       "replacement": "Choose a source file for the selected command. No default source is available.",
@@ -52855,7 +54549,7 @@
     {
       "field": "launch/snapshots/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 64: Snapshots and versioned records",
+      "replacement": "Chapter 67: Snapshots and versioned records",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -52932,7 +54626,7 @@
     {
       "field": "launch/maintenance/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 65: Recovery and maintenance",
+      "replacement": "Chapter 68: Recovery and maintenance",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
@@ -53009,7 +54703,7 @@
     {
       "field": "launch/reliability/make check-examples PART=11/linux-context",
       "original": null,
-      "replacement": "Chapter 66: Performance and reliability",
+      "replacement": "Chapter 69: Performance and reliability",
       "decision": "add",
       "rationale": "Verify current allowed command, explicit source selection and return context."
     },
