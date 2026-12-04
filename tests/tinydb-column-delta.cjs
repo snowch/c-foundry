@@ -13,7 +13,7 @@ function verify({write=false,baseline=false}={}){
   const actual=JSON.parse(execFileSync('git',['show',base+':'+inventory],{encoding:'utf8',maxBuffer:16*1024*1024})).items;
   assert.deepEqual(previous,new Map(actual.filter(r=>r.replacement!==null).map(r=>[key(r),r.replacement])));
  }
- const current=new Map(rows(inventory).filter(r=>r.replacement!==null).map(r=>[key(r),r.replacement])),items=[];
+ const current=new Map(require('./tinydb-reuse-delta.cjs').verify({baseline:write||baseline}).map(r=>[key(r),r.replacement])),items=[];
  for(const k of new Set([...previous.keys(),...current.keys()])){
   const original=previous.get(k)??null,replacement=current.get(k)??null;
   if(original===replacement)continue;

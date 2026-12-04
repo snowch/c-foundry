@@ -1,0 +1,3231 @@
+{
+  "issue": 104,
+  "baseline": "7e4d30462315b6e693440c5fceb9895d536226d9",
+  "scope": "Bounded restored-GCC compile-only reuse pilot after accepted E1; prior nine-module and profiling histories unchanged.",
+  "items": [
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 1",
+      "original": null,
+      "replacement": "#!/usr/bin/env python3",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 100",
+      "original": null,
+      "replacement": "# Coherent token-only preprocessing is insufficient for warning provenance.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 101",
+      "original": null,
+      "replacement": "source.write_text('#include \"macro.h\"\\nint f(void){int x=2;if(x) DO(x) NEXT(x);return x;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 102",
+      "original": null,
+      "replacement": "good = \"#define DO(x) x++;\\n#define NEXT(x) x++\\n\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 103",
+      "original": null,
+      "replacement": "bad = \"#define DO(x) x++; x++\\n#define NEXT(x)\\n\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 104",
+      "original": null,
+      "replacement": "width = max(len(good), len(bad)) + 1",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 105",
+      "original": null,
+      "replacement": "good, bad = good.ljust(width-1)+\"\\n\", bad.ljust(width-1)+\"\\n\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 106",
+      "original": null,
+      "replacement": "header.write_text(good)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 107",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 108",
+      "original": null,
+      "replacement": "before = header.stat()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 109",
+      "original": null,
+      "replacement": "header.write_text(bad)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 11",
+      "original": null,
+      "replacement": "from project_object_reuse import BASE_FLAGS, ENV, candidate, compiler_identity",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 110",
+      "original": null,
+      "replacement": "os.utime(header, ns=(before.st_atime_ns, before.st_mtime_ns))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 111",
+      "original": null,
+      "replacement": "# Failure can occur on the first miss; no linked binary/test is used.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 112",
+      "original": null,
+      "replacement": "run(None, [\"miss\"], failure=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 113",
+      "original": null,
+      "replacement": "run(None, [\"miss\"], failure=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 114",
+      "original": null,
+      "replacement": "header.write_text(good)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 115",
+      "original": null,
+      "replacement": "run(24, [\"hit\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 117",
+      "original": null,
+      "replacement": "# Time-dependent inputs are deliberately never reused. The probe's",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 118",
+      "original": null,
+      "replacement": "# additional warning is not a change to the original compiler invocation.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 119",
+      "original": null,
+      "replacement": "original_source = source.read_text()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 12",
+      "original": null,
+      "replacement": "from project_profile import execute_project",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 120",
+      "original": null,
+      "replacement": "source.write_text('int f(void){return __TIME__[0] ? 4 : 0;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 121",
+      "original": null,
+      "replacement": "run(24, [\"fallback\", \"fallback\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 122",
+      "original": null,
+      "replacement": "source.write_text(original_source)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 124",
+      "original": null,
+      "replacement": "# A different compiler identity must change the candidate key, even though",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 125",
+      "original": null,
+      "replacement": "# this bounded pilot will only use the actual resolved GCC identity.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 126",
+      "original": null,
+      "replacement": "cc, identity = compiler_identity()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 127",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(dir=cache) as tmp:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 128",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 129",
+      "original": null,
+      "replacement": "_, original = candidate(cc, identity, flags, paths[0], work)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 130",
+      "original": null,
+      "replacement": "_, changed = candidate(cc, {**identity, \"toolchain_sha256\": \"a\"*64}, flags, paths[0], work)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 131",
+      "original": null,
+      "replacement": "assert original[\"key\"] != changed[\"key\"]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 132",
+      "original": null,
+      "replacement": "if shutil.which(\"clang\"):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 133",
+      "original": null,
+      "replacement": "run(24, [\"fallback\", \"fallback\"], compiler=\"clang\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 134",
+      "original": null,
+      "replacement": "else:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 135",
+      "original": null,
+      "replacement": "print(\"Clang unavailable locally; hosted native/guest coverage remains required\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 136",
+      "original": null,
+      "replacement": "fresh = private_cache()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 137",
+      "original": null,
+      "replacement": "caches.append(fresh)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 138",
+      "original": null,
+      "replacement": "os.environ[ENV] = str(fresh)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 139",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"miss\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 140",
+      "original": null,
+      "replacement": "assert not any(root.rglob(\"*.o\")), \"private cache leaked into learner fixture\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 141",
+      "original": null,
+      "replacement": "print(\"PASS restored object pilot: exact hits, independent fresh runtime, source/transitive/system changes, flags/environment/toolchain, corrupt object, missing dependency, strict same-token warning rejection, fresh scope\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 144",
+      "original": null,
+      "replacement": "def main():",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 145",
+      "original": null,
+      "replacement": "original = os.environ.copy()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 146",
+      "original": null,
+      "replacement": "caches = []",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 147",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 148",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"foundry-reuse-fixture-\") as temp:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 149",
+      "original": null,
+      "replacement": "verify(Path(temp), caches)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 15",
+      "original": null,
+      "replacement": "def private_cache():",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 150",
+      "original": null,
+      "replacement": "finally:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 151",
+      "original": null,
+      "replacement": "os.environ.clear()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 152",
+      "original": null,
+      "replacement": "os.environ.update(original)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 153",
+      "original": null,
+      "replacement": "for cache in caches:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 154",
+      "original": null,
+      "replacement": "shutil.rmtree(cache)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 157",
+      "original": null,
+      "replacement": "if __name__ == \"__main__\":",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 158",
+      "original": null,
+      "replacement": "main()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 16",
+      "original": null,
+      "replacement": "path = Path(\"/tmp/foundry-restored-objects-\" + uuid.uuid4().hex)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 17",
+      "original": null,
+      "replacement": "path.mkdir(mode=0o700)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 18",
+      "original": null,
+      "replacement": "return path",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 2",
+      "original": null,
+      "replacement": "\"\"\"Actual compiler/diagnostic and fresh-execution tests for the private pilot.\"\"\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 21",
+      "original": null,
+      "replacement": "def verify(root, caches):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 22",
+      "original": null,
+      "replacement": "source, caller = root / \"unit.c\", root / \"caller.c\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 23",
+      "original": null,
+      "replacement": "header, system = root / \"macro.h\", root / \"system\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 24",
+      "original": null,
+      "replacement": "system.mkdir()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 25",
+      "original": null,
+      "replacement": "fixture = system / \"fixture.h\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 26",
+      "original": null,
+      "replacement": "marker, runtime, profile = root / \"ran\", root / \"runtime\", root / \"profile.jsonl\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 27",
+      "original": null,
+      "replacement": "binary = root / \"test\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 28",
+      "original": null,
+      "replacement": "# C_INCLUDE_PATH is an actual GCC system-header search path.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 29",
+      "original": null,
+      "replacement": "os.environ[\"C_INCLUDE_PATH\"] = str(system)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 3",
+      "original": null,
+      "replacement": "import json",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 30",
+      "original": null,
+      "replacement": "os.environ[\"FOUNDRY_PROJECT_PROFILE_FILE\"] = str(profile)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 31",
+      "original": null,
+      "replacement": "cache = private_cache()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 32",
+      "original": null,
+      "replacement": "caches.append(cache)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 33",
+      "original": null,
+      "replacement": "os.environ[ENV] = str(cache)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 34",
+      "original": null,
+      "replacement": "flags = BASE_FLAGS + [\"-I\", str(root)]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 35",
+      "original": null,
+      "replacement": "inputs = [\"unit.c\", \"caller.c\"]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 36",
+      "original": null,
+      "replacement": "paths = [str(source), str(caller)]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 37",
+      "original": null,
+      "replacement": "source.write_text('#include \"macro.h\"\\nint f(void){return VALUE;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 38",
+      "original": null,
+      "replacement": "header.write_text('#include <fixture.h>\\n#define VALUE SYSTEM_VALUE\\n')",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 39",
+      "original": null,
+      "replacement": "fixture.write_text(\"#define SYSTEM_VALUE 3\\n\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 4",
+      "original": null,
+      "replacement": "import os",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 40",
+      "original": null,
+      "replacement": "caller.write_text('#include <stdio.h>\\nint f(void);\\nint main(void){int n;FILE *in=fopen('+",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 41",
+      "original": null,
+      "replacement": "json.dumps(str(runtime))+',\"r\");if(!in)return 2;if(fscanf(in,\"%d\",&n)!=1){fclose(in);return 3;}fclose(in);'",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 42",
+      "original": null,
+      "replacement": "'FILE *out=fopen('+json.dumps(str(marker))+',\"w\");if(!out)return 4;fprintf(out,\"%d\\\\n\",f()+n);return fclose(out)!=0;}\\n')",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 44",
+      "original": null,
+      "replacement": "def run(expect, statuses, *, chosen=flags, compiler=\"gcc\", failure=False):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 45",
+      "original": null,
+      "replacement": "if marker.exists():",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 46",
+      "original": null,
+      "replacement": "marker.unlink()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 47",
+      "original": null,
+      "replacement": "command = [compiler] + chosen + paths + [\"-o\", str(binary)]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 48",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 49",
+      "original": null,
+      "replacement": "result = execute_project(command, binary, project=\"tinydb-app\", reference=False,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 5",
+      "original": null,
+      "replacement": "from pathlib import Path",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 50",
+      "original": null,
+      "replacement": "compiler=[compiler], inputs=inputs, source_paths=paths, flags=chosen,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 51",
+      "original": null,
+      "replacement": "sanitize=False, root=root, project_folder=root)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 52",
+      "original": null,
+      "replacement": "assert not failure and result.returncode == 0",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 53",
+      "original": null,
+      "replacement": "assert marker.read_text() == str(expect) + \"\\n\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 54",
+      "original": null,
+      "replacement": "except subprocess.CalledProcessError:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 55",
+      "original": null,
+      "replacement": "assert failure and not marker.exists(), \"failed compile ran stale test\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 56",
+      "original": null,
+      "replacement": "record = json.loads(profile.read_text().splitlines()[-1])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 57",
+      "original": null,
+      "replacement": "reuse = record[\"object_reuse\"]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 58",
+      "original": null,
+      "replacement": "assert [u[\"status\"] for u in reuse[\"units\"]] == statuses, reuse",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 59",
+      "original": null,
+      "replacement": "assert reuse[\"linked\"] is not failure",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 6",
+      "original": null,
+      "replacement": "import shutil",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 60",
+      "original": null,
+      "replacement": "assert (record[\"test_exit\"] == 0) is (not failure)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 61",
+      "original": null,
+      "replacement": "if failure:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 62",
+      "original": null,
+      "replacement": "assert record[\"test_exit\"] is None and record[\"compile_exit\"] != 0",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 63",
+      "original": null,
+      "replacement": "for unit in reuse[\"units\"]:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 64",
+      "original": null,
+      "replacement": "if unit.get(\"key\") and not unit.get(\"admitted\"):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 65",
+      "original": null,
+      "replacement": "assert not (Path(os.environ[ENV])/(unit[\"key\"]+\".o\")).exists(), \"failed object admitted\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 66",
+      "original": null,
+      "replacement": "return reuse",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 68",
+      "original": null,
+      "replacement": "runtime.write_text(\"10\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 69",
+      "original": null,
+      "replacement": "first = run(13, [\"miss\", \"miss\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 7",
+      "original": null,
+      "replacement": "import subprocess",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 70",
+      "original": null,
+      "replacement": "runtime.write_text(\"20\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 71",
+      "original": null,
+      "replacement": "repeat = run(23, [\"hit\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 72",
+      "original": null,
+      "replacement": "assert [u[\"key\"] for u in first[\"units\"]] == [u[\"key\"] for u in repeat[\"units\"]]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 73",
+      "original": null,
+      "replacement": "# Dependency bytes, not mtime/size/preprocessed tokens alone, determine equality.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 74",
+      "original": null,
+      "replacement": "old = fixture.stat()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 75",
+      "original": null,
+      "replacement": "fixture.write_text(\"#define SYSTEM_VALUE 4\\n\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 76",
+      "original": null,
+      "replacement": "os.utime(fixture, ns=(old.st_atime_ns, old.st_mtime_ns))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 77",
+      "original": null,
+      "replacement": "assert fixture.stat().st_size == old.st_size",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 78",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 79",
+      "original": null,
+      "replacement": "header.write_text(header.read_text()+\"/* transitive project header edit */\\n\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 8",
+      "original": null,
+      "replacement": "import tempfile",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 80",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 81",
+      "original": null,
+      "replacement": "source.write_text(source.read_text()+\"/* source bytes changed */\\n\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 82",
+      "original": null,
+      "replacement": "record = run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 83",
+      "original": null,
+      "replacement": "corrupt = cache / (record[\"units\"][0][\"key\"] + \".o\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 84",
+      "original": null,
+      "replacement": "corrupt.write_bytes(b\"not a compiled object\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 85",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"hit\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 86",
+      "original": null,
+      "replacement": "extra = root / \"empty\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 87",
+      "original": null,
+      "replacement": "extra.mkdir()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 88",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"miss\"], chosen=flags+[\"-I\", str(extra)])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 89",
+      "original": null,
+      "replacement": "run(24, [\"fallback\", \"fallback\"], chosen=[*flags, \"-O2\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 9",
+      "original": null,
+      "replacement": "import uuid",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 90",
+      "original": null,
+      "replacement": "# The actual compiler's environment affects search; cannot reuse a prior key.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 91",
+      "original": null,
+      "replacement": "os.environ[\"C_INCLUDE_PATH\"] = str(system)+\":\"+str(extra)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 92",
+      "original": null,
+      "replacement": "run(24, [\"miss\", \"miss\"])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 94",
+      "original": null,
+      "replacement": "# Missing dependency must not execute a cached or prior linked test.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 95",
+      "original": null,
+      "replacement": "saved = fixture.read_text()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 96",
+      "original": null,
+      "replacement": "fixture.unlink()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 97",
+      "original": null,
+      "replacement": "run(None, [\"fallback\", \"fallback\"], failure=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/check_project_object_reuse.py",
+      "field": "line 98",
+      "original": null,
+      "replacement": "fixture.write_text(saved)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 1",
+      "original": null,
+      "replacement": "\"\"\"Private restored-GCC pilot: reuse only verified translation-unit objects.\"\"\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 10",
+      "original": null,
+      "replacement": "import sys",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 100",
+      "original": null,
+      "replacement": "for i in range(0, len(includes), 2)))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 103",
+      "original": null,
+      "replacement": "def dependency_snapshot(names):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 104",
+      "original": null,
+      "replacement": "records = []",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 105",
+      "original": null,
+      "replacement": "for name in names:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 106",
+      "original": null,
+      "replacement": "path = Path(name)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 107",
+      "original": null,
+      "replacement": "resolved = path.resolve(strict=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 108",
+      "original": null,
+      "replacement": "if not resolved.is_file():",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 109",
+      "original": null,
+      "replacement": "raise ValueError(\"non-regular dependency\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 11",
+      "original": null,
+      "replacement": "import tempfile",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 110",
+      "original": null,
+      "replacement": "content = resolved.read_bytes()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 111",
+      "original": null,
+      "replacement": "# Avoid a preprocessor/codegen time race, even with SOURCE_DATE_EPOCH.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 112",
+      "original": null,
+      "replacement": "if VOLATILE.search(content):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 113",
+      "original": null,
+      "replacement": "raise ValueError(\"time-dependent macro in dependency\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 114",
+      "original": null,
+      "replacement": "records.append([name, str(resolved), sha(content)])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 115",
+      "original": null,
+      "replacement": "return records",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 118",
+      "original": null,
+      "replacement": "def candidate(cc, identity, flags, source, work):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 119",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 12",
+      "original": null,
+      "replacement": "import time",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 120",
+      "original": null,
+      "replacement": "if not PATH_TOKEN.fullmatch(source):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 121",
+      "original": null,
+      "replacement": "raise ValueError(\"unsupported source path\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 122",
+      "original": null,
+      "replacement": "dep = work / \"deps\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 123",
+      "original": null,
+      "replacement": "preprocessed = run_capture([cc] + flags + [\"-Wdate-time\", \"-E\", \"-MD\", \"-MF\", str(dep),",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 124",
+      "original": null,
+      "replacement": "\"-MT\", \"foundry-deps\", source])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 125",
+      "original": null,
+      "replacement": "# GCC's complete dependency list includes system headers. Refuse escaped or",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 126",
+      "original": null,
+      "replacement": "# otherwise ambiguous Make syntax instead of guessing how a path parses.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 127",
+      "original": null,
+      "replacement": "text = dep.read_text().replace(\"\\\\\\n\", \" \")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 128",
+      "original": null,
+      "replacement": "prefix = \"foundry-deps:\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 129",
+      "original": null,
+      "replacement": "if not text.startswith(prefix):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 130",
+      "original": null,
+      "replacement": "raise ValueError(\"dependency rule missing\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 131",
+      "original": null,
+      "replacement": "names = text[len(prefix):].split()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 132",
+      "original": null,
+      "replacement": "if (source not in names or len(names) != len(set(names)) or",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 133",
+      "original": null,
+      "replacement": "not all(PATH_TOKEN.fullmatch(name) for name in names)):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 134",
+      "original": null,
+      "replacement": "raise ValueError(\"ambiguous dependencies\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 135",
+      "original": null,
+      "replacement": "snapshot = dependency_snapshot(names)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 136",
+      "original": null,
+      "replacement": "detail = {\"source\": source, \"flags\": flags, \"cwd\": str(Path.cwd().resolve()),",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 137",
+      "original": null,
+      "replacement": "**identity, \"dependencies\": snapshot, \"preprocessed_sha256\": sha(preprocessed)}",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 138",
+      "original": null,
+      "replacement": "return detail, {",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 139",
+      "original": null,
+      "replacement": "\"key\": digest(detail), \"dependency_count\": len(snapshot),",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 14",
+      "original": null,
+      "replacement": "ENV = \"FOUNDRY_RESTORED_OBJECT_DIR\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 140",
+      "original": null,
+      "replacement": "\"dependency_sha256\": digest(snapshot), \"preprocessed_sha256\": detail[\"preprocessed_sha256\"],",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 141",
+      "original": null,
+      "replacement": "**identity, \"preprocess_ms\": (time.monotonic_ns() - started) / 1_000_000,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 142",
+      "original": null,
+      "replacement": "}",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 145",
+      "original": null,
+      "replacement": "def cached_object(cache, key):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 146",
+      "original": null,
+      "replacement": "obj, metadata = cache / (key + \".o\"), cache / (key + \".json\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 147",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 148",
+      "original": null,
+      "replacement": "if (obj.is_symlink() or metadata.is_symlink() or not obj.is_file() or not metadata.is_file()):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 149",
+      "original": null,
+      "replacement": "return None",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 15",
+      "original": null,
+      "replacement": "BASE_FLAGS = [\"-std=c17\", \"-Wall\", \"-Wextra\", \"-Wpedantic\", \"-Werror\", \"-g\", \"-O1\"]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 150",
+      "original": null,
+      "replacement": "record = json.loads(metadata.read_text())",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 151",
+      "original": null,
+      "replacement": "actual = file_sha(obj)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 152",
+      "original": null,
+      "replacement": "if obj.stat().st_size and record == {\"key\": key, \"sha256\": actual}:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 153",
+      "original": null,
+      "replacement": "return obj, actual",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 154",
+      "original": null,
+      "replacement": "except (OSError, ValueError):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 155",
+      "original": null,
+      "replacement": "pass",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 156",
+      "original": null,
+      "replacement": "return None",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 159",
+      "original": null,
+      "replacement": "def compile_project(command, binary, *, project, reference, sanitize, compiler, flags,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 16",
+      "original": null,
+      "replacement": "# GNU make's command-variable propagation is not a GCC input. All other",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 160",
+      "original": null,
+      "replacement": "inputs, source_paths, evidence):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 161",
+      "original": null,
+      "replacement": "\"\"\"Only opt-in restored runs call this. Never reuse the linked test binary.\"\"\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 162",
+      "original": null,
+      "replacement": "evidence.update(schema=1, mode=\"fallback\", units=[], linked=False, link_ms=None, preprocess_attempts=0, identity_ms=None)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 163",
+      "original": null,
+      "replacement": "try:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 164",
+      "original": null,
+      "replacement": "if not eligible(compiler, flags, reference, sanitize, project):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 165",
+      "original": null,
+      "replacement": "raise ValueError(\"unsupported invocation\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 166",
+      "original": null,
+      "replacement": "cache = cache_directory(os.environ[ENV])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 167",
+      "original": null,
+      "replacement": "evidence[\"scope\"] = cache.name",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 168",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 169",
+      "original": null,
+      "replacement": "cc, identity = compiler_identity()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 17",
+      "original": null,
+      "replacement": "# environment entries (including PATH, CPATH, locale and loader settings) are",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 170",
+      "original": null,
+      "replacement": "evidence[\"identity_ms\"] = (time.monotonic_ns()-started)/1_000_000",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 171",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"probe-\", dir=cache) as tmp:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 172",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 173",
+      "original": null,
+      "replacement": "candidates = []",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 174",
+      "original": null,
+      "replacement": "for source in source_paths:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 175",
+      "original": null,
+      "replacement": "evidence[\"preprocess_attempts\"] += 1",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 176",
+      "original": null,
+      "replacement": "candidates.append(candidate(cc, identity, flags, source, work))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 177",
+      "original": null,
+      "replacement": "except (OSError, ValueError, subprocess.SubprocessError) as error:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 178",
+      "original": null,
+      "replacement": "# Original strict compiler still runs and reports its own diagnostics.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 179",
+      "original": null,
+      "replacement": "# No partially selected or cached result is used on an ambiguous key.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 18",
+      "original": null,
+      "replacement": "# hashed without publishing their values. Only the actual gcc driver is eligible.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 180",
+      "original": null,
+      "replacement": "evidence[\"reason\"] = type(error).__name__",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 181",
+      "original": null,
+      "replacement": "evidence[\"units\"] = [{\"input\": name, \"status\": \"fallback\"} for name in inputs]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 182",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 183",
+      "original": null,
+      "replacement": "result = subprocess.run(command, check=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 184",
+      "original": null,
+      "replacement": "evidence.update(linked=True, fallback_compile_link_ms=(time.monotonic_ns()-started)/1_000_000)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 185",
+      "original": null,
+      "replacement": "return result",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 187",
+      "original": null,
+      "replacement": "evidence[\"mode\"] = \"objects\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 188",
+      "original": null,
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"link-\", dir=cache) as tmp:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 189",
+      "original": null,
+      "replacement": "work = Path(tmp)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 19",
+      "original": null,
+      "replacement": "MAKE_METADATA = {\"MAKEFLAGS\", \"MFLAGS\", \"MAKEOVERRIDES\", \"MAKELEVEL\", \"PROJECT\", \"CC\"}",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 190",
+      "original": null,
+      "replacement": "objects = []",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 191",
+      "original": null,
+      "replacement": "for index, (name, source, (detail, record)) in enumerate(zip(inputs, source_paths, candidates)):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 192",
+      "original": null,
+      "replacement": "record.update(input=name, status=\"miss\", compile_ms=0, admitted=False)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 193",
+      "original": null,
+      "replacement": "evidence[\"units\"].append(record)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 194",
+      "original": null,
+      "replacement": "key = record[\"key\"]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 195",
+      "original": null,
+      "replacement": "existing = cached_object(cache, key)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 196",
+      "original": null,
+      "replacement": "if existing:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 197",
+      "original": null,
+      "replacement": "obj, actual = existing",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 198",
+      "original": null,
+      "replacement": "record.update(status=\"hit\", admitted=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 199",
+      "original": null,
+      "replacement": "else:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 2",
+      "original": null,
+      "replacement": "import hashlib",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 20",
+      "original": null,
+      "replacement": "PATH_TOKEN = re.compile(r\"^/[A-Za-z0-9_./+@-]+$\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 200",
+      "original": null,
+      "replacement": "# Compile original C, not preprocessed text. Replay actual",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 201",
+      "original": null,
+      "replacement": "# diagnostics and admit only a silent successful compilation.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 202",
+      "original": null,
+      "replacement": "output = work / (str(index) + \".o\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 203",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 204",
+      "original": null,
+      "replacement": "compiled = subprocess.run([cc] + flags + [\"-c\", source, \"-o\", str(output)],",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 205",
+      "original": null,
+      "replacement": "stdout=subprocess.PIPE, stderr=subprocess.PIPE)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 206",
+      "original": null,
+      "replacement": "if compiled.stdout:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 207",
+      "original": null,
+      "replacement": "sys.stdout.buffer.write(compiled.stdout)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 208",
+      "original": null,
+      "replacement": "sys.stdout.buffer.flush()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 209",
+      "original": null,
+      "replacement": "if compiled.stderr:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 21",
+      "original": null,
+      "replacement": "VOLATILE = re.compile(rb\"\\b__(?:DATE|TIME|TIMESTAMP)__\\b\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 210",
+      "original": null,
+      "replacement": "sys.stderr.buffer.write(compiled.stderr)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 211",
+      "original": null,
+      "replacement": "sys.stderr.buffer.flush()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 212",
+      "original": null,
+      "replacement": "record[\"compile_ms\"] = (time.monotonic_ns()-started)/1_000_000",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 213",
+      "original": null,
+      "replacement": "compiled.check_returncode()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 214",
+      "original": null,
+      "replacement": "if dependency_snapshot([r[0] for r in detail[\"dependencies\"]]) != detail[\"dependencies\"]:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 215",
+      "original": null,
+      "replacement": "raise ValueError(\"dependency changed during compilation\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 216",
+      "original": null,
+      "replacement": "actual = file_sha(output)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 217",
+      "original": null,
+      "replacement": "if not output.stat().st_size:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 218",
+      "original": null,
+      "replacement": "raise ValueError(\"empty compiled object\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 219",
+      "original": null,
+      "replacement": "obj = output",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 220",
+      "original": null,
+      "replacement": "if not compiled.stdout and not compiled.stderr:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 221",
+      "original": null,
+      "replacement": "obj = cache / (key + \".o\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 222",
+      "original": null,
+      "replacement": "metadata = work / (str(index) + \".json\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 223",
+      "original": null,
+      "replacement": "metadata.write_text(json.dumps({\"key\": key, \"sha256\": actual}))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 224",
+      "original": null,
+      "replacement": "os.replace(output, obj)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 225",
+      "original": null,
+      "replacement": "os.replace(metadata, cache / (key + \".json\"))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 226",
+      "original": null,
+      "replacement": "record[\"admitted\"] = True",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 227",
+      "original": null,
+      "replacement": "record[\"object_sha256\"] = actual",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 228",
+      "original": null,
+      "replacement": "objects.append(str(obj))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 229",
+      "original": null,
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 230",
+      "original": null,
+      "replacement": "result = subprocess.run([cc] + flags + objects + [\"-o\", str(binary)], check=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 231",
+      "original": null,
+      "replacement": "evidence.update(linked=True, link_ms=(time.monotonic_ns()-started)/1_000_000)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 232",
+      "original": null,
+      "replacement": "return result",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 24",
+      "original": null,
+      "replacement": "def sha(data):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 25",
+      "original": null,
+      "replacement": "return hashlib.sha256(data).hexdigest()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 28",
+      "original": null,
+      "replacement": "def digest(value):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 29",
+      "original": null,
+      "replacement": "return sha(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode())",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 3",
+      "original": null,
+      "replacement": "import json",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 32",
+      "original": null,
+      "replacement": "def file_sha(path):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 33",
+      "original": null,
+      "replacement": "with Path(path).open(\"rb\") as handle:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 34",
+      "original": null,
+      "replacement": "h = hashlib.sha256()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 35",
+      "original": null,
+      "replacement": "for chunk in iter(lambda: handle.read(1024 * 1024), b\"\"):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 36",
+      "original": null,
+      "replacement": "h.update(chunk)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 37",
+      "original": null,
+      "replacement": "return h.hexdigest()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 4",
+      "original": null,
+      "replacement": "import os",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 40",
+      "original": null,
+      "replacement": "def run_capture(command):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 41",
+      "original": null,
+      "replacement": "result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 42",
+      "original": null,
+      "replacement": "check=True, timeout=60)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 43",
+      "original": null,
+      "replacement": "if result.stderr:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 44",
+      "original": null,
+      "replacement": "raise ValueError(\"candidate compiler emitted diagnostics\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 45",
+      "original": null,
+      "replacement": "return result.stdout",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 48",
+      "original": null,
+      "replacement": "def executable(name):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 49",
+      "original": null,
+      "replacement": "located = shutil.which(name)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 5",
+      "original": null,
+      "replacement": "from pathlib import Path",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 50",
+      "original": null,
+      "replacement": "if not located:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 51",
+      "original": null,
+      "replacement": "raise ValueError(\"compiler component not resolved\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 52",
+      "original": null,
+      "replacement": "path = Path(located).resolve(strict=True)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 53",
+      "original": null,
+      "replacement": "if not path.is_file():",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 54",
+      "original": null,
+      "replacement": "raise ValueError(\"compiler component not regular\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 55",
+      "original": null,
+      "replacement": "with path.open(\"rb\") as handle:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 56",
+      "original": null,
+      "replacement": "if handle.read(4) != b\"\\x7fELF\":",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 57",
+      "original": null,
+      "replacement": "raise ValueError(\"unsupported compiler wrapper or object model\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 58",
+      "original": null,
+      "replacement": "return [str(path), file_sha(path)]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 6",
+      "original": null,
+      "replacement": "import re",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 61",
+      "original": null,
+      "replacement": "def compiler_identity():",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 62",
+      "original": null,
+      "replacement": "driver = executable(\"gcc\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 63",
+      "original": null,
+      "replacement": "cc = \"gcc\"",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 64",
+      "original": null,
+      "replacement": "tools = [driver]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 65",
+      "original": null,
+      "replacement": "for program in (\"cc1\", \"as\"):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 66",
+      "original": null,
+      "replacement": "name = run_capture([cc, \"-print-prog-name=\" + program]).decode().strip()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 67",
+      "original": null,
+      "replacement": "tools.append(executable(name))",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 68",
+      "original": null,
+      "replacement": "target = run_capture([cc, \"-dumpmachine\"]).decode().strip()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 69",
+      "original": null,
+      "replacement": "if not re.fullmatch(r\"[a-zA-Z0-9_.-]+\", target):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 7",
+      "original": null,
+      "replacement": "import shutil",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 70",
+      "original": null,
+      "replacement": "raise ValueError(\"unknown compiler target\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 71",
+      "original": null,
+      "replacement": "identity = digest({\"tools\": tools, \"target\": target,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 72",
+      "original": null,
+      "replacement": "\"version\": sha(run_capture([cc, \"--version\"])),",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 73",
+      "original": null,
+      "replacement": "\"specs\": sha(run_capture([cc, \"-dumpspecs\"])),",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 74",
+      "original": null,
+      "replacement": "\"search\": sha(run_capture([cc, \"-print-search-dirs\"]))})",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 75",
+      "original": null,
+      "replacement": "environment = digest({k: v for k, v in os.environ.items() if k not in MAKE_METADATA})",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 76",
+      "original": null,
+      "replacement": "return cc, {\"target\": target, \"toolchain_sha256\": identity,",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 77",
+      "original": null,
+      "replacement": "\"environment_sha256\": environment}",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 8",
+      "original": null,
+      "replacement": "import stat",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 80",
+      "original": null,
+      "replacement": "def cache_directory(value):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 81",
+      "original": null,
+      "replacement": "path = Path(value)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 82",
+      "original": null,
+      "replacement": "if (path.parent != Path(\"/tmp\") or",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 83",
+      "original": null,
+      "replacement": "not re.fullmatch(r\"foundry-restored-objects-[0-9a-f]{32}\", path.name) or",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 84",
+      "original": null,
+      "replacement": "path.resolve(strict=True) != path):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 85",
+      "original": null,
+      "replacement": "raise ValueError(\"not a private restored-phase directory\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 86",
+      "original": null,
+      "replacement": "info = path.lstat()",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 87",
+      "original": null,
+      "replacement": "if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 88",
+      "original": null,
+      "replacement": "raise ValueError(\"restored-phase directory ownership/mode\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 89",
+      "original": null,
+      "replacement": "return path",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 9",
+      "original": null,
+      "replacement": "import subprocess",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 92",
+      "original": null,
+      "replacement": "def eligible(compiler, flags, reference, sanitize, project):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 93",
+      "original": null,
+      "replacement": "if not sys.platform.startswith(\"linux\") or compiler != [\"gcc\"] or reference or sanitize or not project.startswith(\"tinydb\"):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 94",
+      "original": null,
+      "replacement": "return False",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 95",
+      "original": null,
+      "replacement": "if flags[:len(BASE_FLAGS)] != BASE_FLAGS:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 96",
+      "original": null,
+      "replacement": "return False",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 97",
+      "original": null,
+      "replacement": "includes = flags[len(BASE_FLAGS):]",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 98",
+      "original": null,
+      "replacement": "return (len(includes) in (2, 4) and",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_object_reuse.py",
+      "field": "line 99",
+      "original": null,
+      "replacement": "all(includes[i] == \"-I\" and PATH_TOKEN.fullmatch(includes[i + 1])",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 1",
+      "original": "\"\"\"Optional disposable-run profiling; never reuse objects or test outcomes.\"\"\"",
+      "replacement": "\"\"\"Optional disposable-run profiling; fresh link and test on every invocation.\"\"\"",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 10",
+      "original": null,
+      "replacement": "from project_object_reuse import ENV, compile_project",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 11",
+      "original": "def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 12",
+      "original": "\"\"\"Keep the original compile/link and fresh scratch test invocations.\"\"\"",
+      "replacement": null,
+      "disposition": "remove",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 13",
+      "original": "destination = os.environ.get(\"FOUNDRY_PROJECT_PROFILE_FILE\")",
+      "replacement": "def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 14",
+      "original": "record = {",
+      "replacement": "\"\"\"Keep the original compile/link and fresh scratch test invocations.\"\"\"",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 15",
+      "original": "\"schema\": 1, \"project\": project, \"reference\": reference,",
+      "replacement": "destination = os.environ.get(\"FOUNDRY_PROJECT_PROFILE_FILE\")",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 16",
+      "original": "\"compiler\": compiler, \"inputs\": inputs, \"flags\": flags, \"sanitize\": sanitize,",
+      "replacement": "record = {",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 17",
+      "original": "\"compile_link_ms\": None, \"compile_exit\": None, \"test_run_ms\": None,",
+      "replacement": "\"schema\": 1, \"project\": project, \"reference\": reference,",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 18",
+      "original": "\"test_exit\": None,",
+      "replacement": "\"compiler\": compiler, \"inputs\": inputs, \"flags\": flags, \"sanitize\": sanitize,",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 19",
+      "original": "}",
+      "replacement": "\"compile_link_ms\": None, \"compile_exit\": None, \"test_run_ms\": None,",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 20",
+      "original": "try:",
+      "replacement": "\"test_exit\": None,",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 21",
+      "original": "# Record exact selected translation-unit bytes only for explicit",
+      "replacement": "}",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 22",
+      "original": "# profiling. These are reuse candidates, not a dependency/cache key.",
+      "replacement": "try:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 23",
+      "original": "if destination:",
+      "replacement": "# Record exact selected translation-unit bytes only for explicit",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 24",
+      "original": "record[\"input_sha256\"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()",
+      "replacement": "# profiling. These are reuse candidates, not a dependency/cache key.",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 25",
+      "original": "for name, source in zip(inputs, source_paths)}",
+      "replacement": "if destination:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 26",
+      "original": "# Conservative project header inventory, not a resolved compiler",
+      "replacement": "record[\"input_sha256\"] = {name: hashlib.sha256(Path(source).read_bytes()).hexdigest()",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 27",
+      "original": "# dependency graph (system headers/conditional includes not inferred).",
+      "replacement": "for name, source in zip(inputs, source_paths)}",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 28",
+      "original": "record[\"project_header_sha256\"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()",
+      "replacement": "# Conservative project header inventory, not a resolved compiler",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 29",
+      "original": "for header in sorted(project_folder.rglob(\"*.h\"))}",
+      "replacement": "# dependency graph (system headers/conditional includes not inferred).",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 30",
+      "original": "started = time.monotonic_ns()",
+      "replacement": "record[\"project_header_sha256\"] = {str(header.relative_to(root)): hashlib.sha256(header.read_bytes()).hexdigest()",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 31",
+      "original": "try:",
+      "replacement": "for header in sorted(project_folder.rglob(\"*.h\"))}",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 32",
+      "original": "compiled = subprocess.run(command, check=True)",
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 33",
+      "original": "record[\"compile_exit\"] = compiled.returncode",
+      "replacement": "try:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 34",
+      "original": "except subprocess.CalledProcessError as error:",
+      "replacement": "if destination and os.environ.get(ENV):",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 35",
+      "original": "record[\"compile_exit\"] = error.returncode",
+      "replacement": "record[\"object_reuse\"] = {}",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 36",
+      "original": "raise",
+      "replacement": "compiled = compile_project(command, binary, project=project, reference=reference,",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 37",
+      "original": "finally:",
+      "replacement": "sanitize=sanitize, compiler=compiler, flags=flags, inputs=inputs,",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 38",
+      "original": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "replacement": "source_paths=source_paths, evidence=record[\"object_reuse\"])",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 39",
+      "original": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
+      "replacement": "else:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 40",
+      "original": "started = time.monotonic_ns()",
+      "replacement": "compiled = subprocess.run(command, check=True)",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 41",
+      "original": "try:",
+      "replacement": "record[\"compile_exit\"] = compiled.returncode",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 42",
+      "original": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "replacement": "except subprocess.CalledProcessError as error:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 43",
+      "original": "record[\"test_exit\"] = result.returncode",
+      "replacement": "record[\"compile_exit\"] = error.returncode",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 44",
+      "original": "return result",
+      "replacement": "raise",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 46",
+      "original": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "replacement": "record[\"compile_link_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 47",
+      "original": "finally:",
+      "replacement": "with tempfile.TemporaryDirectory(prefix=\"c-foundry-project-\") as work:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 48",
+      "original": "if destination:",
+      "replacement": "started = time.monotonic_ns()",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 49",
+      "original": "# The CI caller chooses a unique /tmp path outside the learner's",
+      "replacement": "try:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 50",
+      "original": "# work archive. Local opt-in can supply another absolute path.",
+      "replacement": "result = subprocess.run([str(binary)], cwd=work, timeout=15)",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 51",
+      "original": "path = Path(destination)",
+      "replacement": "record[\"test_exit\"] = result.returncode",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 52",
+      "original": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
+      "replacement": "return result",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 53",
+      "original": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
+      "replacement": "finally:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 54",
+      "original": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "replacement": "record[\"test_run_ms\"] = (time.monotonic_ns() - started) / 1_000_000",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 55",
+      "original": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
+      "replacement": "finally:",
+      "disposition": "revise",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 56",
+      "original": null,
+      "replacement": "if destination:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 57",
+      "original": null,
+      "replacement": "# The CI caller chooses a unique /tmp path outside the learner's",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 58",
+      "original": null,
+      "replacement": "# work archive. Local opt-in can supply another absolute path.",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 59",
+      "original": null,
+      "replacement": "path = Path(destination)",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 60",
+      "original": null,
+      "replacement": "if not path.is_absolute() or path.is_symlink() or (path.exists() and not path.is_file()):",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 61",
+      "original": null,
+      "replacement": "raise ValueError(\"Project profile destination must be an absolute regular-file path\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 62",
+      "original": null,
+      "replacement": "with path.open(\"a\", encoding=\"utf-8\") as output:",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    },
+    {
+      "source": "tools/project_profile.py",
+      "field": "line 63",
+      "original": null,
+      "replacement": "output.write(json.dumps(record, separators=(\",\", \":\")) + \"\\n\")",
+      "disposition": "add",
+      "rationale": "Verify private fresh-restoration-only translation-unit reuse with original diagnostic sources, exact identity and fresh link/test; preserve prior accepted runner and learner inventory."
+    }
+  ]
+}

@@ -176,11 +176,12 @@ async function verifyCheckpoint9(send,frame,report,file='test-results/tinydb-che
    240000,{project:'tinydb-column',phase:'edited',compiler:cc},file,assertColumnJourney);
  }
 }
-async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json') {
+async function verifyRestoredTinydb(send, frame, report, file='test-results/tinydb-restored-framed-guest.json',beforeContracts=null) {
  // Preserve existing per-stage bounds and the full nine-module sequence.
  for (const [project, source, edit] of restoredModules) {
   await runTinydbStage(send,frame,report,'restored_edit_'+project,`grep -Fq '${edit}' native/projects/tinydb/${source}`,30000,{project,phase:'edit'},file);
  }
+ if(beforeContracts)await beforeContracts();
  for (const [project] of restoredModules) {
   await runTinydbStage(send,frame,report,'restored_contract_'+project,`make project PROJECT=${project} CC=gcc`,240000,{project,phase:'contract'},file,project==='tinydb-app'?assertAppJourney:project==='tinydb-column'?assertColumnJourney:undefined);
  }

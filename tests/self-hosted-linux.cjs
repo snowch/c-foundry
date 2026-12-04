@@ -1,7 +1,7 @@
 // Run the real guest from the course UI with every off-project request denied.
 const {chromium}=require('playwright');
 const {createGuestJourney}=require('./guest-journey-plan.cjs');
-const {startProjectProfile,collectProjectProfile}=require('./guest-project-profile.cjs');
+const {startProjectProfile,startProjectObjectCache,collectProjectProfile}=require('./guest-project-profile.cjs');
 const {verifyGuestInputLibraries}=require('./guest-input-libraries.cjs');
 const {command:tsanProbe,classify:classifyTsan}=require('./tsan-probe.cjs');
 const {runCacheGeometry}=require('./cache-geometry-guest-evidence.cjs');
@@ -160,6 +160,9 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
      for(const marker of ['PASS E1 controlled allocation failure retains output','PASS E1 separate translation units and opaque caller','PASS E1 static archive link','PASS E1 opaque first/last, rejected indices and zero-length owner','PASS E1 safe wrong-status setter rejected','PASS E1 opaque controlled allocation failure and exact release accounting'])assert.equal(lines.filter(line=>line===marker).length,1);
     });
    }
+   await runTinydbStage(send,frame,perfReport,'restored_object_pilot_controls','python3 -u tools/check_project_object_reuse.py',420000,{compiler:'gcc',scope:'isolated-controls'},'test-results/performance-guest.json',lines=>{
+    assert.equal(lines.filter(line=>line.startsWith('PASS restored object pilot: exact hits, independent fresh runtime, source/transitive/system changes')).length,1);
+   });
    console.log('PASS real guest GCC/Clang count-only performance originals, edits and separate-TU correctness');
    });
    await journey.run('architecture',async()=>{
@@ -474,8 +477,13 @@ const {runTinydbStage,restoredModules,verifyCheckpoint7,verifyCheckpoint8,verify
     }, location.origin);
    }, command);
    const restoredProfile=await startProjectProfile(sendRestored,fresh);
-   await verifyRestoredTinydb(sendRestored, fresh, restoredTinydb);
-   await collectProjectProfile(page,sendRestored,restoredProfile,restoredModules,'restored');
+   let restoredCache;
+   await verifyRestoredTinydb(sendRestored, fresh, restoredTinydb, undefined, async()=>{
+    restoredCache=await startProjectObjectCache(sendRestored,fresh);
+   });
+   assert.match(restoredCache,/^foundry-restored-objects-[0-9a-f]{32}$/,'Fresh restored cache was not initialized');
+   await collectProjectProfile(page,sendRestored,restoredProfile,restoredModules,'restored',undefined,{expectedScope:restoredCache});
+   await sendRestored('unset FOUNDRY_RESTORED_OBJECT_DIR');
    assertOffline(await probeConnectivity(fresh, 'After restored contracts'));
    console.log(`PASS fresh offline guest restored the exported archive and passed all ${restoredModules.length} edited TinyDB contracts with no origin responses`);
   } else {

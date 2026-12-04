@@ -102,7 +102,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 
 - [Course navigation and breadcrumbs](shared-navigation.json): 22570 current fields across 725 route/state scopes, including the inactive fallback drawer and actual lesson/practice marks. See [contextual decisions](navigation-editorial-decisions.md).
 
-- [TinyDB capstone / checkpoints 1–9](tinydb-capstone.json): 4770 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
+- [TinyDB capstone / checkpoints 1–9](tinydb-capstone.json): 5126 current fields across the actual capstone route, Part 5/6 project entries, editable table/query/persistence/pager/index/planner/recovery/app/column starters, callers, references and source guides/runner. See [contextual decisions](tinydb-capstone-editorial-decisions.md).
 
 - [Optional ThreadSanitizer reading](shared-tsan.json): 112 current fields across the actual optional route, prediction and linked synchronized fixture/guide; see [contextual decisions](tsan-editorial-decisions.md).
 

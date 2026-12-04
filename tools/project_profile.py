@@ -1,4 +1,4 @@
-"""Optional disposable-run profiling; never reuse objects or test outcomes."""
+"""Optional disposable-run profiling; fresh link and test on every invocation."""
 import hashlib
 import json
 import os
@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import time
+
+from project_object_reuse import ENV, compile_project
 
 
 def execute_project(command, binary, *, project, reference, compiler, inputs, source_paths, flags, sanitize, root, project_folder):
@@ -29,7 +31,13 @@ def execute_project(command, binary, *, project, reference, compiler, inputs, so
                                                for header in sorted(project_folder.rglob("*.h"))}
         started = time.monotonic_ns()
         try:
-            compiled = subprocess.run(command, check=True)
+            if destination and os.environ.get(ENV):
+                record["object_reuse"] = {}
+                compiled = compile_project(command, binary, project=project, reference=reference,
+                    sanitize=sanitize, compiler=compiler, flags=flags, inputs=inputs,
+                    source_paths=source_paths, evidence=record["object_reuse"])
+            else:
+                compiled = subprocess.run(command, check=True)
             record["compile_exit"] = compiled.returncode
         except subprocess.CalledProcessError as error:
             record["compile_exit"] = error.returncode

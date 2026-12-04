@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1486911,
-  "sha256": "6cd59b37c84dbe6ca9b68f1817857f1d060489064996f9e25dd992f941a8511c",
+  "bytes": 1493824,
+  "sha256": "c1ada1e072108694557d52002214d13f3d004dcb76c4610ec2a21c75c9971849",
   "files": [
     {
       "path": "LICENSE",
@@ -613,6 +613,11 @@
       "path": "docs/browser-linux.md",
       "bytes": 8866,
       "sha256": "ecca05b4a37334bbadf79598abf424496192784128e2081fd39d85390229b262"
+    },
+    {
+      "path": "docs/ci-restored-object-pilot.md",
+      "bytes": 4148,
+      "sha256": "c6b41cd89f19ee9926fd4049d03aaaebab1d558f58a9be5178be383359a083f4"
     },
     {
       "path": "docs/clarity-review-2026-11-27.json",
@@ -5435,6 +5440,11 @@
       "sha256": "958d462243d07097de293f089c159e4728bf25c53169562045eb5db29fe8b06e"
     },
     {
+      "path": "tools/check_project_object_reuse.py",
+      "bytes": 7050,
+      "sha256": "708a6e30a874d96fbd9aa592bc9c216ca25637772a5ee4794da096b8eebc05a8"
+    },
+    {
       "path": "tools/check_reader_compatibility.py",
       "bytes": 2741,
       "sha256": "189cc94bbc6d2101b61af2e22432349bbcc01a9721587e10bb29bed8a980ace7"
@@ -5590,9 +5600,14 @@
       "sha256": "79468343b0a38028da59725567519a52cfe28251956fa3a449e824a5ed940920"
     },
     {
+      "path": "tools/project_object_reuse.py",
+      "bytes": 10398,
+      "sha256": "edec6d329d93d19100a163f6dd4c69d28ed1bd9e2a18cb8dd8ac89fabaa2bd92"
+    },
+    {
       "path": "tools/project_profile.py",
-      "bytes": 2859,
-      "sha256": "0728de5c1b5d50a9086665e52a4948ca6c12299e7ed9da680025e1068a4df004"
+      "bytes": 3299,
+      "sha256": "5e5a33aa8d4b7a044661ad6004c2469702f62892e50fea65faa6113dd9732803"
     },
     {
       "path": "tools/report_course_audit.cjs",

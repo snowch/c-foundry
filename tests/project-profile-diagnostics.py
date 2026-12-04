@@ -97,3 +97,7 @@ with tempfile.TemporaryDirectory(prefix="foundry-diagnostics-") as temp:
                      (MACRO_SOURCE, BAD, False), (MACRO_SOURCE, BAD, False),
                      (MACRO_SOURCE, GOOD, True)])
 print("PASS original-source GCC diagnostics: cold rejection, same-token nonmacro, header-only same-size/same-mtime rejection, repeated rejection, restored acceptance; no rejected test execution or object publication")
+
+# The original-source checks above remain uncached; the explicit restored-only
+# pilot has its own independent compiler and failure controls.
+subprocess.run([sys.executable, "tools/check_project_object_reuse.py"], check=True)

@@ -38,3 +38,39 @@ for(const list of [modules.slice(0,7),modules.slice(0,8),modules]){
  }
 }
 console.log('PASS seven/eight/nine-module cumulative and restored profile counts, compiler/variant/input identity, actual exit and duration negative controls');
+
+// Independent fixture of a fresh restored cache: no hit may precede a miss,
+// and every hit must retain the complete observed candidate/object identity.
+const {createHash}=require('node:crypto');
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const scope='foundry-restored-objects-'+'1'.repeat(32);
+const reused=fixture(modules,'restored'),seen=new Set();
+for(const r of reused){
+ const units=r.inputs.map(input=>{
+  const key=digest([input,r.flags]),status=seen.has(key)?'hit':'miss';seen.add(key);
+  return {input,key,status,admitted:true,dependency_count:3,dependency_sha256:digest(input),
+   preprocessed_sha256:digest([input,'preprocessed']),toolchain_sha256:'d'.repeat(64),environment_sha256:'e'.repeat(64),target:'i586-alpine-linux-musl',
+   object_sha256:digest([input,r.flags,'object']),compile_ms:status==='hit'?0:9,preprocess_ms:2};
+ });
+ r.object_reuse={schema:1,scope,mode:'objects',linked:true,link_ms:2,identity_ms:3,preprocess_attempts:units.length,units};
+}
+const report=verifyProfile(jsonl(reused),modules,'restored',{expectedScope:scope});
+assert.equal(report.totals.objectReuse.logicalUnits,54);
+assert.equal(report.totals.objectReuse.freshLinks,9);
+assert.ok(report.totals.objectReuse.hits>0);
+assert.equal(report.totals.objectReuse.physicalCompiledUnits+report.totals.objectReuse.hits,54);
+const fail=mutate=>{const copy=structuredClone(reused);mutate(copy);assert.throws(()=>verifyProfile(jsonl(copy),modules,'restored',{expectedScope:scope}));};
+fail(c=>c[0].object_reuse.units[0].status='hit');
+fail(c=>c[1].object_reuse.units[0].dependency_sha256='a'.repeat(64));
+fail(c=>c[1].object_reuse.units[0].object_sha256='b'.repeat(64));
+fail(c=>c[0].object_reuse.units[0].admitted=false);
+fail(c=>c[1].object_reuse.scope='foundry-restored-objects-'+'2'.repeat(32));
+fail(c=>c[1].object_reuse.linked=false);
+fail(c=>c[1].object_reuse.units.pop());
+fail(c=>delete c[0].object_reuse);
+const fallback=structuredClone(reused);
+fallback[5].object_reuse={schema:1,scope,mode:'fallback',reason:'ValueError',linked:true,link_ms:null,identity_ms:3,
+ preprocess_attempts:1,fallback_compile_link_ms:40,units:fallback[5].inputs.map(input=>({input,status:'fallback'}))};
+assert.equal(verifyProfile(jsonl(fallback),modules,'restored',{expectedScope:scope}).totals.objectReuse.fallbackUnits,7);
+assert.throws(()=>verifyProfile(jsonl(reused),modules,'restored'),/outside the explicit restored phase/);
+console.log('PASS restored object evidence: fresh scope, key/object lineage, no unadmitted/early hits, complete order, fresh link, fallback and accounting controls');
