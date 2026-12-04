@@ -1,0 +1,7 @@
+
+> c-foundry@0.1.0 build
+> node tools/build.mjs
+
+Built browser Linux bundle: 1137 files, 1509967 bytes
+Built self-hosted c Linux 48b1a0185b841c62781b06449bd0f1f27b4cfb72a76ced941c061c56b675a41c
+Built C Foundry: 259 verified files, 248.8 MB.

@@ -1,0 +1,37 @@
+Guest journey stage: {"name":"bootstrap","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"simd-foundations","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"performance","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"architecture","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"tinydb","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"manual","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"archive","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"bootstrap","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"simd-foundations","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"performance","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"architecture","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"manual","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"bootstrap","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"tinydb","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"archive","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"bootstrap","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"simd-foundations","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"bootstrap","status":"success","elapsedMs":0}
+Guest journey stage: {"name":"bootstrap","status":"failure","elapsedMs":0,"error":"intentional failure"}
+PASS full guest stage coverage, independent shard selection, exact completion, unknown/missing/out-of-order/failing stage controls
+PASS seven/eight/nine-module cumulative and restored profile counts, compiler/variant/input identity, actual exit and duration negative controls
+PASS restored object evidence: fresh scope, key/object lineage, no unadmitted/early hits, complete order, fresh link, fallback and accounting controls
+........+ node tests/linux-upload-guest.cjs
+CI command timing: {"command": ["node", "tests/linux-upload-guest.cjs"], "status": "failure", "elapsed_seconds": 0.0}
+...
+----------------------------------------------------------------------
+Ran 9 tests in 4.228s
+
+OK
+.......Recovered 1/4 validated immutable Linux inputs.
++ one
+CI command timing: {"command": ["one"], "status": "failure", "elapsed_seconds": 0.0}
+...
+----------------------------------------------------------------------
+Ran 12 tests in 5.798s
+
+OK

@@ -1,0 +1,91 @@
+
+> c-foundry@0.1.0 test
+> node tests/background-protocol.cjs && node tests/content-complete.cjs && node tests/course-audit.cjs && node tests/interface.cjs && node tests/cover.cjs && node tests/execution.cjs && node tests/browser-linux.cjs && node tests/part1.cjs && node tests/references.cjs && node tests/manuals.cjs && node tests/manual-navigation.cjs && node tests/manual-navigation-audit.cjs && node tests/course-hubs-audit.cjs && node tests/setup-audit.cjs && node tests/shared-navigation-audit.cjs && node tests/tinydb-capstone-audit.cjs && node tests/tinydb-query-delta.cjs && node tests/tinydb-persistence-delta.cjs && node tests/tinydb-pager-delta.cjs && node tests/tinydb-index-delta.cjs && node tests/tinydb-planner-delta.cjs && node tests/tsan-reading-audit.cjs && node tests/tsan-probe-test.cjs && node tools/report_course_audit.cjs && node tests/concepts.cjs && node tests/architecture.cjs && node tests/architecture-build.cjs && node tests/architecture-call.cjs && node tests/architecture-loop.cjs && node tests/architecture-layout.cjs && node tests/architecture-locality.cjs && node tests/architecture-pipeline.cjs && node tests/architecture-scheduler-model.cjs && node tests/architecture-scheduler.cjs && node tests/architecture-multicore-model.cjs && node tests/architecture-multicore.cjs && node tests/architecture-virtual.cjs && node tests/architecture-simd.cjs && node tests/architecture-coherence.cjs && node tests/architecture-audit.cjs --check && node tests/architecture-stride-delta.cjs && node tests/architecture-width-delta.cjs && node tests/architecture-build-delta.cjs && node tests/architecture-call-delta.cjs && node tests/architecture-loop-delta.cjs && node tests/architecture-layout-delta.cjs && node tests/architecture-locality-delta.cjs && node tests/architecture-pipeline-delta.cjs && node tests/architecture-virtual-delta.cjs && node tests/architecture-simd-delta.cjs && node tests/architecture-coherence-delta.cjs && node tests/architecture-scheduler-delta.cjs && node tests/architecture-multicore-delta.cjs && node tests/part2.cjs && node tests/multifile.cjs && node tests/completion.cjs && node tests/practice-flow.cjs && node tests/course.cjs && node tests/debugging.cjs && node tests/portability.cjs && node tests/smoke.cjs && node tests/workspace-ui.cjs && node tests/workspace-audit.cjs && node tests/workspace.cjs && node tools/build_browser_programs.cjs --check && python3 tools/build_browser_linux.py --check && python3 tests/browser-linux-bundle.py
+
+PASS native abort handoff keeps consent, imports only verified responses, bounds unresolved records, resumes missing files, retains earlier complete course and stages a verified update and ignores late native events
+PASS all 62 chapters and 265 topics are authored: outcomes, explanations, complete programs, expected results, questions, feedback and experiments; no planned readings
+PASS Chapter 1 audit reconciles 458 fields and 713 current items on 8 routes
+PASS Chapter 2 audit reconciles 238 fields and 326 current items on 7 routes
+PASS Chapter 3 audit reconciles 260 fields and 378 current items on 7 routes
+PASS Chapter 4 audit reconciles 289 fields and 458 current items on 8 routes
+PASS Chapter 5 audit reconciles 462 fields and 675 current items on 7 routes
+PASS Chapter 6 audit reconciles 358 fields and 446 current items on 7 routes
+PASS Chapter 7 audit reconciles 330 fields and 455 current items on 8 routes
+PASS Chapter 8 audit reconciles 362 fields and 462 current items on 8 routes
+PASS Chapter 9 audit reconciles 246 fields and 390 current items on 7 routes
+PASS Chapter 10 audit reconciles 422 fields and 603 current items on 9 routes
+PASS Chapter 11 audit reconciles 550 fields and 642 current items on 10 routes
+PASS Chapter 12 audit reconciles 332 fields and 359 current items on 8 routes
+PASS Chapter 13 audit reconciles 504 fields and 645 current items on 11 routes
+PASS Chapter 14 audit reconciles 282 fields and 355 current items on 7 routes
+PASS Chapter 15 audit reconciles 281 fields and 399 current items on 7 routes
+PASS Chapter 16 audit reconciles 404 fields and 438 current items on 7 routes
+PASS Chapter 17 audit reconciles 374 fields and 431 current items on 7 routes
+PASS Chapter 18 audit reconciles 374 fields and 434 current items on 8 routes
+PASS Chapter 19 audit reconciles 419 fields and 487 current items on 8 routes
+PASS Chapter 20 audit reconciles 515 fields and 582 current items on 8 routes
+PASS Chapter 21 audit reconciles 312 fields and 366 current items on 7 routes
+PASS Chapter 22 audit reconciles 349 fields and 434 current items on 8 routes
+PASS Chapter 23 audit reconciles 243 fields and 336 current items on 7 routes
+PASS Chapter 24 audit reconciles 344 fields and 482 current items on 8 routes
+PASS Chapter 25 audit reconciles 289 fields and 397 current items on 8 routes
+PASS Chapter 26 audit reconciles 351 fields and 422 current items on 8 routes
+PASS Chapter 27 audit reconciles 350 fields and 447 current items on 8 routes
+PASS Chapter 28 audit reconciles 300 fields and 392 current items on 8 routes
+PASS Chapter 29 audit reconciles 419 fields and 424 current items on 8 routes
+PASS Chapter 30 audit reconciles 480 fields and 605 current items on 10 routes
+PASS Chapter 31 audit reconciles 247 fields and 329 current items on 5 routes
+PASS Chapter 32 audit reconciles 687 fields and 833 current items on 13 routes
+PASS Chapter 33 audit reconciles 642 fields and 847 current items on 11 routes
+PASS Chapter 34 audit reconciles 645 fields and 775 current items on 7 routes
+PASS Chapter 35 audit reconciles 120 fields and 147 current items on 4 routes
+PASS Chapter 36 audit reconciles 93 fields and 115 current items on 4 routes
+PASS Chapter 37 audit reconciles 218 fields and 257 current items on 4 routes
+PASS Chapter 38 audit reconciles 180 fields and 230 current items on 4 routes
+PASS Chapter 39 audit reconciles 232 fields and 288 current items on 4 routes
+PASS Chapter 40 audit reconciles 227 fields and 259 current items on 5 routes
+PASS Chapter 41 audit reconciles 328 fields and 376 current items on 5 routes
+PASS Chapter 42 audit reconciles 244 fields and 317 current items on 6 routes
+PASS Chapter 43 audit reconciles 429 fields and 576 current items on 6 routes
+PASS Chapter 44 audit reconciles 183 fields and 211 current items on 4 routes
+PASS Chapter 45 audit reconciles 100 fields and 138 current items on 4 routes
+PASS Chapter 46 audit reconciles 136 fields and 164 current items on 4 routes
+PASS Chapter 47 audit reconciles 89 fields and 114 current items on 4 routes
+PASS Chapter 48 audit reconciles 97 fields and 122 current items on 4 routes
+PASS Chapter 49 audit reconciles 149 fields and 171 current items on 4 routes
+PASS Chapter 50 audit reconciles 131 fields and 188 current items on 5 routes
+PASS Chapter 51 audit reconciles 145 fields and 195 current items on 5 routes
+PASS Chapter 52 audit reconciles 395 fields and 454 current items on 4 routes
+PASS Chapter 53 audit reconciles 183 fields and 219 current items on 4 routes
+PASS Chapter 54 audit reconciles 135 fields and 165 current items on 4 routes
+PASS Chapter 55 audit reconciles 313 fields and 359 current items on 4 routes
+PASS Chapter 56 audit reconciles 115 fields and 141 current items on 4 routes
+PASS Chapter 57 audit reconciles 205 fields and 275 current items on 5 routes
+PASS Chapter 58 audit reconciles 319 fields and 391 current items on 5 routes
+PASS Chapter 59 audit reconciles 236 fields and 327 current items on 5 routes
+PASS Chapter 60 audit reconciles 266 fields and 335 current items on 5 routes
+PASS Chapter 61 audit reconciles 565 fields and 657 current items on 5 routes
+PASS Chapter 62 audit reconciles 267 fields and 326 current items on 5 routes
+PASS chapter audit mutation checks
+PASS lesson sequence, selective examples, predictions, single changed value, and accessible step-to-exercise transition
+PASS drafts, output checks, cancellation, errors, and course drawer
+PASS all 62 chapter and 265 topic routes, preview labels, unknown route, and Big O comparison
+PASS direct topic deep link
+PASS illustrated landing, Start/Continue, reading/tab progress, draft/input preservation, optional core completion, TOC jump and direct lesson links
+PASS browser-only execution labels, all Part 8 chapters, CI toolchain path, internal Linux launch commands and clipboard success/fallback
+PASS all 18 Browser Linux links, on-demand loading, retained guest, explicit stop, command allowlist, optional TSan reading, tablet-friendly source editing, export, reset, draft preservation and storage failure
+PASS Linux editor negative control: Tab trap
+PASS Linux editor negative control: import masks storage failure
+PASS Linux editor negative control: reset masks failure
+PASS Linux editor negative control: recovery project missing its source
+PASS Linux editor negative control: app project missing its source
+PASS Linux editor negative control: column project missing its source
+PASS Linux source audit: 7106 current fields; exact baseline, controlled storage/focus/import/reset and actual allowed commands
+PASS all 26 authored topics, quiz feedback, native parity, inline run/error/stop/reset, drafts and legacy links, ungraded progress, chapter order, and authored later chapters
+PASS help lesson, stable links/completion, offline lookup answers, 265 compact reference sections, 62 optional tasks, relevant APIs and native reading parity
+PASS 491 rendered pre blocks, 870 redundant breaks removed, text, links, literal blank lines and indentation preserved
+PASS 96 offline manual entries, source hashes/licences, local manual cross-references and labelled online citations, CLI section/keyword lookup and absent-page feedback
+PASS manual section navigation, exact notation, ordinary keyword search, actionable no-result state, all 96 stable routes and preserved draft
+PASS shared manual/reference audit: 6726 current fields across 185 routes/states
+PASS landing, eleven part hubs and aliases: 2826 current fields and dynamic states
+PASS setup route and guide: 161 reconciled fields, commands and links

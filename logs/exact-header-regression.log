@@ -1,0 +1,3 @@
+PASS real runner startup, normal output, compile-error availability, actual running/cancel, restart, route changes; verified offline transfer pause/resume, fresh offline tab, corrupt copy/repair; one-line responsive labels, geometry, keyboard/touch and reduced motion
+PASS actual HTTP503 runtime failure, local recovery text, successful real compiler retry
+PASS actual Chromium 200% page zoom: 720 CSS px / DPR 2, both themes, no overflow, non-overlapping 44px targets

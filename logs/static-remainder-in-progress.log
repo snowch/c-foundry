@@ -1,0 +1,61 @@
+Resuming remaining npm test commands after separately regenerated and checked shared-navigation audit; 52 commands
+PASS capstone audit: 5128 current fields and 5135 exact delta rows, contract/source/link and mutation checks
+PASS exact TinyDB query delta: 788 fields against prior checkpoint inventory
+PASS exact TinyDB persistence delta: 1287 fields against prior checkpoint inventory
+PASS exact TinyDB pager delta: 1924 fields against prior checkpoint inventory
+PASS exact TinyDB index delta: 2497 fields against prior checkpoint inventory
+PASS exact TinyDB planner delta: 2989 fields against prior checkpoint inventory
+PASS exact TinyDB recovery delta: 3529 fields against prior checkpoint inventory
+PASS exact restored-only object reuse runner delta: 383 fields; accepted ninth checkpoint reconstructed
+PASS exact TinyDB column delta: 627 changed fields; prior eight-module/profile snapshot reconstructed
+PASS exact profiling-only runner delta: 81 changed fields; accepted checkpoint 8 inventory retained
+PASS exact TinyDB app delta: 4102 fields against prior checkpoint inventory
+PASS TSan reading audit: 112 current fields, 132 exact baseline delta rows and source/metadata mutations
+PASS TSan probe distinguishes known missing linker support, unexpected compile failures, successful runs, detector reports and failed execution (including actual shell stubs)
+PASS audit coverage: 62 chapters, 265 readings, 399 chapter routes, 24284 chapter items
+PASS original diagrams across all nine parts, 92 valid placements, accessible text, local assets, model counts, native reading parity and preserved editor/completion state
+PASS recorded source SHA, full listings, all sixteen input paths and complete independent state oracles, boundaries, transfer checks and local progress
+PASS predictor negative control: wrong threshold
+PASS predictor negative control: no update
+PASS predictor negative control: wrap at limits
+PASS predictor negative control: update before predict
+PASS literal predictor states, actual C evidence, independent transfer and four wrong-result controls
+PASS negative control: incorrect set division
+PASS negative control: incorrect tag division
+PASS negative control: wrong boundary byte
+PASS negative control: FIFO on hit
+PASS negative control: all revisits conflict
+PASS literal geometry, residents, LRU eviction, classification, transfer and both traversal traces
+PASS guest transcript regression: echoed/partial marker, stale compiler/invocation, missing/wrong outputs, nonzero exit and negative-control evidence
+PASS checkpoint-7 and all nine restore stage frame/contract controls
+PASS assembled app frame rejects missing or wrong actual named outputs, not just a completion line
+PASS column caller frame rejects missing or wrong named outputs and starter failure
+PASS current compiler target/macro reference oracle: i586, x86-64, fallback and contradictory/missing/duplicate evidence
+PASS actual cache route and embedded layout coexistence, every literal worked step, independent transfer and compiler evidence hashes
+PASS negative control: swapped root extraction
+PASS negative control: incorrect offset
+PASS negative control: ignore permission on TLB hit
+PASS negative control: FIFO instead of LRU
+PASS negative control: refresh denied hit
+PASS negative control: fill denied walk
+PASS literal two-level translation, TLB hit/fault, permissions, LRU and independent transfer
+PASS mapping guest oracle rejects wrong/missing values, nonzero status, skipped guest mapping; page size is observed
+PASS actual TLB route and embedded virtual model coexistence, literal worked states, independent transfer and compiler evidence hashes
+TinyDB restored_contract_tinydb-recovery: exit=1 elapsed=0 ms
+TinyDB guest tail: "__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_5f4a054c108553f552f2e0b836b0e814:BEGIN\r\n__FOUNDRY_TINYDB_restored_contract_tinydb-recovery_5f4a054c108553f552f2e0b836b0e814:EXIT:1\r\n"
+Cache geometry guest tail: "__FOUNDRY_CACHE_gcc_edda3586555cd511615b36c4a1095364:BEGIN\r\n__FOUNDRY_CACHE_gcc_edda3586555cd511615b36c4a1095364:EXIT:0\r\n"
+PASS failed restored contract retains raw evidence and does not advance lastCompleted
+PASS early guest failure records per-compiler escaped diagnostic artifact before any archive restore
+PASS actual recorded sources/artifacts, independent 3-case build states, missing link stop, transfer and all five progress flags
+PASS actual source/listing and independent 24 ABI model states, call/return boundaries and transfer
+PASS actual recorded listings and independent complete four loop traces, zero/one/repeated paths, flags, next instruction and transfer
+PASS actual layout/listings and independent 24 field states, static byte ranges/padding, targets, boundary and novel transfer
+PASS actual locality source/listings and 52 independent source-access/cache states, stable matrix, boundaries and novel transfer
+PASS actual pipeline source/listing evidence, 44 independent cycle states, schedule and ready values, transfer and boundaries
+PASS all eight literal issue/ready/retire schedules and independent early/FIFO/retirement/latency/arithmetic/publication controls
+PASS actual standalone and embedded scheduler DOM, source listing identity, all model states, prediction and independent transfer
+PASS independent multicore literal context schedules, pending-store visibility and placement traces; early issue, admission, state and wrong-result controls
+PASS multicore actual source hashes, compiler listing, complete model DOM state, transfer and separate persisted checks
+PASS independent virtual translation states, faults, backward/boundary, transfer and mutation controls
+PASS independent SIMD masks, tail and ordered row indices, all model steps, transfer and wrong-result controls
+PASS independent line ownership and joined totals, all model states and wrong-result controls
