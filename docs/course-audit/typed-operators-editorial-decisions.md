@@ -60,3 +60,21 @@ support physical claims. Repetition uses same bounded inputs, not a large
 working set. Raw actual output retained in local handoff evidence; a new
 accepted-base independent review and comprehensive native/guest/offline gates
 are mandatory. No actual emulated guest launched in this provisional turn.
+
+## Transfer and prerequisite correction
+
+Each of the seven readings asks a three-choice concrete transfer question
+with varied correct positions. The persisted operator transfer marker is
+separate from lesson completion, drafts, practice marks and prior columnar
+transfer evidence. A wrong choice records no successful transfer; a correct
+choice synchronizes marker status across tabs without overwriting the other
+tab's independent feedback or selected answer. Reload and current offline
+navigation retain the marker. The authored sequence links directly to the
+actual checkpoint 10 and composed-analytics contract, richer-query
+prerequisites and correctness-before-timing lesson.
+
+The candidate sets table explicitly labels direct oracle storage order
+rather than the actual range action's sorted output. The final reading
+displays observed reference counts as an editable constant model; changing
+those constants does not measure actual work. Actual native project/benchmark
+actions independently compute the relevant results and counts.

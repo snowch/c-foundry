@@ -9,7 +9,7 @@ concurrency or hidden persistent index is introduced.
 
 ## Predict the same actual rows in either order
 
-Use the checkpoint-10 fixture, in storage order:
+Reuse checkpoint-10 IDs, scores and storage order; assign the illustrated names below to test full copied fields:
 
 | ID | Name | Score |
 |---:|---|---:|

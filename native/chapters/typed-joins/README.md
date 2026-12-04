@@ -55,14 +55,15 @@ Both left IDs 30 and 50 match both right IDs 7 and 9. There are four such pairs,
 
 **Watch for:** Grouping repeated scores into one row loses pair multiplicity. Compare exact left ID, right ID and score in canonical order, not just six matches.
 
-**Check:** How many pairs arise from two matching rows on each side with the same score?
+**Check:** After changing left ID 30 score from 90 to 88, what does the nested baseline return?
 
-1. Four.
-2. Two.
+1. Six pairs; the left ID stays within the selected interval.
+2. Four pairs and 18 comparisons; remove two nonmatching comparisons.
+3. Four pairs, 20 comparisons: IDs 50↔7/9, 60↔2, 80↔6.
 
 <details><summary>Answer</summary>
 
-Four.. The equality join emits every matching combination, even when scores repeat.
+Four pairs, 20 comparisons: IDs 50↔7/9, 60↔2, 80↔6.. The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90.
 
 </details>
 
@@ -145,14 +146,15 @@ The initial right 70 run is skipped; 80 and 85 each produce one pair. The equal 
 
 **Watch for:** Advancing only one row on equality may omit the other matches. Binary search or a merge on unique key alone does not solve repeated score runs.
 
-**Check:** What should happen after emitting the equal-score run product?
+**Check:** In the sorted-run excerpt, change right score for ID 7 to 88. Which outcome is correct?
 
-1. Advance both complete runs and later canonicalize pair output.
-2. Advance only the two head rows and treat the next equal scores as duplicates to discard.
+1. Four pairs, run-head comparisons 4; the 88 run counts as equal to 90.
+2. Four pairs, run-head comparisons 5; skip the distinct score 88 run.
+3. Six pairs, run-head comparisons 5; equal ID groups still match.
 
 <details><summary>Answer</summary>
 
-Advance both complete runs and later canonicalize pair output.. Each equal-score run is consumed once after all its row combinations are emitted.
+Four pairs, run-head comparisons 5; skip the distinct score 88 run.. The new 88 run is lower than 90, so it is visited and skipped. Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there.
 
 </details>
 
@@ -251,14 +253,15 @@ All four left rows map to bucket zero. Four of five right rows are in that chain
 
 **Watch for:** Overwriting one bucket head without linking its previous row loses duplicates and collisions. Accepting bucket equality alone emits false pairs; distinct scores share the bucket.
 
-**Check:** When does a same-bucket candidate become a join result?
+**Check:** Change right ID 9 from score 88 to 80. What changes in the hash probe?
 
-1. Only when the actual scores equal.
-2. Immediately on hash bucket equality.
+1. Probe count remains 16, pairs rise from 4 to 6; bucket and chain sizes do not change.
+2. Probe count rises to 18, pairs remain 4; the existing chain cannot store duplicates.
+3. Probe count falls to 14, pairs rise to 6; equal bucket entries are merged.
 
 <details><summary>Answer</summary>
 
-Only when the actual scores equal.. A bounded bucket partitions possible scores; equality must still be tested.
+Probe count remains 16, pairs rise from 4 to 6; bucket and chain sizes do not change.. Both 88 and 80 map to bucket 0, so candidate count stays 16. ID 9 now matches both score-80 left rows; both extra pairs are retained.
 
 </details>
 
@@ -288,9 +291,9 @@ Remove RUN_ONLY=1 to compare the starter with its original output.
 
 ## 61.4 Compare controlled bounded operator work
 
-Named work counters identify different stages, not a common unit of time.
+Display previously observed reference work counts; compare distinct stages rather than a common unit of time.
 
-For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at [checkpoint 11](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-eleven).
+This runnable constant-display model uses previously observed counts, rather than measuring them. The actual independent caller and optional benchmark compute counts from real actions. For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Revisit [performance correctness before timing](https://snowch.github.io/c-foundry/#/chapter/perf-method/1). Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at [checkpoint 11](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-eleven).
 
 ### main.c
 
@@ -321,18 +324,19 @@ The values are named observed logical counts from the known project fixture. Eve
 
 **Watch for:** A low run-head count alone cannot establish a faster path. A 16-row result is too small to justify a cache or bandwidth claim; the all-matching output itself has 256 pairs.
 
-**Check:** Before comparing actual native actions, what must agree?
+**Check:** For actual all-matching 16-by-16 selected rows, why can one merge run-head comparison not prove a speedup?
 
-1. All exact row and pair identities for the same input and bounds.
-2. Only the advertised number of run-head comparisons.
+1. It eliminates output multiplicity, so only one pair is stored.
+2. It still emits 256 pairs, sorts/copies and incurs other work; timings must compare verified whole actions.
+3. Hash build and probes are always zero when the scores are identical.
 
 <details><summary>Answer</summary>
 
-All exact row and pair identities for the same input and bounds.. Correctness and workload equality precede timing. Distinct counters describe different work.
+It still emits 256 pairs, sorts/copies and incurs other work; timings must compare verified whole actions.. All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable. A single counter is not measured latency.
 
 </details>
 
-**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/typed-joins/4). Use the observed full-match native fixture: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255. Predict nested=256. Explain why this still cannot prove a cache speedup.
+**Try:** [Try this edit in the browser](https://snowch.github.io/c-foundry/#/chapter/typed-joins/4). Model the observed full-match native fixture by editing displayed constants: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255. Predict nested=256. Explain why this still cannot prove a cache speedup. This changes the model values, not actual measured work; run the real project and optional benchmark to observe counts.
 
 ### References and help
 

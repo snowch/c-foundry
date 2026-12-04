@@ -391,7 +391,7 @@
       "field": "topics.1.choices.0",
       "original": [],
       "replacement": [
-        "Four."
+        "Six pairs; the left ID stays within the selected interval."
       ]
     },
     {
@@ -401,7 +401,17 @@
       "field": "topics.1.choices.1",
       "original": [],
       "replacement": [
-        "Two."
+        "Four pairs and 18 comparisons; remove two nonmatching comparisons."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "Four pairs, 20 comparisons: IDs 50↔7/9, 60↔2, 80↔6."
       ]
     },
     {
@@ -487,7 +497,7 @@
       "field": "topics.1.question",
       "original": [],
       "replacement": [
-        "How many pairs arise from two matching rows on each side with the same score?"
+        "After changing left ID 30 score from 90 to 88, what does the nested baseline return?"
       ]
     },
     {
@@ -521,7 +531,7 @@
       "field": "topics.1.why",
       "original": [],
       "replacement": [
-        "The equality join emits every matching combination, even when scores repeat."
+        "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90."
       ]
     },
     {
@@ -532,6 +542,58 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90."
       ]
     },
     {
@@ -641,7 +703,7 @@
       "field": "topics.2.choices.0",
       "original": [],
       "replacement": [
-        "Advance both complete runs and later canonicalize pair output."
+        "Four pairs, run-head comparisons 4; the 88 run counts as equal to 90."
       ]
     },
     {
@@ -651,7 +713,17 @@
       "field": "topics.2.choices.1",
       "original": [],
       "replacement": [
-        "Advance only the two head rows and treat the next equal scores as duplicates to discard."
+        "Four pairs, run-head comparisons 5; skip the distinct score 88 run."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "Six pairs, run-head comparisons 5; equal ID groups still match."
       ]
     },
     {
@@ -736,7 +808,8 @@
       "field": "topics.2.question",
       "original": [],
       "replacement": [
-        "What should happen after emitting the equal-score run product?"
+        "In the sorted-run excerpt, change right score for ID 7 to 88.",
+        "Which outcome is correct?"
       ]
     },
     {
@@ -770,7 +843,8 @@
       "field": "topics.2.why",
       "original": [],
       "replacement": [
-        "Each equal-score run is consumed once after all its row combinations are emitted."
+        "The new 88 run is lower than 90, so it is visited and skipped.",
+        "Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there."
       ]
     },
     {
@@ -781,6 +855,60 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "The new 88 run is lower than 90, so it is visited and skipped.",
+        "Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "The new 88 run is lower than 90, so it is visited and skipped.",
+        "Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there."
       ]
     },
     {
@@ -910,7 +1038,7 @@
       "field": "topics.3.choices.0",
       "original": [],
       "replacement": [
-        "Only when the actual scores equal."
+        "Probe count remains 16, pairs rise from 4 to 6; bucket and chain sizes do not change."
       ]
     },
     {
@@ -920,7 +1048,17 @@
       "field": "topics.3.choices.1",
       "original": [],
       "replacement": [
-        "Immediately on hash bucket equality."
+        "Probe count rises to 18, pairs remain 4; the existing chain cannot store duplicates."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "Probe count falls to 14, pairs rise to 6; equal bucket entries are merged."
       ]
     },
     {
@@ -1197,7 +1335,8 @@
       "field": "topics.3.question",
       "original": [],
       "replacement": [
-        "When does a same-bucket candidate become a join result?"
+        "Change right ID 9 from score 88 to 80.",
+        "What changes in the hash probe?"
       ]
     },
     {
@@ -1234,7 +1373,8 @@
       "field": "topics.3.why",
       "original": [],
       "replacement": [
-        "A bounded bucket partitions possible scores; equality must still be tested."
+        "Both 88 and 80 map to bucket 0, so candidate count stays 16.",
+        "ID 9 now matches both score-80 left rows; both extra pairs are retained."
       ]
     },
     {
@@ -1245,6 +1385,60 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Both 88 and 80 map to bucket 0, so candidate count stays 16.",
+        "ID 9 now matches both score-80 left rows; both extra pairs are retained."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Both 88 and 80 map to bucket 0, so candidate count stays 16.",
+        "ID 9 now matches both score-80 left rows; both extra pairs are retained."
       ]
     },
     {
@@ -1354,7 +1548,7 @@
       "field": "topics.4.choices.0",
       "original": [],
       "replacement": [
-        "All exact row and pair identities for the same input and bounds."
+        "It eliminates output multiplicity, so only one pair is stored."
       ]
     },
     {
@@ -1364,7 +1558,17 @@
       "field": "topics.4.choices.1",
       "original": [],
       "replacement": [
-        "Only the advertised number of run-head comparisons."
+        "It still emits 256 pairs, sorts/copies and incurs other work; timings must compare verified whole actions."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/part9.js",
+      "field": "topics.4.choices.2",
+      "original": [],
+      "replacement": [
+        "Hash build and probes are always zero when the scores are identical."
       ]
     },
     {
@@ -1414,10 +1618,13 @@
       "field": "topics.4.explanation",
       "original": [],
       "replacement": [
+        "This runnable constant-display model uses previously observed counts, rather than measuring them.",
+        "The actual independent caller and optional benchmark compute counts from real actions.",
         "For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12.",
         "Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work.",
         "Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects.",
         "The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark.",
+        "Revisit performance correctness before timing.",
         "Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions.",
         "Separate fixture setup from whole actions; each actual selection rebuilds its own context.",
         "Do not subtract separate samples to invent join-only time.",
@@ -1431,7 +1638,7 @@
       "field": "topics.4.intro",
       "original": [],
       "replacement": [
-        "Named work counters identify different stages, not a common unit of time."
+        "Display previously observed reference work counts; compare distinct stages rather than a common unit of time."
       ]
     },
     {
@@ -1462,7 +1669,7 @@
       "field": "topics.4.question",
       "original": [],
       "replacement": [
-        "Before comparing actual native actions, what must agree?"
+        "For actual all-matching 16-by-16 selected rows, why can one merge run-head comparison not prove a speedup?"
       ]
     },
     {
@@ -1472,9 +1679,10 @@
       "field": "topics.4.tryit",
       "original": [],
       "replacement": [
-        "Use the observed full-match native fixture: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255.",
+        "Model the observed full-match native fixture by editing displayed constants: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255.",
         "Predict nested=256.",
-        "Explain why this still cannot prove a cache speedup."
+        "Explain why this still cannot prove a cache speedup.",
+        "This changes the model values, not actual measured work; run the real project and optional benchmark to observe counts."
       ]
     },
     {
@@ -1496,8 +1704,8 @@
       "field": "topics.4.why",
       "original": [],
       "replacement": [
-        "Correctness and workload equality precede timing.",
-        "Distinct counters describe different work."
+        "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable.",
+        "A single counter is not measured latency."
       ]
     },
     {
@@ -1508,6 +1716,60 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable.",
+        "A single counter is not measured latency."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-joins",
+      "route": "#/chapter/typed-joins/4",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable.",
+        "A single counter is not measured latency."
       ]
     },
     {
@@ -2125,7 +2387,7 @@
       "field": "topics.1.choices.0",
       "original": [],
       "replacement": [
-        "Every selected row identity and field in canonical ID order."
+        "30,50,60,80,90 — because ID 90 also has score 80."
       ]
     },
     {
@@ -2135,7 +2397,17 @@
       "field": "topics.1.choices.1",
       "original": [],
       "replacement": [
-        "Only the number of returned rows."
+        "30,40,50,60,80 — the additional ID 40 row has score 100."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/part9.js",
+      "field": "topics.1.choices.2",
+      "original": [],
+      "replacement": [
+        "20,30,40,50,60,70,80 — all first ID candidates."
       ]
     },
     {
@@ -2175,8 +2447,8 @@
       "field": "topics.1.explanation",
       "original": [],
       "replacement": [
-        "Read prepared query shape first.",
-        "The fixture has the same nine rows as the preceding analytics checkpoint, with ID, name, score and insertion order.",
+        "Complete checkpoint 10 and revisit the composed analytics contract; read prepared query shape first.",
+        "The fixture reuses the same nine IDs, scores and insertion order as the preceding analytics checkpoint, but gives rows illustrative names Ada, Lin and others to test full copied fields.",
         "A direct independent caller applies both predicates and sorts full copied records by ID.",
         "This illustration is the oracle, not a replacement for db_app_range or db_app_analytics.",
         "In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged.",
@@ -2221,7 +2493,7 @@
       "field": "topics.1.question",
       "original": [],
       "replacement": [
-        "What must remain unchanged when switching the first predicate?"
+        "With the upper score bound raised to 100, which sorted IDs satisfy the conjunction?"
       ]
     },
     {
@@ -2256,7 +2528,7 @@
       "field": "topics.1.why",
       "original": [],
       "replacement": [
-        "Conjunction membership is independent of access order, and the API fixes the output order."
+        "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds."
       ]
     },
     {
@@ -2267,6 +2539,58 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/1",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds."
       ]
     },
     {
@@ -2376,7 +2700,7 @@
       "field": "topics.2.choices.0",
       "original": [],
       "replacement": [
-        "They must describe the same unchanged source row before copying all fields."
+        "ID first 8, score first 6, final 6."
       ]
     },
     {
@@ -2386,7 +2710,17 @@
       "field": "topics.2.choices.1",
       "original": [],
       "replacement": [
-        "An index is a permanent locator for a row after any edit."
+        "ID first 7, score first 5, final 4."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/part9.js",
+      "field": "topics.2.choices.2",
+      "original": [],
+      "replacement": [
+        "ID first 7, score first 6, final 5."
       ]
     },
     {
@@ -2406,7 +2740,7 @@
       "field": "topics.2.exampleTable.caption",
       "original": [],
       "replacement": [
-        "Independent candidate sets, not timing measurements"
+        "Direct row-oracle candidates (storage order); actual ID-first range output is sorted by ID"
       ]
     },
     {
@@ -2416,7 +2750,7 @@
       "field": "topics.2.exampleTable.headings.0",
       "original": [],
       "replacement": [
-        "First predicate"
+        "Predicate"
       ]
     },
     {
@@ -2426,7 +2760,7 @@
       "field": "topics.2.exampleTable.headings.1",
       "original": [],
       "replacement": [
-        "Candidate IDs"
+        "Oracle IDs (storage order unless canonical)"
       ]
     },
     {
@@ -2592,7 +2926,7 @@
       "field": "topics.2.question",
       "original": [],
       "replacement": [
-        "Why check a gathered score-first index and its ID?"
+        "If only the upper score bound becomes 100, which candidate and final counts result?"
       ]
     },
     {
@@ -2625,7 +2959,8 @@
       "field": "topics.2.why",
       "original": [],
       "replacement": [
-        "The analytics output belongs to a fresh snapshot of the current table in storage order, not a persistent locator."
+        "Changing a score bound does not change ID-first candidates.",
+        "ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one."
       ]
     },
     {
@@ -2636,6 +2971,60 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Changing a score bound does not change ID-first candidates.",
+        "ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/2",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Changing a score bound does not change ID-first candidates.",
+        "ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one."
       ]
     },
     {
@@ -2745,7 +3134,7 @@
       "field": "topics.3.choices.0",
       "original": [],
       "replacement": [
-        "No. The proxy estimates candidate count, not total preparation or time."
+        "ID estimate 1, score estimate 1; choose ID-first."
       ]
     },
     {
@@ -2755,7 +3144,17 @@
       "field": "topics.3.choices.1",
       "original": [],
       "replacement": [
-        "Yes. Smaller estimated count is measured latency."
+        "ID estimate 0, score estimate 1; choose ID-first."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/part9.js",
+      "field": "topics.3.choices.2",
+      "original": [],
+      "replacement": [
+        "ID estimate 1, score estimate 5; choose score-first."
       ]
     },
     {
@@ -2853,7 +3252,7 @@
       "field": "topics.3.question",
       "original": [],
       "replacement": [
-        "Does AUTO score-first prove that the score path is faster?"
+        "For point ID [30,30] and score [80,90] on nine rows, what does AUTO choose?"
       ]
     },
     {
@@ -2888,7 +3287,8 @@
       "field": "topics.3.why",
       "original": [],
       "replacement": [
-        "Pack/index, validation, copying, sorting and hardware behavior are outside this proxy."
+        "Inclusive point width is one; uniform score estimate ceil(99/101)=1.",
+        "The deterministic tie chooses ID-first; actual candidate count five is not the estimate."
       ]
     },
     {
@@ -2899,6 +3299,60 @@
       "original": [],
       "replacement": [
         "Check your understanding"
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.cleared",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.correct",
+      "original": [],
+      "replacement": [
+        "Correct.",
+        "Inclusive point width is one; uniform score estimate ceil(99/101)=1.",
+        "The deterministic tie chooses ID-first; actual candidate count five is not the estimate."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.empty",
+      "original": [],
+      "replacement": [
+        "No transfer check recorded."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.saved",
+      "original": [],
+      "replacement": [
+        "Transfer checked previously in this browser."
+      ]
+    },
+    {
+      "chapter": "typed-selection",
+      "route": "#/chapter/typed-selection/3",
+      "source": "dist/readings.js",
+      "field": "transfer.wrong",
+      "original": [],
+      "replacement": [
+        "Not quite.",
+        "Inclusive point width is one; uniform score estimate ceil(99/101)=1.",
+        "The deterministic tie chooses ID-first; actual candidate count five is not the estimate."
       ]
     },
     {

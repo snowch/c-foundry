@@ -14,8 +14,8 @@ This report is mechanically reconciled against the current tree. An inventory it
 | 8. Concurrency in C | 6 | 18 | 30 | 2046 |
 | 9. SIMD programming in C | 7 | 15 | 29 | 1108 |
 | 10. Performance engineering | 6 | 13 | 25 | 1533 |
-| 11. Advanced TinyDB | 10 | 31 | 51 | 3046 |
-| **Total** | **66** | **278** | **420** | **25057** |
+| 11. Advanced TinyDB | 10 | 31 | 51 | 3122 |
+| **Total** | **66** | **278** | **420** | **25133** |
 
 Every expected overview, reading and listed graded exercise route is present in its chapter ledger. Project/workshop and optional explorer routes are counted where covered by the chapter.
 
@@ -80,8 +80,8 @@ Every expected overview, reading and listed graded exercise route is present in 
 | [57. Composing columnar operators](chapter-57.json) | 5 | 170 |
 | [58. Filtered column aggregates](chapter-58.json) | 5 | 166 |
 | [59. Richer queries](chapter-59.json) | 5 | 275 |
-| [60. Typed selection and access order](chapter-60.json) | 5 | 168 |
-| [61. Typed joins and bounded work](chapter-61.json) | 6 | 231 |
+| [60. Typed selection and access order](chapter-60.json) | 5 | 198 |
+| [61. Typed joins and bounded work](chapter-61.json) | 6 | 277 |
 | [62. Multiple clients, one safe writer](chapter-62.json) | 5 | 391 |
 | [63. Concurrent readers and isolation](chapter-63.json) | 5 | 327 |
 | [64. Snapshots and versioned records](chapter-64.json) | 5 | 335 |
@@ -100,7 +100,7 @@ Every expected overview, reading and listed graded exercise route is present in 
 - [Performance counters, scaling and intensity](performance-d2-editorial-decisions.md): current chapters 52–54; independent actual portable C and POSIX worker checks, labeled resource models and opt-in native capability/clock probes. [Exact D2 delta](curriculum-performance-d2-delta.json).
 - [Performance methods, compiler evidence and locality](performance-d1-editorial-decisions.md): current chapters 49–51, exact independent native and browser outputs, emitted compiler listings, counted traversals and optional host-only monotonic-clock trials. [Exact curriculum delta](curriculum-performance-delta.json).
 - [Machine execution path](architecture-pilot.json): 37677 current items across 37 route scopes, including separate dynamic embedded states and restored feedback. See [machine coverage](../architecture-coverage.md).
-- [Manual and reference navigation](shared-manual-navigation.json): 7134 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
+- [Manual and reference navigation](shared-manual-navigation.json): 7161 current items across 185 route/state scopes, including the Man (3) header link, 96 manual entries and authored surrounding guidance. Licensed imported manual bodies are preserved and checked by provenance, not rewritten. See [contextual editorial decisions](manual-editorial-decisions.md); the mechanically reconciled field count is not a count of independently reviewed sentences.
 
 - [Landing and part hubs](shared-course-hubs.json): 2946 current fields across 24 canonical/legacy route and README scopes; actual progress states, inherited links and labels. See [contextual decisions](course-hubs-editorial-decisions.md).
 

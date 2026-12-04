@@ -6633,7 +6633,7 @@
       "source": "native/projects/tinydb/OPERATORS.md",
       "field": "line 12",
       "original": null,
-      "replacement": "Use the checkpoint-10 fixture, in storage order:",
+      "replacement": "Reuse checkpoint-10 IDs, scores and storage order; assign the illustrated names below to test full copied fields:",
       "disposition": "add",
       "rationale": "Reconcile exact eleventh module, real typed app composition, bounded joins and independent row/pair oracle, export and controlled native work."
     },

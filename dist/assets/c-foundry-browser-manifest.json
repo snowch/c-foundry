@@ -1,8 +1,8 @@
 {
   "format": 1,
   "root": "c-foundry",
-  "bytes": 1552163,
-  "sha256": "69a572a9af57b65c063bea53b322fe3c9cc9651bdcf7c06b0add520db45501eb",
+  "bytes": 1552784,
+  "sha256": "a89ea9c4a04d9588f60eb89ec4ff10675b60f768d14995067d8072621db986bc",
   "files": [
     {
       "path": "LICENSE",
@@ -1351,13 +1351,13 @@
     },
     {
       "path": "native/chapters/typed-joins/README.md",
-      "bytes": 18953,
-      "sha256": "2df723ccfed8dc8593ae4be90382f0b91ccb2033e19730b5901bc07d103a4516"
+      "bytes": 20490,
+      "sha256": "7c3c77d49dfff646f2b5d66c45390067b66c23a80fab46a1329c8c0cadfaf867"
     },
     {
       "path": "native/chapters/typed-selection/README.md",
-      "bytes": 14311,
-      "sha256": "ba6d56de9a798f019b01f917746690db82c961d6e378bc609855dbeb5a0e3d60"
+      "bytes": 14898,
+      "sha256": "ddf96495ee9a359c0fe019b6904aae516ebf59e9740cd23814b6fa506277e4b7"
     },
     {
       "path": "native/chapters/values/README.md",
@@ -5206,8 +5206,8 @@
     },
     {
       "path": "native/projects/tinydb/OPERATORS.md",
-      "bytes": 9546,
-      "sha256": "96ce856d026d7cf4ecb7b96e8f76e46eea9ae6f7c2142573290db4707e5b51b1"
+      "bytes": 9611,
+      "sha256": "5a1376a8f8b05329c4bc3492e72b07d16dc1a2812d9c8aee4f88186430751cb1"
     },
     {
       "path": "native/projects/tinydb/PAGER.md",

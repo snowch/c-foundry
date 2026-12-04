@@ -44684,7 +44684,7 @@
       "field": "line 12",
       "kind": "guide",
       "original": null,
-      "replacement": "Use the checkpoint-10 fixture, in storage order:",
+      "replacement": "Reuse checkpoint-10 IDs, scores and storage order; assign the illustrated names below to test full copied fields:",
       "disposition": "add",
       "rationale": "Verify actual cumulative contracts, controlled native evidence, no speed assertion and source/backup transfer."
     },

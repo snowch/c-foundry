@@ -14,7 +14,8 @@ const cases={
  try{
   const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true});
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
-  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await context.newPage(),other=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));other.on('pageerror',e=>errors.push(e.message));
+  const correctAnswers={'typed-selection/1':1,'typed-selection/2':2,'typed-selection/3':0,'typed-joins/1':2,'typed-joins/2':1,'typed-joins/3':0,'typed-joins/4':1};
   for(const [route,[original,edits,expected]] of Object.entries(cases)){
    await page.goto(url+'#/chapter/'+route);
    const editor=page.locator('#editor'),prediction=page.locator('#course-prediction');
@@ -33,11 +34,28 @@ const cases={
     await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' overflow '+width);
    }
-   await page.locator('input[name="topic-check"][value="1"]').check();await page.locator('[data-topic-check]').click();
-   await expect(page.locator('#topic-feedback')).toContainText('Not quite.');
-   await page.locator('input[name="topic-check"][value="0"]').check();await page.locator('[data-topic-check]').click();
+   const correct=correctAnswers[route],wrong=(correct+1)%3;
+   const marker=page.locator('[data-operators-transfer]'),otherMarker=other.locator('[data-operators-transfer]');
+   await expect(page.locator('input[name="topic-check"]')).toHaveCount(3);
+   await expect(marker).toHaveText('No transfer check recorded.');
+   await other.goto(url+'#/chapter/'+route);
+   await expect(otherMarker).toHaveText('No transfer check recorded.');
+   await other.locator('input[name="topic-check"][value="'+wrong+'"]').check();await other.locator('[data-topic-check]').click();
+   await expect(other.locator('#topic-feedback')).toContainText('Not quite.');
+   await expect(otherMarker).toHaveText('No transfer check recorded.');
+   assert.equal(await other.evaluate(route=>localStorage.getItem('c-foundry:operators-transfer:v1:'+route),route),null);
+   await page.locator('input[name="topic-check"][value="'+correct+'"]').check();await page.locator('[data-topic-check]').click();
    await expect(page.locator('#topic-feedback')).toContainText('Correct.');
-   await page.reload();await expect(editor).toHaveValue(changed);await expect(prediction).toHaveValue('Independent prediction: '+expected);
+   await expect(marker).toHaveText('Transfer checked previously in this browser.');
+   await expect(otherMarker).toHaveText('Transfer checked previously in this browser.');
+   await expect(other.locator('#topic-feedback')).toContainText('Not quite.');
+   assert.equal(await other.locator('input[name="topic-check"]:checked').getAttribute('value'),String(wrong));
+   assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+   assert.equal(await other.locator('[data-lesson-complete]').isChecked(),false);
+   assert.equal(await page.evaluate(route=>localStorage.getItem('c-foundry:operators-transfer:v1:'+route),route),'true');
+   await page.reload();await expect(editor).toHaveValue(changed);
+   await expect(marker).toHaveText('Transfer checked previously in this browser.');
+   await expect(prediction).toHaveValue('Independent prediction: '+expected);
    const link=page.locator('.topic-content a[href="#/capstone/tinydb-checkpoint-eleven"]');
    await expect(link).toBeVisible();await link.click();await expect(page.locator('#tinydb-checkpoint-eleven')).toBeFocused();
    console.log('PASS original, transferred, independent prediction, question, draft and actual checkpoint route '+route);
@@ -68,6 +86,11 @@ const cases={
   await page.locator('#app-status-open').click();await page.locator('#download-update').click();await expect(page.locator('#version-status')).toContainText('Downloaded and ready',{timeout:120000});
   await page.locator('#app-status-close').click();await context.setOffline(true);await page.reload();await expect(page.locator('#tinydb-checkpoint-eleven')).toBeFocused();
   await open();await expect(editor).toHaveValue(changed);
+  for(const route of ['typed-selection/2','typed-joins/4']){
+   await page.goto(url+'#/chapter/'+route);
+   await expect(page.locator('[data-operators-transfer]')).toHaveText('Transfer checked previously in this browser.');
+   assert.equal(await page.locator('[data-lesson-complete]').isChecked(),false);
+  }
   await page.goto(url+'#/chapter/typed-joins/practice');await expect(page.locator('.practice-content')).toBeVisible();
   await expect(page.locator('.launch-command')).toHaveText('make project PROJECT=tinydb-operators');
   const practiceEditor=page.locator('#editor');

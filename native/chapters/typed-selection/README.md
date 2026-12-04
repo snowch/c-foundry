@@ -14,7 +14,7 @@ Compose typed ID and score predicates on actual TinyDB tables. Use the existing 
 
 A typed query shape has four bounds and two inclusive predicates.
 
-Read [prepared query shape](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1) first. The fixture has the same nine rows as the preceding analytics checkpoint, with ID, name, score and insertion order. A direct independent caller applies both predicates and sorts full copied records by ID. This illustration is the oracle, not a replacement for db_app_range or db_app_analytics. In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged. Implement this stage in your actual learner project at [checkpoint 11](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-eleven).
+Complete [checkpoint 10](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-ten) and revisit [the composed analytics contract](https://snowch.github.io/c-foundry/#/chapter/columnar-aggregates); read [prepared query shape](https://snowch.github.io/c-foundry/#/chapter/richer-queries/1) first. The fixture reuses the same nine IDs, scores and insertion order as the preceding analytics checkpoint, but gives rows illustrative names Ada, Lin and others to test full copied fields. A direct independent caller applies both predicates and sorts full copied records by ID. This illustration is the oracle, not a replacement for db_app_range or db_app_analytics. In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged. Implement this stage in your actual learner project at [checkpoint 11](https://snowch.github.io/c-foundry/#/capstone/tinydb-checkpoint-eleven).
 
 ### main.c
 
@@ -60,14 +60,15 @@ ID 90 passes the score range but fails ID bound. ID 40 passes the ID range but f
 
 **Watch for:** Comparing only result counts would allow wrong IDs, stale name or score fields. Return full owned rows in canonical ascending ID order; do not subtract integer IDs in a sort comparator.
 
-**Check:** What must remain unchanged when switching the first predicate?
+**Check:** With the upper score bound raised to 100, which sorted IDs satisfy the conjunction?
 
-1. Every selected row identity and field in canonical ID order.
-2. Only the number of returned rows.
+1. 30,50,60,80,90 — because ID 90 also has score 80.
+2. 30,40,50,60,80 — the additional ID 40 row has score 100.
+3. 20,30,40,50,60,70,80 — all first ID candidates.
 
 <details><summary>Answer</summary>
 
-Every selected row identity and field in canonical ID order.. Conjunction membership is independent of access order, and the API fixes the output order.
+30,40,50,60,80 — the additional ID 40 row has score 100.. ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds.
 
 </details>
 
@@ -129,9 +130,9 @@ ID first=7 score first=5 final=4
 
 ID-first candidates include 20,40,70 even though their scores are out of range. Score-first includes ID 90 even though its key is outside. The final four IDs are independent of the first predicate.
 
-**Independent candidate sets, not timing measurements**
+**Direct row-oracle candidates (storage order); actual ID-first range output is sorted by ID**
 
-| First predicate | Candidate IDs | Count |
+| Predicate | Oracle IDs (storage order unless canonical) | Count |
 | --- | --- | --- |
 | ID interval | 30,50,20,40,60,70,80 | 7 |
 | Score interval | 30,50,60,80,90 | 5 |
@@ -139,14 +140,15 @@ ID-first candidates include 20,40,70 even though their scores are out of range. 
 
 **Watch for:** These counts are first-predicate survivors, not the number of low-level comparisons. A range call rebuilds its packed pages and index; analytics also validates and copies.
 
-**Check:** Why check a gathered score-first index and its ID?
+**Check:** If only the upper score bound becomes 100, which candidate and final counts result?
 
-1. They must describe the same unchanged source row before copying all fields.
-2. An index is a permanent locator for a row after any edit.
+1. ID first 8, score first 6, final 6.
+2. ID first 7, score first 5, final 4.
+3. ID first 7, score first 6, final 5.
 
 <details><summary>Answer</summary>
 
-They must describe the same unchanged source row before copying all fields.. The analytics output belongs to a fresh snapshot of the current table in storage order, not a persistent locator.
+ID first 7, score first 6, final 5.. Changing a score bound does not change ID-first candidates. ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one.
 
 </details>
 
@@ -214,14 +216,15 @@ Width 61 saturates at n=9. Eleven of 101 scores gives ceil(99/101)=1, but the sk
 
 **Watch for:** Subtracting arbitrary signed keys can overflow; validate positive bounds before widening. Do not report the estimate as the number of actual candidates.
 
-**Check:** Does AUTO score-first prove that the score path is faster?
+**Check:** For point ID [30,30] and score [80,90] on nine rows, what does AUTO choose?
 
-1. No. The proxy estimates candidate count, not total preparation or time.
-2. Yes. Smaller estimated count is measured latency.
+1. ID estimate 1, score estimate 1; choose ID-first.
+2. ID estimate 0, score estimate 1; choose ID-first.
+3. ID estimate 1, score estimate 5; choose score-first.
 
 <details><summary>Answer</summary>
 
-No. The proxy estimates candidate count, not total preparation or time.. Pack/index, validation, copying, sorting and hardware behavior are outside this proxy.
+ID estimate 1, score estimate 1; choose ID-first.. Inclusive point width is one; uniform score estimate ceil(99/101)=1. The deterministic tie chooses ID-first; actual candidate count five is not the estimate.
 
 </details>
 

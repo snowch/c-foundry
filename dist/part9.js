@@ -9,18 +9,19 @@ window.PART_NINE = {
     "topics": {
       "1": {
         "intro": "A typed query shape has four bounds and two inclusive predicates.",
-        "explanation": "Read <a href=\"#/chapter/richer-queries/1\">prepared query shape</a> first. The fixture has the same nine rows as the preceding analytics checkpoint, with ID, name, score and insertion order. A direct independent caller applies both predicates and sorts full copied records by ID. This illustration is the oracle, not a replacement for db_app_range or db_app_analytics. In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "explanation": "Complete <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a> and revisit <a href=\"#/chapter/columnar-aggregates\">the composed analytics contract</a>; read <a href=\"#/chapter/richer-queries/1\">prepared query shape</a> first. The fixture reuses the same nine IDs, scores and insertion order as the preceding analytics checkpoint, but gives rows illustrative names Ada, Lin and others to test full copied fields. A direct independent caller applies both predicates and sorts full copied records by ID. This illustration is the oracle, not a replacement for db_app_range or db_app_analytics. In the actual project a DbSelectSpec carries the bounds and separately validated modes; existing INSERT and SELECT-by-ID syntax remains unchanged. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
         "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct { int id; const char *name; int score; } Row;\nstatic int by_id(const void *a,const void *b) {\n    int x=((const Row *)a)->id,y=((const Row *)b)->id;\n    return (x>y)-(x<y);\n}\nint main(void) {\n    const Row rows[]={{30,\"Ada\",90},{10,\"Lin\",20},{50,\"Eve\",90},\n        {20,\"Bo\",0},{40,\"Mia\",100},{60,\"Kai\",80},{70,\"Jan\",79},\n        {80,\"Ali\",85},{90,\"Rae\",80}};\n    Row result[9];size_t count=0;\n    const int id_lo=20,id_hi=80,score_lo=80,score_hi=90;\n    for(size_t i=0;i<9;++i) {\n        Row r=rows[i];\n        if(r.id>=id_lo&&r.id<=id_hi&&r.score>=score_lo&&r.score<=score_hi)\n            result[count++]=r;\n    }\n    qsort(result,count,sizeof *result,by_id);\n    for(size_t i=0;i<count;++i)\n        printf(\"%d %s %d\\n\",result[i].id,result[i].name,result[i].score);\n    printf(\"count=%zu\\n\",count);\n}\n",
         "expected": "30 Ada 90\n50 Eve 90\n60 Kai 80\n80 Ali 85\ncount=4",
         "walkthrough": "ID 90 passes the score range but fails ID bound. ID 40 passes the ID range but fails score bound. The four remaining records agree exactly, with both endpoints included. This compact oracle uses literal name pointers only; actual DbRow owns its inline name bytes.",
         "pitfall": "Comparing only result counts would allow wrong IDs, stale name or score fields. Return full owned rows in canonical ascending ID order; do not subtract integer IDs in a sort comparator.",
-        "question": "What must remain unchanged when switching the first predicate?",
+        "question": "With the upper score bound raised to 100, which sorted IDs satisfy the conjunction?",
         "choices": [
-          "Every selected row identity and field in canonical ID order.",
-          "Only the number of returned rows."
+          "30,50,60,80,90 — because ID 90 also has score 80.",
+          "30,40,50,60,80 — the additional ID 40 row has score 100.",
+          "20,30,40,50,60,70,80 — all first ID candidates."
         ],
-        "answer": 0,
-        "why": "Conjunction membership is independent of access order, and the API fixes the output order.",
+        "answer": 1,
+        "why": "ID 40 now satisfies both inclusive predicates; ID 90 remains outside ID bounds and IDs 20/70 fail score bounds.",
         "tryit": "Change score_hi=90 to score_hi=100. Expect ID 40 Mia 100 between 30 and 50; count becomes 5. Then restore the original interval and compare the actual full project caller.",
         "prediction": "Predict the exact four names, IDs and scores.",
         "input": ""
@@ -32,21 +33,22 @@ window.PART_NINE = {
         "expected": "ID first=7 score first=5 final=4",
         "walkthrough": "ID-first candidates include 20,40,70 even though their scores are out of range. Score-first includes ID 90 even though its key is outside. The final four IDs are independent of the first predicate.",
         "pitfall": "These counts are first-predicate survivors, not the number of low-level comparisons. A range call rebuilds its packed pages and index; analytics also validates and copies.",
-        "question": "Why check a gathered score-first index and its ID?",
+        "question": "If only the upper score bound becomes 100, which candidate and final counts result?",
         "choices": [
-          "They must describe the same unchanged source row before copying all fields.",
-          "An index is a permanent locator for a row after any edit."
+          "ID first 8, score first 6, final 6.",
+          "ID first 7, score first 5, final 4.",
+          "ID first 7, score first 6, final 5."
         ],
-        "answer": 0,
-        "why": "The analytics output belongs to a fresh snapshot of the current table in storage order, not a persistent locator.",
+        "answer": 2,
+        "why": "Changing a score bound does not change ID-first candidates. ID 40 joins the score selection and also satisfies the ID interval, so both score candidate and final counts rise by one.",
         "tryit": "Change score_hi=90 to score_hi=100. Expect ID first=7 score first=6 final=5; explain which row becomes selected.",
         "prediction": "Which access order sends fewer actual candidates to the second predicate?",
         "input": "",
         "exampleTable": {
-          "caption": "Independent candidate sets, not timing measurements",
+          "caption": "Direct row-oracle candidates (storage order); actual ID-first range output is sorted by ID",
           "headings": [
-            "First predicate",
-            "Candidate IDs",
+            "Predicate",
+            "Oracle IDs (storage order unless canonical)",
             "Count"
           ],
           "rows": [
@@ -75,13 +77,14 @@ window.PART_NINE = {
         "expected": "ID estimate=9 score estimate=1 AUTO=score\nfull domains: ID=9 score=9 AUTO=ID",
         "walkthrough": "Width 61 saturates at n=9. Eleven of 101 scores gives ceil(99/101)=1, but the skewed fixture actually has five score candidates. Full domains both estimate nine. The tie rule makes the decision deterministic even though the estimate may be wrong.",
         "pitfall": "Subtracting arbitrary signed keys can overflow; validate positive bounds before widening. Do not report the estimate as the number of actual candidates.",
-        "question": "Does AUTO score-first prove that the score path is faster?",
+        "question": "For point ID [30,30] and score [80,90] on nine rows, what does AUTO choose?",
         "choices": [
-          "No. The proxy estimates candidate count, not total preparation or time.",
-          "Yes. Smaller estimated count is measured latency."
+          "ID estimate 1, score estimate 1; choose ID-first.",
+          "ID estimate 0, score estimate 1; choose ID-first.",
+          "ID estimate 1, score estimate 5; choose score-first."
         ],
         "answer": 0,
-        "why": "Pack/index, validation, copying, sorting and hardware behavior are outside this proxy.",
+        "why": "Inclusive point width is one; uniform score estimate ceil(99/101)=1. The deterministic tie chooses ID-first; actual candidate count five is not the estimate.",
         "tryit": "Change id_lo=20,id_hi=80 to id_lo=30,id_hi=30. Expect both estimates 1 and AUTO=ID; full domains remain 9,9. Design a skewed score fixture in the real project.",
         "prediction": "Predict the choice for point ID and for both full domains.",
         "input": ""
@@ -118,13 +121,14 @@ window.PART_NINE = {
         "expected": "30,7:90\n30,9:90\n50,7:90\n50,9:90\n60,2:80\n80,6:85\npairs=6 comparisons=20",
         "walkthrough": "Both left IDs 30 and 50 match both right IDs 7 and 9. There are four such pairs, plus one for score 80 and one for score 85. Four left rows times five right rows gives twenty pair comparisons.",
         "pitfall": "Grouping repeated scores into one row loses pair multiplicity. Compare exact left ID, right ID and score in canonical order, not just six matches.",
-        "question": "How many pairs arise from two matching rows on each side with the same score?",
+        "question": "After changing left ID 30 score from 90 to 88, what does the nested baseline return?",
         "choices": [
-          "Four.",
-          "Two."
+          "Six pairs; the left ID stays within the selected interval.",
+          "Four pairs and 18 comparisons; remove two nonmatching comparisons.",
+          "Four pairs, 20 comparisons: IDs 50↔7/9, 60↔2, 80↔6."
         ],
-        "answer": 0,
-        "why": "The equality join emits every matching combination, even when scores repeat.",
+        "answer": 2,
+        "why": "The four left and five right selected rows still produce 20 comparison candidates, but ID 30 no longer equals either right score 90.",
         "tryit": "Change only {30,90} to {30,88}. Expect 50,7:90; 50,9:90; 60,2:80; 80,6:85, pairs=4 comparisons=20. In the actual app update ID 30 instead of editing output.",
         "prediction": "List all six pairs before running.",
         "input": ""
@@ -136,13 +140,14 @@ window.PART_NINE = {
         "expected": "60,2:80\n80,6:85\n30,7:90\n30,9:90\n50,7:90\n50,9:90\npairs=6 run heads=4",
         "walkthrough": "The initial right 70 run is skipped; 80 and 85 each produce one pair. The equal 90 runs each have two rows, giving four pairs. This emission order differs from ID order. The actual operator canonicalizes all emitted pairs before successful publication.",
         "pitfall": "Advancing only one row on equality may omit the other matches. Binary search or a merge on unique key alone does not solve repeated score runs.",
-        "question": "What should happen after emitting the equal-score run product?",
+        "question": "In the sorted-run excerpt, change right score for ID 7 to 88. Which outcome is correct?",
         "choices": [
-          "Advance both complete runs and later canonicalize pair output.",
-          "Advance only the two head rows and treat the next equal scores as duplicates to discard."
+          "Four pairs, run-head comparisons 4; the 88 run counts as equal to 90.",
+          "Four pairs, run-head comparisons 5; skip the distinct score 88 run.",
+          "Six pairs, run-head comparisons 5; equal ID groups still match."
         ],
-        "answer": 0,
-        "why": "Each equal-score run is consumed once after all its row combinations are emitted.",
+        "answer": 1,
+        "why": "The new 88 run is lower than 90, so it is visited and skipped. Only right ID 9 remains in the equal 90 run, yielding two rather than four matches there.",
         "tryit": "Change right {7,90} to {7,88}; the score order remains sorted. Expect pairs 60,2:80; 80,6:85; 30,9:90; 50,9:90; pairs=4 run heads=5.",
         "prediction": "Which side advances first, and how many combinations does the final run emit?",
         "input": ""
@@ -154,13 +159,14 @@ window.PART_NINE = {
         "expected": "10,7:84\n20,6:100\n30,2:80\n40,2:80\nbuild=5 probes=16 pairs=4 index_slots=20",
         "walkthrough": "All four left rows map to bucket zero. Four of five right rows are in that chain, so sixteen candidate score comparisons produce four matches. The right score 88 collides with 80 but does not match. A new 80 row can add a pair for each matching left row; the actual join retains every matching right row then sorts pairs by ID. Its hash workspace is twenty size_t slots, not total memory.",
         "pitfall": "Overwriting one bucket head without linking its previous row loses duplicates and collisions. Accepting bucket equality alone emits false pairs; distinct scores share the bucket.",
-        "question": "When does a same-bucket candidate become a join result?",
+        "question": "Change right ID 9 from score 88 to 80. What changes in the hash probe?",
         "choices": [
-          "Only when the actual scores equal.",
-          "Immediately on hash bucket equality."
+          "Probe count remains 16, pairs rise from 4 to 6; bucket and chain sizes do not change.",
+          "Probe count rises to 18, pairs remain 4; the existing chain cannot store duplicates.",
+          "Probe count falls to 14, pairs rise to 6; equal bucket entries are merged."
         ],
         "answer": 0,
-        "why": "A bounded bucket partitions possible scores; equality must still be tested.",
+        "why": "Both 88 and 80 map to bucket 0, so candidate count stays 16. ID 9 now matches both score-80 left rows; both extra pairs are retained.",
         "tryit": "Change {9,88} to {9,80}. Expect two additional pairs, 30,9:80 and 40,9:80, each before its ID-2 match in raw chain order. Build and probe counts stay 5 and 16; pairs=6. The actual join canonicalizes the pairs.",
         "prediction": "Predict candidate probes and exact matching pairs, including collision-only score 88.",
         "input": "",
@@ -201,20 +207,21 @@ window.PART_NINE = {
         }
       },
       "4": {
-        "intro": "Named work counters identify different stages, not a common unit of time.",
-        "explanation": "For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
+        "intro": "Display previously observed reference work counts; compare distinct stages rather than a common unit of time.",
+        "explanation": "This runnable constant-display model uses previously observed counts, rather than measuring them. The actual independent caller and optional benchmark compute counts from real actions. For the actual six-pair fixture, the reference reports nested pair comparisons 20, merge run-head comparisons 4, row-sort comparisons 10 and pair-sort comparisons 12. Hash build rows, candidate equality probes, index-array bytes and canonical pair-sort comparisons describe additional distinct work. Neither comparison count includes full app preparation, validation, run membership tests, copying or hardware effects. The input limit is 16 rows per side and at most 256 output pairs; do not enlarge the actual DB_CAPACITY to create a benchmark. Revisit <a href=\"#/chapter/perf-method/1\">performance correctness before timing</a>. Use the optional native script only after exact row and pair identity checks, with 4,8,16 rows per side, fixed score bounds [25,75], balanced versus all-score-50 inputs, three rotating trials of 1000 actions. Separate fixture setup from whole actions; each actual selection rebuilds its own context. Do not subtract separate samples to invent join-only time. Implement this stage in your actual learner project at <a href=\"#/capstone/tinydb-checkpoint-eleven\">checkpoint 11</a>.",
         "code": "#include <stdio.h>\nint main(void) {\n    const size_t left=4,right=5,pairs=6;\n    const size_t heads=4,row_sort=10,pair_sort=12;\n    printf(\"selected=%zu,%zu pairs=%zu nested=%zu\\n\",\n        left,right,pairs,left*right);\n    printf(\"merge heads=%zu row sort=%zu pair sort=%zu\\n\",\n        heads,row_sort,pair_sort);\n    printf(\"maximum bounded pairs=%zu\\n\",(size_t)16*16);\n}\n",
         "expected": "selected=4,5 pairs=6 nested=20\nmerge heads=4 row sort=10 pair sort=12\nmaximum bounded pairs=256",
         "walkthrough": "The values are named observed logical counts from the known project fixture. Even though merge heads is 4 rather than 20, additional sorting work and output costs remain. The optional native benchmark uses C process CPU time, prints flags/target and repeat variation, not emulator hardware speed.",
         "pitfall": "A low run-head count alone cannot establish a faster path. A 16-row result is too small to justify a cache or bandwidth claim; the all-matching output itself has 256 pairs.",
-        "question": "Before comparing actual native actions, what must agree?",
+        "question": "For actual all-matching 16-by-16 selected rows, why can one merge run-head comparison not prove a speedup?",
         "choices": [
-          "All exact row and pair identities for the same input and bounds.",
-          "Only the advertised number of run-head comparisons."
+          "It eliminates output multiplicity, so only one pair is stored.",
+          "It still emits 256 pairs, sorts/copies and incurs other work; timings must compare verified whole actions.",
+          "Hash build and probes are always zero when the scores are identical."
         ],
-        "answer": 0,
-        "why": "Correctness and workload equality precede timing. Distinct counters describe different work.",
-        "tryit": "Use the observed full-match native fixture: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255. Predict nested=256. Explain why this still cannot prove a cache speedup.",
+        "answer": 1,
+        "why": "All matches must be emitted; runtime also includes actual selection, validation, copying, sorting and hash candidate checks where applicable. A single counter is not measured latency.",
+        "tryit": "Model the observed full-match native fixture by editing displayed constants: change left=4,right=5,pairs=6 to left=16,right=16,pairs=256; heads=1,row_sort=30,pair_sort=255. Predict nested=256. Explain why this still cannot prove a cache speedup. This changes the model values, not actual measured work; run the real project and optional benchmark to observe counts.",
         "prediction": "What is the maximum number of pairs from two completely matching 16-row results?",
         "input": ""
       }
