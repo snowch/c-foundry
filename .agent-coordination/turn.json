@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 177,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "review-2026-12-04T17:12:28.006Z",
   "role": "review",
   "started_at": "2026-12-04T17:12:28.006Z",
-  "heartbeat_at": "2026-12-04T17:12:28.006Z",
-  "expires_at": "2026-12-04T17:32:28.006Z",
-  "finished_at": null,
-  "outcome": "Review active",
+  "heartbeat_at": "2026-12-04T17:15:04.800Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T17:15:04.800Z",
+  "outcome": "#139 and #140 integrated heads independently re-approved after verifying previous approval ancestry, current-main ancestry and exact incoming blob identity; #141 new bounded archive test independently approved after full source and actual hosted guest-upload log review. No merges: #139 SIMD applications Clang timeout before mapping stage, #139/#140 macOS exchange cancelled, #141 macOS portability cancelled/exchange skipped, other guest gates still active. #138 main deployment skipped following zero-step macOS cancellation; requested one targeted job retry after verifying exact current main and completed run, verified run queued. No source changes or gate bypass. #13 remains open; three slots occupied.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -93,7 +93,14 @@
     "https://github.com/snowch/c-foundry/actions/runs/47377346960",
     "https://github.com/snowch/c-foundry/pull/141",
     "https://github.com/snowch/c-foundry/pull/141#issuecomment-7417962421",
-    "https://github.com/snowch/c-foundry/actions/runs/47379843610"
+    "https://github.com/snowch/c-foundry/actions/runs/47379843610",
+    "https://github.com/snowch/c-foundry/pull/139#issuecomment-7418644422",
+    "https://github.com/snowch/c-foundry/pull/140#issuecomment-7418649848",
+    "https://github.com/snowch/c-foundry/pull/141#issuecomment-7418651675",
+    "https://github.com/snowch/c-foundry/actions/runs/47377334350/job/145199961011",
+    "https://github.com/snowch/c-foundry/actions/runs/47379843610/job/145204667241",
+    "https://github.com/snowch/c-foundry/actions/runs/47373758920/job/145183292081",
+    "https://github.com/snowch/c-foundry/actions/runs/47373758920/attempts/2"
   ],
   "recovery_history": [
     {
@@ -115,5 +122,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T17:12:28.006Z"
+  "updated_at": "2026-12-04T17:15:04.800Z"
 }
