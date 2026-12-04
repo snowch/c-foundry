@@ -177,9 +177,18 @@
       if($(id).textContent!==value)$(id).textContent=value;
     $('tests-pane').dataset.checkState=checkPhase;
   }
+  function clearCheckToast(){
+    const notice=$('toast');
+    if(/^(Output checks passed|Earlier output checks passed)/.test(notice.textContent)){
+      clearTimeout(toastTimer);notice.hidden=true;
+    }
+  }
   function draftChanged(){
     if(hasOutput)outputContext('This result used earlier code or input. Choose Run code to run your current draft.');
-    if(checkPhase!=='unchecked'&&checkPhase!=='running')checkPhase='stale';
+    if(checkPhase!=='unchecked'&&checkPhase!=='running'){
+      checkPhase='stale';clearCheckToast();
+      if($('engine-status').textContent==='Practice checks finished')$('engine-status').textContent='Previous practice check';
+    }
     renderCheckState();
   }
   function checkStopped(){
@@ -296,7 +305,7 @@
     $('lesson-title').textContent=l.title;$('lesson-concept').textContent=l.concept;
     $('lesson-body').innerHTML=l.body;$('lesson-detail').innerHTML=l.detail;$('lesson-task').innerHTML=l.task;$('lesson-hint').textContent=l.hint;
     $('sample-input').textContent=l.input||'(no input)';$('expected-output').textContent=l.tests[0].expected;
-    checkPhase='unchecked';checkCounts=null;checkSignature=null;renderCheckState();
+    clearCheckToast();checkPhase='unchecked';checkCounts=null;checkSignature=null;renderCheckState();
     renderSourceTabs();$('stdin').value=state.inputs[l.id]??l.input;
     $('undo-replace-button').hidden=!state.replacements[l.id];
     $('input-dot').textContent=$('stdin').value?'•':'';$('lesson-counter').innerHTML=`<a href="#/chapter/${chapter.id}">Chapter ${chapter.number}: ${escape(chapter.title)}</a>`;
@@ -446,7 +455,7 @@
     $('engine-status').textContent='Preparing compiler…';$('output').className='';
     if(!hasOutput)$('output').textContent='Preparing the local C compiler…';
     if(check){
-      checkPhase='running';checkCounts=null;checkSignature=draftSignature();
+      clearCheckToast();checkPhase='running';checkCounts=null;checkSignature=draftSignature();
       $('test-results').textContent='Compiling and running the checks…';renderCheckState();
     }else if(runLesson.isExample){
       checkPhase='unchecked';checkCounts=null;

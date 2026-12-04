@@ -61,6 +61,7 @@ exports.checkCollectionTransfer=async function(browser,url){
    assert.ok(edited.includes(task.wrong[0]));const wrong=edited.replace(...task.wrong);await editor.fill(wrong);
    await expect(header).toHaveText('Earlier output check passed · Current draft not checked');
    await expect(testContext).toContainText('Current draft not checked');await expect(pane).toHaveAttribute('data-check-state','stale');
+   await expect(page.locator('#toast')).toBeHidden();await expect(page.locator('#engine-status')).toHaveText('Previous practice check');
    await expect(count).toHaveText(task.cases+'/'+task.cases+' previous');
    await expect(page.locator('.test-row.pass')).toHaveCount(task.cases);
    assert.notEqual(await page.locator('.test-row.pass').first().evaluate(e=>getComputedStyle(e).color),currentColor);
