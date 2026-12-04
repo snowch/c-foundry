@@ -1,4 +1,197 @@
 window.PART_NINE = {
+  "columnar-pipeline": {
+    "intro": "Compose the existing copied-column threshold operator into an inclusive score range. Work from actual TinyDB checkpoint 9, not a new database. These runnable bounded illustrations isolate individual operator stages; the checkpoint uses the real column.c and assembled application.",
+    "outcomes": [
+      "Compose two threshold masks without attempting a threshold outside the score domain.",
+      "Gather stable row identities from live lanes in their original order.",
+      "Use an independent row-first oracle to check the composed result."
+    ],
+    "topics": {
+      "1": {
+        "intro": "An inclusive interval is an intersection of two predicates.",
+        "explanation": "The nine actual checkpoint-9 scores in storage order are 90, 20, 90, 0, 100, 80, 79, 85, 80. In checkpoint 9 a mask marks score >= threshold, with bit 0 representing the first lane. For [lo,hi], intersect the lower mask with the complement of >=hi+1. When hi=100, no valid row is above it; set the excluded mask to zero. Both masks refer to the same copied snapshot. This small illustration computes those masks in portable C; your actual project calls the previously implemented guarded column filter for each bound. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\nunsigned threshold(const int *scores, size_t lanes, int bound) {\n    unsigned mask=0;\n    for(size_t j=0;j<lanes;++j)\n        if(scores[j]>=bound) mask|=1u<<j;\n    return mask;\n}\nint main(void) {\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    const int lo=80, hi=90;\n    for(size_t base=0;base<9;base+=4) {\n        size_t lanes=9-base<4?9-base:4;\n        unsigned lower=threshold(scores+base,lanes,lo);\n        unsigned above=hi<100?threshold(scores+base,lanes,hi+1):0;\n        printf(\"%u & ~%u = %u\\n\",lower,above,lower & ~above);\n    }\n}\n",
+        "expected": "5 & ~0 = 5\n11 & ~1 = 10\n1 & ~0 = 1",
+        "walkthrough": "The second batch starts at index 4. Its score 100 (bit 0) satisfies the lower predicate but is excluded by the upper bound. The final batch has one live lane. The lower mask bounds the complement to valid lanes.",
+        "pitfall": "Using >=hi instead of >=hi+1 loses upper-bound equality. A complement alone has bits for nonexistent lanes.",
+        "question": "Why is the upper filter skipped when hi=100?",
+        "choices": [
+          "Every valid score is at most 100; there is no excluded row.",
+          "A threshold of 101 is part of the accepted filter domain."
+        ],
+        "answer": 0,
+        "why": "The existing filter only accepts thresholds 0..100. The logically empty excluded mask represents the upper condition at the maximum.",
+        "tryit": "Change hi from 90 to 100. Expect 5 & ~0 = 5, 11 & ~0 = 11, 1 & ~0 = 1. Explain why the 100 row returns.",
+        "prediction": "Which batches have an upper-exclusion bit for [80,90]?",
+        "input": "",
+        "exampleTable": {
+          "caption": "Four logical lanes per batch; the final batch has one lane",
+          "headings": [
+            "Base",
+            "Scores",
+            ">=80",
+            ">=91",
+            "Range"
+          ],
+          "rows": [
+            [
+              "0",
+              "90,20,90,0",
+              "5",
+              "0",
+              "5"
+            ],
+            [
+              "4",
+              "100,80,79,85",
+              "11",
+              "1",
+              "10"
+            ],
+            [
+              "8",
+              "80",
+              "1",
+              "0",
+              "1"
+            ]
+          ]
+        }
+      },
+      "2": {
+        "intro": "A mask is not yet the selected records.",
+        "explanation": "Each batch mask is relative to its own base. Visit live lanes in ascending order, reconstruct base+lane, and copy the ID from that position. Equal scores do not combine rows; each ID is distinct. The fixed mask fixture here is the preceding lesson’s [80,90] output. In the actual checkpoint compute masks rather than hardcoding them. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\nint main(void) {\n    const int ids[]={30,10,50,20,40,60,70,80,90};\n    const unsigned masks[]={5,10,1};\n    size_t count=0;\n    for(size_t base=0;base<9;base+=4) {\n        size_t lanes=9-base<4?9-base:4;\n        for(size_t lane=0;lane<lanes;++lane) {\n            if(!(masks[base/4] & (1u<<lane))) continue;\n            size_t index=base+lane;\n            printf(\"%zu:%d \",index,ids[index]);\n            ++count;\n        }\n    }\n    printf(\"\\ncount=%zu\\n\",count);\n}\n",
+        "expected": "0:30 2:50 5:60 7:80 8:90 \ncount=5",
+        "walkthrough": "Mask 10 is binary 1010, so lanes 1 and 3 in the second batch select global indices 5 and 7. The third mask selects index 8. These copied IDs retain storage order, not sorted ID order.",
+        "pitfall": "Using lane instead of base+lane repeats the first four positions. Iterating all four lanes in a tail can read past the logical rows.",
+        "question": "If batch base is 4 and lane is 3, which global index is selected?",
+        "choices": [
+          "7",
+          "3"
+        ],
+        "answer": 0,
+        "why": "The lane index is relative to this batch, not the start of storage.",
+        "tryit": "Change masks to {7,10,1}, simulating the fresh update of ID 10 to score 88. Expect 0:30 1:10 2:50 5:60 7:80 8:90 and count=6.",
+        "prediction": "Predict each index and ID before running.",
+        "input": ""
+      },
+      "3": {
+        "intro": "Test the result using a different algorithm, not a second run of the same operator.",
+        "explanation": "The independent checkpoint caller walks the actual DbTable.rows directly. In this small excerpt the copied expected indices are the mask-gather result from the previous example. The row-first selection uses the direct inequalities >=lo and <=hi and compares order as well as count. A matching sum alone cannot establish correct membership or storage order. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\nint main(void) {\n    const int scores[]={90,20,90,0,100,80,79,85,80};\n    const size_t observed[]={0,2,5,7,8};\n    size_t expected[9],count=0;\n    for(size_t i=0;i<9;++i)\n        if(scores[i]>=80 && scores[i]<=90) expected[count++]=i;\n    int matches=count==sizeof observed/sizeof observed[0];\n    for(size_t i=0;matches && i<count;++i)\n        if(expected[i]!=observed[i]) matches=0;\n    printf(\"row_count=%zu ordered_match=%d\\n\",count,matches);\n}\n",
+        "expected": "row_count=5 ordered_match=1",
+        "walkthrough": "The loop does not rely on masks or the column filter. The hand-supplied result here is compared against independently determined global positions. The actual caller observes real collaborator calls and sweeps all 5151 valid range pairs in both modes.",
+        "pitfall": "Comparing sets or total counts would miss reordered IDs. Reusing the mask builder to construct expected masks can reproduce the same bug.",
+        "question": "What distinguishes this oracle from rerunning the column pipeline?",
+        "choices": [
+          "It visits original rows and evaluates both inequalities directly.",
+          "It asks the same mask function to generate expected output."
+        ],
+        "answer": 0,
+        "why": "Independent algorithm and input representation reduce shared mistakes.",
+        "tryit": "Change observed to {2,0,5,7,8}; expect row_count=5 ordered_match=0. Membership and sum would still agree, but storage order does not.",
+        "prediction": "Would swapping equal-score positions be detected?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Design and test ordered range selection before reducing scores.",
+      "tasks": [
+        "Predict and run the [80,90] and [80,100] mask illustrations; derive the live indices and IDs without sorting.",
+        "Change the independent oracle observed list to reorder equal-score rows; compare count and ordered_match.",
+        "Read analytics.h and start the real analytics.c in your existing nine-module learner tree. Compose actual db_column_filter calls for the lower and upper conditions; skip the invalid 101 threshold.",
+        "Use the next chapter to add aggregates and fresh application action before expecting the full checkpoint command to pass."
+      ],
+      "checks": [
+        "The range masks must preserve upper equality, exclude scores above hi and zero nonexistent tail bits.",
+        "The row-first oracle must detect a reordered selection even when count and sum are unchanged.",
+        "The full project is intentionally unfinished until the next practice; do not mark completion just for running a reference."
+      ],
+      "example": "columnar-pipeline-3"
+    }
+  },
+  "columnar-aggregates": {
+    "intro": "Reduce selected scores to count, sum, extrema and explicit empty state, then connect a fresh action to the same assembled app. Interpret the bounded work without inferring physical hardware speed.",
+    "outcomes": [
+      "Compute unsigned aggregates over selected scores and distinguish empty from zero.",
+      "Compare old copied snapshot and fresh typed app action after a real table edit.",
+      "Count logical workload separately from setup, validation and physical measurement."
+    ],
+    "topics": {
+      "1": {
+        "intro": "Only selected rows contribute to aggregates.",
+        "explanation": "Use the mask-gather indices from the first chapter to reduce unsigned scores. The maximum valid sum is 16*100=1600, which fits unsigned int on every conforming C17 implementation. Track whether the first selected row has initialized min and max; an empty result has has_rows false and zero extrema by this API, not SQL NULL semantics. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\n#include <stdbool.h>\nint main(void) {\n    const unsigned scores[]={90,20,90,0,100,80,79,85,80};\n    const size_t selected[]={0,2,5,7,8};\n    size_t count=5;\n    unsigned sum=0,min=0,max=0;\n    bool has_rows=false;\n    for(size_t j=0;j<count;++j) {\n        unsigned x=scores[selected[j]];\n        sum+=x;\n        if(!has_rows || x<min) min=x;\n        if(!has_rows || x>max) max=x;\n        has_rows=true;\n    }\n    printf(\"count=%zu sum=%u min=%u max=%u has_rows=%d\\n\",\n           count,sum,min,max,has_rows);\n}\n",
+        "expected": "count=5 sum=425 min=80 max=90 has_rows=1",
+        "walkthrough": "The first selected row initializes both extrema to 90. Later rows lower the minimum to 80. Repeated scores contribute once per selected row.",
+        "pitfall": "Starting min at zero and never initializing it from a first selected row yields an incorrect minimum for positive scores. A nonempty zero-score result and an empty result have the same numeric extrema but different presence.",
+        "question": "What distinguishes a single selected score 0 from no selected scores?",
+        "choices": [
+          "Count and has_rows.",
+          "Sum and numeric extrema alone."
+        ],
+        "answer": 0,
+        "why": "The explicit presence flag distinguishes empty selection from a valid zero-valued row.",
+        "tryit": "Change count=5 to count=0 and expect count=0 sum=0 min=0 max=0 has_rows=0. Then use selected[]={3} and count=1 to produce the zero-score row with has_rows=1.",
+        "prediction": "What are min and max before and after the first selected score?",
+        "input": ""
+      },
+      "2": {
+        "intro": "A new action must observe the actual current table, while an owned copy retains older values.",
+        "explanation": "This value-copy illustration models just two fields of the actual snapshot ownership; the full project uses DbApp.table and copies all active IDs and scores with validation. In the real test the app inserts nine rows through its established SQL grammar, retains an owned snapshot, updates ID 10 via db_update, then compares old and fresh range results independently. This is not new SQL or a concurrent snapshot protocol. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\ntypedef struct { int id; int score; } CopiedField;\nint main(void) {\n    CopiedField live={10,20};\n    CopiedField retained=live;\n    live.score=88;\n    CopiedField fresh=live;\n    printf(\"retained %d:%d selected=%d\\n\",retained.id,retained.score,\n           retained.score>=80 && retained.score<=90);\n    printf(\"fresh %d:%d selected=%d\\n\",fresh.id,fresh.score,\n           fresh.score>=80 && fresh.score<=90);\n}\n",
+        "expected": "retained 10:20 selected=0\nfresh 10:88 selected=1",
+        "walkthrough": "The earlier copy still stores 20. The new copy stores 88 and adds this row to the accepted range, increasing count from five to six and sum from 425 to 513 in the full project.",
+        "pitfall": "A borrowed row pointer is not an owned snapshot. A fresh app action must recopy the current table, rather than retain a static snapshot.",
+        "question": "After editing the table, what should happen to a previous owned snapshot?",
+        "choices": [
+          "It remains unchanged; a new app action takes a fresh copy.",
+          "It changes automatically to refer to the updated live table."
+        ],
+        "answer": 0,
+        "why": "The snapshot owns copied values independent of the live table.",
+        "tryit": "Change live.score=88 to live.score=100. Expect fresh 10:100 selected=0: it satisfies >=80 but is above 90. Complete the actual checkpoint and compare the retained and fresh action result.",
+        "prediction": "Predict whether ID 10 joins [80,90] after its update.",
+        "input": ""
+      },
+      "3": {
+        "intro": "Count bounded source-level work before interpreting performance.",
+        "explanation": "The composed analytics scans the existing column twice when hi<100; each filter also validates and gathers, so the threshold count is not all work. The final gather visits live lanes and reduces selected scores. A row oracle walks rows directly, potentially short-circuiting comparisons. A logical payload estimate includes copied IDs and int32_t scores, not padding, names, validation, cache lines or actual memory traffic. With 16 rows at most, the project cannot establish physical cache or bandwidth improvement. Implement this stage in the existing learner project at <a href=\"#/capstone/tinydb-checkpoint-ten\">checkpoint 10</a>.",
+        "code": "#include <stdio.h>\n#include <stdint.h>\nint main(void) {\n    const size_t rows=9,selected=5;\n    const int hi=90;\n    const size_t calls=hi<100?2:1;\n    printf(\"rows=%zu filter_calls=%zu logical_threshold_tests=%zu\\n\",\n           rows,calls,rows*calls);\n    printf(\"mask_intersections=%zu lane_checks=%zu reductions=%zu\\n\",\n           (rows+3)/4,rows,selected);\n    printf(\"payload_elements=%zu\\n\",2*rows);\n}\n",
+        "expected": "rows=9 filter_calls=2 logical_threshold_tests=18\nmask_intersections=3 lane_checks=9 reductions=5\npayload_elements=18",
+        "walkthrough": "These are source-level counts for the known fixture, not measured instructions. A compiler with 4-byte int and int32_t copies 72 logical bytes for the 18 elements. The real pipeline also pays validation, copies and intermediate collection.",
+        "pitfall": "A four-lane mask does not mean the operation runs four times faster. An emulator or tiny working set provides no physical bandwidth or cache conclusion.",
+        "question": "Can these counts tell you the physical speedup of the composed pipeline?",
+        "choices": [
+          "No; they omit real work and hardware effects.",
+          "Yes; the number of comparisons equals cycles."
+        ],
+        "answer": 0,
+        "why": "The prior performance chapters distinguish correctness, controlled measurement, setup, compiler and physical target. Counts only describe a defined workload.",
+        "tryit": "Change hi=90 to hi=100 and selected=5 to selected=6. Expect filter_calls=1 logical_threshold_tests=9, mask_intersections=3 lane_checks=9 reductions=6, payload_elements=18. Explain why the mask intersection count does not change.",
+        "prediction": "How many source-level threshold comparisons disappear at hi=100?",
+        "input": ""
+      }
+    },
+    "practicePlan": {
+      "goal": "Extend your actual learner-owned TinyDB with filtered aggregates and a fresh app action.",
+      "tasks": [
+        "Run the aggregate example for empty and one selected zero score; distinguish has_rows.",
+        "Open native/projects/tinydb/ANALYTICS.md and implement analytics.c in your own tree, retaining all nine prior modules.",
+        "Use db_column_snapshot on the current app each invocation; compare the retained and fresh range with the independent caller.",
+        "Run make project PROJECT=tinydb-analytics in Browser Linux. Initial learner failure is expected. Read the caller, fix your source, rerun, and export analytics.c plus the full ten-module archive."
+      ],
+      "checks": [
+        "Expect range [80,90] count 5 sum 425 min 80 max 90; after actual score 88 update the fresh count is 6 and sum is 513 while old snapshot is unchanged.",
+        "All 5151 valid ranges in both modes and every capacity must agree with the row oracle. Invalid arguments and either failed collaborator call must preserve the prior result.",
+        "Separate copied payload and work counts from physical timings, and restore all ten edited modules before deleting a backup."
+      ],
+      "example": "columnar-aggregates-3",
+      "command": "make project PROJECT=tinydb-analytics",
+      "workspace": "native/projects/tinydb"
+    }
+  },
   "multi-client": {
     "intro": "Serialize requests from distinct client sessions through a bounded copied-value queue and one state owner. Verify identities and execution replies, protect transaction ownership, and distinguish blocking, immediate rejection, timeout and duplicate-request policies. These are bounded native or inline in-memory models, not a network server or durable acknowledgement protocol.",
     "outcomes": [

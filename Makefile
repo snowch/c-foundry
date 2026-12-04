@@ -58,6 +58,7 @@ check-projects:
 	$(MAKE) project PROJECT=tinydb-recovery REFERENCE=1
 	$(MAKE) project PROJECT=tinydb-app REFERENCE=1
 	$(MAKE) project PROJECT=tinydb-column REFERENCE=1
+	$(MAKE) project PROJECT=tinydb-analytics REFERENCE=1
 	python3 tools/check_tinydb_project.py --compiler '$(CC)'
 	python3 tools/check_tinydb_query.py --compiler '$(CC)'
 	python3 tools/check_tinydb_persistence.py --compiler '$(CC)'
@@ -67,6 +68,7 @@ check-projects:
 	python3 tools/check_tinydb_recovery.py --compiler '$(CC)'
 	python3 tools/check_tinydb_app.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
 	python3 tools/check_tinydb_column.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
+	python3 tools/check_tinydb_analytics.py --compiler '$(CC)' $(if $(filter 1,$(SANITIZE)),--sanitize,)
 
 check-part2:
 	python3 tools/check_examples.py --part 2 --compiler '$(CC)'

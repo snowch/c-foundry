@@ -40,7 +40,7 @@ async function layout(page){
    'Build on TinyDB checkpoints 1–8 (Parts 5–6), concurrency (Part 8), SIMD (Part 9) and performance experiments (Part 10). Start with the copied-column checkpoint.'
   ];
   assert.deepEqual(parts.slice(8).map(p=>[p.title,p.ids.length,p.ids[0]]),[
-   ['SIMD programming in C',15,'simd-lanes/1'],['Performance engineering',13,'perf-method/1'],['Advanced TinyDB',18,'richer-queries/1']
+   ['SIMD programming in C',15,'simd-lanes/1'],['Performance engineering',13,'perf-method/1'],['Advanced TinyDB',24,'columnar-pipeline/1']
   ]);
   const metrics=[];fs.mkdirSync('test-results',{recursive:true});
   for(const theme of ['light','dark'])for(const width of [320,390,768,820,1280,1440]){

@@ -237,3 +237,14 @@ for variant, defines in [('automatic', ('DB_COLUMN_REQUIRE_REFERENCE_PATH',)),
     with tempfile.TemporaryDirectory(prefix='c foundry column ') as work:
         assert 'PASS TinyDB checkpoint 9' in run(column, cwd=work)
 print('PASS TinyDB nine-module copied column journey, auto and forced portable')
+
+analytics_sources = replay_sources + [tinydb / '.reference' / 'app.c',
+    tinydb / 'analytics-column-observer.c', tinydb / '.reference' / 'analytics.c',
+    tinydb / 'analytics-tests.c']
+for variant, defines in [('automatic', ('DB_COLUMN_REQUIRE_REFERENCE_PATH',)),
+                         ('forced-portable', ('DB_COLUMN_REQUIRE_REFERENCE_PATH', 'DB_COLUMN_FORCE_PORTABLE'))]:
+    analytics = compile_sources('tinydb-ten-module-analytics-'+variant, analytics_sources,
+                               defines=defines, includes=[tinydb / '.reference', tinydb])
+    with tempfile.TemporaryDirectory(prefix='c foundry analytics ') as work:
+        assert 'PASS TinyDB checkpoint 10' in run(analytics, cwd=work)
+print('PASS TinyDB ten-module composed analytics, auto and forced portable')
