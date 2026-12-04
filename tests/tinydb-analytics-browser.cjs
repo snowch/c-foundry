@@ -74,7 +74,17 @@ const cases={
   await page.goto(url+'#/capstone/tinydb-checkpoint-ten');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await page.locator('#app-status-open').click();await page.locator('#download-update').click();await expect(page.locator('#version-status')).toContainText('Downloaded and ready',{timeout:120000});
   await page.locator('#app-status-close').click();await context.setOffline(true);await page.reload();await expect(page.locator('#tinydb-checkpoint-ten')).toBeFocused();
-  await open();await expect(editor).toHaveValue(changed);assert.deepEqual(errors,[]);
+  await open();await expect(editor).toHaveValue(changed);
+  await page.goto(url+'#/chapter/columnar-aggregates/practice');
+  await expect(page.locator('.practice-content')).toBeVisible();
+  await expect(page.locator('.launch-command')).toHaveText('make project PROJECT=tinydb-analytics');
+  // The practice uses the same saved inline draft as its last lesson.
+  const practiceEditor=page.locator('#editor');
+  await expect(practiceEditor).toHaveValue(fs.readFileSync('native/examples/columnar-aggregates-3.c','utf8').replace('hi=90','hi=100').replace('selected=5','selected=6'));
+  await page.locator('#run-button').click();await page.waitForFunction(()=>!document.querySelector('#editor').readOnly);
+  assert.equal(await page.locator('#engine-status').textContent(),'Run finished');
+  assert.equal((await page.locator('#output').textContent()).trim(),cases['columnar-aggregates/3'][2]);
+  assert.deepEqual(errors,[]);
   await context.close();console.log('PASS checkpoint 10 responsive keyboard/touch folded predictions, source editor, exact export, verified offline draft');
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
 })().catch(error=>{console.error(error);process.exitCode=1});
