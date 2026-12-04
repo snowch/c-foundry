@@ -58,7 +58,7 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(await page.locator(".compact-part-link").count(), parts.length);
     await page.locator(".compact-part-link").first().focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator("#foundry-lab-page h1")).toBeFocused();
+    await expect(page.locator("#course-catalogue h1")).toBeFocused();
     for (let part = 0; part < parts.length; part++) {
       await go("#/part/" + (part + 1));
       await expect(
@@ -195,8 +195,9 @@ const { chromium, expect } = require("playwright/test"),
     assert.equal(await page.locator('.outline-part[open] .outline-chapter[open]').count(),1);
     await expect(page.locator('.outline-part[open] .outline-chapter[open] summary')).toContainText('Values, types, and expressions');
     const eighth=page.locator('[data-outline-part="8"] > summary');
+    if(await eighth.isHidden())await page.locator('.outline-part[open] .contents-all-parts').click();
     await eighth.click();
-    await expect(eighth).toBeFocused();
+    await expect(page.locator('.outline-part[open] .contents-all-parts')).toBeFocused();
     await expect(page.locator('.outline-part[open] .outline-part-overview')).toHaveAttribute('href','#/part/8');
     assert.equal(new URL(page.url()).hash, "#/chapter/first-program/1");
     await expect(page.locator("#editor")).toHaveValue(

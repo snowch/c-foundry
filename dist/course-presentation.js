@@ -223,7 +223,7 @@
   const chapterLabel = (c) => "Chapter " + c.number + ": " + c.title;
   function hub() {
     const current = route(),
-      isHub = current.segments[0] === "course",
+      isHub = current.segments[0] === "course" && current.segments[1] !== "contents",
       isPart = ["part", "lab"].includes(current.segments[0]) && current.part;
     cover.hidden = !isHub;
     choices.hidden = !isHub;
@@ -279,7 +279,7 @@
         ? document.activeElement.closest(".compact-part-link")?.getAttribute("href")
         : null;
       grid.className = "foundry-lab-grid compact-part-grid";
-      grid.innerHTML = foundryHub.cards(courseParts, done, {compact: true});
+      grid.innerHTML = foundryHub.cards(courseParts.map(part=>({...part,href:contentsPath+"/"+part.id})), done, {compact: true});
       if (focusedHref) [...grid.querySelectorAll(".compact-part-link")]
         .find(link => link.getAttribute("href") === focusedHref)?.focus({preventScroll:true});
       $("hub-count").innerHTML =
@@ -306,6 +306,41 @@
   window.refreshFoundryHub = hub;
   const contents = $("course-contents");
   const outlineParts = [], outlineChapters = [], outlineSteps = [], outlineOverviews = [];
+  const catalogue = document.createElement("section");
+  catalogue.id = "course-catalogue";
+  catalogue.hidden = true;
+  $("curriculum-view").prepend(catalogue);
+  const contentsPath = "#/course/contents";
+  const catalogueRoute = () => location.hash.split("/").slice(0,3).join("/") === contentsPath;
+  const narrow = matchMedia("(max-width:680px)");
+  const allReadings = courseParts.flatMap(part => part.lessons);
+  function selectedPart() {
+    return contents.querySelector(".outline-part[open]");
+  }
+  function setChapterLocation() {
+    if (!catalogueRoute()) return;
+    const part = selectedPart();
+    const chapter = part?.querySelector(".outline-chapter[open]");
+    const path = contentsPath + (part ? "/" + part.dataset.outlinePart : "") +
+      (chapter ? "/" + chapter.dataset.outlineChapter : "");
+    if (location.hash !== path) history.pushState(null, "", path);
+  }
+  function clearSearch() {
+    $("contents-search").value = "";
+    $("contents-results").replaceChildren();
+    $("contents-results").hidden = true;
+    contents.querySelector(".course-part-list").hidden = false;
+  }
+  function searchLessons() {
+    const query = $("contents-search").value.trim().toLowerCase();
+    if (!query) { clearSearch(); return; }
+    const matches = allReadings.filter(lesson => lesson.title.toLowerCase().includes(query));
+    const results = $("contents-results");
+    contents.querySelector(".course-part-list").hidden = true;
+    results.hidden = false;
+    results.innerHTML = '<p role="status">' + matches.length + ' matching lessons</p>' +
+      matches.map(lesson => `<a href="${lesson.href}"><span>${escape(lesson.title)}</span><small>Part ${lesson.chapter.part + 1} · Ch ${lesson.chapter.number} · ${escape(lesson.chapter.title)}</small></a>`).join("");
+  }
   function close() {
     button.setAttribute("aria-expanded", "false");
     contents.hidden = true;
@@ -317,15 +352,18 @@
     // Native disclosure groups keep one part and one chapter per part open.
     // All parts are generated from the same curriculum as the landing tiles.
     contents.innerHTML =
-      `<div class="parts-map-heading"><h2 id="parts-map-title" tabindex="-1">All ${courseParts.length} parts</h2><p id="course-row-progress" role="status"></p></div><div class="course-part-list">${courseParts.map(p=>`
-        <details class="outline-part" name="course-parts" data-outline-part="${p.id}">
+      `<header class="contents-cover"><div><h1 tabindex="-1">Course contents</h1><p>${courseParts.length} parts · ${courseParts.reduce((n,p)=>n+p.chapters.length,0)} chapters · ${allReadings.length} lessons</p></div><a class="contents-resume" href="#/chapter/first-program/1">Start first lesson</a></header>
+      <div class="contents-search-row"><label class="contents-search"><span class="sr-only">Search lesson titles</span><input type="search" id="contents-search" placeholder="Search lesson titles"></label></div><section id="contents-results" aria-label="Lesson search results" hidden></section>
+      <div class="parts-map-heading"><h2 id="parts-map-title" tabindex="-1">All parts</h2><p id="course-row-progress" role="status"></p></div><div class="course-part-list" style="--part-count:${courseParts.length}">${courseParts.map(p=>`
+        <details class="outline-part" name="course-parts" data-outline-part="${p.id}" style="--part-row:${p.number}">
           <summary><span class="outline-part-number"><span class="sr-only">Part </span>${p.number}</span><span class="outline-part-title">${escape(p.title)}<small></small></span>${materialSymbol('expand_more')}</summary>
-          <div class="outline-part-body"><div class="outline-detail-heading"><h3>Part ${p.number} · ${escape(p.title)}</h3><a class="outline-part-overview" href="${p.href}">Part overview</a></div>
-          <div class="course-chapter-list">${p.chapters.map(c=>{
+          <div class="outline-part-body"><button type="button" class="contents-all-parts">All parts</button><p class="contents-kicker">Part ${p.number} of ${courseParts.length}</p><div class="outline-detail-heading"><h3>${escape(p.title)}</h3><a class="outline-part-overview" href="${p.href}">Part overview</a></div>
+          <p class="contents-scope">${p.chapters.length} chapters · ${p.lessons.length} lessons</p><h4 class="contents-kicker">Chapters</h4><div class="course-chapter-list">${p.chapters.map(c=>{
             const chapter=COURSE.chapters.find(ch=>ch.id===c.id);
-            return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
+            return `<details class="outline-chapter" name="course-chapters-${p.id}" data-outline-chapter="${escape(c.id)}"><summary><span class="outline-chapter-number" aria-hidden="true">Ch ${c.number}</span><span class="outline-chapter-title">${escape(c.title)}<small></small></span><span class="chapter-length">${c.lessons.length} lessons</span>${materialSymbol('expand_more')}</summary><div class="outline-chapter-body"><ol>${c.lessons.map(l=>outlineStep(l,l.number)).join('')}${authoredLessons.practices(chapter).map(p=>outlineStep(p,null,true)).join('')}</ol>${chapterModels(chapter)}<a class="outline-chapter-overview" href="${c.href}">Chapter overview ${materialSymbol('chevron_right')}</a></div></details>`;
           }).join('')}</div></div>
         </details>`).join('')}</div>` + learningPathHtml() + `<details class="outline-workspaces"><summary>Independent workspaces</summary><p><a href="#/workspace">Command workspace</a> keeps files for independent C programs. <a href="#/linux">Browser Linux</a> provides the terminal and native tools.</p></details>`;
+    $("contents-search").oninput = searchLessons;
     const partNodes = [...contents.querySelectorAll('.outline-part')];
     courseParts.forEach((part,i)=>{
       const node=partNodes[i];
@@ -351,6 +389,7 @@
     const current=route();
     if(!outlineParts.length){initializeOutline();reset=true;}
     if(reset) {
+      clearSearch();
       for(const {part,node} of outlineParts){
         node.open=part===current.part;
         const summary=node.querySelector('summary');
@@ -367,6 +406,11 @@
           group.open=active&&[...group.querySelectorAll('[data-path-destination]')].some(a=>a.getAttribute("href")===location.hash);
       }
     }
+    const target=foundryHub.destination(allReadings,done,last());
+    const resume=contents.querySelector(".contents-resume");
+    const legacy=!last() && initialContinue && initialResume?.startsWith("#/lesson/");
+    resume.href=legacy?initialResume:target.lesson.href;
+    resume.textContent=legacy?"Resume exercise":({Start:"Start first lesson",Continue:"Resume lesson",Review:"Review lessons"})[target.label];
     const scoped=current.part?current.part.lessons:courseParts.flatMap(p=>p.lessons);
     const progress=(current.part?"Part "+current.part.number:"Course")+
       " progress: "+scoped.filter(l=>done(l.id)).length+" / "+scoped.length+" lessons marked complete";
@@ -395,16 +439,33 @@
     contents.hidden = false;
     outline();
   }
+  function enterCatalogue() {
+    location.hash = contentsPath;
+  }
   button.onclick = () => contents.hidden ? openContents() : close();
-  $("course-outline-button").onclick = () => {
-    openContents();
-    $("parts-map-title").focus({preventScroll:true});
-    row.scrollIntoView({block:"start"});
-  };
-  $("course-contents").addEventListener("click", (event) => {
+  $("course-outline-button").onclick = enterCatalogue;
+  contents.addEventListener("click", event => {
+    const back = event.target.closest(".contents-all-parts");
+    if (back) {
+      const part = back.closest(".outline-part");
+      part.open = false;
+      setChapterLocation();
+      part.querySelector("summary").focus();
+      return;
+    }
+    const summary = event.target.closest(".outline-part > summary,.outline-chapter > summary");
+    if (summary) {
+      const detail = summary.parentElement;
+      event.preventDefault();
+      detail.open = !detail.open;
+      setChapterLocation();
+      if (detail.open && narrow.matches && detail.matches(".outline-part"))
+        detail.querySelector(".contents-all-parts").focus();
+      return;
+    }
     const link = event.target.closest("a[href]");
     if (!link) return;
-    close();
+    if (!catalogueRoute()) close();
     if (link.hash === location.hash) {
       const heading = [
         ...document.querySelectorAll("main>section:not([hidden]) h1"),
@@ -413,8 +474,9 @@
       (checkpoint?document.getElementById(checkpoint.href.split("/").at(-1)):heading)?.focus({ preventScroll: true });
     }
   });
-  row.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !catalogueRoute() && !contents.hidden &&
+        (row.contains(event.target) || event.target === document.body)) {
       event.preventDefault();
       close();
       button.focus();
@@ -645,7 +707,11 @@
     close();
     const current = route();
     hub();
-    row.hidden = false;
+    const dedicated = catalogueRoute();
+    catalogue.hidden = !dedicated;
+    row.hidden = dedicated;
+    if (dedicated) catalogue.append(contents);
+    else if (contents.parentNode !== row) row.append(contents);
     brand.querySelector("small").textContent = current.part
       ? "Part " + current.part.number + " · " + current.part.title
       : "C17 programming";
@@ -653,6 +719,19 @@
       remember(current.chapter.id + "/" + current.topic.id);
     breadcrumbs(current);
     outline(true);
+    if (dedicated) {
+      const [, , number, chapterId] = current.segments;
+      const part = courseParts.find(p=>p.id === number) ||
+        (!narrow.matches && (courseParts.find(p=>p.lessons.some(l=>l.id===last())) || courseParts[0]));
+      if (part) {
+        const group = outlineParts.find(entry=>entry.part===part);
+        group.node.open = true;
+        const chapter = outlineChapters.find(entry=>entry.part===part && entry.chapter.id===chapterId);
+        if (chapter) chapter.node.open = true;
+      }
+      contents.hidden = false;
+      document.title = "Course contents · C Foundry";
+    }
     document.querySelector("main .reading-breadcrumb")?.remove();
     document.querySelector("main .chapter-controls")?.remove();
     resources();

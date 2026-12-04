@@ -2,9 +2,31 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
 (async()=>{
  const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath())});
  try{
-  const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true}),page=await context.newPage(),other=await context.newPage(),errors=[];
+  const context=await browser.newContext({viewport:{width:820,height:900},hasTouch:true}),page=await context.newPage(),other=await context.newPage(),errors=[];
   for(const p of [page,other])p.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>localStorage.setItem('c-foundry:runner-intro:1','1'));
+  await page.goto(url+'#/course/contents/3/searching');
+  const contentsView=page.locator('#course-catalogue'), selected=contentsView.locator('.outline-part[open]');
+  await expect(selected.locator('h3')).toHaveText('Learn to reason about algorithms');
+  const sorting=selected.locator('[data-outline-chapter="sorting"]');
+  await sorting.locator('summary').focus();await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/contents\/3\/sorting$/);
+  await expect(selected.locator('.outline-chapter[open]')).toHaveCount(1);
+  await sorting.locator('li a').first().click();await page.goBack();
+  await expect(sorting).toHaveAttribute('open','');
+  await page.reload();await expect(sorting.locator('li a').first()).toBeVisible();
+  const search=contentsView.getByRole('searchbox');
+  await search.fill('pointer');
+  await expect(contentsView.locator('#contents-results a').first()).toContainText(/pointer/i);
+  await search.fill('');await expect(sorting.locator('li a').first()).toBeVisible();
+  await sorting.locator('summary').click();await expect(selected.locator('.outline-chapter[open]')).toHaveCount(0);
+  await page.setViewportSize({width:390,height:900});
+  await selected.locator('.contents-all-parts').click();
+  await expect(contentsView.locator('.outline-part > summary:visible')).toHaveCount(11);
+  await contentsView.locator('[data-outline-part="2"] > summary').click();
+  await expect(selected.locator('h3')).toHaveText('Understand memory and practical C');
+  await expect(selected.locator('.contents-all-parts')).toBeFocused();
+  await page.setViewportSize({width:820,height:900});
   await page.goto(url+'#/chapter/first-program/6');
   const draft='// retained navigation draft\nint main(void){return 0;}';
   await page.getByRole('button',{name:'Open editor'}).click();
@@ -44,7 +66,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   await part2Summary.tap();
   await expect(part1Summary).toHaveAttribute('aria-current','location');
   await expect(page.locator('#location-title')).toHaveText('Finding and reading C documentation');
-  await expect(part2.locator('.outline-detail-heading h3')).toContainText('Part 2');
+  await expect(part2.locator('.contents-kicker').first()).toContainText('Part 2');
   await expect(part2Summary).toBeFocused();await expect(part2.locator('.outline-part-overview')).toHaveAttribute('href','#/part/2');
   await chapter.locator('summary').click();await workspaces.locator('summary').click();
   await expect(reading).toHaveCount(1);await expect(practice).toHaveCount(1);
@@ -72,9 +94,10 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    const lastPart=await rows.last().locator(':scope > summary').boundingBox();
    const detail=await part2.locator('.outline-detail-heading').boundingBox();
-   assert.ok(detail.y>=lastPart.y+lastPart.height-1,'Expanded chapters follow the complete part index');
+   if(width>680)assert.ok(detail.x>=lastPart.x+lastPart.width-1,'Chapters sit beside the part index');
+   else {assert.equal(lastPart,null);await expect(part2.locator('.contents-all-parts')).toBeVisible();}
    const box=await button.boundingBox();assert.ok(box.height>=44);
-   for(const row of await panel.locator('.outline-part > summary,.outline-part[open] .outline-chapter > summary').all()){
+   for(const row of await panel.locator('.outline-part > summary:visible,.outline-part[open] .outline-chapter > summary').all()){
     const b=await row.boundingBox();assert.ok(b&&b.height>=44);
     assert.equal(await row.evaluate(el=>el.scrollWidth>el.clientWidth),false);
    }
@@ -83,6 +106,7 @@ const {chromium,expect}=require('playwright/test'),{start}=require('./server.cjs
   // 200% browser zoom. This is not physical tablet or OS font-size testing.
   await page.setViewportSize({width:640,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(button).toBeFocused();
+  await page.setViewportSize({width:820,height:900});
   await button.click();await panel.locator('[data-outline-part="1"] > summary').click();const original=panel.locator('a[href="#/chapter/first-program/6"]');
   await expect(original).toHaveAttribute('aria-current','page');await original.click();await expect(panel).toBeHidden();await expect(page.locator('main>section:not([hidden]) h1').first()).toBeFocused();
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});await context.setOffline(true);await page.reload();await expect(page.locator('#editor')).toHaveValue(draft);

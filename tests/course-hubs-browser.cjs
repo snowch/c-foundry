@@ -32,11 +32,10 @@ async function layout(page){
    ['Introduction to Linux Device Drivers in C','https://snowch.github.io/c-linux-device-driver-lab/'],
   ];
   await expect(page.locator('#hub-count')).toHaveText('0 / 11 parts complete (all readings marked, not mastery)');
-  await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#parts-map-title')).toBeFocused();
-  await expect(page.locator('#course-menu-button')).toHaveAttribute('aria-expanded','true');
+  await page.locator('#course-outline-button').focus();await page.keyboard.press('Enter');await expect(page.locator('#course-catalogue h1')).toBeFocused();
   await expect(page.locator('.outline-part > summary:visible')).toHaveCount(11);
   await expect(page.locator('.outline-part[open]')).toHaveCount(0);
-  await page.keyboard.press('Escape');
+  await page.goBack();
   const parts=await page.evaluate(()=>COURSE.parts.map((title,i)=>({title,ids:COURSE.chapters.filter(c=>c.part===i).flatMap(c=>c.topics.map(t=>c.id+'/'+t.id))})));
   // Independent prerequisite and boundary oracle for the current curriculum.
   // The generic preceding-part rule applies only to Parts 2–8.
@@ -76,12 +75,15 @@ async function layout(page){
     const card=page.locator('.compact-part-card').nth(i),link=card.locator('a');await expect(card.locator('a,button,input,select,textarea,[tabindex]')).toHaveCount(1);
     await expect(link).toHaveAccessibleName(`Part ${i+1} ${parts[i].title}`);
     await expect(link).toHaveAccessibleDescription(/lessons.*complete.*reading marks, not mastery/);
-    await expect(link).toHaveAttribute('href',`#/part/${i+1}`);
+    await expect(link).toHaveAttribute('href',`#/course/contents/${i+1}`);
    }
    for(let i=0;i<11;i++){
     const link=page.locator('.compact-part-link').nth(i);
     if(i===0){await link.focus();await expect(link).toBeFocused();await page.keyboard.press('Enter');}
     else await link.locator(i%2?'h3':'.part-scope').tap();
+    const selected=page.locator('.outline-part[open]');
+    await expect(selected.locator('h3')).toHaveText(parts[i].title);
+    await selected.locator('.outline-part-overview').click();
     await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[i].title);
     await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
     await expect(page.locator('.course-companions')).toBeHidden();
@@ -119,9 +121,9 @@ async function layout(page){
   await page.locator('.compact-part-link').first().focus();await expect(page.locator('.compact-part-link').first()).toBeFocused();
   await page.screenshot({path:'test-results/compact-tiles-zoom-200.png'});await page.evaluate(()=>document.documentElement.style.zoom='');
   // Native body click, Back and Forward retain route and heading focus.
-  await page.locator('.compact-part-link').first().locator('.part-scope').click();await expect(page.locator('#foundry-lab-page h1')).toBeFocused();
+  await page.locator('.compact-part-link').first().locator('.part-scope').click();await expect(page.locator('#course-catalogue h1')).toBeFocused();
   await page.goBack();await expect(page.locator('.compact-part-link')).toHaveCount(parts.length);
-  await page.goForward();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts[0].title);
+  await page.goForward();await expect(page.locator('.outline-part[open] h3')).toHaveText(parts[0].title);
   assert.equal(workers,0,'hub navigation starts no compiler or guest');
   const reading=await context.newPage();
   await page.goto(url+'#/part/1');await reading.goto(url+'#/chapter/first-program/1');
@@ -152,7 +154,8 @@ async function layout(page){
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:120000});
   await context.setOffline(true);await page.reload();await expect(page.locator('.compact-part-link')).toHaveCount(11);
   await expect(page.locator('.companion-link')).toHaveCount(5);await expect(page.locator('.course-companions')).toContainText('Online links');
-  await page.locator('.compact-part-link').last().tap();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts.at(-1).title);
+  await page.locator('.compact-part-link').last().tap();await expect(page.locator('.outline-part[open] h3')).toHaveText(parts.at(-1).title);
+  await page.locator('.outline-part[open] .outline-part-overview').click();await expect(page.locator('#foundry-lab-page h1')).toHaveText(parts.at(-1).title);
   await page.reload();await expect(page.locator('.foundry-lab-outline li a')).toHaveCount(parts.at(-1).ids.length);
   assert.deepEqual(errors,[]);await context.close();
   console.log('PASS actual landing and all eleven parts/aliases at six widths and both themes, compact geometry and accessible names, touch/focus, links, cross-tab marks, draft preservation and offline shell reload');
