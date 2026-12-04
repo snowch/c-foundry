@@ -2,14 +2,14 @@
   "schema": 2,
   "repository": "snowch/c-foundry",
   "epoch": 156,
-  "status": "RUNNING",
+  "status": "IDLE",
   "run_id": "implementation-2026-12-04T06:34:45.394Z",
   "role": "implementation",
   "started_at": "2026-12-04T06:34:45.394Z",
-  "heartbeat_at": "2026-12-04T06:34:45.394Z",
-  "expires_at": "2026-12-04T06:54:45.394Z",
-  "finished_at": null,
-  "outcome": "Package C implementation on accepted main",
+  "heartbeat_at": "2026-12-04T06:35:07.589Z",
+  "expires_at": null,
+  "finished_at": "2026-12-04T06:35:07.589Z",
+  "outcome": "PR #135 unchanged exact 911329aa727db831806fab5d53ef0a601b2dca3c; accepted E1 exact main push all 16 and deploy succeeded, decoded comparable restored baseline 525.709s posted. Candidate 13/16 successful, two guest jobs active and aggregate pending. No actionable change request; E2/F/G already prepared, shared bundle and runner dependencies preclude competing PR. No retry or waiting.",
   "handoffs": [
     "https://github.com/snowch/c-foundry/issues/13#issuecomment-7402230687",
     "https://github.com/snowch/c-foundry/actions/runs/47272747892",
@@ -19,7 +19,9 @@
     "https://github.com/snowch/c-foundry/pull/135#issuecomment-7403078623",
     "https://github.com/snowch/c-foundry/actions/runs/47277952941",
     "https://github.com/snowch/c-foundry/actions/runs/47276146918/job/144850267169",
-    "https://github.com/snowch/c-foundry/pull/135#issuecomment-7403209356"
+    "https://github.com/snowch/c-foundry/pull/135#issuecomment-7403209356",
+    "https://github.com/snowch/c-foundry/pull/135#issuecomment-7403609168",
+    "https://github.com/snowch/c-foundry/actions/runs/47272747892/job/144839049704"
   ],
   "recovery_history": [
     {
@@ -41,5 +43,5 @@
       "previous_blob_sha": "0f65eee3bec0e533f207cf7e8d36445c3ef83ab7"
     }
   ],
-  "updated_at": "2026-12-04T06:34:45.394Z"
+  "updated_at": "2026-12-04T06:35:07.589Z"
 }
